@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_phase5.py",
+  "note": "Reusable assembly coverage for the seven systems. A mechanically verified assembly is listed only where component relationships have evidence; none exists, so every system lists zero verified assemblies and the visual exploded assembly stays labelled as a visualisation.",
+  "states": {
+    "mechanically_verified": "Component parent/child relationships are documented by a source (URL and date).",
+    "visual_only": "Radial offsets computed from node world transforms; not a mechanical claim.",
+    "none": "No assembly data exists for this system."
+  },
+  "systems": [
+    {
+      "system": "engine",
+      "title": "Engine",
+      "component_categories": [
+        "Engine_Components"
+      ],
+      "generic_component_assets": {
+        "Engine_Components": 122
+      },
+      "mechanically_verified_assemblies": [],
+      "visual_assemblies": [
+        "G3D-KHRONOS-CARCONCEPT-001"
+      ],
+      "visual_assembly_system": null,
+      "state": "no_evidence_backed_mechanical_assembly",
+      "evidence": "No source in the repository documents a parent/child mechanical relationship for this system; the only exploded assembly (G3D-KHRONOS-CARCONCEPT-001) is a whole-vehicle radial visualisation with mechanical_relationship_claimed false.",
+      "assembly_metadata_file": null
+    },
+    {
+      "system": "transmission",
+      "title": "Transmission",
+      "component_categories": [
+        "Transmission_Components"
+      ],
+      "generic_component_assets": {
+        "Transmission_Components": 49
+      },
+      "mechanically_verified_assemblies": [],
+      "visual_assemblies": [
+        "G3D-KHRONOS-CARCONCEPT-001"
+      ],
+      "visual_assembly_system": null,
+      "state": "no_evidence_backed_mechanical_assembly",
+      "evidence": "No source in the repository documents a parent/child mechanical relationship for this system; the only exploded assembly (G3D-KHRONOS-CARCONCEPT-001) is a whole-vehicle radial visualisation with mechanical_relationship_claimed false.",
+      "assembly_metadata_file": null
+    },
+    {
+      "system": "suspension",
+      "title": "Suspension",
+      "component_categories": [
+        "Suspension_Components"
+      ],
+      "generic_component_assets": {
+        "Suspension_Components": 44
+      },
+      "mechanically_verified_assemblies": [],
+      "visual_assemblies": [
+        "G3D-KHRONOS-CARCONCEPT-001"
+      ],
+      "visual_assembly_system": null,
+      "state": "no_evidence_backed_mechanical_assembly",
+      "evidence": "No source in the repository documents a parent/child mechanical relationship for this system; the only exploded assembly (G3D-KHRONOS-CARCONCEPT-001) is a whole-vehicle radial visualisation with mechanical_relationship_claimed false.",
+      "assembly_metadata_file": null
+    },
+    {
+      "system": "braking",
+      "title": "Braking system",
+      "component_categories": [
+        "Braking_Components"
+      ],
+      "generic_component_assets": {
+        "Braking_Components": 38
+      },
+      "mechanically_verified_assemblies": [],
+      "visual_assemblies": [
+        "G3D-KHRONOS-CARCONCEPT-001"
+      ],
+      "visual_assembly_system": null,
+      "state": "no_evidence_backed_mechanical_assembly",
+      "evidence": "No source in the repository documents a parent/child mechanical relationship for this system; the only exploded assembly (G3D-KHRONOS-CARCONCEPT-001) is a whole-vehicle radial visualisation with mechanical_relationship_claimed false.",
+      "assembly_metadata_file": null
+    },
+    {
+      "system": "steering",
+      "title": "Steering system",
+      "component_categories": [
+        "Steering_Components"
+      ],
+      "generic_component_assets": {
+        "Steering_Components": 15
+      },
+      "mechanically_verified_assemblies": [],
+      "visual_assemblies": [
+        "G3D-KHRONOS-CARCONCEPT-001"
+      ],
+      "visual_assembly_system": null,
+      "state": "no_evidence_backed_mechanical_assembly",
+      "evidence": "No source in the repository documents a parent/child mechanical relationship for this system; the only exploded assembly (G3D-KHRONOS-CARCONCEPT-001) is a whole-vehicle radial visualisation with mechanical_relationship_claimed false.",
+      "assembly_metadata_file": null
+    },
+    {
+      "system": "hvac",
+      "title": "HVAC",
+      "component_categories": [
+        "HVAC_System",
+        "Cooling_System"
+      ],
+      "generic_component_assets": {
+        "HVAC_System": 6,
+        "Cooling_System": 21
+      },
+      "mechanically_verified_assemblies": [],
+      "visual_assemblies": [
+        "G3D-KHRONOS-CARCONCEPT-001"
+      ],
+      "visual_assembly_system": null,
+      "state": "no_evidence_backed_mechanical_assembly",
+      "evidence": "No source in the repository documents a parent/child mechanical relationship for this system; the only exploded assembly (G3D-KHRONOS-CARCONCEPT-001) is a whole-vehicle radial visualisation with mechanical_relationship_claimed false.",
+      "assembly_metadata_file": null
+    },
+    {
+      "system": "electrical",
+      "title": "Electrical system",
+      "component_categories": [
+        "Electrical_Components",
+        "Sensors_And_Electronics"
+      ],
+      "generic_component_assets": {
+        "Electrical_Components": 21,
+        "Sensors_And_Electronics": 6
+      },
+      "mechanically_verified_assemblies": [],
+      "visual_assemblies": [
+        "G3D-KHRONOS-CARCONCEPT-001"
+      ],
+      "visual_assembly_system": null,
+      "state": "no_evidence_backed_mechanical_assembly",
+      "evidence": "No source in the repository documents a parent/child mechanical relationship for this system; the only exploded assembly (G3D-KHRONOS-CARCONCEPT-001) is a whole-vehicle radial visualisation with mechanical_relationship_claimed false.",
+      "assembly_metadata_file": null
+    }
+  ],
+  "exploded_assets": [
+    {
+      "asset_id": "G3D-KHRONOS-CARCONCEPT-001",
+      "assembly_id": "G3D-KHRONOS-CARCONCEPT-001-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/CarConcept_exploded_assembly.json",
+      "node_count": 101,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    }
+  ],
+  "counts": {
+    "systems": 7,
+    "mechanically_verified_assemblies": 0,
+    "visual_assemblies": 1
+  }
+}

@@ -1,0 +1,2487 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/missing_parts_scan.py",
+  "note": "Directory listing scan of the approved SimReady mirror. No model file is downloaded: candidates carry their source URL, dataset licence and size, and null SHA-256 / geometry until an acquisition run verifies them. A file name is never evidence of a licence, of a part number or of fitment.",
+  "source": {
+    "dataset": "codepawl/simready-glb",
+    "dir": "glb",
+    "tree_api": "https://huggingface.co/api/datasets/codepawl/simready-glb/tree/main/glb?limit=1000",
+    "resolve_base": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb",
+    "dataset_licence": "CC-BY-4.0",
+    "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "pages_read": 3
+  },
+  "file_count": 2595,
+  "mapped_prefix_count": 0,
+  "excluded_prefix_count": 0,
+  "unclassified_file_count": 2595,
+  "unclassified_bytes": 3185471104,
+  "unclassified_prefixes": [
+    {
+      "prefix": "food",
+      "count": 531,
+      "bytes": 146104036,
+      "examples": [
+        "food_beverage_beerBottle_a01",
+        "food_beverage_beerBottle_b01",
+        "food_beverage_beerBottle_c01",
+        "food_beverage_beerBottle_e01",
+        "food_beverage_beerBottle_f01"
+      ]
+    },
+    {
+      "prefix": "kitchenware",
+      "count": 179,
+      "bytes": 32508016,
+      "examples": [
+        "kitchenware_bowl_b01",
+        "kitchenware_bowl_c01",
+        "kitchenware_bowl_d01",
+        "kitchenware_bowl_e01",
+        "kitchenware_bowl_f01"
+      ]
+    },
+    {
+      "prefix": "box",
+      "count": 154,
+      "bytes": 68337652,
+      "examples": [
+        "box_blue_a01",
+        "box_cardboard_a01",
+        "box_cardboard_a02",
+        "box_cardboard_a03",
+        "box_cardboard_b01"
+      ]
+    },
+    {
+      "prefix": "handtool",
+      "count": 97,
+      "bytes": 57351888,
+      "examples": [
+        "handTool_air_ratchet_a01",
+        "handTool_air_ratchet_b01",
+        "handTool_air_ratchet_c01",
+        "handTool_breakerBar_long_a01",
+        "handTool_extension_bar_a01"
+      ]
+    },
+    {
+      "prefix": "consumable",
+      "count": 77,
+      "bytes": 83843124,
+      "examples": [
+        "consumable_absorbent_pad_stack_a01",
+        "consumable_absorbent_roll_b01",
+        "consumable_additive_dpf_cleaner_a01",
+        "consumable_additive_egr_cleaner_a01",
+        "consumable_additive_oil_smoke_stop_a01"
+      ]
+    },
+    {
+      "prefix": "paint",
+      "count": 68,
+      "bytes": 39802500,
+      "examples": [
+        "paint_container_bottle_blue_a01",
+        "paint_container_bottle_blue_a02",
+        "paint_container_bottle_blue_a03",
+        "paint_container_bottle_blue_a04",
+        "paint_container_bottle_green_a01"
+      ]
+    },
+    {
+      "prefix": "bodypart",
+      "count": 67,
+      "bytes": 118863332,
+      "examples": [
+        "bodyPart_boot_lid_a01",
+        "bodyPart_boot_lid_b01",
+        "bodyPart_boot_lid_c01",
+        "bodyPart_bumper_front_a01",
+        "bodyPart_bumper_front_c01"
+      ]
+    },
+    {
+      "prefix": "pallet",
+      "count": 64,
+      "bytes": 94184392,
+      "examples": [
+        "pallet_a01",
+        "pallet_assembly_a02",
+        "pallet_assembly_a03",
+        "pallet_assembly_a05",
+        "pallet_assembly_a06"
+      ]
+    },
+    {
+      "prefix": "equipment",
+      "count": 59,
+      "bytes": 318690700,
+      "examples": [
+        "equipment_3d_printer_a01",
+        "equipment_3d_printer_b01",
+        "equipment_airCompressor_a01",
+        "equipment_airCompressor_b01",
+        "equipment_airDryer_a01"
+      ]
+    },
+    {
+      "prefix": "servicetool",
+      "count": 57,
+      "bytes": 134697980,
+      "examples": [
+        "serviceTool_ac_recharge_recovery_machine_a01",
+        "serviceTool_ac_recharge_recovery_machine_b01",
+        "serviceTool_ac_recharge_recovery_machine_c01",
+        "serviceTool_brakeCaliper_pistonWindBackKit_a01",
+        "serviceTool_brake_lathe_a01"
+      ]
+    },
+    {
+      "prefix": "enginecomponent",
+      "count": 52,
+      "bytes": 57088544,
+      "examples": [
+        "engineComponent_belt_serpentine_a01",
+        "engineComponent_belt_tensioner_a01",
+        "engineComponent_camshaft_a01",
+        "engineComponent_camshaft_b01",
+        "engineComponent_crankshaft_b01"
+      ]
+    },
+    {
+      "prefix": "container",
+      "count": 44,
+      "bytes": 20449044,
+      "examples": [
+        "container_black_c04",
+        "container_bottle_clay_a01",
+        "container_bottle_glass_a01",
+        "container_can_tin_open_a01",
+        "container_can_tin_open_a02"
+      ]
+    },
+    {
+      "prefix": "instrument",
+      "count": 38,
+      "bytes": 5433464,
+      "examples": [
+        "instrument_adams_pliers_b01",
+        "instrument_artery_forceps_b01",
+        "instrument_artery_forceps_curved_b01",
+        "instrument_bipolar_dissecting_scissors_a01",
+        "instrument_bone_clamp_b01"
+      ]
+    },
+    {
+      "prefix": "stationery",
+      "count": 36,
+      "bytes": 12809056,
+      "examples": [
+        "stationery_chalk_stick_a01",
+        "stationery_chalk_stick_a02",
+        "stationery_chalk_stick_a03",
+        "stationery_chalk_stick_a04",
+        "stationery_chalk_stick_a05"
+      ]
+    },
+    {
+      "prefix": "crate",
+      "count": 29,
+      "bytes": 19740412,
+      "examples": [
+        "crate_black_a02",
+        "crate_black_a08",
+        "crate_black_a14",
+        "crate_blue_a01",
+        "crate_blue_a02"
+      ]
+    },
+    {
+      "prefix": "cleaning",
+      "count": 28,
+      "bytes": 11975380,
+      "examples": [
+        "cleaning_abrasivePowder_a01",
+        "cleaning_barSoap_a01",
+        "cleaning_barSoap_b01",
+        "cleaning_barSoap_c01",
+        "cleaning_barSoap_d01"
+      ]
+    },
+    {
+      "prefix": "misc",
+      "count": 28,
+      "bytes": 10681592,
+      "examples": [
+        "misc_basket_plastic_a01",
+        "misc_boards_wooden_a01",
+        "misc_boards_wooden_a02",
+        "misc_bottle_corked_a01",
+        "misc_cube_3in_a01"
+      ]
+    },
+    {
+      "prefix": "sign",
+      "count": 25,
+      "bytes": 5256240,
+      "examples": [
+        "sign_floor_movable_a01",
+        "sign_hospital_board_a01",
+        "sign_hospital_board_b01",
+        "sign_hospital_board_b02",
+        "sign_hospital_doNotEnter_a01"
+      ]
+    },
+    {
+      "prefix": "testingtool",
+      "count": 25,
+      "bytes": 83886196,
+      "examples": [
+        "testingTool_advanced_code_reader_a01",
+        "testingTool_advanced_code_reader_b01",
+        "testingTool_alignment_machine_a01",
+        "testingTool_battery_analyzer_a01",
+        "testingTool_battery_analyzer_b01"
+      ]
+    },
+    {
+      "prefix": "cabinet",
+      "count": 23,
+      "bytes": 40890576,
+      "examples": [
+        "cabinet_drum_flammable_a02",
+        "cabinet_file_a01",
+        "cabinet_file_a02",
+        "cabinet_file_a03",
+        "cabinet_file_a04"
+      ]
+    },
+    {
+      "prefix": "rack",
+      "count": 22,
+      "bytes": 193111464,
+      "examples": [
+        "rack_bulk_storage_a03",
+        "rack_composition_a04",
+        "rack_composition_a05",
+        "rack_composition_a06",
+        "rack_composition_a08"
+      ]
+    },
+    {
+      "prefix": "suspension",
+      "count": 22,
+      "bytes": 33784688,
+      "examples": [
+        "suspension_coilover_front_remoteReservoir_b01",
+        "suspension_coilover_rear_b01",
+        "suspension_controlArm_upper_a01",
+        "suspension_control_arm_link_left_a01",
+        "suspension_control_arm_link_right_a01"
+      ]
+    },
+    {
+      "prefix": "vehiclesupport",
+      "count": 22,
+      "bytes": 77596972,
+      "examples": [
+        "vehicleSupport_axle_differential_stand_a01",
+        "vehicleSupport_axle_differential_stand_b01",
+        "vehicleSupport_axle_differential_stand_c01",
+        "vehicleSupport_axle_differential_stand_d01",
+        "vehicleSupport_floor_jack_a01"
+      ]
+    },
+    {
+      "prefix": "powertool",
+      "count": 20,
+      "bytes": 37066924,
+      "examples": [
+        "powerTool_cutting_tool_a01",
+        "powerTool_cutting_tool_b01",
+        "powerTool_cutting_tool_c01",
+        "powerTool_cutting_tool_d01",
+        "powerTool_cutting_tool_e01"
+      ]
+    },
+    {
+      "prefix": "storage",
+      "count": 20,
+      "bytes": 41443448,
+      "examples": [
+        "storage_basket_fruitHanger_a01",
+        "storage_basket_plastic_a01",
+        "storage_basket_plastic_mini_a01",
+        "storage_box_a01",
+        "storage_box_b01"
+      ]
+    },
+    {
+      "prefix": "dishware",
+      "count": 18,
+      "bytes": 2929144,
+      "examples": [
+        "dishware_bowl_a01",
+        "dishware_cup_paper_a01",
+        "dishware_cup_paper_stacked_a01",
+        "dishware_cup_tea_a01",
+        "dishware_glass_8oz_a01"
+      ]
+    },
+    {
+      "prefix": "lighting",
+      "count": 17,
+      "bytes": 19839940,
+      "examples": [
+        "lighting_candles_tea_a01",
+        "lighting_main_light_a01",
+        "lighting_main_mount_a01",
+        "lighting_overheadLed_hexGrid_a01",
+        "lighting_overheadLed_hexGrid_a02"
+      ]
+    },
+    {
+      "prefix": "tape",
+      "count": 17,
+      "bytes": 2375572,
+      "examples": [
+        "tape_clear_a01",
+        "tape_clear_a02",
+        "tape_dispenser_a02",
+        "tape_dispenser_a03",
+        "tape_safety_white_2m10cm_b01"
+      ]
+    },
+    {
+      "prefix": "interiorpart",
+      "count": 16,
+      "bytes": 35934764,
+      "examples": [
+        "interiorPart_armrest_assembly_a01",
+        "interiorPart_armrest_assembly_b01",
+        "interiorPart_armrest_assembly_c01",
+        "interiorPart_armrest_assembly_d01",
+        "interiorPart_bucket_seat_c01"
+      ]
+    },
+    {
+      "prefix": "decor",
+      "count": 15,
+      "bytes": 2520608,
+      "examples": [
+        "decor_candle_a01",
+        "decor_candle_b01",
+        "decor_candle_c01",
+        "decor_candle_d01",
+        "decor_candle_e01"
+      ]
+    },
+    {
+      "prefix": "drivetrain",
+      "count": 15,
+      "bytes": 37677680,
+      "examples": [
+        "drivetrain_axle_shaft_a01",
+        "drivetrain_axle_shaft_b01",
+        "drivetrain_axle_shaft_d01",
+        "drivetrain_clutch_plate_a01",
+        "drivetrain_differential_a01"
+      ]
+    },
+    {
+      "prefix": "factory",
+      "count": 15,
+      "bytes": 2586524,
+      "examples": [
+        "factory_bolt_m04_loose",
+        "factory_bolt_m04_tight",
+        "factory_bolt_m20_tight",
+        "factory_bolt_m8_loose",
+        "factory_bolt_m8_tight"
+      ]
+    },
+    {
+      "prefix": "structure",
+      "count": 15,
+      "bytes": 17802796,
+      "examples": [
+        "structure_beam_a01",
+        "structure_beam_center_a01",
+        "structure_beam_center_a02",
+        "structure_beam_center_a03",
+        "structure_beam_center_a04"
+      ]
+    },
+    {
+      "prefix": "coolingsystem",
+      "count": 14,
+      "bytes": 38880808,
+      "examples": [
+        "coolingSystem_coolant_reservoir_tank_a01",
+        "coolingSystem_coolant_reservoir_tank_c01",
+        "coolingSystem_coolant_reservoir_tank_e01",
+        "coolingSystem_fan_shroud_a01",
+        "coolingSystem_fan_shroud_b01"
+      ]
+    },
+    {
+      "prefix": "drum",
+      "count": 14,
+      "bytes": 6480844,
+      "examples": [
+        "drum_fiber_a02",
+        "drum_fiber_a04",
+        "drum_fiber_a05",
+        "drum_plastic_black_a05",
+        "drum_plastic_blue_a01"
+      ]
+    },
+    {
+      "prefix": "fixture",
+      "count": 13,
+      "bytes": 14750620,
+      "examples": [
+        "fixture_cabinet_a01",
+        "fixture_cabinet_b01",
+        "fixture_cabinet_d01",
+        "fixture_counter_a01",
+        "fixture_faucet_singleLever_a01"
+      ]
+    },
+    {
+      "prefix": "fuelsystem",
+      "count": 13,
+      "bytes": 18179396,
+      "examples": [
+        "fuelSystem_carburetor_a01",
+        "fuelSystem_fuel_injector_a01",
+        "fuelSystem_fuel_injector_b01",
+        "fuelSystem_fuel_injector_c01",
+        "fuelSystem_fuel_pump_assembly_b01"
+      ]
+    },
+    {
+      "prefix": "ladder",
+      "count": 13,
+      "bytes": 17316028,
+      "examples": [
+        "ladder_extention_fiberglass_a03",
+        "ladder_multiPurpose_aluminium_a03",
+        "ladder_multiPurpose_aluminium_a05",
+        "ladder_rolling_yellow_a02",
+        "ladder_step_aluminium_a06"
+      ]
+    },
+    {
+      "prefix": "ppe",
+      "count": 13,
+      "bytes": 13297232,
+      "examples": [
+        "ppe_eyeProtection_goggles_a01",
+        "ppe_eyeProtection_safetyGlasses_a01",
+        "ppe_faceProtection_faceShield_a01",
+        "ppe_gloves_chemical_a01",
+        "ppe_gloves_cloth_a01"
+      ]
+    },
+    {
+      "prefix": "trolley",
+      "count": 13,
+      "bytes": 20946480,
+      "examples": [
+        "trolley_catering_a01",
+        "trolley_catering_b01",
+        "trolley_cleaning_a01",
+        "trolley_cleaning_b01",
+        "trolley_emergency_a01"
+      ]
+    },
+    {
+      "prefix": "brakesystem",
+      "count": 12,
+      "bytes": 12291592,
+      "examples": [
+        "brakeSystem_brake_booster_a01",
+        "brakeSystem_brake_booster_b01",
+        "brakeSystem_brake_master_cylinder_a01",
+        "brakeSystem_brake_master_cylinder_b01",
+        "brakeSystem_brake_pad_a01"
+      ]
+    },
+    {
+      "prefix": "cart",
+      "count": 12,
+      "bytes": 31715244,
+      "examples": [
+        "cart_computer_a01",
+        "cart_equipment_diagnostic_a01",
+        "cart_luggage_platform_a01",
+        "cart_medical_utility_a01",
+        "cart_medical_utility_a02"
+      ]
+    },
+    {
+      "prefix": "computer",
+      "count": 12,
+      "bytes": 7157352,
+      "examples": [
+        "computer_desktop_tower_a01",
+        "computer_keyboard_a01",
+        "computer_monitor_office_a01",
+        "computer_mouse_office_b01",
+        "computer_printer_barcode_a01"
+      ]
+    },
+    {
+      "prefix": "electricalsystem",
+      "count": 12,
+      "bytes": 29619448,
+      "examples": [
+        "electricalSystem_alternator_a01",
+        "electricalSystem_alternator_c01",
+        "electricalSystem_alternator_d01",
+        "electricalSystem_battery_a01",
+        "electricalSystem_battery_c01"
+      ]
+    },
+    {
+      "prefix": "safety",
+      "count": 12,
+      "bytes": 18096948,
+      "examples": [
+        "safety_eyewashStation_combo_shower_a01",
+        "safety_eyewashStation_stand_selfContained_a01",
+        "safety_firstAidCabinet_wallMounted_a01",
+        "safety_firstAidKit_box_plastic_a01",
+        "safety_firstAidKit_case_plastic_a01"
+      ]
+    },
+    {
+      "prefix": "steeringsystem",
+      "count": 12,
+      "bytes": 22264104,
+      "examples": [
+        "steeringSystem_power_steering_pump_a01",
+        "steeringSystem_power_steering_pump_b01",
+        "steeringSystem_power_steering_pump_c01",
+        "steeringSystem_power_steering_pump_d01",
+        "steeringSystem_steering_gearbox_a01"
+      ]
+    },
+    {
+      "prefix": "device",
+      "count": 11,
+      "bytes": 11741080,
+      "examples": [
+        "device_blood_pressure_monitor_a01",
+        "device_catheter_positioning_system_a01",
+        "device_endoscope_a01",
+        "device_endoscopy_system_b01",
+        "device_inhaler_a01"
+      ]
+    },
+    {
+      "prefix": "medicine",
+      "count": 11,
+      "bytes": 2091148,
+      "examples": [
+        "medicine_a03",
+        "medicine_b01",
+        "medicine_b02",
+        "medicine_b03",
+        "medicine_b04"
+      ]
+    },
+    {
+      "prefix": "tool",
+      "count": 11,
+      "bytes": 16061116,
+      "examples": [
+        "tool_clamp_c01",
+        "tool_cutting_hobbyknife_a01",
+        "tool_hammer_a01",
+        "tool_hammer_a02",
+        "tool_hammer_a03"
+      ]
+    },
+    {
+      "prefix": "toy",
+      "count": 11,
+      "bytes": 820148,
+      "examples": [
+        "toy_marble_a01",
+        "toy_marble_a02",
+        "toy_marble_a03",
+        "toy_marble_a04",
+        "toy_marble_a05"
+      ]
+    },
+    {
+      "prefix": "utensil",
+      "count": 11,
+      "bytes": 2645472,
+      "examples": [
+        "utensil_fork_wooden_b01",
+        "utensil_spatula_silicone_a01",
+        "utensil_spatula_silicone_b01",
+        "utensil_spatula_silicone_c01",
+        "utensil_spatula_silicone_d01"
+      ]
+    },
+    {
+      "prefix": "blinds",
+      "count": 10,
+      "bytes": 26349680,
+      "examples": [
+        "blinds_window_2m_closed_a01",
+        "blinds_window_2m_closed_a02",
+        "blinds_window_2m_closed_a03",
+        "blinds_window_2m_open_a01",
+        "blinds_window_2m_open_a02"
+      ]
+    },
+    {
+      "prefix": "exhaustsystem",
+      "count": 10,
+      "bytes": 15578512,
+      "examples": [
+        "exhaustSystem_catalytic_converter_c01",
+        "exhaustSystem_catalytic_converter_d01",
+        "exhaustSystem_exhaust_assembly_a01",
+        "exhaustSystem_exhaust_assembly_b01",
+        "exhaustSystem_exhaust_manifold_c01"
+      ]
+    },
+    {
+      "prefix": "pail",
+      "count": 10,
+      "bytes": 1996212,
+      "examples": [
+        "pail_closedHead_blue_a01",
+        "pail_closedHead_natural_a01",
+        "pail_plastic_green_a02",
+        "pail_plastic_red_a02",
+        "pail_plastic_yellow_a02"
+      ]
+    },
+    {
+      "prefix": "screen",
+      "count": 10,
+      "bytes": 36040296,
+      "examples": [
+        "screen_hospital_a01",
+        "screen_hospital_b01",
+        "screen_hospital_b02",
+        "screen_hospital_b03",
+        "screen_hospital_b04"
+      ]
+    },
+    {
+      "prefix": "utensils",
+      "count": 10,
+      "bytes": 1601952,
+      "examples": [
+        "utensils_scissors_a01",
+        "utensils_scissors_b01",
+        "utensils_scissors_c01",
+        "utensils_scissors_e01",
+        "utensils_scissors_f01"
+      ]
+    },
+    {
+      "prefix": "airsystem",
+      "count": 9,
+      "bytes": 11685648,
+      "examples": [
+        "airSystem_air_filter_a01",
+        "airSystem_air_filter_box_a01",
+        "airSystem_air_filter_box_c01",
+        "airSystem_air_filter_box_d01",
+        "airSystem_air_filter_c01"
+      ]
+    },
+    {
+      "prefix": "chair",
+      "count": 9,
+      "bytes": 55398792,
+      "examples": [
+        "chair_hospital_a01",
+        "chair_hospital_b01",
+        "chair_hospital_b02",
+        "chair_hospital_b03",
+        "chair_office_amf_black_a01"
+      ]
+    },
+    {
+      "prefix": "lamp",
+      "count": 9,
+      "bytes": 4510200,
+      "examples": [
+        "lamp_ceiling_1m_rectangle_a01",
+        "lamp_ceiling_1m_rectangle_a02",
+        "lamp_ceiling_50cm_square_a01",
+        "lamp_ceiling_50cm_square_a02",
+        "lamp_ceiling_corner_a01"
+      ]
+    },
+    {
+      "prefix": "monitor",
+      "count": 9,
+      "bytes": 7267536,
+      "examples": [
+        "monitor_a01",
+        "monitor_a02",
+        "monitor_a03",
+        "monitor_b01",
+        "monitor_c01"
+      ]
+    },
+    {
+      "prefix": "trashcan",
+      "count": 9,
+      "bytes": 4125300,
+      "examples": [
+        "trashCan_domed_blue_b01",
+        "trashCan_fireResistant_a03",
+        "trashCan_office_beige_a03",
+        "trashCan_office_black_a03",
+        "trashCan_office_gray_a03"
+      ]
+    },
+    {
+      "prefix": "warehouse",
+      "count": 9,
+      "bytes": 40622392,
+      "examples": [
+        "warehouse_barrel_plastic_a01",
+        "warehouse_box_cube_a07",
+        "warehouse_box_cube_a10",
+        "warehouse_chair_office_amf_black_a01",
+        "warehouse_computer_keyboard_a01"
+      ]
+    },
+    {
+      "prefix": "wheelassembly",
+      "count": 9,
+      "bytes": 24336496,
+      "examples": [
+        "wheelAssembly_tire_a01",
+        "wheelAssembly_tire_b01",
+        "wheelAssembly_tire_c01",
+        "wheelAssembly_tire_d01",
+        "wheelAssembly_wheel_rim_a01"
+      ]
+    },
+    {
+      "prefix": "socket",
+      "count": 8,
+      "bytes": 945368,
+      "examples": [
+        "socket_a01",
+        "socket_a02",
+        "socket_a03",
+        "socket_a04",
+        "socket_b01"
+      ]
+    },
+    {
+      "prefix": "syringe",
+      "count": 8,
+      "bytes": 2169096,
+      "examples": [
+        "syringe_a01",
+        "syringe_a02",
+        "syringe_a03",
+        "syringe_a04",
+        "syringe_a05"
+      ]
+    },
+    {
+      "prefix": "fireprotection",
+      "count": 7,
+      "bytes": 10725660,
+      "examples": [
+        "fireProtection_extinguisher_portable_a01",
+        "fireProtection_extinguisher_portable_b01",
+        "fireProtection_spillKit_bag_a01",
+        "fireProtection_spillKit_bucket_a01",
+        "fireProtection_spillKit_cabinet_wheeled_a01"
+      ]
+    },
+    {
+      "prefix": "furniture",
+      "count": 7,
+      "bytes": 16643676,
+      "examples": [
+        "furniture_counter_coffeeStation_a01",
+        "furniture_table_coffee_low_a01",
+        "furniture_trashBin_lid_a01",
+        "furniture_workbench_modular_a01",
+        "furniture_workbench_modular_b01"
+      ]
+    },
+    {
+      "prefix": "iv",
+      "count": 7,
+      "bytes": 19230792,
+      "examples": [
+        "IV_pole_a01",
+        "IV_pole_a02",
+        "IV_pole_a03",
+        "IV_pole_a04",
+        "IV_pole_b01"
+      ]
+    },
+    {
+      "prefix": "paper",
+      "count": 7,
+      "bytes": 2143564,
+      "examples": [
+        "paper_roll_a01",
+        "paper_roll_a02",
+        "paper_stack_a01",
+        "paper_stack_a02",
+        "paper_stack_a03"
+      ]
+    },
+    {
+      "prefix": "table",
+      "count": 7,
+      "bytes": 24107400,
+      "examples": [
+        "table_bedside_b01",
+        "table_deluxe_packing_a01",
+        "table_metal_a02",
+        "table_metal_stainless_a03",
+        "table_packing_heavyduty_c01"
+      ]
+    },
+    {
+      "prefix": "appliance",
+      "count": 6,
+      "bytes": 14653616,
+      "examples": [
+        "appliance_dishwasher_a01",
+        "appliance_extractor_a01",
+        "appliance_handDryer_automatic_a01",
+        "appliance_handDryer_automatic_b01",
+        "appliance_refrigerator_a01"
+      ]
+    },
+    {
+      "prefix": "bottle",
+      "count": 6,
+      "bytes": 2533680,
+      "examples": [
+        "bottle_laboratory_a01",
+        "bottle_laboratory_a02",
+        "bottle_laboratory_a03",
+        "bottle_laboratory_a04",
+        "bottle_laboratory_b01"
+      ]
+    },
+    {
+      "prefix": "bucket",
+      "count": 6,
+      "bytes": 4142952,
+      "examples": [
+        "bucket_mop_a01",
+        "bucket_mop_yellow_b01",
+        "bucket_utility_gray_a01",
+        "bucket_utility_gray_a02",
+        "bucket_utility_red_a01"
+      ]
+    },
+    {
+      "prefix": "climate",
+      "count": 6,
+      "bytes": 20874092,
+      "examples": [
+        "climate_heater_dieselTorpedo_a01",
+        "climate_heater_electricBox_a01",
+        "climate_heater_portableElectric_a01",
+        "climate_shopFan_airMover_a01",
+        "climate_shopFan_floorAxial_a01"
+      ]
+    },
+    {
+      "prefix": "conveyor",
+      "count": 6,
+      "bytes": 30525688,
+      "examples": [
+        "conveyor_belt_a02",
+        "conveyor_belt_a05",
+        "conveyor_belt_a08",
+        "conveyor_belt_a35",
+        "conveyor_belt_a47"
+      ]
+    },
+    {
+      "prefix": "hvac",
+      "count": 6,
+      "bytes": 2046692,
+      "examples": [
+        "hvac_vent_system_a01",
+        "hvac_vent_system_center_a01",
+        "hvac_vent_system_corner_a01",
+        "hvac_vent_system_mount_a01",
+        "hvac_vent_system_straight_a01"
+      ]
+    },
+    {
+      "prefix": "needle",
+      "count": 6,
+      "bytes": 454500,
+      "examples": [
+        "needle_48mm_a01",
+        "needle_58mm_a01",
+        "needle_68mm_a01",
+        "needle_78mm_a01",
+        "needle_88mm_a01"
+      ]
+    },
+    {
+      "prefix": "pack",
+      "count": 6,
+      "bytes": 514036,
+      "examples": [
+        "pack_paper_office_black_a02",
+        "pack_paper_office_blue_a01",
+        "pack_paper_office_gray_a01",
+        "pack_paper_office_light_blue_a02",
+        "pack_paper_office_light_green_a02"
+      ]
+    },
+    {
+      "prefix": "refrigerator",
+      "count": 6,
+      "bytes": 34946436,
+      "examples": [
+        "refrigerator_a01",
+        "refrigerator_b01",
+        "refrigerator_c01",
+        "refrigerator_d01",
+        "refrigerator_e01"
+      ]
+    },
+    {
+      "prefix": "stationary",
+      "count": 6,
+      "bytes": 1851152,
+      "examples": [
+        "stationary_pastel_blue_a01",
+        "stationary_pastel_mint_a01",
+        "stationary_pastel_red_a01",
+        "stationary_pastel_violet_a01",
+        "stationary_pastel_yellow_a01"
+      ]
+    },
+    {
+      "prefix": "tiretool",
+      "count": 6,
+      "bytes": 37899016,
+      "examples": [
+        "tireTool_bead_breaker_a01",
+        "tireTool_bead_breaker_b01",
+        "tireTool_bead_breaker_c01",
+        "tireTool_tire_changer_a01",
+        "tireTool_tire_changer_b01"
+      ]
+    },
+    {
+      "prefix": "wire",
+      "count": 6,
+      "bytes": 2220292,
+      "examples": [
+        "wire_machineGuard_a01",
+        "wire_machineGuard_a02",
+        "wire_machineGuard_a03",
+        "wire_machineGuard_a04",
+        "wire_securityRoom_b01"
+      ]
+    },
+    {
+      "prefix": "barrier",
+      "count": 5,
+      "bytes": 5132396,
+      "examples": [
+        "barrier_fence_metal_a02",
+        "barrier_fence_metal_a03",
+        "barrier_gate_safetyDock_a02",
+        "barrier_gate_safety_a02",
+        "barrier_wall_plastic_orange_a03"
+      ]
+    },
+    {
+      "prefix": "bin",
+      "count": 5,
+      "bytes": 1741656,
+      "examples": [
+        "bin_waste_a01",
+        "bin_waste_a02",
+        "bin_waste_a03",
+        "bin_waste_a04",
+        "bin_waste_b01"
+      ]
+    },
+    {
+      "prefix": "electrical",
+      "count": 5,
+      "bytes": 10696132,
+      "examples": [
+        "electrical_cable_a01",
+        "electrical_cable_a02",
+        "electrical_main_terminal_a01",
+        "electrical_power_shutoff_a01",
+        "electrical_power_terminal_a01"
+      ]
+    },
+    {
+      "prefix": "environment",
+      "count": 5,
+      "bytes": 39617532,
+      "examples": [
+        "environment_barricade_a01",
+        "environment_fence_a01",
+        "environment_fence_b01",
+        "environment_fence_c01",
+        "environment_floor_a01"
+      ]
+    },
+    {
+      "prefix": "light",
+      "count": 5,
+      "bytes": 18954996,
+      "examples": [
+        "light_head_bed_a01",
+        "light_surgical_ceiling_arm_a01",
+        "light_surgical_ceiling_arm_b01",
+        "light_surgical_ceiling_frame_a01",
+        "light_surgical_ceiling_mobile_a01"
+      ]
+    },
+    {
+      "prefix": "vehicle",
+      "count": 5,
+      "bytes": 26749588,
+      "examples": [
+        "vehicle_forklift_blue_a01",
+        "vehicle_forklift_blue_c01",
+        "vehicle_forklift_orange_a01",
+        "vehicle_forklift_red_b01",
+        "vehicle_forklift_red_c01"
+      ]
+    },
+    {
+      "prefix": "wastemanagement",
+      "count": 5,
+      "bytes": 3884584,
+      "examples": [
+        "wasteManagement_oilyWasteCan_fireSafe_a01",
+        "wasteManagement_oilyWasteCan_metal_a01",
+        "wasteManagement_recyclingBin_multiStream_a01",
+        "wasteManagement_trashBin_wheeled_a01",
+        "wasteManagement_trashCan_roundPlastic_a01"
+      ]
+    },
+    {
+      "prefix": "blood",
+      "count": 4,
+      "bytes": 7916080,
+      "examples": [
+        "blood_bag_a01",
+        "blood_glucosemeter_a01",
+        "blood_line_a01",
+        "blood_line_a02"
+      ]
+    },
+    {
+      "prefix": "case",
+      "count": 4,
+      "bytes": 1423912,
+      "examples": [
+        "case_a01",
+        "case_c02",
+        "case_d01",
+        "case_e01"
+      ]
+    },
+    {
+      "prefix": "disinfectant",
+      "count": 4,
+      "bytes": 2158840,
+      "examples": [
+        "disinfectant_a01",
+        "disinfectant_b01",
+        "disinfectant_c01",
+        "disinfectant_d01"
+      ]
+    },
+    {
+      "prefix": "engineassembly",
+      "count": 4,
+      "bytes": 48939644,
+      "examples": [
+        "engineAssembly_electric_engine_a01",
+        "engineAssembly_v12_engine_a01",
+        "engineAssembly_v6_engine_a01",
+        "engineAssembly_v8_engine_a01"
+      ]
+    },
+    {
+      "prefix": "handtruck",
+      "count": 4,
+      "bytes": 4671216,
+      "examples": [
+        "handTruck_convertible_aluminum_a02",
+        "handTruck_convertible_aluminum_a04",
+        "handTruck_convertible_steel_orange_a01",
+        "handTruck_convertible_steel_red_a01"
+      ]
+    },
+    {
+      "prefix": "modular",
+      "count": 4,
+      "bytes": 26382304,
+      "examples": [
+        "modular_warehouse_h10m_center_a01",
+        "modular_warehouse_h10m_corner_in_a01",
+        "modular_warehouse_h10m_corner_out_a01",
+        "modular_warehouse_h10m_straight_a04"
+      ]
+    },
+    {
+      "prefix": "sofa",
+      "count": 4,
+      "bytes": 5022100,
+      "examples": [
+        "sofa_soft_b01",
+        "sofa_soft_b02",
+        "sofa_soft_b03",
+        "sofa_visitor_a01"
+      ]
+    },
+    {
+      "prefix": "xray",
+      "count": 4,
+      "bytes": 10487648,
+      "examples": [
+        "Xray_machine_HVgenerator_a01",
+        "Xray_machine_XrayArmRack_a01",
+        "Xray_machine_buckyStand_a01",
+        "Xray_machine_buckyTable_a01"
+      ]
+    },
+    {
+      "prefix": "bandage",
+      "count": 3,
+      "bytes": 699464,
+      "examples": [
+        "bandage_medical_a01",
+        "bandage_medical_a03",
+        "bandage_medical_a04"
+      ]
+    },
+    {
+      "prefix": "construction",
+      "count": 3,
+      "bytes": 3556192,
+      "examples": [
+        "construction_fireSafetyPoint_trolley_a01",
+        "construction_firstAidPoint_trolley_a01",
+        "construction_wheelbarrow_metal_a01"
+      ]
+    },
+    {
+      "prefix": "detector",
+      "count": 3,
+      "bytes": 2261696,
+      "examples": [
+        "detector_camera_a01",
+        "detector_smoke_fire_a01",
+        "detector_thermal_fire_a01"
+      ]
+    },
+    {
+      "prefix": "digitalsystem",
+      "count": 3,
+      "bytes": 4031076,
+      "examples": [
+        "digitalSystem_displayPanel_wall_a01",
+        "digitalSystem_infoKiosk_vertical_a01",
+        "digitalSystem_touchTerminal_standing_a01"
+      ]
+    },
+    {
+      "prefix": "extrusion",
+      "count": 3,
+      "bytes": 996948,
+      "examples": [
+        "extrusion_tSlot_aluminum_b06",
+        "extrusion_tSlot_aluminum_b08",
+        "extrusion_tSlot_aluminum_b09"
+      ]
+    },
+    {
+      "prefix": "hardware",
+      "count": 3,
+      "bytes": 1248716,
+      "examples": [
+        "hardware_bracket_largeCorner_a01",
+        "hardware_bracket_smallCorner_a01",
+        "hardware_screw_99_physics_a01"
+      ]
+    },
+    {
+      "prefix": "hopper",
+      "count": 3,
+      "bytes": 3717476,
+      "examples": [
+        "hopper_dumpling_steel_blue_a04",
+        "hopper_dumpling_steel_red_a07",
+        "hopper_dumpling_steel_red_a08"
+      ]
+    },
+    {
+      "prefix": "ibctank",
+      "count": 3,
+      "bytes": 5081280,
+      "examples": [
+        "ibcTank_a02",
+        "ibcTank_heater_a01",
+        "ibcTank_steel_stainless_a01"
+      ]
+    },
+    {
+      "prefix": "palletjack",
+      "count": 3,
+      "bytes": 5144584,
+      "examples": [
+        "palletJack_heavyDuty_a01",
+        "palletJack_lowProfile_a01",
+        "palletJack_scale_a01"
+      ]
+    },
+    {
+      "prefix": "paperbag",
+      "count": 3,
+      "bytes": 1737248,
+      "examples": [
+        "paperbag_a01",
+        "paperbag_a02",
+        "paperbag_a03"
+      ]
+    },
+    {
+      "prefix": "pipe",
+      "count": 3,
+      "bytes": 1710940,
+      "examples": [
+        "pipe_plastic_black_b06",
+        "pipe_plastic_gray_b06",
+        "pipe_plastic_gray_b08"
+      ]
+    },
+    {
+      "prefix": "pump",
+      "count": 3,
+      "bytes": 11230824,
+      "examples": [
+        "pump_infusion_a01",
+        "pump_suction_surgical_a01",
+        "pump_system_infusion_a01"
+      ]
+    },
+    {
+      "prefix": "robotic",
+      "count": 3,
+      "bytes": 18411660,
+      "examples": [
+        "robotic_system_a01",
+        "robotic_system_arm_b01",
+        "robotic_system_console_b01"
+      ]
+    },
+    {
+      "prefix": "sanitary",
+      "count": 3,
+      "bytes": 1853504,
+      "examples": [
+        "sanitary_sink_wallMounted_a01",
+        "sanitary_toilet_wallMounted_a01",
+        "sanitary_urinal_wallMounted_a01"
+      ]
+    },
+    {
+      "prefix": "steering",
+      "count": 3,
+      "bytes": 2229656,
+      "examples": [
+        "steering_rack_boot_a01",
+        "steering_tieRod_inner_a01",
+        "steering_tieRod_outer_a01"
+      ]
+    },
+    {
+      "prefix": "storagesystem",
+      "count": 3,
+      "bytes": 10277556,
+      "examples": [
+        "storageSystem_rack_heavyDuty_d01",
+        "storageSystem_rack_heavyDuty_e01",
+        "storageSystem_rack_heavyDuty_f01"
+      ]
+    },
+    {
+      "prefix": "tilttruck",
+      "count": 3,
+      "bytes": 4730736,
+      "examples": [
+        "tiltTruck_gray_a01",
+        "tiltTruck_gray_a05",
+        "tiltTruck_red_a04"
+      ]
+    },
+    {
+      "prefix": "trash",
+      "count": 3,
+      "bytes": 3442096,
+      "examples": [
+        "trash_a01",
+        "trash_a02",
+        "trash_a03"
+      ]
+    },
+    {
+      "prefix": "unit",
+      "count": 3,
+      "bytes": 3586644,
+      "examples": [
+        "unit_electrosurgical_a01",
+        "unit_head_bed_a01",
+        "unit_head_bed_b01"
+      ]
+    },
+    {
+      "prefix": "ventilation",
+      "count": 3,
+      "bytes": 15927288,
+      "examples": [
+        "ventilation_ceilingFan_hvls_a01",
+        "ventilation_exhaustExtractor_hoseReel_a01",
+        "ventilation_exhaustExtractor_portable_a01"
+      ]
+    },
+    {
+      "prefix": "waste",
+      "count": 3,
+      "bytes": 4068836,
+      "examples": [
+        "waste_recycling_container_a01",
+        "waste_recycling_container_b01",
+        "waste_recycling_container_c01"
+      ]
+    },
+    {
+      "prefix": "anesthesia",
+      "count": 2,
+      "bytes": 6057864,
+      "examples": [
+        "anesthesia_machine_a01",
+        "anesthesia_mask_a01"
+      ]
+    },
+    {
+      "prefix": "bed",
+      "count": 2,
+      "bytes": 11968240,
+      "examples": [
+        "bed_hospital_standard_a01",
+        "bed_hospital_standard_a02"
+      ]
+    },
+    {
+      "prefix": "drainage",
+      "count": 2,
+      "bytes": 708608,
+      "examples": [
+        "drainage_a01",
+        "drainage_pumpSystem_a01"
+      ]
+    },
+    {
+      "prefix": "drape",
+      "count": 2,
+      "bytes": 964856,
+      "examples": [
+        "drape_surgical_a01",
+        "drape_surgical_a02"
+      ]
+    },
+    {
+      "prefix": "engine",
+      "count": 2,
+      "bytes": 880104,
+      "examples": [
+        "engine_gasket_head_b01",
+        "engine_gasket_intakeManifold_a01"
+      ]
+    },
+    {
+      "prefix": "facilitysystem",
+      "count": 2,
+      "bytes": 6523788,
+      "examples": [
+        "facilitySystem_beverageStation_breakArea_a01",
+        "facilitySystem_kitchenette_module_a01"
+      ]
+    },
+    {
+      "prefix": "fireextinguisher",
+      "count": 2,
+      "bytes": 2308948,
+      "examples": [
+        "fireExtinguisher_abc_a03",
+        "fireExtinguisher_stand_a01"
+      ]
+    },
+    {
+      "prefix": "machine",
+      "count": 2,
+      "bytes": 7688556,
+      "examples": [
+        "machine_coffee_vending_a01",
+        "machine_vending_snacksDrinks_a01"
+      ]
+    },
+    {
+      "prefix": "machineguard",
+      "count": 2,
+      "bytes": 433364,
+      "examples": [
+        "machineGuard_a01",
+        "machineGuard_a02"
+      ]
+    },
+    {
+      "prefix": "measurement",
+      "count": 2,
+      "bytes": 872104,
+      "examples": [
+        "measurement_clock_alarm_a01",
+        "measurement_ruler_speedsquare_a02"
+      ]
+    },
+    {
+      "prefix": "panel",
+      "count": 2,
+      "bytes": 4381764,
+      "examples": [
+        "panel_control_surgery_room_a01",
+        "panel_control_surgery_room_b01"
+      ]
+    },
+    {
+      "prefix": "power",
+      "count": 2,
+      "bytes": 914016,
+      "examples": [
+        "power_battery_9v_a01",
+        "power_battery_9v_case_a01"
+      ]
+    },
+    {
+      "prefix": "prop",
+      "count": 2,
+      "bytes": 124176,
+      "examples": [
+        "prop_cleaning_barSoap_b01",
+        "prop_cleaning_barSoap_c01"
+      ]
+    },
+    {
+      "prefix": "purifier",
+      "count": 2,
+      "bytes": 6662300,
+      "examples": [
+        "purifier_clothes_a01",
+        "purifier_clothes_a02"
+      ]
+    },
+    {
+      "prefix": "rail",
+      "count": 2,
+      "bytes": 1043800,
+      "examples": [
+        "rail_corner_a01",
+        "rail_guard_a09"
+      ]
+    },
+    {
+      "prefix": "scaffold",
+      "count": 2,
+      "bytes": 4686956,
+      "examples": [
+        "scaffold_rolling_steel_a01",
+        "scaffold_rolling_steel_a03"
+      ]
+    },
+    {
+      "prefix": "tools",
+      "count": 2,
+      "bytes": 986564,
+      "examples": [
+        "tools_fireExtinguisher_CO2_a01",
+        "tools_fireExtinguisher_powder_a01"
+      ]
+    },
+    {
+      "prefix": "tray",
+      "count": 2,
+      "bytes": 1767200,
+      "examples": [
+        "tray_sterilization_instrument_c02",
+        "tray_sterilization_instrument_c03"
+      ]
+    },
+    {
+      "prefix": "ultrasound",
+      "count": 2,
+      "bytes": 8095276,
+      "examples": [
+        "ultrasound_a01",
+        "ultrasound_b01"
+      ]
+    },
+    {
+      "prefix": "washbasin",
+      "count": 2,
+      "bytes": 456536,
+      "examples": [
+        "washBasin_a01",
+        "washBasin_long_a01"
+      ]
+    },
+    {
+      "prefix": "accessory",
+      "count": 1,
+      "bytes": 440540,
+      "examples": [
+        "accessory_eyeglasses_a01"
+      ]
+    },
+    {
+      "prefix": "arm",
+      "count": 1,
+      "bytes": 2681032,
+      "examples": [
+        "arm_articulated_support_a01"
+      ]
+    },
+    {
+      "prefix": "bedding",
+      "count": 1,
+      "bytes": 2613876,
+      "examples": [
+        "bedding_a01"
+      ]
+    },
+    {
+      "prefix": "book",
+      "count": 1,
+      "bytes": 819860,
+      "examples": [
+        "book_open_a01"
+      ]
+    },
+    {
+      "prefix": "cannulae",
+      "count": 1,
+      "bytes": 706676,
+      "examples": [
+        "cannulae_nasal_a01"
+      ]
+    },
+    {
+      "prefix": "carframe",
+      "count": 1,
+      "bytes": 17576312,
+      "examples": [
+        "carFrame_car_frame_assembled_a01"
+      ]
+    },
+    {
+      "prefix": "catheter",
+      "count": 1,
+      "bytes": 729784,
+      "examples": [
+        "catheter_system_a01"
+      ]
+    },
+    {
+      "prefix": "clogs",
+      "count": 1,
+      "bytes": 3125988,
+      "examples": [
+        "clogs_hospital_a01"
+      ]
+    },
+    {
+      "prefix": "ct",
+      "count": 1,
+      "bytes": 1835076,
+      "examples": [
+        "CT_injection_system_a01"
+      ]
+    },
+    {
+      "prefix": "defibrillator",
+      "count": 1,
+      "bytes": 1066948,
+      "examples": [
+        "defibrillator_a01"
+      ]
+    },
+    {
+      "prefix": "desk",
+      "count": 1,
+      "bytes": 1676128,
+      "examples": [
+        "desk_a01"
+      ]
+    },
+    {
+      "prefix": "dispenser",
+      "count": 1,
+      "bytes": 526920,
+      "examples": [
+        "dispenser_a01"
+      ]
+    },
+    {
+      "prefix": "extractor",
+      "count": 1,
+      "bytes": 118708,
+      "examples": [
+        "extractor_ceiling_a01"
+      ]
+    },
+    {
+      "prefix": "facemask",
+      "count": 1,
+      "bytes": 310856,
+      "examples": [
+        "facemask_medical_a01"
+      ]
+    },
+    {
+      "prefix": "facilityequipment",
+      "count": 1,
+      "bytes": 969136,
+      "examples": [
+        "facilityEquipment_beverageFridge_display_a01"
+      ]
+    },
+    {
+      "prefix": "facilityfurniture",
+      "count": 1,
+      "bytes": 10841148,
+      "examples": [
+        "facilityFurniture_lockerUnit_multiDoor_a01"
+      ]
+    },
+    {
+      "prefix": "fauset",
+      "count": 1,
+      "bytes": 879936,
+      "examples": [
+        "fauset_bathroom_a01"
+      ]
+    },
+    {
+      "prefix": "grid",
+      "count": 1,
+      "bytes": 70936,
+      "examples": [
+        "grid_ceiling_a01"
+      ]
+    },
+    {
+      "prefix": "headlight",
+      "count": 1,
+      "bytes": 3639464,
+      "examples": [
+        "headlight_surgical_a01"
+      ]
+    },
+    {
+      "prefix": "hemodialysis",
+      "count": 1,
+      "bytes": 11000428,
+      "examples": [
+        "hemodialysis_machine_a01"
+      ]
+    },
+    {
+      "prefix": "humidifier",
+      "count": 1,
+      "bytes": 831136,
+      "examples": [
+        "humidifier_a01"
+      ]
+    },
+    {
+      "prefix": "laser",
+      "count": 1,
+      "bytes": 3245304,
+      "examples": [
+        "laser_system_a01"
+      ]
+    },
+    {
+      "prefix": "lung",
+      "count": 1,
+      "bytes": 2617776,
+      "examples": [
+        "lung_ventilation_artificial_a01"
+      ]
+    },
+    {
+      "prefix": "magazines",
+      "count": 1,
+      "bytes": 1153816,
+      "examples": [
+        "magazines_stack_a01"
+      ]
+    },
+    {
+      "prefix": "mask",
+      "count": 1,
+      "bytes": 1391840,
+      "examples": [
+        "mask_nebulization_a01"
+      ]
+    },
+    {
+      "prefix": "medical",
+      "count": 1,
+      "bytes": 813316,
+      "examples": [
+        "medical_sample_bag_a01"
+      ]
+    },
+    {
+      "prefix": "mirror",
+      "count": 1,
+      "bytes": 594748,
+      "examples": [
+        "mirror_bathroom_a01"
+      ]
+    },
+    {
+      "prefix": "oximeter",
+      "count": 1,
+      "bytes": 728372,
+      "examples": [
+        "oximeter_pulse_a01"
+      ]
+    },
+    {
+      "prefix": "pad",
+      "count": 1,
+      "bytes": 1105788,
+      "examples": [
+        "pad_vital_a01"
+      ]
+    },
+    {
+      "prefix": "pendant",
+      "count": 1,
+      "bytes": 3450244,
+      "examples": [
+        "pendant_medical_a01"
+      ]
+    },
+    {
+      "prefix": "phone",
+      "count": 1,
+      "bytes": 488064,
+      "examples": [
+        "phone_reception_b01"
+      ]
+    },
+    {
+      "prefix": "ramp",
+      "count": 1,
+      "bytes": 116712,
+      "examples": [
+        "ramp_long_a01"
+      ]
+    },
+    {
+      "prefix": "robot",
+      "count": 1,
+      "bytes": 6927936,
+      "examples": [
+        "robot_surgical_c01"
+      ]
+    },
+    {
+      "prefix": "robotics",
+      "count": 1,
+      "bytes": 4616852,
+      "examples": [
+        "robotics_small_bot_a01"
+      ]
+    },
+    {
+      "prefix": "safetyboard",
+      "count": 1,
+      "bytes": 353184,
+      "examples": [
+        "safetyBoard_hseInformation_a01"
+      ]
+    },
+    {
+      "prefix": "screw",
+      "count": 1,
+      "bytes": 338552,
+      "examples": [
+        "screw_high_res"
+      ]
+    },
+    {
+      "prefix": "security",
+      "count": 1,
+      "bytes": 8032436,
+      "examples": [
+        "security_terminal_a01"
+      ]
+    },
+    {
+      "prefix": "set",
+      "count": 1,
+      "bytes": 41733732,
+      "examples": [
+        "set_office_main_a01"
+      ]
+    },
+    {
+      "prefix": "shelve",
+      "count": 1,
+      "bytes": 1968444,
+      "examples": [
+        "shelve_steel_heavyDuty_a06"
+      ]
+    },
+    {
+      "prefix": "sink",
+      "count": 1,
+      "bytes": 264156,
+      "examples": [
+        "sink_surgical_a01"
+      ]
+    },
+    {
+      "prefix": "stapler",
+      "count": 1,
+      "bytes": 655952,
+      "examples": [
+        "stapler_surgical_a01"
+      ]
+    },
+    {
+      "prefix": "stethoscope",
+      "count": 1,
+      "bytes": 636312,
+      "examples": [
+        "stethoscope_electronic_a01"
+      ]
+    },
+    {
+      "prefix": "stool",
+      "count": 1,
+      "bytes": 1239180,
+      "examples": [
+        "stool_mobile_padded_vinyl_a01"
+      ]
+    },
+    {
+      "prefix": "supply",
+      "count": 1,
+      "bytes": 1909128,
+      "examples": [
+        "supply_beam_system_a01"
+      ]
+    },
+    {
+      "prefix": "thermometer",
+      "count": 1,
+      "bytes": 429540,
+      "examples": [
+        "thermometer_fever_a01"
+      ]
+    },
+    {
+      "prefix": "toilet",
+      "count": 1,
+      "bytes": 1153816,
+      "examples": [
+        "toilet_a01"
+      ]
+    },
+    {
+      "prefix": "tube",
+      "count": 1,
+      "bytes": 228400,
+      "examples": [
+        "tube_a02"
+      ]
+    },
+    {
+      "prefix": "tv",
+      "count": 1,
+      "bytes": 1059980,
+      "examples": [
+        "TV_a01"
+      ]
+    },
+    {
+      "prefix": "video",
+      "count": 1,
+      "bytes": 6754148,
+      "examples": [
+        "video_system_a01"
+      ]
+    },
+    {
+      "prefix": "warmer",
+      "count": 1,
+      "bytes": 355488,
+      "examples": [
+        "warmer_infusion_a01"
+      ]
+    },
+    {
+      "prefix": "water",
+      "count": 1,
+      "bytes": 1058344,
+      "examples": [
+        "water_cooler_a01"
+      ]
+    },
+    {
+      "prefix": "wheelchair",
+      "count": 1,
+      "bytes": 7063392,
+      "examples": [
+        "wheelChair_c01"
+      ]
+    },
+    {
+      "prefix": "workshopsystem",
+      "count": 1,
+      "bytes": 1443684,
+      "examples": [
+        "workshopSystem_scheduleBoard_service_a01"
+      ]
+    },
+    {
+      "prefix": "workstation",
+      "count": 1,
+      "bytes": 22073080,
+      "examples": [
+        "workstation_factory_a01"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "fasteners",
+      "title": "Fasteners (bolts, nuts, washers, screws, clips, brackets, connectors, rivets, studs, clamps)",
+      "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part",
+      "candidate_count": 27,
+      "candidates": [
+        {
+          "id": "equipment_parts_washer_rotary_a01",
+          "prefix": "equipment",
+          "bytes": 3233248,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/equipment_parts_washer_rotary_a01.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#equipment_parts_washer_rotary_a01",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "tool_clamp_c01",
+          "prefix": "tool",
+          "bytes": 2205036,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/tool_clamp_c01.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#tool_clamp_c01",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "equipment_parts_washer_cabinet_b01",
+          "prefix": "equipment",
+          "bytes": 1936320,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/equipment_parts_washer_cabinet_b01.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#equipment_parts_washer_cabinet_b01",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "equipment_parts_washer_manual_c01",
+          "prefix": "equipment",
+          "bytes": 1401228,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/equipment_parts_washer_manual_c01.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#equipment_parts_washer_manual_c01",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "hardware_bracket_smallCorner_a01",
+          "prefix": "hardware",
+          "bytes": 814520,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/hardware_bracket_smallCorner_a01.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#hardware_bracket_smallCorner_a01",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "testingTool_multimeter_clamp_b01",
+          "prefix": "testingtool",
+          "bytes": 682736,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/testingTool_multimeter_clamp_b01.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#testingTool_multimeter_clamp_b01",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "hardware_screw_99_physics_a01",
+          "prefix": "hardware",
+          "bytes": 388500,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/hardware_screw_99_physics_a01.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#hardware_screw_99_physics_a01",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "factory_bolt_m04_tight",
+          "prefix": "factory",
+          "bytes": 360068,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_bolt_m04_tight.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#factory_bolt_m04_tight",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "factory_bolt_m04_loose",
+          "prefix": "factory",
+          "bytes": 355148,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_bolt_m04_loose.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#factory_bolt_m04_loose",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "screw_high_res",
+          "prefix": "screw",
+          "bytes": 338552,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/screw_high_res.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#screw_high_res",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "factory_bolt_m20_tight",
+          "prefix": "factory",
+          "bytes": 317500,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_bolt_m20_tight.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#factory_bolt_m20_tight",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "instrument_bone_clamp_b01",
+          "prefix": "instrument",
+          "bytes": 315132,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/instrument_bone_clamp_b01.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#instrument_bone_clamp_b01",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "instrument_clamp_a01",
+          "prefix": "instrument",
+          "bytes": 274884,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/instrument_clamp_a01.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#instrument_clamp_a01",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "factory_bolt_m8_tight",
+          "prefix": "factory",
+          "bytes": 186556,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_bolt_m8_tight.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#factory_bolt_m8_tight",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "factory_bolt_m8_loose",
+          "prefix": "factory",
+          "bytes": 183196,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_bolt_m8_loose.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#factory_bolt_m8_loose",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "factory_nut_m20_tight",
+          "prefix": "factory",
+          "bytes": 141692,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m20_tight.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#factory_nut_m20_tight",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "factory_nut_m20_loose",
+          "prefix": "factory",
+          "bytes": 134240,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m20_loose.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#factory_nut_m20_loose",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "factory_nut_m8_loose",
+          "prefix": "factory",
+          "bytes": 126484,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m8_loose.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#factory_nut_m8_loose",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "factory_nut_m8_tight",
+          "prefix": "factory",
+          "bytes": 118304,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m8_tight.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#factory_nut_m8_tight",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "factory_nut_m16_loose",
+          "prefix": "factory",
+          "bytes": 115120,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m16_loose.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#factory_nut_m16_loose",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "factory_nut_m16_tight",
+          "prefix": "factory",
+          "bytes": 114404,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m16_tight.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#factory_nut_m16_tight",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "factory_nut_m12_tight",
+          "prefix": "factory",
+          "bytes": 110784,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m12_tight.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#factory_nut_m12_tight",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "factory_nut_m12_loose",
+          "prefix": "factory",
+          "bytes": 109884,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m12_loose.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#factory_nut_m12_loose",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "factory_nut_m4_tight",
+          "prefix": "factory",
+          "bytes": 106604,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m4_tight.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#factory_nut_m4_tight",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "factory_nut_m4_loose",
+          "prefix": "factory",
+          "bytes": 106540,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m4_loose.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#factory_nut_m4_loose",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "engineComponent_timing_chain_clip_a01",
+          "prefix": "enginecomponent",
+          "bytes": 65288,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/engineComponent_timing_chain_clip_a01.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#engineComponent_timing_chain_clip_a01",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        },
+        {
+          "id": "hardware_bracket_largeCorner_a01",
+          "prefix": "hardware",
+          "bytes": 45696,
+          "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/hardware_bracket_largeCorner_a01.glb",
+          "source_url": "https://2dto3d.app/free-3d-models/car-parts#hardware_bracket_largeCorner_a01",
+          "dataset_licence": "CC-BY-4.0",
+          "dataset_licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "file_licence_verified": false,
+          "sha256": null,
+          "geometry_validated": false,
+          "downloaded": false,
+          "prefix_in_acquisition_plan": false,
+          "rule": "token in FASTENER_TOKENS unless the name is a windshield-washer system part"
+        }
+      ],
+      "note": "Candidates are file names from the dataset listing only: none was downloaded, its per-file licence, SHA-256 and geometry are not verified."
+    },
+    {
+      "id": "ac_compressor",
+      "title": "AC compressor",
+      "rule": "name has a 'compressor' token and an air/ac/condition token",
+      "candidate_count": 0,
+      "candidates": [],
+      "note": "Candidates are file names from the dataset listing only: none was downloaded, its per-file licence, SHA-256 and geometry are not verified."
+    },
+    {
+      "id": "condenser",
+      "title": "Condenser",
+      "rule": "name has a 'condenser' token",
+      "candidate_count": 0,
+      "candidates": [],
+      "note": "Candidates are file names from the dataset listing only: none was downloaded, its per-file licence, SHA-256 and geometry are not verified."
+    },
+    {
+      "id": "evaporator",
+      "title": "Evaporator",
+      "rule": "name has an 'evaporator' token",
+      "candidate_count": 0,
+      "candidates": [],
+      "note": "Candidates are file names from the dataset listing only: none was downloaded, its per-file licence, SHA-256 and geometry are not verified."
+    },
+    {
+      "id": "blower_motor",
+      "title": "Blower motor",
+      "rule": "name has a 'blower' token",
+      "candidate_count": 0,
+      "candidates": [],
+      "note": "Candidates are file names from the dataset listing only: none was downloaded, its per-file licence, SHA-256 and geometry are not verified."
+    },
+    {
+      "id": "expansion_valve",
+      "title": "Expansion valve",
+      "rule": "name has both 'expansion' and 'valve' tokens",
+      "candidate_count": 0,
+      "candidates": [],
+      "note": "Candidates are file names from the dataset listing only: none was downloaded, its per-file licence, SHA-256 and geometry are not verified."
+    },
+    {
+      "id": "wiring_harness",
+      "title": "Wiring harness",
+      "rule": "name has a 'harness' token, or 'wiring'/'wire' with 'harness'",
+      "candidate_count": 0,
+      "candidates": [],
+      "note": "Candidates are file names from the dataset listing only: none was downloaded, its per-file licence, SHA-256 and geometry are not verified."
+    },
+    {
+      "id": "ev_inverter",
+      "title": "EV inverter",
+      "rule": "name has an 'inverter' token",
+      "candidate_count": 0,
+      "candidates": [],
+      "note": "Candidates are file names from the dataset listing only: none was downloaded, its per-file licence, SHA-256 and geometry are not verified."
+    },
+    {
+      "id": "cvt_transmission",
+      "title": "CVT transmission",
+      "rule": "name has a 'cvt' token, or 'continuously' with 'variable'",
+      "candidate_count": 0,
+      "candidates": [],
+      "note": "Candidates are file names from the dataset listing only: none was downloaded, its per-file licence, SHA-256 and geometry are not verified."
+    },
+    {
+      "id": "torque_converter",
+      "title": "Torque converter",
+      "rule": "name has both 'torque' and 'converter' tokens",
+      "candidate_count": 0,
+      "candidates": [],
+      "note": "Candidates are file names from the dataset listing only: none was downloaded, its per-file licence, SHA-256 and geometry are not verified."
+    }
+  ]
+}

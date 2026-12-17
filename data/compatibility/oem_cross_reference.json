@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
+  "source_drop": "07_TOOLS_AND_CONVERSION/Intelligence/oem_cross_reference.json",
+  "note": "OEM part numbers, alternative and superseded numbers, vehicle application and evidence for assets whose compatibility is state A or B. An entry is accepted only with an https evidence URL, an evidence date and a source; every other entry is listed under rejected_entries and changes nothing. The drop is empty in Phase 5 because no public OEM parts catalogue was searched or licensed.",
+  "states": {
+    "A": "Verified OEM compatibility - manufacturer or OEM source names the part number and fitment",
+    "B": "Source-supported compatibility - the source documents fitment (catalogue listing, year range) but not an OEM part number",
+    "C": "Generic / unknown compatibility - no fitment evidence; visual or generic part only"
+  },
+  "counts": {
+    "A": 0,
+    "B": 0,
+    "entries_in_drop": 0
+  },
+  "accepted_entries": [],
+  "rejected_entries": [],
+  "catalogue_sources": [
+    {
+      "id": "oem_parts_portals",
+      "name": "OEM and licensed parts catalogues (manufacturer parts portals such as Peugeot, Renault, Toyota, Hyundai/Kia parts catalogues; regional parts catalogues)",
+      "url": null,
+      "status": "not_searched",
+      "notes": "Requires an account or license agreement on every portal; no terms were reviewed in this phase and no part number was copied."
+    },
+    {
+      "id": "public_parts_catalogues",
+      "name": "Public parts-catalogue sites (parts cross-reference databases)",
+      "url": null,
+      "status": "not_searched",
+      "notes": "Public interfaces exist, but redistribution/terms and data quality were not verified in this phase; a source only becomes a source once its terms are recorded."
+    },
+    {
+      "id": "service_documents",
+      "name": "Service and workshop documents",
+      "url": null,
+      "status": "not_searched",
+      "notes": "Not distributed with any stored asset; no fitment document is in the repository."
+    }
+  ],
+  "rejected_entry_rules": [
+    "An entry without evidence_url or evidence_date is rejected.",
+    "A state A entry without both oem_part_number and an OEM fitment source is rejected.",
+    "A state B entry without a fitment_statement naming the vehicle is rejected.",
+    "An entry whose asset_id is not a stored asset is rejected.",
+    "Visual similarity, part names and bounding-box sizes are never accepted as evidence."
+  ]
+}
