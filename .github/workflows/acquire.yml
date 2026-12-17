@@ -51,8 +51,18 @@ jobs:
             --asset-id G3D-KHRONOS-CARCONCEPT-001 \
             --out 06_METADATA/Exploded_Views/CarConcept_exploded_assembly.json
 
+      - name: Scan the SimReady directory for the missing component groups
+        continue-on-error: true
+        run: python 07_TOOLS_AND_CONVERSION/Intelligence/missing_parts_scan.py
+
       - name: Rebuild the Phase 4 intelligence database and reports
         run: python 07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py
+
+      - name: Rebuild the Phase 5 hierarchy, Iranian catalog and assemblies
+        run: python 07_TOOLS_AND_CONVERSION/Intelligence/build_phase5.py
+
+      - name: Validate the intelligence data
+        run: python 07_TOOLS_AND_CONVERSION/Intelligence/validate_intelligence.py
 
       - name: Commit and push acquired assets
         run: |

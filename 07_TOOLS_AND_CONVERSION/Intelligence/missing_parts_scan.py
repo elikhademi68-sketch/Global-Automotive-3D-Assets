@@ -118,14 +118,18 @@ def matches(target_id: str, low: str, ordered: list[str]) -> bool:
 
 def main() -> int:
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
-    source = next((s for s in plan.get("sources", []) if s.get("id") == "nvidia-simready-car-parts"), None)
+    hf_sources = [s for s in plan.get("sources", []) if s.get("kind") == "hf_dataset" and "simready-glb" in str(s.get("dataset") or "")]
+    source = next((s for s in hf_sources if s.get("id") == "nvidia-simready-car-parts"), None)
     if not source:
         print("FATAL: nvidia-simready-car-parts missing from the acquisition plan", file=sys.stderr)
         return 1
     # The plan's prefix_map keys carry the trailing underscore ("airSystem_");
-    # file stems are split on "_", so both sides use the bare prefix.
-    prefix_map = {str(k).lower().rstrip("_") for k in (source.get("prefix_map") or {})}
-    exclude = {str(k).lower().rstrip("_") for k in (source.get("exclude_prefixes") or [])}
+    # file stems are split on "_", so both sides use the bare prefix. Every
+    # enabled SimReady source in the plan contributes its prefixes and its
+    # per-file id_map keys, so a file mapped by any of them counts as mapped.
+    prefix_map = {str(k).lower().rstrip("_") for s in hf_sources for k in (s.get("prefix_map") or {})}
+    mapped_ids = {str(k).lower() for s in hf_sources for k in (s.get("id_map") or {})}
+    exclude = {str(k).lower().rstrip("_") for s in hf_sources for k in (s.get("exclude_prefixes") or [])}
     dataset_licence = source.get("license_type") or "CC-BY-4.0"
 
     entries: list[dict[str, Any]] = []
@@ -153,7 +157,7 @@ def main() -> int:
         ordered = ordered_tokens(stem)
         tokens = set(ordered)
         low = stem.lower()
-        is_mapped = prefix in prefix_map
+        is_mapped = prefix in prefix_map or stem.lower() in mapped_ids
         is_excluded = prefix in exclude
         if is_mapped:
             mapped_count += 1
@@ -179,7 +183,7 @@ def main() -> int:
                     "sha256": None,
                     "geometry_validated": False,
                     "downloaded": False,
-                    "prefix_in_acquisition_plan": prefix in prefix_map,
+                    "prefix_in_acquisition_plan": prefix in prefix_map or stem.lower() in mapped_ids,
                     "rule": rule,
                 })
     unclassified_total = sum(b["count"] for b in unclassified.values())
