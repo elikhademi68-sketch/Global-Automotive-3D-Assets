@@ -346,16 +346,17 @@ function highlightMesh(mesh) {
 }
 
 function applyExplode(factor) {
-  let matched = 0;
+  let moved = 0;
   for (const [obj, base] of explodeBases) {
     const offset = obj.userData.explodedOffset;
     if (!offset) continue;
     obj.position.set(base.x + offset[0] * factor, base.y + offset[1] * factor, base.z + offset[2] * factor);
-    matched += 1;
+    moved += 1;
   }
   state.exploded.factor = +factor.toFixed(3);
-  state.exploded.matched = matched;
-  return matched;
+  state.exploded.meshesMoved = moved;
+  state.exploded.matched = componentMeshes.size;
+  return moved;
 }
 $('explode').addEventListener('input', () => applyExplode(Number($('explode').value)));
 
@@ -1034,6 +1035,7 @@ function resetTransforms() {
   $('explode').value = '0';
   state.exploded.factor = 0;
   state.exploded.matched = 0;
+  state.exploded.meshesMoved = 0;
   state.hiddenMeshes = 0;
   state.isolated = null;
   state.transformResets = (state.transformResets || 0) + 1;
@@ -1185,7 +1187,7 @@ function renderComponentTree(hierarchy) {
   $('assemblyInfo').textContent = [
     `assembly ${record.assembly_id}`,
     `basis ${(record.exploded_layout || {}).basis || 'null'} · offset factor ${(record.exploded_layout || {}).offset_factor}`,
-    `matched meshes ${state.exploded.matched} of ${components.length} nodes (${state.exploded.matchMethod || 'no match method'})`,
+    `matched components ${componentMeshes.size} of ${components.length} nodes (${state.exploded.matchMethod || 'no match method'}) · meshes moved ${state.exploded.meshesMoved || 0}`,
     'A parent edge is a glTF scene-graph edge; mechanical_relationship_claimed is false unless a source states it.'
   ].join('\n');
 }
