@@ -467,7 +467,7 @@ function fillVehicleSelect() {
   for (const v of pool) {
     const opt = document.createElement('option');
     opt.value = v.vehicle_id;
-    opt.textContent = `${v.manufacturer_name} ${v.model}${v.model_year ? ' (' + v.model_year + ')' : ''}`;
+    opt.textContent = `${v.manufacturer_name} ${v.model}${v.model_year ? ' · ' + v.model_year : ''}`;
     vehSel.appendChild(opt);
   }
   if (keepVehicle && pool.some((v) => v.vehicle_id === keepVehicle)) vehSel.value = keepVehicle;
