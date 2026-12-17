@@ -8,11 +8,11 @@ are counted under `unclassified`.
 | Category | Assets | Subcategories | With assets | Empty |
 | --- | --- | --- | --- | --- |
 | Braking_Components | 38 | 8 | 7 | 1 |
-| Chassis_Components | 20 | 4 | 4 | 0 |
+| Chassis_Components | 21 | 4 | 4 | 0 |
 | Complete_Vehicles | 0 | 0 | 0 | 0 |
 | Cooling_System | 23 | 4 | 3 | 1 |
 | Electrical_Components | 27 | 11 | 5 | 6 |
-| Engine_Components | 137 | 20 | 18 | 2 |
+| Engine_Components | 139 | 20 | 18 | 2 |
 | Exhaust_System | 24 | 6 | 5 | 1 |
 | Exterior_Components | 96 | 7 | 6 | 1 |
 | Fasteners_And_Small_Parts | 19 | 8 | 5 | 3 |
@@ -20,7 +20,7 @@ are counted under `unclassified`.
 | HVAC_System | 8 | 8 | 2 | 6 |
 | Interior_Components | 28 | 4 | 3 | 1 |
 | Sensors_And_Electronics | 6 | 3 | 1 | 2 |
-| Steering_Components | 15 | 4 | 2 | 2 |
+| Steering_Components | 18 | 4 | 3 | 1 |
 | Suspension_Components | 44 | 8 | 7 | 1 |
 | Transmission_Components | 49 | 8 | 5 | 3 |
 | Wheels_And_Tires | 170 | 3 | 3 | 0 |
@@ -42,7 +42,7 @@ are counted under `unclassified`.
 
 | Subcategory | Id | Assets |
 | --- | --- | --- |
-| Chassis frames | frames | 2 |
+| Chassis frames | frames | 3 |
 | Roll cages | roll_cages | 6 |
 | Bodies and shells | body_shells | 6 |
 | Other chassis parts | chassis_misc | 6 |
@@ -99,7 +99,7 @@ are counted under `unclassified`.
 | Engine mounts | engine_mounts | 5 |
 | Flywheels | flywheels | 8 |
 | Valves and valve covers | valvetrains | 2 |
-| Other engine parts | engine_misc | 11 |
+| Other engine parts | engine_misc | 13 |
 | Unclassified | unclassified | 16 |
 
 ## Exhaust (`Exhaust_System`)
@@ -183,10 +183,10 @@ are counted under `unclassified`.
 
 | Subcategory | Id | Assets |
 | --- | --- | --- |
-| Steering racks | steering_racks | 0 |
+| Steering racks | steering_racks | 1 |
 | Steering wheels | steering_wheels | 7 |
 | Tie rods and steering linkage | tie_rods | 0 |
-| Unclassified | unclassified | 8 |
+| Unclassified | unclassified | 10 |
 
 ## Suspension (`Suspension_Components`)
 

@@ -11,12 +11,12 @@ reason, rather than being left out.
 | `airSystem_` | 9 | 9 | mapped by prefix |
 | `bodyPart_` | 67 | 67 | mapped by prefix |
 | `brakeSystem_` | 12 | 12 | mapped by prefix |
-| `carFrame_` | 1 | 0 | mapped by prefix |
+| `carFrame_` | 1 | 1 | mapped by prefix |
 | `consumable_` | 77 | 31 | named files only |
 | `coolingSystem_` | 14 | 13 | mapped by prefix |
 | `drivetrain_` | 15 | 15 | mapped by prefix |
 | `electricalSystem_` | 12 | 12 | mapped by prefix |
-| `engineAssembly_` | 4 | 2 | mapped by prefix |
+| `engineAssembly_` | 4 | 4 | mapped by prefix |
 | `engineComponent_` | 52 | 52 | mapped by prefix |
 | `engine_gasket_` | 2 | 0 | mapped by prefix |
 | `exhaustSystem_` | 10 | 10 | mapped by prefix |
@@ -27,7 +27,7 @@ reason, rather than being left out.
 | `interiorPart_` | 16 | 16 | mapped by prefix |
 | `screw_` | 1 | 1 | mapped by prefix |
 | `steeringSystem_` | 12 | 12 | mapped by prefix |
-| `steering_` | 3 | 0 | mapped by prefix |
+| `steering_` | 3 | 3 | mapped by prefix |
 | `suspension_` | 22 | 22 | mapped by prefix |
 | `transmissionSystem_` | 0 | 0 | mapped by prefix |
 | `wheelAssembly_` | 9 | 9 | mapped by prefix |
@@ -38,9 +38,20 @@ assets than the most recent run downloaded.
 
 ## Assets acquired in this phase
 
-No asset was acquired in this phase: the latest acquisition run recorded 0 validated assets,
-so there is nothing to list. The plan, the ingestion path and the validation are in place; the
-run itself found no new file to take.
+### `carframe` (1)
+
+- `G3D-SIMREADY-CARFRAME-CAR-FRAME-ASSEMBLED-A01`
+
+### `engineassembly` (2)
+
+- `G3D-SIMREADY-ENGINEASSEMBLY-V12-ENGINE-A01`
+- `G3D-SIMREADY-ENGINEASSEMBLY-V6-ENGINE-A01`
+
+### `steering` (3)
+
+- `G3D-SIMREADY-STEERING-RACK-BOOT-A01`
+- `G3D-SIMREADY-STEERING-TIEROD-INNER-A01`
+- `G3D-SIMREADY-STEERING-TIEROD-OUTER-A01`
 
 ## What these assets are, and what they are not
 

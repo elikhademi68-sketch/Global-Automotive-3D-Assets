@@ -3,13 +3,15 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
   "category": "Steering_Components",
   "title": "Steering",
-  "asset_count": 15,
+  "asset_count": 18,
   "subcategories": [
     {
       "id": "steering_racks",
       "title": "Steering racks",
-      "asset_count": 0,
-      "asset_ids": []
+      "asset_count": 1,
+      "asset_ids": [
+        "G3D-SIMREADY-STEERING-RACK-BOOT-A01"
+      ]
     },
     {
       "id": "steering_wheels",
@@ -34,8 +36,10 @@
     {
       "id": "unclassified",
       "title": "Unclassified (name matched no subcategory keyword)",
-      "asset_count": 8,
+      "asset_count": 10,
       "asset_ids": [
+        "G3D-SIMREADY-STEERING-TIEROD-INNER-A01",
+        "G3D-SIMREADY-STEERING-TIEROD-OUTER-A01",
         "G3D-SIMREADY-STEERINGSYSTEM-POWER-STEERING-PUMP-A01",
         "G3D-SIMREADY-STEERINGSYSTEM-POWER-STEERING-PUMP-B01",
         "G3D-SIMREADY-STEERINGSYSTEM-POWER-STEERING-PUMP-C01",
@@ -199,6 +203,213 @@
         "scale_confidence": "normalised",
         "geometry_quality": "19972 triangles, 15129 vertices, 1 meshes, 1 nodes",
         "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-STEERING-RACK-BOOT-A01",
+      "name": "Rack Boot (variant a01)",
+      "category": "Steering_Components",
+      "subcategory": "steering_racks",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Rack_Boot_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Rack_Boot_Variant_A01_SimReady/steering_rack_boot_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/steering_rack_boot_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "steering_rack_boot_a01.glb",
+      "sha256": "62feddb299b893b72926d4cb55b54b2d021442df6773190b8852669477decfb9",
+      "file_size_bytes": 459940,
+      "polygon_count": 57364,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Rack_Boot_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -8337.0,
+            -32767.0,
+            -8333.0
+          ],
+          "max": [
+            8337.0,
+            32767.0,
+            8333.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -8337.0,
+            -32767.0,
+            -8333.0
+          ],
+          "max": [
+            8337.0,
+            32767.0,
+            8333.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "57364 triangles, 31467 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-STEERING-TIEROD-INNER-A01",
+      "name": "TieRod Inner (variant a01)",
+      "category": "Steering_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/TieRod_Inner_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/TieRod_Inner_Variant_A01_SimReady/steering_tierod_inner_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/steering_tieRod_inner_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "steering_tieRod_inner_a01.glb",
+      "sha256": "d82879b02652729039a8e507783c6c597844fee6ad27bd6e45ceba2a9c0bd40c",
+      "file_size_bytes": 581296,
+      "polygon_count": 39724,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/TieRod_Inner_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -3820.0,
+            -32767.0,
+            -3796.0
+          ],
+          "max": [
+            3820.0,
+            32767.0,
+            3796.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -3820.0,
+            -32767.0,
+            -3796.0
+          ],
+          "max": [
+            3820.0,
+            32767.0,
+            3796.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "39724 triangles, 24169 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "10 textures, 10 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-STEERING-TIEROD-OUTER-A01",
+      "name": "TieRod Outer (variant a01)",
+      "category": "Steering_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/TieRod_Outer_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/TieRod_Outer_Variant_A01_SimReady/steering_tierod_outer_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/steering_tieRod_outer_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "steering_tieRod_outer_a01.glb",
+      "sha256": "0d95a2fa0559b439ee50a35909f948a3c8fa3a9d5363f4dd52a44554c53bc787",
+      "file_size_bytes": 1188420,
+      "polygon_count": 79126,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/TieRod_Outer_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -21102.0,
+            -11553.0
+          ],
+          "max": [
+            32767.0,
+            21102.0,
+            11553.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -21102.0,
+            -11553.0
+          ],
+          "max": [
+            32767.0,
+            21102.0,
+            11553.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "79126 triangles, 45822 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "19 textures, 19 images, embedded=True, webp=True",
         "validation_status": "valid"
       }
     },

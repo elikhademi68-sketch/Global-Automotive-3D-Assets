@@ -69,12 +69,12 @@ is never mapped.
 | `airSystem_` | 9 | 9 | mapped by prefix |
 | `bodyPart_` | 67 | 67 | mapped by prefix |
 | `brakeSystem_` | 12 | 12 | mapped by prefix |
-| `carFrame_` | 1 | 0 | mapped by prefix |
+| `carFrame_` | 1 | 1 | mapped by prefix |
 | `consumable_` | 77 | 31 | named files only |
 | `coolingSystem_` | 14 | 13 | mapped by prefix |
 | `drivetrain_` | 15 | 15 | mapped by prefix |
 | `electricalSystem_` | 12 | 12 | mapped by prefix |
-| `engineAssembly_` | 4 | 2 | mapped by prefix |
+| `engineAssembly_` | 4 | 4 | mapped by prefix |
 | `engineComponent_` | 52 | 52 | mapped by prefix |
 | `engine_gasket_` | 2 | 0 | mapped by prefix |
 | `exhaustSystem_` | 10 | 10 | mapped by prefix |
@@ -85,7 +85,7 @@ is never mapped.
 | `interiorPart_` | 16 | 16 | mapped by prefix |
 | `screw_` | 1 | 1 | mapped by prefix |
 | `steeringSystem_` | 12 | 12 | mapped by prefix |
-| `steering_` | 3 | 0 | mapped by prefix |
+| `steering_` | 3 | 3 | mapped by prefix |
 | `suspension_` | 22 | 22 | mapped by prefix |
 | `transmissionSystem_` | 0 | 0 | mapped by prefix |
 | `wheelAssembly_` | 9 | 9 | mapped by prefix |

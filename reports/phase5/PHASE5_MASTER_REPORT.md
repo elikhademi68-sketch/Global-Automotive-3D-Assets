@@ -9,16 +9,16 @@ written as `unavailable` rather than estimated.
 
 | Measure | Value |
 | --- | --- |
-| Stored 3D assets | 1428 |
+| Stored 3D assets | 1434 |
 | Complete vehicles | 709 |
-| Individual components | 719 |
-| Downloaded into the tree | 816 |
+| Individual components | 725 |
+| Downloaded into the tree | 822 |
 | Stored as GitHub Release assets | 612 |
-| Total size of stored files | 620,822,620 bytes |
-| Total triangles | 71,570,660 |
-| Commercial use permitted | 1428 |
-| Licence mix | CC-BY-4.0: 336, CC0-1.0: 1092 |
-| Accuracy classes | B: 322, C: 15, D: 1091 |
+| Total size of stored files | 678,472,196 bytes |
+| Total triangles | 79,695,874 |
+| Commercial use permitted | 1434 |
+| Licence mix | CC-BY-4.0: 342, CC0-1.0: 1092 |
+| Accuracy classes | B: 328, C: 15, D: 1091 |
 | Categories populated | 17 |
 | Vehicle records | 13 |
 | Iranian-market vehicle records | 21 |
@@ -31,20 +31,20 @@ validated asset, and no stage is counted twice.
 
 | Stage | Count | Source of the number |
 | --- | --- | --- |
-| Assets in the library now | 1428 | `ASSET_INDEX.json` |
+| Assets in the library now | 1434 | `ASSET_INDEX.json` |
 | Assets in the library before the acquisition runs that record asset ids | 1428 | now minus the ids those runs recorded |
-| Assets those runs validated and added | 0 | `validated_asset_ids` in `acquisition_report.json` |
+| Assets those runs validated and added | 6 | `validated_asset_ids` in `acquisition_report.json` |
 | NVIDIA automotive file names discovered | 375 | the SimReady `glb/` tree listing, automotive prefixes |
 | Of those, under a prefix the plan maps | 298 | `acquisition_plan.json` `prefix_map` |
 | Individually named files the plan maps | 31 | `acquisition_plan.json` `id_map` |
-| Downloaded in the latest run | 63 | run `2026-12-17T20:52:46Z` |
-| Converted in the latest run | 0 | run `2026-12-17T20:52:46Z` |
-| Validated GLB in the latest run | 63 | run `2026-12-17T20:52:46Z` |
-| Rejected in the latest run | 3 | run `2026-12-17T20:52:46Z` |
-| Duplicates skipped by SHA-256 | 0 | run `2026-12-17T20:52:46Z` |
-| Download failures | 0 | run `2026-12-17T20:52:46Z` |
-| Already present, not re-downloaded | 1404 | run `2026-12-17T20:52:46Z` |
-| Unmapped files passed over | 10032 | run `2026-12-17T20:52:46Z` |
+| Downloaded in the latest run | 6 | run `2026-12-17T21:23:54Z` |
+| Converted in the latest run | 0 | run `2026-12-17T21:23:54Z` |
+| Validated GLB in the latest run | 6 | run `2026-12-17T21:23:54Z` |
+| Rejected in the latest run | 0 | run `2026-12-17T21:23:54Z` |
+| Duplicates skipped by SHA-256 | 0 | run `2026-12-17T21:23:54Z` |
+| Download failures | 0 | run `2026-12-17T21:23:54Z` |
+| Already present, not re-downloaded | 1467 | run `2026-12-17T21:23:54Z` |
+| Unmapped files passed over | 10029 | run `2026-12-17T21:23:54Z` |
 
 ## Category counts
 
@@ -52,7 +52,7 @@ validated asset, and no stage is counted twice.
 | --- | --- | --- |
 | Complete_Vehicles | 709 | 0 |
 | Wheels_And_Tires | 170 | 0 |
-| Engine_Components | 137 | 0 |
+| Engine_Components | 139 | 2 |
 | Exterior_Components | 96 | 0 |
 | Transmission_Components | 49 | 0 |
 | Suspension_Components | 44 | 0 |
@@ -61,10 +61,10 @@ validated asset, and no stage is counted twice.
 | Electrical_Components | 27 | 0 |
 | Exhaust_System | 24 | 0 |
 | Cooling_System | 23 | 0 |
-| Chassis_Components | 20 | 0 |
+| Chassis_Components | 21 | 1 |
 | Fasteners_And_Small_Parts | 19 | 0 |
+| Steering_Components | 18 | 3 |
 | Fuel_System | 15 | 0 |
-| Steering_Components | 15 | 0 |
 | HVAC_System | 8 | 0 |
 | Sensors_And_Electronics | 6 | 0 |
 

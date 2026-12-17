@@ -8,11 +8,11 @@ Source: `data/exploded/assemblies.json` and `data/exploded/index.json`.
 
 | System | Component categories | Assets | Verified assemblies | Visual assemblies | State |
 | --- | --- | --- | --- | --- | --- |
-| Engine | Engine_Components | 137 | 0 | 1 | no_evidence_backed_mechanical_assembly |
+| Engine | Engine_Components | 139 | 0 | 1 | no_evidence_backed_mechanical_assembly |
 | Transmission | Transmission_Components | 49 | 0 | 1 | no_evidence_backed_mechanical_assembly |
 | Suspension | Suspension_Components | 44 | 0 | 1 | no_evidence_backed_mechanical_assembly |
 | Braking system | Braking_Components | 38 | 0 | 1 | no_evidence_backed_mechanical_assembly |
-| Steering system | Steering_Components | 15 | 0 | 1 | no_evidence_backed_mechanical_assembly |
+| Steering system | Steering_Components | 18 | 0 | 1 | no_evidence_backed_mechanical_assembly |
 | HVAC | HVAC_System, Cooling_System | 31 | 0 | 1 | no_evidence_backed_mechanical_assembly |
 | Electrical system | Electrical_Components, Sensors_And_Electronics | 33 | 0 | 1 | no_evidence_backed_mechanical_assembly |
 

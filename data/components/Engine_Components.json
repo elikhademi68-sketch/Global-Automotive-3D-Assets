@@ -3,7 +3,7 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
   "category": "Engine_Components",
   "title": "Engine",
-  "asset_count": 137,
+  "asset_count": 139,
   "subcategories": [
     {
       "id": "engine_blocks",
@@ -242,7 +242,7 @@
     {
       "id": "engine_misc",
       "title": "Other engine parts",
-      "asset_count": 11,
+      "asset_count": 13,
       "asset_ids": [
         "G3D-MINT-COMP-FOUR-CYLINDER-CAR-ENGINE",
         "G3D-MINT-COMP-FOUR-STROKE-ENGINE-CUTAWAY",
@@ -254,6 +254,8 @@
         "G3D-MINT-COMP-V12-ENGINE",
         "G3D-MINT-COMP-V6-CAR-ENGINE",
         "G3D-SIMREADY-ENGINEASSEMBLY-ELECTRIC-ENGINE-A01",
+        "G3D-SIMREADY-ENGINEASSEMBLY-V12-ENGINE-A01",
+        "G3D-SIMREADY-ENGINEASSEMBLY-V6-ENGINE-A01",
         "G3D-SIMREADY-ENGINEASSEMBLY-V8-ENGINE-A01"
       ]
     },
@@ -6065,6 +6067,144 @@
         "scale_confidence": "measured",
         "geometry_quality": "544912 triangles, 322040 vertices, 1 meshes, 2 nodes",
         "texture_quality": "10 textures, 10 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-ENGINEASSEMBLY-V12-ENGINE-A01",
+      "name": "V12 Engine (variant a01)",
+      "category": "Engine_Components",
+      "subcategory": "engine_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/V12_Engine_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/V12_Engine_Variant_A01_SimReady/engineassembly_v12_engine_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/engineAssembly_v12_engine_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-assemblies",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "engineAssembly_v12_engine_a01.glb",
+      "sha256": "23469ec42d349f86365e264ed8eab862c6cdc0d4c4c0b8d1864ec72098f8210b",
+      "file_size_bytes": 18554564,
+      "polygon_count": 2530850,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/V12_Engine_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -23070.0,
+            -29019.0
+          ],
+          "max": [
+            32767.0,
+            23070.0,
+            29019.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); these files declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres - read the real size from the loaded scene Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -23070.0,
+            -29019.0
+          ],
+          "max": [
+            32767.0,
+            23070.0,
+            29019.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "2530850 triangles, 1517448 vertices, 2 meshes, 6 nodes",
+        "texture_quality": "32 textures, 32 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-ENGINEASSEMBLY-V6-ENGINE-A01",
+      "name": "V6 Engine (variant a01)",
+      "category": "Engine_Components",
+      "subcategory": "engine_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/V6_Engine_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/V6_Engine_Variant_A01_SimReady/engineassembly_v6_engine_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/engineAssembly_v6_engine_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-assemblies",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "engineAssembly_v6_engine_a01.glb",
+      "sha256": "1d6ba1d713c562a11222d850c144a5552fca7718a37b8f988ed55b64a4dfb73b",
+      "file_size_bytes": 19289044,
+      "polygon_count": 2649407,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/V6_Engine_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -29683.0,
+            -29371.0,
+            -32767.0
+          ],
+          "max": [
+            29683.0,
+            29371.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); these files declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres - read the real size from the loaded scene Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -29683.0,
+            -29371.0,
+            -32767.0
+          ],
+          "max": [
+            29683.0,
+            29371.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "2649407 triangles, 1523385 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "40 textures, 40 images, embedded=True, webp=True",
         "validation_status": "valid"
       }
     },

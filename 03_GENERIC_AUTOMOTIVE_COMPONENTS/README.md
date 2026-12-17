@@ -8,11 +8,11 @@ pointer table — do not duplicate binaries there.
 
 | Category folder | Category | Assets |
 | --- | --- | ---: |
-| `Engine_Components` | Engine Components | 137 |
+| `Engine_Components` | Engine Components | 139 |
 | `Transmission_Components` | Transmission Components | 49 |
 | `Suspension_Components` | Suspension Components | 44 |
 | `Braking_Components` | Braking Components | 38 |
-| `Steering_Components` | Steering Components | 15 |
+| `Steering_Components` | Steering Components | 18 |
 | `Electrical_Components` | Electrical Components | 27 |
 | `Cooling_System` | Cooling System | 23 |
 | `Fuel_System` | Fuel System | 15 |
@@ -21,7 +21,7 @@ pointer table — do not duplicate binaries there.
 | `Interior_Components` | Interior Components | 28 |
 | `Exterior_Components` | Exterior Components | 96 |
 | `Wheels_And_Tires` | Wheels And Tires | 170 |
-| `Chassis_Components` | Chassis Components | 20 |
+| `Chassis_Components` | Chassis Components | 21 |
 | `Sensors_And_Electronics` | Sensors And Electronics | 6 |
 | `Fasteners_And_Small_Parts` | Fasteners And Small Parts | 19 |
 | `Complete_Vehicles` | Complete Vehicles | 0 |

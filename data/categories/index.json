@@ -129,16 +129,17 @@
       "folder": "Chassis_Components",
       "title": "Chassis",
       "vehicle_level_component": "Chassis",
-      "asset_count": 20,
+      "asset_count": 21,
       "data_file": "data/components/Chassis_Components.json",
       "subcategories": [
         {
           "id": "frames",
           "title": "Chassis frames",
-          "asset_count": 2,
+          "asset_count": 3,
           "asset_ids": [
             "G3D-MINT-COMP-CAR-CHASSIS-FRAME",
-            "G3D-MINT-COMP-CHASSIS-EV-001"
+            "G3D-MINT-COMP-CHASSIS-EV-001",
+            "G3D-SIMREADY-CARFRAME-CAR-FRAME-ASSEMBLED-A01"
           ]
         },
         {
@@ -373,7 +374,7 @@
       "folder": "Engine_Components",
       "title": "Engine",
       "vehicle_level_component": "Engine",
-      "asset_count": 137,
+      "asset_count": 139,
       "data_file": "data/components/Engine_Components.json",
       "subcategories": [
         {
@@ -613,7 +614,7 @@
         {
           "id": "engine_misc",
           "title": "Other engine parts",
-          "asset_count": 11,
+          "asset_count": 13,
           "asset_ids": [
             "G3D-MINT-COMP-FOUR-CYLINDER-CAR-ENGINE",
             "G3D-MINT-COMP-FOUR-STROKE-ENGINE-CUTAWAY",
@@ -625,6 +626,8 @@
             "G3D-MINT-COMP-V12-ENGINE",
             "G3D-MINT-COMP-V6-CAR-ENGINE",
             "G3D-SIMREADY-ENGINEASSEMBLY-ELECTRIC-ENGINE-A01",
+            "G3D-SIMREADY-ENGINEASSEMBLY-V12-ENGINE-A01",
+            "G3D-SIMREADY-ENGINEASSEMBLY-V6-ENGINE-A01",
             "G3D-SIMREADY-ENGINEASSEMBLY-V8-ENGINE-A01"
           ]
         },
@@ -1228,14 +1231,16 @@
       "folder": "Steering_Components",
       "title": "Steering",
       "vehicle_level_component": "Steering_System",
-      "asset_count": 15,
+      "asset_count": 18,
       "data_file": "data/components/Steering_Components.json",
       "subcategories": [
         {
           "id": "steering_racks",
           "title": "Steering racks",
-          "asset_count": 0,
-          "asset_ids": []
+          "asset_count": 1,
+          "asset_ids": [
+            "G3D-SIMREADY-STEERING-RACK-BOOT-A01"
+          ]
         },
         {
           "id": "steering_wheels",
@@ -1260,8 +1265,10 @@
         {
           "id": "unclassified",
           "title": "Unclassified",
-          "asset_count": 8,
+          "asset_count": 10,
           "asset_ids": [
+            "G3D-SIMREADY-STEERING-TIEROD-INNER-A01",
+            "G3D-SIMREADY-STEERING-TIEROD-OUTER-A01",
             "G3D-SIMREADY-STEERINGSYSTEM-POWER-STEERING-PUMP-A01",
             "G3D-SIMREADY-STEERINGSYSTEM-POWER-STEERING-PUMP-B01",
             "G3D-SIMREADY-STEERINGSYSTEM-POWER-STEERING-PUMP-C01",
@@ -1274,7 +1281,6 @@
         }
       ],
       "empty_subcategories": [
-        "steering_racks",
         "tie_rods"
       ]
     },

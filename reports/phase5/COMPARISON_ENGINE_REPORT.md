@@ -15,4 +15,4 @@ similar parts are not necessarily interchangeable. No comparison result sets a c
 state.
 
 Comparison is computed in the browser from `data/components/<Category>.json` records and the
-loaded GLBs; 719 component records are available to compare.
+loaded GLBs; 725 component records are available to compare.

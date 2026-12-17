@@ -12,7 +12,7 @@ Counts:
 | --- | --- |
 | A | 0 |
 | B | 0 |
-| C | 719 |
+| C | 725 |
 
 ## Rules applied
 
