@@ -134,10 +134,56 @@ are recorded as external-only search links on each vehicle record.
 * **Brand-verified OEM models** of the 13 initial vehicles — no
   redistribution-permitted, brand-specific file was found, so they are recorded
   as missing with external search links.
+* **OEM part numbers and fitment data** — no parts catalogue was searched or
+  licensed, so no asset carries one and every stored asset is compatibility
+  state C (see `reports/phase5/OEM_CROSS_REFERENCE_REPORT.md`).
 * **Engineering CAD (STEP/IGES)** — public CAD catalogues are account-gated or
   redistribution-restricted; nothing was stored (see `04_CAD_ASSETS/README.md`).
-* **Exploded-view GLBs** — not authored yet (`05_GLB_ASSETS/Exploded_Views/README.md`).
 * **Cinematic interiors** — only the Khronos concept car has a full interior.
+* **A mechanically verified exploded assembly** — the exploded positions are a
+  computed radial layout with `mechanical_relationship_claimed: false`.
+
+## NVIDIA assets (Phase 5)
+
+NVIDIA's SimReady set is the one NVIDIA collection that publishes automotive
+geometry under a redistribution-permitting licence (CC BY 4.0). The Phase 5
+acquisition plan maps the automotive prefixes it had left unclassified —
+`engineAssembly_` (V6, V8, V12 and electric engine assemblies),
+`wheelAssembly_`, `carFrame_`, `engine_gasket_`, `steering_`, `factory_` and
+`hardware_` bolts and brackets, and the automotive service parts inside
+`consumable_` (engine and cabin filters, timing and serpentine belts, blade
+fuses, bulbs, oil seals, coolant and fuel hoses).
+
+No NVIDIA source is treated as public domain: every SimReady asset is credited
+CC BY 4.0 in its own `metadata.json` and in
+[`LICENSE-ATTRIBUTION.txt`](LICENSE-ATTRIBUTION.txt). USDCraft-Daily-10K is
+Apache 2.0 but holds deformable everyday objects with no vehicle or drivetrain
+geometry; SimReady Central's reviewed submissions are robotics and industrial,
+and its asset dataset is gated for contributors; the AllSides catalogue,
+PhysicalAI-Autonomous-Vehicles and NuRec are non-commercial, gated or sensor
+data. Details: [`reports/phase5/NVIDIA_SOURCE_DISCOVERY.md`](reports/phase5/NVIDIA_SOURCE_DISCOVERY.md)
+and [`reports/phase5/NVIDIA_LICENCE_AUDIT.md`](reports/phase5/NVIDIA_LICENCE_AUDIT.md).
+
+Every shipped NVIDIA asset is a **measured generic part or assembly** (accuracy
+class B): no OEM part number, no fitment and no interchangeability claim, so it
+stays compatibility state C. See
+[`reports/phase5/PHASE5_MASTER_REPORT.md`](reports/phase5/PHASE5_MASTER_REPORT.md).
+
+## Phase 5 intelligence
+
+`data/` holds the derived Phase 5 intelligence the viewer reads:
+
+| File | What it is |
+| --- | --- |
+| `data/hierarchy/index.json` | manufacturer → model → generation → year → trim → engine → transmission → categories |
+| `data/iran_vehicles/` | 21 Iranian-market vehicle records (identity only where no source is recorded) |
+| `data/compatibility/index.json`, `data/compatibility/oem_cross_reference.json` | compatibility states A/B/C and the evidence-checked OEM cross-reference |
+| `data/exploded/assemblies.json` | assembly coverage for engine, transmission, suspension, braking, steering, HVAC and electrical |
+| `data/discovery/missing_parts_candidates.json` | the SimReady scan for the missing component groups |
+
+Reports: `reports/phase5/`. The viewer adds a hierarchy tree, shareable filter
+links, a comparison mode, exploded-view controls and technical / compatibility /
+Iranian panels (`reports/phase5/UI_IMPROVEMENTS_REPORT.md`).
 
 ## Accuracy classes (short version)
 
@@ -243,16 +289,28 @@ exploded view from `06_METADATA/Exploded_Views`. Open it through a host that
 serves the HTML as a page, for example
 `https://raw.githack.com/elikhademi68-sketch/Global-Automotive-3D-Assets/main/viewer/index.html`
 (raw.githack shows an "External Content Notice" once; press "Open the page").
-jsDelivr serves the HTML as plain text, so it is not a viewer URL. The Phase 4
-viewer features are listed in [`reports/phase4/VIEWER_IMPROVEMENTS.md`](reports/phase4/VIEWER_IMPROVEMENTS.md).
+jsDelivr serves the HTML as plain text, so it is not a viewer URL. The viewer
+features are listed in [`reports/phase4/VIEWER_IMPROVEMENTS.md`](reports/phase4/VIEWER_IMPROVEMENTS.md)
+and [`reports/phase5/UI_IMPROVEMENTS_REPORT.md`](reports/phase5/UI_IMPROVEMENTS_REPORT.md).
+Shareable filter links: `?brand=`, `?vehicle=`, `?year=`, `?category=`,
+`?accuracy=`, `?licence=`, `?compat=`, `?part=`, `?asset=`, `?tab=`
+(they combine, and the URL updates as the filters change).
 
 ## Next steps
 
 1. Obtain redistribution licences for the 13 initial vehicles (OEM press /
    after-sales or licensed studios) — the only route to class A/B *vehicle* data.
-2. Author exploded-view GLBs (named nodes + exploded positions) from the
-   concept car, then from newly licensed models.
-3. Add fastener, HVAC and body-structure components (categories still empty).
-4. Add CAD (STEP) assemblies once a redistribution-permitted source is found.
+2. Add a licensed OEM parts catalogue (or manufacturer service document) so the
+   compatibility engine can record real OEM part numbers and fitment and move
+   assets to state A or B. The engine and the viewer badge already read such a
+   drop (`07_TOOLS_AND_CONVERSION/Intelligence/oem_cross_reference.json`).
+3. Fill the component groups no approved source has: AC compressor, condenser,
+   evaporator, blower motor, expansion valve, CVT, torque converter, wiring
+   harness and EV inverter
+   (`reports/phase5/MISSING_ASSETS_REPORT.md`).
+4. Add USD conversion (OpenUSD to GLB) to the pipeline, recording what the
+   conversion loses, and read the SimReady joint graph so an assembly can be
+   promoted to mechanically verified.
+5. Add CAD (STEP) assemblies once a redistribution-permitted source is found.
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for how to add assets.

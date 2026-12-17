@@ -6,7 +6,7 @@
     "Sites that need a login or forbid redistribution (Sketchfab, TurboSquid, CGTrader, 3D Warehouse, GrabCAD, TraceParts, 3Dfindit) are not acquisition sources; they stay as external-only search links on the vehicle records."
   ],
   "limits": {
-    "max_file_bytes": 12582912,
+    "max_file_bytes": 20971520,
     "max_preview_bytes": 3145728
   },
   "sources": [
@@ -202,6 +202,7 @@
         "fuelSystem_": "fuel",
         "interiorPart_": "interior",
         "steeringSystem_": "steering",
+        "steering_": "steering",
         "suspension_": "suspension",
         "transmissionSystem_": "transmission",
         "hvacSystem_": "hvac",
@@ -309,7 +310,7 @@
       },
       "exclude_prefixes": [],
       "max_assets": 20,
-      "max_total_bytes": 95000000,
+      "max_total_bytes": 115000000,
       "max_file_bytes": 20000000,
       "extra_notes": [
         "The per-file cap is 20 MB here rather than 12 MB so the measured V6/V12 engine assemblies (about 19 MB each) and the assembled car frame (about 18 MB) are not lost to a size limit; each file still stays well under GitHub's 50 MiB soft limit.",

@@ -402,6 +402,7 @@ def write_index(vehicles: list[dict[str, Any]], asset_metas: list[dict[str, Any]
             "accuracy_class": meta.get("accuracy_class"),
             "license_type": meta.get("license_type"),
             "commercial_use_permitted": meta.get("commercial_use_permitted"),
+            "attribution_required": meta.get("attribution_required"),
             "original_file_format": meta.get("original_file_format"),
             "converted_file_format": meta.get("converted_file_format"),
             "download_status": meta.get("download_status"),

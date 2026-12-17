@@ -919,8 +919,18 @@ def main(argv: list[str] | None = None) -> int:
 
         counter = defaultdict(int)
         stats[source_id] = counter
+        validated_ids: list[str] = []
+        # A source's own max_file_bytes governs both candidate selection and the
+        # download cap; the plan-level value is the default for a source that
+        # does not state one.  Without this a source's declared cap was ignored:
+        # the per-file check used the global limit, so the SimReady assemblies
+        # (up to 19 MB) were refused by the global 12 MB cap and a source that
+        # declares a lower cap than the global had it silently raised.
+        source_limits = dict(limits)
+        if source.get("max_file_bytes"):
+            source_limits["max_file_bytes"] = int(source["max_file_bytes"])
         try:
-            candidates = builder(source, counter, existing_urls, limits)
+            candidates = builder(source, counter, existing_urls, source_limits)
         except Exception as exc:  # noqa: BLE001
             fatal_errors.append(f"{source_id}: candidate enumeration failed: {exc}")
             run_sources.append({"id": source_id, "kind": source.get("kind"), "fatal_error": str(exc)})
@@ -931,7 +941,7 @@ def main(argv: list[str] | None = None) -> int:
         records: list[dict] = []
         if candidates:
             with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-                futures = {pool.submit(download_candidate, candidate, limits): candidate for candidate in candidates}
+                futures = {pool.submit(download_candidate, candidate, source_limits): candidate for candidate in candidates}
                 for future in as_completed(futures):
                     candidate = futures[future]
                     try:
@@ -1042,6 +1052,7 @@ def main(argv: list[str] | None = None) -> int:
             used_ids.add(asset_id)
             used_folders.add(f"{category_folder}/{folder}")
             seen_shas[sha] = asset_id
+            validated_ids.append(asset_id)
             downloaded_total += 1
             counter["downloaded"] += 1
             if record["outcome"] == "converted":
@@ -1054,6 +1065,10 @@ def main(argv: list[str] | None = None) -> int:
 
         source_summary = {"id": source_id, "kind": source.get("kind"), "description": source.get("description")}
         source_summary.update({key: int(value) for key, value in sorted(counter.items())})
+        # The ids of the assets this run actually stored for this source, so a
+        # report can state exactly which assets the run added instead of
+        # inferring it from an acquisition date that several runs may share.
+        source_summary["validated_asset_ids"] = sorted(validated_ids)
         run_sources.append(source_summary)
         print(f"{source_id}: downloaded {counter['downloaded']} (converted {counter['converted']}), duplicates {counter['duplicate']}, rejected {counter['rejected']}, failed {counter['failed']}, bytes {counter['bytes_stored']}")
 

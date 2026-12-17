@@ -637,6 +637,59 @@ def simready_group(asset_id: str) -> str | None:
     return tokens[0]
 
 
+def mapped_label(key: str, facts: dict) -> str:
+    """How the Phase 5 plan reaches a SimReady prefix.
+
+    A prefix in a prefix_map is taken whole; a prefix reached only through
+    id_map has named files taken while the rest of the prefix is left alone.
+    """
+    if key in facts["mapped_prefixes"]:
+        return "mapped by prefix"
+    if key in facts["mapped_by_name"]:
+        return "named files only"
+    return "not mapped"
+
+
+# attribution_required is stated in each asset's metadata.json. The index carries
+# it only once validate_repo.py --write has rebuilt it, and build_phase5 runs
+# before that, so it is read from the metadata file (cached) when the index
+# entry does not have it.
+_ATTRIBUTION_CACHE: dict[str, bool] = {}
+
+
+def attribution_required_of(asset: dict) -> bool:
+    value = asset.get("attribution_required")
+    if isinstance(value, bool):
+        return value
+    path = str(asset.get("metadata_path") or "")
+    if path:
+        if path in _ATTRIBUTION_CACHE:
+            return _ATTRIBUTION_CACHE[path]
+        meta = load_json(ROOT / path) or {}
+        if isinstance(meta, dict) and isinstance(meta.get("attribution_required"), bool):
+            _ATTRIBUTION_CACHE[path] = meta["attribution_required"]
+            return meta["attribution_required"]
+    return str(asset.get("license_type")) in {"CC-BY-4.0", "CC-BY-SA-4.0"}
+
+
+def attribution_text_of(asset: dict) -> str:
+    path = str(asset.get("metadata_path") or "")
+    if path:
+        meta = load_json(ROOT / path) or {}
+        if isinstance(meta, dict):
+            return str(meta.get("attribution_text") or "")
+    return ""
+
+
+def author_of(asset: dict) -> str:
+    path = str(asset.get("metadata_path") or "")
+    if path:
+        meta = load_json(ROOT / path) or {}
+        if isinstance(meta, dict):
+            return str(meta.get("author") or "")
+    return ""
+
+
 def source_of(asset_id: str) -> str:
     for prefix, name in SOURCE_OF_PREFIX.items():
         if asset_id.startswith(prefix):
@@ -669,6 +722,10 @@ def write_nvidia_reports(*, assets, hierarchy, vehicles, iran_vehicles, componen
             id_mapped.add(str(key))
 
     # Per-SimReady-prefix asset counts, and the SimReady files the mirror lists.
+    # A prefix mapped through its files one by one (id_map) is still "reached by the
+    # plan" for the display table, but the file count below must only credit the
+    # files the plan actually names, never a whole prefix.
+    mapped_by_name: set[str] = {str(ident).split("_")[0].lower() for ident in id_mapped}
     stored_by_group: dict[str, int] = {}
     for asset in assets:
         group = simready_group(str(asset.get("asset_id") or ""))
@@ -681,22 +738,20 @@ def write_nvidia_reports(*, assets, hierarchy, vehicles, iran_vehicles, componen
     automotive_files = sum(int(v or 0) for v in prefix_files.values())
     mapped_automotive = sum(int(v or 0) for k, v in prefix_files.items() if k.rstrip("_").lower() in mapped_prefixes)
 
-    # The acquisition run that actually acquired NVIDIA assets, if one did.
-    new_ids = []
+    # The acquisition runs that actually acquired NVIDIA assets. A run records the
+    # ids it validated (`validated_asset_ids`); the union over every recorded run
+    # is exactly what the acquisition pipeline added. A run that predates that
+    # field is not guessed at from an acquisition date, which several runs share.
+    new_ids: list[str] = []
     for run in runs:
-        if int((run.get("totals") or {}).get("assets_validated") or 0) <= 0:
-            continue
         for source in run.get("sources") or []:
-            if int(source.get("validated") or 0) > 0:
-                new_ids.extend(source.get("validated_asset_ids") or [])
-    # A run may not record ids per source; fall back to the SimReady assets whose
-    # acquisition date is the latest run's date.
-    if not new_ids:
-        latest_date = str(latest.get("run_id") or "")[:10]
-        new_ids = [str(a.get("asset_id")) for a in assets
-                   if str(a.get("date_added") or "") == latest_date and source_of(str(a.get("asset_id"))) == "nvidia-simready"]
+            for asset_id in source.get("validated_asset_ids") or []:
+                if asset_id not in new_ids:
+                    new_ids.append(str(asset_id))
+    new_ids.sort()
 
-    baseline_total = summary.get("total_assets", len(assets))
+    total_assets = summary.get("total_assets", len(assets))
+    baseline_total = total_assets - len(new_ids)
     by_category = {}
     for asset in assets:
         key = str(asset.get("component_category"))
@@ -709,8 +764,9 @@ def write_nvidia_reports(*, assets, hierarchy, vehicles, iran_vehicles, componen
             new_by_category[key] = new_by_category.get(key, 0) + 1
 
     cc0 = sum(1 for a in assets if str(a.get("license_type")) == "CC0-1.0")
-    attribution_assets = sum(1 for a in assets if a.get("attribution_required") is True)
+    attribution_assets = sum(1 for a in assets if attribution_required_of(a))
     unclassified = [p for p in (scan.get("unclassified_prefixes") or []) if isinstance(p, dict)]
+    central = next((s for s in sources if s.get("id") == "nvidia-simready-central-library"), {})
 
     facts = {
         "baseline_total": baseline_total,
@@ -720,13 +776,14 @@ def write_nvidia_reports(*, assets, hierarchy, vehicles, iran_vehicles, componen
         "simready_prefix_file_counts": prefix_files,
         "simready_stored_by_group": stored_by_group,
         "mapped_prefixes": mapped_prefixes,
+        "mapped_by_name": mapped_by_name,
         "id_mapped_files": len(id_mapped),
         "new_asset_ids": new_ids,
         "category_delta": new_by_category,
         "component_assets": summary.get("by_asset_type", {}).get("component", 0),
         "attribution_assets": attribution_assets,
         "cc0_assets": cc0,
-        "simready_central_submissions": 46,
+        "simready_central_submissions": central.get("reviewed_submission_count", "unavailable"),
         "unclassified_prefixes": unclassified,
     }
 
@@ -805,8 +862,8 @@ def write_discovery_report(nvidia: dict, facts: dict) -> None:
     for prefix, count in sorted(facts["simready_prefix_file_counts"].items()):
         key = prefix.rstrip("_").lower()
         rows.append([f"`{prefix}`", count or 0, facts["simready_stored_by_group"].get(key, 0),
-                     "yes" if key in facts["mapped_prefixes"] else "no"])
-    lines += md_table(["Prefix", "Files in the mirror", "Stored assets", "Mapped by the Phase 5 plan"], rows)
+                     mapped_label(key, facts)])
+    lines += md_table(["Prefix", "Files in the mirror", "Stored assets", "Phase 5 plan"], rows)
     lines += [
         "",
         "`transmissionSystem_` holds **0 files in the GLB mirror**: the plan's mapping of it acquires",
@@ -1026,7 +1083,7 @@ def write_nvidia_asset_report(nvidia: dict, facts: dict, assets: list[dict]) -> 
     for prefix, count in sorted(facts["simready_prefix_file_counts"].items()):
         key = prefix.rstrip("_").lower()
         rows.append([f"`{prefix}`", count or 0, facts["simready_stored_by_group"].get(key, 0),
-                     "mapped" if key in facts["mapped_prefixes"] else "not mapped"])
+                     mapped_label(key, facts)])
     lines += md_table(["Prefix", "Files in the mirror", "Stored assets", "Phase 5 plan"], rows)
     lines += [
         "",
@@ -1199,7 +1256,8 @@ def write_master_report(nvidia: dict, facts: dict, assets: list[dict], vehicles:
     lines += md_table(["Measure", "Value"], [
         ["Stored 3D assets", summary.get("total_assets", len(assets))],
         ["Complete vehicles", by_type.get("complete_vehicle", 0)],
-        ["Individual components", by_type.get("component", 0)],        ["Downloaded into the tree", (summary.get("by_download_status") or {}).get("downloaded", 0)],
+        ["Individual components", by_type.get("component", 0)],
+        ["Downloaded into the tree", (summary.get("by_download_status") or {}).get("downloaded", 0)],
         ["Stored as GitHub Release assets", (summary.get("by_download_status") or {}).get("external_storage", 0)],
         ["Total size of stored files", f"{summary.get('downloaded_assets_bytes', 0):,} bytes"],
         ["Total triangles", f"{summary.get('downloaded_assets_triangles', 0):,}"],
@@ -1222,9 +1280,11 @@ def write_master_report(nvidia: dict, facts: dict, assets: list[dict], vehicles:
     ]
     lines += md_table(["Stage", "Count", "Source of the number"], [
         ["Assets in the library now", summary.get("total_assets", len(assets)), "`ASSET_INDEX.json`"],
+        ["Assets in the library before the acquisition runs that record asset ids", facts["baseline_total"], "now minus the ids those runs recorded"],
+        ["Assets those runs validated and added", len(facts["new_asset_ids"]), "`validated_asset_ids` in `acquisition_report.json`"],
         ["NVIDIA automotive file names discovered", facts["automotive_files"], "the SimReady `glb/` tree listing, automotive prefixes"],
-        ["Of those, under a prefix or name the plan maps", facts["mapped_automotive_files"], "`acquisition_plan.json` prefix and id maps"],
-        ["Individually named files in the plan (id map)", facts["id_mapped_files"], "`acquisition_plan.json` `id_map`"],
+        ["Of those, under a prefix the plan maps", facts["mapped_automotive_files"], "`acquisition_plan.json` `prefix_map`"],
+        ["Individually named files the plan maps", facts["id_mapped_files"], "`acquisition_plan.json` `id_map`"],
         ["Downloaded in the latest run", int(latest_totals.get("assets_downloaded") or 0), f"run `{latest.get('run_id')}`"],
         ["Converted in the latest run", int(latest_totals.get("assets_converted") or 0), f"run `{latest.get('run_id')}`"],
         ["Validated GLB in the latest run", int(latest_totals.get("assets_validated") or 0), f"run `{latest.get('run_id')}`"],
@@ -1513,7 +1573,7 @@ def write_missing_assets_report(facts: dict, scan: dict, component_files: dict) 
         "engineassembly": "V6, V8, V12 and electric engine assemblies, mapped to engine",
         "wheelassembly": "wheel and tyre assemblies, mapped to wheels",
         "engine": "engine gaskets, mapped to engine",
-        "steering": "steering-rack parts, mapped to steering",
+        "steering": "steering-rack parts, mapped by prefix to steering",
         "factory": "workshop bolts M4-M20, mapped to fasteners",
         "hardware": "brackets, mapped to fasteners",
         "screw": "a screw, mapped to fasteners",
@@ -1555,13 +1615,15 @@ def write_missing_assets_report(facts: dict, scan: dict, component_files: dict) 
 def write_attribution_file(assets: list[dict]) -> None:
     """Regenerate LICENSE-ATTRIBUTION.txt from the asset metadata.
 
-    Every CC BY asset gets a line naming its creator, its licence and its source
-    URL. An asset that requires attribution but states no creator is written as
+    Every CC BY asset is listed under its source, with its creator, its licence
+    and its source URL, so no stored CC BY asset exists without an attribution
+    record. An asset that requires attribution but states no creator is written as
     needing review rather than being left out.
     """
-    needing = sorted((a for a in assets if a.get("attribution_required") is True),
+    needing = sorted((a for a in assets if attribution_required_of(a)),
                      key=lambda a: str(a.get("asset_id")))
     cc0 = sum(1 for a in assets if str(a.get("license_type")) == "CC0-1.0")
+    nvidia = [a for a in needing if "nvidia" in attribution_text_of(a).lower()]
     lines = [
         "GLOBAL AUTOMOTIVE 3D ASSETS - ATTRIBUTION",
         "=========================================",
@@ -1577,27 +1639,36 @@ def write_attribution_file(assets: list[dict]) -> None:
         "(.github/, 07_TOOLS_AND_CONVERSION/) is MIT; its documentation, catalog and metadata are",
         "CC BY 4.0. See LICENSE.",
         "",
-        "NVIDIA SimReady assets are CC BY 4.0. Required attribution:",
-        "",
-        "  Model by NVIDIA, from NVIDIA SimReady, licensed CC BY 4.0",
-        "  (https://creativecommons.org/licenses/by/4.0/). GLB conversion by CodePawl",
-        "  (https://huggingface.co/datasets/codepawl/simready-glb).",
-        "",
-        "-" * 78,
-        "",
     ]
-    if not needing:
-        lines += ["No stored asset requires attribution.", ""]
-    for asset in needing:
+    if nvidia:
         lines += [
-            f"{asset.get('asset_id')}",
-            f"  name:     {asset.get('component_name') or asset.get('vehicle_model') or '(unnamed)'}",
-            f"  creator:  {asset.get('author') or 'NOT RECORDED - needs review'}",
-            f"  licence:  {asset.get('license_type')}",
-            f"  source:   {asset.get('source_url') or '(no source URL recorded)'}",
-            f"  metadata: {asset.get('metadata_path')}",
+            f"NVIDIA SimReady assets: {len(nvidia)} stored, all CC BY 4.0.",
+            "",
+            "Required attribution for every NVIDIA SimReady asset:",
+            "",
+            "  Model by NVIDIA, from NVIDIA SimReady, licensed CC BY 4.0",
+            "  (https://creativecommons.org/licenses/by/4.0/). GLB conversion by CodePawl",
+            "  (https://huggingface.co/datasets/codepawl/simready-glb).",
             "",
         ]
+    lines += ["-" * 78, ""]
+    if not needing:
+        lines += ["No stored asset requires attribution.", ""]
+    else:
+        by_creator: dict[str, list[dict]] = {}
+        for asset in needing:
+            by_creator.setdefault(author_of(asset) or "NOT RECORDED - needs review", []).append(asset)
+        for creator in sorted(by_creator):
+            group = by_creator[creator]
+            lines += [f"{creator}", f"  assets: {len(group)}", ""]
+            for asset in group:
+                lines += [
+                    f"  - {asset.get('asset_id')}",
+                    f"      {asset.get('component_name') or asset.get('vehicle_model') or '(unnamed)'}",
+                    f"      licence {asset.get('license_type')} - {asset.get('source_url') or '(no source URL recorded)'}",
+                    f"      metadata: {asset.get('metadata_path')}",
+                ]
+            lines.append("")
     lines += [
         "-" * 78,
         "",

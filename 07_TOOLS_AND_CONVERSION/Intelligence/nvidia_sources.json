@@ -53,6 +53,7 @@
       },
       "service_part_note": "factory_ holds workshop bolts (M4 to M20, loose and tight), hardware_ holds brackets, screw_ holds one screw. consumable_ holds 77 files of which only the engine/cabin filters, belts, oil seals, blade fuses, bulbs and coolant/fuel hoses are automotive service parts; the rest are workshop supplies (coolant bottles, cloths, sealants, additives) and are not acquired.",
       "non_automotive_note": "The dataset also holds food, kitchenware, packaging, medical, office and warehouse assets. Those are not automotive and are never acquired into an automotive category.",
+      "acquired_by_plan_source": "nvidia-simready-assemblies (prefix_map: engineAssembly_, engine_gasket_, wheelAssembly_, carFrame_)",
       "status": "approved_for_acquisition"
     },
     {
@@ -73,6 +74,7 @@
       "total_bytes": 3185471104,
       "inspected": "Tree API listing of glb/ read (2595 files, 192 prefixes).",
       "automotive_relevance": "High. It is the GLB form of the SimReady set, so it is what the acquisition pipeline can ingest without a USD conversion step.",
+      "acquired_by_plan_source": "nvidia-simready-car-parts and nvidia-simready-hvac (prefix_map), plus nvidia-simready-service-parts (prefix_map and id_map)",
       "status": "approved_for_acquisition"
     },
     {
@@ -141,6 +143,7 @@
       "download_restrictions": "The Hugging Face dataset is gated for contributors only (manual approval, organization account required). The read-only mirror on GitHub needs no access and holds only the reviewed package lists, not the assets.",
       "formats": ["usd", "json"],
       "asset_count": null,
+      "reviewed_submission_count": 46,
       "inspected": "The dataset card, the gated-access terms and the full submission list of the read-only mirror were read. The mirror lists 46 submissions.",
       "automotive_relevance": "None found. The submissions are robotics and industrial: AGIBOT, Comau, FANUC, ForgeCAD, LG Electronics, M-XR, Menlo, NdotLight, PalatialSim, Robotiq, Style3D, Teradyne/Universal Robots, Trane Technologies, UCLA-VAIL, Vertiv, deeproboticslab, econsystems, enactic, franka, onrobot, physiql, projectsim, quiktech, rigyd, standardbots, zeroerr, ALLSIDES, and NVIDIA's own isaacsim-assets, simready-assets and simready-dsx.",
       "status": "inspected_not_acquired",

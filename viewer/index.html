@@ -505,11 +505,17 @@ async function renderList() {
     if (filters.category && a.component_category !== filters.category) return false;
     if (filters.accuracy && a.accuracy_class !== filters.accuracy) return false;
     if (filters.licence && a.license_type !== filters.licence) return false;
-    if (filters.compat && filters.compat !== 'C') return false;
+    const rec = recordFor(a);
+    const st = (rec && rec.compatibility_state) || 'C';
+    if (filters.compat && st !== filters.compat) return false;
     if (allowed && !allowed.has(a.asset_id)) return false;
     if (!q) return true;
-    return [a.asset_id, a.component_name, a.vehicle_model, a.component_category]
-      .some((v) => (v || '').toLowerCase().includes(q));
+    const parts = [a.asset_id, a.component_name, a.vehicle_model, a.component_category];
+    if (rec) {
+      parts.push(rec.oem_part_number, ...(rec.alternative_part_numbers || []),
+        ...(rec.superseded_part_numbers || []));
+    }
+    return parts.some((v) => (v || '').toLowerCase().includes(q));
   });
   state.filteredCount = filtered.length;
   state.filterNote = allowed
@@ -523,28 +529,32 @@ async function renderList() {
     note.textContent = state.filterNote;
     listEl.appendChild(note);
   }
-  if (filters.compat && filters.compat !== 'C') {
+  if (filters.compat && !filtered.length) {
     const none = document.createElement('div');
     none.className = 'muted';
-    none.textContent = `No asset is compatibility state ${filters.compat}: every stored asset is state C (no OEM fitment data recorded).`;
+    const c = state.compatCounts || { A: 0, B: 0, C: 0 };
+    none.textContent = `No asset is compatibility state ${filters.compat} (A: ${c.A}, B: ${c.B}, C: ${c.C}). A state is raised only by an evidence-backed OEM cross-reference entry: an OEM part number and a fitment source for A, or a source that documents fitment for B.`;
     listEl.appendChild(none);
     return;
   }
   if (q && /^[a-z0-9-]{4,}$/.test(q) && !filtered.length) {
     const note = document.createElement('div');
     note.className = 'muted';
-    note.textContent = 'No component or vehicle matched. No OEM part number is recorded in the repository, so an OEM part number search returns no records.';
+    note.textContent = 'No component, vehicle or OEM part number matched. The search covers asset ids, component names, vehicle models, categories, OEM part numbers, alternative part numbers and superseded part numbers.';
     listEl.appendChild(note);
   }
   for (const entry of filtered.slice(0, 250)) {
     const button = document.createElement('button');
     button.className = 'item';
     button.type = 'button';
-    button.innerHTML = `${(entry.component_name || entry.vehicle_model || entry.asset_id).replace(/</g, '&lt;')}<small>${entry.component_category || ''} · ${entry.accuracy_class || ''} · ${entry.license_type || ''}${entry.storage === 'github_release' ? ' · release' : ''}</small>`;
+    const rec = recordFor(entry);
+    const st = (rec && rec.compatibility_state) || 'C';
+    const part = rec && rec.oem_part_number ? ` · OEM ${rec.oem_part_number}` : '';
+    button.innerHTML = `${(entry.component_name || entry.vehicle_model || entry.asset_id).replace(/</g, '&lt;')}<small>${entry.component_category || ''} · ${entry.accuracy_class || ''} · ${entry.license_type || ''} · state ${st}${part}${entry.storage === 'github_release' ? ' · release' : ''}</small>`;
     button.addEventListener('click', () => { loadAsset(entry); });
     listEl.appendChild(button);
   }
-  if (!filtered.length && !(filters.compat && filters.compat !== 'C') && !(q && /^[a-z0-9-]{4,}$/.test(q))) {
+  if (!filtered.length && !(filters.compat && !filtered.length) && !(q && /^[a-z0-9-]{4,}$/.test(q))) {
     const empty = document.createElement('div');
     empty.className = 'muted';
     empty.textContent = 'No asset matches these filters.';
@@ -752,7 +762,11 @@ function renderCompatibility(entry, record) {
     ['Superseded part numbers', (record.superseded_part_numbers || []).join(', ') || null],
     ['Compatible vehicles', (record.compatible_vehicles || []).join(', ') || null],
     ['Evidence', record.compatibility_evidence],
-    ['Note', 'State C means no fitment evidence exists. Geometry never implies interchangeability.']
+    ['Note', record.compatibility_state === 'A'
+      ? 'State A: an OEM part number and an OEM fitment source name this part for the listed vehicle.'
+      : record.compatibility_state === 'B'
+        ? 'State B: a source documents fitment, but no OEM part number is recorded.'
+        : 'State C means no fitment evidence exists. Geometry never implies interchangeability.']
   ]));
 }
 
@@ -816,7 +830,7 @@ async function loadAsset(entry) {
       `id: ${entry.asset_id} · category: ${entry.component_category} · accuracy: ${entry.accuracy_class} · licence: ${entry.license_type}`,
       `size (world, m): ${sizeMeters.x} × ${sizeMeters.y} × ${sizeMeters.z}`,
       `meshes: ${meshes} · materials: ${mats.size} · textures: ${textures.size}`,
-      `compatibility state: ${state.compatState} (generic / unknown — no OEM fitment data)`,
+      `compatibility state: ${state.compatState} — ${state.compatState === 'C' ? 'generic / unknown, no OEM fitment data' : (record.compatibility_evidence || 'evidence in the component record')}`,
       `source: ${entry.source_url || ''}`
     ].join('\n');
     $('info').textContent = state.infoText;
@@ -973,6 +987,8 @@ function renderCompareTable(results) {
     ['Compatibility state', a.record ? a.record.compatibility_state : 'C', b.record ? b.record.compatibility_state : 'C'],
     ['Compatibility evidence', a.record ? a.record.compatibility_evidence : null, b.record ? b.record.compatibility_evidence : null],
     ['OEM part number', a.record ? a.record.oem_part_number : null, b.record ? b.record.oem_part_number : null],
+    ['Alternative part numbers', a.record ? (a.record.alternative_part_numbers || []).join(', ') || null : null, b.record ? (b.record.alternative_part_numbers || []).join(', ') || null : null],
+    ['Superseded part numbers', a.record ? (a.record.superseded_part_numbers || []).join(', ') || null : null, b.record ? (b.record.superseded_part_numbers || []).join(', ') || null : null],
     ['Metadata available', a.meta ? 'yes' : 'no', b.meta ? 'yes' : 'no'],
     ['Source', a.entry.source_url, b.entry.source_url]
   ];
@@ -1227,12 +1243,21 @@ try {
   explodedIndex = (exploded && exploded.assets) || [];
   hierarchyDoc = hierarchy;
   assembliesDoc = assemblies;
-  if (compatIndex && compatIndex.counts) {
-    const c = compatIndex.counts;
-    $('compat').options[1].textContent = `A — verified OEM (${c.A})`;
-    $('compat').options[2].textContent = `B — source supported (${c.B})`;
-    $('compat').options[3].textContent = `C — generic (${c.C})`;
+  // Load every component category file so the compatibility state and the OEM
+  // part numbers of each asset come from its derived record, never hardcoded.
+  await Promise.all([...new Set(assets.map((a) => a.component_category).filter(Boolean))]
+    .map((cat) => ensureComponentFile(cat)));
+  const stateCounts = { A: 0, B: 0, C: 0 };
+  for (const a of assets) {
+    const rec = recordFor(a);
+    const st = (rec && rec.compatibility_state) || 'C';
+    stateCounts[st] = (stateCounts[st] || 0) + 1;
   }
+  state.compatCounts = stateCounts;
+  state.dataFiles.components = componentFiles.size > 0;
+  $('compat').options[1].textContent = `A — verified OEM (${stateCounts.A})`;
+  $('compat').options[2].textContent = `B — source supported (${stateCounts.B})`;
+  $('compat').options[3].textContent = `C — generic (${stateCounts.C})`;
   const catSel = $('category');
   const seen = new Set();
   for (const a of assets) {
