@@ -889,7 +889,7 @@ async function loadAsset(entry) {
     ].join('\n');
     $('info').textContent = state.infoText;
     $('status').textContent = `loaded ${entry.asset_id} (meshopt decoder active)`;
-    const meta = await loadMetadata(entry);
+    const meta = await loadMetadata(entry, record);
     renderTechnical(entry, record, loadedStats, meta);
     renderCompatibility(entry, record);
     $('selection').textContent = 'Pick a component in the model to highlight it.';
@@ -903,7 +903,7 @@ async function loadAsset(entry) {
   }
 }
 
-async function loadMetadata(entry) {
+async function loadMetadata(entry, record) {
   $('meta').textContent = '';
   if (!entry.metadata_path) return null;
   try {
@@ -914,9 +914,11 @@ async function loadMetadata(entry) {
     const tex = meta.texture_info || {};
     const rep = meta.glb_report || {};
     const storage = meta.storage === 'github_release' || meta.download_status === 'external_storage' ? 'github_release' : 'repository';
+    // A compatibility state is a component-record fact: a complete vehicle has
+    // no component record, so its state is null here, not 'C'.
     state.metadataPanel = {
       asset_id: meta.asset_id, licence: meta.license_type, accuracy: meta.accuracy_class,
-      compatibility_state: 'C', storage
+      compatibility_state: record ? record.compatibility_state : null, storage
     };
     const lines = [
       `metadata.json: accuracy ${meta.accuracy_class} — ${meta.accuracy_notes || ''}`,
@@ -1038,7 +1040,7 @@ function renderCompareTable(results) {
     ['Geometry source', a.record ? a.record.technical_accuracy.geometry_source : null, b.record ? b.record.technical_accuracy.geometry_source : null],
     ['Licence', a.entry.license_type, b.entry.license_type],
     ['Attribution required', String(a.entry.attribution_required ?? null), String(b.entry.attribution_required ?? null)],
-    ['Compatibility state', a.record ? a.record.compatibility_state : 'C', b.record ? b.record.compatibility_state : 'C'],
+    ['Compatibility state', a.record ? a.record.compatibility_state : 'not applicable (complete vehicle)', b.record ? b.record.compatibility_state : 'not applicable (complete vehicle)'],
     ['Compatibility evidence', a.record ? a.record.compatibility_evidence : null, b.record ? b.record.compatibility_evidence : null],
     ['OEM part number', a.record ? a.record.oem_part_number : null, b.record ? b.record.oem_part_number : null],
     ['Alternative part numbers', a.record ? (a.record.alternative_part_numbers || []).join(', ') || null : null, b.record ? (b.record.alternative_part_numbers || []).join(', ') || null : null],
@@ -1102,8 +1104,8 @@ async function runCompare(idA, idB) {
     renderCompareTable([a, b]);
     $('title').textContent = `Compare: ${a.entry.asset_id} vs ${b.entry.asset_id}`;
     $('info').textContent = [
-      `A: ${a.entry.asset_id} — ${a.stats.size.x} × ${a.stats.size.y} × ${a.stats.size.z} m, ${a.stats.triangles} triangles, state ${a.record ? a.record.compatibility_state : 'C'}`,
-      `B: ${b.entry.asset_id} — ${b.stats.size.x} × ${b.stats.size.y} × ${b.stats.size.z} m, ${b.stats.triangles} triangles, state ${b.record ? b.record.compatibility_state : 'C'}`,
+      `A: ${a.entry.asset_id} — ${a.stats.size.x} × ${a.stats.size.y} × ${a.stats.size.z} m, ${a.stats.triangles} triangles, state ${a.record ? a.record.compatibility_state : 'not applicable (complete vehicle)'}`,
+      `B: ${b.entry.asset_id} — ${b.stats.size.x} × ${b.stats.size.y} × ${b.stats.size.z} m, ${b.stats.triangles} triangles, state ${b.record ? b.record.compatibility_state : 'not applicable (complete vehicle)'}`,
       'Shared scale in metres; one camera rotates and zooms both. Geometric comparison only — not engineering interchangeability.',
       'Picking a part reports its name, as in the single-asset view.'
     ].join('\n');

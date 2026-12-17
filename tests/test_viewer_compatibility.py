@@ -86,6 +86,12 @@ class ViewerCompatibilityTest(unittest.TestCase):
         self.assertIn("index.assets || []", self.source)
         self.assertEqual(self.index["summary"]["total_assets"], len(self.index["assets"]))
 
+    def test_a_complete_vehicle_has_no_compatibility_state_in_the_viewer(self) -> None:
+        # A compatibility state is a component-record fact. A complete vehicle has
+        # no component record, so the viewer must not print a state for it.
+        self.assertIn("not applicable (complete vehicle)", self.source)
+        self.assertIn("compatibility_state: record ? record.compatibility_state : null", self.source)
+
     def test_preview_paths_in_the_index_exist(self) -> None:
         checked = 0
         for asset in self.index["assets"]:

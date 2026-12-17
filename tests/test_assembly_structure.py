@@ -103,21 +103,59 @@ class AssemblyStructureTest(unittest.TestCase):
 
     def test_every_complete_vehicle_in_the_tree_has_a_record(self) -> None:
         coverage = load(ROOT / "data" / "exploded" / "coverage.json") or {}
-        in_tree = {str(a.get("asset_id")) for a in self.index.get("assets") or []
+        in_tree = {str(a.get("asset_id")): a for a in self.index.get("assets") or []
                    if a.get("asset_type") == "complete_vehicle"
                    and str(a.get("download_status") or "") == "downloaded"}
         covered: set[str] = set()
+        skipped: set[str] = set()
         for record in coverage.get("records") or []:
-            if record.get("status") not in ("built", "existing"):
-                continue
+            status = record.get("status")
             asset_id = str(record.get("asset_id"))
+            if status == "skipped_single_node":
+                # A skip is only allowed when the GLB really has one reachable node.
+                local = str((in_tree.get(asset_id) or {}).get("local_path") or "")
+                self.assertTrue(local, f"{asset_id}: no local_path")
+                reachable = self.reachable_nodes_of(ROOT / local)
+                self.assertEqual(len(reachable), 1,
+                                 f"{asset_id}: skipped as single node, {len(reachable)} reachable nodes")
+                skipped.add(asset_id)
+                continue
+            if status not in ("built", "existing"):
+                continue
             path = ROOT / str(record.get("metadata_path") or "")
             self.assertTrue(path.is_file(), f"{asset_id}: {record.get('metadata_path')}")
             built = load(path) or {}
             self.assertEqual(str(built.get("asset_id")), asset_id, f"{path.name}: asset id")
             covered.add(asset_id)
-        self.assertEqual(sorted(in_tree - covered), [],
+        self.assertEqual(sorted(set(in_tree) - covered - skipped), [],
                          "a complete vehicle whose GLB is in the tree has no exploded record")
+
+    @staticmethod
+    def reachable_nodes_of(path: Path) -> list:
+        """The node indices reachable from the glTF scene roots, as the builder walks them."""
+        import sys
+
+        tools = ROOT / "07_TOOLS_AND_CONVERSION" / "GLB_Optimization"
+        if str(tools) not in sys.path:
+            sys.path.insert(0, str(tools))
+        from exploded_view_builder import read_gltf_json  # noqa: E402
+
+        doc = read_gltf_json(path)
+        nodes = doc.get("nodes") or []
+        roots = [i for scene in doc.get("scenes") or []
+                 for i in scene.get("nodes") or [] if isinstance(i, int)]
+        if not roots:
+            children = {c for n in nodes for c in (n.get("children") or [])}
+            roots = [i for i in range(len(nodes)) if i not in children]
+        seen: set[int] = set()
+        stack = list(roots)
+        while stack:
+            index = stack.pop()
+            if index in seen or index >= len(nodes):
+                continue
+            seen.add(index)
+            stack.extend(c for c in nodes[index].get("children") or [] if isinstance(c, int))
+        return sorted(seen)
 
     def test_the_coverage_file_lists_every_complete_vehicle(self) -> None:
         coverage = load(ROOT / "data" / "exploded" / "coverage.json") or {}
