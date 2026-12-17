@@ -7,8 +7,8 @@ GLB's own node hierarchy; nothing is invented.
 | Measure | Complete vehicles |
 | --- | --- |
 | Complete vehicles in the repository | 709 |
-| Exploded records built in this run | 4 |
-| Exploded records already present | 90 |
+| Exploded records built in this run | 0 |
+| Exploded records already present | 94 |
 | Skipped: GitHub Release asset (not in the tree) | 612 |
 | Skipped: single node, nothing to separate | 3 |
 | Skipped: local file missing or unreadable | 0 |
@@ -27,7 +27,7 @@ GLB's own node hierarchy; nothing is invented.
 
 ## Vehicles by category
 
-### Complete_Vehicles (709, 4 built)
+### Complete_Vehicles (709, 0 built)
 
 - `G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-ATOLEIRO` — existing (an exploded assembly record already exists for this vehicle)
 - `G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-CANJICA` — existing (an exploded assembly record already exists for this vehicle)
@@ -119,13 +119,13 @@ GLB's own node hierarchy; nothing is invented.
 - `G3D-KAYQUER-RALLY-STREET-MINIVAN-PUDIM` — existing (an exploded assembly record already exists for this vehicle)
 - `G3D-KAYQUER-RALLY-STREET-WAGON-RAPADURA` — existing (an exploded assembly record already exists for this vehicle)
 - `G3D-KHRONOS-CARCONCEPT-001` — existing (an exploded assembly record already exists for this vehicle)
-- `G3D-KHRONOS-MILKTRUCK-001` — built
-- `G3D-KHRONOS-TOYCAR-001` — built
+- `G3D-KHRONOS-MILKTRUCK-001` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KHRONOS-TOYCAR-001` — existing (an exploded assembly record already exists for this vehicle)
 - `G3D-MINT-GEN-EV-AI-001` — skipped_single_node (the GLB has one node, so there is nothing to separate and no exploded layout is claimed)
-- `G3D-MINT-GEN-HATCH-LOWPOLY-001` — built
+- `G3D-MINT-GEN-HATCH-LOWPOLY-001` — existing (an exploded assembly record already exists for this vehicle)
 - `G3D-MINT-GEN-SEDAN-AI-001` — skipped_single_node (the GLB has one node, so there is nothing to separate and no exploded layout is claimed)
 - `G3D-MINT-GEN-SUV-AI-001` — skipped_single_node (the GLB has one node, so there is nothing to separate and no exploded layout is claimed)
-- `G3D-MINT-GEN-SUV-LOWPOLY-001` — built
+- `G3D-MINT-GEN-SUV-LOWPOLY-001` — existing (an exploded assembly record already exists for this vehicle)
 - `G3D-MINT-VEH-1920S-BOATTAIL-SPEEDSTER` — skipped_release_asset (the GLB is a GitHub Release asset and is not in this checkout; it was not downloaded, so no record is written without reading the file)
 - `G3D-MINT-VEH-1920S-ROADSTER-CAR` — skipped_release_asset (the GLB is a GitHub Release asset and is not in this checkout; it was not downloaded, so no record is written without reading the file)
 - `G3D-MINT-VEH-1920S-VINTAGE-TOURING-CAR` — skipped_release_asset (the GLB is a GitHub Release asset and is not in this checkout; it was not downloaded, so no record is written without reading the file)

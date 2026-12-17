@@ -5,8 +5,7 @@
   "offset_factor": 0.25,
   "counts": {
     "complete_vehicles": 709,
-    "built": 4,
-    "existing": 90,
+    "existing": 94,
     "skipped_release_asset": 612,
     "skipped_single_node": 3
   },
@@ -826,32 +825,18 @@
       "asset_name": "Complete vehicle: truck body and wheels with wheel-spin animation",
       "storage": null,
       "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CesiumMilkTruck",
-      "status": "built",
+      "status": "existing",
       "metadata_path": "06_METADATA/Exploded_Views/Milk_Truck_Cesium_exploded_assembly.json",
-      "node_count": 6,
-      "meshes": 2,
-      "components_with_a_mesh": 3,
-      "components_without_a_mesh": 3,
-      "node_name_differs_from_mesh_name": 1,
-      "name_differs_examples": [
-        "Wheels.001"
-      ],
-      "reason": null
+      "reason": "an exploded assembly record already exists for this vehicle"
     },
     {
       "asset_id": "G3D-KHRONOS-TOYCAR-001",
       "asset_name": "Complete vehicle: body, wheels, interior accents (toy car)",
       "storage": null,
       "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar",
-      "status": "built",
+      "status": "existing",
       "metadata_path": "06_METADATA/Exploded_Views/Toy_Car_Khronos_exploded_assembly.json",
-      "node_count": 11,
-      "meshes": 3,
-      "components_with_a_mesh": 3,
-      "components_without_a_mesh": 8,
-      "node_name_differs_from_mesh_name": 0,
-      "name_differs_examples": [],
-      "reason": null
+      "reason": "an exploded assembly record already exists for this vehicle"
     },
     {
       "asset_id": "G3D-MINT-GEN-EV-AI-001",
@@ -866,15 +851,9 @@
       "asset_name": "Complete vehicle: low-poly hatchback body and wheels",
       "storage": null,
       "source": "https://mint.gg/free-3d-models/sport-hatchback",
-      "status": "built",
+      "status": "existing",
       "metadata_path": "06_METADATA/Exploded_Views/Generic_Hatchback_LowPoly_exploded_assembly.json",
-      "node_count": 5,
-      "meshes": 5,
-      "components_with_a_mesh": 5,
-      "components_without_a_mesh": 0,
-      "node_name_differs_from_mesh_name": 0,
-      "name_differs_examples": [],
-      "reason": null
+      "reason": "an exploded assembly record already exists for this vehicle"
     },
     {
       "asset_id": "G3D-MINT-GEN-SEDAN-AI-001",
@@ -897,15 +876,9 @@
       "asset_name": "Complete vehicle: low-poly SUV body and wheels",
       "storage": null,
       "source": "https://mint.gg/free-3d-models/luxury-suv",
-      "status": "built",
+      "status": "existing",
       "metadata_path": "06_METADATA/Exploded_Views/Generic_SUV_LowPoly_exploded_assembly.json",
-      "node_count": 5,
-      "meshes": 5,
-      "components_with_a_mesh": 5,
-      "components_without_a_mesh": 0,
-      "node_name_differs_from_mesh_name": 0,
-      "name_differs_examples": [],
-      "reason": null
+      "reason": "an exploded assembly record already exists for this vehicle"
     },
     {
       "asset_id": "G3D-MINT-VEH-1920S-BOATTAIL-SPEEDSTER",
