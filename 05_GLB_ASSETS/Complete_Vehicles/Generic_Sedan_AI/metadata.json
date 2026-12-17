@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-MINT-GEN-SEDAN-AI-001",
+  "asset_type": "complete_vehicle",
+  "brand": "Unbranded",
+  "vehicle_model": "Teal Sedan Car (generic AI-generated sedan)",
+  "model_year": null,
+  "vehicle_generation": null,
+  "component_name": "Complete vehicle exterior: sedan body, glass, wheels",
+  "component_category": "Complete_Vehicles",
+  "original_file_format": "GLB",
+  "converted_file_format": null,
+  "source_url": "https://mint.gg/free-3d-models/teal-sedan-car",
+  "download_url": "https://cdn.mint.gg/owned-artifacts/5928bd52430cfb776f57c207f6514ee1fd8fc75dc351bed34793bb814c934265",
+  "author": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot maintained by mintdotgg/free-3d-models",
+  "license_type": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "commercial_use_permitted": true,
+  "attribution_required": false,
+  "attribution_text": "CC0 1.0 public domain dedication. Catalog: mintdotgg/free-3d-models.",
+  "file_size_bytes": 2043396,
+  "file_size_source": "Mint vehicles.csv (glb_bytes)",
+  "polygon_count": 19112,
+  "polygon_count_note": "Triangle count as listed in Mint vehicles.csv; verified by CI GLB parse.",
+  "texture_info": {
+    "embedded": true,
+    "note": "AI-generated textured GLB. Texture count not stated by the source."
+  },
+  "units_and_dimensions": {
+    "units": "meters (source-reported bounding box, normalized scale)",
+    "dimensions_m": {
+      "x": 0.8964,
+      "y": 0.6412,
+      "z": 1.9039
+    },
+    "note": "Bounding-box extents as reported in Mint vehicles.csv. The catalog normalizes models to roughly 1.9 m on the longest axis, so these are NOT real-world vehicle dimensions."
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "AI-generated generic sedan body. No interior, no separate mechanical parts, no scale reference; exterior visual proxy only. Explicitly NOT a replica of any production vehicle and NOT engineering data.",
+  "compatibility": {
+    "gltf_version": "2.0",
+    "container": "GLB",
+    "extensions_used": [],
+    "notes": "Standard GLB for web/Three.js, Unity, Unreal, Godot and Blender import. Single visual mesh set; not part-separated."
+  },
+  "download_status": "downloaded",
+  "validation_status": "pending_ci",
+  "local_path": "05_GLB_ASSETS/Complete_Vehicles/Generic_Sedan_AI/teal-sedan-car.glb",
+  "preview_path": "05_GLB_ASSETS/Complete_Vehicles/Generic_Sedan_AI/preview.webp",
+  "sha256": null,
+  "date_added": "2026-12-16",
+  "notes": [
+    "Catalog entry: https://github.com/mintdotgg/free-3d-models (CC0 catalog snapshot; category Cars and road vehicles).",
+    "AI-generated geometry can contain non-manifold parts and inconsistent naming; validate before use in X-Ray or exploded-view features."
+  ]
+}

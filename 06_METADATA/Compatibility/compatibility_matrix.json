@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "targets": [
+    {"target": "Three.js (GLTFLoader)", "glb": true, "gltf": true, "notes": "Core glTF 2.0 plus clearcoat, transmission, sheen, iridescence, emissive_strength and texture_transform extensions are supported. Check the viewer's docs for KHR_materials_variants support; otherwise the default variant renders."},
+    {"target": "Babylon.js", "glb": true, "gltf": true, "notes": "Supports the KHR material extensions used here, including KHR_materials_variants (as used by the Babylon.js Sandbox)."},
+    {"target": "Google <model-viewer>", "glb": true, "gltf": true, "notes": "Loads GLB with core PBR extensions. Camera nodes inside an asset (ToyCar has eight) are ignored by the default camera behaviour."},
+    {"target": "Unity (glTFast)", "glb": true, "gltf": true, "notes": "Import via the glTFast package; KHR_materials_variants is not imported as scenes by default."},
+    {"target": "Unreal Engine 5 (Interchange glTF)", "glb": true, "gltf": true, "notes": "Import static meshes; KHR_materials_variants not applied."},
+    {"target": "Godot 4", "glb": true, "gltf": true, "notes": "Native glTF 2.0 import."},
+    {"target": "Blender 4.x", "glb": true, "gltf": true, "notes": "Import/export with the built-in glTF 2.0 add-on; KHR_materials_variants imported as glTF Materials Variants where enabled."}
+  ],
+  "extension_matrix": [
+    {"extension": "KHR_materials_clearcoat", "assets": ["G3D-KHRONOS-CARCONCEPT-001", "G3D-KHRONOS-TOYCAR-001"]},
+    {"extension": "KHR_materials_transmission", "assets": ["G3D-KHRONOS-CARCONCEPT-001", "G3D-KHRONOS-TOYCAR-001"]},
+    {"extension": "KHR_materials_iridescence", "assets": ["G3D-KHRONOS-CARCONCEPT-001"]},
+    {"extension": "KHR_materials_emissive_strength", "assets": ["G3D-KHRONOS-CARCONCEPT-001"]},
+    {"extension": "KHR_materials_variants", "assets": ["G3D-KHRONOS-CARCONCEPT-001"]},
+    {"extension": "KHR_materials_sheen", "assets": ["G3D-KHRONOS-TOYCAR-001"]},
+    {"extension": "KHR_texture_transform", "assets": ["G3D-KHRONOS-CARCONCEPT-001", "G3D-KHRONOS-TOYCAR-001"]}
+  ],
+  "notes": "Every stored GLB declares its own extensionsUsed / extensionsRequired; validate_repo.py copies them into metadata.json's glb_report.extensions_used. The extension list above was taken from the source READMEs and is confirmed by CI against the parsed binary."
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "policy": {
+    "stored_files_require_permissive_license": true,
+    "allowed_license_types": ["CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "Public-Domain", "MIT", "Apache-2.0"],
+    "external_only_marker": "External-Only-Unverified",
+    "marketplace_purchases_are_never_stored": true,
+    "no_fabricated_download_urls": true
+  },
+  "licenses": [
+    {
+      "spdx": "CC0-1.0",
+      "name": "Creative Commons Zero 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "redistribution_permitted": true,
+      "commercial_use_permitted": true,
+      "attribution_required": false,
+      "assets_stored": 14,
+      "sources": [
+        {"name": "mintdotgg/free-3d-models (CC0 catalog: 11 Mint AI originals + 2 Kenney Car Kit vehicles)", "url": "https://github.com/mintdotgg/free-3d-models", "assets_stored": 13},
+        {"name": "KhronosGroup/glTF-Sample-Assets — Models/ToyCar", "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar", "assets_stored": 1}
+      ]
+    },
+    {
+      "spdx": "CC-BY-4.0",
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "redistribution_permitted": true,
+      "commercial_use_permitted": true,
+      "attribution_required": true,
+      "assets_stored": 2,
+      "attributions": [
+        {"asset_id": "G3D-KHRONOS-CARCONCEPT-001", "text": "Car Concept (c) 2024 Darmstadt Graphics Group GmbH, model and textures by Eric Chadwick, licensed CC BY 4.0. Source: KhronosGroup/glTF-Sample-Assets. Original concept car by Unity Fan (CC0). Khronos logo is a Khronos Group trademark."},
+        {"asset_id": "G3D-KHRONOS-MILKTRUCK-001", "text": "CesiumMilkTruck (c) 2017 Cesium, licensed CC BY 4.0. Source: KhronosGroup/glTF-Sample-Assets. Cesium logo is a trademark of Cesium; inclusion does not imply endorsement."}
+      ]
+    }
+  ],
+  "sources_checked": [
+    {"source": "KhronosGroup/glTF-Sample-Assets", "url": "https://github.com/KhronosGroup/glTF-Sample-Assets", "result": "3 automotive models stored (CarConcept, ToyCar, CesiumMilkTruck). Licences are stated per model in each model README (Legal section); only CC0/CC BY models were used."},
+    {"source": "mintdotgg/free-3d-models", "url": "https://github.com/mintdotgg/free-3d-models", "result": "13 car/component models stored (5 complete vehicles, 8 components). Catalog README declares the catalog data and the models it lists as CC0 1.0. The three Kenney Car Kit vehicles are Kenney's, not AI-generated."},
+    {"source": "KhronosGroup/glTF-Sample-Models (archived)", "url": "https://github.com/KhronosGroup/glTF-Sample-Models", "result": "Models 2CylinderEngine, GearboxAssy and Buggy were found, but their README files state no licence — only the geometry conversion credit. Not downloaded; recorded as external-only with an unverified licence."},
+    {"source": "Sketchfab", "url": "https://sketchfab.com", "result": "Search links only. Downloads need an account and licences vary per model (CC-BY, CC-BY-NC, Store licences); no licence was verified for redistribution in this pass, so nothing was downloaded."},
+    {"source": "TurboSquid", "url": "https://www.turbosquid.com", "result": "Search links only. Royalty-free licences prohibit redistribution of the source files; nothing was downloaded."},
+    {"source": "CGTrader", "url": "https://www.cgtrader.com", "result": "Search links only. Licences vary per model and prohibit redistribution; nothing was downloaded."},
+    {"source": "3D Warehouse", "url": "https://3dwarehouse.sketchup.com", "result": "Not used for downloads: terms restrict redistribution outside SketchUp. No files stored."},
+    {"source": "GrabCAD", "url": "https://grabcad.com", "result": "Not used for downloads: requires an account and community licence terms vary; no files stored."},
+    {"source": "TraceParts", "url": "https://www.traceparts.com", "result": "Not used for downloads: requires an account, redistribution restricted; no files stored."},
+    {"source": "3Dfindit", "url": "https://www.3dfindit.com", "result": "Not used for downloads: requires an account, redistribution restricted; no files stored."},
+    {"source": "COREVIS", "url": "https://www.corevis.com", "result": "Not reached in this pass; no files stored."},
+    {"source": "Manufacturer 3D portals (OEM press/CAD libraries)", "url": null, "result": "Not reached in this pass: most OEM portals require an account and their terms usually forbid redistribution of CAD files. No files stored."}
+  ]
+}

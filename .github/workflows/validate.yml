@@ -1,0 +1,41 @@
+name: Validate assets
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate structure, metadata and GLB integrity; rebuild index
+        run: python 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py --write
+
+      - name: Inspect every stored GLB
+        run: python 07_TOOLS_AND_CONVERSION/GLB_Optimization/inspect_glb.py 03_GENERIC_AUTOMOTIVE_COMPONENTS 04_CAD_ASSETS 05_GLB_ASSETS --summary
+
+      - name: Commit regenerated index, catalog and vehicle records
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ASSET_INDEX.json VEHICLE_CATALOG.csv 01_FOREIGN_VEHICLES 02_IRAN_MARKET_VEHICLES 03_GENERIC_AUTOMOTIVE_COMPONENTS 04_CAD_ASSETS 05_GLB_ASSETS 06_METADATA
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit."
+          else
+            git commit -m "chore: regenerate asset index, catalog and vehicle records"
+            git push
+          fi

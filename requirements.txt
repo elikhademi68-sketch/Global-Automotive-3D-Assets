@@ -1,0 +1,15 @@
+# Runtime requirements for the repository scripts.
+#
+# The validators (Validation/validate_repo.py, GLB_Optimization/glb_parser.py,
+# GLB_Optimization/inspect_glb.py) and the discovery script
+# (Discovery/discover_assets.py) use ONLY the Python standard library
+# (Python 3.10+), so CI needs no `pip install` step.
+#
+# The packages below are needed only for:
+#   * CAD_Conversion/convert_to_glb.py  (trimesh, numpy, Pillow)
+#   * Discovery/discover_assets.py --verify-remote (urllib is used; requests is optional)
+
+requests>=2.31.0
+trimesh[easy]>=4.0.0
+numpy>=1.26.0
+Pillow>=10.0.0

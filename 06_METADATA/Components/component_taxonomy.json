@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "vehicle_level_components": [
+    "Exterior",
+    "Interior",
+    "Engine",
+    "Transmission",
+    "Chassis",
+    "Suspension",
+    "Braking_System",
+    "Steering_System",
+    "Electrical_System",
+    "Fuel_System",
+    "Cooling_System",
+    "Exhaust_System",
+    "HVAC_System",
+    "Wheels_And_Tires",
+    "Fasteners_And_Small_Parts"
+  ],
+  "generic_categories": [
+    {"folder": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components", "asset_count": 3, "asset_ids": ["G3D-MINT-COMP-ENG-CRANKSHAFT-001", "G3D-MINT-COMP-ENG-V8BLOCK-001", "G3D-MINT-COMP-ENG-PISTON-001"]},
+    {"folder": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components", "asset_count": 1, "asset_ids": ["G3D-MINT-COMP-TRANS-GEARBOX-001"]},
+    {"folder": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Braking_Components", "asset_count": 1, "asset_ids": ["G3D-MINT-COMP-BRAKE-DISC-001"]},
+    {"folder": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components", "asset_count": 1, "asset_ids": ["G3D-MINT-COMP-SUSP-ASSY-001"]},
+    {"folder": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires", "asset_count": 1, "asset_ids": ["G3D-MINT-COMP-WHEEL-ALLOY-001"]},
+    {"folder": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components", "asset_count": 1, "asset_ids": ["G3D-MINT-COMP-CHASSIS-EV-001"]},
+    {"folder": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components", "asset_count": 0, "asset_ids": []},
+    {"folder": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Body_Parts", "asset_count": 0, "asset_ids": []},
+    {"folder": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Sensors", "asset_count": 0, "asset_ids": []},
+    {"folder": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners", "asset_count": 0, "asset_ids": []}
+  ],
+  "categories_added_to_the_brief_layout": [
+    {"folder": "Wheels_And_Tires", "reason": "the brief listed wheels only inside 01/02 vehicle folders; generic wheel assets needed a home"},
+    {"folder": "Chassis_Components", "reason": "the brief listed chassis only inside 01/02 vehicle folders; the generic EV chassis needed a home"}
+  ],
+  "note": "All generic component assets are AI-generated, accuracy class D, CC0, and are NOT tied to any manufacturer, engine code or vehicle. They exist as placeholders for exploded-view / X-Ray UI work."
+}

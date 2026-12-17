@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "note": "Curated list of sources that may be queried for candidates. A source belongs here only when its licence permits redistribution or when its catalogue can be searched without downloading files. Entries marked download_allowed=false are link-only sources.",
+  "sources": [
+    {
+      "name": "KhronosGroup/glTF-Sample-Assets",
+      "kind": "github_gltf_sample_assets",
+      "repo": "KhronosGroup/glTF-Sample-Assets",
+      "models_api": "https://api.github.com/repos/KhronosGroup/glTF-Sample-Assets/contents/Models",
+      "raw_base": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models",
+      "license_policy": "per_model_readme",
+      "license_note": "Each model README has a Legal section; store a model only when it states CC0 1.0 or CC BY 4.0 (or another permissive licence).",
+      "download_allowed": true
+    },
+    {
+      "name": "mintdotgg/free-3d-models",
+      "kind": "mint_catalog",
+      "repo": "mintdotgg/free-3d-models",
+      "csv_url": "https://mint.gg/free-3d-models/category/cars/vehicles.csv",
+      "catalog_json": "https://raw.githubusercontent.com/mintdotgg/free-3d-models/main/catalog.json",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_note": "Catalog README declares the catalog data and the models it lists as CC0 1.0.",
+      "download_allowed": true
+    },
+    {
+      "name": "Sketchfab search",
+      "kind": "search_link_only",
+      "search_url_template": "https://sketchfab.com/search?q={query}&type=models",
+      "license_policy": "per_model_unverified",
+      "download_allowed": false,
+      "note": "Account required; licences vary (CC BY, CC BY-NC, Store). Link only until a licence is verified on the model page."
+    },
+    {
+      "name": "TurboSquid search",
+      "kind": "search_link_only",
+      "search_url_template": "https://www.turbosquid.com/Search/3D-Models/{query_slug}",
+      "license_policy": "marketplace_no_redistribution",
+      "download_allowed": false
+    },
+    {
+      "name": "CGTrader search",
+      "kind": "search_link_only",
+      "search_url_template": "https://www.cgtrader.com/3d-models?keywords={query}",
+      "license_policy": "marketplace_no_redistribution",
+      "download_allowed": false
+    },
+    {
+      "name": "3D Warehouse",
+      "kind": "link_only",
+      "url": "https://3dwarehouse.sketchup.com",
+      "download_allowed": false,
+      "note": "Terms restrict redistribution outside SketchUp."
+    },
+    {
+      "name": "GrabCAD",
+      "kind": "link_only",
+      "url": "https://grabcad.com",
+      "download_allowed": false,
+      "note": "Account required; community licence terms vary."
+    },
+    {
+      "name": "TraceParts",
+      "kind": "link_only",
+      "url": "https://www.traceparts.com",
+      "download_allowed": false,
+      "note": "Account required; redistribution restricted."
+    },
+    {
+      "name": "3Dfindit",
+      "kind": "link_only",
+      "url": "https://www.3dfindit.com",
+      "download_allowed": false,
+      "note": "Account required; redistribution restricted."
+    }
+  ],
+  "vehicle_queries": [
+    "bmw x5 2024", "mercedes e-class 2024", "toyota camry 2024",
+    "hyundai tucson 2024", "kia sportage 2024", "porsche cayenne 2024",
+    "tesla model y 2024", "peugeot 206", "peugeot pars",
+    "samand", "saipa pride", "dena", "shahin"
+  ],
+  "component_keywords": [
+    "engine", "crankshaft", "piston", "gearbox", "transmission", "brake",
+    "caliper", "suspension", "wheel", "rim", "tire", "tyre", "chassis",
+    "exhaust", "muffler", "radiator", "alternator", "starter", "battery",
+    "steering", "injector", "turbo", "hook", "hinge", "bolt"
+  ]
+}
