@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Validation/audit_phase5_2.py",
+  "note": "Unified data quality and traceability audit of the Phase 5.2 platform data: identifiers, duplicates, references, provenance, licences, GLB records, hierarchy, vehicle metadata, compatibility evidence, OEM identifiers and schema versions. Every finding is reported with its subject and its evidence; nothing is edited; an info finding is a documented gap, not a defect.",
+  "severities": {
+    "error": "a reference that does not resolve, a missing identifier, a licence or schema version defect, a broken GLB record or invalid compatibility evidence",
+    "warning": "missing provenance, an inconsistent vehicle metadata field, an unverified OEM identification",
+    "info": "a documented gap: no OEM part number, no state A component"
+  },
+  "checked": {
+    "assets": 1435,
+    "compatibility_assessments": 726,
+    "component_records": 726,
+    "exploded_assemblies": 94,
+    "graph_edges": 5692,
+    "hierarchy_manufacturers": 46,
+    "local_files_checked": 823,
+    "mechanical_validations": 94,
+    "metadata_files_read": 1435,
+    "oem_identifications": 1435,
+    "provenance_entries": 1435,
+    "provenance_sources": 12,
+    "release_assets_inventoried": 612,
+    "system_assignments": 726,
+    "vehicle_compatibility_assessments": 13,
+    "vehicle_records": 13
+  },
+  "counts": {
+    "findings": 15,
+    "by_severity": {
+      "error": 0,
+      "warning": 13,
+      "info": 2
+    },
+    "by_kind": {
+      "inconsistent_vehicle_metadata": 13,
+      "invalid_compatibility_evidence": 1,
+      "unverified_oem_identifier": 1
+    }
+  },
+  "findings": [
+    {
+      "severity": "warning",
+      "kind": "inconsistent_vehicle_metadata",
+      "subject": "BMW_X5_2024",
+      "message": "compatibility_state is None"
+    },
+    {
+      "severity": "warning",
+      "kind": "inconsistent_vehicle_metadata",
+      "subject": "Dena",
+      "message": "compatibility_state is None"
+    },
+    {
+      "severity": "warning",
+      "kind": "inconsistent_vehicle_metadata",
+      "subject": "Hyundai_Tucson_2024",
+      "message": "compatibility_state is None"
+    },
+    {
+      "severity": "warning",
+      "kind": "inconsistent_vehicle_metadata",
+      "subject": "Kia_Sportage_2024",
+      "message": "compatibility_state is None"
+    },
+    {
+      "severity": "warning",
+      "kind": "inconsistent_vehicle_metadata",
+      "subject": "Mercedes-Benz_E-Class_2024",
+      "message": "compatibility_state is None"
+    },
+    {
+      "severity": "warning",
+      "kind": "inconsistent_vehicle_metadata",
+      "subject": "Peugeot_206",
+      "message": "compatibility_state is None"
+    },
+    {
+      "severity": "warning",
+      "kind": "inconsistent_vehicle_metadata",
+      "subject": "Peugeot_Pars",
+      "message": "compatibility_state is None"
+    },
+    {
+      "severity": "warning",
+      "kind": "inconsistent_vehicle_metadata",
+      "subject": "Porsche_Cayenne_2024",
+      "message": "compatibility_state is None"
+    },
+    {
+      "severity": "warning",
+      "kind": "inconsistent_vehicle_metadata",
+      "subject": "Pride",
+      "message": "compatibility_state is None"
+    },
+    {
+      "severity": "warning",
+      "kind": "inconsistent_vehicle_metadata",
+      "subject": "Samand",
+      "message": "compatibility_state is None"
+    },
+    {
+      "severity": "warning",
+      "kind": "inconsistent_vehicle_metadata",
+      "subject": "Shahin",
+      "message": "compatibility_state is None"
+    },
+    {
+      "severity": "warning",
+      "kind": "inconsistent_vehicle_metadata",
+      "subject": "Tesla_Model_Y_2024",
+      "message": "compatibility_state is None"
+    },
+    {
+      "severity": "warning",
+      "kind": "inconsistent_vehicle_metadata",
+      "subject": "Toyota_Camry_2024",
+      "message": "compatibility_state is None"
+    },
+    {
+      "severity": "info",
+      "kind": "unverified_oem_identifier",
+      "subject": "all assets",
+      "message": "no OEM part number is recorded for any asset: the cross-reference drop is empty"
+    },
+    {
+      "severity": "info",
+      "kind": "invalid_compatibility_evidence",
+      "subject": "all vehicles",
+      "message": "no vehicle has a state A component: no OEM part number is recorded"
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_phase5_2_graph.py",
+  "note": "The normalized entity graph of the platform: manufacturer -> brand -> vehicle -> generation -> model year -> configuration -> mechanical system -> assembly -> component -> 3D asset -> OEM identification -> compatibility evidence. Every entity has a stable id built from the identifier the committed data already stores; no entity is created without a source record. An edge restates a reference that already exists in the data files listed under 'sources'.",
+  "id_scheme": {
+    "manufacturer": "manufacturer:<manufacturer_id>",
+    "brand": "brand:<manufacturer_id>",
+    "vehicle": "vehicle:<vehicle_id>",
+    "generation": "generation:<vehicle_id>:<generation key or 'unspecified'>",
+    "model_year": "model_year:<vehicle_id>:<model year text or 'unspecified'>",
+    "configuration": "configuration:<vehicle_id>:generic_placeholder",
+    "system": "system:<system_id>",
+    "assembly": "assembly:<assembly_id>",
+    "component": "component:<assembly_id>#<component_id>",
+    "asset": "asset:<asset_id>",
+    "oem_identification": "oem_identification:<asset_id>",
+    "compatibility_evidence": "compatibility_evidence:<asset_id>"
+  },
+  "entity_types": [
+    {
+      "type": "manufacturer",
+      "count": 46,
+      "description": "A curated manufacturer record in data/manufacturers/."
+    },
+    {
+      "type": "brand",
+      "count": 46,
+      "description": "The brand identity of one manufacturer (one per curated manufacturer)."
+    },
+    {
+      "type": "vehicle",
+      "count": 13,
+      "description": "A stored vehicle record in data/vehicles/."
+    },
+    {
+      "type": "generation",
+      "count": 13,
+      "description": "The generation slot of a vehicle; the id carries 'unspecified' because no source names a generation."
+    },
+    {
+      "type": "model_year",
+      "count": 13,
+      "description": "The model-year slot; 'unspecified' when the vehicle record states no year."
+    },
+    {
+      "type": "configuration",
+      "count": 13,
+      "description": "The configuration slot (generic placeholder: no trim, engine or transmission code is recorded)."
+    },
+    {
+      "type": "system",
+      "count": 14,
+      "description": "One of the 14 mechanical systems in data/systems/index.json."
+    },
+    {
+      "type": "assembly",
+      "count": 94,
+      "description": "An exploded assembly record in 06_METADATA/Exploded_Views (a visualisation)."
+    },
+    {
+      "type": "component",
+      "count": 1781,
+      "description": "A glTF node inside an exploded assembly record (from the GLB node tree)."
+    },
+    {
+      "type": "asset",
+      "count": 1435,
+      "description": "A stored 3D asset in ASSET_INDEX.json."
+    },
+    {
+      "type": "oem_identification",
+      "count": 1435,
+      "description": "The OEM identification record of an asset (data/oem/index.json); confidence UNKNOWN where no evidence exists."
+    },
+    {
+      "type": "compatibility_evidence",
+      "count": 726,
+      "description": "The compatibility engine assessment of a component asset (data/compatibility/engine.json)."
+    }
+  ],
+  "edge_types": [
+    {
+      "code": 0,
+      "name": "manufacturer_has_brand",
+      "from": "manufacturer",
+      "to": "brand",
+      "count": 46,
+      "meaning": "The curated manufacturer record has its brand identity."
+    },
+    {
+      "code": 1,
+      "name": "brand_offers_vehicle",
+      "from": "brand",
+      "to": "vehicle",
+      "count": 13,
+      "meaning": "The brand has a stored vehicle record."
+    },
+    {
+      "code": 2,
+      "name": "vehicle_has_generation",
+      "from": "vehicle",
+      "to": "generation",
+      "count": 13,
+      "meaning": "The vehicle record's generation slot (missing_evidence when no source names one)."
+    },
+    {
+      "code": 3,
+      "name": "generation_has_model_year",
+      "from": "generation",
+      "to": "model_year",
+      "count": 13,
+      "meaning": "The model-year slot of the generation (unspecified when no source states one)."
+    },
+    {
+      "code": 4,
+      "name": "model_year_has_configuration",
+      "from": "model_year",
+      "to": "configuration",
+      "count": 13,
+      "meaning": "The configuration slot (generic placeholder: no trim, engine or transmission code is recorded)."
+    },
+    {
+      "code": 5,
+      "name": "configuration_covers_system",
+      "from": "configuration",
+      "to": "system",
+      "count": 182,
+      "meaning": "The 14 mechanical systems the platform tracks per configuration."
+    },
+    {
+      "code": 6,
+      "name": "system_generic_asset",
+      "from": "system",
+      "to": "asset",
+      "count": 726,
+      "meaning": "The stored generic (state C) component asset classified into this system by its category and subcategory."
+    },
+    {
+      "code": 7,
+      "name": "vehicle_applicable_generic_component",
+      "from": "vehicle",
+      "to": "asset",
+      "count": 104,
+      "meaning": "The vehicle record lists this generic component asset as applicable."
+    },
+    {
+      "code": 8,
+      "name": "vehicle_generic_proxy",
+      "from": "vehicle",
+      "to": "asset",
+      "count": 16,
+      "meaning": "The vehicle record lists this asset as its generic proxy."
+    },
+    {
+      "code": 9,
+      "name": "asset_has_exploded_assembly",
+      "from": "asset",
+      "to": "assembly",
+      "count": 94,
+      "meaning": "An exploded assembly record exists for this asset (a radial visualisation, mechanical_relationship_claimed false)."
+    },
+    {
+      "code": 10,
+      "name": "assembly_contains_component",
+      "from": "assembly",
+      "to": "component",
+      "count": 1781,
+      "meaning": "The exploded assembly record lists this glTF node."
+    },
+    {
+      "code": 11,
+      "name": "component_parent_of",
+      "from": "component",
+      "to": "component",
+      "count": 530,
+      "meaning": "The parent id stored in the exploded assembly record for this node."
+    },
+    {
+      "code": 12,
+      "name": "asset_has_oem_identification",
+      "from": "asset",
+      "to": "oem_identification",
+      "count": 1435,
+      "meaning": "The OEM identification record of this asset (confidence is UNKNOWN when no evidence-backed identification exists)."
+    },
+    {
+      "code": 13,
+      "name": "asset_has_compatibility_assessment",
+      "from": "asset",
+      "to": "compatibility_evidence",
+      "count": 726,
+      "meaning": "The compatibility engine assessment and its evidence trail for this component asset."
+    }
+  ],
+  "counts": {
+    "entities": 5629,
+    "entity_types": 12,
+    "edges": 5692,
+    "edge_types": 14,
+    "edges_by_type": {
+      "manufacturer_has_brand": 46,
+      "brand_offers_vehicle": 13,
+      "vehicle_has_generation": 13,
+      "generation_has_model_year": 13,
+      "model_year_has_configuration": 13,
+      "configuration_covers_system": 182,
+      "system_generic_asset": 726,
+      "vehicle_applicable_generic_component": 104,
+      "vehicle_generic_proxy": 16,
+      "asset_has_exploded_assembly": 94,
+      "assembly_contains_component": 1781,
+      "component_parent_of": 530,
+      "asset_has_oem_identification": 1435,
+      "asset_has_compatibility_assessment": 726
+    },
+    "entities_by_type": {
+      "assembly": 94,
+      "asset": 1435,
+      "brand": 46,
+      "compatibility_evidence": 726,
+      "component": 1781,
+      "configuration": 13,
+      "generation": 13,
+      "manufacturer": 46,
+      "model_year": 13,
+      "oem_identification": 1435,
+      "system": 14,
+      "vehicle": 13
+    }
+  },
+  "sources": [
+    {
+      "document": "ASSET_INDEX.json",
+      "schema_version": "1.0"
+    },
+    {
+      "document": "data/manufacturers/index.json",
+      "schema_version": "1.0"
+    },
+    {
+      "document": "data/vehicles/index.json",
+      "schema_version": "1.0"
+    },
+    {
+      "document": "data/exploded/index.json",
+      "schema_version": "1.0"
+    },
+    {
+      "document": "data/systems/index.json",
+      "schema_version": "1.0"
+    },
+    {
+      "document": "data/exploded/hierarchies.json",
+      "schema_version": "1.0"
+    },
+    {
+      "document": "data/oem/index.json",
+      "schema_version": "1.0"
+    },
+    {
+      "document": "data/compatibility/engine.json",
+      "schema_version": "1.0"
+    }
+  ],
+  "migrations": "data/graph documents are upgraded by 07_TOOLS_AND_CONVERSION/Intelligence/schema_migrations.py"
+}
