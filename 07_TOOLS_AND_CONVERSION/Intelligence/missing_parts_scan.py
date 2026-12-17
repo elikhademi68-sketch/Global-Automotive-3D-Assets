@@ -75,12 +75,22 @@ def next_link(link_header: str | None, base: str) -> str | None:
 
 
 def tokens_of(stem: str) -> set[str]:
-    return {t for t in re.split(r"[^a-z0-9]+", stem.lower()) if t}
+    return set(ordered_tokens(stem))
 
 
-def matches(target_id: str, low: str, tokens: set[str]) -> bool:
+def ordered_tokens(stem: str) -> list[str]:
+    return [t for t in re.split(r"[^a-z0-9]+", stem.lower()) if t]
+
+
+def matches(target_id: str, low: str, ordered: list[str]) -> bool:
+    tokens = set(ordered)
     if target_id == "fasteners":
-        if not tokens & FASTENER_TOKENS:
+        # A fastener asset is named prefix_bolt_..., screw_..., hardware_screw_..., so the
+        # fastener word must be the prefix or the first word after it; a "washer" or
+        # "clamp" further into the name is usually an appliance or a medical tool
+        # (equipment_parts_washer_cabinet, instrument_bone_clamp) and is not listed.
+        head = set(ordered[:2])
+        if not head & FASTENER_TOKENS:
             return False
         if any(word in low for word in WASHER_SYSTEM_WORDS):
             return False
@@ -112,8 +122,10 @@ def main() -> int:
     if not source:
         print("FATAL: nvidia-simready-car-parts missing from the acquisition plan", file=sys.stderr)
         return 1
-    prefix_map = {str(k).lower() for k in (source.get("prefix_map") or {})}
-    exclude = {str(k).lower() for k in (source.get("exclude_prefixes") or [])}
+    # The plan's prefix_map keys carry the trailing underscore ("airSystem_");
+    # file stems are split on "_", so both sides use the bare prefix.
+    prefix_map = {str(k).lower().rstrip("_") for k in (source.get("prefix_map") or {})}
+    exclude = {str(k).lower().rstrip("_") for k in (source.get("exclude_prefixes") or [])}
     dataset_licence = source.get("license_type") or "CC-BY-4.0"
 
     entries: list[dict[str, Any]] = []
@@ -138,7 +150,8 @@ def main() -> int:
         stem = Path(path).stem
         size = int(entry.get("size") or 0)
         prefix = stem.split("_")[0].lower()
-        tokens = tokens_of(stem)
+        ordered = ordered_tokens(stem)
+        tokens = set(ordered)
         low = stem.lower()
         is_mapped = prefix in prefix_map
         is_excluded = prefix in exclude
@@ -153,7 +166,7 @@ def main() -> int:
             if len(bucket["examples"]) < 5:
                 bucket["examples"].append(stem)
         for target_id, title, rule in TARGETS:
-            if matches(target_id, low, tokens):
+            if matches(target_id, low, ordered):
                 target_hits[target_id].append({
                     "id": stem,
                     "prefix": prefix,

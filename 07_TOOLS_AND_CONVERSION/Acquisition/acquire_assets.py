@@ -357,6 +357,7 @@ def candidates_hf_dataset(source: dict, stats: dict, existing_urls: set[str]) ->
             break
         url = next_url
     prefix_map = source.get("prefix_map") or {}
+    id_map = source.get("id_map") or {}
     exclude = [p.lower() for p in source.get("exclude_prefixes") or []]
     max_file = source.get("max_file_bytes", 12582912)
     selected: list[tuple[str, int, str]] = []
@@ -369,7 +370,12 @@ def candidates_hf_dataset(source: dict, stats: dict, existing_urls: set[str]) ->
         if any(low.startswith(prefix) for prefix in exclude):
             stats["skipped_excluded_prefix"] += 1
             continue
-        category_key = next((v for k, v in prefix_map.items() if low.startswith(k.lower())), None)
+        # An id_map names individual files (a curated parts list); a prefix_map
+        # matches a whole directory prefix.  id_map is checked first so a curated
+        # entry can steer one file to a category its prefix would not imply.
+        category_key = id_map.get(ident)
+        if category_key is None:
+            category_key = next((v for k, v in prefix_map.items() if low.startswith(k.lower())), None)
         if not category_key:
             stats["skipped_unmapped"] += 1
             continue
