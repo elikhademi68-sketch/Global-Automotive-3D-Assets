@@ -59,6 +59,8 @@ class SchemaVersionTest(unittest.TestCase):
 
     def test_every_document_kind_has_a_current_version(self) -> None:
         for kind in DOCUMENTS:
+            if kind == "components":
+                continue  # a directory of component documents, checked file by file above
             self.assertIn(kind, migrations.DOCUMENT_VERSIONS, kind)
         for kind, version in migrations.DOCUMENT_VERSIONS.items():
             self.assertRegex(version, r"^\d+\.\d+$", kind)

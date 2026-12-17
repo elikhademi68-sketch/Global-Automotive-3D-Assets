@@ -111,7 +111,7 @@ class MechanicalValidationTest(unittest.TestCase):
         for asset_id, record in self.assemblies.items():
             semantic = record.get("semantic") or {}
             self.assertEqual(semantic.get("classified_components", 0) + semantic.get("unclassified_components", 0),
-                             record["node_count"], asset_id)
+                             (record.get("counts") or {}).get("components"), asset_id)
             self.assertEqual(record["states"]["SEMANTICALLY_CLASSIFIED"],
                              semantic.get("classified_components", 0) > 0, asset_id)
 
