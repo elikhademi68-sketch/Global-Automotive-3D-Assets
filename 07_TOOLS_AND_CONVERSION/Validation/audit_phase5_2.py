@@ -177,9 +177,10 @@ def audit() -> dict[str, Any]:
                           f"manufacturer_id {record.get('manufacturer_id')!r} is not a curated manufacturer")
         if record.get("market") not in {"foreign", "iran"}:
             audit_run.add("warning", "inconsistent_vehicle_metadata", vid, f"market is {record.get('market')!r}")
-        if record.get("compatibility_state") != "C":
+        vehicle_state = (record.get("compatible_components") or {}).get("state")
+        if vehicle_state != "C":
             audit_run.add("warning", "inconsistent_vehicle_metadata", vid,
-                          f"compatibility_state is {record.get('compatibility_state')!r}")
+                          f"compatible_components.state is {vehicle_state!r}")
         source_record = ROOT / str(record.get("source_record") or "")
         if not source_record.is_file():
             audit_run.add("error", "incorrect_hierarchy_reference", vid,

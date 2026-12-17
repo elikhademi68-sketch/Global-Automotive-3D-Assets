@@ -24,6 +24,10 @@ on:
         description: "Comma-separated asset ids to fetch (empty = the next pending assets)"
         required: false
         default: ""
+  push:
+    paths:
+      - "07_TOOLS_AND_CONVERSION/Acquisition/fetch_release_assets.py"
+      - ".github/workflows/acquire_release_assets.yml"
 
 permissions:
   contents: write
