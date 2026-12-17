@@ -30,14 +30,13 @@ was not read.
 | Severity | Findings | What it means |
 | --- | --- | --- |
 | error | 0 | a reference that does not resolve, a missing identifier, a licence or schema version defect, a broken GLB record or invalid compatibility evidence |
-| warning | 13 | missing provenance, an inconsistent vehicle metadata field, an unverified OEM identification |
+| warning | 0 | missing provenance, an inconsistent vehicle metadata field, an unverified OEM identification |
 | info | 2 | a documented gap: no OEM part number, no state A component |
 
 ## Findings by kind
 
 | Kind | Findings |
 | --- | --- |
-| inconsistent_vehicle_metadata | 13 |
 | invalid_compatibility_evidence | 1 |
 | unverified_oem_identifier | 1 |
 
@@ -45,19 +44,6 @@ was not read.
 
 | Severity | Kind | Subject | Evidence |
 | --- | --- | --- | --- |
-| warning | inconsistent_vehicle_metadata | BMW_X5_2024 | compatibility_state is None |
-| warning | inconsistent_vehicle_metadata | Dena | compatibility_state is None |
-| warning | inconsistent_vehicle_metadata | Hyundai_Tucson_2024 | compatibility_state is None |
-| warning | inconsistent_vehicle_metadata | Kia_Sportage_2024 | compatibility_state is None |
-| warning | inconsistent_vehicle_metadata | Mercedes-Benz_E-Class_2024 | compatibility_state is None |
-| warning | inconsistent_vehicle_metadata | Peugeot_206 | compatibility_state is None |
-| warning | inconsistent_vehicle_metadata | Peugeot_Pars | compatibility_state is None |
-| warning | inconsistent_vehicle_metadata | Porsche_Cayenne_2024 | compatibility_state is None |
-| warning | inconsistent_vehicle_metadata | Pride | compatibility_state is None |
-| warning | inconsistent_vehicle_metadata | Samand | compatibility_state is None |
-| warning | inconsistent_vehicle_metadata | Shahin | compatibility_state is None |
-| warning | inconsistent_vehicle_metadata | Tesla_Model_Y_2024 | compatibility_state is None |
-| warning | inconsistent_vehicle_metadata | Toyota_Camry_2024 | compatibility_state is None |
 | info | unverified_oem_identifier | all assets | no OEM part number is recorded for any asset: the cross-reference drop is empty |
 | info | invalid_compatibility_evidence | all vehicles | no vehicle has a state A component: no OEM part number is recorded |
 

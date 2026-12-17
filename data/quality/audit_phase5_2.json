@@ -26,97 +26,18 @@
     "vehicle_records": 13
   },
   "counts": {
-    "findings": 15,
+    "findings": 2,
     "by_severity": {
       "error": 0,
-      "warning": 13,
+      "warning": 0,
       "info": 2
     },
     "by_kind": {
-      "inconsistent_vehicle_metadata": 13,
       "invalid_compatibility_evidence": 1,
       "unverified_oem_identifier": 1
     }
   },
   "findings": [
-    {
-      "severity": "warning",
-      "kind": "inconsistent_vehicle_metadata",
-      "subject": "BMW_X5_2024",
-      "message": "compatibility_state is None"
-    },
-    {
-      "severity": "warning",
-      "kind": "inconsistent_vehicle_metadata",
-      "subject": "Dena",
-      "message": "compatibility_state is None"
-    },
-    {
-      "severity": "warning",
-      "kind": "inconsistent_vehicle_metadata",
-      "subject": "Hyundai_Tucson_2024",
-      "message": "compatibility_state is None"
-    },
-    {
-      "severity": "warning",
-      "kind": "inconsistent_vehicle_metadata",
-      "subject": "Kia_Sportage_2024",
-      "message": "compatibility_state is None"
-    },
-    {
-      "severity": "warning",
-      "kind": "inconsistent_vehicle_metadata",
-      "subject": "Mercedes-Benz_E-Class_2024",
-      "message": "compatibility_state is None"
-    },
-    {
-      "severity": "warning",
-      "kind": "inconsistent_vehicle_metadata",
-      "subject": "Peugeot_206",
-      "message": "compatibility_state is None"
-    },
-    {
-      "severity": "warning",
-      "kind": "inconsistent_vehicle_metadata",
-      "subject": "Peugeot_Pars",
-      "message": "compatibility_state is None"
-    },
-    {
-      "severity": "warning",
-      "kind": "inconsistent_vehicle_metadata",
-      "subject": "Porsche_Cayenne_2024",
-      "message": "compatibility_state is None"
-    },
-    {
-      "severity": "warning",
-      "kind": "inconsistent_vehicle_metadata",
-      "subject": "Pride",
-      "message": "compatibility_state is None"
-    },
-    {
-      "severity": "warning",
-      "kind": "inconsistent_vehicle_metadata",
-      "subject": "Samand",
-      "message": "compatibility_state is None"
-    },
-    {
-      "severity": "warning",
-      "kind": "inconsistent_vehicle_metadata",
-      "subject": "Shahin",
-      "message": "compatibility_state is None"
-    },
-    {
-      "severity": "warning",
-      "kind": "inconsistent_vehicle_metadata",
-      "subject": "Tesla_Model_Y_2024",
-      "message": "compatibility_state is None"
-    },
-    {
-      "severity": "warning",
-      "kind": "inconsistent_vehicle_metadata",
-      "subject": "Toyota_Camry_2024",
-      "message": "compatibility_state is None"
-    },
     {
       "severity": "info",
       "kind": "unverified_oem_identifier",
