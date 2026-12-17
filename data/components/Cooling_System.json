@@ -3,12 +3,12 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
   "category": "Cooling_System",
   "title": "Cooling",
-  "asset_count": 23,
+  "asset_count": 24,
   "subcategories": [
     {
       "id": "radiators",
       "title": "Radiators",
-      "asset_count": 11,
+      "asset_count": 12,
       "asset_ids": [
         "G3D-KAYQUER-CARPARTS-RADIATOR-N1",
         "G3D-KAYQUER-CARPARTS-RADIATOR-N2",
@@ -19,6 +19,7 @@
         "G3D-MINT-COMP-CAR-RADIATOR",
         "G3D-SIMREADY-COOLINGSYSTEM-RADIATOR-A01",
         "G3D-SIMREADY-COOLINGSYSTEM-RADIATOR-B01",
+        "G3D-SIMREADY-COOLINGSYSTEM-RADIATOR-C01",
         "G3D-SIMREADY-COOLINGSYSTEM-RADIATOR-D01",
         "G3D-VINISH-RADIATOR-AND-FAN"
       ]
@@ -1235,6 +1236,75 @@
         "scale_confidence": "measured",
         "geometry_quality": "525552 triangles, 468323 vertices, 1 meshes, 3 nodes",
         "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-COOLINGSYSTEM-RADIATOR-C01",
+      "name": "Radiator (variant c01)",
+      "category": "Cooling_System",
+      "subcategory": "radiators",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Variant_C01_SimReady/coolingsystem_radiator_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/coolingSystem_radiator_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "coolingSystem_radiator_c01.glb",
+      "sha256": "47d0056323114776f341c8f4a8c6b2197deb8a08782b74517a782e85316bab19",
+      "file_size_bytes": 13975836,
+      "polygon_count": 2138781,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -7056.0,
+            -29083.0,
+            -32767.0
+          ],
+          "max": [
+            7056.0,
+            29083.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -7056.0,
+            -29083.0,
+            -32767.0
+          ],
+          "max": [
+            7056.0,
+            29083.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "2138781 triangles, 1287837 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "5 textures, 5 images, embedded=True, webp=True",
         "validation_status": "valid"
       }
     },

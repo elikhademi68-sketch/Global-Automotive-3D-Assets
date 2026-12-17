@@ -49,7 +49,7 @@ A copy-link button copies the current URL.
 | Iranian-market panel | the 21 Iranian vehicles from `data/iran_vehicles/index.json` |
 | Mobile layout | single column, scrollable sidebar, touch-sized controls |
 
-The list and the compare picker cover 1434 stored assets, 725 of them components;
+The list and the compare picker cover 1435 stored assets, 726 of them components;
 a whole vehicle can be compared with a component, which is how a generic stand-in is judged
 against a real model.
 

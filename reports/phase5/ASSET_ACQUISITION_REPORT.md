@@ -3,8 +3,8 @@
 Every recorded acquisition run, in order, with the stage counts the pipeline itself wrote to
 `06_METADATA/Acquisition/acquisition_report.json`. Nothing here is estimated.
 
-- Runs recorded: **8**
-- Latest run: **2026-12-17T21:31:59Z**
+- Runs recorded: **9**
+- Latest run: **2026-12-17T21:35:37Z**
 
 | Run | Discovered | Downloaded | Converted | Validated | Rejected | Duplicates | Already present | Unmapped | Bytes stored |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -16,27 +16,28 @@ Every recorded acquisition run, in order, with the stage counts the pipeline its
 | 2026-12-17T20:52:46Z | 66 | 63 | 0 | 63 | 3 | 0 | 1404 | 10032 | 58965296 |
 | 2026-12-17T21:23:54Z | 6 | 6 | 0 | 6 | 0 | 0 | 1467 | 10029 | 57649576 |
 | 2026-12-17T21:31:59Z | 0 | 0 | 0 | 0 | 0 | 0 | 1473 | 10029 | 0 |
+| 2026-12-17T21:35:37Z | 1 | 1 | 0 | 1 | 0 | 0 | 1473 | 10029 | 13975836 |
 
 ## The latest run, per source
 
-| Source | candidates | skipped_budget | skipped_excluded_prefix | skipped_existing | skipped_size_cap | skipped_unmapped |
-| --- | --- | --- | --- | --- | --- | --- |
-| kayquer-car-parts | 0 | 0 | 0 | 190 | 0 | 0 |
-| kayquer-wheels-tires | 0 | 0 | 0 | 153 | 0 | 0 |
-| mint-car-parts | 0 | 0 | 0 | 42 | 0 | 0 |
-| nvidia-simready-car-parts | 0 | 0 | 22 | 256 | 1 | 2316 |
-| vinish-car-parts | 0 | 0 | 0 | 12 | 0 | 0 |
-| nvidia-simready-hvac | 0 | 0 | 0 | 6 | 0 | 2589 |
-| nvidia-simready-assemblies | 0 | 0 | 0 | 16 | 0 | 2579 |
-| nvidia-simready-service-parts | 0 | 0 | 0 | 50 | 0 | 2545 |
-| kayquer-rally-cars | 0 | 0 | 0 | 89 | 0 | 0 |
-| mint-cars-catalog | 0 | 0 | 0 | 659 | 0 | 0 |
+| Source | bytes_downloaded | bytes_stored | candidates | downloaded | previews_saved | skipped_budget | skipped_excluded_prefix | skipped_existing | skipped_unmapped | validated |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| kayquer-car-parts | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 190 | 0 | 0 |
+| kayquer-wheels-tires | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 153 | 0 | 0 |
+| mint-car-parts | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 42 | 0 | 0 |
+| nvidia-simready-car-parts | 13975836 | 13975836 | 1 | 1 | 1 | 0 | 22 | 256 | 2316 | 1 |
+| vinish-car-parts | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 |
+| nvidia-simready-hvac | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 2589 | 0 |
+| nvidia-simready-assemblies | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | 2579 | 0 |
+| nvidia-simready-service-parts | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 50 | 2545 | 0 |
+| kayquer-rally-cars | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 89 | 0 | 0 |
+| mint-cars-catalog | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 659 | 0 | 0 |
 
 ## Storage
 
 | Storage tier | Assets | Why |
 | --- | --- | --- |
-| Git tree | 822 | metadata, previews and every GLB under GitHub's 50 MiB soft limit |
+| Git tree | 823 | metadata, previews and every GLB under GitHub's 50 MiB soft limit |
 | GitHub Release assets | 612 | bulk binaries kept out of the tree; `asset_url` in metadata and in `ASSET_INDEX.json` |
 
 The release strategy is unchanged: Git holds the metadata, the schemas and the index; a large

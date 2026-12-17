@@ -13,7 +13,7 @@ reason, rather than being left out.
 | `brakeSystem_` | 12 | 12 | mapped by prefix |
 | `carFrame_` | 1 | 1 | mapped by prefix |
 | `consumable_` | 77 | 31 | named files only |
-| `coolingSystem_` | 14 | 13 | mapped by prefix |
+| `coolingSystem_` | 14 | 14 | mapped by prefix |
 | `drivetrain_` | 15 | 15 | mapped by prefix |
 | `electricalSystem_` | 12 | 12 | mapped by prefix |
 | `engineAssembly_` | 4 | 4 | mapped by prefix |
@@ -75,6 +75,10 @@ assets than the most recent run downloaded.
 - `G3D-SIMREADY-CONSUMABLE-OIL-SEAL-LARGE-D01`
 - `G3D-SIMREADY-CONSUMABLE-OIL-SEAL-LARGE-E01`
 - `G3D-SIMREADY-CONSUMABLE-OIL-SEAL-LARGE-F01`
+
+### `coolingsystem` (1)
+
+- `G3D-SIMREADY-COOLINGSYSTEM-RADIATOR-C01`
 
 ### `engine` (2)
 

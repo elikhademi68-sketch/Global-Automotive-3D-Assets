@@ -13,7 +13,7 @@ Source: `data/exploded/assemblies.json` and `data/exploded/index.json`.
 | Suspension | Suspension_Components | 44 | 0 | 1 | no_evidence_backed_mechanical_assembly |
 | Braking system | Braking_Components | 38 | 0 | 1 | no_evidence_backed_mechanical_assembly |
 | Steering system | Steering_Components | 18 | 0 | 1 | no_evidence_backed_mechanical_assembly |
-| HVAC | HVAC_System, Cooling_System | 31 | 0 | 1 | no_evidence_backed_mechanical_assembly |
+| HVAC | HVAC_System, Cooling_System | 32 | 0 | 1 | no_evidence_backed_mechanical_assembly |
 | Electrical system | Electrical_Components, Sensors_And_Electronics | 33 | 0 | 1 | no_evidence_backed_mechanical_assembly |
 
 ## The rule for an assembly claim

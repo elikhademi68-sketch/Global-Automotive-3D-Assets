@@ -128,7 +128,7 @@ Not acquired: No NVIDIA GitHub repository was found that publishes automotive 3D
 
 ## Attribution as stored
 
-342 stored assets require attribution; 1092 are CC0 1.0,
+343 stored assets require attribution; 1092 are CC0 1.0,
 which requires none. `LICENSE-ATTRIBUTION.txt` is generated from the asset metadata at build time,
 so a CC BY asset cannot exist in the index without an attribution line naming its creator, its
 licence and its source URL.

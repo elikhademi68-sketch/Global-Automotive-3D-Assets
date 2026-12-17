@@ -10,13 +10,13 @@ and the parity checks that go with them.
 
 | Measure | Value |
 | --- | --- |
-| Stored assets | 1434 |
+| Stored assets | 1435 |
 | Complete vehicles | 709 |
-| Components | 725 |
+| Components | 726 |
 | Manufacturer records | 46 |
 | Manufacturers with vehicle records | 11 |
 | Vehicle records | 13 |
-| Compatibility state A / B / C (assets) | 0 / 0 / 725 |
+| Compatibility state A / B / C (assets) | 0 / 0 / 726 |
 | OEM cross-reference entries accepted | 0 |
 | OEM cross-reference entries rejected | 0 |
 | Exploded assemblies | 1 |
@@ -27,14 +27,14 @@ Latest acquisition run (`06_METADATA/Acquisition/acquisition_report.json`)
 
 | Field | Value |
 | --- | --- |
-| run_id | 2026-12-17T21:31:59Z |
-| assets_discovered | 0 |
-| assets_downloaded | 0 |
-| assets_validated | 0 |
+| run_id | 2026-12-17T21:35:37Z |
+| assets_discovered | 1 |
+| assets_downloaded | 1 |
+| assets_validated | 1 |
 | assets_rejected | 0 |
 | assets_duplicate_skipped | 0 |
 | assets_failed_download | 0 |
-| previews_saved | 0 |
+| previews_saved | 1 |
 
 ## What Phase 5 adds
 

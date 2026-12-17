@@ -5,18 +5,18 @@ the asset's `units_and_dimensions` note and its source (see the builder's `scale
 
 | Accuracy class | Assets |
 | --- | --- |
-| B | 328 |
+| B | 329 |
 | C | 15 |
 | D | 1091 |
 
 | Scale confidence | Components |
 | --- | --- |
-| measured | 328 |
+| measured | 329 |
 | normalised | 42 |
 | source_documented | 12 |
 | unknown | 343 |
 
-- Components whose GLB declares `KHR_mesh_quantization` (accessor bounds are quantization-space, not metres): **328**
+- Components whose GLB declares `KHR_mesh_quantization` (accessor bounds are quantization-space, not metres): **329**
 - Known physical dimensions are recorded only where the source states them (SimReady: measured at real scale;
   vinish.dev: listing dimensions; Mint and kayquer: catalog-normalised visual scale only).
 - No physical dimension was invented by this builder: `known_dimensions` is copied from the asset's
@@ -34,7 +34,7 @@ the asset's `units_and_dimensions` note and its source (see the builder's `scale
 | mint-cars-catalog | 612 | CC0-1.0 | 1166644560 | github_release |
 | mint-originals | 13 | CC0-1.0 | 22216160 | repository |
 | nvidia-simready-assemblies | 16 | CC-BY-4.0 | 91732556 | repository |
-| nvidia-simready-car-parts | 256 | CC-BY-4.0 | 420102336 | repository |
+| nvidia-simready-car-parts | 257 | CC-BY-4.0 | 434078172 | repository |
 | nvidia-simready-hvac | 6 | CC-BY-4.0 | 2046692 | repository |
 | nvidia-simready-service-parts | 50 | CC-BY-4.0 | 22652660 | repository |
 | vinish-car-parts | 12 | CC-BY-4.0 | 2220764 | repository |

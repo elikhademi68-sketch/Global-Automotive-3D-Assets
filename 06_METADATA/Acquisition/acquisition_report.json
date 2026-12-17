@@ -2,6 +2,161 @@
   "schema_version": "1.0",
   "runs": [
     {
+      "run_id": "2026-12-17T21:35:37Z",
+      "trigger": "all enabled sources",
+      "plan": "07_TOOLS_AND_CONVERSION/Acquisition/acquisition_plan.json",
+      "totals": {
+        "assets_discovered": 1,
+        "assets_downloaded": 1,
+        "assets_converted": 0,
+        "assets_validated": 1,
+        "assets_validated_with_warnings": 0,
+        "assets_duplicate_skipped": 0,
+        "assets_rejected": 0,
+        "assets_failed_download": 0,
+        "assets_already_present": 1473,
+        "assets_skipped_size_cap": 0,
+        "assets_skipped_budget": 0,
+        "assets_skipped_unmapped_part": 10029,
+        "bytes_stored": 13975836,
+        "previews_saved": 1
+      },
+      "sources": [
+        {
+          "id": "kayquer-car-parts",
+          "kind": "github_tree",
+          "description": "Car Parts Low Poly 3D Models: 190 binary glTF files, 31 part types x stock + 5 upgrade levels + 4 prize parts",
+          "candidates": 0,
+          "skipped_budget": 0,
+          "skipped_existing": 190,
+          "skipped_unmapped": 0,
+          "validated_asset_ids": []
+        },
+        {
+          "id": "kayquer-wheels-tires",
+          "kind": "github_tree",
+          "description": "Car Wheels & Tires Low Poly 3D Models: 39 rims, 36 tires in 9 types and 39 wheel+tire sets (CC0)",
+          "candidates": 0,
+          "skipped_budget": 0,
+          "skipped_existing": 153,
+          "skipped_unmapped": 0,
+          "validated_asset_ids": []
+        },
+        {
+          "id": "mint-car-parts",
+          "kind": "mint_csv",
+          "description": null,
+          "candidates": 0,
+          "skipped_budget": 0,
+          "skipped_existing": 42,
+          "skipped_unmapped": 0,
+          "validated_asset_ids": []
+        },
+        {
+          "id": "nvidia-simready-car-parts",
+          "kind": "hf_dataset",
+          "description": "NVIDIA SimReady car parts: 285 measured models at real size, GLB conversion by CodePawl (mirrors served by 2dto3D and the COREVIS Library)",
+          "bytes_downloaded": 13975836,
+          "bytes_stored": 13975836,
+          "candidates": 1,
+          "downloaded": 1,
+          "previews_saved": 1,
+          "skipped_budget": 0,
+          "skipped_excluded_prefix": 22,
+          "skipped_existing": 256,
+          "skipped_unmapped": 2316,
+          "validated": 1,
+          "validated_asset_ids": [
+            "G3D-SIMREADY-COOLINGSYSTEM-RADIATOR-C01"
+          ]
+        },
+        {
+          "id": "vinish-car-parts",
+          "kind": "direct_list",
+          "description": "Car Parts pack: 12 designed car parts at real scale, GLB, no login",
+          "candidates": 0,
+          "skipped_budget": 0,
+          "skipped_existing": 12,
+          "skipped_unmapped": 0,
+          "validated_asset_ids": []
+        },
+        {
+          "id": "nvidia-simready-hvac",
+          "kind": "hf_dataset",
+          "description": "NVIDIA SimReady HVAC vent-system parts (the hvac_ prefix in the shared glb directory)",
+          "candidates": 0,
+          "skipped_budget": 0,
+          "skipped_existing": 6,
+          "skipped_unmapped": 2589,
+          "validated_asset_ids": []
+        },
+        {
+          "id": "nvidia-simready-assemblies",
+          "kind": "hf_dataset",
+          "description": "NVIDIA SimReady whole assemblies and gaskets: V6/V8/V12/electric engine assemblies, wheel+tyre assemblies, the assembled car frame and engine gaskets (the engineAssembly_, wheelAssembly_, carFrame_ and engine_gasket_ prefixes)",
+          "candidates": 0,
+          "skipped_budget": 0,
+          "skipped_existing": 16,
+          "skipped_unmapped": 2579,
+          "validated_asset_ids": []
+        },
+        {
+          "id": "nvidia-simready-service-parts",
+          "kind": "hf_dataset",
+          "description": "NVIDIA SimReady workshop fasteners and automotive service parts: bolts, screws, brackets, engine and cabin filters, timing and serpentine belts, blade fuses and relays, automotive bulbs, oil seals and coolant/fuel hoses",
+          "candidates": 0,
+          "skipped_budget": 0,
+          "skipped_existing": 50,
+          "skipped_unmapped": 2545,
+          "validated_asset_ids": []
+        },
+        {
+          "id": "kayquer-rally-cars",
+          "kind": "github_tree",
+          "description": "Rally Cars Low Poly 3D Models: 89 fictional low poly rally and street cars (CC0)",
+          "candidates": 0,
+          "skipped_budget": 0,
+          "skipped_existing": 89,
+          "skipped_unmapped": 0,
+          "validated_asset_ids": []
+        },
+        {
+          "id": "mint-cars-catalog",
+          "kind": "mint_csv",
+          "description": null,
+          "candidates": 0,
+          "skipped_budget": 0,
+          "skipped_existing": 659,
+          "skipped_unmapped": 0,
+          "validated_asset_ids": []
+        }
+      ],
+      "component_category_counts": {
+        "Braking_Components": 38,
+        "Chassis_Components": 21,
+        "Complete_Vehicles": 0,
+        "Cooling_System": 24,
+        "Electrical_Components": 27,
+        "Engine_Components": 139,
+        "Exhaust_System": 24,
+        "Exterior_Components": 96,
+        "Fasteners_And_Small_Parts": 19,
+        "Fuel_System": 15,
+        "HVAC_System": 8,
+        "Interior_Components": 28,
+        "Sensors_And_Electronics": 6,
+        "Steering_Components": 18,
+        "Suspension_Components": 44,
+        "Transmission_Components": 49,
+        "Wheels_And_Tires": 170
+      },
+      "failures": [],
+      "rejections": [],
+      "duplicates": [],
+      "fatal_errors": [],
+      "notes": []
+    },
+    {
       "run_id": "2026-12-17T21:31:59Z",
       "trigger": "all enabled sources",
       "plan": "07_TOOLS_AND_CONVERSION/Acquisition/acquisition_plan.json",

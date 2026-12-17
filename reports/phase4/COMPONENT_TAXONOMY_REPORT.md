@@ -10,7 +10,7 @@ are counted under `unclassified`.
 | Braking_Components | 38 | 8 | 7 | 1 |
 | Chassis_Components | 21 | 4 | 4 | 0 |
 | Complete_Vehicles | 0 | 0 | 0 | 0 |
-| Cooling_System | 23 | 4 | 3 | 1 |
+| Cooling_System | 24 | 4 | 3 | 1 |
 | Electrical_Components | 27 | 11 | 5 | 6 |
 | Engine_Components | 139 | 20 | 18 | 2 |
 | Exhaust_System | 24 | 6 | 5 | 1 |
@@ -56,7 +56,7 @@ are counted under `unclassified`.
 
 | Subcategory | Id | Assets |
 | --- | --- | --- |
-| Radiators | radiators | 11 |
+| Radiators | radiators | 12 |
 | Cooling fans | fans | 3 |
 | Coolant pumps | pumps | 0 |
 | Other cooling parts | cooling_misc | 9 |

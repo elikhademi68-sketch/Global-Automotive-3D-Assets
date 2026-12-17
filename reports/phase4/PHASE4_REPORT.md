@@ -8,16 +8,16 @@ Every number below is computed from those files at build time.
 
 | Measure | Value |
 | --- | --- |
-| Stored assets in repository records | 1434 |
+| Stored assets in repository records | 1435 |
 | Complete vehicles (asset_type complete_vehicle) | 709 |
-| Individual components (asset_type component) | 725 |
-| Assets stored in the git tree | 822 |
+| Individual components (asset_type component) | 726 |
+| Assets stored in the git tree | 823 |
 | Assets stored as GitHub Release assets | 612 |
-| Total file size of stored assets (bytes) | 1845116756 |
-| Total triangles | 91392844 |
-| Commercial use permitted (metadata field true) | 1434 |
-| Assets requiring attribution | 342 |
-| Assets validated (validation_status) | valid: 1434 |
+| Total file size of stored assets (bytes) | 1859092592 |
+| Total triangles | 93531625 |
+| Commercial use permitted (metadata field true) | 1435 |
+| Assets requiring attribution | 343 |
+| Assets validated (validation_status) | valid: 1435 |
 | Vehicle records | 13 |
 | Vehicles with brand-verified assets | 0 |
 
@@ -29,14 +29,14 @@ in `06_METADATA/Acquisition/acquisition_report.json` is:
 
 | Latest run field | Value |
 | --- | --- |
-| run_id | 2026-12-17T21:31:59Z |
-| assets_discovered | 0 |
-| assets_downloaded | 0 |
-| assets_validated | 0 |
+| run_id | 2026-12-17T21:35:37Z |
+| assets_discovered | 1 |
+| assets_downloaded | 1 |
+| assets_validated | 1 |
 | assets_rejected | 0 |
 | assets_duplicate_skipped | 0 |
 | assets_failed_download | 0 |
-| previews_saved | 0 |
+| previews_saved | 1 |
 
 ## Compatibility and licences
 
@@ -44,14 +44,14 @@ in `06_METADATA/Acquisition/acquisition_report.json` is:
 | --- | --- |
 | Compatibility state A (OEM verified) | 0 |
 | Compatibility state B (source supported) | 0 |
-| Compatibility state C (generic / unknown) | 725 |
+| Compatibility state C (generic / unknown) | 726 |
 | Curated manufacturer records | 46 |
 | Manufacturers with vehicle records | 11 |
 | Manufacturers with verified assets | 0 |
 | Provenance sources with stored assets | 12 |
 | Licence | Assets |
 | --- | --- |
-| CC-BY-4.0 | 342 |
+| CC-BY-4.0 | 343 |
 | CC0-1.0 | 1092 |
 
 ## Component categories
@@ -61,7 +61,7 @@ in `06_METADATA/Acquisition/acquisition_report.json` is:
 | Braking_Components | 38 | 7 | 1 |
 | Chassis_Components | 21 | 4 | 0 |
 | Complete_Vehicles | 0 | 0 | 0 |
-| Cooling_System | 23 | 3 | 1 |
+| Cooling_System | 24 | 3 | 1 |
 | Electrical_Components | 27 | 5 | 6 |
 | Engine_Components | 139 | 18 | 2 |
 | Exhaust_System | 24 | 5 | 1 |

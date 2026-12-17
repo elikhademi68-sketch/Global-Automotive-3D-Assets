@@ -14,7 +14,7 @@ pointer table — do not duplicate binaries there.
 | `Braking_Components` | Braking Components | 38 |
 | `Steering_Components` | Steering Components | 18 |
 | `Electrical_Components` | Electrical Components | 27 |
-| `Cooling_System` | Cooling System | 23 |
+| `Cooling_System` | Cooling System | 24 |
 | `Fuel_System` | Fuel System | 15 |
 | `Exhaust_System` | Exhaust System | 24 |
 | `HVAC_System` | HVAC System | 8 |
