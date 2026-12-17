@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/schemas/component.schema.json",
+  "title": "Component entity (derived, one per stored asset)",
+  "description": "Derived view of an existing asset: it references the asset_id and metadata_path instead of duplicating the full asset metadata.",
+  "type": "object",
+  "required": ["schema_version", "asset_id", "name", "category", "subcategory", "metadata_path", "technical_accuracy", "compatibility_state"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "asset_id": {"type": "string"},
+    "name": {"type": "string"},
+    "category": {"type": "string"},
+    "subcategory": {"type": ["string", "null"]},
+    "metadata_path": {"type": "string"},
+    "local_path": {"type": ["string", "null"]},
+    "asset_url": {"type": ["string", "null"]},
+    "storage": {"enum": ["repository", "github_release"]},
+    "licence": {"type": "string"},
+    "attribution_required": {"type": "boolean"},
+    "technical_accuracy": {
+      "type": "object",
+      "required": ["accuracy_class", "geometry_source", "dimensional_evidence", "units", "scale_confidence", "geometry_quality", "texture_quality", "validation_status"],
+      "properties": {
+        "accuracy_class": {"enum": ["A", "B", "C", "D"]},
+        "geometry_source": {"type": "string"},
+        "dimensional_evidence": {"type": "string"},
+        "known_dimensions": {"type": ["object", "null"], "description": "Documented dimensions only; null when no source states any"},
+        "bbox_model_units": {"type": ["object", "null"], "description": "Bounding box from GLB accessors. Quantization-space when the asset declares KHR_mesh_quantization."},
+        "quantized_bounds": {"type": "boolean"},
+        "units": {"type": "string"},
+        "scale_confidence": {"enum": ["measured", "source_documented", "normalised", "unknown"]},
+        "geometry_quality": {"type": "string"},
+        "texture_quality": {"type": "string"},
+        "validation_status": {"type": "string"}
+      }
+    },
+    "compatibility_state": {"enum": ["A", "B", "C"]},
+    "compatibility_evidence": {"type": "string"}
+  }
+}

@@ -8,23 +8,32 @@
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 14px/1.4 -apple-system, system-ui, sans-serif; background: #0d1014; color: #e8edf2; }
-  #app { display: grid; grid-template-columns: 320px 1fr; height: 100vh; }
-  @media (max-width: 760px) { #app { grid-template-columns: 1fr; grid-template-rows: 45vh 1fr; } }
+  #app { display: grid; grid-template-columns: 340px 1fr; height: 100vh; }
+  @media (max-width: 760px) {
+    #app { grid-template-columns: 1fr; grid-template-rows: 52vh 1fr; }
+    #side { border-right: 0; border-bottom: 1px solid #1e2732; }
+    #hud { font-size: 11px; max-height: 44%; overflow: auto; }
+    #xray, #explode { width: 110px; }
+  }
   #side { overflow: auto; padding: 12px; border-right: 1px solid #1e2732; background: #11161c; }
   h1 { font-size: 15px; margin: 0 0 8px; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #8fa3b8; margin: 14px 0 6px; }
   #status { font-size: 12px; color: #8fa3b8; margin-bottom: 8px; }
   input, select { width: 100%; margin: 0 0 6px; padding: 7px; border-radius: 6px; border: 1px solid #26303c; background: #0d1218; color: #e8edf2; font: inherit; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  #list { display: grid; gap: 4px; margin-top: 8px; }
+  #list, #vehiclePanel { display: grid; gap: 4px; margin-top: 8px; }
   .item { text-align: left; padding: 7px 8px; border-radius: 6px; border: 1px solid #1f2a35; background: #0f151b; color: #e8edf2; cursor: pointer; font: inherit; }
   .item[aria-current="true"] { border-color: #3b82f6; background: #132133; }
   .item small { display: block; color: #8fa3b8; }
+  #hint { color: #8fa3b8; font-size: 12px; }
   main { position: relative; }
   canvas { width: 100%; height: 100%; display: block; }
   #hud { position: absolute; left: 10px; bottom: 10px; right: 10px; padding: 10px; border-radius: 8px; background: rgba(13,16,20,.82); border: 1px solid #1f2a35; font-size: 12px; }
   #title { font-weight: 600; margin-bottom: 6px; }
-  #xray { width: 160px; vertical-align: middle; }
+  #controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 6px; }
+  #xray, #explode { width: 150px; vertical-align: middle; }
   #info { color: #a9bccf; white-space: pre-wrap; }
+  #meta { color: #cfe0f0; white-space: pre-wrap; margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -32,20 +41,33 @@
   <aside id="side">
     <h1>Global Automotive 3D Assets</h1>
     <div id="status">loading index…</div>
-    <input id="search" placeholder="Search name, id or category">
+    <input id="search" placeholder="Search component name, model or OEM part number">
+    <select id="manufacturer"><option value="">All manufacturers (vehicle records)</option></select>
+    <div class="row">
+      <select id="vehicle"><option value="">All vehicle models</option></select>
+      <select id="year"><option value="">Any production year</option></select>
+    </div>
     <select id="category"><option value="">All categories</option></select>
     <div class="row">
       <select id="accuracy"><option value="">Any accuracy</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
       <select id="licence"><option value="">Any licence</option><option>CC0-1.0</option><option>CC-BY-4.0</option></select>
     </div>
+    <select id="compat"><option value="">Any compatibility state</option><option value="A">A — verified OEM compatibility</option><option value="B">B — source-supported compatibility</option><option value="C">C — generic / unknown compatibility</option></select>
+    <h2>Vehicle components</h2>
+    <nav id="vehiclePanel"><div id="hint">Pick a vehicle record to list its compatible generic components by category.</div></nav>
+    <h2>Assets</h2>
     <div id="list"></div>
   </aside>
   <main>
     <canvas id="c"></canvas>
     <div id="hud">
       <div id="title">Select an asset</div>
-      <label>X-Ray opacity <input id="xray" type="range" min="0.05" max="1" step="0.05" value="1"></label>
+      <div id="controls">
+        <label>X-Ray opacity <input id="xray" type="range" min="0.05" max="1" step="0.05" value="1"></label>
+        <label>Exploded view <input id="explode" type="range" min="0" max="1" step="0.05" value="0"></label>
+      </div>
       <div id="info"></div>
+      <div id="meta"></div>
     </div>
   </main>
 </div>
@@ -65,7 +87,13 @@ const REPO = 'elikhademi68-sketch/Global-Automotive-3D-Assets';
 const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main/`;
 const state = window.__viewerState = {
   status: 'booting', meshoptReady: false, loaded: null, error: null,
-  sizeMeters: null, meshes: null, materials: null, textures: null, picked: null, assetCount: 0
+  sizeMeters: null, meshes: null, materials: null, textures: null, picked: null,
+  assetCount: 0, filteredCount: 0, vehicleCount: 0, manufacturerCount: 0,
+  vehicle: null, manufacturer: null, compatState: null, compatCounts: null,
+  metadataPanel: null, filterNote: null,
+  exploded: { asset: null, factor: 0, matched: 0, total: 0, basis: null, mechanicalRelationshipClaimed: null },
+  vehiclePanel: { vehicle: null, categories: null, oemVerified: 0 },
+  dataFiles: { vehicles: false, manufacturers: false, compatibility: false, exploded: false }
 };
 
 const canvas = document.getElementById('c');
@@ -95,11 +123,22 @@ state.meshoptReady = true;
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
 let current = null;
+const explodeBases = new Map();
+const highlight = { mesh: null, saved: [] };
 const xray = document.getElementById('xray');
+const explodeSlider = document.getElementById('explode');
 const titleEl = document.getElementById('title');
 const infoEl = document.getElementById('info');
+const metaEl = document.getElementById('meta');
 const statusEl = document.getElementById('status');
 const listEl = document.getElementById('list');
+const vehiclePanelEl = document.getElementById('vehiclePanel');
+
+let assets = [];
+let vehicles = [];
+let manufacturers = [];
+let explodedIndex = [];
+const componentFiles = new Map();
 
 function resize() {
   const rect = canvas.getBoundingClientRect();
@@ -109,15 +148,17 @@ function resize() {
 }
 new ResizeObserver(resize).observe(canvas);
 resize();
-
 renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+
+function materialsOf(o) {
+  return Array.isArray(o.material) ? o.material : [o.material];
+}
 
 function applyXray(value) {
   if (!current) return;
   current.traverse((o) => {
     if (!o.isMesh) return;
-    const mats = Array.isArray(o.material) ? o.material : [o.material];
-    for (const m of mats) {
+    for (const m of materialsOf(o)) {
       if (!m) continue;
       m.transparent = value < 1;
       m.opacity = value;
@@ -127,6 +168,44 @@ function applyXray(value) {
   });
 }
 xray.addEventListener('input', () => applyXray(Number(xray.value)));
+
+function clearHighlight() {
+  if (!highlight.mesh) return;
+  for (const { material, color, intensity } of highlight.saved) {
+    material.emissive.copy(color);
+    material.emissiveIntensity = intensity;
+    material.needsUpdate = true;
+  }
+  highlight.mesh = null;
+  highlight.saved = [];
+}
+
+function highlightMesh(mesh) {
+  clearHighlight();
+  if (!mesh) return;
+  highlight.mesh = mesh;
+  for (const m of materialsOf(mesh)) {
+    if (!m || !m.emissive) continue;
+    highlight.saved.push({ material: m, color: m.emissive.clone(), intensity: m.emissiveIntensity });
+    m.emissive.setHex(0x2f7bff);
+    m.emissiveIntensity = 0.85;
+    m.needsUpdate = true;
+  }
+}
+
+function applyExplode(factor) {
+  let matched = 0;
+  for (const [obj, base] of explodeBases) {
+    const offset = obj.userData.explodedOffset;
+    if (!offset) continue;
+    obj.position.set(base.x + offset[0] * factor, base.y + offset[1] * factor, base.z + offset[2] * factor);
+    matched += 1;
+  }
+  state.exploded.factor = +factor.toFixed(3);
+  state.exploded.matched = matched;
+  return matched;
+}
+explodeSlider.addEventListener('input', () => applyExplode(Number(explodeSlider.value)));
 
 const raycaster = new THREE.Raycaster();
 canvas.addEventListener('pointerdown', (event) => {
@@ -138,17 +217,111 @@ canvas.addEventListener('pointerdown', (event) => {
   );
   raycaster.setFromCamera(ndc, camera);
   const hits = raycaster.intersectObject(current, true);
-  state.picked = hits.length ? (hits[0].object.name || '(unnamed mesh)') : null;
-  infoEl.textContent = hits.length
-    ? `${state.infoText}\nPicked part: ${state.picked}`
-    : state.infoText;
+  if (hits.length) {
+    const mesh = hits[0].object;
+    state.picked = mesh.name || '(unnamed mesh)';
+    highlightMesh(mesh);
+  } else {
+    state.picked = null;
+    clearHighlight();
+  }
+  infoEl.textContent = state.infoText + (state.picked ? `\nPicked part: ${state.picked} (highlighted)` : '');
 });
+
+function componentInfo(entry) {
+  const file = componentFiles.get(entry.component_category);
+  if (!file) return null;
+  return (file.assets || []).find((a) => a.asset_id === entry.asset_id) || null;
+}
+
+async function ensureComponentFile(category) {
+  if (!category || componentFiles.has(category)) return;
+  try {
+    const res = await fetch('../data/components/' + category + '.json', { cache: 'no-store' });
+    if (res.ok) componentFiles.set(category, await res.json());
+    else componentFiles.set(category, { assets: [] });
+  } catch (err) {
+    componentFiles.set(category, { assets: [] });
+  }
+}
+
+async function loadExplodedFor(entry) {
+  state.exploded = { asset: entry.asset_id, factor: 0, matched: 0, total: 0, basis: null, mechanicalRelationshipClaimed: null };
+  explodeSlider.value = '0';
+  const info = explodedIndex.find((x) => x.asset_id === entry.asset_id);
+  if (!info) return;
+  try {
+    const res = await fetch('../' + info.metadata_path, { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    const layout = data.exploded_layout || {};
+    state.exploded.total = (data.components || []).length;
+    state.exploded.basis = layout.basis || null;
+    state.exploded.mechanicalRelationshipClaimed = layout.mechanical_relationship_claimed === true;
+    if (!current) return;
+    const byName = new Map();
+    for (const comp of data.components || []) {
+      if (comp.name && Array.isArray(comp.exploded_offset)) byName.set(comp.name, comp);
+    }
+    current.traverse((o) => {
+      if (!o.isMesh) return;
+      const comp = byName.get(o.name);
+      if (!comp) return;
+      o.userData.explodedOffset = comp.exploded_offset;
+      explodeBases.set(o, o.position.clone());
+    });
+    applyExplode(Number(explodeSlider.value));
+  } catch (err) {
+    state.exploded.error = String((err && err.message) || err);
+  }
+}
+
+async function showMetadata(entry) {
+  metaEl.textContent = '';
+  if (!entry.metadata_path) return;
+  try {
+    const res = await fetch('../' + entry.metadata_path, { cache: 'no-store' });
+    if (!res.ok) return;
+    const meta = await res.json();
+    const units = meta.units_and_dimensions || {};
+    const tex = meta.texture_info || {};
+    const rep = meta.glb_report || {};
+    const storage = meta.storage === 'github_release' || meta.download_status === 'external_storage' ? 'github_release' : 'repository';
+    state.metadataPanel = {
+      asset_id: meta.asset_id,
+      licence: meta.license_type,
+      accuracy: meta.accuracy_class,
+      compatibility_state: 'C',
+      storage
+    };
+    const lines = [
+      `asset id: ${meta.asset_id} · type: ${meta.asset_type} · category: ${meta.component_category}`,
+      `licence: ${meta.license_type} · attribution required: ${meta.attribution_required === true} · commercial use: ${meta.commercial_use_permitted === true}`,
+      `creator: ${meta.author || 'unknown'} · storage: ${storage}`,
+      `accuracy: ${meta.accuracy_class} — ${meta.accuracy_notes || ''}`,
+      `compatibility state: C (generic / unknown) — no OEM part number or fitment data in this metadata.json`,
+      `units: ${units.units || 'not stated'} — ${units.note || ''}`,
+      `triangles: ${rep.triangles ?? meta.polygon_count ?? 'n/a'} · textures: ${tex.textures ?? rep.textures ?? 'n/a'} · extensions: ${(rep.extensions_used || []).join(', ') || 'none'}`,
+      `source: ${meta.source_url || ''}`,
+      meta.attribution_text ? `attribution: ${meta.attribution_text}` : ''
+    ];
+    metaEl.textContent = lines.filter(Boolean).join('\n');
+  } catch (err) {
+    metaEl.textContent = `metadata unavailable: ${String((err && err.message) || err)}`;
+  }
+}
 
 async function loadAsset(entry) {
   state.status = 'loading';
   state.error = null;
   state.loaded = null;
   state.picked = null;
+  clearHighlight();
+  explodeBases.clear();
+  explodeSlider.value = '0';
+  await ensureComponentFile(entry.component_category);
+  const record = componentInfo(entry);
+  state.compatState = 'C';
   titleEl.textContent = `${entry.component_name || entry.vehicle_model || entry.asset_id}`;
   statusEl.textContent = `loading ${entry.asset_id}…`;
   const url = entry.asset_url || (RAW_BASE + entry.local_path);
@@ -158,8 +331,7 @@ async function loadAsset(entry) {
       scene.remove(current);
       current.traverse((o) => {
         if (o.isMesh) {
-          const mats = Array.isArray(o.material) ? o.material : [o.material];
-          for (const m of mats) if (m) { if (m.map) m.map.dispose(); m.dispose(); }
+          for (const m of materialsOf(o)) if (m) { if (m.map) m.map.dispose(); m.dispose(); }
           o.geometry?.dispose();
         }
       });
@@ -186,8 +358,7 @@ async function loadAsset(entry) {
       if (!o.isMesh) return;
       meshes += 1;
       if (parts.length < 40 && o.name) parts.push(o.name);
-      const list = Array.isArray(o.material) ? o.material : [o.material];
-      for (const m of list) {
+      for (const m of materialsOf(o)) {
         if (!m) continue;
         mats.add(m.uuid);
         for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) {
@@ -201,14 +372,19 @@ async function loadAsset(entry) {
     state.materials = mats.size;
     state.textures = textures.size;
     state.status = 'ready';
+    const accuracy = record ? record.technical_accuracy : null;
+    state.compatState = record ? record.compatibility_state : 'C';
     state.infoText = [
       `id: ${entry.asset_id} · category: ${entry.component_category} · accuracy: ${entry.accuracy_class} · licence: ${entry.license_type}`,
       `size (world, m): ${state.sizeMeters.x} × ${state.sizeMeters.y} × ${state.sizeMeters.z}`,
       `meshes: ${meshes} · materials: ${mats.size} · textures: ${textures.size}`,
+      `compatibility state: ${state.compatState} (generic / unknown — no OEM fitment data)`,
+      accuracy ? `scale confidence: ${accuracy.scale_confidence} · subcategory: ${record.subcategory || 'unclassified'} · quantized bounds: ${accuracy.quantized_bounds}` : 'derived component record unavailable',
       `source: ${entry.source_url || ''}`
     ].join('\n');
     infoEl.textContent = state.infoText;
     statusEl.textContent = `loaded ${entry.asset_id} (meshopt decoder active)`;
+    await Promise.all([loadExplodedFor(entry), showMetadata(entry)]);
   } catch (err) {
     state.status = 'error';
     state.error = String((err && err.message) || err);
@@ -217,26 +393,171 @@ async function loadAsset(entry) {
   }
 }
 
-let assets = [];
+function yearsOfVehicle(v) {
+  if (v.model_year === null || v.model_year === undefined) return [];
+  const text = String(v.model_year);
+  const range = text.match(/(\d{4})\s*-\s*(\d{4})/);
+  if (range) {
+    const out = [];
+    for (let y = Number(range[1]); y <= Number(range[2]); y += 1) out.push(String(y));
+    return out;
+  }
+  return [text];
+}
+
+async function openVehicle(vehicleId) {
+  const vehicle = vehicles.find((v) => v.vehicle_id === vehicleId);
+  if (!vehicle) return;
+  state.vehicle = vehicleId;
+  state.manufacturer = vehicle.manufacturer_id;
+  const makerSel = document.getElementById('manufacturer');
+  makerSel.value = vehicle.manufacturer_id;
+  fillVehicleSelect();
+  document.getElementById('vehicle').value = vehicleId;
+  renderList();
+  vehiclePanelEl.replaceChildren();
+  const head = document.createElement('div');
+  head.className = 'item';
+  head.innerHTML = `${vehicle.manufacturer_name} ${vehicle.model}<small>${vehicle.model_year || 'year unspecified'} · state C · ${vehicle.brand_verified_asset_ids.length} brand-verified assets</small>`;
+  vehiclePanelEl.appendChild(head);
+  try {
+    const res = await fetch('../' + vehicle.compatPath, { cache: 'no-store' });
+    const compat = res.ok ? await res.json() : (vehicle.compatFile || {});
+    const cats = compat.categories || {};
+    let shown = 0;
+    for (const [cat, list] of Object.entries(cats)) {
+      if (cat === 'Complete_Vehicles' || !list.length) continue;
+      const btn = document.createElement('button');
+      btn.className = 'item';
+      btn.type = 'button';
+      btn.innerHTML = `${cat}<small>${list.length} generic assets (state C) — no OEM fitment</small>`;
+      btn.addEventListener('click', async () => {
+        const entry = assets.find((a) => a.asset_id === list[0]);
+        statusEl.textContent = `${vehicle.model}: loading a ${cat} generic asset (state C)…`;
+        if (entry) await loadAsset(entry);
+      });
+      vehiclePanelEl.appendChild(btn);
+      shown += 1;
+    }
+    if (!shown) {
+      const none = document.createElement('div');
+      none.textContent = 'No compatible component category has a stored asset.';
+      vehiclePanelEl.appendChild(none);
+    }
+    state.vehiclePanel = { vehicle: vehicleId, categories: Object.keys(cats).filter((c) => c !== 'Complete_Vehicles'), oemVerified: 0 };
+  } catch (err) {
+    const warn = document.createElement('div');
+    warn.textContent = `compatibility file unavailable: ${String((err && err.message) || err)}`;
+    vehiclePanelEl.appendChild(warn);
+  }
+}
+
+function fillVehicleSelect() {
+  const makerSel = document.getElementById('manufacturer');
+  const vehSel = document.getElementById('vehicle');
+  const yearSel = document.getElementById('year');
+  const makerId = makerSel.value;
+  const keepVehicle = vehSel.value;
+  vehSel.replaceChildren();
+  const all = document.createElement('option');
+  all.value = '';
+  all.textContent = 'All vehicle models';
+  vehSel.appendChild(all);
+  const pool = makerId ? vehicles.filter((v) => v.manufacturer_id === makerId) : vehicles;
+  for (const v of pool) {
+    const opt = document.createElement('option');
+    opt.value = v.vehicle_id;
+    opt.textContent = `${v.manufacturer_name} ${v.model}${v.model_year ? ' (' + v.model_year + ')' : ''}`;
+    vehSel.appendChild(opt);
+  }
+  if (keepVehicle && pool.some((v) => v.vehicle_id === keepVehicle)) vehSel.value = keepVehicle;
+  const years = new Set();
+  for (const v of pool) for (const y of yearsOfVehicle(v)) years.add(y);
+  yearSel.replaceChildren();
+  const anyYear = document.createElement('option');
+  anyYear.value = '';
+  anyYear.textContent = 'Any production year';
+  yearSel.appendChild(anyYear);
+  for (const y of [...years].sort()) {
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.textContent = y;
+    yearSel.appendChild(opt);
+  }
+}
+
 function renderList() {
   const q = document.getElementById('search').value.trim().toLowerCase();
   const category = document.getElementById('category').value;
   const accuracy = document.getElementById('accuracy').value;
   const licence = document.getElementById('licence').value;
+  const compat = document.getElementById('compat').value;
+  const makerId = document.getElementById('manufacturer').value;
+  const vehicleId = document.getElementById('vehicle').value;
+  const year = document.getElementById('year').value;
+
+  // A manufacturer / vehicle / year filter scopes the list to the generic
+  // assets those vehicle records list as compatible (state C, by category).
+  // No stored asset is brand-specific, so a brand match would always be empty.
+  let allowedIds = null;
+  let compatNote = '';
+  const scopedVehicles = vehicles.filter((v) => {
+    if (makerId && v.manufacturer_id !== makerId) return false;
+    if (vehicleId && v.vehicle_id !== vehicleId) return false;
+    if (year && !yearsOfVehicle(v).includes(year)) return false;
+    return true;
+  });
+  if (makerId || vehicleId || year) {
+    allowedIds = new Set();
+    for (const v of scopedVehicles) {
+      for (const id of v.applicable_generic_component_asset_ids || []) allowedIds.add(id);
+      for (const id of v.generic_proxy_asset_ids || []) allowedIds.add(id);
+      const cats = (v.compatFile && v.compatFile.categories) || {};
+      for (const [cat, list] of Object.entries(cats)) {
+        if (cat === 'Complete_Vehicles') continue;
+        for (const id of list) allowedIds.add(id);
+      }
+    }
+    compatNote = `${scopedVehicles.length} vehicle record(s) in scope — showing generic assets compatible by category (state C, no OEM fitment)`;
+  }
+
   const filtered = assets.filter((a) => {
     if (category && a.component_category !== category) return false;
     if (accuracy && a.accuracy_class !== accuracy) return false;
     if (licence && a.license_type !== licence) return false;
+    if (compat && compat !== 'C') return false;
+    if (allowedIds && !allowedIds.has(a.asset_id)) return false;
     if (!q) return true;
-    return [a.asset_id, a.component_name, a.vehicle_model, a.component_category].some((v) => (v || '').toLowerCase().includes(q));
+    return [a.asset_id, a.component_name, a.vehicle_model, a.component_category]
+      .some((v) => (v || '').toLowerCase().includes(q));
   });
   state.filteredCount = filtered.length;
+  state.filterNote = compatNote || null;
+  state.compatFilter = compat || null;
   listEl.replaceChildren();
+  if (compatNote) {
+    const note = document.createElement('div');
+    note.textContent = compatNote;
+    note.style.color = '#8fa3b8';
+    listEl.appendChild(note);
+  }
+  if (compat && compat !== 'C') {
+    const none = document.createElement('div');
+    none.textContent = `No asset is compatibility state ${compat}: every stored asset is state C (no OEM fitment data recorded).`;
+    listEl.appendChild(none);
+    return;
+  }
+  if (q && /^[a-z0-9-]{4,}$/.test(q) && !filtered.length) {
+    const note = document.createElement('div');
+    note.textContent = 'No component or vehicle matched. No OEM part number is recorded in the repository, so an OEM part number search returns no records.';
+    note.style.color = '#8fa3b8';
+    listEl.appendChild(note);
+  }
   for (const entry of filtered.slice(0, 300)) {
     const button = document.createElement('button');
     button.className = 'item';
     button.type = 'button';
-    button.innerHTML = `${(entry.component_name || entry.vehicle_model || entry.asset_id).replace(/</g, '&lt;')}<small>${entry.component_category || ''} · ${entry.accuracy_class || ''} · ${entry.license_type || ''}${entry.storage === 'github_release' ? ' · release' : ''}</small>`;
+    button.innerHTML = `${(entry.component_name || entry.vehicle_model || entry.asset_id).replace(/</g, '&lt;')}<small>${entry.component_category || ''} · ${entry.accuracy_class || ''} · ${entry.license_type || ''} · state C${entry.storage === 'github_release' ? ' · release' : ''}</small>`;
     button.addEventListener('click', () => {
       listEl.querySelectorAll('.item').forEach((b) => b.removeAttribute('aria-current'));
       button.setAttribute('aria-current', 'true');
@@ -244,19 +565,43 @@ function renderList() {
     });
     listEl.appendChild(button);
   }
-  if (!filtered.length) {
+  if (!filtered.length && !(compat && compat !== 'C') && !(q && /^[a-z0-9-]{4,}$/.test(q))) {
     const empty = document.createElement('div');
     empty.textContent = 'No asset matches these filters.';
     listEl.appendChild(empty);
   }
 }
 
+async function fetchJson(path) {
+  const res = await fetch(path, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`${path} HTTP ${res.status}`);
+  return res.json();
+}
+
 try {
-  const response = await fetch('../ASSET_INDEX.json', { cache: 'no-store' });
-  if (!response.ok) throw new Error(`ASSET_INDEX.json HTTP ${response.status}`);
-  const index = await response.json();
+  const [index, vehicleIndex, makerIndex, compatIndex, exploded] = await Promise.all([
+    fetchJson('../ASSET_INDEX.json'),
+    fetchJson('../data/vehicles/index.json').catch(() => null),
+    fetchJson('../data/manufacturers/index.json').catch(() => null),
+    fetchJson('../data/compatibility/index.json').catch(() => null),
+    fetchJson('../data/exploded/index.json').catch(() => null)
+  ]);
   assets = index.assets || [];
   state.assetCount = assets.length;
+  state.dataFiles.vehicles = !!vehicleIndex;
+  state.dataFiles.manufacturers = !!makerIndex;
+  state.dataFiles.compatibility = !!compatIndex;
+  state.dataFiles.exploded = !!exploded;
+  state.compatCounts = compatIndex ? compatIndex.counts : null;
+  if (compatIndex && compatIndex.counts) {
+    const c = compatIndex.counts;
+    const compatSelect = document.getElementById('compat');
+    compatSelect.options[1].textContent = `A — verified OEM compatibility (${c.A})`;
+    compatSelect.options[2].textContent = `B — source-supported compatibility (${c.B})`;
+    compatSelect.options[3].textContent = `C — generic / unknown compatibility (${c.C})`;
+  }
+  explodedIndex = (exploded && exploded.assets) || [];
+
   const categorySelect = document.getElementById('category');
   const seen = new Set();
   for (const a of assets) {
@@ -269,11 +614,58 @@ try {
       categorySelect.appendChild(opt);
     }
   }
-  for (const id of ['search', 'category', 'accuracy', 'licence']) {
+
+  if (makerIndex) {
+    manufacturers = makerIndex.manufacturers || [];
+    state.manufacturerCount = manufacturers.length;
+    const makerSel = document.getElementById('manufacturer');
+    for (const m of manufacturers) {
+      const opt = document.createElement('option');
+      opt.value = m.id;
+      opt.textContent = `${m.name} (${m.catalog_vehicle_count} vehicle record${m.catalog_vehicle_count === 1 ? '' : 's'})`;
+      makerSel.appendChild(opt);
+    }
+  }
+  if (vehicleIndex) {
+    vehicles = vehicleIndex.vehicles || [];
+    state.vehicleCount = vehicles.length;
+    await Promise.all(vehicles.map(async (v) => {
+      const rel = 'data/compatibility/vehicles/' + v.vehicle_id + '.json';
+      v.compatPath = rel;
+      try {
+        v.compatFile = await fetchJson('../' + rel);
+      } catch (err) {
+        v.compatFile = null;
+      }
+      try {
+        const full = await fetchJson('../data/vehicles/' + v.vehicle_id + '.json');
+        v.brand_verified_asset_ids = full.brand_verified_asset_ids || [];
+        v.applicable_generic_component_asset_ids = full.applicable_generic_component_asset_ids || [];
+        v.generic_proxy_asset_ids = full.generic_proxy_asset_ids || [];
+      } catch (err) {
+        v.brand_verified_asset_ids = [];
+        v.applicable_generic_component_asset_ids = [];
+        v.generic_proxy_asset_ids = [];
+      }
+    }));
+    fillVehicleSelect();
+  }
+
+  for (const id of ['search', 'category', 'accuracy', 'licence', 'compat']) {
     document.getElementById(id).addEventListener('input', renderList);
   }
+  document.getElementById('manufacturer').addEventListener('change', () => {
+    fillVehicleSelect();
+    renderList();
+  });
+  document.getElementById('vehicle').addEventListener('change', (event) => {
+    if (event.target.value) openVehicle(event.target.value);
+    else { state.vehicle = null; renderList(); }
+  });
+  document.getElementById('year').addEventListener('change', renderList);
+
   renderList();
-  statusEl.textContent = `${assets.length} assets indexed — pick one`;
+  statusEl.textContent = `${assets.length} assets indexed · ${vehicles.length} vehicle records · ${manufacturers.length} manufacturers — pick one`;
   state.status = 'index-ready';
   const params = new URLSearchParams(location.search);
   const wanted = params.get('asset');
@@ -281,7 +673,19 @@ try {
     const entry = assets.find((a) => a.asset_id === wanted);
     if (entry) await loadAsset(entry);
   }
-  window.__viewerApi = { loadAssetId: async (id) => { const e = assets.find((a) => a.asset_id === id); if (!e) throw new Error('unknown asset id ' + id); return loadAsset(e); } };
+  if (params.get('vehicle')) await openVehicle(params.get('vehicle'));
+  window.__viewerApi = {
+    loadAssetId: async (id) => {
+      const e = assets.find((a) => a.asset_id === id);
+      if (!e) throw new Error('unknown asset id ' + id);
+      return loadAsset(e);
+    },
+    selectVehicle: openVehicle,
+    setExplode: (factor) => {
+      explodeSlider.value = String(factor);
+      return applyExplode(Number(factor));
+    }
+  };
 } catch (err) {
   state.status = 'error';
   state.error = String((err && err.message) || err);

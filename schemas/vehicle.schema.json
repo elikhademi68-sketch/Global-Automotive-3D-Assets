@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/schemas/vehicle.schema.json",
+  "title": "Vehicle entity",
+  "type": "object",
+  "required": ["schema_version", "vehicle_id", "manufacturer_id", "model", "model_year", "generations", "compatible_components", "source_record"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "vehicle_id": {"type": "string"},
+    "manufacturer_id": {"type": "string"},
+    "manufacturer_name": {"type": "string"},
+    "model": {"type": "string"},
+    "model_year": {"type": ["integer", "string", "null"], "description": "A single year, a documented production range string, or null when not specified"},
+    "market": {"enum": ["foreign", "iran"]},
+    "generations": {
+      "type": "array",
+      "description": "Generation entities. Only generations supported by a reliable source are listed; empty when unverified.",
+      "items": {
+        "type": "object",
+        "required": ["generation_id", "name", "production_years", "evidence"],
+        "properties": {
+          "generation_id": {"type": "string"},
+          "name": {"type": "string"},
+          "production_years": {"type": ["string", "null"]},
+          "evidence": {"type": "string"},
+          "trims": {"type": "array", "items": {"type": "object"}}
+        }
+      }
+    },
+    "engines": {"type": "array", "items": {"type": "object"}, "description": "Engine entities (engine_code, displacement, fuel). Empty unless documented."},
+    "transmissions": {"type": "array", "items": {"type": "object"}, "description": "Transmission entities. Empty unless documented."},
+    "compatible_components": {
+      "type": "object",
+      "required": ["state", "rule", "index", "oem_verified_asset_ids"],
+      "properties": {
+        "state": {"enum": ["C"], "description": "Compatibility state of the listed components (C = generic / unknown)"},
+        "rule": {"type": "string"},
+        "index": {"type": "string"},
+        "oem_verified_asset_ids": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "source_record": {"type": "string", "description": "Path to the existing catalog record in 06_METADATA/Models"},
+    "brand_verified_asset_ids": {"type": "array", "items": {"type": "string"}}
+  }
+}

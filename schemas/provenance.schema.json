@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/schemas/provenance.schema.json",
+  "title": "Provenance record",
+  "type": "object",
+  "required": ["schema_version", "sources", "asset_index"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "name", "url", "licence_type", "licence_url", "creator", "redistribution_permitted", "asset_count", "bytes", "licence_evidence"],
+        "properties": {
+          "source_id": {"type": "string"},
+          "name": {"type": "string"},
+          "url": {"type": "string"},
+          "licence_type": {"enum": ["CC0-1.0", "CC-BY-4.0"]},
+          "licence_url": {"type": "string"},
+          "creator": {"type": "string"},
+          "redistribution_permitted": {"const": true},
+          "attribution_required": {"type": "boolean"},
+          "asset_count": {"type": "integer"},
+          "bytes": {"type": "integer"},
+          "storage": {"type": "array", "items": {"enum": ["repository", "github_release"]}},
+          "licence_evidence": {"type": "string"},
+          "acquisition_dates": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "asset_index": {
+      "type": "object",
+      "required": ["entries", "count"],
+      "properties": {
+        "description": {"type": "string"},
+        "count": {"type": "integer"},
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["asset_id", "metadata_path", "source_url", "licence_type", "sha256", "acquisition_date", "original_filename"],
+            "properties": {
+              "asset_id": {"type": "string"},
+              "metadata_path": {"type": "string"},
+              "source_url": {"type": "string"},
+              "download_url": {"type": ["string", "null"]},
+              "licence_type": {"enum": ["CC0-1.0", "CC-BY-4.0"]},
+              "creator": {"type": ["string", "null"]},
+              "attribution_required": {"type": "boolean"},
+              "original_filename": {"type": ["string", "null"]},
+              "sha256": {"type": "string"},
+              "file_size_bytes": {"type": ["integer", "null"]},
+              "acquisition_date": {"type": ["string", "null"]},
+              "storage": {"enum": ["repository", "github_release"]}
+            }
+          }
+        }
+      }
+    }
+  }
+}

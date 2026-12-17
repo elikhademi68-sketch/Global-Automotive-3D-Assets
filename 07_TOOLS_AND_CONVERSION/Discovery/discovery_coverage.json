@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "note": "Discovery coverage for component types that have no stored asset in Phase 4. Every entry records only what was actually inspected: 06_METADATA/Acquisition/source_probe.json (probe run 2026-12-17T17:44:43Z), the approved acquisition plan and its sources, and the brand search recorded in the same probe. A source that was not inspected marks the item not_searched, never not_found. No file was downloaded to build this list.",
+  "statuses": {
+    "found_and_approved": "Asset found, licence permits redistribution, asset stored in the repository",
+    "found_but_unlicensed": "Asset found but no redistribution permission (account required or licence missing/varying); stays an external search link",
+    "found_but_invalid": "Asset found but failed validation",
+    "not_found_in_checked_sources": "The named sources were inspected and hold no qualifying asset",
+    "not_searched": "The source or layer has not been inspected yet"
+  },
+  "items": [
+    {
+      "id": "hvac_air_ducts",
+      "title": "HVAC air ducts and vents",
+      "status": "found_and_approved",
+      "sources": {
+        "nvidia-simready-car-parts": "The glb/ keyword probe found the hvac_ prefix (vent-system ducts, 6 files, 2,046,692 bytes, CC BY 4.0); all 6 are stored in 03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System."
+      },
+      "evidence": "source_probe.json keyword_buckets / prefixes_all, and the HVAC assets in data/components/HVAC_System.json"
+    },
+    {
+      "id": "hvac_ac_compressor",
+      "title": "AC compressor",
+      "status": "not_found_in_checked_sources",
+      "sources": {
+        "nvidia-simready-car-parts": "The hvac_ prefix covers vent-system ducts only; no compressor asset under that prefix.",
+        "mint-car-parts": "Mint car-parts catalogue name bucket 'hvac' matched 1 model, a false positive ('Adventure Touring Motorcycle').",
+        "github-brand-search": "No redistribution-permitted repository."
+      },
+      "evidence": "source_probe.json keyword_hits.hvac (false positives listed) and mint_catalog.keyword_buckets.hvac"
+    },
+    {
+      "id": "hvac_condenser",
+      "title": "HVAC condenser",
+      "status": "not_found_in_checked_sources",
+      "sources": {
+        "nvidia-simready-car-parts": "No condenser asset in the hvac_ prefix or the coolingSystem_ prefix keywords checked.",
+        "mint-car-parts": "Catalogue has radiators (cooling), not an HVAC condenser.",
+        "github-brand-search": "No redistribution-permitted repository."
+      },
+      "evidence": "source_probe.json keyword hits and the stored HVAC_System / Cooling_System assets"
+    },
+    {
+      "id": "hvac_evaporator",
+      "title": "HVAC evaporator",
+      "status": "not_found_in_checked_sources",
+      "sources": {
+        "nvidia-simready-car-parts": "No evaporator asset in the hvac_ prefix.",
+        "mint-car-parts": "No evaporator in the car-parts slugs.",
+        "github-brand-search": "No redistribution-permitted repository."
+      },
+      "evidence": "source_probe.json keyword hits and the car-parts slug list"
+    },
+    {
+      "id": "hvac_blower_motor",
+      "title": "HVAC blower motor",
+      "status": "not_found_in_checked_sources",
+      "sources": {
+        "nvidia-simready-car-parts": "No blower asset in the hvac_ prefix.",
+        "mint-car-parts": "No blower in the car-parts slugs.",
+        "github-brand-search": "No redistribution-permitted repository."
+      },
+      "evidence": "source_probe.json keyword hits"
+    },
+    {
+      "id": "hvac_control_unit",
+      "title": "HVAC control unit",
+      "status": "not_found_in_checked_sources",
+      "sources": {
+        "nvidia-simready-car-parts": "No HVAC control unit under the hvac_ or electricalSystem_ prefixes checked.",
+        "mint-car-parts": "No HVAC control unit in the car-parts slugs.",
+        "github-brand-search": "No redistribution-permitted repository."
+      },
+      "evidence": "source_probe.json keyword hits"
+    },
+    {
+      "id": "hvac_expansion_valve",
+      "title": "Expansion valve",
+      "status": "not_found_in_checked_sources",
+      "sources": {
+        "nvidia-simready-car-parts": "No expansion valve in the hvac_ prefix.",
+        "mint-car-parts": "No expansion valve in the car-parts slugs.",
+        "github-brand-search": "No redistribution-permitted repository."
+      },
+      "evidence": "source_probe.json keyword hits"
+    },
+    {
+      "id": "fasteners_bolts_nuts_washers",
+      "title": "Bolts, nuts, washers",
+      "status": "not_found_in_checked_sources",
+      "sources": {
+        "nvidia-simready-car-parts": "The fasteners keyword bucket matched 80 SimReady file names, but the samples are false positives (household appliances, windshield-washer parts). The prefix histogram of the glb/ tree holds no bolt/nut/screw/washer/fastener prefix; prefixes_all in source_probe.json shows every prefix so this can be re-checked. Files under prefixes outside the mapped automotive set remain unclassified (see prefixes_other_count).",
+        "mint-car-parts": "Keyword bucket 'fasteners' has 0 models.",
+        "github-brand-search": "No redistribution-permitted repository."
+      },
+      "evidence": "source_probe.json huggingface_simready.keyword_hits.fasteners and prefixes_all; mint_catalog.keyword_buckets.fasteners.count = 0"
+    },
+    {
+      "id": "fasteners_clips_brackets_connectors",
+      "title": "Clips, brackets, connectors, mounting hardware",
+      "status": "not_found_in_checked_sources",
+      "sources": {
+        "nvidia-simready-car-parts": "No clip/bracket/connector/mount prefix in the glb/ prefix histogram (the timing-chain clip and engine-mount parts are engine components, not standalone fasteners).",
+        "mint-car-parts": "Keyword bucket 0; no fastener-type slug.",
+        "github-brand-search": "No redistribution-permitted repository."
+      },
+      "evidence": "source_probe.json prefixes_all and keyword_hits.fasteners"
+    },
+    {
+      "id": "transmission_cvt",
+      "title": "CVT transmission, torque converter",
+      "status": "not_found_in_checked_sources",
+      "sources": {
+        "mint-car-parts": "Catalogue slugs carry manual and generic gearbox/transmission models only; no CVT or torque converter slug.",
+        "kayquer-packs": "The car-parts and wheels packs hold no CVT or torque converter (their transmission part map has clutch, differential, driveshafts, gearbox, AWD conversion).",
+        "nvidia-simready-car-parts": "Transmission assets come from the transmissionSystem_ prefix; see data/components/Transmission_Components.json for the exact subcategory counts (cvt_transmissions, torque_converters)."
+      },
+      "evidence": "acquisition_plan.json part_map / slugs and data/components/Transmission_Components.json"
+    },
+    {
+      "id": "brand_specific_models",
+      "title": "Brand-specific vehicle models (BMW, Mercedes-Benz, Toyota, Hyundai, Kia, Peugeot, Iran Khodro, SAIPA, Pars Khodro)",
+      "status": "found_but_unlicensed",
+      "sources": {
+        "github-brand-search": "One BMW-related repository (Crimson-Coral-X/handtrack-3d-showroom) declares no licence; every other brand query returned no matching repository. No brand-specific redistribution-permitted model was found, so no vehicle record has a brand-verified asset.",
+        "sketchfab-turbosquid-cgtrader": "Brand models exist on these sites but need an account and their licences vary per model or forbid redistribution; they stay external search links only."
+      },
+      "evidence": "source_probe.json github_brand_search, 06_METADATA/Models/*.json and data/vehicles/index.json"
+    },
+    {
+      "id": "oem_part_numbers_fitment",
+      "title": "OEM part numbers and fitment lists",
+      "status": "not_searched",
+      "sources": {
+        "oems_and_parts_catalogues": "No OEM parts catalogue or manufacturer fitment source has been inspected yet; no approved source publishes OEM part numbers with its model files."
+      },
+      "evidence": "compatibility states in data/compatibility/index.json are computed from the stored metadata; no OEM field exists in any metadata.json, so every asset is state C."
+    }
+  ]
+}

@@ -106,7 +106,7 @@ def probe_hf() -> dict:
         low = stem.lower()
         for name, words in KEYWORDS.items():
             if any(word.replace(" ", "_") in low or word in low for word in words):
-                if len(keyword_hits[name]) < 120:
+                if len(keyword_hits[name]) < 400:
                     keyword_hits[name].append({"id": stem, "bytes": size, "prefix": prefix})
     top = sorted(prefixes.items(), key=lambda kv: -kv[1]["count"])
     return {
@@ -114,6 +114,9 @@ def probe_hf() -> dict:
         "glb_total_bytes": total_bytes,
         "prefix_count": len(prefixes),
         "prefixes_top": [{"prefix": k, "count": v["count"], "bytes": v["bytes"], "examples": v["examples"]} for k, v in top[:70]],
+        # Every prefix, compact: "prefix:count:bytes". Used by the Phase 4
+        # discovery coverage so a missing keyword is checked against all prefixes.
+        "prefixes_all": [f"{k}:{v['count']}:{v['bytes']}" for k, v in top],
         "prefixes_other_count": sum(v["count"] for k, v in top[70:]),
         "keyword_hits": {k: {"count": len(v), "sample": v[:20]} for k, v in keyword_hits.items()},
     }

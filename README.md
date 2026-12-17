@@ -229,12 +229,21 @@ Evaluation of LFS vs Releases vs external storage:
 ## Viewer
 
 [`viewer/index.html`](viewer/index.html) is a Three.js viewer that loads
-`ASSET_INDEX.json`, filters by category / accuracy / licence, integrates
-`MeshoptDecoder` (so the quantized SimReady assets load), reads the real scale
-from the loaded scene (`Box3`) rather than the raw accessor bounds, reports
-materials and textures, offers an X-Ray opacity slider and part picking by
-raycast. Open it through a static host of the repository (for example
-`https://cdn.jsdelivr.net/gh/elikhademi68-sketch/Global-Automotive-3D-Assets@main/viewer/index.html`).
+`ASSET_INDEX.json` plus the Phase 4 intelligence files under [`data/`](data/)
+(vehicles, manufacturers, components, compatibility, exploded views). It filters
+by manufacturer, vehicle model, production year, component category, accuracy,
+licence and compatibility state, searches component names, vehicle models and
+OEM part numbers (no OEM part number is recorded yet, so that search reports no
+records), opens a vehicle's compatible generic components per category,
+integrates `MeshoptDecoder` (so the quantized SimReady assets load), reads the
+real scale from the loaded scene (`Box3`) rather than the raw accessor bounds,
+offers an X-Ray opacity slider, highlights a picked part and slides an
+exploded view from `06_METADATA/Exploded_Views`. Open it through a host that
+serves the HTML as a page, for example
+`https://raw.githack.com/elikhademi68-sketch/Global-Automotive-3D-Assets/main/viewer/index.html`
+(raw.githack shows an "External Content Notice" once; press "Open the page").
+jsDelivr serves the HTML as plain text, so it is not a viewer URL. The Phase 4
+viewer features are listed in [`reports/phase4/VIEWER_IMPROVEMENTS.md`](reports/phase4/VIEWER_IMPROVEMENTS.md).
 
 ## Next steps
 

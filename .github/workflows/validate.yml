@@ -21,6 +21,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Build intelligence database and Phase 4 reports
+        run: python 07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py
+
       - name: Validate structure, metadata and GLB integrity; rebuild index
         run: python 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py --write
 
@@ -32,7 +35,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ASSET_INDEX.json VEHICLE_CATALOG.csv 01_FOREIGN_VEHICLES 02_IRAN_MARKET_VEHICLES 03_GENERIC_AUTOMOTIVE_COMPONENTS 04_CAD_ASSETS 05_GLB_ASSETS 06_METADATA 08_DOCUMENTATION README.md
+          git add ASSET_INDEX.json VEHICLE_CATALOG.csv 01_FOREIGN_VEHICLES 02_IRAN_MARKET_VEHICLES 03_GENERIC_AUTOMOTIVE_COMPONENTS 04_CAD_ASSETS 05_GLB_ASSETS 06_METADATA 08_DOCUMENTATION README.md data schemas reports
           if git diff --cached --quiet; then
             echo "No generated changes to commit."
             exit 0

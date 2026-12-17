@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/schemas/manufacturer.schema.json",
+  "title": "Manufacturer",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "country", "market_scope", "models"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "name": {"type": "string"},
+    "country": {"type": "string"},
+    "market_scope": {"type": "array", "items": {"enum": ["international", "iran"]}, "minItems": 1},
+    "note": {"type": ["string", "null"]},
+    "models": {
+      "type": "array",
+      "description": "Vehicle record ids attributed to this manufacturer",
+      "items": {"type": "string"}
+    },
+    "catalog_vehicle_count": {"type": "integer", "minimum": 0},
+    "verified_asset_count": {"type": "integer", "minimum": 0, "description": "Assets with manufacturer-verified (state A) compatibility; 0 in Phase 4"},
+    "data_confidence": {"type": "string", "description": "What the identity fields rest on (e.g. curated identity list); never implies model or fitment data"}
+  }
+}
