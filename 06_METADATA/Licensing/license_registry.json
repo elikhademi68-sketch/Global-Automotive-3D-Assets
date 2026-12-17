@@ -1,10 +1,12 @@
 {
   "schema_version": "1.0",
+  "last_updated_by": "acquisition run 2026-12-17T16:45:00Z + manual registry refresh",
   "policy": {
     "stored_files_require_permissive_license": true,
     "allowed_license_types": ["CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "Public-Domain", "MIT", "Apache-2.0"],
     "external_only_marker": "External-Only-Unverified",
     "marketplace_purchases_are_never_stored": true,
+    "never_bypass_login_payment_or_access_controls": true,
     "no_fabricated_download_urls": true
   },
   "licenses": [
@@ -15,9 +17,11 @@
       "redistribution_permitted": true,
       "commercial_use_permitted": true,
       "attribution_required": false,
-      "assets_stored": 14,
+      "assets_stored": 391,
       "sources": [
-        {"name": "mintdotgg/free-3d-models (CC0 catalog: 11 Mint AI originals + 2 Kenney Car Kit vehicles)", "url": "https://github.com/mintdotgg/free-3d-models", "assets_stored": 13},
+        {"name": "kayquer/car-parts-low-poly-3d-models (GitHub, CC0 repository licence)", "url": "https://github.com/kayquer/car-parts-low-poly-3d-models", "assets_stored": 190, "license_file": "sources/kayquer-car-parts-LICENSE.txt"},
+        {"name": "kayquer/car-wheels-tires-low-poly-3d-models (GitHub, CC0 repository licence)", "url": "https://github.com/kayquer/car-wheels-tires-low-poly-3d-models", "assets_stored": 153, "license_file": "sources/kayquer-wheels-tires-LICENSE.txt"},
+        {"name": "mintdotgg/free-3d-models (CC0 catalog snapshot: Mint originals + 2 Kenney Car Kit vehicles)", "url": "https://github.com/mintdotgg/free-3d-models", "assets_stored": 47, "license_file": "sources/mint-free-3d-models-LICENSE.txt"},
         {"name": "KhronosGroup/glTF-Sample-Assets — Models/ToyCar", "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar", "assets_stored": 1}
       ]
     },
@@ -28,25 +32,40 @@
       "redistribution_permitted": true,
       "commercial_use_permitted": true,
       "attribution_required": true,
-      "assets_stored": 2,
+      "assets_stored": 235,
       "attributions": [
         {"asset_id": "G3D-KHRONOS-CARCONCEPT-001", "text": "Car Concept (c) 2024 Darmstadt Graphics Group GmbH, model and textures by Eric Chadwick, licensed CC BY 4.0. Source: KhronosGroup/glTF-Sample-Assets. Original concept car by Unity Fan (CC0). Khronos logo is a Khronos Group trademark."},
-        {"asset_id": "G3D-KHRONOS-MILKTRUCK-001", "text": "CesiumMilkTruck (c) 2017 Cesium, licensed CC BY 4.0. Source: KhronosGroup/glTF-Sample-Assets. Cesium logo is a trademark of Cesium; inclusion does not imply endorsement."}
+        {"asset_id": "G3D-KHRONOS-MILKTRUCK-001", "text": "CesiumMilkTruck (c) 2017 Cesium, licensed CC BY 4.0. Source: KhronosGroup/glTF-Sample-Assets. Cesium logo is a trademark of Cesium; inclusion does not imply endorsement."},
+        {"source": "nvidia-simready-car-parts (221 assets)", "text": "Model by NVIDIA, from NVIDIA SimReady, licensed CC BY 4.0. GLB conversion by CodePawl (huggingface.co/datasets/codepawl/simready-glb). Catalogued by 2dto3D (https://2dto3d.app/free-3d-models/car-parts) and the COREVIS Library (https://lib.corevisos.com/en/c/model/vehicle/)."},
+        {"source": "vinish-car-parts (12 assets)", "text": "\"<asset name>\" by vinish.dev (https://vinish.dev/free-3d-models/car-parts), licensed CC BY 4.0. Source file: https://vinish-models.pages.dev/car-parts/<slug>.glb. Every stored vinish.dev asset also carries its own LICENSE-ATTRIBUTION.txt."}
       ]
     }
   ],
   "sources_checked": [
-    {"source": "KhronosGroup/glTF-Sample-Assets", "url": "https://github.com/KhronosGroup/glTF-Sample-Assets", "result": "3 automotive models stored (CarConcept, ToyCar, CesiumMilkTruck). Licences are stated per model in each model README (Legal section); only CC0/CC BY models were used."},
-    {"source": "mintdotgg/free-3d-models", "url": "https://github.com/mintdotgg/free-3d-models", "result": "13 car/component models stored (5 complete vehicles, 8 components). Catalog README declares the catalog data and the models it lists as CC0 1.0. The three Kenney Car Kit vehicles are Kenney's, not AI-generated."},
-    {"source": "KhronosGroup/glTF-Sample-Models (archived)", "url": "https://github.com/KhronosGroup/glTF-Sample-Models", "result": "Models 2CylinderEngine, GearboxAssy and Buggy were found, but their README files state no licence — only the geometry conversion credit. Not downloaded; recorded as external-only with an unverified licence."},
-    {"source": "Sketchfab", "url": "https://sketchfab.com", "result": "Search links only. Downloads need an account and licences vary per model (CC-BY, CC-BY-NC, Store licences); no licence was verified for redistribution in this pass, so nothing was downloaded."},
-    {"source": "TurboSquid", "url": "https://www.turbosquid.com", "result": "Search links only. Royalty-free licences prohibit redistribution of the source files; nothing was downloaded."},
-    {"source": "CGTrader", "url": "https://www.cgtrader.com", "result": "Search links only. Licences vary per model and prohibit redistribution; nothing was downloaded."},
-    {"source": "3D Warehouse", "url": "https://3dwarehouse.sketchup.com", "result": "Not used for downloads: terms restrict redistribution outside SketchUp. No files stored."},
-    {"source": "GrabCAD", "url": "https://grabcad.com", "result": "Not used for downloads: requires an account and community licence terms vary; no files stored."},
-    {"source": "TraceParts", "url": "https://www.traceparts.com", "result": "Not used for downloads: requires an account, redistribution restricted; no files stored."},
-    {"source": "3Dfindit", "url": "https://www.3dfindit.com", "result": "Not used for downloads: requires an account, redistribution restricted; no files stored."},
-    {"source": "COREVIS", "url": "https://www.corevis.com", "result": "Not reached in this pass; no files stored."},
-    {"source": "Manufacturer 3D portals (OEM press/CAD libraries)", "url": null, "result": "Not reached in this pass: most OEM portals require an account and their terms usually forbid redistribution of CAD files. No files stored."}
-  ]
+    {"source": "2dto3d.app — Free car part 3D models (285 NVIDIA models)", "url": "https://2dto3d.app/free-3d-models/car-parts", "result": "CC BY 4.0 stated on the page. The page's GLB files are served from the Hugging Face mirror codepawl/simready-glb (thumbnails at .../codepawl/simready-glb/resolve/main/thumbs/<id>.webp). 221 assets with car-part prefixes were stored within the 240 MB source budget; 32 more were skipped by the budget, 1 by the 12 MB per-file cap."},
+    {"source": "COREVIS Library — 250 car part 3D models", "url": "https://lib.corevisos.com/en/c/model/vehicle/", "result": "CC BY 4.0, credited to NVIDIA, each item linking to the original huggingface.co/datasets/nvidia/simready-assets tree. Lists the same NVIDIA SimReady set as 2dto3D, so its items are cross-referenced on the stored SimReady assets rather than downloaded a second time."},
+    {"source": "kkyqr.itch.io — Car Parts Low Poly 3D Models (190 GLBs, CC0)", "url": "https://kkyqr.itch.io/car-parts-low-poly-3d-models", "result": "CC0 1.0 stated on the page. The same pack is published as a GitHub repository, so the 190 GLBs were fetched file-by-file from kayquer/car-parts-low-poly-3d-models instead of the itch.io zip."},
+    {"source": "mint.gg — car-parts collection (42 models, CC0)", "url": "https://mint.gg/free-3d-models/collection/car-parts", "result": "CC0 1.0. 34 new models stored; the 8 already present from the earlier release were skipped as already integrated (their metadata source_url matched)."},
+    {"source": "vinish.dev — Free Car Parts 3D Models (12 models, CC BY 4.0)", "url": "https://vinish.dev/free-3d-models/car-parts", "result": "CC BY 4.0, no login; GLB files served from vinish-models.pages.dev/car-parts/<slug>.glb (HTTP 200 model/gltf-binary, glTF magic checked) and stored with LICENSE-ATTRIBUTION.txt."},
+    {"source": "KhronosGroup/glTF-Sample-Assets", "url": "https://github.com/KhronosGroup/glTF-Sample-Assets", "result": "3 automotive models stored in release 0.1.0 (CarConcept, ToyCar, CesiumMilkTruck)."},
+    {"source": "kayquer/car-wheels-tires-low-poly-3d-models", "url": "https://github.com/kayquer/car-wheels-tires-low-poly-3d-models", "result": "153 GLBs stored: 39 rims, 78 tyre files (tread variants) and 36 wheel+tyre sets grouped from models/wheels, models/tires and models/sets. Previews exist for 114 of them; 39 set models had no preview file in the repository."},
+    {"source": "Sketchfab", "url": "https://sketchfab.com", "result": "Search links only. Downloads need an account and licences vary per model; nothing was downloaded."},
+    {"source": "CGTrader", "url": "https://www.cgtrader.com", "result": "Search links only. Licences prohibit redistribution; nothing was downloaded."},
+    {"source": "TurboSquid", "url": "https://www.turbosquid.com", "result": "Search links only. Royalty-free licences prohibit redistribution of source files; nothing was downloaded."},
+    {"source": "Printables", "url": "https://www.printables.com", "result": "Not used in this pass: printable STL/3MF models are 3D-print geometry, not car-part surface assets, and each model page needs its own licence check. No files stored."},
+    {"source": "Thingiverse", "url": "https://www.thingiverse.com", "result": "Not used in this pass: file downloads require an API token/account; no files stored."},
+    {"source": "3D Warehouse", "url": "https://3dwarehouse.sketchup.com", "result": "Not used: terms restrict redistribution outside SketchUp."},
+    {"source": "GrabCAD", "url": "https://grabcad.com", "result": "Not used: account required; community licence terms vary."},
+    {"source": "TraceParts", "url": "https://www.traceparts.com", "result": "Not used: account required; redistribution restricted."},
+    {"source": "3Dfindit", "url": "https://www.3dfindit.com", "result": "Not used: account required; redistribution restricted."},
+    {"source": "Manufacturer 3D portals (OEM press/CAD libraries)", "url": null, "result": "Not reached in this pass: most OEM portals require an account and forbid redistribution of their CAD files. No files stored."}
+  ],
+  "conversion_notes": "In this run all 610 acquired files were already GLB (0 conversions). The pipeline converts STL/OBJ/PLY/OFF/DAE with trimesh and keeps the original file; no permitted non-GLB automotive component source was found in this pass, so the conversion path is ready but unused.",
+  "skipped_in_last_run": {
+    "already_present": 8,
+    "nvidia_skipped_budget": 32,
+    "nvidia_skipped_size_cap": 1,
+    "nvidia_excluded_garage_equipment": 22,
+    "nvidia_non_car_part_entries_in_shared_dir": 2319
+  }
 }
