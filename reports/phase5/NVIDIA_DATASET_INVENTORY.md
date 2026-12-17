@@ -23,7 +23,7 @@ recorded only where the dataset's own card, manifest or file listing states it.
 - Each package is a SimReady digital twin: a USD stage with PhysX, MuJoCo and Newton payloads, a
   physics description, textures and 256 px and 512 px thumbnails.
 - Automotive geometry across 23 prefixes: **375 files**.
-  Of those, 298 fall under a prefix or file name the Phase 5 plan maps;
+  Of those, 296 fall under a prefix or file name the Phase 5 plan maps;
   the rest were acquired in an earlier phase or sit above the remaining per-source budget.
 - The catalogue is mixed, so the prefix - not the dataset title - is what separates an automotive
   part from a kitchen appliance.

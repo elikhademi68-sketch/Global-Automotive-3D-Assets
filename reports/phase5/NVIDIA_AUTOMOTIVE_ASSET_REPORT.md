@@ -16,9 +16,9 @@ reason, rather than being left out.
 | `coolingSystem_` | 14 | 14 | mapped by prefix |
 | `drivetrain_` | 15 | 15 | mapped by prefix |
 | `electricalSystem_` | 12 | 12 | mapped by prefix |
+| `engine` | 2 | 8 | not mapped |
 | `engineAssembly_` | 4 | 4 | mapped by prefix |
 | `engineComponent_` | 52 | 52 | mapped by prefix |
-| `engine_gasket_` | 2 | 0 | mapped by prefix |
 | `exhaustSystem_` | 10 | 10 | mapped by prefix |
 | `factory_` | 15 | 15 | mapped by prefix |
 | `fuelSystem_` | 13 | 13 | mapped by prefix |
