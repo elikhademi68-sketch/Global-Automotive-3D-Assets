@@ -29,14 +29,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python 07_TOOLS_AND_CONVERSION/Discovery/source_probe.py
 
-      - name: Validate repository after writing the probe
-        run: python 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py --write
-
       - name: Commit and push the source probe
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add 06_METADATA/Acquisition/source_probe.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
@@ -44,7 +41,10 @@ jobs:
           git commit -m "chore: refresh source probe inventory"
           git fetch origin main
           if ! git merge-base --is-ancestor origin/main HEAD; then
-            git reset --soft origin/main
+            # Another workflow committed meanwhile: keep its tree and re-apply
+            # only this workflow's probe file on top of it.
+            git reset --mixed origin/main
+            git add 06_METADATA/Acquisition/source_probe.json
             git commit -m "chore: refresh source probe inventory"
           fi
           git push

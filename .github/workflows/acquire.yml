@@ -52,6 +52,9 @@ jobs:
             --asset-id G3D-KHRONOS-CARCONCEPT-001 \
             --out 06_METADATA/Exploded_Views/CarConcept_exploded_assembly.json
 
+      - name: Rebuild the Phase 4 intelligence database and reports
+        run: python 07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py
+
       - name: Commit and push acquired assets
         run: |
           git config user.name "github-actions[bot]"

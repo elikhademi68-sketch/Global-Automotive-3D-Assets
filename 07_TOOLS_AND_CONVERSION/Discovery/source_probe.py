@@ -276,6 +276,11 @@ def main() -> int:
     OUT.write_text(json.dumps(probe, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     hf = probe["huggingface_simready"]
     print("HF glb files:", hf.get("glb_file_count"), "prefixes:", hf.get("prefix_count"))
+    fastener_words = ("bolt", "nut", "screw", "washer", "clip", "bracket", "connector", "fasten")
+    print("fastener-named prefixes:", [
+        entry for entry in hf.get("prefixes_all", [])
+        if entry.split(":")[0].startswith(fastener_words)
+    ])
     print("kayquer repos:", len(probe["kayquer_repos"]))
     print("vinish:", {k: v.get("slug_count") for k, v in probe["vinish_packs"].items()})
     return 0
