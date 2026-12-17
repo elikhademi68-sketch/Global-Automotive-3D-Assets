@@ -1,8 +1,9 @@
 # Missing parts report (generated)
 
 Source: `data/discovery/missing_parts_candidates.json` (scan of the approved SimReady mirror).
-Candidates are file names from the directory listing: none was downloaded, so its licence,
-SHA-256 and geometry are not verified and nothing was acquired in Phase 5.
+Candidates are file names from the directory listing that are not stored in the repository:
+none of them was downloaded, so its licence, SHA-256 and geometry are not verified, and no
+file is acquired by this report.
 
 | Scan measure | Value |
 | --- | --- |
@@ -17,7 +18,7 @@ SHA-256 and geometry are not verified and nothing was acquired in Phase 5.
 
 | Group | Candidates | Rule |
 | --- | --- | --- |
-| Fasteners (bolts, nuts, washers, screws, clips, brackets, connectors, rivets, studs, clamps) | 21 | token in FASTENER_TOKENS unless the name is a windshield-washer system part |
+| Fasteners (bolts, nuts, washers, screws, clips, brackets, connectors, rivets, studs, clamps) | 2 | token in FASTENER_TOKENS unless the name is a windshield-washer system part |
 | AC compressor | 0 | name has a 'compressor' token and an air/ac/condition token |
 | Condenser | 0 | name has a 'condenser' token |
 | Evaporator | 0 | name has an 'evaporator' token |
@@ -33,25 +34,7 @@ SHA-256 and geometry are not verified and nothing was acquired in Phase 5.
 | Candidate id | Prefix | Bytes | Prefix in plan | Dataset licence | File licence verified | Downloaded |
 | --- | --- | --- | --- | --- | --- | --- |
 | tool_clamp_c01 | tool | 2205036 | no | CC-BY-4.0 | no | no |
-| hardware_bracket_smallCorner_a01 | hardware | 814520 | yes | CC-BY-4.0 | no | no |
-| hardware_screw_99_physics_a01 | hardware | 388500 | yes | CC-BY-4.0 | no | no |
-| factory_bolt_m04_tight | factory | 360068 | yes | CC-BY-4.0 | no | no |
-| factory_bolt_m04_loose | factory | 355148 | yes | CC-BY-4.0 | no | no |
-| screw_high_res | screw | 338552 | yes | CC-BY-4.0 | no | no |
-| factory_bolt_m20_tight | factory | 317500 | yes | CC-BY-4.0 | no | no |
 | instrument_clamp_a01 | instrument | 274884 | no | CC-BY-4.0 | no | no |
-| factory_bolt_m8_tight | factory | 186556 | yes | CC-BY-4.0 | no | no |
-| factory_bolt_m8_loose | factory | 183196 | yes | CC-BY-4.0 | no | no |
-| factory_nut_m20_tight | factory | 141692 | yes | CC-BY-4.0 | no | no |
-| factory_nut_m20_loose | factory | 134240 | yes | CC-BY-4.0 | no | no |
-| factory_nut_m8_loose | factory | 126484 | yes | CC-BY-4.0 | no | no |
-| factory_nut_m8_tight | factory | 118304 | yes | CC-BY-4.0 | no | no |
-| factory_nut_m16_loose | factory | 115120 | yes | CC-BY-4.0 | no | no |
-| factory_nut_m16_tight | factory | 114404 | yes | CC-BY-4.0 | no | no |
-| factory_nut_m12_tight | factory | 110784 | yes | CC-BY-4.0 | no | no |
-| factory_nut_m12_loose | factory | 109884 | yes | CC-BY-4.0 | no | no |
-| factory_nut_m4_tight | factory | 106604 | yes | CC-BY-4.0 | no | no |
-| factory_nut_m4_loose | factory | 106540 | yes | CC-BY-4.0 | no | no |
 
 ## Unclassified prefixes
 

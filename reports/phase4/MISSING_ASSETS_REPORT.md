@@ -22,8 +22,8 @@ checked is marked "not searched".
 | HVAC blower motor (`hvac_blower_motor`) | not_found_in_checked_sources | source_probe.json keyword hits |
 | HVAC control unit (`hvac_control_unit`) | not_found_in_checked_sources | source_probe.json keyword hits |
 | Expansion valve (`hvac_expansion_valve`) | not_found_in_checked_sources | source_probe.json keyword hits |
-| Bolts, nuts, washers, screws (`fasteners_bolts_nuts_washers`) | found_not_acquired | source_probe.json huggingface_simready.prefixes_all (prefix:count:bytes:example-id) and keyword_hits.fasteners; mint_catalog.keyword_buckets.fasteners.count = 0 |
-| Clips, brackets, connectors, mounting hardware (`fasteners_clips_brackets_connectors`) | not_found_in_checked_sources | source_probe.json prefixes_all and keyword_hits.fasteners |
+| Bolts, nuts, washers, screws (`fasteners_bolts_nuts_washers`) | found_and_approved | acquisition_plan.json sources nvidia-simready-service-parts and the stored assets in data/components/Fasteners_And_Small_Parts.json; source_probe.json prefixes_all and keyword_hits.fasteners |
+| Clips, brackets, connectors, mounting hardware (`fasteners_clips_brackets_connectors`) | found_and_approved | acquisition_plan.json source nvidia-simready-service-parts and hardware_ assets in data/components/Fasteners_And_Small_Parts.json; source_probe.json prefixes_all |
 | CVT transmission, torque converter (`transmission_cvt`) | not_found_in_checked_sources | acquisition_plan.json part_map / slugs and data/components/Transmission_Components.json |
 | Brand-specific vehicle models (BMW, Mercedes-Benz, Toyota, Hyundai, Kia, Peugeot, Iran Khodro, SAIPA, Pars Khodro) (`brand_specific_models`) | found_but_unlicensed | source_probe.json github_brand_search, 06_METADATA/Models/*.json and data/vehicles/index.json |
 | OEM part numbers and fitment lists (`oem_part_numbers_fitment`) | not_searched | compatibility states in data/compatibility/index.json are computed from the stored metadata; no OEM field exists in any metadata.json, so every asset is state C. |
