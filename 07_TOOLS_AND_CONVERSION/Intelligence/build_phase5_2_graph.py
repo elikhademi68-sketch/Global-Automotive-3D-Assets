@@ -53,7 +53,7 @@ EDGE_TYPES: list[tuple[int, str, str, str, str]] = [
     (6, "system_generic_asset", "system", "asset", "The stored generic (state C) component asset classified into this system by its category and subcategory."),
     (7, "vehicle_applicable_generic_component", "vehicle", "asset", "The vehicle record lists this generic component asset as applicable."),
     (8, "vehicle_generic_proxy", "vehicle", "asset", "The vehicle record lists this asset as its generic proxy."),
-   9, "asset_has_exploded_assembly", "asset", "assembly", "An exploded assembly record exists for this asset (a radial visualisation, mechanical_relationship_claimed false)."],
+    (9, "asset_has_exploded_assembly", "asset", "assembly", "An exploded assembly record exists for this asset (a radial visualisation, mechanical_relationship_claimed false)."),
     (10, "assembly_contains_component", "assembly", "component", "The exploded assembly record lists this glTF node."),
     (11, "component_parent_of", "component", "component", "The parent id stored in the exploded assembly record for this node."),
     (12, "asset_has_oem_identification", "asset", "oem_identification", "The OEM identification record of this asset (confidence is UNKNOWN when no evidence-backed identification exists)."),
