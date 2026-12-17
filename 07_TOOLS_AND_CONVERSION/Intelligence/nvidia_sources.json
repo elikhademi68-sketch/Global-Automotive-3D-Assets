@@ -33,7 +33,7 @@
         "electricalSystem_": 12,
         "engineAssembly_": 4,
         "engineComponent_": 52,
-        "engine_gasket_": 2,
+        "engine": 2,
         "exhaustSystem_": 10,
         "fuelSystem_": 13,
         "hvac_": 6,
@@ -44,7 +44,7 @@
         "transmissionSystem_": 0,
         "wheelAssembly_": 9
       },
-      "automotive_prefix_note": "Counts are files in the GLB mirror per prefix. transmissionSystem_ appears in the acquisition plan's prefix map but has 0 files in the mirror, so the plan's mapping of it acquires nothing. steering_ (3 files: rack boot and similar) is a separate prefix from steeringSystem_ and was previously unclassified.",
+      "automotive_prefix_note": "Counts are files in the GLB mirror per prefix, where a prefix is a file name's word before its first underscore (the way the directory listing groups them). transmissionSystem_ appears in the acquisition plan's prefix map but has 0 files in the mirror, so the plan's mapping of it acquires nothing. steering_ (3 files: rack boot and inner/outer tie rods) is a separate prefix from steeringSystem_ and was previously unclassified. The prefix `engine` holds exactly the two engine gaskets (engine_gasket_head_b01, engine_gasket_intakeManifold_a01); the plan matches them by the longer `engine_gasket_` prefix so it cannot pick up an unrelated engine file.",
       "service_part_prefixes": {
         "factory_": 15,
         "hardware_": 3,
