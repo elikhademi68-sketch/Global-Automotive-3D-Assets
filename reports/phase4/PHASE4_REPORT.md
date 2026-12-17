@@ -29,14 +29,14 @@ recorded in `06_METADATA/Acquisition/acquisition_report.json` is:
 
 | Latest run field | Value |
 | --- | --- |
-| run_id | 2026-12-17T18:09:57Z |
-| assets_discovered | 707 |
-| assets_downloaded | 707 |
-| assets_validated | 707 |
+| run_id | 2026-12-17T19:15:49Z |
+| assets_discovered | 0 |
+| assets_downloaded | 0 |
+| assets_validated | 0 |
 | assets_rejected | 0 |
 | assets_duplicate_skipped | 0 |
 | assets_failed_download | 0 |
-| previews_saved | 618 |
+| previews_saved | 0 |
 
 ## Compatibility and licences
 
