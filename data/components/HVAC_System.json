@@ -1,0 +1,342 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
+  "category": "HVAC_System",
+  "title": "HVAC",
+  "asset_count": 6,
+  "subcategories": [
+    {
+      "id": "ac_compressors",
+      "title": "AC compressors",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "condensers",
+      "title": "Condensers",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "evaporators",
+      "title": "Evaporators",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "blower_motors",
+      "title": "Blower motors",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "hvac_control_units",
+      "title": "HVAC control units",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "air_ducts",
+      "title": "Air ducts and vents",
+      "asset_count": 6,
+      "asset_ids": [
+        "G3D-SIMREADY-HVAC-VENT-SYSTEM-A01",
+        "G3D-SIMREADY-HVAC-VENT-SYSTEM-CENTER-A01",
+        "G3D-SIMREADY-HVAC-VENT-SYSTEM-CORNER-A01",
+        "G3D-SIMREADY-HVAC-VENT-SYSTEM-MOUNT-A01",
+        "G3D-SIMREADY-HVAC-VENT-SYSTEM-STRAIGHT-A01",
+        "G3D-SIMREADY-HVAC-VENT-SYSTEM-STRAIGHT-A02"
+      ]
+    },
+    {
+      "id": "expansion_valves",
+      "title": "Expansion valves",
+      "asset_count": 0,
+      "asset_ids": []
+    }
+  ],
+  "assets": [
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-HVAC-VENT-SYSTEM-A01",
+      "name": "Vent System (variant a01)",
+      "category": "HVAC_System",
+      "subcategory": "air_ducts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Vent_System_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Vent_System_Variant_A01_SimReady/hvac_vent_system_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/hvac_vent_system_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-hvac",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "hvac_vent_system_a01.glb",
+      "sha256": "937438ab2589700e295c7150295e439608fbd4591e0cf62d333b6468df51b894",
+      "file_size_bytes": 924416,
+      "polygon_count": 77631,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Vent_System_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); this source declares KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -8453.0,
+            -32767.0,
+            -11289.0
+          ],
+          "max": [
+            8453.0,
+            32767.0,
+            11289.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "77631 triangles, 61609 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "20 textures, 20 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-HVAC-VENT-SYSTEM-CENTER-A01",
+      "name": "Vent System Center (variant a01)",
+      "category": "HVAC_System",
+      "subcategory": "air_ducts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Vent_System_Center_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Vent_System_Center_Variant_A01_SimReady/hvac_vent_system_center_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/hvac_vent_system_center_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-hvac",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "hvac_vent_system_center_a01.glb",
+      "sha256": "26a5436676d8effcda3177f35e7428017da7b84d2bb8fd69994c4ad8d05563de",
+      "file_size_bytes": 324928,
+      "polygon_count": 23684,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Vent_System_Center_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); this source declares KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -9705.0,
+            -31823.0
+          ],
+          "max": [
+            32767.0,
+            9705.0,
+            31823.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "23684 triangles, 19240 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-HVAC-VENT-SYSTEM-CORNER-A01",
+      "name": "Vent System Corner (variant a01)",
+      "category": "HVAC_System",
+      "subcategory": "air_ducts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Vent_System_Corner_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Vent_System_Corner_Variant_A01_SimReady/hvac_vent_system_corner_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/hvac_vent_system_corner_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-hvac",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "hvac_vent_system_corner_a01.glb",
+      "sha256": "0b125a9bf77f1323538ea169d327122ef66dd8dc6cda0c54d7d89f7bd87f821b",
+      "file_size_bytes": 217296,
+      "polygon_count": 14020,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Vent_System_Corner_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); this source declares KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -12685.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            12685.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "14020 triangles, 9866 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-HVAC-VENT-SYSTEM-MOUNT-A01",
+      "name": "Vent System Mount (variant a01)",
+      "category": "HVAC_System",
+      "subcategory": "air_ducts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Vent_System_Mount_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Vent_System_Mount_Variant_A01_SimReady/hvac_vent_system_mount_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/hvac_vent_system_mount_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-hvac",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "hvac_vent_system_mount_a01.glb",
+      "sha256": "cd1e9979f8c1d9a4d26715b7128ac271385387c248ce99d4fec380265c3219f6",
+      "file_size_bytes": 128872,
+      "polygon_count": 11084,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Vent_System_Mount_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); this source declares KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -6428.0,
+            -32767.0,
+            -6556.0
+          ],
+          "max": [
+            6428.0,
+            32767.0,
+            6556.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "11084 triangles, 8116 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-HVAC-VENT-SYSTEM-STRAIGHT-A01",
+      "name": "Vent System Straight (variant a01)",
+      "category": "HVAC_System",
+      "subcategory": "air_ducts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Vent_System_Straight_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Vent_System_Straight_Variant_A01_SimReady/hvac_vent_system_straight_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/hvac_vent_system_straight_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-hvac",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "hvac_vent_system_straight_a01.glb",
+      "sha256": "7f048763daeea9cfe6cdb220f90fcf32d2c59740730a9865c01adff9d17f5774",
+      "file_size_bytes": 181768,
+      "polygon_count": 9104,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Vent_System_Straight_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); this source declares KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -29787.0,
+            -18170.0,
+            -32767.0
+          ],
+          "max": [
+            29787.0,
+            18170.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "9104 triangles, 7540 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-HVAC-VENT-SYSTEM-STRAIGHT-A02",
+      "name": "Vent System Straight (variant a02)",
+      "category": "HVAC_System",
+      "subcategory": "air_ducts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Vent_System_Straight_Variant_A02_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Vent_System_Straight_Variant_A02_SimReady/hvac_vent_system_straight_a02.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/hvac_vent_system_straight_a02.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-hvac",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "hvac_vent_system_straight_a02.glb",
+      "sha256": "4f8e16d43dfc2a5b679510a62adeec861e35d270c7f28390a7bbec8db342cca6",
+      "file_size_bytes": 269412,
+      "polygon_count": 18208,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Vent_System_Straight_Variant_A02_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); this source declares KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -9993.0,
+            -18022.0
+          ],
+          "max": [
+            32767.0,
+            9993.0,
+            18022.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "18208 triangles, 15080 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    }
+  ]
+}

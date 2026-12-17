@@ -1,0 +1,1007 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
+  "category": "Chassis_Components",
+  "title": "Chassis",
+  "asset_count": 20,
+  "subcategories": [
+    {
+      "id": "frames",
+      "title": "Chassis frames",
+      "asset_count": 2,
+      "asset_ids": [
+        "G3D-MINT-COMP-CAR-CHASSIS-FRAME",
+        "G3D-MINT-COMP-CHASSIS-EV-001"
+      ]
+    },
+    {
+      "id": "roll_cages",
+      "title": "Roll cages",
+      "asset_count": 6,
+      "asset_ids": [
+        "G3D-KAYQUER-CARPARTS-ROLL-CAGE-N1",
+        "G3D-KAYQUER-CARPARTS-ROLL-CAGE-N2",
+        "G3D-KAYQUER-CARPARTS-ROLL-CAGE-N3",
+        "G3D-KAYQUER-CARPARTS-ROLL-CAGE-N4",
+        "G3D-KAYQUER-CARPARTS-ROLL-CAGE-N5",
+        "G3D-KAYQUER-CARPARTS-ROLL-CAGE-STOCK"
+      ]
+    },
+    {
+      "id": "body_shells",
+      "title": "Bodies and shells",
+      "asset_count": 6,
+      "asset_ids": [
+        "G3D-KAYQUER-CARPARTS-SEAM-WELDED-SHELL-N1",
+        "G3D-KAYQUER-CARPARTS-SEAM-WELDED-SHELL-N2",
+        "G3D-KAYQUER-CARPARTS-SEAM-WELDED-SHELL-N3",
+        "G3D-KAYQUER-CARPARTS-SEAM-WELDED-SHELL-N4",
+        "G3D-KAYQUER-CARPARTS-SEAM-WELDED-SHELL-N5",
+        "G3D-KAYQUER-CARPARTS-SEAM-WELDED-SHELL-STOCK"
+      ]
+    },
+    {
+      "id": "chassis_misc",
+      "title": "Other chassis parts",
+      "asset_count": 6,
+      "asset_ids": [
+        "G3D-KAYQUER-CARPARTS-SKID-PLATE-N1",
+        "G3D-KAYQUER-CARPARTS-SKID-PLATE-N2",
+        "G3D-KAYQUER-CARPARTS-SKID-PLATE-N3",
+        "G3D-KAYQUER-CARPARTS-SKID-PLATE-N4",
+        "G3D-KAYQUER-CARPARTS-SKID-PLATE-N5",
+        "G3D-KAYQUER-CARPARTS-SKID-PLATE-STOCK"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-ROLL-CAGE-N1",
+      "name": "Roll cage - level 1 (street)",
+      "category": "Chassis_Components",
+      "subcategory": "roll_cages",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Roll_Cage_Level_1_Street_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Roll_Cage_Level_1_Street_Kayquer/roll_cage_n1.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/roll_cage/roll_cage_n1.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "roll_cage_n1.glb",
+      "sha256": "3bab2cc531a14be4ce928b0759c2c219a8188e5bcb73022d0814aaa9347f69f9",
+      "file_size_bytes": 42596,
+      "polygon_count": 564,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Roll_Cage_Level_1_Street_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.6500000357627869,
+            0.0,
+            -0.5
+          ],
+          "max": [
+            0.6500000357627869,
+            1.0801773071289062,
+            0.5
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "564 triangles, 876 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-ROLL-CAGE-N2",
+      "name": "Roll cage - level 2 (sport)",
+      "category": "Chassis_Components",
+      "subcategory": "roll_cages",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Roll_Cage_Level_2_Sport_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Roll_Cage_Level_2_Sport_Kayquer/roll_cage_n2.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/roll_cage/roll_cage_n2.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "roll_cage_n2.glb",
+      "sha256": "e475be292e21af01cc989ad636b9146f634c27ddf8778aed72d78ac5516113f6",
+      "file_size_bytes": 44156,
+      "polygon_count": 584,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Roll_Cage_Level_2_Sport_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.6500000357627869,
+            0.0,
+            -0.5
+          ],
+          "max": [
+            0.6500000357627869,
+            1.083051323890686,
+            0.5
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "584 triangles, 912 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-ROLL-CAGE-N3",
+      "name": "Roll cage - level 3 (competition)",
+      "category": "Chassis_Components",
+      "subcategory": "roll_cages",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Roll_Cage_Level_3_Competition_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Roll_Cage_Level_3_Competition_Kayquer/roll_cage_n3.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/roll_cage/roll_cage_n3.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "roll_cage_n3.glb",
+      "sha256": "74c6d801804ae46930fabf77800f144aaea36f70c474cd0f7d4e3a29e74567d4",
+      "file_size_bytes": 66812,
+      "polygon_count": 908,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Roll_Cage_Level_3_Competition_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.6500000357627869,
+            0.0,
+            -1.149999976158142
+          ],
+          "max": [
+            0.6500000357627869,
+            1.0859254598617554,
+            1.149999976158142
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "908 triangles, 1428 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-ROLL-CAGE-N4",
+      "name": "Roll cage - level 4 (rally)",
+      "category": "Chassis_Components",
+      "subcategory": "roll_cages",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Roll_Cage_Level_4_Rally_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Roll_Cage_Level_4_Rally_Kayquer/roll_cage_n4.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/roll_cage/roll_cage_n4.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "roll_cage_n4.glb",
+      "sha256": "957b7e8c1c4a802d64e8dd927db3bf58148c1da09e7abf73d23b8bbf9143059c",
+      "file_size_bytes": 36224,
+      "polygon_count": 452,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Roll_Cage_Level_4_Rally_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.6500000357627869,
+            0.0,
+            -1.149999976158142
+          ],
+          "max": [
+            0.6500000357627869,
+            1.0887994766235352,
+            1.149999976158142
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "452 triangles, 732 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-ROLL-CAGE-N5",
+      "name": "Roll cage - level 5 (full build)",
+      "category": "Chassis_Components",
+      "subcategory": "roll_cages",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Roll_Cage_Level_5_Full_Build_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Roll_Cage_Level_5_Full_Build_Kayquer/roll_cage_n5.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/roll_cage/roll_cage_n5.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "roll_cage_n5.glb",
+      "sha256": "23c5ce4ca0f4d4d3a1e1c7067311e61c4dfc00a9d690a9cc48b414ecb5202e27",
+      "file_size_bytes": 45252,
+      "polygon_count": 596,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Roll_Cage_Level_5_Full_Build_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.6500000357627869,
+            0.0,
+            -1.149999976158142
+          ],
+          "max": [
+            0.6500000357627869,
+            1.0887994766235352,
+            1.149999976158142
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "596 triangles, 936 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-ROLL-CAGE-STOCK",
+      "name": "Roll cage - stock",
+      "category": "Chassis_Components",
+      "subcategory": "roll_cages",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Roll_Cage_Stock_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Roll_Cage_Stock_Kayquer/roll_cage_stock.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/roll_cage/roll_cage_stock.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "roll_cage_stock.glb",
+      "sha256": "bd8f6ce88a6f2fda757bfbae715613486e1363e6ff1d5700cd0e16b9c87f69f6",
+      "file_size_bytes": 13492,
+      "polygon_count": 68,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Roll_Cage_Stock_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.6299999952316284,
+            0.0,
+            -0.0959659069776535
+          ],
+          "max": [
+            0.6299999952316284,
+            1.0749999284744263,
+            0.0959659069776535
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "68 triangles, 128 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SEAM-WELDED-SHELL-N1",
+      "name": "Seam-welded shell - level 1 (street)",
+      "category": "Chassis_Components",
+      "subcategory": "body_shells",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Seam_Welded_Shell_Level_1_Street_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Seam_Welded_Shell_Level_1_Street_Kayquer/seam_welded_shell_n1.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/seam_welded_shell/seam_welded_shell_n1.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "seam_welded_shell_n1.glb",
+      "sha256": "38780c58145f29b548f155a74551a6f8f3259118d055fb9e82ec40ed02fcb9d4",
+      "file_size_bytes": 35824,
+      "polygon_count": 480,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Seam_Welded_Shell_Level_1_Street_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.6078207492828369,
+            0.0,
+            -0.5049999952316284
+          ],
+          "max": [
+            0.6078207492828369,
+            0.4039999842643738,
+            0.5049999952316284
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "480 triangles, 718 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SEAM-WELDED-SHELL-N2",
+      "name": "Seam-welded shell - level 2 (sport)",
+      "category": "Chassis_Components",
+      "subcategory": "body_shells",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Seam_Welded_Shell_Level_2_Sport_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Seam_Welded_Shell_Level_2_Sport_Kayquer/seam_welded_shell_n2.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/seam_welded_shell/seam_welded_shell_n2.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "seam_welded_shell_n2.glb",
+      "sha256": "b099d6d8f8f70521cb75d4c009ab479ce03e412247c9b4deab8edc113afde47b",
+      "file_size_bytes": 44544,
+      "polygon_count": 600,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Seam_Welded_Shell_Level_2_Sport_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.6078207492828369,
+            0.0,
+            -0.5049999952316284
+          ],
+          "max": [
+            0.6078207492828369,
+            0.4039999842643738,
+            0.5049999952316284
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "600 triangles, 918 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SEAM-WELDED-SHELL-N3",
+      "name": "Seam-welded shell - level 3 (competition)",
+      "category": "Chassis_Components",
+      "subcategory": "body_shells",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Seam_Welded_Shell_Level_3_Competition_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Seam_Welded_Shell_Level_3_Competition_Kayquer/seam_welded_shell_n3.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/seam_welded_shell/seam_welded_shell_n3.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "seam_welded_shell_n3.glb",
+      "sha256": "09149b256bb218857a98e4661ecaa60bdd4ac4f38d391ae0dc93e909cf1e05cb",
+      "file_size_bytes": 64212,
+      "polygon_count": 836,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Seam_Welded_Shell_Level_3_Competition_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.6078207492828369,
+            0.0,
+            -0.5049999952316284
+          ],
+          "max": [
+            0.6078207492828369,
+            0.4039999842643738,
+            0.5049999952316284
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "836 triangles, 1346 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SEAM-WELDED-SHELL-N4",
+      "name": "Seam-welded shell - level 4 (rally)",
+      "category": "Chassis_Components",
+      "subcategory": "body_shells",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Seam_Welded_Shell_Level_4_Rally_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Seam_Welded_Shell_Level_4_Rally_Kayquer/seam_welded_shell_n4.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/seam_welded_shell/seam_welded_shell_n4.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "seam_welded_shell_n4.glb",
+      "sha256": "8673f7c8d7f5c237ed9017ef1de2eb3ad4bc963f391eead9ca4e2f102b6b296f",
+      "file_size_bytes": 67884,
+      "polygon_count": 888,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Seam_Welded_Shell_Level_4_Rally_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.6078207492828369,
+            0.0,
+            -0.5049999952316284
+          ],
+          "max": [
+            0.6078207492828369,
+            0.4039999842643738,
+            0.5049999952316284
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "888 triangles, 1430 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SEAM-WELDED-SHELL-N5",
+      "name": "Seam-welded shell - level 5 (full build)",
+      "category": "Chassis_Components",
+      "subcategory": "body_shells",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Seam_Welded_Shell_Level_5_Full_Build_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Seam_Welded_Shell_Level_5_Full_Build_Kayquer/seam_welded_shell_n5.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/seam_welded_shell/seam_welded_shell_n5.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "seam_welded_shell_n5.glb",
+      "sha256": "932a3e06ff9d841b1c48db37a433b4acaefe691c97bf022ee530c1901b43ca75",
+      "file_size_bytes": 77660,
+      "polygon_count": 1024,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Seam_Welded_Shell_Level_5_Full_Build_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.6078207492828369,
+            0.0,
+            -0.5049999952316284
+          ],
+          "max": [
+            0.6078207492828369,
+            0.4039999842643738,
+            0.5049999952316284
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "1024 triangles, 1654 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SEAM-WELDED-SHELL-STOCK",
+      "name": "Seam-welded shell - stock",
+      "category": "Chassis_Components",
+      "subcategory": "body_shells",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Seam_Welded_Shell_Stock_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Seam_Welded_Shell_Stock_Kayquer/seam_welded_shell_stock.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/seam_welded_shell/seam_welded_shell_stock.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "seam_welded_shell_stock.glb",
+      "sha256": "9ed5842a935d5457db62b33cfc9e9c982cd288162f2b2444323c111b3957fe0d",
+      "file_size_bytes": 15860,
+      "polygon_count": 192,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Seam_Welded_Shell_Stock_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.6078207492828369,
+            0.0,
+            -0.5049999952316284
+          ],
+          "max": [
+            0.6078207492828369,
+            0.4039999842643738,
+            0.5049999952316284
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "192 triangles, 262 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SKID-PLATE-N1",
+      "name": "Skid plate - level 1 (street)",
+      "category": "Chassis_Components",
+      "subcategory": "chassis_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Skid_Plate_Level_1_Street_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Skid_Plate_Level_1_Street_Kayquer/skid_plate_n1.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/skid_plate/skid_plate_n1.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "skid_plate_n1.glb",
+      "sha256": "70b3ee9914fb98cc04feb96425620071f99836b982faedf7fd0feac0791d683a",
+      "file_size_bytes": 21824,
+      "polygon_count": 244,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Skid_Plate_Level_1_Street_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.3499999940395355,
+            0.0,
+            -0.4130014479160309
+          ],
+          "max": [
+            0.3499999940395355,
+            0.1555769294500351,
+            0.4130014479160309
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "244 triangles, 404 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SKID-PLATE-N2",
+      "name": "Skid plate - level 2 (sport)",
+      "category": "Chassis_Components",
+      "subcategory": "chassis_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Skid_Plate_Level_2_Sport_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Skid_Plate_Level_2_Sport_Kayquer/skid_plate_n2.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/skid_plate/skid_plate_n2.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "skid_plate_n2.glb",
+      "sha256": "35f90e6f9d1f5a8cdffec499021c2e7a558bab0ddfb19fdc5f55c964e9e2b772",
+      "file_size_bytes": 21824,
+      "polygon_count": 244,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Skid_Plate_Level_2_Sport_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.3499999940395355,
+            0.0,
+            -0.41384488344192505
+          ],
+          "max": [
+            0.3499999940395355,
+            0.1584615409374237,
+            0.41384488344192505
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "244 triangles, 404 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SKID-PLATE-N3",
+      "name": "Skid plate - level 3 (competition)",
+      "category": "Chassis_Components",
+      "subcategory": "chassis_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Skid_Plate_Level_3_Competition_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Skid_Plate_Level_3_Competition_Kayquer/skid_plate_n3.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/skid_plate/skid_plate_n3.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "skid_plate_n3.glb",
+      "sha256": "8bad7248a7a5ba3a2ca359a969231462706b972d055ceedc3d198d1b26e5934c",
+      "file_size_bytes": 26692,
+      "polygon_count": 308,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Skid_Plate_Level_3_Competition_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.3499999940395355,
+            0.0,
+            -0.413282573223114
+          ],
+          "max": [
+            0.3499999940395355,
+            0.1565384566783905,
+            0.413282573223114
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "308 triangles, 488 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SKID-PLATE-N4",
+      "name": "Skid plate - level 4 (rally)",
+      "category": "Chassis_Components",
+      "subcategory": "chassis_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Skid_Plate_Level_4_Rally_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Skid_Plate_Level_4_Rally_Kayquer/skid_plate_n4.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/skid_plate/skid_plate_n4.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "skid_plate_n4.glb",
+      "sha256": "555a4bb5fadf3866bd11bc74ea25c5a1e11bf241f8dbd4bb078b5f77a1e43d4f",
+      "file_size_bytes": 28760,
+      "polygon_count": 332,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Skid_Plate_Level_4_Rally_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.3499999940395355,
+            0.0,
+            -0.4144071340560913
+          ],
+          "max": [
+            0.3499999940395355,
+            0.16038461029529572,
+            0.4144071340560913
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "332 triangles, 536 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SKID-PLATE-N5",
+      "name": "Skid plate - level 5 (full build)",
+      "category": "Chassis_Components",
+      "subcategory": "chassis_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Skid_Plate_Level_5_Full_Build_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Skid_Plate_Level_5_Full_Build_Kayquer/skid_plate_n5.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/skid_plate/skid_plate_n5.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "skid_plate_n5.glb",
+      "sha256": "ded6e9ceac6d2c31c6528bcc0a6295df2abc4208d5401352ec19f7d789092f10",
+      "file_size_bytes": 34256,
+      "polygon_count": 396,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Skid_Plate_Level_5_Full_Build_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.3499999940395355,
+            0.0,
+            -0.41384488344192505
+          ],
+          "max": [
+            0.3499999940395355,
+            0.1584615409374237,
+            0.41384488344192505
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "396 triangles, 620 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SKID-PLATE-STOCK",
+      "name": "Skid plate - stock",
+      "category": "Chassis_Components",
+      "subcategory": "chassis_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Skid_Plate_Stock_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Skid_Plate_Stock_Kayquer/skid_plate_stock.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/skid_plate/skid_plate_stock.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "skid_plate_stock.glb",
+      "sha256": "823855e9e5dda405c598c155bcd2df8623fbc6960e921b9c83d7046968fa3a5d",
+      "file_size_bytes": 18092,
+      "polygon_count": 180,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Skid_Plate_Stock_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.3499999940395355,
+            0.0,
+            -0.41272032260894775
+          ],
+          "max": [
+            0.3499999940395355,
+            0.1546153873205185,
+            0.41272032260894775
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "180 triangles, 320 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-MINT-COMP-CAR-CHASSIS-FRAME",
+      "name": "Car Chassis Frame",
+      "category": "Chassis_Components",
+      "subcategory": "frames",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Car_Chassis_Frame_MintAI/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Car_Chassis_Frame_MintAI/car-chassis-frame.glb",
+      "asset_url": "https://cdn.mint.gg/owned-artifacts/68557be252116dcdc9210d256ea3115b100ceca5a9672a0390cdf16464a323c9",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "mint-car-parts",
+      "creator": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models",
+      "original_filename": "car-chassis-frame.glb",
+      "sha256": "6974fde65331476b474ef6cfc5c8ba459b354160047fb5dec2296dec8fc68d07",
+      "file_size_bytes": 2210856,
+      "polygon_count": 19932,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Car_Chassis_Frame_MintAI/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models; glTF generator pygltflib@v1.16.5",
+        "dimensional_evidence": "metres as reported by the Mint catalog, but the catalog normalises models (longest axis about 1.9 m) - treat as visual scale only",
+        "known_dimensions": {
+          "x": 1.1239,
+          "y": 0.48,
+          "z": 1.8951
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.5618268251419067,
+            -0.24858668446540833,
+            -0.9471966624259949
+          ],
+          "max": [
+            0.5620378255844116,
+            0.23138827085494995,
+            0.9478853344917297
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "normalised",
+        "geometry_quality": "19932 triangles, 19598 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-MINT-COMP-CHASSIS-EV-001",
+      "name": "Electric car chassis (skateboard-style platform)",
+      "category": "Chassis_Components",
+      "subcategory": "frames",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Electric_Car_Chassis_AI/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Electric_Car_Chassis_AI/electric-car-chassis.glb",
+      "asset_url": "https://cdn.mint.gg/owned-artifacts/4a2c43ddc72fe08bfb62762583d0b6e5e1b9924c9aa7c13647bfc153a5b4fc3b",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "mint-originals",
+      "creator": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot maintained by mintdotgg/free-3d-models",
+      "original_filename": "electric-car-chassis.glb",
+      "sha256": "3a676b7c9927fc834581ed7be4f532b829f4da3aa80c0d038d725524e812a39d",
+      "file_size_bytes": 2235068,
+      "polygon_count": 18808,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Electric_Car_Chassis_AI/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot maintained by mintdotgg/free-3d-models; glTF generator pygltflib@v1.16.5",
+        "dimensional_evidence": "Bounding-box extents from Mint vehicles.csv; catalog-normalized scale, NOT real chassis dimensions.",
+        "known_dimensions": {
+          "x": 1.2979,
+          "y": 0.4214,
+          "z": 1.9146
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.6486634612083435,
+            -0.21133536100387573,
+            -0.9566410779953003
+          ],
+          "max": [
+            0.6492686867713928,
+            0.21004632115364075,
+            0.9579819440841675
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "meters (source-reported bounding box, normalized scale)",
+        "scale_confidence": "normalised",
+        "geometry_quality": "18808 triangles, 19873 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    }
+  ]
+}

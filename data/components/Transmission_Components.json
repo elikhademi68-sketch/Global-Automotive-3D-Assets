@@ -1,0 +1,2430 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
+  "category": "Transmission_Components",
+  "title": "Transmission",
+  "asset_count": 49,
+  "subcategories": [
+    {
+      "id": "manual_gearboxes",
+      "title": "Manual gearboxes",
+      "asset_count": 9,
+      "asset_ids": [
+        "G3D-KAYQUER-CARPARTS-GEARBOX-N1",
+        "G3D-KAYQUER-CARPARTS-GEARBOX-N2",
+        "G3D-KAYQUER-CARPARTS-GEARBOX-N3",
+        "G3D-KAYQUER-CARPARTS-GEARBOX-N4",
+        "G3D-KAYQUER-CARPARTS-GEARBOX-N5",
+        "G3D-KAYQUER-CARPARTS-GEARBOX-SPECIAL",
+        "G3D-KAYQUER-CARPARTS-GEARBOX-STOCK",
+        "G3D-MINT-COMP-TRANS-GEARBOX-001",
+        "G3D-VINISH-MANUAL-GEARBOX"
+      ]
+    },
+    {
+      "id": "automatic_transmissions",
+      "title": "Automatic transmissions",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "cvt_transmissions",
+      "title": "CVT transmissions",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "clutches",
+      "title": "Clutches",
+      "asset_count": 7,
+      "asset_ids": [
+        "G3D-KAYQUER-CARPARTS-CLUTCH-N1",
+        "G3D-KAYQUER-CARPARTS-CLUTCH-N2",
+        "G3D-KAYQUER-CARPARTS-CLUTCH-N3",
+        "G3D-KAYQUER-CARPARTS-CLUTCH-N4",
+        "G3D-KAYQUER-CARPARTS-CLUTCH-N5",
+        "G3D-KAYQUER-CARPARTS-CLUTCH-STOCK",
+        "G3D-SIMREADY-DRIVETRAIN-CLUTCH-PLATE-A01"
+      ]
+    },
+    {
+      "id": "torque_converters",
+      "title": "Torque converters",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "differentials",
+      "title": "Differentials",
+      "asset_count": 11,
+      "asset_ids": [
+        "G3D-KAYQUER-CARPARTS-DIFFERENTIAL-N1",
+        "G3D-KAYQUER-CARPARTS-DIFFERENTIAL-N2",
+        "G3D-KAYQUER-CARPARTS-DIFFERENTIAL-N3",
+        "G3D-KAYQUER-CARPARTS-DIFFERENTIAL-N4",
+        "G3D-KAYQUER-CARPARTS-DIFFERENTIAL-N5",
+        "G3D-KAYQUER-CARPARTS-DIFFERENTIAL-STOCK",
+        "G3D-MINT-COMP-CAR-DIFFERENTIAL-GEAR",
+        "G3D-SIMREADY-DRIVETRAIN-DIFFERENTIAL-A01",
+        "G3D-SIMREADY-DRIVETRAIN-DIFFERENTIAL-B01",
+        "G3D-SIMREADY-DRIVETRAIN-FRONT-AXLE-DIFFERENTIAL-A01",
+        "G3D-SIMREADY-DRIVETRAIN-FRONT-AXLE-DIFFERENTIAL-D01"
+      ]
+    },
+    {
+      "id": "drive_shafts",
+      "title": "Drive shafts and CV joints",
+      "asset_count": 17,
+      "asset_ids": [
+        "G3D-KAYQUER-CARPARTS-ALL-WHEEL-DRIVE-CONVERSION-N1",
+        "G3D-KAYQUER-CARPARTS-ALL-WHEEL-DRIVE-CONVERSION-N2",
+        "G3D-KAYQUER-CARPARTS-ALL-WHEEL-DRIVE-CONVERSION-N3",
+        "G3D-KAYQUER-CARPARTS-ALL-WHEEL-DRIVE-CONVERSION-N4",
+        "G3D-KAYQUER-CARPARTS-ALL-WHEEL-DRIVE-CONVERSION-N5",
+        "G3D-KAYQUER-CARPARTS-ALL-WHEEL-DRIVE-CONVERSION-STOCK",
+        "G3D-KAYQUER-CARPARTS-DRIVESHAFTS-CV-JOINTS-N1",
+        "G3D-KAYQUER-CARPARTS-DRIVESHAFTS-CV-JOINTS-N2",
+        "G3D-KAYQUER-CARPARTS-DRIVESHAFTS-CV-JOINTS-N3",
+        "G3D-KAYQUER-CARPARTS-DRIVESHAFTS-CV-JOINTS-N4",
+        "G3D-KAYQUER-CARPARTS-DRIVESHAFTS-CV-JOINTS-N5",
+        "G3D-KAYQUER-CARPARTS-DRIVESHAFTS-CV-JOINTS-STOCK",
+        "G3D-SIMREADY-DRIVETRAIN-AXLE-SHAFT-A01",
+        "G3D-SIMREADY-DRIVETRAIN-AXLE-SHAFT-B01",
+        "G3D-SIMREADY-DRIVETRAIN-AXLE-SHAFT-D01",
+        "G3D-SIMREADY-DRIVETRAIN-DRIVE-SHAFT-B01",
+        "G3D-SIMREADY-DRIVETRAIN-DRIVE-SHAFT-C01"
+      ]
+    },
+    {
+      "id": "transmission_misc",
+      "title": "Other transmission parts",
+      "asset_count": 5,
+      "asset_ids": [
+        "G3D-SIMREADY-DRIVETRAIN-TRANSFER-CASE-A01",
+        "G3D-SIMREADY-DRIVETRAIN-TRANSFER-CASE-B01",
+        "G3D-SIMREADY-DRIVETRAIN-TRANSFER-CASE-C01",
+        "G3D-SIMREADY-DRIVETRAIN-TRANSMISSION-AUTO-A01",
+        "G3D-SIMREADY-DRIVETRAIN-TRANSMISSION-MANUAL-A01"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-ALL-WHEEL-DRIVE-CONVERSION-N1",
+      "name": "All-wheel-drive conversion - level 1 (street)",
+      "category": "Transmission_Components",
+      "subcategory": "drive_shafts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/All_Wheel_Drive_Conversion_Level_1_Street_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/All_Wheel_Drive_Conversion_Level_1_Street_Kayquer/all_wheel_drive_conversion_n1.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/all_wheel_drive_conversion/all_wheel_drive_conversion_n1.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "all_wheel_drive_conversion_n1.glb",
+      "sha256": "07adf6badae921da25d77891d1f0e621cbe13de85f853d630c1219e952534efc",
+      "file_size_bytes": 27908,
+      "polygon_count": 436,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/All_Wheel_Drive_Conversion_Level_1_Street_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.30000001192092896,
+            0.0,
+            -0.7549999952316284
+          ],
+          "max": [
+            0.30000001192092896,
+            0.25999999046325684,
+            0.7549999952316284
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "436 triangles, 526 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-ALL-WHEEL-DRIVE-CONVERSION-N2",
+      "name": "All-wheel-drive conversion - level 2 (sport)",
+      "category": "Transmission_Components",
+      "subcategory": "drive_shafts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/All_Wheel_Drive_Conversion_Level_2_Sport_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/All_Wheel_Drive_Conversion_Level_2_Sport_Kayquer/all_wheel_drive_conversion_n2.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/all_wheel_drive_conversion/all_wheel_drive_conversion_n2.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "all_wheel_drive_conversion_n2.glb",
+      "sha256": "dbb459e04e4835547300e1a905cd0dc8b205d7565254c825b69bba948cb6e665",
+      "file_size_bytes": 25300,
+      "polygon_count": 388,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/All_Wheel_Drive_Conversion_Level_2_Sport_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.30000001192092896,
+            0.0,
+            -0.7549999952316284
+          ],
+          "max": [
+            0.30000001192092896,
+            0.25999999046325684,
+            0.7549999952316284
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "388 triangles, 468 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-ALL-WHEEL-DRIVE-CONVERSION-N3",
+      "name": "All-wheel-drive conversion - level 3 (competition)",
+      "category": "Transmission_Components",
+      "subcategory": "drive_shafts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/All_Wheel_Drive_Conversion_Level_3_Competition_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/All_Wheel_Drive_Conversion_Level_3_Competition_Kayquer/all_wheel_drive_conversion_n3.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/all_wheel_drive_conversion/all_wheel_drive_conversion_n3.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "all_wheel_drive_conversion_n3.glb",
+      "sha256": "a953f90ce195365752b77d600dd8e080f75eb6aac655792668837fb551565a93",
+      "file_size_bytes": 26416,
+      "polygon_count": 388,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/All_Wheel_Drive_Conversion_Level_3_Competition_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.30000001192092896,
+            0.0,
+            -0.7549999952316284
+          ],
+          "max": [
+            0.30000001192092896,
+            0.25999999046325684,
+            0.7549999952316284
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "388 triangles, 468 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-ALL-WHEEL-DRIVE-CONVERSION-N4",
+      "name": "All-wheel-drive conversion - level 4 (rally)",
+      "category": "Transmission_Components",
+      "subcategory": "drive_shafts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/All_Wheel_Drive_Conversion_Level_4_Rally_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/All_Wheel_Drive_Conversion_Level_4_Rally_Kayquer/all_wheel_drive_conversion_n4.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/all_wheel_drive_conversion/all_wheel_drive_conversion_n4.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "all_wheel_drive_conversion_n4.glb",
+      "sha256": "7c92c286263fab0b508c543095f32d165d514f817de784123dfd06ca44851d60",
+      "file_size_bytes": 29512,
+      "polygon_count": 424,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/All_Wheel_Drive_Conversion_Level_4_Rally_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.30000001192092896,
+            0.0,
+            -0.7549999952316284
+          ],
+          "max": [
+            0.30000001192092896,
+            0.25999999046325684,
+            0.7549999952316284
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "424 triangles, 540 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-ALL-WHEEL-DRIVE-CONVERSION-N5",
+      "name": "All-wheel-drive conversion - level 5 (full build)",
+      "category": "Transmission_Components",
+      "subcategory": "drive_shafts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/All_Wheel_Drive_Conversion_Level_5_Full_Build_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/All_Wheel_Drive_Conversion_Level_5_Full_Build_Kayquer/all_wheel_drive_conversion_n5.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/all_wheel_drive_conversion/all_wheel_drive_conversion_n5.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "all_wheel_drive_conversion_n5.glb",
+      "sha256": "f7368b8f037589fb913d61ed4236127b6e6469c90abf4745bbb9cfef9125fa2c",
+      "file_size_bytes": 29512,
+      "polygon_count": 424,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/All_Wheel_Drive_Conversion_Level_5_Full_Build_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.30000001192092896,
+            0.0,
+            -0.7549999952316284
+          ],
+          "max": [
+            0.30000001192092896,
+            0.25999999046325684,
+            0.7549999952316284
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "424 triangles, 540 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-ALL-WHEEL-DRIVE-CONVERSION-STOCK",
+      "name": "All-wheel-drive conversion - stock",
+      "category": "Transmission_Components",
+      "subcategory": "drive_shafts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/All_Wheel_Drive_Conversion_Stock_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/All_Wheel_Drive_Conversion_Stock_Kayquer/all_wheel_drive_conversion_stock.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/all_wheel_drive_conversion/all_wheel_drive_conversion_stock.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "all_wheel_drive_conversion_stock.glb",
+      "sha256": "94962dead4b59832bed410289819c971c4445235eaae8d7ee55467edd008b8a2",
+      "file_size_bytes": 14088,
+      "polygon_count": 172,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/All_Wheel_Drive_Conversion_Stock_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.3800000250339508,
+            0.0,
+            -0.12999999523162842
+          ],
+          "max": [
+            0.3800000250339508,
+            0.24000000953674316,
+            0.12999999523162842
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "172 triangles, 220 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-CLUTCH-N1",
+      "name": "Clutch - level 1 (street)",
+      "category": "Transmission_Components",
+      "subcategory": "clutches",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Level_1_Street_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Level_1_Street_Kayquer/clutch_n1.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/clutch/clutch_n1.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "clutch_n1.glb",
+      "sha256": "e14d7a2abbc798dd5557cc16fcc8c906fe8d15df8f9aff80edc70f5f00942027",
+      "file_size_bytes": 47348,
+      "polygon_count": 632,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Level_1_Street_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.12710976600646973,
+            0.0,
+            -0.12710976600646973
+          ],
+          "max": [
+            0.12710976600646973,
+            0.07500000298023224,
+            0.12710976600646973
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "632 triangles, 984 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-CLUTCH-N2",
+      "name": "Clutch - level 2 (sport)",
+      "category": "Transmission_Components",
+      "subcategory": "clutches",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Level_2_Sport_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Level_2_Sport_Kayquer/clutch_n2.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/clutch/clutch_n2.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "clutch_n2.glb",
+      "sha256": "f94b6cd54671f63d26294b7c192e0b166f1e3e54ba1853959e40c5338dead41c",
+      "file_size_bytes": 47348,
+      "polygon_count": 632,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Level_2_Sport_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.12710976600646973,
+            0.0,
+            -0.12710976600646973
+          ],
+          "max": [
+            0.12710976600646973,
+            0.07500000298023224,
+            0.12710976600646973
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "632 triangles, 984 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-CLUTCH-N3",
+      "name": "Clutch - level 3 (competition)",
+      "category": "Transmission_Components",
+      "subcategory": "clutches",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Level_3_Competition_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Level_3_Competition_Kayquer/clutch_n3.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/clutch/clutch_n3.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "clutch_n3.glb",
+      "sha256": "5d6eca3e45f6fe9e521ccc6519be01d50bed0c37c122d9f9f8eb9c2b78227fda",
+      "file_size_bytes": 53772,
+      "polygon_count": 688,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Level_3_Competition_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.12710976600646973,
+            0.0,
+            -0.12710976600646973
+          ],
+          "max": [
+            0.12710976600646973,
+            0.07500000298023224,
+            0.12710976600646973
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "688 triangles, 1108 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-CLUTCH-N4",
+      "name": "Clutch - level 4 (rally)",
+      "category": "Transmission_Components",
+      "subcategory": "clutches",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Level_4_Rally_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Level_4_Rally_Kayquer/clutch_n4.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/clutch/clutch_n4.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "clutch_n4.glb",
+      "sha256": "c485b0b36198b3f66aca6e8d547332029b48a0e1582a05f8ca8c8b1065b6069a",
+      "file_size_bytes": 72404,
+      "polygon_count": 952,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Level_4_Rally_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.12710976600646973,
+            0.0,
+            -0.12710976600646973
+          ],
+          "max": [
+            0.12710976600646973,
+            0.08900000154972076,
+            0.12710976600646973
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "952 triangles, 1534 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-CLUTCH-N5",
+      "name": "Clutch - level 5 (full build)",
+      "category": "Transmission_Components",
+      "subcategory": "clutches",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Level_5_Full_Build_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Level_5_Full_Build_Kayquer/clutch_n5.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/clutch/clutch_n5.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "clutch_n5.glb",
+      "sha256": "a651cdc22059d2668d7b7c89ded78b027e48b43c5c758c4e3dc565d21fd25e97",
+      "file_size_bytes": 109652,
+      "polygon_count": 1480,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Level_5_Full_Build_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.1006285697221756,
+            0.0,
+            -0.1006285697221756
+          ],
+          "max": [
+            0.1006285697221756,
+            0.11699999868869781,
+            0.1006285697221756
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "1480 triangles, 2386 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-CLUTCH-STOCK",
+      "name": "Clutch - stock",
+      "category": "Transmission_Components",
+      "subcategory": "clutches",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Stock_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Stock_Kayquer/clutch_stock.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/clutch/clutch_stock.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "clutch_stock.glb",
+      "sha256": "f7ffc4bcdfa312cfb4b3d61ed6402964f4cc3b36c308a3609f314095919ca56a",
+      "file_size_bytes": 44032,
+      "polygon_count": 584,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Stock_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.12710976600646973,
+            0.0,
+            -0.12710976600646973
+          ],
+          "max": [
+            0.12710976600646973,
+            0.07500000298023224,
+            0.12710976600646973
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "584 triangles, 908 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-DIFFERENTIAL-N1",
+      "name": "Differential - level 1 (street)",
+      "category": "Transmission_Components",
+      "subcategory": "differentials",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Level_1_Street_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Level_1_Street_Kayquer/differential_n1.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/differential/differential_n1.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "differential_n1.glb",
+      "sha256": "99c4a6b34eb7390b116870f6cbfa8f2314541eb96ad772f82a4f38a1cd7d5593",
+      "file_size_bytes": 38276,
+      "polygon_count": 584,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Level_1_Street_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.29500001668930054,
+            0.0,
+            -0.14399999380111694
+          ],
+          "max": [
+            0.29500001668930054,
+            0.23999997973442078,
+            0.14399999380111694
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "584 triangles, 764 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-DIFFERENTIAL-N2",
+      "name": "Differential - level 2 (sport)",
+      "category": "Transmission_Components",
+      "subcategory": "differentials",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Level_2_Sport_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Level_2_Sport_Kayquer/differential_n2.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/differential/differential_n2.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "differential_n2.glb",
+      "sha256": "93f2183908e4d72f2e4098a324cfe7ae2945c43be220dcd98b383dd7f5e396d2",
+      "file_size_bytes": 41376,
+      "polygon_count": 620,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Level_2_Sport_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.29500001668930054,
+            0.0,
+            -0.15125000476837158
+          ],
+          "max": [
+            0.29500001668930054,
+            0.23999997973442078,
+            0.15125000476837158
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "620 triangles, 836 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-DIFFERENTIAL-N3",
+      "name": "Differential - level 3 (competition)",
+      "category": "Transmission_Components",
+      "subcategory": "differentials",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Level_3_Competition_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Level_3_Competition_Kayquer/differential_n3.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/differential/differential_n3.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "differential_n3.glb",
+      "sha256": "8a9249d2bccaeb9c622cc3e07f6e3951e3e20e00723cfe52660dc254f7ad68d4",
+      "file_size_bytes": 42444,
+      "polygon_count": 632,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Level_3_Competition_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.29500001668930054,
+            0.0,
+            -0.15125000476837158
+          ],
+          "max": [
+            0.29500001668930054,
+            0.23999997973442078,
+            0.15125000476837158
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "632 triangles, 860 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-DIFFERENTIAL-N4",
+      "name": "Differential - level 4 (rally)",
+      "category": "Transmission_Components",
+      "subcategory": "differentials",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Level_4_Rally_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Level_4_Rally_Kayquer/differential_n4.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/differential/differential_n4.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "differential_n4.glb",
+      "sha256": "3d5c856e6793ec00709eea42aea09e687f48f250eea761688d2b3ae3a65bd84b",
+      "file_size_bytes": 45216,
+      "polygon_count": 644,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Level_4_Rally_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.29500001668930054,
+            0.0,
+            -0.15125000476837158
+          ],
+          "max": [
+            0.29500001668930054,
+            0.23999997973442078,
+            0.15125000476837158
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "644 triangles, 884 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-DIFFERENTIAL-N5",
+      "name": "Differential - level 5 (full build)",
+      "category": "Transmission_Components",
+      "subcategory": "differentials",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Level_5_Full_Build_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Level_5_Full_Build_Kayquer/differential_n5.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/differential/differential_n5.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "differential_n5.glb",
+      "sha256": "5b887a8f548eb4dad14364e37c13268e9d718e42e80368e4117afaa6a050aaf5",
+      "file_size_bytes": 48124,
+      "polygon_count": 688,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Level_5_Full_Build_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.29500001668930054,
+            0.0,
+            -0.16499999165534973
+          ],
+          "max": [
+            0.29500001668930054,
+            0.24662983417510986,
+            0.16499999165534973
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "688 triangles, 950 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-DIFFERENTIAL-STOCK",
+      "name": "Differential - stock",
+      "category": "Transmission_Components",
+      "subcategory": "differentials",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Stock_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Stock_Kayquer/differential_stock.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/differential/differential_stock.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "differential_stock.glb",
+      "sha256": "7d31d1724f1d248e42d013f530533ff34e47dbb34acbd0d549f9cc6cf82a246a",
+      "file_size_bytes": 38284,
+      "polygon_count": 584,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Stock_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.29500001668930054,
+            0.0,
+            -0.14399999380111694
+          ],
+          "max": [
+            0.29500001668930054,
+            0.23999997973442078,
+            0.14399999380111694
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "584 triangles, 764 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-DRIVESHAFTS-CV-JOINTS-N1",
+      "name": "Driveshafts and CV joints - level 1 (street)",
+      "category": "Transmission_Components",
+      "subcategory": "drive_shafts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Driveshafts_And_CV_Joints_Level_1_Street_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Driveshafts_And_CV_Joints_Level_1_Street_Kayquer/driveshafts_cv_joints_n1.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/driveshafts_cv_joints/driveshafts_cv_joints_n1.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "driveshafts_cv_joints_n1.glb",
+      "sha256": "3dd9f0162d49604a02a1fe8e008da5bbde0a01f43f708e2d6b3507f373cdf91e",
+      "file_size_bytes": 46196,
+      "polygon_count": 616,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Driveshafts_And_CV_Joints_Level_1_Street_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.4699999988079071,
+            0.0,
+            -0.0591282919049263
+          ],
+          "max": [
+            0.4699999988079071,
+            0.1182565838098526,
+            0.0591282919049263
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "616 triangles, 862 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-DRIVESHAFTS-CV-JOINTS-N2",
+      "name": "Driveshafts and CV joints - level 2 (sport)",
+      "category": "Transmission_Components",
+      "subcategory": "drive_shafts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Driveshafts_And_CV_Joints_Level_2_Sport_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Driveshafts_And_CV_Joints_Level_2_Sport_Kayquer/driveshafts_cv_joints_n2.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/driveshafts_cv_joints/driveshafts_cv_joints_n2.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "driveshafts_cv_joints_n2.glb",
+      "sha256": "a84f04b8d838df0be0c023d9f170d224fdc28aae362ae1b5598859b0669a398e",
+      "file_size_bytes": 46196,
+      "polygon_count": 616,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Driveshafts_And_CV_Joints_Level_2_Sport_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.4699999988079071,
+            0.0,
+            -0.0591282919049263
+          ],
+          "max": [
+            0.4699999988079071,
+            0.1182565838098526,
+            0.0591282919049263
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "616 triangles, 862 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-DRIVESHAFTS-CV-JOINTS-N3",
+      "name": "Driveshafts and CV joints - level 3 (competition)",
+      "category": "Transmission_Components",
+      "subcategory": "drive_shafts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Driveshafts_And_CV_Joints_Level_3_Competition_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Driveshafts_And_CV_Joints_Level_3_Competition_Kayquer/driveshafts_cv_joints_n3.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/driveshafts_cv_joints/driveshafts_cv_joints_n3.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "driveshafts_cv_joints_n3.glb",
+      "sha256": "0262eacd7c3e5af113edde07f847f510e70a3b73ff58316de1f49b638f456ea1",
+      "file_size_bytes": 51072,
+      "polygon_count": 680,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Driveshafts_And_CV_Joints_Level_3_Competition_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.4699999988079071,
+            0.0,
+            -0.0591282919049263
+          ],
+          "max": [
+            0.4699999988079071,
+            0.1182565838098526,
+            0.0591282919049263
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "680 triangles, 946 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-DRIVESHAFTS-CV-JOINTS-N4",
+      "name": "Driveshafts and CV joints - level 4 (rally)",
+      "category": "Transmission_Components",
+      "subcategory": "drive_shafts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Driveshafts_And_CV_Joints_Level_4_Rally_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Driveshafts_And_CV_Joints_Level_4_Rally_Kayquer/driveshafts_cv_joints_n4.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/driveshafts_cv_joints/driveshafts_cv_joints_n4.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "driveshafts_cv_joints_n4.glb",
+      "sha256": "8c224cc75d96be6f44ef8526218de34e687416e1e8c27a6e9ba89f509c64828d",
+      "file_size_bytes": 51068,
+      "polygon_count": 680,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Driveshafts_And_CV_Joints_Level_4_Rally_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.4699999988079071,
+            0.0,
+            -0.0591282919049263
+          ],
+          "max": [
+            0.4699999988079071,
+            0.1182565838098526,
+            0.0591282919049263
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "680 triangles, 946 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-DRIVESHAFTS-CV-JOINTS-N5",
+      "name": "Driveshafts and CV joints - level 5 (full build)",
+      "category": "Transmission_Components",
+      "subcategory": "drive_shafts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Driveshafts_And_CV_Joints_Level_5_Full_Build_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Driveshafts_And_CV_Joints_Level_5_Full_Build_Kayquer/driveshafts_cv_joints_n5.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/driveshafts_cv_joints/driveshafts_cv_joints_n5.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "driveshafts_cv_joints_n5.glb",
+      "sha256": "84a37a7a269145d0422cfbe964201e9175b207ff97ba04c695c37515e5382b64",
+      "file_size_bytes": 51068,
+      "polygon_count": 680,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Driveshafts_And_CV_Joints_Level_5_Full_Build_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.4699999988079071,
+            0.0,
+            -0.0591282919049263
+          ],
+          "max": [
+            0.4699999988079071,
+            0.1182565838098526,
+            0.0591282919049263
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "680 triangles, 946 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-DRIVESHAFTS-CV-JOINTS-STOCK",
+      "name": "Driveshafts and CV joints - stock",
+      "category": "Transmission_Components",
+      "subcategory": "drive_shafts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Driveshafts_And_CV_Joints_Stock_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Driveshafts_And_CV_Joints_Stock_Kayquer/driveshafts_cv_joints_stock.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/driveshafts_cv_joints/driveshafts_cv_joints_stock.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "driveshafts_cv_joints_stock.glb",
+      "sha256": "9e765d35fa00a6060fd7ed626aac172c4a62ebcb6b83612a2794623e211235b0",
+      "file_size_bytes": 46204,
+      "polygon_count": 616,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Driveshafts_And_CV_Joints_Stock_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.4699999988079071,
+            0.0,
+            -0.0591282919049263
+          ],
+          "max": [
+            0.4699999988079071,
+            0.1182565838098526,
+            0.0591282919049263
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "616 triangles, 862 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-GEARBOX-N1",
+      "name": "Gearbox - level 1 (street)",
+      "category": "Transmission_Components",
+      "subcategory": "manual_gearboxes",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Level_1_Street_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Level_1_Street_Kayquer/gearbox_n1.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/gearbox/gearbox_n1.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "gearbox_n1.glb",
+      "sha256": "6a2256c65f92497a762c259ede3af281c4f3c7fa95d598435924af21b4416c8d",
+      "file_size_bytes": 25692,
+      "polygon_count": 288,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Level_1_Street_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.2850000262260437,
+            0.0,
+            -0.1738666445016861
+          ],
+          "max": [
+            0.2850000262260437,
+            0.5518666505813599,
+            0.1738666445016861
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "288 triangles, 400 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-GEARBOX-N2",
+      "name": "Gearbox - level 2 (sport)",
+      "category": "Transmission_Components",
+      "subcategory": "manual_gearboxes",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Level_2_Sport_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Level_2_Sport_Kayquer/gearbox_n2.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/gearbox/gearbox_n2.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "gearbox_n2.glb",
+      "sha256": "b3ac5a122a798947f4acd397ae233f5789c306b5c3fe91df8916fe583e90478a",
+      "file_size_bytes": 25692,
+      "polygon_count": 288,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Level_2_Sport_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.2850000262260437,
+            0.0,
+            -0.1738666445016861
+          ],
+          "max": [
+            0.2850000262260437,
+            0.5218666791915894,
+            0.1738666445016861
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "288 triangles, 400 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-GEARBOX-N3",
+      "name": "Gearbox - level 3 (competition)",
+      "category": "Transmission_Components",
+      "subcategory": "manual_gearboxes",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Level_3_Competition_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Level_3_Competition_Kayquer/gearbox_n3.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/gearbox/gearbox_n3.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "gearbox_n3.glb",
+      "sha256": "26bf84eb74f3b693bc9d9f7cf539d5d87667e48af0600e00a6069034c781c4ef",
+      "file_size_bytes": 36396,
+      "polygon_count": 432,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Level_3_Competition_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.2850000262260437,
+            0.0,
+            -0.1738666445016861
+          ],
+          "max": [
+            0.2850000262260437,
+            0.4918666481971741,
+            0.1738666445016861
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "432 triangles, 618 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-GEARBOX-N4",
+      "name": "Gearbox - level 4 (rally)",
+      "category": "Transmission_Components",
+      "subcategory": "manual_gearboxes",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Level_4_Rally_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Level_4_Rally_Kayquer/gearbox_n4.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/gearbox/gearbox_n4.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "gearbox_n4.glb",
+      "sha256": "1b4a0f23575562302d237f77d96ba0dbb6537ee4369b568e71f577900d2cd72d",
+      "file_size_bytes": 37528,
+      "polygon_count": 494,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Level_4_Rally_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.2850000262260437,
+            0.0,
+            -0.1738666445016861
+          ],
+          "max": [
+            0.2850000262260437,
+            0.6238666772842407,
+            0.1738666445016861
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "494 triangles, 688 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-GEARBOX-N5",
+      "name": "Gearbox - level 5 (full build)",
+      "category": "Transmission_Components",
+      "subcategory": "manual_gearboxes",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Level_5_Full_Build_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Level_5_Full_Build_Kayquer/gearbox_n5.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/gearbox/gearbox_n5.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "gearbox_n5.glb",
+      "sha256": "19c32596d33bb5c3d37a242b0f3da3bb1213db1a4714c0e21d5a679032f2f861",
+      "file_size_bytes": 44480,
+      "polygon_count": 542,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Level_5_Full_Build_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.30303704738616943,
+            0.0,
+            -0.1897498369216919
+          ],
+          "max": [
+            0.30303704738616943,
+            0.6238666772842407,
+            0.1897498369216919
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "542 triangles, 760 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "4 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-GEARBOX-SPECIAL",
+      "name": "Gearbox - special prize part",
+      "category": "Transmission_Components",
+      "subcategory": "manual_gearboxes",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Special_Prize_Part_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Special_Prize_Part_Kayquer/gearbox_special.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/gearbox/gearbox_special.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "gearbox_special.glb",
+      "sha256": "65b43d17da947c22db4924b05c509b9f8c3082e3c4d15558e7d2481572e22788",
+      "file_size_bytes": 44496,
+      "polygon_count": 542,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Special_Prize_Part_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.30303704738616943,
+            0.0,
+            -0.1897498369216919
+          ],
+          "max": [
+            0.30303704738616943,
+            0.6238666772842407,
+            0.1897498369216919
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "542 triangles, 760 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "4 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-GEARBOX-STOCK",
+      "name": "Gearbox - stock",
+      "category": "Transmission_Components",
+      "subcategory": "manual_gearboxes",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Stock_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Stock_Kayquer/gearbox_stock.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/gearbox/gearbox_stock.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "gearbox_stock.glb",
+      "sha256": "ba78cb0ba9be1f1784059faa37476c8e0995c6fddc82cf55606840b956ac6f89",
+      "file_size_bytes": 24668,
+      "polygon_count": 276,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Stock_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.2850000262260437,
+            0.0,
+            -0.1738666445016861
+          ],
+          "max": [
+            0.2850000262260437,
+            0.5818666815757751,
+            0.1738666445016861
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "276 triangles, 376 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-MINT-COMP-CAR-DIFFERENTIAL-GEAR",
+      "name": "Car Differential Gear",
+      "category": "Transmission_Components",
+      "subcategory": "differentials",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Car_Differential_Gear_MintAI/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Car_Differential_Gear_MintAI/car-differential-gear.glb",
+      "asset_url": "https://cdn.mint.gg/owned-artifacts/a45731895ea5a6869726cfce436eec6f7d9517201aa3d86a49c0a34e96c8602f",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "mint-car-parts",
+      "creator": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models",
+      "original_filename": "car-differential-gear.glb",
+      "sha256": "dc1d7fbb06721e55425c31fcede754d2e6876ea009e8eda3ec49011913d45231",
+      "file_size_bytes": 2074944,
+      "polygon_count": 19444,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Car_Differential_Gear_MintAI/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models; glTF generator pygltflib@v1.16.5",
+        "dimensional_evidence": "metres as reported by the Mint catalog, but the catalog normalises models (longest axis about 1.9 m) - treat as visual scale only",
+        "known_dimensions": {
+          "x": 1.8941,
+          "y": 1.3267,
+          "z": 1.8824
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.9434568881988525,
+            -0.6633800268173218,
+            -0.944703221321106
+          ],
+          "max": [
+            0.9506673812866211,
+            0.6633011102676392,
+            0.9377084970474243
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "normalised",
+        "geometry_quality": "19444 triangles, 17177 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-MINT-COMP-TRANS-GEARBOX-001",
+      "name": "Car gearbox / transmission",
+      "category": "Transmission_Components",
+      "subcategory": "manual_gearboxes",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Transmission_AI/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Transmission_AI/car-gearbox-transmission.glb",
+      "asset_url": "https://cdn.mint.gg/owned-artifacts/321846db57a50864719676c6e487867f156ac983758e93f19ae740a801bbcb02",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "mint-originals",
+      "creator": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot maintained by mintdotgg/free-3d-models",
+      "original_filename": "car-gearbox-transmission.glb",
+      "sha256": "0ba10889313b29f4a5de51ace24b0f142eccb13e8da87ebfde82936e25b67a8e",
+      "file_size_bytes": 2676904,
+      "polygon_count": 18882,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Transmission_AI/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot maintained by mintdotgg/free-3d-models; glTF generator pygltflib@v1.16.5",
+        "dimensional_evidence": "Bounding-box extents from Mint vehicles.csv; catalog-normalized scale, NOT real transmission dimensions.",
+        "known_dimensions": {
+          "x": 1.8862,
+          "y": 1.8775,
+          "z": 1.2948
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.9427158832550049,
+            -0.9384177923202515,
+            -0.6414775848388672
+          ],
+          "max": [
+            0.9434539079666138,
+            0.9390602111816406,
+            0.6532832384109497
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "meters (source-reported bounding box, normalized scale)",
+        "scale_confidence": "normalised",
+        "geometry_quality": "18882 triangles, 18738 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-DRIVETRAIN-AXLE-SHAFT-A01",
+      "name": "Axle Shaft (variant a01)",
+      "category": "Transmission_Components",
+      "subcategory": "drive_shafts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Axle_Shaft_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Axle_Shaft_Variant_A01_SimReady/drivetrain_axle_shaft_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/drivetrain_axle_shaft_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "drivetrain_axle_shaft_a01.glb",
+      "sha256": "14d502258ef0b9ef9509e4a536156dd212d35a2334101a4654ff936ab72e6905",
+      "file_size_bytes": 1338008,
+      "polygon_count": 230858,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Axle_Shaft_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -7804.0,
+            -8521.0
+          ],
+          "max": [
+            32767.0,
+            7804.0,
+            8521.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "230858 triangles, 128978 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "13 textures, 13 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-DRIVETRAIN-AXLE-SHAFT-B01",
+      "name": "Axle Shaft (variant b01)",
+      "category": "Transmission_Components",
+      "subcategory": "drive_shafts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Axle_Shaft_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Axle_Shaft_Variant_B01_SimReady/drivetrain_axle_shaft_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/drivetrain_axle_shaft_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "drivetrain_axle_shaft_b01.glb",
+      "sha256": "178101394582a5efc42c290659fdf363d2d74ebaaceb0a6a4335bc50a60e21fa",
+      "file_size_bytes": 4712560,
+      "polygon_count": 863252,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Axle_Shaft_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "863252 triangles, 470188 vertices, 5 meshes, 19 nodes",
+        "texture_quality": "16 textures, 16 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-DRIVETRAIN-AXLE-SHAFT-D01",
+      "name": "Axle Shaft (variant d01)",
+      "category": "Transmission_Components",
+      "subcategory": "drive_shafts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Axle_Shaft_Variant_D01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Axle_Shaft_Variant_D01_SimReady/drivetrain_axle_shaft_d01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/drivetrain_axle_shaft_d01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "drivetrain_axle_shaft_d01.glb",
+      "sha256": "27d8512de2d029a386a6f1c187986461ccaa76d43613000e8d9ea030dac4ce1e",
+      "file_size_bytes": 621500,
+      "polygon_count": 61496,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Axle_Shaft_Variant_D01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -3452.0,
+            -3452.0
+          ],
+          "max": [
+            32767.0,
+            3452.0,
+            3452.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "61496 triangles, 42785 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "8 textures, 8 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-DRIVETRAIN-CLUTCH-PLATE-A01",
+      "name": "Clutch Plate (variant a01)",
+      "category": "Transmission_Components",
+      "subcategory": "clutches",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Plate_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Plate_Variant_A01_SimReady/drivetrain_clutch_plate_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/drivetrain_clutch_plate_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "drivetrain_clutch_plate_a01.glb",
+      "sha256": "6e384a9458fa91046f34be0d10d9aa96ebe68391d56ce78049a681edda6b063c",
+      "file_size_bytes": 1276956,
+      "polygon_count": 166276,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Clutch_Plate_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -3160.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            3160.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "166276 triangles, 99073 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-DRIVETRAIN-DIFFERENTIAL-A01",
+      "name": "Differential (variant a01)",
+      "category": "Transmission_Components",
+      "subcategory": "differentials",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Variant_A01_SimReady/drivetrain_differential_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/drivetrain_differential_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "drivetrain_differential_a01.glb",
+      "sha256": "cf6cc42163f06babb4473572e0f585954af8d6286c8554ae8bebed7d377b8862",
+      "file_size_bytes": 2193108,
+      "polygon_count": 408156,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -17698.0,
+            -18874.0
+          ],
+          "max": [
+            32767.0,
+            17698.0,
+            18874.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "408156 triangles, 220128 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "8 textures, 8 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-DRIVETRAIN-DIFFERENTIAL-B01",
+      "name": "Differential (variant b01)",
+      "category": "Transmission_Components",
+      "subcategory": "differentials",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Variant_B01_SimReady/drivetrain_differential_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/drivetrain_differential_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "drivetrain_differential_b01.glb",
+      "sha256": "0fa0cc98c93bf1bc32a0dc48e16ce74da1aee3083d7d90965abce6a957308f19",
+      "file_size_bytes": 3713360,
+      "polygon_count": 493316,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Differential_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32763.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            32763.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "493316 triangles, 303726 vertices, 4 meshes, 15 nodes",
+        "texture_quality": "12 textures, 12 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-DRIVETRAIN-DRIVE-SHAFT-B01",
+      "name": "Drive Shaft (variant b01)",
+      "category": "Transmission_Components",
+      "subcategory": "drive_shafts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Drive_Shaft_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Drive_Shaft_Variant_B01_SimReady/drivetrain_drive_shaft_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/drivetrain_drive_shaft_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "drivetrain_drive_shaft_b01.glb",
+      "sha256": "673f84cd89d54d93b37f1a1c3a16b5c3ae09fa979d768eb87be682faf88b8bf5",
+      "file_size_bytes": 423544,
+      "polygon_count": 62984,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Drive_Shaft_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -4420.0,
+            -6732.0
+          ],
+          "max": [
+            32767.0,
+            4420.0,
+            6732.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "62984 triangles, 36200 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-DRIVETRAIN-DRIVE-SHAFT-C01",
+      "name": "Drive Shaft (variant c01)",
+      "category": "Transmission_Components",
+      "subcategory": "drive_shafts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Drive_Shaft_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Drive_Shaft_Variant_C01_SimReady/drivetrain_drive_shaft_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/drivetrain_drive_shaft_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "drivetrain_drive_shaft_c01.glb",
+      "sha256": "dda343dd56d92c75ee59cb9ba51d4b2afea62663896b28ec9b17c0054a885a56",
+      "file_size_bytes": 915224,
+      "polygon_count": 139048,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Drive_Shaft_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -4148.0,
+            -3624.0
+          ],
+          "max": [
+            32767.0,
+            4148.0,
+            3624.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "139048 triangles, 82865 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "5 textures, 5 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-DRIVETRAIN-FRONT-AXLE-DIFFERENTIAL-A01",
+      "name": "Front Axle Differential (variant a01)",
+      "category": "Transmission_Components",
+      "subcategory": "differentials",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Front_Axle_Differential_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Front_Axle_Differential_Variant_A01_SimReady/drivetrain_front_axle_differential_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/drivetrain_front_axle_differential_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "drivetrain_front_axle_differential_a01.glb",
+      "sha256": "1ea8059214d145bedf0644eb344f031244065f2b7b4321e8a899775bffa5afeb",
+      "file_size_bytes": 1753244,
+      "polygon_count": 259120,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Front_Axle_Differential_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "259120 triangles, 152797 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-DRIVETRAIN-FRONT-AXLE-DIFFERENTIAL-D01",
+      "name": "Front Axle Differential (variant d01)",
+      "category": "Transmission_Components",
+      "subcategory": "differentials",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Front_Axle_Differential_Variant_D01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Front_Axle_Differential_Variant_D01_SimReady/drivetrain_front_axle_differential_d01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/drivetrain_front_axle_differential_d01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "drivetrain_front_axle_differential_d01.glb",
+      "sha256": "e931581348ccb7dfa6ed31e2566433dfb8eb3c109725b188384b74b577e03063",
+      "file_size_bytes": 8443476,
+      "polygon_count": 1526498,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Front_Axle_Differential_Variant_D01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "1526498 triangles, 885995 vertices, 6 meshes, 23 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-DRIVETRAIN-TRANSFER-CASE-A01",
+      "name": "Transfer Case (variant a01)",
+      "category": "Transmission_Components",
+      "subcategory": "transmission_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Transfer_Case_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Transfer_Case_Variant_A01_SimReady/drivetrain_transfer_case_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/drivetrain_transfer_case_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "drivetrain_transfer_case_a01.glb",
+      "sha256": "f498ea39286cdea80a2f9d1ea093cd6f2b5769695c67ef80df8c99ad8aef96d2",
+      "file_size_bytes": 1586580,
+      "polygon_count": 240956,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Transfer_Case_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "240956 triangles, 135294 vertices, 4 meshes, 15 nodes",
+        "texture_quality": "19 textures, 19 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-DRIVETRAIN-TRANSFER-CASE-B01",
+      "name": "Transfer Case (variant b01)",
+      "category": "Transmission_Components",
+      "subcategory": "transmission_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Transfer_Case_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Transfer_Case_Variant_B01_SimReady/drivetrain_transfer_case_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/drivetrain_transfer_case_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "drivetrain_transfer_case_b01.glb",
+      "sha256": "8b64441f628e4834872a6a826bf40df36bcb649563e9eda38452e4e0bb097bc9",
+      "file_size_bytes": 2360480,
+      "polygon_count": 297683,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Transfer_Case_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -26575.0,
+            -29567.0,
+            -32767.0
+          ],
+          "max": [
+            26575.0,
+            29567.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "297683 triangles, 208397 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-DRIVETRAIN-TRANSFER-CASE-C01",
+      "name": "Transfer Case (variant c01)",
+      "category": "Transmission_Components",
+      "subcategory": "transmission_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Transfer_Case_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Transfer_Case_Variant_C01_SimReady/drivetrain_transfer_case_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/drivetrain_transfer_case_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "drivetrain_transfer_case_c01.glb",
+      "sha256": "0c27469a1a9b66318b1315539a7ee651245c2def2fa582d70216e3b41a0d8dd5",
+      "file_size_bytes": 2857308,
+      "polygon_count": 249776,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Transfer_Case_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -29479.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            29479.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "249776 triangles, 172385 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "25 textures, 25 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-DRIVETRAIN-TRANSMISSION-AUTO-A01",
+      "name": "Transmission Auto (variant a01)",
+      "category": "Transmission_Components",
+      "subcategory": "transmission_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Transmission_Auto_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Transmission_Auto_Variant_A01_SimReady/drivetrain_transmission_auto_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/drivetrain_transmission_auto_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "drivetrain_transmission_auto_a01.glb",
+      "sha256": "dfddaa67a0356b2008255a489fd76394704d94d1b368c169435375a6ba69baf1",
+      "file_size_bytes": 2758928,
+      "polygon_count": 362647,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Transmission_Auto_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "362647 triangles, 201371 vertices, 3 meshes, 11 nodes",
+        "texture_quality": "20 textures, 20 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-DRIVETRAIN-TRANSMISSION-MANUAL-A01",
+      "name": "Transmission Manual (variant a01)",
+      "category": "Transmission_Components",
+      "subcategory": "transmission_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Transmission_Manual_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Transmission_Manual_Variant_A01_SimReady/drivetrain_transmission_manual_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/drivetrain_transmission_manual_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "drivetrain_transmission_manual_a01.glb",
+      "sha256": "e3ab2b0f6635cf37836a335a34c8b91fd4356c2cd776c69c9daa26ec68291b5b",
+      "file_size_bytes": 2723404,
+      "polygon_count": 311326,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Transmission_Manual_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -30827.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            30827.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "311326 triangles, 183572 vertices, 4 meshes, 15 nodes",
+        "texture_quality": "30 textures, 30 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-VINISH-MANUAL-GEARBOX",
+      "name": "Manual Gearbox (bellhousing and shifter)",
+      "category": "Transmission_Components",
+      "subcategory": "manual_gearboxes",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Manual_Gearbox_Bellhousing_And_Shifter_Vinish/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Manual_Gearbox_Bellhousing_And_Shifter_Vinish/manual-gearbox.glb",
+      "asset_url": "https://vinish-models.pages.dev/car-parts/manual-gearbox.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "vinish-car-parts",
+      "creator": "vinish.dev",
+      "original_filename": "manual-gearbox.glb",
+      "sha256": "ecc9a297bf15ab6d2e846daa68c5ad8a4d48bfcca063434ad775b63171a12c42",
+      "file_size_bytes": 188368,
+      "polygon_count": 3280,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Manual_Gearbox_Bellhousing_And_Shifter_Vinish/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "C",
+        "geometry_source": "vinish.dev; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres, +Y up, parts rest on y = 0 (per the source page); dimensions below are the source-stated width x depth x height",
+        "known_dimensions": {
+          "width_depth_height_m": {
+            "width": 0.43,
+            "depth": 0.83,
+            "height": 0.62
+          }
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.2150000035762787,
+            -0.2150000035762787,
+            -0.05999999865889549
+          ],
+          "max": [
+            0.2150000035762787,
+            0.4009999930858612,
+            0.7710000276565552
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "source_documented",
+        "geometry_quality": "3280 triangles, 3701 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    }
+  ]
+}

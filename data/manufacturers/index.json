@@ -1,0 +1,530 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
+  "source": "07_TOOLS_AND_CONVERSION/Intelligence/manufacturer_catalog.json and 06_METADATA/Models/*.json",
+  "note": "Every manufacturer listed in the Phase 4 brief has a record, including the ones with no vehicle record yet. catalog_vehicle_count is the number of vehicle records attributed to it; verified_asset_count is the number of assets with state A (OEM-verified) compatibility, 0 in Phase 4.",
+  "counts": {
+    "manufacturers": 46,
+    "with_vehicle_records": 11,
+    "with_verified_assets": 0,
+    "international": 34,
+    "iran_market": 21
+  },
+  "manufacturers": [
+    {
+      "id": "toyota",
+      "name": "Toyota",
+      "country": "Japan",
+      "market_scope": [
+        "international",
+        "iran"
+      ],
+      "catalog_vehicle_count": 1,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/toyota.json"
+    },
+    {
+      "id": "nissan",
+      "name": "Nissan",
+      "country": "Japan",
+      "market_scope": [
+        "international",
+        "iran"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/nissan.json"
+    },
+    {
+      "id": "honda",
+      "name": "Honda",
+      "country": "Japan",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/honda.json"
+    },
+    {
+      "id": "hyundai",
+      "name": "Hyundai",
+      "country": "South Korea",
+      "market_scope": [
+        "international",
+        "iran"
+      ],
+      "catalog_vehicle_count": 1,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/hyundai.json"
+    },
+    {
+      "id": "kia",
+      "name": "Kia",
+      "country": "South Korea",
+      "market_scope": [
+        "international",
+        "iran"
+      ],
+      "catalog_vehicle_count": 1,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/kia.json"
+    },
+    {
+      "id": "mazda",
+      "name": "Mazda",
+      "country": "Japan",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/mazda.json"
+    },
+    {
+      "id": "mitsubishi",
+      "name": "Mitsubishi",
+      "country": "Japan",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/mitsubishi.json"
+    },
+    {
+      "id": "suzuki",
+      "name": "Suzuki",
+      "country": "Japan",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/suzuki.json"
+    },
+    {
+      "id": "subaru",
+      "name": "Subaru",
+      "country": "Japan",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/subaru.json"
+    },
+    {
+      "id": "lexus",
+      "name": "Lexus",
+      "country": "Japan",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/lexus.json"
+    },
+    {
+      "id": "mercedes_benz",
+      "name": "Mercedes-Benz",
+      "country": "Germany",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 1,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/mercedes_benz.json"
+    },
+    {
+      "id": "bmw",
+      "name": "BMW",
+      "country": "Germany",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 1,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/bmw.json"
+    },
+    {
+      "id": "audi",
+      "name": "Audi",
+      "country": "Germany",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/audi.json"
+    },
+    {
+      "id": "volkswagen",
+      "name": "Volkswagen",
+      "country": "Germany",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/volkswagen.json"
+    },
+    {
+      "id": "porsche",
+      "name": "Porsche",
+      "country": "Germany",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 1,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/porsche.json"
+    },
+    {
+      "id": "ford",
+      "name": "Ford",
+      "country": "United States",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/ford.json"
+    },
+    {
+      "id": "chevrolet",
+      "name": "Chevrolet",
+      "country": "United States",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/chevrolet.json"
+    },
+    {
+      "id": "gmc",
+      "name": "GMC",
+      "country": "United States",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/gmc.json"
+    },
+    {
+      "id": "jeep",
+      "name": "Jeep",
+      "country": "United States",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/jeep.json"
+    },
+    {
+      "id": "dodge",
+      "name": "Dodge",
+      "country": "United States",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/dodge.json"
+    },
+    {
+      "id": "tesla",
+      "name": "Tesla",
+      "country": "United States",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 1,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/tesla.json"
+    },
+    {
+      "id": "renault",
+      "name": "Renault",
+      "country": "France",
+      "market_scope": [
+        "international",
+        "iran"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/renault.json"
+    },
+    {
+      "id": "peugeot",
+      "name": "Peugeot",
+      "country": "France",
+      "market_scope": [
+        "international",
+        "iran"
+      ],
+      "catalog_vehicle_count": 1,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/peugeot.json"
+    },
+    {
+      "id": "citroen",
+      "name": "Citroën",
+      "country": "France",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/citroen.json"
+    },
+    {
+      "id": "volvo",
+      "name": "Volvo",
+      "country": "Sweden",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/volvo.json"
+    },
+    {
+      "id": "jaguar",
+      "name": "Jaguar",
+      "country": "United Kingdom",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/jaguar.json"
+    },
+    {
+      "id": "land_rover",
+      "name": "Land Rover",
+      "country": "United Kingdom",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/land_rover.json"
+    },
+    {
+      "id": "byd",
+      "name": "BYD",
+      "country": "China",
+      "market_scope": [
+        "international",
+        "iran"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/byd.json"
+    },
+    {
+      "id": "chery",
+      "name": "Chery",
+      "country": "China",
+      "market_scope": [
+        "international",
+        "iran"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/chery.json"
+    },
+    {
+      "id": "geely",
+      "name": "Geely",
+      "country": "China",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/geely.json"
+    },
+    {
+      "id": "changan",
+      "name": "Changan",
+      "country": "China",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/changan.json"
+    },
+    {
+      "id": "great_wall",
+      "name": "Great Wall",
+      "country": "China",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/great_wall.json"
+    },
+    {
+      "id": "mg",
+      "name": "MG",
+      "country": "United Kingdom",
+      "market_scope": [
+        "international"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/mg.json"
+    },
+    {
+      "id": "haval",
+      "name": "Haval",
+      "country": "China",
+      "market_scope": [
+        "international",
+        "iran"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/haval.json"
+    },
+    {
+      "id": "iran_khodro",
+      "name": "Iran Khodro (IKCO)",
+      "country": "Iran",
+      "market_scope": [
+        "iran"
+      ],
+      "catalog_vehicle_count": 2,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/iran_khodro.json"
+    },
+    {
+      "id": "saipa",
+      "name": "SAIPA",
+      "country": "Iran",
+      "market_scope": [
+        "iran"
+      ],
+      "catalog_vehicle_count": 2,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/saipa.json"
+    },
+    {
+      "id": "pars_khodro",
+      "name": "Pars Khodro",
+      "country": "Iran",
+      "market_scope": [
+        "iran"
+      ],
+      "catalog_vehicle_count": 1,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/pars_khodro.json"
+    },
+    {
+      "id": "mvm",
+      "name": "MVM",
+      "country": "Iran",
+      "market_scope": [
+        "iran"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/mvm.json"
+    },
+    {
+      "id": "jac",
+      "name": "JAC",
+      "country": "China",
+      "market_scope": [
+        "iran"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/jac.json"
+    },
+    {
+      "id": "kmc",
+      "name": "KMC (Kerman Motor)",
+      "country": "Iran",
+      "market_scope": [
+        "iran"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/kmc.json"
+    },
+    {
+      "id": "haima",
+      "name": "Haima",
+      "country": "China",
+      "market_scope": [
+        "iran"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/haima.json"
+    },
+    {
+      "id": "lifan",
+      "name": "Lifan",
+      "country": "China",
+      "market_scope": [
+        "iran"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/lifan.json"
+    },
+    {
+      "id": "brilliance",
+      "name": "Brilliance",
+      "country": "China",
+      "market_scope": [
+        "iran"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/brilliance.json"
+    },
+    {
+      "id": "dongfeng",
+      "name": "Dongfeng",
+      "country": "China",
+      "market_scope": [
+        "iran"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/dongfeng.json"
+    },
+    {
+      "id": "fownix",
+      "name": "Fownix",
+      "country": "Iran",
+      "market_scope": [
+        "iran"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/fownix.json"
+    },
+    {
+      "id": "lamari",
+      "name": "Lamari",
+      "country": "Iran",
+      "market_scope": [
+        "iran"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/lamari.json"
+    }
+  ]
+}

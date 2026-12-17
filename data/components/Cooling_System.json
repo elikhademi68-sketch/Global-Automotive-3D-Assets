@@ -1,0 +1,1056 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
+  "category": "Cooling_System",
+  "title": "Cooling",
+  "asset_count": 21,
+  "subcategories": [
+    {
+      "id": "radiators",
+      "title": "Radiators",
+      "asset_count": 11,
+      "asset_ids": [
+        "G3D-KAYQUER-CARPARTS-RADIATOR-N1",
+        "G3D-KAYQUER-CARPARTS-RADIATOR-N2",
+        "G3D-KAYQUER-CARPARTS-RADIATOR-N3",
+        "G3D-KAYQUER-CARPARTS-RADIATOR-N4",
+        "G3D-KAYQUER-CARPARTS-RADIATOR-N5",
+        "G3D-KAYQUER-CARPARTS-RADIATOR-STOCK",
+        "G3D-MINT-COMP-CAR-RADIATOR",
+        "G3D-SIMREADY-COOLINGSYSTEM-RADIATOR-A01",
+        "G3D-SIMREADY-COOLINGSYSTEM-RADIATOR-B01",
+        "G3D-SIMREADY-COOLINGSYSTEM-RADIATOR-D01",
+        "G3D-VINISH-RADIATOR-AND-FAN"
+      ]
+    },
+    {
+      "id": "fans",
+      "title": "Cooling fans",
+      "asset_count": 3,
+      "asset_ids": [
+        "G3D-SIMREADY-COOLINGSYSTEM-FAN-SHROUD-A01",
+        "G3D-SIMREADY-COOLINGSYSTEM-FAN-SHROUD-B01",
+        "G3D-SIMREADY-COOLINGSYSTEM-FAN-SHROUD-C01"
+      ]
+    },
+    {
+      "id": "pumps",
+      "title": "Coolant pumps",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "cooling_misc",
+      "title": "Other cooling parts",
+      "asset_count": 7,
+      "asset_ids": [
+        "G3D-SIMREADY-COOLINGSYSTEM-COOLANT-RESERVOIR-TANK-A01",
+        "G3D-SIMREADY-COOLINGSYSTEM-COOLANT-RESERVOIR-TANK-C01",
+        "G3D-SIMREADY-COOLINGSYSTEM-COOLANT-RESERVOIR-TANK-E01",
+        "G3D-SIMREADY-COOLINGSYSTEM-THERMOSTAT-A01",
+        "G3D-SIMREADY-COOLINGSYSTEM-THERMOSTAT-B01",
+        "G3D-SIMREADY-COOLINGSYSTEM-WINDSHIELD-WASHER-RESERVOIR-A01",
+        "G3D-SIMREADY-COOLINGSYSTEM-WINDSHIELD-WASHER-RESERVOIR-B01"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-RADIATOR-N1",
+      "name": "Radiator - level 1 (street)",
+      "category": "Cooling_System",
+      "subcategory": "radiators",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Level_1_Street_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Level_1_Street_Kayquer/radiator_n1.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/radiator/radiator_n1.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "radiator_n1.glb",
+      "sha256": "74868b2e9d7d91611cdbb9be95fe5c78c7274e9c0b165dac95980e416846db5d",
+      "file_size_bytes": 25092,
+      "polygon_count": 252,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Level_1_Street_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.40406501293182373,
+            0.0,
+            -0.050426967442035675
+          ],
+          "max": [
+            0.40406501293182373,
+            0.4099999666213989,
+            0.050426967442035675
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "252 triangles, 390 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-RADIATOR-N2",
+      "name": "Radiator - level 2 (sport)",
+      "category": "Cooling_System",
+      "subcategory": "radiators",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Level_2_Sport_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Level_2_Sport_Kayquer/radiator_n2.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/radiator/radiator_n2.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "radiator_n2.glb",
+      "sha256": "eaabcf44529ee417236ad30fbf2f7bdb975543c8fa0705f44fe21cf688d51c28",
+      "file_size_bytes": 28180,
+      "polygon_count": 288,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Level_2_Sport_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.4240649938583374,
+            0.0,
+            -0.05674999952316284
+          ],
+          "max": [
+            0.4240649938583374,
+            0.4300000071525574,
+            0.05674999952316284
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "288 triangles, 462 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-RADIATOR-N3",
+      "name": "Radiator - level 3 (competition)",
+      "category": "Cooling_System",
+      "subcategory": "radiators",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Level_3_Competition_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Level_3_Competition_Kayquer/radiator_n3.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/radiator/radiator_n3.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "radiator_n3.glb",
+      "sha256": "6bec30a8e0ae8bcf5d8b146b566ed75169bf5b14af2e949a237a588016678e0e",
+      "file_size_bytes": 26224,
+      "polygon_count": 252,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Level_3_Competition_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.44406503438949585,
+            0.0,
+            -0.05442696809768677
+          ],
+          "max": [
+            0.44406503438949585,
+            0.44999998807907104,
+            0.05442696809768677
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "252 triangles, 390 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-RADIATOR-N4",
+      "name": "Radiator - level 4 (rally)",
+      "category": "Cooling_System",
+      "subcategory": "radiators",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Level_4_Rally_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Level_4_Rally_Kayquer/radiator_n4.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/radiator/radiator_n4.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "radiator_n4.glb",
+      "sha256": "4b095903f25f6c3d1af26010c51049b517dbd0aa374836857b94f5d5e00297d5",
+      "file_size_bytes": 29320,
+      "polygon_count": 288,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Level_4_Rally_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.4640650153160095,
+            0.0,
+            -0.06475000083446503
+          ],
+          "max": [
+            0.4640650153160095,
+            0.4699999690055847,
+            0.06475000083446503
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "288 triangles, 462 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-RADIATOR-N5",
+      "name": "Radiator - level 5 (full build)",
+      "category": "Cooling_System",
+      "subcategory": "radiators",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Level_5_Full_Build_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Level_5_Full_Build_Kayquer/radiator_n5.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/radiator/radiator_n5.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "radiator_n5.glb",
+      "sha256": "5c7a4fdf32e836f85bd0904c99b875517d1db7c4e22ddded8efa6053e5018a97",
+      "file_size_bytes": 40232,
+      "polygon_count": 416,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Level_5_Full_Build_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.4640650153160095,
+            0.0,
+            -0.12125000357627869
+          ],
+          "max": [
+            0.4640650153160095,
+            0.4699999690055847,
+            0.12125000357627869
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "416 triangles, 672 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "4 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-RADIATOR-STOCK",
+      "name": "Radiator - stock",
+      "category": "Cooling_System",
+      "subcategory": "radiators",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Stock_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Stock_Kayquer/radiator_stock.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/radiator/radiator_stock.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "radiator_stock.glb",
+      "sha256": "2505ae0130d00d900d3d7066a62ab86506078005fa4a8ba73c66729c454c1da1",
+      "file_size_bytes": 25100,
+      "polygon_count": 252,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Stock_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.38406503200531006,
+            0.0,
+            -0.04842696711421013
+          ],
+          "max": [
+            0.38406503200531006,
+            0.39000001549720764,
+            0.04842696711421013
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "252 triangles, 390 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-MINT-COMP-CAR-RADIATOR",
+      "name": "Car Radiator",
+      "category": "Cooling_System",
+      "subcategory": "radiators",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Car_Radiator_MintAI/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Car_Radiator_MintAI/car-radiator.glb",
+      "asset_url": "https://cdn.mint.gg/owned-artifacts/fbadf179df7e675a622aa280231e277fa6d2116de568399cb6d28abd71a33957",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "mint-car-parts",
+      "creator": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models",
+      "original_filename": "car-radiator.glb",
+      "sha256": "06bd64b0cd037dd701ab2c1d79a8f8dd68ecd1b63a8b93b388f2bfe2b7008cae",
+      "file_size_bytes": 3162308,
+      "polygon_count": 19676,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Car_Radiator_MintAI/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models; glTF generator pygltflib@v1.16.5",
+        "dimensional_evidence": "metres as reported by the Mint catalog, but the catalog normalises models (longest axis about 1.9 m) - treat as visual scale only",
+        "known_dimensions": {
+          "x": 1.8967,
+          "y": 1.2973,
+          "z": 0.4733
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.9480794072151184,
+            -0.6454857587814331,
+            -0.23910897970199585
+          ],
+          "max": [
+            0.9486510157585144,
+            0.6518141031265259,
+            0.23419994115829468
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "normalised",
+        "geometry_quality": "19676 triangles, 19452 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-COOLINGSYSTEM-COOLANT-RESERVOIR-TANK-A01",
+      "name": "Coolant Reservoir Tank (variant a01)",
+      "category": "Cooling_System",
+      "subcategory": "cooling_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Coolant_Reservoir_Tank_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Coolant_Reservoir_Tank_Variant_A01_SimReady/coolingsystem_coolant_reservoir_tank_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/coolingSystem_coolant_reservoir_tank_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "coolingSystem_coolant_reservoir_tank_a01.glb",
+      "sha256": "63a6df62013be6868bec79947fa9af42b0c84175ffbe7f1826067921738e120d",
+      "file_size_bytes": 2354676,
+      "polygon_count": 313974,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Coolant_Reservoir_Tank_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "313974 triangles, 179853 vertices, 3 meshes, 11 nodes",
+        "texture_quality": "15 textures, 15 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-COOLINGSYSTEM-COOLANT-RESERVOIR-TANK-C01",
+      "name": "Coolant Reservoir Tank (variant c01)",
+      "category": "Cooling_System",
+      "subcategory": "cooling_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Coolant_Reservoir_Tank_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Coolant_Reservoir_Tank_Variant_C01_SimReady/coolingsystem_coolant_reservoir_tank_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/coolingSystem_coolant_reservoir_tank_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "coolingSystem_coolant_reservoir_tank_c01.glb",
+      "sha256": "db75c23514178c3b9910bf3a07234954fc276d1bc6568fc69a90f0573f7dece3",
+      "file_size_bytes": 764880,
+      "polygon_count": 94576,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Coolant_Reservoir_Tank_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -18138.0,
+            -15997.0
+          ],
+          "max": [
+            32767.0,
+            18138.0,
+            15997.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "94576 triangles, 54116 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "11 textures, 11 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-COOLINGSYSTEM-COOLANT-RESERVOIR-TANK-E01",
+      "name": "Coolant Reservoir Tank (variant e01)",
+      "category": "Cooling_System",
+      "subcategory": "cooling_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Coolant_Reservoir_Tank_Variant_E01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Coolant_Reservoir_Tank_Variant_E01_SimReady/coolingsystem_coolant_reservoir_tank_e01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/coolingSystem_coolant_reservoir_tank_e01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "coolingSystem_coolant_reservoir_tank_e01.glb",
+      "sha256": "ef6a2c1abc1966a71d03ee62f0a55aeb0b242931164613506d8193bdcf2c9871",
+      "file_size_bytes": 436224,
+      "polygon_count": 44290,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Coolant_Reservoir_Tank_Variant_E01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -14381.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            14381.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "44290 triangles, 25532 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "13 textures, 13 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-COOLINGSYSTEM-FAN-SHROUD-A01",
+      "name": "Fan Shroud (variant a01)",
+      "category": "Cooling_System",
+      "subcategory": "fans",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Fan_Shroud_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Fan_Shroud_Variant_A01_SimReady/coolingsystem_fan_shroud_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/coolingSystem_fan_shroud_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "coolingSystem_fan_shroud_a01.glb",
+      "sha256": "383fde6567de0eeaabee91fdfc7a7ae94e09602fe5cef0e0d286f320b3708123",
+      "file_size_bytes": 140324,
+      "polygon_count": 16116,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Fan_Shroud_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -27195.0,
+            -3240.0,
+            -32767.0
+          ],
+          "max": [
+            27195.0,
+            3240.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "16116 triangles, 10239 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-COOLINGSYSTEM-FAN-SHROUD-B01",
+      "name": "Fan Shroud (variant b01)",
+      "category": "Cooling_System",
+      "subcategory": "fans",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Fan_Shroud_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Fan_Shroud_Variant_B01_SimReady/coolingsystem_fan_shroud_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/coolingSystem_fan_shroud_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "coolingSystem_fan_shroud_b01.glb",
+      "sha256": "07be64b92f1373c84c04df9570b327400fb3a515b77e7a0181d0921b48f17475",
+      "file_size_bytes": 1106124,
+      "polygon_count": 147958,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Fan_Shroud_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -30675.0,
+            -6420.0,
+            -32767.0
+          ],
+          "max": [
+            30675.0,
+            6420.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "147958 triangles, 92092 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "8 textures, 8 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-COOLINGSYSTEM-FAN-SHROUD-C01",
+      "name": "Fan Shroud (variant c01)",
+      "category": "Cooling_System",
+      "subcategory": "fans",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Fan_Shroud_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Fan_Shroud_Variant_C01_SimReady/coolingsystem_fan_shroud_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/coolingSystem_fan_shroud_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "coolingSystem_fan_shroud_c01.glb",
+      "sha256": "2aa56be361e3cac3dc91d0a5f0be8c8e5a28ddb86036e6c1ed7fdb73d4f46645",
+      "file_size_bytes": 1110284,
+      "polygon_count": 146345,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Fan_Shroud_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -4028.0,
+            -26047.0
+          ],
+          "max": [
+            32767.0,
+            4028.0,
+            26047.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "146345 triangles, 84408 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-COOLINGSYSTEM-RADIATOR-A01",
+      "name": "Radiator (variant a01)",
+      "category": "Cooling_System",
+      "subcategory": "radiators",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Variant_A01_SimReady/coolingsystem_radiator_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/coolingSystem_radiator_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "coolingSystem_radiator_a01.glb",
+      "sha256": "cc3b2cb78d25a8d291de629f190cc1fe45fa23da02bc6e6e64bf57826f3ac5b0",
+      "file_size_bytes": 4238220,
+      "polygon_count": 476680,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -4760.0,
+            -28871.0,
+            -32767.0
+          ],
+          "max": [
+            4760.0,
+            28871.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "476680 triangles, 437004 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "9 textures, 9 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-COOLINGSYSTEM-RADIATOR-B01",
+      "name": "Radiator (variant b01)",
+      "category": "Cooling_System",
+      "subcategory": "radiators",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Variant_B01_SimReady/coolingsystem_radiator_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/coolingSystem_radiator_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "coolingSystem_radiator_b01.glb",
+      "sha256": "b60f88196d669b40fd79b11d1292f0fa5816cc58f80a25f21a1b0653f1535e05",
+      "file_size_bytes": 4828084,
+      "polygon_count": 525552,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -4896.0,
+            -28379.0,
+            -32767.0
+          ],
+          "max": [
+            4896.0,
+            28379.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "525552 triangles, 468323 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-COOLINGSYSTEM-RADIATOR-D01",
+      "name": "Radiator (variant d01)",
+      "category": "Cooling_System",
+      "subcategory": "radiators",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Variant_D01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Variant_D01_SimReady/coolingsystem_radiator_d01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/coolingSystem_radiator_d01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "coolingSystem_radiator_d01.glb",
+      "sha256": "2b5330686a0a1142e7455d1c9ba123f7c544934db2b0b135fa9773b09d8b930f",
+      "file_size_bytes": 7645188,
+      "polygon_count": 955396,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_Variant_D01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -7208.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            7208.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "955396 triangles, 622491 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "24 textures, 24 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-COOLINGSYSTEM-THERMOSTAT-A01",
+      "name": "Thermostat (variant a01)",
+      "category": "Cooling_System",
+      "subcategory": "cooling_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Thermostat_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Thermostat_Variant_A01_SimReady/coolingsystem_thermostat_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/coolingSystem_thermostat_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "coolingSystem_thermostat_a01.glb",
+      "sha256": "48777284c935c72cda093c8cd8fae593eb80545aad8b0ced097ce3eb02516589",
+      "file_size_bytes": 647520,
+      "polygon_count": 55036,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Thermostat_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -30903.0,
+            -32767.0,
+            -30903.0
+          ],
+          "max": [
+            30903.0,
+            32767.0,
+            30903.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "55036 triangles, 37024 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "15 textures, 15 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-COOLINGSYSTEM-THERMOSTAT-B01",
+      "name": "Thermostat (variant b01)",
+      "category": "Cooling_System",
+      "subcategory": "cooling_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Thermostat_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Thermostat_Variant_B01_SimReady/coolingsystem_thermostat_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/coolingSystem_thermostat_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "coolingSystem_thermostat_b01.glb",
+      "sha256": "1bdcd41e5cfe2a431b46bda26fce2691ae19173ecd3e113931d4f38ae0ed3a14",
+      "file_size_bytes": 284956,
+      "polygon_count": 31966,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Thermostat_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -23006.0,
+            -32767.0,
+            -23006.0
+          ],
+          "max": [
+            23006.0,
+            32767.0,
+            23006.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "31966 triangles, 17669 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "15 textures, 15 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-COOLINGSYSTEM-WINDSHIELD-WASHER-RESERVOIR-A01",
+      "name": "Windshield Washer Reservoir (variant a01)",
+      "category": "Cooling_System",
+      "subcategory": "cooling_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Windshield_Washer_Reservoir_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Windshield_Washer_Reservoir_Variant_A01_SimReady/coolingsystem_windshield_washer_reservoir_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/coolingSystem_windshield_washer_reservoir_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "coolingSystem_windshield_washer_reservoir_a01.glb",
+      "sha256": "2655c10c01d17b7d8359213f1b867870eceee3fefe826d90413370f9d725928e",
+      "file_size_bytes": 544156,
+      "polygon_count": 58027,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Windshield_Washer_Reservoir_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -21482.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            21482.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "58027 triangles, 37217 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "17 textures, 17 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-COOLINGSYSTEM-WINDSHIELD-WASHER-RESERVOIR-B01",
+      "name": "Windshield Washer Reservoir (variant b01)",
+      "category": "Cooling_System",
+      "subcategory": "cooling_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Windshield_Washer_Reservoir_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Windshield_Washer_Reservoir_Variant_B01_SimReady/coolingsystem_windshield_washer_reservoir_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/coolingSystem_windshield_washer_reservoir_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "coolingSystem_windshield_washer_reservoir_b01.glb",
+      "sha256": "2fc2e3d3e02f9f399a549bd3fd177a0a43d4ae33892251fb0bc1cf11a275556a",
+      "file_size_bytes": 804336,
+      "polygon_count": 138779,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Windshield_Washer_Reservoir_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -16894.0,
+            -32767.0,
+            -16538.0
+          ],
+          "max": [
+            16894.0,
+            32767.0,
+            16538.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "138779 triangles, 77726 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-VINISH-RADIATOR-AND-FAN",
+      "name": "Radiator and Fan (core, tanks, shroud)",
+      "category": "Cooling_System",
+      "subcategory": "radiators",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_And_Fan_Core_Tanks_Shroud_Vinish/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_And_Fan_Core_Tanks_Shroud_Vinish/radiator-and-fan.glb",
+      "asset_url": "https://vinish-models.pages.dev/car-parts/radiator-and-fan.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "vinish-car-parts",
+      "creator": "vinish.dev",
+      "original_filename": "radiator-and-fan.glb",
+      "sha256": "dbc571eb03c0643b6062c2dd4d9d5148944c1fd12f0de4de4b93f60c2f0bfdf3",
+      "file_size_bytes": 97936,
+      "polygon_count": 2724,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Radiator_And_Fan_Core_Tanks_Shroud_Vinish/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "C",
+        "geometry_source": "vinish.dev; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres, +Y up, parts rest on y = 0 (per the source page); dimensions below are the source-stated width x depth x height",
+        "known_dimensions": {
+          "width_depth_height_m": {
+            "width": 0.94,
+            "depth": 0.2,
+            "height": 0.54
+          }
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.4699999988079071,
+            -0.25999999046325684,
+            -0.17000000178813934
+          ],
+          "max": [
+            0.4699999988079071,
+            0.2800000011920929,
+            0.029999999329447746
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "source_documented",
+        "geometry_quality": "2724 triangles, 2706 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    }
+  ]
+}

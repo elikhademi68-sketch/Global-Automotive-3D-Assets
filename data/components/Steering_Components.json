@@ -1,0 +1,771 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
+  "category": "Steering_Components",
+  "title": "Steering",
+  "asset_count": 15,
+  "subcategories": [
+    {
+      "id": "steering_racks",
+      "title": "Steering racks",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "steering_wheels",
+      "title": "Steering wheels",
+      "asset_count": 7,
+      "asset_ids": [
+        "G3D-MINT-COMP-CAR-STEERING-WHEEL",
+        "G3D-MINT-COMP-RACING-STEERING-WHEEL",
+        "G3D-SIMREADY-STEERINGSYSTEM-STEERING-WHEEL-B01",
+        "G3D-SIMREADY-STEERINGSYSTEM-STEERING-WHEEL-D01",
+        "G3D-SIMREADY-STEERINGSYSTEM-STEERING-WHEEL-E01",
+        "G3D-SIMREADY-STEERINGSYSTEM-STEERING-WHEEL-F01",
+        "G3D-VINISH-SPORT-STEERING-WHEEL"
+      ]
+    },
+    {
+      "id": "tie_rods",
+      "title": "Tie rods and steering linkage",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "unclassified",
+      "title": "Unclassified (name matched no subcategory keyword)",
+      "asset_count": 8,
+      "asset_ids": [
+        "G3D-SIMREADY-STEERINGSYSTEM-POWER-STEERING-PUMP-A01",
+        "G3D-SIMREADY-STEERINGSYSTEM-POWER-STEERING-PUMP-B01",
+        "G3D-SIMREADY-STEERINGSYSTEM-POWER-STEERING-PUMP-C01",
+        "G3D-SIMREADY-STEERINGSYSTEM-POWER-STEERING-PUMP-D01",
+        "G3D-SIMREADY-STEERINGSYSTEM-STEERING-GEARBOX-A01",
+        "G3D-SIMREADY-STEERINGSYSTEM-STEERING-GEARBOX-B01",
+        "G3D-SIMREADY-STEERINGSYSTEM-STEERING-GEARBOX-C01",
+        "G3D-SIMREADY-STEERINGSYSTEM-STEERING-GEARBOX-D01"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-MINT-COMP-CAR-STEERING-WHEEL",
+      "name": "Car Steering Wheel",
+      "category": "Steering_Components",
+      "subcategory": "steering_wheels",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Car_Steering_Wheel_MintAI/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Car_Steering_Wheel_MintAI/car-steering-wheel.glb",
+      "asset_url": "https://cdn.mint.gg/owned-artifacts/ba0d751aa185211ec5c53fe455a8a83242d3b92da122283baa80131b4b217578",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "mint-car-parts",
+      "creator": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models",
+      "original_filename": "car-steering-wheel.glb",
+      "sha256": "8938ed82d51e487701a97ff9076374c44aef8f68beaa4d9f9836f62adad2366e",
+      "file_size_bytes": 1198108,
+      "polygon_count": 19238,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Car_Steering_Wheel_MintAI/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models; glTF generator pygltflib@v1.16.5",
+        "dimensional_evidence": "metres as reported by the Mint catalog, but the catalog normalises models (longest axis about 1.9 m) - treat as visual scale only",
+        "known_dimensions": {
+          "x": 1.8942,
+          "y": 1.8967,
+          "z": 0.4315
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.9465282559394836,
+            -0.9484224915504456,
+            -0.20706616342067719
+          ],
+          "max": [
+            0.9477060437202454,
+            0.9482428431510925,
+            0.2244068831205368
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "normalised",
+        "geometry_quality": "19238 triangles, 12276 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-MINT-COMP-RACING-STEERING-WHEEL",
+      "name": "Racing Steering Wheel",
+      "category": "Steering_Components",
+      "subcategory": "steering_wheels",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Racing_Steering_Wheel_MintAI/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Racing_Steering_Wheel_MintAI/racing-steering-wheel.glb",
+      "asset_url": "https://cdn.mint.gg/owned-artifacts/593be1f11ebf2c35982cdcd6d86659a7baa22d1b274d6a6e45edac8ae60d4bd1",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "mint-car-parts",
+      "creator": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models",
+      "original_filename": "racing-steering-wheel.glb",
+      "sha256": "d9f0a521f24a74822380527e07a1a375f7c5c1569878ae7a2d8946b943dfbefa",
+      "file_size_bytes": 1748404,
+      "polygon_count": 19972,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Racing_Steering_Wheel_MintAI/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models; glTF generator pygltflib@v1.16.5",
+        "dimensional_evidence": "metres as reported by the Mint catalog, but the catalog normalises models (longest axis about 1.9 m) - treat as visual scale only",
+        "known_dimensions": {
+          "x": 1.9003,
+          "y": 1.8815,
+          "z": 0.8205
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.9506728649139404,
+            -0.9425429105758667,
+            -0.4088847041130066
+          ],
+          "max": [
+            0.9496059417724609,
+            0.9389972686767578,
+            0.4116024374961853
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "normalised",
+        "geometry_quality": "19972 triangles, 15129 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-STEERINGSYSTEM-POWER-STEERING-PUMP-A01",
+      "name": "Power Steering Pump (variant a01)",
+      "category": "Steering_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Power_Steering_Pump_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Power_Steering_Pump_Variant_A01_SimReady/steeringsystem_power_steering_pump_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/steeringSystem_power_steering_pump_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "steeringSystem_power_steering_pump_a01.glb",
+      "sha256": "7e243b539c9d2dde9dd50dd97248bbc208442e159a7285ce36aad108c9612bc6",
+      "file_size_bytes": 1950016,
+      "polygon_count": 286556,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Power_Steering_Pump_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -23642.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            23642.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "286556 triangles, 195577 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "19 textures, 19 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-STEERINGSYSTEM-POWER-STEERING-PUMP-B01",
+      "name": "Power Steering Pump (variant b01)",
+      "category": "Steering_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Power_Steering_Pump_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Power_Steering_Pump_Variant_B01_SimReady/steeringsystem_power_steering_pump_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/steeringSystem_power_steering_pump_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "steeringSystem_power_steering_pump_b01.glb",
+      "sha256": "66074846a0de297674ae55f6a29ffbc1000bcc95f5538041b7cf16985325e7a1",
+      "file_size_bytes": 2577212,
+      "polygon_count": 497422,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Power_Steering_Pump_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32175.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            32175.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "497422 triangles, 257924 vertices, 3 meshes, 11 nodes",
+        "texture_quality": "8 textures, 8 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-STEERINGSYSTEM-POWER-STEERING-PUMP-C01",
+      "name": "Power Steering Pump (variant c01)",
+      "category": "Steering_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Power_Steering_Pump_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Power_Steering_Pump_Variant_C01_SimReady/steeringsystem_power_steering_pump_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/steeringSystem_power_steering_pump_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "steeringSystem_power_steering_pump_c01.glb",
+      "sha256": "2f1a433faa6288668f78055865629a77c05f0ca32cd6e0acdfb219472984c203",
+      "file_size_bytes": 1036340,
+      "polygon_count": 154760,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Power_Steering_Pump_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -22406.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            22406.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "154760 triangles, 91180 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-STEERINGSYSTEM-POWER-STEERING-PUMP-D01",
+      "name": "Power Steering Pump (variant d01)",
+      "category": "Steering_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Power_Steering_Pump_Variant_D01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Power_Steering_Pump_Variant_D01_SimReady/steeringsystem_power_steering_pump_d01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/steeringSystem_power_steering_pump_d01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "steeringSystem_power_steering_pump_d01.glb",
+      "sha256": "e76447e0b903dc9f48316b5663aef13d6a812b3fd717f3fcafdb9060410ad2bf",
+      "file_size_bytes": 688860,
+      "polygon_count": 93864,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Power_Steering_Pump_Variant_D01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -28875.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            28875.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "93864 triangles, 53720 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "12 textures, 12 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-STEERINGSYSTEM-STEERING-GEARBOX-A01",
+      "name": "Steering Gearbox (variant a01)",
+      "category": "Steering_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Gearbox_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Gearbox_Variant_A01_SimReady/steeringsystem_steering_gearbox_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/steeringSystem_steering_gearbox_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "steeringSystem_steering_gearbox_a01.glb",
+      "sha256": "c5d916b0b682322f9bab58a7d1f8d78d6cce5f932b2eeea953688be0ab004cff",
+      "file_size_bytes": 1866384,
+      "polygon_count": 312600,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Gearbox_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "312600 triangles, 182064 vertices, 3 meshes, 11 nodes",
+        "texture_quality": "8 textures, 8 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-STEERINGSYSTEM-STEERING-GEARBOX-B01",
+      "name": "Steering Gearbox (variant b01)",
+      "category": "Steering_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Gearbox_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Gearbox_Variant_B01_SimReady/steeringsystem_steering_gearbox_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/steeringSystem_steering_gearbox_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "steeringSystem_steering_gearbox_b01.glb",
+      "sha256": "b2b8a5719108e69289de8b81fcc214fb16f293bf06f1c3b48bbb62117b262c60",
+      "file_size_bytes": 1776244,
+      "polygon_count": 314976,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Gearbox_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "314976 triangles, 167640 vertices, 3 meshes, 11 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-STEERINGSYSTEM-STEERING-GEARBOX-C01",
+      "name": "Steering Gearbox (variant c01)",
+      "category": "Steering_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Gearbox_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Gearbox_Variant_C01_SimReady/steeringsystem_steering_gearbox_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/steeringSystem_steering_gearbox_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "steeringSystem_steering_gearbox_c01.glb",
+      "sha256": "aa7a7c23557a43ce87e6e6506ae9dce55d7f3d81f8fb639d4d4b7ccf057cf6d9",
+      "file_size_bytes": 1531868,
+      "polygon_count": 221782,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Gearbox_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -17950.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            17950.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "221782 triangles, 140129 vertices, 3 meshes, 11 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-STEERINGSYSTEM-STEERING-GEARBOX-D01",
+      "name": "Steering Gearbox (variant d01)",
+      "category": "Steering_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Gearbox_Variant_D01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Gearbox_Variant_D01_SimReady/steeringsystem_steering_gearbox_d01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/steeringSystem_steering_gearbox_d01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "steeringSystem_steering_gearbox_d01.glb",
+      "sha256": "2f9e4de5c9e0c2d97448f48581b61f8fa272eaa6b3295440465ccf24abdfbe25",
+      "file_size_bytes": 1488984,
+      "polygon_count": 206440,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Gearbox_Variant_D01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -12065.0,
+            -6204.0
+          ],
+          "max": [
+            32767.0,
+            12065.0,
+            6204.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "206440 triangles, 127555 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-STEERINGSYSTEM-STEERING-WHEEL-B01",
+      "name": "Steering Wheel (variant b01)",
+      "category": "Steering_Components",
+      "subcategory": "steering_wheels",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Wheel_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Wheel_Variant_B01_SimReady/steeringsystem_steering_wheel_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/steeringSystem_steering_wheel_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "steeringSystem_steering_wheel_b01.glb",
+      "sha256": "795c819e6989f4d3a1cf1b920df6fb31c7cf45c63360a09c3dbbd48b81434aff",
+      "file_size_bytes": 2511144,
+      "polygon_count": 288256,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Wheel_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -17398.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            17398.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "288256 triangles, 163995 vertices, 12 meshes, 47 nodes",
+        "texture_quality": "28 textures, 28 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-STEERINGSYSTEM-STEERING-WHEEL-D01",
+      "name": "Steering Wheel (variant d01)",
+      "category": "Steering_Components",
+      "subcategory": "steering_wheels",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Wheel_Variant_D01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Wheel_Variant_D01_SimReady/steeringsystem_steering_wheel_d01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/steeringSystem_steering_wheel_d01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "steeringSystem_steering_wheel_d01.glb",
+      "sha256": "8322d093acf94d7bd60f7392484a0efa852b7b3dac9e510c9ee9c1aac8491494",
+      "file_size_bytes": 4581616,
+      "polygon_count": 794136,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Wheel_Variant_D01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32711.0,
+            -18298.0,
+            -32767.0
+          ],
+          "max": [
+            32711.0,
+            18298.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "794136 triangles, 448102 vertices, 11 meshes, 44 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-STEERINGSYSTEM-STEERING-WHEEL-E01",
+      "name": "Steering Wheel (variant e01)",
+      "category": "Steering_Components",
+      "subcategory": "steering_wheels",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Wheel_Variant_E01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Wheel_Variant_E01_SimReady/steeringsystem_steering_wheel_e01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/steeringSystem_steering_wheel_e01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "steeringSystem_steering_wheel_e01.glb",
+      "sha256": "614a3460f59dd4e3e5c8792f52b0a8242d042c2e556c31cdf3e639c1d2e515cb",
+      "file_size_bytes": 1568928,
+      "polygon_count": 276206,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Wheel_Variant_E01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -15765.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            15765.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "276206 triangles, 141244 vertices, 9 meshes, 35 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-STEERINGSYSTEM-STEERING-WHEEL-F01",
+      "name": "Steering Wheel (variant f01)",
+      "category": "Steering_Components",
+      "subcategory": "steering_wheels",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Wheel_Variant_F01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Wheel_Variant_F01_SimReady/steeringsystem_steering_wheel_f01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/steeringSystem_steering_wheel_f01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "steeringSystem_steering_wheel_f01.glb",
+      "sha256": "a4d7dbe36722a932959faebb7d4dfe949860ca689304f2c30b203cea44ee45f6",
+      "file_size_bytes": 686508,
+      "polygon_count": 72513,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Steering_Wheel_Variant_F01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "72513 triangles, 40263 vertices, 13 meshes, 51 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-VINISH-SPORT-STEERING-WHEEL",
+      "name": "Sport Steering Wheel (three spokes, leather)",
+      "category": "Steering_Components",
+      "subcategory": "steering_wheels",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Sport_Steering_Wheel_Three_Spokes_Leather_Vinish/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Sport_Steering_Wheel_Three_Spokes_Leather_Vinish/sport-steering-wheel.glb",
+      "asset_url": "https://vinish-models.pages.dev/car-parts/sport-steering-wheel.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "vinish-car-parts",
+      "creator": "vinish.dev",
+      "original_filename": "sport-steering-wheel.glb",
+      "sha256": "c4fd184420a5f3e614dc8b0d210afa0a7f5c23924817da2fac5b3cab94bae613",
+      "file_size_bytes": 176532,
+      "polygon_count": 3265,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Steering_Components/Sport_Steering_Wheel_Three_Spokes_Leather_Vinish/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "C",
+        "geometry_source": "vinish.dev; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres, +Y up, parts rest on y = 0 (per the source page); dimensions below are the source-stated width x depth x height",
+        "known_dimensions": {
+          "width_depth_height_m": {
+            "width": 0.38,
+            "depth": 0.13,
+            "height": 0.38
+          }
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.19099999964237213,
+            -0.19099999964237213,
+            -0.10000000149011612
+          ],
+          "max": [
+            0.19099999964237213,
+            0.1915000081062317,
+            0.026000000536441803
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "source_documented",
+        "geometry_quality": "3265 triangles, 3193 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    }
+  ]
+}

@@ -1,0 +1,676 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
+  "category": "Fuel_System",
+  "title": "Fuel",
+  "asset_count": 13,
+  "subcategories": [
+    {
+      "id": "fuel_tanks",
+      "title": "Fuel tanks",
+      "asset_count": 2,
+      "asset_ids": [
+        "G3D-SIMREADY-FUELSYSTEM-FUEL-TANK-C01",
+        "G3D-SIMREADY-FUELSYSTEM-FUEL-TANK-D01"
+      ]
+    },
+    {
+      "id": "fuel_pumps",
+      "title": "Fuel pumps",
+      "asset_count": 3,
+      "asset_ids": [
+        "G3D-SIMREADY-FUELSYSTEM-FUEL-PUMP-ASSEMBLY-B01",
+        "G3D-SIMREADY-FUELSYSTEM-FUEL-PUMP-ASSEMBLY-C01",
+        "G3D-SIMREADY-FUELSYSTEM-FUEL-PUMP-ASSEMBLY-D01"
+      ]
+    },
+    {
+      "id": "fuel_injectors",
+      "title": "Fuel injectors and rails",
+      "asset_count": 3,
+      "asset_ids": [
+        "G3D-SIMREADY-FUELSYSTEM-FUEL-INJECTOR-A01",
+        "G3D-SIMREADY-FUELSYSTEM-FUEL-INJECTOR-B01",
+        "G3D-SIMREADY-FUELSYSTEM-FUEL-INJECTOR-C01"
+      ]
+    },
+    {
+      "id": "fuel_filters",
+      "title": "Fuel filters",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "intake_manifolds",
+      "title": "Intake manifolds",
+      "asset_count": 4,
+      "asset_ids": [
+        "G3D-SIMREADY-FUELSYSTEM-INTAKE-MANIFOLD-A01",
+        "G3D-SIMREADY-FUELSYSTEM-INTAKE-MANIFOLD-C01",
+        "G3D-SIMREADY-FUELSYSTEM-INTAKE-MANIFOLD-D01",
+        "G3D-SIMREADY-FUELSYSTEM-INTAKE-MANIFOLD-E01"
+      ]
+    },
+    {
+      "id": "fuel_misc",
+      "title": "Other fuel parts",
+      "asset_count": 1,
+      "asset_ids": [
+        "G3D-SIMREADY-FUELSYSTEM-CARBURETOR-A01"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FUELSYSTEM-CARBURETOR-A01",
+      "name": "Carburetor (variant a01)",
+      "category": "Fuel_System",
+      "subcategory": "fuel_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Carburetor_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Carburetor_Variant_A01_SimReady/fuelsystem_carburetor_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/fuelSystem_carburetor_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "fuelSystem_carburetor_a01.glb",
+      "sha256": "72af1da67d4e4718b58f0cd7a794c8b4a133149046373ef25ce98f59e317c369",
+      "file_size_bytes": 2838748,
+      "polygon_count": 346796,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Carburetor_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -28859.0,
+            -23014.0
+          ],
+          "max": [
+            32767.0,
+            28859.0,
+            23014.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "346796 triangles, 209055 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "12 textures, 12 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FUELSYSTEM-FUEL-INJECTOR-A01",
+      "name": "Fuel Injector (variant a01)",
+      "category": "Fuel_System",
+      "subcategory": "fuel_injectors",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Injector_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Injector_Variant_A01_SimReady/fuelsystem_fuel_injector_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/fuelSystem_fuel_injector_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "fuelSystem_fuel_injector_a01.glb",
+      "sha256": "2c63d0694e9b4192b3c7681438ba3633dccc975a5315ce99edc998f15b414216",
+      "file_size_bytes": 793032,
+      "polygon_count": 108952,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Injector_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -8737.0,
+            -17258.0
+          ],
+          "max": [
+            32767.0,
+            8737.0,
+            17258.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "108952 triangles, 62809 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "19 textures, 19 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FUELSYSTEM-FUEL-INJECTOR-B01",
+      "name": "Fuel Injector (variant b01)",
+      "category": "Fuel_System",
+      "subcategory": "fuel_injectors",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Injector_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Injector_Variant_B01_SimReady/fuelsystem_fuel_injector_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/fuelSystem_fuel_injector_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "fuelSystem_fuel_injector_b01.glb",
+      "sha256": "516fd5520b0a1ec8a381e987ea32234ad6d1178d2a4f5b5c88f559690ee67fd6",
+      "file_size_bytes": 243224,
+      "polygon_count": 26972,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Injector_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -12009.0,
+            -9405.0,
+            -32767.0
+          ],
+          "max": [
+            12009.0,
+            9405.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "26972 triangles, 16117 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "8 textures, 8 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FUELSYSTEM-FUEL-INJECTOR-C01",
+      "name": "Fuel Injector (variant c01)",
+      "category": "Fuel_System",
+      "subcategory": "fuel_injectors",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Injector_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Injector_Variant_C01_SimReady/fuelsystem_fuel_injector_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/fuelSystem_fuel_injector_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "fuelSystem_fuel_injector_c01.glb",
+      "sha256": "3aad7282d17e223b96b95c317cd5fa9e644219e7da0cffa0e08573ce15d078ea",
+      "file_size_bytes": 378620,
+      "polygon_count": 47116,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Injector_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -8693.0,
+            -16730.0
+          ],
+          "max": [
+            32767.0,
+            8693.0,
+            16730.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "47116 triangles, 25899 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "13 textures, 13 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FUELSYSTEM-FUEL-PUMP-ASSEMBLY-B01",
+      "name": "Fuel Pump Assembly (variant b01)",
+      "category": "Fuel_System",
+      "subcategory": "fuel_pumps",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Pump_Assembly_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Pump_Assembly_Variant_B01_SimReady/fuelsystem_fuel_pump_assembly_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/fuelSystem_fuel_pump_assembly_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "fuelSystem_fuel_pump_assembly_b01.glb",
+      "sha256": "773e991e30196d2a4039423e8cd28c2b5f6f5d26549a9b123e3a48ebad086321",
+      "file_size_bytes": 1003776,
+      "polygon_count": 145349,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Pump_Assembly_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -8653.0,
+            -16301.0
+          ],
+          "max": [
+            32767.0,
+            8653.0,
+            16301.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "145349 triangles, 83365 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "25 textures, 25 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FUELSYSTEM-FUEL-PUMP-ASSEMBLY-C01",
+      "name": "Fuel Pump Assembly (variant c01)",
+      "category": "Fuel_System",
+      "subcategory": "fuel_pumps",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Pump_Assembly_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Pump_Assembly_Variant_C01_SimReady/fuelsystem_fuel_pump_assembly_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/fuelSystem_fuel_pump_assembly_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "fuelSystem_fuel_pump_assembly_c01.glb",
+      "sha256": "e349d0b51fd2274b2718d92b40cb40c2b8c76f1e6a2cf9731503c5cd0e615e16",
+      "file_size_bytes": 541060,
+      "polygon_count": 70388,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Pump_Assembly_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -12005.0,
+            -28611.0
+          ],
+          "max": [
+            32767.0,
+            12005.0,
+            28611.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "70388 triangles, 39249 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "14 textures, 14 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FUELSYSTEM-FUEL-PUMP-ASSEMBLY-D01",
+      "name": "Fuel Pump Assembly (variant d01)",
+      "category": "Fuel_System",
+      "subcategory": "fuel_pumps",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Pump_Assembly_Variant_D01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Pump_Assembly_Variant_D01_SimReady/fuelsystem_fuel_pump_assembly_d01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/fuelSystem_fuel_pump_assembly_d01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "fuelSystem_fuel_pump_assembly_d01.glb",
+      "sha256": "9ae1e4a20cc59f3716f1c05a8f72e08018da500b50a75bd0aadea8f38ee027cb",
+      "file_size_bytes": 829024,
+      "polygon_count": 118056,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Pump_Assembly_Variant_D01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -28651.0,
+            -27583.0
+          ],
+          "max": [
+            32767.0,
+            28651.0,
+            27583.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "118056 triangles, 69327 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "12 textures, 12 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FUELSYSTEM-FUEL-TANK-C01",
+      "name": "Fuel Tank (variant c01)",
+      "category": "Fuel_System",
+      "subcategory": "fuel_tanks",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Tank_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Tank_Variant_C01_SimReady/fuelsystem_fuel_tank_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/fuelSystem_fuel_tank_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "fuelSystem_fuel_tank_c01.glb",
+      "sha256": "0943215a6e10958e1686135963f0eb0732c19be076a5cf2e40583690719b2278",
+      "file_size_bytes": 3063776,
+      "polygon_count": 477444,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Tank_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -16245.0,
+            -27803.0
+          ],
+          "max": [
+            32767.0,
+            16245.0,
+            27803.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "477444 triangles, 245783 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FUELSYSTEM-FUEL-TANK-D01",
+      "name": "Fuel Tank (variant d01)",
+      "category": "Fuel_System",
+      "subcategory": "fuel_tanks",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Tank_Variant_D01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Tank_Variant_D01_SimReady/fuelsystem_fuel_tank_d01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/fuelSystem_fuel_tank_d01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "fuelSystem_fuel_tank_d01.glb",
+      "sha256": "37317cf73e5d8a68937f27cfea8fa535f46f1141d0817b8932fcbe5ca1cc7f90",
+      "file_size_bytes": 1282312,
+      "polygon_count": 189530,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Fuel_Tank_Variant_D01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -6508.0,
+            -11541.0
+          ],
+          "max": [
+            32767.0,
+            6508.0,
+            11541.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "189530 triangles, 106992 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "4 textures, 4 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FUELSYSTEM-INTAKE-MANIFOLD-A01",
+      "name": "Intake Manifold (variant a01)",
+      "category": "Fuel_System",
+      "subcategory": "intake_manifolds",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Intake_Manifold_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Intake_Manifold_Variant_A01_SimReady/fuelsystem_intake_manifold_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/fuelSystem_intake_manifold_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "fuelSystem_intake_manifold_a01.glb",
+      "sha256": "e65ba96438bc749f166521380918e8e83f2e8fc2c3bab8b516deb492765e9eaa",
+      "file_size_bytes": 914232,
+      "polygon_count": 143207,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Intake_Manifold_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -13681.0,
+            -17870.0
+          ],
+          "max": [
+            32767.0,
+            13681.0,
+            17870.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "143207 triangles, 81435 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "8 textures, 8 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FUELSYSTEM-INTAKE-MANIFOLD-C01",
+      "name": "Intake Manifold (variant c01)",
+      "category": "Fuel_System",
+      "subcategory": "intake_manifolds",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Intake_Manifold_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Intake_Manifold_Variant_C01_SimReady/fuelsystem_intake_manifold_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/fuelSystem_intake_manifold_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "fuelSystem_intake_manifold_c01.glb",
+      "sha256": "00be2cfe9c0ebf5acce21600530aae5f6c94bd08ea45c7e2f3327ce2b7cc9443",
+      "file_size_bytes": 1194408,
+      "polygon_count": 153177,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Intake_Manifold_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -14553.0,
+            -17346.0
+          ],
+          "max": [
+            32767.0,
+            14553.0,
+            17346.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "153177 triangles, 93382 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FUELSYSTEM-INTAKE-MANIFOLD-D01",
+      "name": "Intake Manifold (variant d01)",
+      "category": "Fuel_System",
+      "subcategory": "intake_manifolds",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Intake_Manifold_Variant_D01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Intake_Manifold_Variant_D01_SimReady/fuelsystem_intake_manifold_d01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/fuelSystem_intake_manifold_d01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "fuelSystem_intake_manifold_d01.glb",
+      "sha256": "6450d94f5728ebf00a1931de43e567121ee15cac4ff5f90a3b10e323fb1600e4",
+      "file_size_bytes": 2672300,
+      "polygon_count": 405858,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Intake_Manifold_Variant_D01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -14285.0,
+            -18734.0
+          ],
+          "max": [
+            32767.0,
+            14285.0,
+            18734.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "405858 triangles, 252275 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "13 textures, 13 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FUELSYSTEM-INTAKE-MANIFOLD-E01",
+      "name": "Intake Manifold (variant e01)",
+      "category": "Fuel_System",
+      "subcategory": "intake_manifolds",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Intake_Manifold_Variant_E01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Intake_Manifold_Variant_E01_SimReady/fuelsystem_intake_manifold_e01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/fuelSystem_intake_manifold_e01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "fuelSystem_intake_manifold_e01.glb",
+      "sha256": "b6ecc957d917ca2d0c2e79823d3a13959b619206b217629c4a4f2a3bdb436dae",
+      "file_size_bytes": 2424884,
+      "polygon_count": 351124,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Intake_Manifold_Variant_E01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -11445.0,
+            -20598.0
+          ],
+          "max": [
+            32767.0,
+            11445.0,
+            20598.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "351124 triangles, 260994 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    }
+  ]
+}

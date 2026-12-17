@@ -1,0 +1,1104 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
+  "category": "Electrical_Components",
+  "title": "Electrical and electronics",
+  "asset_count": 21,
+  "subcategories": [
+    {
+      "id": "ecus",
+      "title": "Engine control units",
+      "asset_count": 2,
+      "asset_ids": [
+        "G3D-SIMREADY-ELECTRICALSYSTEM-ENGINE-CONTROL-MODULE-A01",
+        "G3D-SIMREADY-ELECTRICALSYSTEM-ENGINE-CONTROL-MODULE-B01"
+      ]
+    },
+    {
+      "id": "bcm_modules",
+      "title": "Body control modules",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "abs_modules",
+      "title": "ABS modules",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "alternators",
+      "title": "Alternators",
+      "asset_count": 3,
+      "asset_ids": [
+        "G3D-SIMREADY-ELECTRICALSYSTEM-ALTERNATOR-A01",
+        "G3D-SIMREADY-ELECTRICALSYSTEM-ALTERNATOR-C01",
+        "G3D-SIMREADY-ELECTRICALSYSTEM-ALTERNATOR-D01"
+      ]
+    },
+    {
+      "id": "starters",
+      "title": "Starters",
+      "asset_count": 4,
+      "asset_ids": [
+        "G3D-SIMREADY-ELECTRICALSYSTEM-STARTER-A01",
+        "G3D-SIMREADY-ELECTRICALSYSTEM-STARTER-B01",
+        "G3D-SIMREADY-ELECTRICALSYSTEM-STARTER-C01",
+        "G3D-SIMREADY-ELECTRICALSYSTEM-STARTER-D01"
+      ]
+    },
+    {
+      "id": "wiring_harnesses",
+      "title": "Wiring harnesses",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "batteries",
+      "title": "Batteries",
+      "asset_count": 6,
+      "asset_ids": [
+        "G3D-MINT-COMP-CAR-BATTERY",
+        "G3D-MINT-COMP-EV-BATTERY-PACK",
+        "G3D-SIMREADY-ELECTRICALSYSTEM-BATTERY-A01",
+        "G3D-SIMREADY-ELECTRICALSYSTEM-BATTERY-C01",
+        "G3D-SIMREADY-ELECTRICALSYSTEM-BATTERY-D01",
+        "G3D-VINISH-CAR-BATTERY"
+      ]
+    },
+    {
+      "id": "ev_inverters",
+      "title": "EV inverters",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "traction_motors",
+      "title": "Traction motors",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "sensors",
+      "title": "Sensors",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "electrical_misc",
+      "title": "Other electrical parts",
+      "asset_count": 6,
+      "asset_ids": [
+        "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N1",
+        "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N2",
+        "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N3",
+        "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N4",
+        "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N5",
+        "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-STOCK"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N1",
+      "name": "Auxiliary lights - level 1 (street)",
+      "category": "Electrical_Components",
+      "subcategory": "electrical_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Auxiliary_Lights_Level_1_Street_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Auxiliary_Lights_Level_1_Street_Kayquer/auxiliary_lights_n1.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/auxiliary_lights/auxiliary_lights_n1.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "auxiliary_lights_n1.glb",
+      "sha256": "3ce75efe0033f199825bd844370667bb19333fdc0bd060b2fe47ef102f42d405",
+      "file_size_bytes": 24524,
+      "polygon_count": 304,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Auxiliary_Lights_Level_1_Street_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.36000001430511475,
+            0.0,
+            -0.06599999964237213
+          ],
+          "max": [
+            0.36000001430511475,
+            0.1965000033378601,
+            0.06599999964237213
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "304 triangles, 390 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N2",
+      "name": "Auxiliary lights - level 2 (sport)",
+      "category": "Electrical_Components",
+      "subcategory": "electrical_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Auxiliary_Lights_Level_2_Sport_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Auxiliary_Lights_Level_2_Sport_Kayquer/auxiliary_lights_n2.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/auxiliary_lights/auxiliary_lights_n2.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "auxiliary_lights_n2.glb",
+      "sha256": "3c9596dd0e54a479fc8164b6e78a0e7c764c7ee1b913cf073c0acc5382c412f4",
+      "file_size_bytes": 44524,
+      "polygon_count": 636,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Auxiliary_Lights_Level_2_Sport_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.36000001430511475,
+            0.0,
+            -0.06599999964237213
+          ],
+          "max": [
+            0.36000001430511475,
+            0.17159229516983032,
+            0.06599999964237213
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "636 triangles, 840 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N3",
+      "name": "Auxiliary lights - level 3 (competition)",
+      "category": "Electrical_Components",
+      "subcategory": "electrical_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Auxiliary_Lights_Level_3_Competition_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Auxiliary_Lights_Level_3_Competition_Kayquer/auxiliary_lights_n3.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/auxiliary_lights/auxiliary_lights_n3.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "auxiliary_lights_n3.glb",
+      "sha256": "eb6181991ce66a1f5c8a0d101e0b5605daac00fab65f3c46758bbeb23bf2bf7f",
+      "file_size_bytes": 41848,
+      "polygon_count": 612,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Auxiliary_Lights_Level_3_Competition_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.6110158562660217,
+            0.0,
+            -0.07249999791383743
+          ],
+          "max": [
+            0.6110158562660217,
+            0.3088848888874054,
+            0.07249999791383743
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "612 triangles, 776 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N4",
+      "name": "Auxiliary lights - level 4 (rally)",
+      "category": "Electrical_Components",
+      "subcategory": "electrical_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Auxiliary_Lights_Level_4_Rally_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Auxiliary_Lights_Level_4_Rally_Kayquer/auxiliary_lights_n4.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/auxiliary_lights/auxiliary_lights_n4.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "auxiliary_lights_n4.glb",
+      "sha256": "863c092b480393aae7533e6330ea646bae99070549ea20178ef561bbbcede5fd",
+      "file_size_bytes": 49908,
+      "polygon_count": 704,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Auxiliary_Lights_Level_4_Rally_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.6110158562660217,
+            0.0,
+            -0.07999999821186066
+          ],
+          "max": [
+            0.6110158562660217,
+            0.3268848657608032,
+            0.07999999821186066
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "704 triangles, 920 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N5",
+      "name": "Auxiliary lights - level 5 (full build)",
+      "category": "Electrical_Components",
+      "subcategory": "electrical_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Auxiliary_Lights_Level_5_Full_Build_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Auxiliary_Lights_Level_5_Full_Build_Kayquer/auxiliary_lights_n5.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/auxiliary_lights/auxiliary_lights_n5.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "auxiliary_lights_n5.glb",
+      "sha256": "cae1518d76bc9faff1c747857a9d23ab5f51aacf086c04fa5ca11740b5c79ec4",
+      "file_size_bytes": 27616,
+      "polygon_count": 224,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Auxiliary_Lights_Level_5_Full_Build_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.6200000047683716,
+            0.0,
+            -0.04024999961256981
+          ],
+          "max": [
+            0.6200000047683716,
+            0.1899999976158142,
+            0.04024999961256981
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "224 triangles, 408 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "4 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-STOCK",
+      "name": "Auxiliary lights - stock",
+      "category": "Electrical_Components",
+      "subcategory": "electrical_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Auxiliary_Lights_Stock_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Auxiliary_Lights_Stock_Kayquer/auxiliary_lights_stock.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/auxiliary_lights/auxiliary_lights_stock.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "auxiliary_lights_stock.glb",
+      "sha256": "12f72faf7695b6468c0ab5d3552d9a4cc8fcd0cbca3e98d4c63d914dba76c50d",
+      "file_size_bytes": 12236,
+      "polygon_count": 60,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Auxiliary_Lights_Stock_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.4000000059604645,
+            0.0,
+            -0.04399999976158142
+          ],
+          "max": [
+            0.4000000059604645,
+            0.1599999964237213,
+            0.04399999976158142
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "60 triangles, 120 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-MINT-COMP-CAR-BATTERY",
+      "name": "Car Battery",
+      "category": "Electrical_Components",
+      "subcategory": "batteries",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Car_Battery_MintAI/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Car_Battery_MintAI/car-battery.glb",
+      "asset_url": "https://cdn.mint.gg/owned-artifacts/731c6b44b62cbe609c902312513fccbba82fca0b89ef7297538c8db9d2c79649",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "mint-car-parts",
+      "creator": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models",
+      "original_filename": "car-battery.glb",
+      "sha256": "63eda7819c0c1ed5e3d11a930b57d13e9ebcb9bbee505c9770fcaa7718f02581",
+      "file_size_bytes": 1101856,
+      "polygon_count": 19908,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Car_Battery_MintAI/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models; glTF generator pygltflib@v1.16.5",
+        "dimensional_evidence": "metres as reported by the Mint catalog, but the catalog normalises models (longest axis about 1.9 m) - treat as visual scale only",
+        "known_dimensions": {
+          "x": 1.8982,
+          "y": 1.7737,
+          "z": 0.8976
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.9490488171577454,
+            -0.8829272985458374,
+            -0.44818803668022156
+          ],
+          "max": [
+            0.9491710066795349,
+            0.8907662630081177,
+            0.44939741492271423
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "normalised",
+        "geometry_quality": "19908 triangles, 14772 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-MINT-COMP-EV-BATTERY-PACK",
+      "name": "EV Battery Pack",
+      "category": "Electrical_Components",
+      "subcategory": "batteries",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/EV_Battery_Pack_MintAI/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/EV_Battery_Pack_MintAI/ev-battery-pack.glb",
+      "asset_url": "https://cdn.mint.gg/owned-artifacts/7f722dc47ef55decf10eb24ab95ec3502407227403630176fd6da98565d73612",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "mint-car-parts",
+      "creator": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models",
+      "original_filename": "ev-battery-pack.glb",
+      "sha256": "86220112774e8000c1b62cd9f54d4198abbd6df0bccd1106f31ef4cbb621585a",
+      "file_size_bytes": 1862920,
+      "polygon_count": 19806,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/EV_Battery_Pack_MintAI/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models; glTF generator pygltflib@v1.16.5",
+        "dimensional_evidence": "metres as reported by the Mint catalog, but the catalog normalises models (longest axis about 1.9 m) - treat as visual scale only",
+        "known_dimensions": {
+          "x": 1.9009,
+          "y": 0.3168,
+          "z": 1.0501
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.9505050182342529,
+            -0.1607314646244049,
+            -0.52418053150177
+          ],
+          "max": [
+            0.9503524303436279,
+            0.1561034917831421,
+            0.5259634256362915
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "normalised",
+        "geometry_quality": "19806 triangles, 16568 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-ELECTRICALSYSTEM-ALTERNATOR-A01",
+      "name": "Alternator (variant a01)",
+      "category": "Electrical_Components",
+      "subcategory": "alternators",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Alternator_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Alternator_Variant_A01_SimReady/electricalsystem_alternator_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/electricalSystem_alternator_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "electricalSystem_alternator_a01.glb",
+      "sha256": "c17d934263466789b199d6bd91b90fddb334915dcf4e24cf05adf4b06cba9eae",
+      "file_size_bytes": 5510752,
+      "polygon_count": 673030,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Alternator_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -26419.0,
+            -31791.0
+          ],
+          "max": [
+            32767.0,
+            26419.0,
+            31791.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "673030 triangles, 439591 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "13 textures, 13 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-ELECTRICALSYSTEM-ALTERNATOR-C01",
+      "name": "Alternator (variant c01)",
+      "category": "Electrical_Components",
+      "subcategory": "alternators",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Alternator_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Alternator_Variant_C01_SimReady/electricalsystem_alternator_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/electricalSystem_alternator_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "electricalSystem_alternator_c01.glb",
+      "sha256": "c706bcd7e96a1daa319ceec36788da82224717adafc82314e5c61760fcda10c8",
+      "file_size_bytes": 7053680,
+      "polygon_count": 1279462,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Alternator_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -31459.0,
+            -31543.0
+          ],
+          "max": [
+            32767.0,
+            31459.0,
+            31543.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "1279462 triangles, 696285 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "23 textures, 23 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-ELECTRICALSYSTEM-ALTERNATOR-D01",
+      "name": "Alternator (variant d01)",
+      "category": "Electrical_Components",
+      "subcategory": "alternators",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Alternator_Variant_D01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Alternator_Variant_D01_SimReady/electricalsystem_alternator_d01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/electricalSystem_alternator_d01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "electricalSystem_alternator_d01.glb",
+      "sha256": "89354422491ea271cca9a414dc262409363043c67c1c14c38ca67cd3a612d287",
+      "file_size_bytes": 4737696,
+      "polygon_count": 823970,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Alternator_Variant_D01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -24142.0,
+            -24150.0,
+            -32767.0
+          ],
+          "max": [
+            24142.0,
+            24150.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "823970 triangles, 460043 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "30 textures, 30 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-ELECTRICALSYSTEM-BATTERY-A01",
+      "name": "Battery (variant a01)",
+      "category": "Electrical_Components",
+      "subcategory": "batteries",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Battery_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Battery_Variant_A01_SimReady/electricalsystem_battery_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/electricalSystem_battery_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "electricalSystem_battery_a01.glb",
+      "sha256": "e95db625dc9da3bf8036b110cb637fc83c29882c608a20f30e664d4246a162d0",
+      "file_size_bytes": 609196,
+      "polygon_count": 84714,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Battery_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -27011.0,
+            -24186.0,
+            -32767.0
+          ],
+          "max": [
+            27011.0,
+            24186.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "84714 triangles, 54523 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "8 textures, 8 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-ELECTRICALSYSTEM-BATTERY-C01",
+      "name": "Battery (variant c01)",
+      "category": "Electrical_Components",
+      "subcategory": "batteries",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Battery_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Battery_Variant_C01_SimReady/electricalsystem_battery_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/electricalSystem_battery_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "electricalSystem_battery_c01.glb",
+      "sha256": "5660b9806089caa9db9bbd7df06053b3f30f2a4a0cdeaac763c879251cec18c7",
+      "file_size_bytes": 629096,
+      "polygon_count": 64800,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Battery_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -22346.0,
+            -23718.0,
+            -32767.0
+          ],
+          "max": [
+            22346.0,
+            23718.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "64800 triangles, 41186 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "14 textures, 14 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-ELECTRICALSYSTEM-BATTERY-D01",
+      "name": "Battery (variant d01)",
+      "category": "Electrical_Components",
+      "subcategory": "batteries",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Battery_Variant_D01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Battery_Variant_D01_SimReady/electricalsystem_battery_d01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/electricalSystem_battery_d01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "electricalSystem_battery_d01.glb",
+      "sha256": "c05aeb72629c1f90c26873b291ea04c338d046917a5eed1b1d158855639ddf07",
+      "file_size_bytes": 3548224,
+      "polygon_count": 425380,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Battery_Variant_D01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -17286.0,
+            -5268.0,
+            -32767.0
+          ],
+          "max": [
+            17286.0,
+            5268.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "425380 triangles, 264295 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "18 textures, 18 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-ELECTRICALSYSTEM-ENGINE-CONTROL-MODULE-A01",
+      "name": "Engine Control Module (variant a01)",
+      "category": "Electrical_Components",
+      "subcategory": "ecus",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Engine_Control_Module_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Engine_Control_Module_Variant_A01_SimReady/electricalsystem_engine_control_module_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/electricalSystem_engine_control_module_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "electricalSystem_engine_control_module_a01.glb",
+      "sha256": "1fa399f5f02c974c1b904fc0960701e420d867c36d2a1d6325eb2f4ddac1d5ec",
+      "file_size_bytes": 819744,
+      "polygon_count": 103010,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Engine_Control_Module_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -31019.0,
+            -8269.0,
+            -32767.0
+          ],
+          "max": [
+            31019.0,
+            8269.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "103010 triangles, 64206 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "11 textures, 11 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-ELECTRICALSYSTEM-ENGINE-CONTROL-MODULE-B01",
+      "name": "Engine Control Module (variant b01)",
+      "category": "Electrical_Components",
+      "subcategory": "ecus",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Engine_Control_Module_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Engine_Control_Module_Variant_B01_SimReady/electricalsystem_engine_control_module_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/electricalSystem_engine_control_module_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "electricalSystem_engine_control_module_b01.glb",
+      "sha256": "5c84b63af61fc017770548b7123b17e79202ee3cd6a1af7d854aaf781d9c8494",
+      "file_size_bytes": 823696,
+      "polygon_count": 99120,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Engine_Control_Module_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -30907.0,
+            -6148.0,
+            -32767.0
+          ],
+          "max": [
+            30907.0,
+            6148.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "99120 triangles, 71910 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "8 textures, 8 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-ELECTRICALSYSTEM-STARTER-A01",
+      "name": "Starter (variant a01)",
+      "category": "Electrical_Components",
+      "subcategory": "starters",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Starter_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Starter_Variant_A01_SimReady/electricalsystem_starter_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/electricalSystem_starter_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "electricalSystem_starter_a01.glb",
+      "sha256": "b2ae19d17faebad27a2e84b8bcff346ba9b122ee743fd90f5afeed7b799ce606",
+      "file_size_bytes": 1100568,
+      "polygon_count": 103336,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Starter_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -20626.0,
+            -20430.0
+          ],
+          "max": [
+            32767.0,
+            20626.0,
+            20430.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "103336 triangles, 60645 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "37 textures, 37 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-ELECTRICALSYSTEM-STARTER-B01",
+      "name": "Starter (variant b01)",
+      "category": "Electrical_Components",
+      "subcategory": "starters",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Starter_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Starter_Variant_B01_SimReady/electricalsystem_starter_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/electricalSystem_starter_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "electricalSystem_starter_b01.glb",
+      "sha256": "0846f8997efb331e591c0ec527682931f6894429bfcc3f6a66fb18e113a5a960",
+      "file_size_bytes": 1926596,
+      "polygon_count": 277908,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Starter_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "277908 triangles, 169857 vertices, 3 meshes, 11 nodes",
+        "texture_quality": "34 textures, 34 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-ELECTRICALSYSTEM-STARTER-C01",
+      "name": "Starter (variant c01)",
+      "category": "Electrical_Components",
+      "subcategory": "starters",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Starter_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Starter_Variant_C01_SimReady/electricalsystem_starter_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/electricalSystem_starter_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "electricalSystem_starter_c01.glb",
+      "sha256": "22dd9946e761a5da891d499d3d81fc3e94003c9207ba56d041e7e762b5b852e5",
+      "file_size_bytes": 1991020,
+      "polygon_count": 290679,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Starter_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -16890.0,
+            -17958.0
+          ],
+          "max": [
+            32767.0,
+            16890.0,
+            17958.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "290679 triangles, 193546 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-ELECTRICALSYSTEM-STARTER-D01",
+      "name": "Starter (variant d01)",
+      "category": "Electrical_Components",
+      "subcategory": "starters",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Starter_Variant_D01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Starter_Variant_D01_SimReady/electricalsystem_starter_d01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/electricalSystem_starter_d01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "electricalSystem_starter_d01.glb",
+      "sha256": "a4799f5b6613f2ac98de6d612c30508c6ccf000888f6f9f945c3145c224c8011",
+      "file_size_bytes": 869180,
+      "polygon_count": 120560,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Starter_Variant_D01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -20754.0,
+            -17626.0
+          ],
+          "max": [
+            32767.0,
+            20754.0,
+            17626.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "120560 triangles, 70290 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "17 textures, 17 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-VINISH-CAR-BATTERY",
+      "name": "Car Battery (terminals and strap)",
+      "category": "Electrical_Components",
+      "subcategory": "batteries",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Car_Battery_Terminals_And_Strap_Vinish/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Car_Battery_Terminals_And_Strap_Vinish/car-battery.glb",
+      "asset_url": "https://vinish-models.pages.dev/car-parts/car-battery.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "vinish-car-parts",
+      "creator": "vinish.dev",
+      "original_filename": "car-battery.glb",
+      "sha256": "422b41bbfdfb8f133bbc11c1d617de17564f410c3fdb01dc3d5e4c48f88321e3",
+      "file_size_bytes": 53468,
+      "polygon_count": 1196,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Car_Battery_Terminals_And_Strap_Vinish/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "C",
+        "geometry_source": "vinish.dev; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres, +Y up, parts rest on y = 0 (per the source page); dimensions below are the source-stated width x depth x height",
+        "known_dimensions": {
+          "width_depth_height_m": {
+            "width": 0.3,
+            "depth": 0.18,
+            "height": 0.24
+          }
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.14894460141658783,
+            0.0,
+            -0.09200000017881393
+          ],
+          "max": [
+            0.14894460141658783,
+            0.24097588658332825,
+            0.09200000017881393
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "source_documented",
+        "geometry_quality": "1196 triangles, 1694 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "0 textures, 0 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    }
+  ]
+}

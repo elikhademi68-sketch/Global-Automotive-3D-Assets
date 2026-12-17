@@ -1,0 +1,1404 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
+  "category": "Interior_Components",
+  "title": "Interior",
+  "asset_count": 28,
+  "subcategories": [
+    {
+      "id": "seats",
+      "title": "Seats",
+      "asset_count": 5,
+      "asset_ids": [
+        "G3D-MINT-COMP-CAR-FRONT-SEAT",
+        "G3D-MINT-COMP-RACING-BUCKET-SEAT",
+        "G3D-SIMREADY-INTERIORPART-BUCKET-SEAT-C01",
+        "G3D-SIMREADY-INTERIORPART-REAR-SEAT-B01",
+        "G3D-VINISH-RACING-BUCKET-SEAT"
+      ]
+    },
+    {
+      "id": "dashboards",
+      "title": "Dashboards",
+      "asset_count": 8,
+      "asset_ids": [
+        "G3D-MINT-COMP-CAR-INTERIOR-DASHBOARD",
+        "G3D-SIMREADY-INTERIORPART-DASHBOARD-A01",
+        "G3D-SIMREADY-INTERIORPART-DASHBOARD-B01",
+        "G3D-SIMREADY-INTERIORPART-DASHBOARD-C01",
+        "G3D-SIMREADY-INTERIORPART-DASHBOARD-PANEL-ASSEMBLY-A01",
+        "G3D-SIMREADY-INTERIORPART-DASHBOARD-PANEL-ASSEMBLY-B01",
+        "G3D-SIMREADY-INTERIORPART-DASHBOARD-PANEL-ASSEMBLY-C01",
+        "G3D-SIMREADY-INTERIORPART-DASHBOARD-PANEL-ASSEMBLY-D01"
+      ]
+    },
+    {
+      "id": "interior_misc",
+      "title": "Other interior parts",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "unclassified",
+      "title": "Unclassified (name matched no subcategory keyword)",
+      "asset_count": 15,
+      "asset_ids": [
+        "G3D-KAYQUER-CARPARTS-WEIGHT-REDUCTION-KIT-N1",
+        "G3D-KAYQUER-CARPARTS-WEIGHT-REDUCTION-KIT-N2",
+        "G3D-KAYQUER-CARPARTS-WEIGHT-REDUCTION-KIT-N3",
+        "G3D-KAYQUER-CARPARTS-WEIGHT-REDUCTION-KIT-N4",
+        "G3D-KAYQUER-CARPARTS-WEIGHT-REDUCTION-KIT-N5",
+        "G3D-KAYQUER-CARPARTS-WEIGHT-REDUCTION-KIT-SPECIAL",
+        "G3D-KAYQUER-CARPARTS-WEIGHT-REDUCTION-KIT-STOCK",
+        "G3D-MINT-COMP-MANUAL-GEAR-SHIFTER",
+        "G3D-SIMREADY-INTERIORPART-ARMREST-ASSEMBLY-A01",
+        "G3D-SIMREADY-INTERIORPART-ARMREST-ASSEMBLY-B01",
+        "G3D-SIMREADY-INTERIORPART-ARMREST-ASSEMBLY-C01",
+        "G3D-SIMREADY-INTERIORPART-ARMREST-ASSEMBLY-D01",
+        "G3D-SIMREADY-INTERIORPART-SUN-VISOR-A01",
+        "G3D-SIMREADY-INTERIORPART-SUN-VISOR-B01",
+        "G3D-SIMREADY-INTERIORPART-SUN-VISOR-C01"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-WEIGHT-REDUCTION-KIT-N1",
+      "name": "Weight reduction kit - level 1 (street)",
+      "category": "Interior_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Level_1_Street_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Level_1_Street_Kayquer/weight_reduction_kit_n1.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/weight_reduction_kit/weight_reduction_kit_n1.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "weight_reduction_kit_n1.glb",
+      "sha256": "19402883cca103438fbcbb5ec6ab0b28cc41af22a3b1f6238b1062d62094cb59",
+      "file_size_bytes": 14372,
+      "polygon_count": 136,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Level_1_Street_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.5,
+            0.0,
+            -0.36250001192092896
+          ],
+          "max": [
+            0.5,
+            0.9699999690055847,
+            0.36250001192092896
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "136 triangles, 206 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-WEIGHT-REDUCTION-KIT-N2",
+      "name": "Weight reduction kit - level 2 (sport)",
+      "category": "Interior_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Level_2_Sport_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Level_2_Sport_Kayquer/weight_reduction_kit_n2.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/weight_reduction_kit/weight_reduction_kit_n2.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "weight_reduction_kit_n2.glb",
+      "sha256": "ce4268b68de5f5a3f9e5618a432ba78dae08cf8b5f839e5cfa5df240a7c52d80",
+      "file_size_bytes": 15060,
+      "polygon_count": 144,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Level_2_Sport_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.5,
+            0.0,
+            -0.36250001192092896
+          ],
+          "max": [
+            0.5,
+            0.9699999690055847,
+            0.36250001192092896
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "144 triangles, 222 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-WEIGHT-REDUCTION-KIT-N3",
+      "name": "Weight reduction kit - level 3 (competition)",
+      "category": "Interior_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Level_3_Competition_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Level_3_Competition_Kayquer/weight_reduction_kit_n3.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/weight_reduction_kit/weight_reduction_kit_n3.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "weight_reduction_kit_n3.glb",
+      "sha256": "fae142bf2eca8c6d0d219914ac951ae082c875633ed7c924ffaf290a77e7a701",
+      "file_size_bytes": 21056,
+      "polygon_count": 204,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Level_3_Competition_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.5,
+            0.0,
+            -0.36250001192092896
+          ],
+          "max": [
+            0.5,
+            0.9699999690055847,
+            0.36250001192092896
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "204 triangles, 320 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-WEIGHT-REDUCTION-KIT-N4",
+      "name": "Weight reduction kit - level 4 (rally)",
+      "category": "Interior_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Level_4_Rally_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Level_4_Rally_Kayquer/weight_reduction_kit_n4.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/weight_reduction_kit/weight_reduction_kit_n4.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "weight_reduction_kit_n4.glb",
+      "sha256": "c09ae07be7578f5f26be2c0cb4836e61a18ae772b441c0eaa27c16c4b3495878",
+      "file_size_bytes": 26032,
+      "polygon_count": 272,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Level_4_Rally_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.5,
+            0.0,
+            -0.36250001192092896
+          ],
+          "max": [
+            0.5,
+            0.9699999690055847,
+            0.36250001192092896
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "272 triangles, 434 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-WEIGHT-REDUCTION-KIT-N5",
+      "name": "Weight reduction kit - level 5 (full build)",
+      "category": "Interior_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Level_5_Full_Build_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Level_5_Full_Build_Kayquer/weight_reduction_kit_n5.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/weight_reduction_kit/weight_reduction_kit_n5.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "weight_reduction_kit_n5.glb",
+      "sha256": "3223735344a7b8fbb60ac08d44353bb32633ab4957ddcf3ec873b283ac3fb08f",
+      "file_size_bytes": 35592,
+      "polygon_count": 412,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Level_5_Full_Build_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.5,
+            0.0,
+            -0.36250001192092896
+          ],
+          "max": [
+            0.5,
+            0.9699999690055847,
+            0.36250001192092896
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "412 triangles, 652 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-WEIGHT-REDUCTION-KIT-SPECIAL",
+      "name": "Weight reduction kit - special prize part",
+      "category": "Interior_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Special_Prize_Part_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Special_Prize_Part_Kayquer/weight_reduction_kit_special.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/weight_reduction_kit/weight_reduction_kit_special.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "weight_reduction_kit_special.glb",
+      "sha256": "8b62aca6343f1b25414ceaef8f7e57d62f8f4890a8c9f6cb482633743466277a",
+      "file_size_bytes": 35608,
+      "polygon_count": 412,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Special_Prize_Part_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.5,
+            0.0,
+            -0.36250001192092896
+          ],
+          "max": [
+            0.5,
+            0.9699999690055847,
+            0.36250001192092896
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "412 triangles, 652 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-WEIGHT-REDUCTION-KIT-STOCK",
+      "name": "Weight reduction kit - stock",
+      "category": "Interior_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Stock_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Stock_Kayquer/weight_reduction_kit_stock.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/weight_reduction_kit/weight_reduction_kit_stock.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "weight_reduction_kit_stock.glb",
+      "sha256": "988dda6445598162b994328581aa3f54c9b9cc48e6e2fca5acabdf0fdc29c48f",
+      "file_size_bytes": 15412,
+      "polygon_count": 148,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Weight_Reduction_Kit_Stock_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.5,
+            0.0,
+            -0.36250001192092896
+          ],
+          "max": [
+            0.5,
+            0.9699999690055847,
+            0.36250001192092896
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "148 triangles, 230 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-MINT-COMP-CAR-FRONT-SEAT",
+      "name": "Car Front Seat",
+      "category": "Interior_Components",
+      "subcategory": "seats",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Car_Front_Seat_MintAI/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Car_Front_Seat_MintAI/car-front-seat.glb",
+      "asset_url": "https://cdn.mint.gg/owned-artifacts/c6ac7feddcc642319ac01e91e0fcfd8ae68cc539148cdb3b05a277891a057052",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "mint-car-parts",
+      "creator": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models",
+      "original_filename": "car-front-seat.glb",
+      "sha256": "4eae8d7d95a3e02922387855c0b701849e8550f024ea3228bc238aac6f472e8c",
+      "file_size_bytes": 1327636,
+      "polygon_count": 19842,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Car_Front_Seat_MintAI/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models; glTF generator pygltflib@v1.16.5",
+        "dimensional_evidence": "metres as reported by the Mint catalog, but the catalog normalises models (longest axis about 1.9 m) - treat as visual scale only",
+        "known_dimensions": {
+          "x": 1.0945,
+          "y": 1.9122,
+          "z": 1.3642
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.5476421117782593,
+            -0.9625357389450073,
+            -0.6801024079322815
+          ],
+          "max": [
+            0.5468875169754028,
+            0.9496233463287354,
+            0.6840696930885315
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "normalised",
+        "geometry_quality": "19842 triangles, 13315 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-MINT-COMP-CAR-INTERIOR-DASHBOARD",
+      "name": "Car Interior Dashboard",
+      "category": "Interior_Components",
+      "subcategory": "dashboards",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Car_Interior_Dashboard_MintAI/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Car_Interior_Dashboard_MintAI/car-interior-dashboard.glb",
+      "asset_url": "https://cdn.mint.gg/owned-artifacts/1a366c2244b6f26ff1e75f79927a5be77f7ce851caad86e918ef10ddd32ea7b0",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "mint-car-parts",
+      "creator": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models",
+      "original_filename": "car-interior-dashboard.glb",
+      "sha256": "303723f4fca8f4b75f4b736cf46ddda48b82d29e5c477c388a3d44843b6dbf53",
+      "file_size_bytes": 1207992,
+      "polygon_count": 18572,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Car_Interior_Dashboard_MintAI/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models; glTF generator pygltflib@v1.16.5",
+        "dimensional_evidence": "metres as reported by the Mint catalog, but the catalog normalises models (longest axis about 1.9 m) - treat as visual scale only",
+        "known_dimensions": {
+          "x": 1.8344,
+          "y": 1.0937,
+          "z": 1.8857
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.9174041748046875,
+            -0.551249623298645,
+            -0.9404608011245728
+          ],
+          "max": [
+            0.9170440435409546,
+            0.5424662828445435,
+            0.9452183246612549
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "normalised",
+        "geometry_quality": "18572 triangles, 14657 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-MINT-COMP-MANUAL-GEAR-SHIFTER",
+      "name": "Manual Gear Shifter",
+      "category": "Interior_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Manual_Gear_Shifter_MintAI/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Manual_Gear_Shifter_MintAI/manual-gear-shifter.glb",
+      "asset_url": "https://cdn.mint.gg/owned-artifacts/e39f3ca52db8e2873602dfee453d42aeb58ed505a0448b02a7f005fde8d770cf",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "mint-car-parts",
+      "creator": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models",
+      "original_filename": "manual-gear-shifter.glb",
+      "sha256": "36b64b99ceb73c333cf6c4d7a1028465f02de05dc7a17a9736b1554838132c99",
+      "file_size_bytes": 1234248,
+      "polygon_count": 19998,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Manual_Gear_Shifter_MintAI/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models; glTF generator pygltflib@v1.16.5",
+        "dimensional_evidence": "metres as reported by the Mint catalog, but the catalog normalises models (longest axis about 1.9 m) - treat as visual scale only",
+        "known_dimensions": {
+          "x": 0.9847,
+          "y": 1.8955,
+          "z": 0.9835
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.49147528409957886,
+            -0.9469859600067139,
+            -0.4933657646179199
+          ],
+          "max": [
+            0.4932127594947815,
+            0.9485410451889038,
+            0.4901508688926697
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "normalised",
+        "geometry_quality": "19998 triangles, 12326 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-MINT-COMP-RACING-BUCKET-SEAT",
+      "name": "Racing Bucket Seat",
+      "category": "Interior_Components",
+      "subcategory": "seats",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Racing_Bucket_Seat_MintAI/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Racing_Bucket_Seat_MintAI/racing-bucket-seat.glb",
+      "asset_url": "https://cdn.mint.gg/owned-artifacts/faee0f3701a2eb0f6645fbca4ad7e458159146bd5f3d74298bb025362057f2c6",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "mint-car-parts",
+      "creator": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models",
+      "original_filename": "racing-bucket-seat.glb",
+      "sha256": "e546c358281c2e3a3417bd5d13cc2f5a5cef3b39a825e0ed254f8b615264f626",
+      "file_size_bytes": 1321208,
+      "polygon_count": 19332,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Racing_Bucket_Seat_MintAI/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models; glTF generator pygltflib@v1.16.5",
+        "dimensional_evidence": "metres as reported by the Mint catalog, but the catalog normalises models (longest axis about 1.9 m) - treat as visual scale only",
+        "known_dimensions": {
+          "x": 1.0561,
+          "y": 1.9006,
+          "z": 1.2889
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.5271559357643127,
+            -0.9482791423797607,
+            -0.6455526947975159
+          ],
+          "max": [
+            0.5289894938468933,
+            0.9522867202758789,
+            0.6433286070823669
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "normalised",
+        "geometry_quality": "19332 triangles, 13283 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-INTERIORPART-ARMREST-ASSEMBLY-A01",
+      "name": "Armrest Assembly (variant a01)",
+      "category": "Interior_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Armrest_Assembly_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Armrest_Assembly_Variant_A01_SimReady/interiorpart_armrest_assembly_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/interiorPart_armrest_assembly_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "interiorPart_armrest_assembly_a01.glb",
+      "sha256": "bae8758c285754a7c58b9e1255c48a89e8cb2ecaf5feadc6c5a29436f48a7c64",
+      "file_size_bytes": 1400208,
+      "polygon_count": 285878,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Armrest_Assembly_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -27763.0,
+            -15233.0
+          ],
+          "max": [
+            32767.0,
+            27763.0,
+            15233.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "285878 triangles, 152241 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-INTERIORPART-ARMREST-ASSEMBLY-B01",
+      "name": "Armrest Assembly (variant b01)",
+      "category": "Interior_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Armrest_Assembly_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Armrest_Assembly_Variant_B01_SimReady/interiorpart_armrest_assembly_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/interiorPart_armrest_assembly_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "interiorPart_armrest_assembly_b01.glb",
+      "sha256": "07ce1b753b5ca99e6912718cbd5c6a40796c61c5354a948281393f92e7d09abc",
+      "file_size_bytes": 699928,
+      "polygon_count": 89720,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Armrest_Assembly_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -20594.0,
+            -13421.0
+          ],
+          "max": [
+            32767.0,
+            20594.0,
+            13421.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "89720 triangles, 49620 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "11 textures, 11 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-INTERIORPART-ARMREST-ASSEMBLY-C01",
+      "name": "Armrest Assembly (variant c01)",
+      "category": "Interior_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Armrest_Assembly_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Armrest_Assembly_Variant_C01_SimReady/interiorpart_armrest_assembly_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/interiorPart_armrest_assembly_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "interiorPart_armrest_assembly_c01.glb",
+      "sha256": "ec78d899e7cbaf9f7a1d353ead4f8d0b561f8bfc4d82b73643a34770157d4815",
+      "file_size_bytes": 452424,
+      "polygon_count": 47097,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Armrest_Assembly_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -29583.0,
+            -12229.0
+          ],
+          "max": [
+            32767.0,
+            29583.0,
+            12229.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "47097 triangles, 33470 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-INTERIORPART-ARMREST-ASSEMBLY-D01",
+      "name": "Armrest Assembly (variant d01)",
+      "category": "Interior_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Armrest_Assembly_Variant_D01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Armrest_Assembly_Variant_D01_SimReady/interiorpart_armrest_assembly_d01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/interiorPart_armrest_assembly_d01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "interiorPart_armrest_assembly_d01.glb",
+      "sha256": "a307ef325d9e013504f0578d6e757b09b09993b212aa9acd1531550d429c5755",
+      "file_size_bytes": 398868,
+      "polygon_count": 53910,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Armrest_Assembly_Variant_D01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -19714.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            19714.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "53910 triangles, 32089 vertices, 4 meshes, 15 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-INTERIORPART-BUCKET-SEAT-C01",
+      "name": "Bucket Seat (variant c01)",
+      "category": "Interior_Components",
+      "subcategory": "seats",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Bucket_Seat_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Bucket_Seat_Variant_C01_SimReady/interiorpart_bucket_seat_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/interiorPart_bucket_seat_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "interiorPart_bucket_seat_c01.glb",
+      "sha256": "1fcf8ffc716b2b2e625fb367e147e9f30ca78698d31ef1872490d4ca335ae46f",
+      "file_size_bytes": 11711888,
+      "polygon_count": 1469922,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Bucket_Seat_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -25267.0,
+            -32767.0,
+            -18638.0
+          ],
+          "max": [
+            25267.0,
+            32767.0,
+            18638.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "1469922 triangles, 932380 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "22 textures, 22 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-INTERIORPART-DASHBOARD-A01",
+      "name": "Dashboard (variant a01)",
+      "category": "Interior_Components",
+      "subcategory": "dashboards",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Variant_A01_SimReady/interiorpart_dashboard_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/interiorPart_dashboard_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "interiorPart_dashboard_a01.glb",
+      "sha256": "5f555c19f96fc16f1fa9ca7278db579bb57e53565aa029960981ff0b01d8ee66",
+      "file_size_bytes": 909824,
+      "polygon_count": 87697,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "87697 triangles, 54127 vertices, 10 meshes, 39 nodes",
+        "texture_quality": "31 textures, 31 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-INTERIORPART-DASHBOARD-B01",
+      "name": "Dashboard (variant b01)",
+      "category": "Interior_Components",
+      "subcategory": "dashboards",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Variant_B01_SimReady/interiorpart_dashboard_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/interiorPart_dashboard_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "interiorPart_dashboard_b01.glb",
+      "sha256": "e88b12759dac246dc2120f53a293b844ab8135496b21c6d088009ed739211c07",
+      "file_size_bytes": 800912,
+      "polygon_count": 124187,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -19842.0,
+            -13525.0,
+            -32767.0
+          ],
+          "max": [
+            19842.0,
+            13525.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "124187 triangles, 74292 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "9 textures, 9 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-INTERIORPART-DASHBOARD-C01",
+      "name": "Dashboard (variant c01)",
+      "category": "Interior_Components",
+      "subcategory": "dashboards",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Variant_C01_SimReady/interiorpart_dashboard_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/interiorPart_dashboard_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "interiorPart_dashboard_c01.glb",
+      "sha256": "7b82719aa5a3bcb463e4d87028b07a824d19c9f7d0306091244f44d37e9933b2",
+      "file_size_bytes": 805216,
+      "polygon_count": 95012,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -9705.0,
+            -20166.0,
+            -32767.0
+          ],
+          "max": [
+            9705.0,
+            20166.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "95012 triangles, 57910 vertices, 4 meshes, 15 nodes",
+        "texture_quality": "13 textures, 13 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-INTERIORPART-DASHBOARD-PANEL-ASSEMBLY-A01",
+      "name": "Dashboard Panel Assembly (variant a01)",
+      "category": "Interior_Components",
+      "subcategory": "dashboards",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_A01_SimReady/interiorpart_dashboard_panel_assembly_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/interiorPart_dashboard_panel_assembly_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "interiorPart_dashboard_panel_assembly_a01.glb",
+      "sha256": "b804bf77b4026f66029830a539f5a1327e71051bd6bdc8da9c56f19b4de16435",
+      "file_size_bytes": 1291236,
+      "polygon_count": 117996,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -10317.0,
+            -10221.0,
+            -32767.0
+          ],
+          "max": [
+            10317.0,
+            10221.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "117996 triangles, 67321 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-INTERIORPART-DASHBOARD-PANEL-ASSEMBLY-B01",
+      "name": "Dashboard Panel Assembly (variant b01)",
+      "category": "Interior_Components",
+      "subcategory": "dashboards",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_B01_SimReady/interiorpart_dashboard_panel_assembly_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/interiorPart_dashboard_panel_assembly_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "interiorPart_dashboard_panel_assembly_b01.glb",
+      "sha256": "cb1ccf7c81fb1996385a6bf78c803591fe78f2fe10b51d1a65b1c7bd9161a81f",
+      "file_size_bytes": 11237900,
+      "polygon_count": 1448270,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -9109.0,
+            -8457.0,
+            -32767.0
+          ],
+          "max": [
+            9109.0,
+            8457.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "1448270 triangles, 921018 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "19 textures, 19 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-INTERIORPART-DASHBOARD-PANEL-ASSEMBLY-C01",
+      "name": "Dashboard Panel Assembly (variant c01)",
+      "category": "Interior_Components",
+      "subcategory": "dashboards",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_C01_SimReady/interiorpart_dashboard_panel_assembly_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/interiorPart_dashboard_panel_assembly_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "interiorPart_dashboard_panel_assembly_c01.glb",
+      "sha256": "e1e5aff2c694de4893c1b8a5e00e6d1cb20afbe89b1d12d75d132a54859cc70b",
+      "file_size_bytes": 1454512,
+      "polygon_count": 233878,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -8961.0,
+            -8357.0,
+            -32767.0
+          ],
+          "max": [
+            8961.0,
+            8357.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "233878 triangles, 132958 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-INTERIORPART-DASHBOARD-PANEL-ASSEMBLY-D01",
+      "name": "Dashboard Panel Assembly (variant d01)",
+      "category": "Interior_Components",
+      "subcategory": "dashboards",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_D01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_D01_SimReady/interiorpart_dashboard_panel_assembly_d01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/interiorPart_dashboard_panel_assembly_d01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "interiorPart_dashboard_panel_assembly_d01.glb",
+      "sha256": "5ccb3511e0c6bfa64b0fbd0023e3966ee4df10c88c5da81f1a461f030c90bdc8",
+      "file_size_bytes": 349196,
+      "polygon_count": 40672,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_D01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -9309.0,
+            -4480.0,
+            -32767.0
+          ],
+          "max": [
+            9309.0,
+            4480.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "40672 triangles, 22806 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-INTERIORPART-REAR-SEAT-B01",
+      "name": "Rear Seat (variant b01)",
+      "category": "Interior_Components",
+      "subcategory": "seats",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Rear_Seat_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Rear_Seat_Variant_B01_SimReady/interiorpart_rear_seat_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/interiorPart_rear_seat_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "interiorPart_rear_seat_b01.glb",
+      "sha256": "c6916d410f9ec658f8f228aa16b24a859547f7a55b78e55b973ee2601d092bb6",
+      "file_size_bytes": 2785008,
+      "polygon_count": 552688,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Rear_Seat_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -13409.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            13409.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "552688 triangles, 283335 vertices, 5 meshes, 7 nodes",
+        "texture_quality": "14 textures, 14 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-INTERIORPART-SUN-VISOR-A01",
+      "name": "Sun Visor (variant a01)",
+      "category": "Interior_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Sun_Visor_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Sun_Visor_Variant_A01_SimReady/interiorpart_sun_visor_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/interiorPart_sun_visor_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "interiorPart_sun_visor_a01.glb",
+      "sha256": "77b60cafc9826dda320c16a9c24cdf94722538f69b231b5ed763aad4914a2d42",
+      "file_size_bytes": 467844,
+      "polygon_count": 43920,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Sun_Visor_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -20650.0,
+            -20650.0,
+            -32767.0
+          ],
+          "max": [
+            20650.0,
+            20650.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "43920 triangles, 24609 vertices, 3 meshes, 11 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-INTERIORPART-SUN-VISOR-B01",
+      "name": "Sun Visor (variant b01)",
+      "category": "Interior_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Sun_Visor_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Sun_Visor_Variant_B01_SimReady/interiorpart_sun_visor_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/interiorPart_sun_visor_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "interiorPart_sun_visor_b01.glb",
+      "sha256": "b2dbb18e031437ffb280a3aae8153e7882a7ad86883f1696108b72d4116b2112",
+      "file_size_bytes": 323100,
+      "polygon_count": 17316,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Sun_Visor_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "17316 triangles, 10228 vertices, 4 meshes, 15 nodes",
+        "texture_quality": "8 textures, 8 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-INTERIORPART-SUN-VISOR-C01",
+      "name": "Sun Visor (variant c01)",
+      "category": "Interior_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Sun_Visor_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Sun_Visor_Variant_C01_SimReady/interiorpart_sun_visor_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/interiorPart_sun_visor_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "interiorPart_sun_visor_c01.glb",
+      "sha256": "e00c35ec58fcd567287343781bc2cf2c921b429d53b188637c749d53924e5fda",
+      "file_size_bytes": 846700,
+      "polygon_count": 64826,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Sun_Visor_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -30679.0,
+            -23162.0,
+            -32767.0
+          ],
+          "max": [
+            30679.0,
+            23162.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "64826 triangles, 36880 vertices, 3 meshes, 11 nodes",
+        "texture_quality": "15 textures, 15 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-VINISH-RACING-BUCKET-SEAT",
+      "name": "Racing Bucket Seat (harness slots, rails)",
+      "category": "Interior_Components",
+      "subcategory": "seats",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Racing_Bucket_Seat_Harness_Slots_Rails_Vinish/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Racing_Bucket_Seat_Harness_Slots_Rails_Vinish/racing-bucket-seat.glb",
+      "asset_url": "https://vinish-models.pages.dev/car-parts/racing-bucket-seat.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "vinish-car-parts",
+      "creator": "vinish.dev",
+      "original_filename": "racing-bucket-seat.glb",
+      "sha256": "cd334b17077b84e6129052eaeeff1cebaa777630c5d87f9b97886e148bf9cc25",
+      "file_size_bytes": 139488,
+      "polygon_count": 2276,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Racing_Bucket_Seat_Harness_Slots_Rails_Vinish/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "C",
+        "geometry_source": "vinish.dev; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres, +Y up, parts rest on y = 0 (per the source page); dimensions below are the source-stated width x depth x height",
+        "known_dimensions": {
+          "width_depth_height_m": {
+            "width": 0.58,
+            "depth": 0.76,
+            "height": 0.88
+          }
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.29100000858306885,
+            0.0,
+            -0.4107438623905182
+          ],
+          "max": [
+            0.29100000858306885,
+            0.8755335807800293,
+            0.3479999899864197
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "source_documented",
+        "geometry_quality": "2276 triangles, 2388 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "4 textures, 4 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    }
+  ]
+}

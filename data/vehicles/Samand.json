@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "vehicle_id": "Samand",
+  "manufacturer_id": "iran_khodro",
+  "manufacturer_name": "Iran Khodro",
+  "model": "Samand",
+  "model_year": null,
+  "market": "iran",
+  "origin_country": "Iran",
+  "generations": [],
+  "generation_note": "No generation record is verified for this model in Phase 4; the vehicle folder uses Year_Unspecified / model year only.",
+  "engines": [],
+  "transmissions": [],
+  "compatible_components": {
+    "state": "C",
+    "rule": "Generic/unknown compatibility: components are matched by category only (data/categories/index.json). No OEM fitment data exists for this vehicle in the repository.",
+    "index": "data/compatibility/vehicles/Samand.json",
+    "oem_verified_asset_ids": []
+  },
+  "generic_proxy_asset_ids": [
+    "G3D-MINT-GEN-SEDAN-AI-001"
+  ],
+  "applicable_generic_component_asset_ids": [
+    "G3D-MINT-COMP-ENG-CRANKSHAFT-001",
+    "G3D-MINT-COMP-ENG-V8BLOCK-001",
+    "G3D-MINT-COMP-ENG-PISTON-001",
+    "G3D-MINT-COMP-TRANS-GEARBOX-001",
+    "G3D-MINT-COMP-BRAKE-DISC-001",
+    "G3D-MINT-COMP-SUSP-ASSY-001",
+    "G3D-MINT-COMP-WHEEL-ALLOY-001",
+    "G3D-MINT-COMP-CHASSIS-EV-001"
+  ],
+  "components_missing": [
+    "Exterior",
+    "Interior",
+    "Engine",
+    "Transmission",
+    "Chassis",
+    "Suspension",
+    "Braking_System",
+    "Steering_System",
+    "Electrical_System",
+    "Fuel_System",
+    "Cooling_System",
+    "Exhaust_System",
+    "HVAC_System",
+    "Wheels_And_Tires",
+    "Fasteners_And_Small_Parts"
+  ],
+  "brand_verified_asset_ids": [],
+  "source_record": "06_METADATA/Models/Samand.json",
+  "status": "generic_proxy_only",
+  "notes": "No brand-verified, redistribution-permitted model of the IKCO Samand was found in the sources searched. The generic sedan is a visual placeholder only (accuracy class D). No year or generation was requested; the folder is Year_Unspecified until verified."
+}

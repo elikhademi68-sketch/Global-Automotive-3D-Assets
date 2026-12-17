@@ -1,0 +1,2192 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
+  "category": "Suspension_Components",
+  "title": "Suspension",
+  "asset_count": 44,
+  "subcategories": [
+    {
+      "id": "control_arms",
+      "title": "Control arms",
+      "asset_count": 8,
+      "asset_ids": [
+        "G3D-SIMREADY-SUSPENSION-CONTROL-ARM-LINK-LEFT-A01",
+        "G3D-SIMREADY-SUSPENSION-CONTROL-ARM-LINK-RIGHT-A01",
+        "G3D-SIMREADY-SUSPENSION-CONTROL-ARM-LOWER-LEFT-A01",
+        "G3D-SIMREADY-SUSPENSION-CONTROL-ARM-LOWER-RIGHT-A01",
+        "G3D-SIMREADY-SUSPENSION-CONTROL-ARM-REARWARD-LEFT-A01",
+        "G3D-SIMREADY-SUSPENSION-CONTROL-ARM-REARWARD-RIGHT-A01",
+        "G3D-SIMREADY-SUSPENSION-CONTROL-ARM-UPPER-LEFT-A01",
+        "G3D-SIMREADY-SUSPENSION-CONTROL-ARM-UPPER-RIGHT-A01"
+      ]
+    },
+    {
+      "id": "ball_joints",
+      "title": "Ball joints",
+      "asset_count": 0,
+      "asset_ids": []
+    },
+    {
+      "id": "shock_absorbers",
+      "title": "Shock absorbers and coilovers",
+      "asset_count": 18,
+      "asset_ids": [
+        "G3D-KAYQUER-CARPARTS-SHOCK-ABSORBERS-N1",
+        "G3D-KAYQUER-CARPARTS-SHOCK-ABSORBERS-N2",
+        "G3D-KAYQUER-CARPARTS-SHOCK-ABSORBERS-N3",
+        "G3D-KAYQUER-CARPARTS-SHOCK-ABSORBERS-N4",
+        "G3D-KAYQUER-CARPARTS-SHOCK-ABSORBERS-N5",
+        "G3D-KAYQUER-CARPARTS-SHOCK-ABSORBERS-SPECIAL",
+        "G3D-KAYQUER-CARPARTS-SHOCK-ABSORBERS-STOCK",
+        "G3D-MINT-COMP-COILOVER-SHOCK-ABSORBER",
+        "G3D-SIMREADY-SUSPENSION-COILOVER-FRONT-REMOTERESERVOIR-B01",
+        "G3D-SIMREADY-SUSPENSION-COILOVER-REAR-B01",
+        "G3D-SIMREADY-SUSPENSION-SHOCK-ABSORBER-A01",
+        "G3D-SIMREADY-SUSPENSION-SHOCK-ABSORBER-B01",
+        "G3D-SIMREADY-SUSPENSION-SHOCK-ABSORBER-C01",
+        "G3D-SIMREADY-SUSPENSION-SHOCK-ABSORBER-D01",
+        "G3D-SIMREADY-SUSPENSION-STRUT-ASSEMBLY-A01",
+        "G3D-SIMREADY-SUSPENSION-STRUT-ASSEMBLY-B01",
+        "G3D-SIMREADY-SUSPENSION-STRUT-ASSEMBLY-B02",
+        "G3D-VINISH-COILOVER-SHOCK"
+      ]
+    },
+    {
+      "id": "springs",
+      "title": "Springs",
+      "asset_count": 6,
+      "asset_ids": [
+        "G3D-KAYQUER-CARPARTS-SPRINGS-N1",
+        "G3D-KAYQUER-CARPARTS-SPRINGS-N2",
+        "G3D-KAYQUER-CARPARTS-SPRINGS-N3",
+        "G3D-KAYQUER-CARPARTS-SPRINGS-N4",
+        "G3D-KAYQUER-CARPARTS-SPRINGS-N5",
+        "G3D-KAYQUER-CARPARTS-SPRINGS-STOCK"
+      ]
+    },
+    {
+      "id": "stabilizer_bars",
+      "title": "Stabilizer bars",
+      "asset_count": 7,
+      "asset_ids": [
+        "G3D-KAYQUER-CARPARTS-ANTI-ROLL-BARS-N1",
+        "G3D-KAYQUER-CARPARTS-ANTI-ROLL-BARS-N2",
+        "G3D-KAYQUER-CARPARTS-ANTI-ROLL-BARS-N3",
+        "G3D-KAYQUER-CARPARTS-ANTI-ROLL-BARS-N4",
+        "G3D-KAYQUER-CARPARTS-ANTI-ROLL-BARS-N5",
+        "G3D-KAYQUER-CARPARTS-ANTI-ROLL-BARS-STOCK",
+        "G3D-SIMREADY-SUSPENSION-STABILIZERLINK-FRONT-A01"
+      ]
+    },
+    {
+      "id": "wheel_hubs",
+      "title": "Wheel hubs and bearings",
+      "asset_count": 2,
+      "asset_ids": [
+        "G3D-SIMREADY-SUSPENSION-TOPMOUNT-CAMPERPLATE-A01",
+        "G3D-SIMREADY-SUSPENSION-WHEELHUBABS-ASSEMBLY-A01"
+      ]
+    },
+    {
+      "id": "suspension_misc",
+      "title": "Other suspension parts",
+      "asset_count": 1,
+      "asset_ids": [
+        "G3D-MINT-COMP-SUSP-ASSY-001"
+      ]
+    },
+    {
+      "id": "unclassified",
+      "title": "Unclassified (name matched no subcategory keyword)",
+      "asset_count": 2,
+      "asset_ids": [
+        "G3D-SIMREADY-SUSPENSION-CONTROLARM-UPPER-A01",
+        "G3D-SIMREADY-SUSPENSION-ENDLINK-ADJUSTABLE-A01"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-ANTI-ROLL-BARS-N1",
+      "name": "Anti-roll bars - level 1 (street)",
+      "category": "Suspension_Components",
+      "subcategory": "stabilizer_bars",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Anti_Roll_Bars_Level_1_Street_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Anti_Roll_Bars_Level_1_Street_Kayquer/anti_roll_bars_n1.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/anti_roll_bars/anti_roll_bars_n1.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "anti_roll_bars_n1.glb",
+      "sha256": "ba3cd8633fbaa087040806dc2d56062c1d1eb452885774693ebd1af1918b54b3",
+      "file_size_bytes": 24736,
+      "polygon_count": 284,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Anti_Roll_Bars_Level_1_Street_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.3243108093738556,
+            0.0,
+            -0.12930512428283691
+          ],
+          "max": [
+            0.3243108093738556,
+            0.19850000739097595,
+            0.12930512428283691
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "284 triangles, 376 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-ANTI-ROLL-BARS-N2",
+      "name": "Anti-roll bars - level 2 (sport)",
+      "category": "Suspension_Components",
+      "subcategory": "stabilizer_bars",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Anti_Roll_Bars_Level_2_Sport_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Anti_Roll_Bars_Level_2_Sport_Kayquer/anti_roll_bars_n2.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/anti_roll_bars/anti_roll_bars_n2.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "anti_roll_bars_n2.glb",
+      "sha256": "6eeb06baa8e7bd6160adf526873f11e61ccd405dc75e4dbec1cb2f609b84a85b",
+      "file_size_bytes": 36792,
+      "polygon_count": 452,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Anti_Roll_Bars_Level_2_Sport_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.3243108093738556,
+            0.0,
+            -0.13500000536441803
+          ],
+          "max": [
+            0.3243108093738556,
+            0.19850000739097595,
+            0.13500000536441803
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "452 triangles, 652 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-ANTI-ROLL-BARS-N3",
+      "name": "Anti-roll bars - level 3 (competition)",
+      "category": "Suspension_Components",
+      "subcategory": "stabilizer_bars",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Anti_Roll_Bars_Level_3_Competition_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Anti_Roll_Bars_Level_3_Competition_Kayquer/anti_roll_bars_n3.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/anti_roll_bars/anti_roll_bars_n3.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "anti_roll_bars_n3.glb",
+      "sha256": "37db349b0bf0d66c30a84345fe96b922a20525980469871ef53879d2cb976628",
+      "file_size_bytes": 37928,
+      "polygon_count": 452,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Anti_Roll_Bars_Level_3_Competition_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.32600000500679016,
+            0.0,
+            -0.13500000536441803
+          ],
+          "max": [
+            0.32600000500679016,
+            0.19850000739097595,
+            0.13500000536441803
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "452 triangles, 652 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-ANTI-ROLL-BARS-N4",
+      "name": "Anti-roll bars - level 4 (rally)",
+      "category": "Suspension_Components",
+      "subcategory": "stabilizer_bars",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Anti_Roll_Bars_Level_4_Rally_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Anti_Roll_Bars_Level_4_Rally_Kayquer/anti_roll_bars_n4.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/anti_roll_bars/anti_roll_bars_n4.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "anti_roll_bars_n4.glb",
+      "sha256": "33282ddb6d42cdf99451fd7db676cb148c86d758708e3582040925287e2d3b76",
+      "file_size_bytes": 34136,
+      "polygon_count": 452,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Anti_Roll_Bars_Level_4_Rally_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.32600000500679016,
+            0.0,
+            -0.13500000536441803
+          ],
+          "max": [
+            0.32600000500679016,
+            0.19850000739097595,
+            0.13500000536441803
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "452 triangles, 652 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-ANTI-ROLL-BARS-N5",
+      "name": "Anti-roll bars - level 5 (full build)",
+      "category": "Suspension_Components",
+      "subcategory": "stabilizer_bars",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Anti_Roll_Bars_Level_5_Full_Build_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Anti_Roll_Bars_Level_5_Full_Build_Kayquer/anti_roll_bars_n5.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/anti_roll_bars/anti_roll_bars_n5.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "anti_roll_bars_n5.glb",
+      "sha256": "acc92a68437646b4a54ecd3dff330149ab0b502ca22df59242e6bbe382b5086c",
+      "file_size_bytes": 37876,
+      "polygon_count": 516,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Anti_Roll_Bars_Level_5_Full_Build_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.3400000035762787,
+            0.0,
+            -0.13500000536441803
+          ],
+          "max": [
+            0.3400000035762787,
+            0.20100000500679016,
+            0.13500000536441803
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "516 triangles, 736 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-ANTI-ROLL-BARS-STOCK",
+      "name": "Anti-roll bars - stock",
+      "category": "Suspension_Components",
+      "subcategory": "stabilizer_bars",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Anti_Roll_Bars_Stock_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Anti_Roll_Bars_Stock_Kayquer/anti_roll_bars_stock.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/anti_roll_bars/anti_roll_bars_stock.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "anti_roll_bars_stock.glb",
+      "sha256": "86ce48886051f268604d1a5e7332d4e5ac6b955cebdcedc0b73e33e07382cf7e",
+      "file_size_bytes": 24748,
+      "polygon_count": 284,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Anti_Roll_Bars_Stock_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.3243108093738556,
+            0.0,
+            -0.12930512428283691
+          ],
+          "max": [
+            0.3243108093738556,
+            0.19850000739097595,
+            0.12930512428283691
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "284 triangles, 376 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SHOCK-ABSORBERS-N1",
+      "name": "Shock absorbers - level 1 (street)",
+      "category": "Suspension_Components",
+      "subcategory": "shock_absorbers",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Level_1_Street_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Level_1_Street_Kayquer/shock_absorbers_n1.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/shock_absorbers/shock_absorbers_n1.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "shock_absorbers_n1.glb",
+      "sha256": "b8e7ce8f89fc98a03e787be44a0b07f56a864e74b08689a24e3bdbe23c002004",
+      "file_size_bytes": 22444,
+      "polygon_count": 220,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Level_1_Street_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.029482752084732056,
+            0.0,
+            -0.03099999949336052
+          ],
+          "max": [
+            0.029482752084732056,
+            0.5306507349014282,
+            0.03099999949336052
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "220 triangles, 300 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SHOCK-ABSORBERS-N2",
+      "name": "Shock absorbers - level 2 (sport)",
+      "category": "Suspension_Components",
+      "subcategory": "shock_absorbers",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Level_2_Sport_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Level_2_Sport_Kayquer/shock_absorbers_n2.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/shock_absorbers/shock_absorbers_n2.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "shock_absorbers_n2.glb",
+      "sha256": "1c693ee04aa4d23ce9fbb4ab1ad2e16a0b6f63bd575a5991fa21dee38c495f85",
+      "file_size_bytes": 24320,
+      "polygon_count": 252,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Level_2_Sport_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.03233592212200165,
+            0.0,
+            -0.03999999910593033
+          ],
+          "max": [
+            0.03233592212200165,
+            0.5306507349014282,
+            0.03999999910593033
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "252 triangles, 342 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SHOCK-ABSORBERS-N3",
+      "name": "Shock absorbers - level 3 (competition)",
+      "category": "Suspension_Components",
+      "subcategory": "shock_absorbers",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Level_3_Competition_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Level_3_Competition_Kayquer/shock_absorbers_n3.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/shock_absorbers/shock_absorbers_n3.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "shock_absorbers_n3.glb",
+      "sha256": "aacc2e868db41bc7cfc342443d47e98b8924b80d2d4d7e5f4ec957919ce87dcb",
+      "file_size_bytes": 25092,
+      "polygon_count": 284,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Level_3_Competition_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.03518909215927124,
+            0.0,
+            -0.0429999977350235
+          ],
+          "max": [
+            0.03518909215927124,
+            0.5306507349014282,
+            0.0429999977350235
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "284 triangles, 384 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SHOCK-ABSORBERS-N4",
+      "name": "Shock absorbers - level 4 (rally)",
+      "category": "Suspension_Components",
+      "subcategory": "shock_absorbers",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Level_4_Rally_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Level_4_Rally_Kayquer/shock_absorbers_n4.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/shock_absorbers/shock_absorbers_n4.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "shock_absorbers_n4.glb",
+      "sha256": "be296e95c1c66f5d848fce31a4d388cb672b77f7bb73413c5c2b1d8e1b4609c0",
+      "file_size_bytes": 28368,
+      "polygon_count": 336,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Level_4_Rally_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.05948275327682495,
+            0.0,
+            -0.04600000008940697
+          ],
+          "max": [
+            0.05948275327682495,
+            0.5306507349014282,
+            0.04600000008940697
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "336 triangles, 458 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SHOCK-ABSORBERS-N5",
+      "name": "Shock absorbers - level 5 (full build)",
+      "category": "Suspension_Components",
+      "subcategory": "shock_absorbers",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Level_5_Full_Build_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Level_5_Full_Build_Kayquer/shock_absorbers_n5.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/shock_absorbers/shock_absorbers_n5.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "shock_absorbers_n5.glb",
+      "sha256": "df2231725b263c86d641f22d0b70c3283d60d3c8c6053cf7e4a15d6e7f1460f3",
+      "file_size_bytes": 35236,
+      "polygon_count": 432,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Level_5_Full_Build_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.11138486117124557,
+            0.0,
+            -0.06346221268177032
+          ],
+          "max": [
+            0.11138486117124557,
+            0.5306507349014282,
+            0.06346221268177032
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "432 triangles, 588 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SHOCK-ABSORBERS-SPECIAL",
+      "name": "Shock absorbers - special prize part",
+      "category": "Suspension_Components",
+      "subcategory": "shock_absorbers",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Special_Prize_Part_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Special_Prize_Part_Kayquer/shock_absorbers_special.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/shock_absorbers/shock_absorbers_special.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "shock_absorbers_special.glb",
+      "sha256": "f3b371ddd3c1c3cfa5adb8a721d89fe9cf4c844dedd84c5f3b7137a8a18d16b1",
+      "file_size_bytes": 35248,
+      "polygon_count": 432,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Special_Prize_Part_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.11138486117124557,
+            0.0,
+            -0.06346221268177032
+          ],
+          "max": [
+            0.11138486117124557,
+            0.5306507349014282,
+            0.06346221268177032
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "432 triangles, 588 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SHOCK-ABSORBERS-STOCK",
+      "name": "Shock absorbers - stock",
+      "category": "Suspension_Components",
+      "subcategory": "shock_absorbers",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Stock_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Stock_Kayquer/shock_absorbers_stock.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/shock_absorbers/shock_absorbers_stock.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "shock_absorbers_stock.glb",
+      "sha256": "adc5d196cc43ad5b5a59b96f6ab4e4d456de8a336a1aa03dd9ddd390ffc6894a",
+      "file_size_bytes": 20212,
+      "polygon_count": 180,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorbers_Stock_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.02282535657286644,
+            0.0,
+            -0.024000000208616257
+          ],
+          "max": [
+            0.02282535657286644,
+            0.5306507349014282,
+            0.024000000208616257
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "180 triangles, 250 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SPRINGS-N1",
+      "name": "Springs - level 1 (street)",
+      "category": "Suspension_Components",
+      "subcategory": "springs",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Springs_Level_1_Street_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Springs_Level_1_Street_Kayquer/springs_n1.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/springs/springs_n1.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "springs_n1.glb",
+      "sha256": "820868bc521bba7d63f80920c39e564e97b67b47a84654657262893eca83089e",
+      "file_size_bytes": 37432,
+      "polygon_count": 566,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Springs_Level_1_Street_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.07446765899658203,
+            0.0,
+            -0.07500000298023224
+          ],
+          "max": [
+            0.07446765899658203,
+            0.23999999463558197,
+            0.07500000298023224
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "566 triangles, 746 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SPRINGS-N2",
+      "name": "Springs - level 2 (sport)",
+      "category": "Suspension_Components",
+      "subcategory": "springs",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Springs_Level_2_Sport_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Springs_Level_2_Sport_Kayquer/springs_n2.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/springs/springs_n2.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "springs_n2.glb",
+      "sha256": "b350f7d985c8c06428662953d086f2ba90736f99405e74bb530d5a9660eeeb83",
+      "file_size_bytes": 39672,
+      "polygon_count": 606,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Springs_Level_2_Sport_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.07549460232257843,
+            0.0,
+            -0.07570111006498337
+          ],
+          "max": [
+            0.07549460232257843,
+            0.23999999463558197,
+            0.07570111006498337
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "606 triangles, 796 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SPRINGS-N3",
+      "name": "Springs - level 3 (competition)",
+      "category": "Suspension_Components",
+      "subcategory": "springs",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Springs_Level_3_Competition_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Springs_Level_3_Competition_Kayquer/springs_n3.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/springs/springs_n3.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "springs_n3.glb",
+      "sha256": "614181e5a3b90f64e7f2377fde037a28bb934c2969365b8841acd96ba74e17ad",
+      "file_size_bytes": 42032,
+      "polygon_count": 646,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Springs_Level_3_Competition_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.07643397152423859,
+            0.0,
+            -0.07668781280517578
+          ],
+          "max": [
+            0.07643397152423859,
+            0.25999999046325684,
+            0.07668781280517578
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "646 triangles, 848 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SPRINGS-N4",
+      "name": "Springs - level 4 (rally)",
+      "category": "Suspension_Components",
+      "subcategory": "springs",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Springs_Level_4_Rally_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Springs_Level_4_Rally_Kayquer/springs_n4.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/springs/springs_n4.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "springs_n4.glb",
+      "sha256": "abaeed00214a955ca744e8aa1b512fb72f1dbddd12002a6da13adeafe09d3c45",
+      "file_size_bytes": 58792,
+      "polygon_count": 932,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Springs_Level_4_Rally_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.07624321430921555,
+            0.0,
+            -0.07680562138557434
+          ],
+          "max": [
+            0.07624321430921555,
+            0.35999998450279236,
+            0.07680562138557434
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "932 triangles, 1224 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SPRINGS-N5",
+      "name": "Springs - level 5 (full build)",
+      "category": "Suspension_Components",
+      "subcategory": "springs",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Springs_Level_5_Full_Build_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Springs_Level_5_Full_Build_Kayquer/springs_n5.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/springs/springs_n5.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "springs_n5.glb",
+      "sha256": "8c2ad4b635a5a145fc52894344b0be1b832d8873cb28a9b3bac8c03994795671",
+      "file_size_bytes": 63356,
+      "polygon_count": 1012,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Springs_Level_5_Full_Build_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.07615380734205246,
+            0.0,
+            -0.07668223977088928
+          ],
+          "max": [
+            0.07615380734205246,
+            0.3799999952316284,
+            0.07668223977088928
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "1012 triangles, 1326 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-KAYQUER-CARPARTS-SPRINGS-STOCK",
+      "name": "Springs - stock",
+      "category": "Suspension_Components",
+      "subcategory": "springs",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Springs_Stock_Kayquer/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Springs_Stock_Kayquer/springs_stock.glb",
+      "asset_url": "https://raw.githubusercontent.com/kayquer/car-parts-low-poly-3d-models/main/models/springs/springs_stock.glb",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kayquer-car-parts",
+      "creator": "Kayque Rotondo (kkyqr / kayquer)",
+      "original_filename": "springs_stock.glb",
+      "sha256": "69bc82219ec376eb124d50af7e8d2139e1538d8f430cdeef79e254f24ee1bc24",
+      "file_size_bytes": 37524,
+      "polygon_count": 566,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Springs_Stock_Kayquer/preview.png",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Kayque Rotondo (kkyqr / kayquer); glTF generator car-parts-low-poly-3d-models",
+        "dimensional_evidence": "metres, Y-up, centred on X/Z with the base at y = 0 (per the pack README); every upgrade level of a part shares the same framing",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -0.07343496382236481,
+            0.0,
+            -0.07500000298023224
+          ],
+          "max": [
+            0.07343496382236481,
+            0.25999999046325684,
+            0.07500000298023224
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "566 triangles, 748 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "1 textures, 1 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-MINT-COMP-COILOVER-SHOCK-ABSORBER",
+      "name": "Coilover Shock Absorber",
+      "category": "Suspension_Components",
+      "subcategory": "shock_absorbers",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Coilover_Shock_Absorber_MintAI/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Coilover_Shock_Absorber_MintAI/coilover-shock-absorber.glb",
+      "asset_url": "https://cdn.mint.gg/owned-artifacts/c0ffb1f680dbb7bb4594d3236d7d9755efebb7724d31c93fbbb9a87ac0a25ca7",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "mint-car-parts",
+      "creator": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models",
+      "original_filename": "coilover-shock-absorber.glb",
+      "sha256": "c244d170ceeee01bb9f2731e4d5762f900a850b3cb4f7bdb52ef52ce520036d4",
+      "file_size_bytes": 1825852,
+      "polygon_count": 19784,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Coilover_Shock_Absorber_MintAI/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models; glTF generator pygltflib@v1.16.5",
+        "dimensional_evidence": "metres as reported by the Mint catalog, but the catalog normalises models (longest axis about 1.9 m) - treat as visual scale only",
+        "known_dimensions": {
+          "x": 0.5803,
+          "y": 1.9112,
+          "z": 0.5767
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.29055774211883545,
+            -0.9522898197174072,
+            -0.2879761755466461
+          ],
+          "max": [
+            0.2897416353225708,
+            0.958951473236084,
+            0.2887069880962372
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "normalised",
+        "geometry_quality": "19784 triangles, 15942 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-MINT-COMP-SUSP-ASSY-001",
+      "name": "Car suspension assembly",
+      "category": "Suspension_Components",
+      "subcategory": "suspension_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Suspension_Assembly_AI/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Suspension_Assembly_AI/car-suspension-assembly.glb",
+      "asset_url": "https://cdn.mint.gg/owned-artifacts/fbc9ec3f386df4c74d3aaf533287f8e7a5cecb6c6a18d7eb95389a13d13e98cc",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "mint-originals",
+      "creator": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot maintained by mintdotgg/free-3d-models",
+      "original_filename": "car-suspension-assembly.glb",
+      "sha256": "a5d389022cf0bd12768f4af7d41f873f25e7bba69efbc68cfc86baf8d284d45e",
+      "file_size_bytes": 2239756,
+      "polygon_count": 18858,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Suspension_Assembly_AI/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "D",
+        "geometry_source": "Mint AI 3D Modeler (Mint originals catalog); catalog snapshot maintained by mintdotgg/free-3d-models; glTF generator pygltflib@v1.16.5",
+        "dimensional_evidence": "Bounding-box extents from Mint vehicles.csv; catalog-normalized scale, NOT real suspension geometry.",
+        "known_dimensions": {
+          "x": 1.666,
+          "y": 1.7707,
+          "z": 1.8901
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.8322014212608337,
+            -0.8828434944152832,
+            -0.9464530944824219
+          ],
+          "max": [
+            0.833829939365387,
+            0.8878861665725708,
+            0.9436331987380981
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "meters (source-reported bounding box, normalized scale)",
+        "scale_confidence": "normalised",
+        "geometry_quality": "18858 triangles, 18765 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-COILOVER-FRONT-REMOTERESERVOIR-B01",
+      "name": "Coilover Front RemoteReservoir (variant b01)",
+      "category": "Suspension_Components",
+      "subcategory": "shock_absorbers",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Coilover_Front_RemoteReservoir_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Coilover_Front_RemoteReservoir_Variant_B01_SimReady/suspension_coilover_front_remotereservoir_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_coilover_front_remoteReservoir_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_coilover_front_remoteReservoir_b01.glb",
+      "sha256": "038f4a7643e911dd2216be5a8b72867616d7c1c03a0d186d3e5456bfb7c32302",
+      "file_size_bytes": 8247040,
+      "polygon_count": 1848334,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Coilover_Front_RemoteReservoir_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -7044.0,
+            -32767.0,
+            -8489.0
+          ],
+          "max": [
+            7044.0,
+            32767.0,
+            8489.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "1848334 triangles, 960301 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-COILOVER-REAR-B01",
+      "name": "Coilover Rear (variant b01)",
+      "category": "Suspension_Components",
+      "subcategory": "shock_absorbers",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Coilover_Rear_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Coilover_Rear_Variant_B01_SimReady/suspension_coilover_rear_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_coilover_rear_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_coilover_rear_b01.glb",
+      "sha256": "b59a1bf518abe60a1121430eedc0b3f5585c592fbe25ee27698529146c841bd0",
+      "file_size_bytes": 8245716,
+      "polygon_count": 1848334,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Coilover_Rear_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -7040.0,
+            -32767.0,
+            -8473.0
+          ],
+          "max": [
+            7040.0,
+            32767.0,
+            8473.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "1848334 triangles, 960630 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-CONTROL-ARM-LINK-LEFT-A01",
+      "name": "Control Arm Link Left (variant a01)",
+      "category": "Suspension_Components",
+      "subcategory": "control_arms",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Link_Left_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Link_Left_Variant_A01_SimReady/suspension_control_arm_link_left_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_control_arm_link_left_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_control_arm_link_left_a01.glb",
+      "sha256": "8b153e9dc7374cdc3c514c2c348fdb4700566abe1288e3d59ea6e3d5104da238",
+      "file_size_bytes": 413844,
+      "polygon_count": 49818,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Link_Left_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -6812.0,
+            -12153.0
+          ],
+          "max": [
+            32767.0,
+            6812.0,
+            12153.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "49818 triangles, 29296 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "9 textures, 9 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-CONTROL-ARM-LINK-RIGHT-A01",
+      "name": "Control Arm Link Right (variant a01)",
+      "category": "Suspension_Components",
+      "subcategory": "control_arms",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Link_Right_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Link_Right_Variant_A01_SimReady/suspension_control_arm_link_right_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_control_arm_link_right_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_control_arm_link_right_a01.glb",
+      "sha256": "eeaeb81d11968087d6dfc03a901f6b540976782573d6169932834c292ec63401",
+      "file_size_bytes": 414508,
+      "polygon_count": 49882,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Link_Right_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -6812.0,
+            -12153.0
+          ],
+          "max": [
+            32767.0,
+            6812.0,
+            12153.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "49882 triangles, 29333 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "9 textures, 9 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-CONTROL-ARM-LOWER-LEFT-A01",
+      "name": "Control Arm Lower Left (variant a01)",
+      "category": "Suspension_Components",
+      "subcategory": "control_arms",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Lower_Left_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Lower_Left_Variant_A01_SimReady/suspension_control_arm_lower_left_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_control_arm_lower_left_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_control_arm_lower_left_a01.glb",
+      "sha256": "a9b325e12e905e8aec241762b516b921f79b585c32857022bd9240a2e078ffc0",
+      "file_size_bytes": 326664,
+      "polygon_count": 42036,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Lower_Left_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -4512.0,
+            -6976.0
+          ],
+          "max": [
+            32767.0,
+            4512.0,
+            6976.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "42036 triangles, 24095 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-CONTROL-ARM-LOWER-RIGHT-A01",
+      "name": "Control Arm Lower Right (variant a01)",
+      "category": "Suspension_Components",
+      "subcategory": "control_arms",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Lower_Right_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Lower_Right_Variant_A01_SimReady/suspension_control_arm_lower_right_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_control_arm_lower_right_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_control_arm_lower_right_a01.glb",
+      "sha256": "10777dccc797a5e0bdb5da44aa033940d3e4b17b04a00e72201c18b5e77e21ef",
+      "file_size_bytes": 327420,
+      "polygon_count": 42120,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Lower_Right_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -4512.0,
+            -6976.0
+          ],
+          "max": [
+            32767.0,
+            4512.0,
+            6976.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "42120 triangles, 24144 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-CONTROL-ARM-REARWARD-LEFT-A01",
+      "name": "Control Arm Rearward Left (variant a01)",
+      "category": "Suspension_Components",
+      "subcategory": "control_arms",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Rearward_Left_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Rearward_Left_Variant_A01_SimReady/suspension_control_arm_rearward_left_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_control_arm_rearward_left_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_control_arm_rearward_left_a01.glb",
+      "sha256": "3b1eb2a2abd0b83e335c8c5f59b5f4555834d5b1c8d1d35c20e150432d43681a",
+      "file_size_bytes": 210924,
+      "polygon_count": 21066,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Rearward_Left_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -5028.0,
+            -7036.0
+          ],
+          "max": [
+            32767.0,
+            5028.0,
+            7036.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "21066 triangles, 12641 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-CONTROL-ARM-REARWARD-RIGHT-A01",
+      "name": "Control Arm Rearward Right (variant a01)",
+      "category": "Suspension_Components",
+      "subcategory": "control_arms",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Rearward_Right_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Rearward_Right_Variant_A01_SimReady/suspension_control_arm_rearward_right_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_control_arm_rearward_right_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_control_arm_rearward_right_a01.glb",
+      "sha256": "1de579c68ebfdd078cd771bf59728a40e42315d61cf98cda3abb530aff93c554",
+      "file_size_bytes": 211100,
+      "polygon_count": 21066,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Rearward_Right_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -5028.0,
+            -7036.0
+          ],
+          "max": [
+            32767.0,
+            5028.0,
+            7036.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "21066 triangles, 12641 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-CONTROL-ARM-UPPER-LEFT-A01",
+      "name": "Control Arm Upper Left (variant a01)",
+      "category": "Suspension_Components",
+      "subcategory": "control_arms",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Upper_Left_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Upper_Left_Variant_A01_SimReady/suspension_control_arm_upper_left_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_control_arm_upper_left_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_control_arm_upper_left_a01.glb",
+      "sha256": "c18002f7504fe4893a6a457f9f7c632fdcc43a57928bc16cc01ef9b51af19dfe",
+      "file_size_bytes": 219452,
+      "polygon_count": 22702,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Upper_Left_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -6660.0,
+            -4668.0,
+            -32767.0
+          ],
+          "max": [
+            6660.0,
+            4668.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "22702 triangles, 13462 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-CONTROL-ARM-UPPER-RIGHT-A01",
+      "name": "Control Arm Upper Right (variant a01)",
+      "category": "Suspension_Components",
+      "subcategory": "control_arms",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Upper_Right_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Upper_Right_Variant_A01_SimReady/suspension_control_arm_upper_right_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_control_arm_upper_right_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_control_arm_upper_right_a01.glb",
+      "sha256": "c22eb8404675146fd2423192c401807b7a95ad115b0dc828ab1cf4ea072f6fc2",
+      "file_size_bytes": 218696,
+      "polygon_count": 22702,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Control_Arm_Upper_Right_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -4668.0,
+            -6660.0
+          ],
+          "max": [
+            32767.0,
+            4668.0,
+            6660.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "22702 triangles, 13462 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-CONTROLARM-UPPER-A01",
+      "name": "ControlArm Upper (variant a01)",
+      "category": "Suspension_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/ControlArm_Upper_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/ControlArm_Upper_Variant_A01_SimReady/suspension_controlarm_upper_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_controlArm_upper_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_controlArm_upper_a01.glb",
+      "sha256": "7144b2bd2a20acf4a69991be87477f2d8c0bea50532d806dd556d516fe5f6ae5",
+      "file_size_bytes": 727164,
+      "polygon_count": 99138,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/ControlArm_Upper_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -25191.0,
+            -13169.0,
+            -32767.0
+          ],
+          "max": [
+            25191.0,
+            13169.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "99138 triangles, 59739 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "14 textures, 14 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-ENDLINK-ADJUSTABLE-A01",
+      "name": "EndLink Adjustable (variant a01)",
+      "category": "Suspension_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/EndLink_Adjustable_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/EndLink_Adjustable_Variant_A01_SimReady/suspension_endlink_adjustable_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_endLink_adjustable_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_endLink_adjustable_a01.glb",
+      "sha256": "c8bb3a1e8cd6364eccac40c45351c49ce484a8fd3811710f03a2266664838351",
+      "file_size_bytes": 1066780,
+      "polygon_count": 192172,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/EndLink_Adjustable_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -5872.0,
+            -3340.0,
+            -32767.0
+          ],
+          "max": [
+            5872.0,
+            3340.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "192172 triangles, 100846 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-SHOCK-ABSORBER-A01",
+      "name": "Shock Absorber (variant a01)",
+      "category": "Suspension_Components",
+      "subcategory": "shock_absorbers",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorber_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorber_Variant_A01_SimReady/suspension_shock_absorber_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_shock_absorber_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_shock_absorber_a01.glb",
+      "sha256": "5c071bf9578a435116356580f6c6644fc0d6aed3acc4138d6f98bd6835231313",
+      "file_size_bytes": 920856,
+      "polygon_count": 156452,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorber_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -6576.0,
+            -6576.0
+          ],
+          "max": [
+            32767.0,
+            6576.0,
+            6576.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "156452 triangles, 87325 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "12 textures, 12 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-SHOCK-ABSORBER-B01",
+      "name": "Shock Absorber (variant b01)",
+      "category": "Suspension_Components",
+      "subcategory": "shock_absorbers",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorber_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorber_Variant_B01_SimReady/suspension_shock_absorber_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_shock_absorber_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_shock_absorber_b01.glb",
+      "sha256": "9ea8436e21d69d660f4f526188948d268524f184cc8f1af0b2c5e5ce4fac3cae",
+      "file_size_bytes": 1249672,
+      "polygon_count": 172320,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorber_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -5764.0,
+            -5768.0
+          ],
+          "max": [
+            32767.0,
+            5764.0,
+            5768.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "172320 triangles, 95013 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "8 textures, 8 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-SHOCK-ABSORBER-C01",
+      "name": "Shock Absorber (variant c01)",
+      "category": "Suspension_Components",
+      "subcategory": "shock_absorbers",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorber_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorber_Variant_C01_SimReady/suspension_shock_absorber_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_shock_absorber_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_shock_absorber_c01.glb",
+      "sha256": "b81b5d217f558ddcf7f320911b710f259d0e93660f2534ba2973ec92d8b4dca3",
+      "file_size_bytes": 780588,
+      "polygon_count": 111175,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorber_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -10269.0,
+            -10269.0
+          ],
+          "max": [
+            32767.0,
+            10269.0,
+            10269.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "111175 triangles, 61644 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-SHOCK-ABSORBER-D01",
+      "name": "Shock Absorber (variant d01)",
+      "category": "Suspension_Components",
+      "subcategory": "shock_absorbers",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorber_Variant_D01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorber_Variant_D01_SimReady/suspension_shock_absorber_d01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_shock_absorber_d01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_shock_absorber_d01.glb",
+      "sha256": "e661d565d26cc5b0e64a3584cf031e0b379cdb00e3bdb342da9feb0768114e69",
+      "file_size_bytes": 906296,
+      "polygon_count": 134764,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Shock_Absorber_Variant_D01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -6108.0,
+            -6712.0
+          ],
+          "max": [
+            32767.0,
+            6108.0,
+            6712.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "134764 triangles, 75865 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "9 textures, 9 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-STABILIZERLINK-FRONT-A01",
+      "name": "StabilizerLink Front (variant a01)",
+      "category": "Suspension_Components",
+      "subcategory": "stabilizer_bars",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/StabilizerLink_Front_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/StabilizerLink_Front_Variant_A01_SimReady/suspension_stabilizerlink_front_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_stabilizerLink_front_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_stabilizerLink_front_a01.glb",
+      "sha256": "a54847babad00a748ba7d74fbaa4bd04023f968a09b298b19a4399577347d280",
+      "file_size_bytes": 478360,
+      "polygon_count": 37376,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/StabilizerLink_Front_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -4376.0,
+            -32767.0,
+            -4380.0
+          ],
+          "max": [
+            4376.0,
+            32767.0,
+            4380.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "37376 triangles, 24380 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "7 textures, 7 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-STRUT-ASSEMBLY-A01",
+      "name": "Strut Assembly (variant a01)",
+      "category": "Suspension_Components",
+      "subcategory": "shock_absorbers",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Strut_Assembly_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Strut_Assembly_Variant_A01_SimReady/suspension_strut_assembly_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_strut_assembly_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_strut_assembly_a01.glb",
+      "sha256": "7c33ef426244971f6d5beda0341201a3433f4483f4b16a05c900917b91f45028",
+      "file_size_bytes": 1794672,
+      "polygon_count": 300356,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Strut_Assembly_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -8481.0,
+            -32767.0,
+            -9405.0
+          ],
+          "max": [
+            8481.0,
+            32767.0,
+            9405.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "300356 triangles, 161147 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "13 textures, 13 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-STRUT-ASSEMBLY-B01",
+      "name": "Strut Assembly (variant b01)",
+      "category": "Suspension_Components",
+      "subcategory": "shock_absorbers",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Strut_Assembly_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Strut_Assembly_Variant_B01_SimReady/suspension_strut_assembly_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_strut_assembly_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_strut_assembly_b01.glb",
+      "sha256": "707620b42babd325e83d548721408cb2119d27180b3e91069c443ee5ffe3ce89",
+      "file_size_bytes": 400432,
+      "polygon_count": 58412,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Strut_Assembly_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -8825.0,
+            -8825.0
+          ],
+          "max": [
+            32767.0,
+            8825.0,
+            8825.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "58412 triangles, 32509 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "9 textures, 9 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-STRUT-ASSEMBLY-B02",
+      "name": "Strut Assembly (variant b02)",
+      "category": "Suspension_Components",
+      "subcategory": "shock_absorbers",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Strut_Assembly_Variant_B02_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Strut_Assembly_Variant_B02_SimReady/suspension_strut_assembly_b02.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_strut_assembly_b02.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_strut_assembly_b02.glb",
+      "sha256": "f5e155ed90e71b66b6e9c73b930cafd99e1e7d64a2435d128bc9a32a230aff60",
+      "file_size_bytes": 459288,
+      "polygon_count": 67342,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Strut_Assembly_Variant_B02_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -7172.0,
+            -7172.0
+          ],
+          "max": [
+            32767.0,
+            7172.0,
+            7172.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "67342 triangles, 38552 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "9 textures, 9 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-TOPMOUNT-CAMPERPLATE-A01",
+      "name": "TopMount CamperPlate (variant a01)",
+      "category": "Suspension_Components",
+      "subcategory": "wheel_hubs",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/TopMount_CamperPlate_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/TopMount_CamperPlate_Variant_A01_SimReady/suspension_topmount_camperplate_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_topMount_camperPlate_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_topMount_camperPlate_a01.glb",
+      "sha256": "1043b85a43a780566956bf1913fa2aeaa6e0b0c23fe54e2f844c7127ae016d50",
+      "file_size_bytes": 2832988,
+      "polygon_count": 581938,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/TopMount_CamperPlate_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -4932.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            4932.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "581938 triangles, 305613 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SUSPENSION-WHEELHUBABS-ASSEMBLY-A01",
+      "name": "WheelHubABS Assembly (variant a01)",
+      "category": "Suspension_Components",
+      "subcategory": "wheel_hubs",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/WheelHubABS_Assembly_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/WheelHubABS_Assembly_Variant_A01_SimReady/suspension_wheelhubabs_assembly_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/suspension_wheelHubABS_assembly_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-car-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "suspension_wheelHubABS_assembly_a01.glb",
+      "sha256": "92ea12c43b4e3a59c7d401fb8d4aab99f8014230bf13436ac412a4d7f87dd69c",
+      "file_size_bytes": 3332228,
+      "polygon_count": 564351,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/WheelHubABS_Assembly_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -18318.0,
+            -30539.0
+          ],
+          "max": [
+            32767.0,
+            18318.0,
+            30539.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "564351 triangles, 309258 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "30 textures, 30 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-VINISH-COILOVER-SHOCK",
+      "name": "Coilover Shock (spring and damper)",
+      "category": "Suspension_Components",
+      "subcategory": "shock_absorbers",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Coilover_Shock_Spring_And_Damper_Vinish/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Coilover_Shock_Spring_And_Damper_Vinish/coilover-shock.glb",
+      "asset_url": "https://vinish-models.pages.dev/car-parts/coilover-shock.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "vinish-car-parts",
+      "creator": "vinish.dev",
+      "original_filename": "coilover-shock.glb",
+      "sha256": "a2bebb0da8c2e6d7e381f1e7db9e52ddf96d5f20140da48a66f5c25c68d36a55",
+      "file_size_bytes": 146344,
+      "polygon_count": 5646,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Coilover_Shock_Spring_And_Damper_Vinish/preview.webp",
+      "validation_status": "valid",
+      "compatibility_state": "C",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "C",
+        "geometry_source": "vinish.dev; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres, +Y up, parts rest on y = 0 (per the source page); dimensions below are the source-stated width x depth x height",
+        "known_dimensions": {
+          "width_depth_height_m": {
+            "width": 0.11,
+            "depth": 0.11,
+            "height": 0.49
+          }
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.054999999701976776,
+            -0.001999999862164259,
+            -0.054999999701976776
+          ],
+          "max": [
+            0.054999999701976776,
+            0.49000000953674316,
+            0.054999999701976776
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "source_documented",
+        "geometry_quality": "5646 triangles, 3555 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    }
+  ]
+}

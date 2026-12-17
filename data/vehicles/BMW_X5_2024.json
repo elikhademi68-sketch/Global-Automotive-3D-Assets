@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "vehicle_id": "BMW_X5_2024",
+  "manufacturer_id": "bmw",
+  "manufacturer_name": "BMW",
+  "model": "X5",
+  "model_year": 2024,
+  "market": "foreign",
+  "origin_country": "Germany",
+  "generations": [],
+  "generation_note": "No generation record is verified for this model in Phase 4; the vehicle folder uses Year_Unspecified / model year only.",
+  "engines": [],
+  "transmissions": [],
+  "compatible_components": {
+    "state": "C",
+    "rule": "Generic/unknown compatibility: components are matched by category only (data/categories/index.json). No OEM fitment data exists for this vehicle in the repository.",
+    "index": "data/compatibility/vehicles/BMW_X5_2024.json",
+    "oem_verified_asset_ids": []
+  },
+  "generic_proxy_asset_ids": [
+    "G3D-MINT-GEN-SUV-AI-001",
+    "G3D-MINT-GEN-SUV-LOWPOLY-001"
+  ],
+  "applicable_generic_component_asset_ids": [
+    "G3D-MINT-COMP-ENG-CRANKSHAFT-001",
+    "G3D-MINT-COMP-ENG-V8BLOCK-001",
+    "G3D-MINT-COMP-ENG-PISTON-001",
+    "G3D-MINT-COMP-TRANS-GEARBOX-001",
+    "G3D-MINT-COMP-BRAKE-DISC-001",
+    "G3D-MINT-COMP-SUSP-ASSY-001",
+    "G3D-MINT-COMP-WHEEL-ALLOY-001",
+    "G3D-MINT-COMP-CHASSIS-EV-001"
+  ],
+  "components_missing": [
+    "Exterior",
+    "Interior",
+    "Engine",
+    "Transmission",
+    "Chassis",
+    "Suspension",
+    "Braking_System",
+    "Steering_System",
+    "Electrical_System",
+    "Fuel_System",
+    "Cooling_System",
+    "Exhaust_System",
+    "HVAC_System",
+    "Wheels_And_Tires",
+    "Fasteners_And_Small_Parts"
+  ],
+  "brand_verified_asset_ids": [],
+  "source_record": "06_METADATA/Models/BMW_X5_2024.json",
+  "status": "generic_proxy_only",
+  "notes": "No brand-verified, redistribution-permitted model of the 2024 BMW X5 was found in the sources searched (KhronosGroup/glTF-Sample-Assets, the mintdotgg/free-3d-models CC0 catalog, public GitHub search). The two listed proxies are unbranded generic SUVs (accuracy class D) for layout and exploded-view prototyping only; they are not X5 geometry and carry no real dimensions. Generation not verified in this pass."
+}
