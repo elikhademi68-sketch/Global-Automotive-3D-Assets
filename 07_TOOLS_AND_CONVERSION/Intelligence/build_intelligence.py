@@ -869,8 +869,8 @@ def md_table(headers: list[str], rows: list[list[Any]]) -> list[str]:
 def write_reports(*, assets, components, all_records, vehicles, manufacturers, sub_counts,
                   category_index, compat_counts, sources_out, probe, vmeta) -> None:
     acq = load_json(ACQ_REPORT_PATH) or {}
-    runs = acq.get("runs") or []
-    latest_run = runs[-1] if runs else {}
+    runs = [r for r in (acq.get("runs") or []) if isinstance(r, dict)]
+    latest_run = max(runs, key=lambda r: str(r.get("run_id") or "")) if runs else {}
     latest_totals = latest_run.get("totals") or {}
 
     total = len(assets)
@@ -1178,6 +1178,7 @@ def write_reports(*, assets, components, all_records, vehicles, manufacturers, s
         "- `found_and_approved` - asset found, licence permits redistribution, stored",
         "- `found_but_unlicensed` - found but no redistribution permission (external link only)",
         "- `found_but_invalid` - found but failed validation",
+        "- `found_not_acquired` - a candidate file name exists in an inspected source but was not downloaded, licence-verified or validated",
         "- `not_found_in_checked_sources` - checked and no qualifying asset found",
         "- `not_searched` - source or layer not inspected yet",
         "",
@@ -1204,6 +1205,10 @@ def write_reports(*, assets, components, all_records, vehicles, manufacturers, s
         "",
         f"Prefixes in the SimReady `glb/` histogram that name a fastener: **{len(fastener_prefixes)}**"
         + (": " + ", ".join(fastener_prefixes) if fastener_prefixes else "."),
+        "",
+        "Those prefix entries read `prefix:count:bytes:example-id`. A prefix that names a fastener is a",
+        "candidate only: no file under it has been downloaded, licence-verified or validated, so no fastener",
+        "asset is stored and Fasteners_And_Small_Parts stays empty.",
         "",
         "## Component categories with no assets",
         "",

@@ -5,6 +5,7 @@
     "found_and_approved": "Asset found, licence permits redistribution, asset stored in the repository",
     "found_but_unlicensed": "Asset found but no redistribution permission (account required or licence missing/varying); stays an external search link",
     "found_but_invalid": "Asset found but failed validation",
+    "found_not_acquired": "A candidate file name exists in an inspected source; it has not been downloaded, licence-verified or validated, so it is not stored",
     "not_found_in_checked_sources": "The named sources were inspected and hold no qualifying asset",
     "not_searched": "The source or layer has not been inspected yet"
   },
@@ -86,21 +87,21 @@
     },
     {
       "id": "fasteners_bolts_nuts_washers",
-      "title": "Bolts, nuts, washers",
-      "status": "not_found_in_checked_sources",
+      "title": "Bolts, nuts, washers, screws",
+      "status": "found_not_acquired",
       "sources": {
-        "nvidia-simready-car-parts": "The fasteners keyword bucket matched 80 SimReady file names, but the samples are false positives (household appliances, windshield-washer parts). The prefix histogram of the glb/ tree holds no bolt/nut/screw/washer/fastener prefix; prefixes_all in source_probe.json shows every prefix so this can be re-checked. Files under prefixes outside the mapped automotive set remain unclassified (see prefixes_other_count).",
+        "nvidia-simready-car-parts": "The fasteners keyword bucket matched 80 SimReady file names, but the samples are false positives (household appliances, windshield-washer parts). The full 192-prefix histogram (prefixes_all) contains exactly one fastener-named prefix: screw, 1 file, 338,552 bytes. Its example file name is listed in MISSING_ASSETS_REPORT.md; it has not been downloaded, its licence recorded or its geometry validated. No bolt, nut or washer prefix exists.",
         "mint-car-parts": "Keyword bucket 'fasteners' has 0 models.",
         "github-brand-search": "No redistribution-permitted repository."
       },
-      "evidence": "source_probe.json huggingface_simready.keyword_hits.fasteners and prefixes_all; mint_catalog.keyword_buckets.fasteners.count = 0"
+      "evidence": "source_probe.json huggingface_simready.prefixes_all (prefix:count:bytes:example-id) and keyword_hits.fasteners; mint_catalog.keyword_buckets.fasteners.count = 0"
     },
     {
       "id": "fasteners_clips_brackets_connectors",
       "title": "Clips, brackets, connectors, mounting hardware",
       "status": "not_found_in_checked_sources",
       "sources": {
-        "nvidia-simready-car-parts": "No clip/bracket/connector/mount prefix in the glb/ prefix histogram (the timing-chain clip and engine-mount parts are engine components, not standalone fasteners).",
+        "nvidia-simready-car-parts": "No clip/bracket/connector/mount prefix in the 192-prefix glb/ histogram (the timing-chain clip and engine-mount parts are engine components, not standalone fasteners).",
         "mint-car-parts": "Keyword bucket 0; no fastener-type slug.",
         "github-brand-search": "No redistribution-permitted repository."
       },
