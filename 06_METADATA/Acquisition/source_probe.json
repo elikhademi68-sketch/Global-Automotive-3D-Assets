@@ -1,0 +1,1808 @@
+{
+  "generated_utc": "2026-12-17T17:44:43Z",
+  "note": "Inventory only: no model file was downloaded. Licences still need to be verified per asset before any acquisition.",
+  "huggingface_simready": {
+    "glb_file_count": 2595,
+    "glb_total_bytes": 3185471104,
+    "prefix_count": 192,
+    "prefixes_top": [
+      {
+        "prefix": "food",
+        "count": 531,
+        "bytes": 146104036,
+        "examples": [
+          "food_beverage_beerBottle_a01",
+          "food_beverage_beerBottle_b01",
+          "food_beverage_beerBottle_c01",
+          "food_beverage_beerBottle_e01"
+        ]
+      },
+      {
+        "prefix": "kitchenware",
+        "count": 179,
+        "bytes": 32508016,
+        "examples": [
+          "kitchenware_bowl_b01",
+          "kitchenware_bowl_c01",
+          "kitchenware_bowl_d01",
+          "kitchenware_bowl_e01"
+        ]
+      },
+      {
+        "prefix": "box",
+        "count": 154,
+        "bytes": 68337652,
+        "examples": [
+          "box_blue_a01",
+          "box_cardboard_a01",
+          "box_cardboard_a02",
+          "box_cardboard_a03"
+        ]
+      },
+      {
+        "prefix": "handtool",
+        "count": 97,
+        "bytes": 57351888,
+        "examples": [
+          "handTool_air_ratchet_a01",
+          "handTool_air_ratchet_b01",
+          "handTool_air_ratchet_c01",
+          "handTool_breakerBar_long_a01"
+        ]
+      },
+      {
+        "prefix": "consumable",
+        "count": 77,
+        "bytes": 83843124,
+        "examples": [
+          "consumable_absorbent_pad_stack_a01",
+          "consumable_absorbent_roll_b01",
+          "consumable_additive_dpf_cleaner_a01",
+          "consumable_additive_egr_cleaner_a01"
+        ]
+      },
+      {
+        "prefix": "paint",
+        "count": 68,
+        "bytes": 39802500,
+        "examples": [
+          "paint_container_bottle_blue_a01",
+          "paint_container_bottle_blue_a02",
+          "paint_container_bottle_blue_a03",
+          "paint_container_bottle_blue_a04"
+        ]
+      },
+      {
+        "prefix": "bodypart",
+        "count": 67,
+        "bytes": 118863332,
+        "examples": [
+          "bodyPart_boot_lid_a01",
+          "bodyPart_boot_lid_b01",
+          "bodyPart_boot_lid_c01",
+          "bodyPart_bumper_front_a01"
+        ]
+      },
+      {
+        "prefix": "pallet",
+        "count": 64,
+        "bytes": 94184392,
+        "examples": [
+          "pallet_a01",
+          "pallet_assembly_a02",
+          "pallet_assembly_a03",
+          "pallet_assembly_a05"
+        ]
+      },
+      {
+        "prefix": "equipment",
+        "count": 59,
+        "bytes": 318690700,
+        "examples": [
+          "equipment_3d_printer_a01",
+          "equipment_3d_printer_b01",
+          "equipment_airCompressor_a01",
+          "equipment_airCompressor_b01"
+        ]
+      },
+      {
+        "prefix": "servicetool",
+        "count": 57,
+        "bytes": 134697980,
+        "examples": [
+          "serviceTool_ac_recharge_recovery_machine_a01",
+          "serviceTool_ac_recharge_recovery_machine_b01",
+          "serviceTool_ac_recharge_recovery_machine_c01",
+          "serviceTool_brakeCaliper_pistonWindBackKit_a01"
+        ]
+      },
+      {
+        "prefix": "enginecomponent",
+        "count": 52,
+        "bytes": 57088544,
+        "examples": [
+          "engineComponent_belt_serpentine_a01",
+          "engineComponent_belt_tensioner_a01",
+          "engineComponent_camshaft_a01",
+          "engineComponent_camshaft_b01"
+        ]
+      },
+      {
+        "prefix": "container",
+        "count": 44,
+        "bytes": 20449044,
+        "examples": [
+          "container_black_c04",
+          "container_bottle_clay_a01",
+          "container_bottle_glass_a01",
+          "container_can_tin_open_a01"
+        ]
+      },
+      {
+        "prefix": "instrument",
+        "count": 38,
+        "bytes": 5433464,
+        "examples": [
+          "instrument_adams_pliers_b01",
+          "instrument_artery_forceps_b01",
+          "instrument_artery_forceps_curved_b01",
+          "instrument_bipolar_dissecting_scissors_a01"
+        ]
+      },
+      {
+        "prefix": "stationery",
+        "count": 36,
+        "bytes": 12809056,
+        "examples": [
+          "stationery_chalk_stick_a01",
+          "stationery_chalk_stick_a02",
+          "stationery_chalk_stick_a03",
+          "stationery_chalk_stick_a04"
+        ]
+      },
+      {
+        "prefix": "crate",
+        "count": 29,
+        "bytes": 19740412,
+        "examples": [
+          "crate_black_a02",
+          "crate_black_a08",
+          "crate_black_a14",
+          "crate_blue_a01"
+        ]
+      },
+      {
+        "prefix": "cleaning",
+        "count": 28,
+        "bytes": 11975380,
+        "examples": [
+          "cleaning_abrasivePowder_a01",
+          "cleaning_barSoap_a01",
+          "cleaning_barSoap_b01",
+          "cleaning_barSoap_c01"
+        ]
+      },
+      {
+        "prefix": "misc",
+        "count": 28,
+        "bytes": 10681592,
+        "examples": [
+          "misc_basket_plastic_a01",
+          "misc_boards_wooden_a01",
+          "misc_boards_wooden_a02",
+          "misc_bottle_corked_a01"
+        ]
+      },
+      {
+        "prefix": "sign",
+        "count": 25,
+        "bytes": 5256240,
+        "examples": [
+          "sign_floor_movable_a01",
+          "sign_hospital_board_a01",
+          "sign_hospital_board_b01",
+          "sign_hospital_board_b02"
+        ]
+      },
+      {
+        "prefix": "testingtool",
+        "count": 25,
+        "bytes": 83886196,
+        "examples": [
+          "testingTool_advanced_code_reader_a01",
+          "testingTool_advanced_code_reader_b01",
+          "testingTool_alignment_machine_a01",
+          "testingTool_battery_analyzer_a01"
+        ]
+      },
+      {
+        "prefix": "cabinet",
+        "count": 23,
+        "bytes": 40890576,
+        "examples": [
+          "cabinet_drum_flammable_a02",
+          "cabinet_file_a01",
+          "cabinet_file_a02",
+          "cabinet_file_a03"
+        ]
+      },
+      {
+        "prefix": "rack",
+        "count": 22,
+        "bytes": 193111464,
+        "examples": [
+          "rack_bulk_storage_a03",
+          "rack_composition_a04",
+          "rack_composition_a05",
+          "rack_composition_a06"
+        ]
+      },
+      {
+        "prefix": "suspension",
+        "count": 22,
+        "bytes": 33784688,
+        "examples": [
+          "suspension_coilover_front_remoteReservoir_b01",
+          "suspension_coilover_rear_b01",
+          "suspension_controlArm_upper_a01",
+          "suspension_control_arm_link_left_a01"
+        ]
+      },
+      {
+        "prefix": "vehiclesupport",
+        "count": 22,
+        "bytes": 77596972,
+        "examples": [
+          "vehicleSupport_axle_differential_stand_a01",
+          "vehicleSupport_axle_differential_stand_b01",
+          "vehicleSupport_axle_differential_stand_c01",
+          "vehicleSupport_axle_differential_stand_d01"
+        ]
+      },
+      {
+        "prefix": "powertool",
+        "count": 20,
+        "bytes": 37066924,
+        "examples": [
+          "powerTool_cutting_tool_a01",
+          "powerTool_cutting_tool_b01",
+          "powerTool_cutting_tool_c01",
+          "powerTool_cutting_tool_d01"
+        ]
+      },
+      {
+        "prefix": "storage",
+        "count": 20,
+        "bytes": 41443448,
+        "examples": [
+          "storage_basket_fruitHanger_a01",
+          "storage_basket_plastic_a01",
+          "storage_basket_plastic_mini_a01",
+          "storage_box_a01"
+        ]
+      },
+      {
+        "prefix": "dishware",
+        "count": 18,
+        "bytes": 2929144,
+        "examples": [
+          "dishware_bowl_a01",
+          "dishware_cup_paper_a01",
+          "dishware_cup_paper_stacked_a01",
+          "dishware_cup_tea_a01"
+        ]
+      },
+      {
+        "prefix": "lighting",
+        "count": 17,
+        "bytes": 19839940,
+        "examples": [
+          "lighting_candles_tea_a01",
+          "lighting_main_light_a01",
+          "lighting_main_mount_a01",
+          "lighting_overheadLed_hexGrid_a01"
+        ]
+      },
+      {
+        "prefix": "tape",
+        "count": 17,
+        "bytes": 2375572,
+        "examples": [
+          "tape_clear_a01",
+          "tape_clear_a02",
+          "tape_dispenser_a02",
+          "tape_dispenser_a03"
+        ]
+      },
+      {
+        "prefix": "interiorpart",
+        "count": 16,
+        "bytes": 35934764,
+        "examples": [
+          "interiorPart_armrest_assembly_a01",
+          "interiorPart_armrest_assembly_b01",
+          "interiorPart_armrest_assembly_c01",
+          "interiorPart_armrest_assembly_d01"
+        ]
+      },
+      {
+        "prefix": "decor",
+        "count": 15,
+        "bytes": 2520608,
+        "examples": [
+          "decor_candle_a01",
+          "decor_candle_b01",
+          "decor_candle_c01",
+          "decor_candle_d01"
+        ]
+      },
+      {
+        "prefix": "drivetrain",
+        "count": 15,
+        "bytes": 37677680,
+        "examples": [
+          "drivetrain_axle_shaft_a01",
+          "drivetrain_axle_shaft_b01",
+          "drivetrain_axle_shaft_d01",
+          "drivetrain_clutch_plate_a01"
+        ]
+      },
+      {
+        "prefix": "factory",
+        "count": 15,
+        "bytes": 2586524,
+        "examples": [
+          "factory_bolt_m04_loose",
+          "factory_bolt_m04_tight",
+          "factory_bolt_m20_tight",
+          "factory_bolt_m8_loose"
+        ]
+      },
+      {
+        "prefix": "structure",
+        "count": 15,
+        "bytes": 17802796,
+        "examples": [
+          "structure_beam_a01",
+          "structure_beam_center_a01",
+          "structure_beam_center_a02",
+          "structure_beam_center_a03"
+        ]
+      },
+      {
+        "prefix": "coolingsystem",
+        "count": 14,
+        "bytes": 38880808,
+        "examples": [
+          "coolingSystem_coolant_reservoir_tank_a01",
+          "coolingSystem_coolant_reservoir_tank_c01",
+          "coolingSystem_coolant_reservoir_tank_e01",
+          "coolingSystem_fan_shroud_a01"
+        ]
+      },
+      {
+        "prefix": "drum",
+        "count": 14,
+        "bytes": 6480844,
+        "examples": [
+          "drum_fiber_a02",
+          "drum_fiber_a04",
+          "drum_fiber_a05",
+          "drum_plastic_black_a05"
+        ]
+      },
+      {
+        "prefix": "fixture",
+        "count": 13,
+        "bytes": 14750620,
+        "examples": [
+          "fixture_cabinet_a01",
+          "fixture_cabinet_b01",
+          "fixture_cabinet_d01",
+          "fixture_counter_a01"
+        ]
+      },
+      {
+        "prefix": "fuelsystem",
+        "count": 13,
+        "bytes": 18179396,
+        "examples": [
+          "fuelSystem_carburetor_a01",
+          "fuelSystem_fuel_injector_a01",
+          "fuelSystem_fuel_injector_b01",
+          "fuelSystem_fuel_injector_c01"
+        ]
+      },
+      {
+        "prefix": "ladder",
+        "count": 13,
+        "bytes": 17316028,
+        "examples": [
+          "ladder_extention_fiberglass_a03",
+          "ladder_multiPurpose_aluminium_a03",
+          "ladder_multiPurpose_aluminium_a05",
+          "ladder_rolling_yellow_a02"
+        ]
+      },
+      {
+        "prefix": "ppe",
+        "count": 13,
+        "bytes": 13297232,
+        "examples": [
+          "ppe_eyeProtection_goggles_a01",
+          "ppe_eyeProtection_safetyGlasses_a01",
+          "ppe_faceProtection_faceShield_a01",
+          "ppe_gloves_chemical_a01"
+        ]
+      },
+      {
+        "prefix": "trolley",
+        "count": 13,
+        "bytes": 20946480,
+        "examples": [
+          "trolley_catering_a01",
+          "trolley_catering_b01",
+          "trolley_cleaning_a01",
+          "trolley_cleaning_b01"
+        ]
+      },
+      {
+        "prefix": "brakesystem",
+        "count": 12,
+        "bytes": 12291592,
+        "examples": [
+          "brakeSystem_brake_booster_a01",
+          "brakeSystem_brake_booster_b01",
+          "brakeSystem_brake_master_cylinder_a01",
+          "brakeSystem_brake_master_cylinder_b01"
+        ]
+      },
+      {
+        "prefix": "cart",
+        "count": 12,
+        "bytes": 31715244,
+        "examples": [
+          "cart_computer_a01",
+          "cart_equipment_diagnostic_a01",
+          "cart_luggage_platform_a01",
+          "cart_medical_utility_a01"
+        ]
+      },
+      {
+        "prefix": "computer",
+        "count": 12,
+        "bytes": 7157352,
+        "examples": [
+          "computer_desktop_tower_a01",
+          "computer_keyboard_a01",
+          "computer_monitor_office_a01",
+          "computer_mouse_office_b01"
+        ]
+      },
+      {
+        "prefix": "electricalsystem",
+        "count": 12,
+        "bytes": 29619448,
+        "examples": [
+          "electricalSystem_alternator_a01",
+          "electricalSystem_alternator_c01",
+          "electricalSystem_alternator_d01",
+          "electricalSystem_battery_a01"
+        ]
+      },
+      {
+        "prefix": "safety",
+        "count": 12,
+        "bytes": 18096948,
+        "examples": [
+          "safety_eyewashStation_combo_shower_a01",
+          "safety_eyewashStation_stand_selfContained_a01",
+          "safety_firstAidCabinet_wallMounted_a01",
+          "safety_firstAidKit_box_plastic_a01"
+        ]
+      },
+      {
+        "prefix": "steeringsystem",
+        "count": 12,
+        "bytes": 22264104,
+        "examples": [
+          "steeringSystem_power_steering_pump_a01",
+          "steeringSystem_power_steering_pump_b01",
+          "steeringSystem_power_steering_pump_c01",
+          "steeringSystem_power_steering_pump_d01"
+        ]
+      },
+      {
+        "prefix": "device",
+        "count": 11,
+        "bytes": 11741080,
+        "examples": [
+          "device_blood_pressure_monitor_a01",
+          "device_catheter_positioning_system_a01",
+          "device_endoscope_a01",
+          "device_endoscopy_system_b01"
+        ]
+      },
+      {
+        "prefix": "medicine",
+        "count": 11,
+        "bytes": 2091148,
+        "examples": [
+          "medicine_a03",
+          "medicine_b01",
+          "medicine_b02",
+          "medicine_b03"
+        ]
+      },
+      {
+        "prefix": "tool",
+        "count": 11,
+        "bytes": 16061116,
+        "examples": [
+          "tool_clamp_c01",
+          "tool_cutting_hobbyknife_a01",
+          "tool_hammer_a01",
+          "tool_hammer_a02"
+        ]
+      },
+      {
+        "prefix": "toy",
+        "count": 11,
+        "bytes": 820148,
+        "examples": [
+          "toy_marble_a01",
+          "toy_marble_a02",
+          "toy_marble_a03",
+          "toy_marble_a04"
+        ]
+      },
+      {
+        "prefix": "utensil",
+        "count": 11,
+        "bytes": 2645472,
+        "examples": [
+          "utensil_fork_wooden_b01",
+          "utensil_spatula_silicone_a01",
+          "utensil_spatula_silicone_b01",
+          "utensil_spatula_silicone_c01"
+        ]
+      },
+      {
+        "prefix": "blinds",
+        "count": 10,
+        "bytes": 26349680,
+        "examples": [
+          "blinds_window_2m_closed_a01",
+          "blinds_window_2m_closed_a02",
+          "blinds_window_2m_closed_a03",
+          "blinds_window_2m_open_a01"
+        ]
+      },
+      {
+        "prefix": "exhaustsystem",
+        "count": 10,
+        "bytes": 15578512,
+        "examples": [
+          "exhaustSystem_catalytic_converter_c01",
+          "exhaustSystem_catalytic_converter_d01",
+          "exhaustSystem_exhaust_assembly_a01",
+          "exhaustSystem_exhaust_assembly_b01"
+        ]
+      },
+      {
+        "prefix": "pail",
+        "count": 10,
+        "bytes": 1996212,
+        "examples": [
+          "pail_closedHead_blue_a01",
+          "pail_closedHead_natural_a01",
+          "pail_plastic_green_a02",
+          "pail_plastic_red_a02"
+        ]
+      },
+      {
+        "prefix": "screen",
+        "count": 10,
+        "bytes": 36040296,
+        "examples": [
+          "screen_hospital_a01",
+          "screen_hospital_b01",
+          "screen_hospital_b02",
+          "screen_hospital_b03"
+        ]
+      },
+      {
+        "prefix": "utensils",
+        "count": 10,
+        "bytes": 1601952,
+        "examples": [
+          "utensils_scissors_a01",
+          "utensils_scissors_b01",
+          "utensils_scissors_c01",
+          "utensils_scissors_e01"
+        ]
+      },
+      {
+        "prefix": "airsystem",
+        "count": 9,
+        "bytes": 11685648,
+        "examples": [
+          "airSystem_air_filter_a01",
+          "airSystem_air_filter_box_a01",
+          "airSystem_air_filter_box_c01",
+          "airSystem_air_filter_box_d01"
+        ]
+      },
+      {
+        "prefix": "chair",
+        "count": 9,
+        "bytes": 55398792,
+        "examples": [
+          "chair_hospital_a01",
+          "chair_hospital_b01",
+          "chair_hospital_b02",
+          "chair_hospital_b03"
+        ]
+      },
+      {
+        "prefix": "lamp",
+        "count": 9,
+        "bytes": 4510200,
+        "examples": [
+          "lamp_ceiling_1m_rectangle_a01",
+          "lamp_ceiling_1m_rectangle_a02",
+          "lamp_ceiling_50cm_square_a01",
+          "lamp_ceiling_50cm_square_a02"
+        ]
+      },
+      {
+        "prefix": "monitor",
+        "count": 9,
+        "bytes": 7267536,
+        "examples": [
+          "monitor_a01",
+          "monitor_a02",
+          "monitor_a03",
+          "monitor_b01"
+        ]
+      },
+      {
+        "prefix": "trashcan",
+        "count": 9,
+        "bytes": 4125300,
+        "examples": [
+          "trashCan_domed_blue_b01",
+          "trashCan_fireResistant_a03",
+          "trashCan_office_beige_a03",
+          "trashCan_office_black_a03"
+        ]
+      },
+      {
+        "prefix": "warehouse",
+        "count": 9,
+        "bytes": 40622392,
+        "examples": [
+          "warehouse_barrel_plastic_a01",
+          "warehouse_box_cube_a07",
+          "warehouse_box_cube_a10",
+          "warehouse_chair_office_amf_black_a01"
+        ]
+      },
+      {
+        "prefix": "wheelassembly",
+        "count": 9,
+        "bytes": 24336496,
+        "examples": [
+          "wheelAssembly_tire_a01",
+          "wheelAssembly_tire_b01",
+          "wheelAssembly_tire_c01",
+          "wheelAssembly_tire_d01"
+        ]
+      },
+      {
+        "prefix": "socket",
+        "count": 8,
+        "bytes": 945368,
+        "examples": [
+          "socket_a01",
+          "socket_a02",
+          "socket_a03",
+          "socket_a04"
+        ]
+      },
+      {
+        "prefix": "syringe",
+        "count": 8,
+        "bytes": 2169096,
+        "examples": [
+          "syringe_a01",
+          "syringe_a02",
+          "syringe_a03",
+          "syringe_a04"
+        ]
+      },
+      {
+        "prefix": "iv",
+        "count": 7,
+        "bytes": 19230792,
+        "examples": [
+          "IV_pole_a01",
+          "IV_pole_a02",
+          "IV_pole_a03",
+          "IV_pole_a04"
+        ]
+      },
+      {
+        "prefix": "fireprotection",
+        "count": 7,
+        "bytes": 10725660,
+        "examples": [
+          "fireProtection_extinguisher_portable_a01",
+          "fireProtection_extinguisher_portable_b01",
+          "fireProtection_spillKit_bag_a01",
+          "fireProtection_spillKit_bucket_a01"
+        ]
+      },
+      {
+        "prefix": "furniture",
+        "count": 7,
+        "bytes": 16643676,
+        "examples": [
+          "furniture_counter_coffeeStation_a01",
+          "furniture_table_coffee_low_a01",
+          "furniture_trashBin_lid_a01",
+          "furniture_workbench_modular_a01"
+        ]
+      },
+      {
+        "prefix": "paper",
+        "count": 7,
+        "bytes": 2143564,
+        "examples": [
+          "paper_roll_a01",
+          "paper_roll_a02",
+          "paper_stack_a01",
+          "paper_stack_a02"
+        ]
+      },
+      {
+        "prefix": "table",
+        "count": 7,
+        "bytes": 24107400,
+        "examples": [
+          "table_bedside_b01",
+          "table_deluxe_packing_a01",
+          "table_metal_a02",
+          "table_metal_stainless_a03"
+        ]
+      }
+    ],
+    "prefixes_other_count": 296,
+    "keyword_hits": {
+      "hvac": {
+        "count": 20,
+        "sample": [
+          {
+            "id": "climate_heater_dieselTorpedo_a01",
+            "bytes": 3182472,
+            "prefix": "climate"
+          },
+          {
+            "id": "climate_heater_electricBox_a01",
+            "bytes": 4083132,
+            "prefix": "climate"
+          },
+          {
+            "id": "climate_heater_portableElectric_a01",
+            "bytes": 3927548,
+            "prefix": "climate"
+          },
+          {
+            "id": "climate_shopFan_airMover_a01",
+            "bytes": 2536452,
+            "prefix": "climate"
+          },
+          {
+            "id": "climate_shopFan_floorAxial_a01",
+            "bytes": 1662256,
+            "prefix": "climate"
+          },
+          {
+            "id": "climate_shopFan_pedestal_a01",
+            "bytes": 5482232,
+            "prefix": "climate"
+          },
+          {
+            "id": "consumable_solvent_cleaner_b01",
+            "bytes": 628500,
+            "prefix": "consumable"
+          },
+          {
+            "id": "consumable_spray_solvent_a01",
+            "bytes": 335452,
+            "prefix": "consumable"
+          },
+          {
+            "id": "hvac_vent_system_a01",
+            "bytes": 924416,
+            "prefix": "hvac"
+          },
+          {
+            "id": "hvac_vent_system_center_a01",
+            "bytes": 324928,
+            "prefix": "hvac"
+          },
+          {
+            "id": "hvac_vent_system_corner_a01",
+            "bytes": 217296,
+            "prefix": "hvac"
+          },
+          {
+            "id": "hvac_vent_system_mount_a01",
+            "bytes": 128872,
+            "prefix": "hvac"
+          },
+          {
+            "id": "hvac_vent_system_straight_a01",
+            "bytes": 181768,
+            "prefix": "hvac"
+          },
+          {
+            "id": "hvac_vent_system_straight_a02",
+            "bytes": 269412,
+            "prefix": "hvac"
+          },
+          {
+            "id": "lung_ventilation_artificial_a01",
+            "bytes": 2617776,
+            "prefix": "lung"
+          },
+          {
+            "id": "tool_tape_duct_a02",
+            "bytes": 2138300,
+            "prefix": "tool"
+          },
+          {
+            "id": "tool_tape_duct_a03",
+            "bytes": 6030620,
+            "prefix": "tool"
+          },
+          {
+            "id": "ventilation_ceilingFan_hvls_a01",
+            "bytes": 3820372,
+            "prefix": "ventilation"
+          },
+          {
+            "id": "ventilation_exhaustExtractor_hoseReel_a01",
+            "bytes": 6000264,
+            "prefix": "ventilation"
+          },
+          {
+            "id": "ventilation_exhaustExtractor_portable_a01",
+            "bytes": 6106652,
+            "prefix": "ventilation"
+          }
+        ]
+      },
+      "fasteners": {
+        "count": 80,
+        "sample": [
+          {
+            "id": "appliance_dishwasher_a01",
+            "bytes": 8968012,
+            "prefix": "appliance"
+          },
+          {
+            "id": "coolingSystem_windshield_washer_reservoir_a01",
+            "bytes": 544156,
+            "prefix": "coolingsystem"
+          },
+          {
+            "id": "coolingSystem_windshield_washer_reservoir_b01",
+            "bytes": 804336,
+            "prefix": "coolingsystem"
+          },
+          {
+            "id": "drivetrain_axle_shaft_a01",
+            "bytes": 1338008,
+            "prefix": "drivetrain"
+          },
+          {
+            "id": "drivetrain_axle_shaft_b01",
+            "bytes": 4712560,
+            "prefix": "drivetrain"
+          },
+          {
+            "id": "drivetrain_axle_shaft_d01",
+            "bytes": 621500,
+            "prefix": "drivetrain"
+          },
+          {
+            "id": "drivetrain_clutch_plate_a01",
+            "bytes": 1276956,
+            "prefix": "drivetrain"
+          },
+          {
+            "id": "drivetrain_differential_a01",
+            "bytes": 2193108,
+            "prefix": "drivetrain"
+          },
+          {
+            "id": "drivetrain_differential_b01",
+            "bytes": 3713360,
+            "prefix": "drivetrain"
+          },
+          {
+            "id": "drivetrain_drive_shaft_b01",
+            "bytes": 423544,
+            "prefix": "drivetrain"
+          },
+          {
+            "id": "drivetrain_drive_shaft_c01",
+            "bytes": 915224,
+            "prefix": "drivetrain"
+          },
+          {
+            "id": "drivetrain_front_axle_differential_a01",
+            "bytes": 1753244,
+            "prefix": "drivetrain"
+          },
+          {
+            "id": "drivetrain_front_axle_differential_d01",
+            "bytes": 8443476,
+            "prefix": "drivetrain"
+          },
+          {
+            "id": "drivetrain_transfer_case_a01",
+            "bytes": 1586580,
+            "prefix": "drivetrain"
+          },
+          {
+            "id": "drivetrain_transfer_case_b01",
+            "bytes": 2360480,
+            "prefix": "drivetrain"
+          },
+          {
+            "id": "drivetrain_transfer_case_c01",
+            "bytes": 2857308,
+            "prefix": "drivetrain"
+          },
+          {
+            "id": "drivetrain_transmission_auto_a01",
+            "bytes": 2758928,
+            "prefix": "drivetrain"
+          },
+          {
+            "id": "drivetrain_transmission_manual_a01",
+            "bytes": 2723404,
+            "prefix": "drivetrain"
+          },
+          {
+            "id": "engineComponent_timing_chain_clip_a01",
+            "bytes": 65288,
+            "prefix": "enginecomponent"
+          },
+          {
+            "id": "equipment_hoseReel_pressureWasher_c01",
+            "bytes": 1913336,
+            "prefix": "equipment"
+          }
+        ]
+      },
+      "engine": {
+        "count": 80,
+        "sample": [
+          {
+            "id": "consumable_air_filter_engine_a01",
+            "bytes": 3089680,
+            "prefix": "consumable"
+          },
+          {
+            "id": "consumable_air_filter_engine_b01",
+            "bytes": 1707756,
+            "prefix": "consumable"
+          },
+          {
+            "id": "consumable_antifreeze_diesel_engine_a01",
+            "bytes": 310900,
+            "prefix": "consumable"
+          },
+          {
+            "id": "consumable_engine_oil_a01",
+            "bytes": 704532,
+            "prefix": "consumable"
+          },
+          {
+            "id": "electricalSystem_engine_control_module_a01",
+            "bytes": 819744,
+            "prefix": "electricalsystem"
+          },
+          {
+            "id": "electricalSystem_engine_control_module_b01",
+            "bytes": 823696,
+            "prefix": "electricalsystem"
+          },
+          {
+            "id": "engineAssembly_electric_engine_a01",
+            "bytes": 3699908,
+            "prefix": "engineassembly"
+          },
+          {
+            "id": "engineAssembly_v12_engine_a01",
+            "bytes": 18554564,
+            "prefix": "engineassembly"
+          },
+          {
+            "id": "engineAssembly_v6_engine_a01",
+            "bytes": 19289044,
+            "prefix": "engineassembly"
+          },
+          {
+            "id": "engineAssembly_v8_engine_a01",
+            "bytes": 7396128,
+            "prefix": "engineassembly"
+          },
+          {
+            "id": "engineComponent_belt_serpentine_a01",
+            "bytes": 460132,
+            "prefix": "enginecomponent"
+          },
+          {
+            "id": "engineComponent_belt_tensioner_a01",
+            "bytes": 389236,
+            "prefix": "enginecomponent"
+          },
+          {
+            "id": "engineComponent_camshaft_a01",
+            "bytes": 1088816,
+            "prefix": "enginecomponent"
+          },
+          {
+            "id": "engineComponent_camshaft_b01",
+            "bytes": 1925736,
+            "prefix": "enginecomponent"
+          },
+          {
+            "id": "engineComponent_crankshaft_b01",
+            "bytes": 1144952,
+            "prefix": "enginecomponent"
+          },
+          {
+            "id": "engineComponent_cylinder_head_a01",
+            "bytes": 4909036,
+            "prefix": "enginecomponent"
+          },
+          {
+            "id": "engineComponent_cylinder_head_b01",
+            "bytes": 2962740,
+            "prefix": "enginecomponent"
+          },
+          {
+            "id": "engineComponent_cylinder_piston_a01",
+            "bytes": 1257152,
+            "prefix": "enginecomponent"
+          },
+          {
+            "id": "engineComponent_cylinder_piston_b01",
+            "bytes": 728192,
+            "prefix": "enginecomponent"
+          },
+          {
+            "id": "engineComponent_cylinder_piston_c01",
+            "bytes": 706444,
+            "prefix": "enginecomponent"
+          }
+        ]
+      },
+      "electrical": {
+        "count": 39,
+        "sample": [
+          {
+            "id": "electricalSystem_alternator_a01",
+            "bytes": 5510752,
+            "prefix": "electricalsystem"
+          },
+          {
+            "id": "electricalSystem_alternator_c01",
+            "bytes": 7053680,
+            "prefix": "electricalsystem"
+          },
+          {
+            "id": "electricalSystem_alternator_d01",
+            "bytes": 4737696,
+            "prefix": "electricalsystem"
+          },
+          {
+            "id": "electricalSystem_battery_a01",
+            "bytes": 609196,
+            "prefix": "electricalsystem"
+          },
+          {
+            "id": "electricalSystem_battery_c01",
+            "bytes": 629096,
+            "prefix": "electricalsystem"
+          },
+          {
+            "id": "electricalSystem_battery_d01",
+            "bytes": 3548224,
+            "prefix": "electricalsystem"
+          },
+          {
+            "id": "electricalSystem_engine_control_module_a01",
+            "bytes": 819744,
+            "prefix": "electricalsystem"
+          },
+          {
+            "id": "electricalSystem_engine_control_module_b01",
+            "bytes": 823696,
+            "prefix": "electricalsystem"
+          },
+          {
+            "id": "electricalSystem_starter_a01",
+            "bytes": 1100568,
+            "prefix": "electricalsystem"
+          },
+          {
+            "id": "electricalSystem_starter_b01",
+            "bytes": 1926596,
+            "prefix": "electricalsystem"
+          },
+          {
+            "id": "electricalSystem_starter_c01",
+            "bytes": 1991020,
+            "prefix": "electricalsystem"
+          },
+          {
+            "id": "electricalSystem_starter_d01",
+            "bytes": 869180,
+            "prefix": "electricalsystem"
+          },
+          {
+            "id": "equipment_surgeProtector_batteryClamp_a01",
+            "bytes": 815736,
+            "prefix": "equipment"
+          },
+          {
+            "id": "equipment_surgeProtector_batteryClamp_b01",
+            "bytes": 1423564,
+            "prefix": "equipment"
+          },
+          {
+            "id": "food_beverage_coffeeCup_a01",
+            "bytes": 203884,
+            "prefix": "food"
+          },
+          {
+            "id": "food_beverage_coffeeCup_a02",
+            "bytes": 135192,
+            "prefix": "food"
+          },
+          {
+            "id": "food_beverage_coffeeCup_a03",
+            "bytes": 176148,
+            "prefix": "food"
+          },
+          {
+            "id": "food_beverage_coffeeCup_b01",
+            "bytes": 143568,
+            "prefix": "food"
+          },
+          {
+            "id": "food_beverage_coffeeCup_c01",
+            "bytes": 138968,
+            "prefix": "food"
+          },
+          {
+            "id": "food_beverage_coffeeCup_d01",
+            "bytes": 120088,
+            "prefix": "food"
+          }
+        ]
+      }
+    }
+  },
+  "mint_catalog": {
+    "csv_rows": 659,
+    "unstored_count": 612,
+    "unstored_bytes": 1166644560,
+    "unstored_by_size": {
+      "<=1MB": {
+        "count": 10,
+        "bytes": 3343328
+      },
+      "1-2MB": {
+        "count": 372,
+        "bytes": 631176988
+      },
+      "2-3MB": {
+        "count": 221,
+        "bytes": 502224128
+      },
+      ">3MB": {
+        "count": 9,
+        "bytes": 29900116
+      }
+    },
+    "keyword_buckets": {
+      "hvac": {
+        "count": 1,
+        "bytes": 2163096,
+        "samples": [
+          {
+            "name": "Adventure Touring Motorcycle",
+            "slug": "adventure-touring-motorcycle",
+            "bytes": 2163096
+          }
+        ]
+      },
+      "fasteners": {
+        "count": 0,
+        "bytes": 0,
+        "samples": []
+      },
+      "engine": {
+        "count": 16,
+        "bytes": 34916484,
+        "samples": [
+          {
+            "name": "Engine Crankshaft",
+            "slug": "engine-crankshaft",
+            "bytes": 1437644
+          },
+          {
+            "name": "V8 Engine Block",
+            "slug": "v8-engine-block",
+            "bytes": 2088120
+          },
+          {
+            "name": "Small Petrol Engine",
+            "slug": "small-petrol-engine",
+            "bytes": 2209556
+          },
+          {
+            "name": "Engine Piston Assembly",
+            "slug": "engine-piston-assembly",
+            "bytes": 1371268
+          },
+          {
+            "name": "V12 Engine",
+            "slug": "v12-engine",
+            "bytes": 3179512
+          },
+          {
+            "name": "Inline Six Diesel Engine",
+            "slug": "inline-six-diesel-engine",
+            "bytes": 2452240
+          },
+          {
+            "name": "Boxer Engine",
+            "slug": "boxer-engine",
+            "bytes": 2719016
+          },
+          {
+            "name": "Two-Stroke Engine Cutaway",
+            "slug": "two-stroke-engine-cutaway",
+            "bytes": 1804832
+          },
+          {
+            "name": "Engine Hoist Crane",
+            "slug": "engine-hoist-crane",
+            "bytes": 1947420
+          },
+          {
+            "name": "Car Turbocharger",
+            "slug": "car-turbocharger",
+            "bytes": 2067340
+          },
+          {
+            "name": "Four-Stroke Engine Cutaway",
+            "slug": "four-stroke-engine-cutaway",
+            "bytes": 2085428
+          },
+          {
+            "name": "Vintage Fire Engine",
+            "slug": "vintage-fire-engine",
+            "bytes": 2845568
+          }
+        ]
+      },
+      "electrical": {
+        "count": 4,
+        "bytes": 7429884,
+        "samples": [
+          {
+            "name": "Armored Security Van",
+            "slug": "armored-security-van",
+            "bytes": 2739492
+          },
+          {
+            "name": "Electric Motorcycle",
+            "slug": "electric-motorcycle",
+            "bytes": 1725616
+          },
+          {
+            "name": "EV Battery Pack",
+            "slug": "ev-battery-pack",
+            "bytes": 1862920
+          },
+          {
+            "name": "Car Battery",
+            "slug": "car-battery",
+            "bytes": 1101856
+          }
+        ]
+      }
+    },
+    "smallest_unstored": [
+      {
+        "slug": "open-wheel-race-car",
+        "name": "Open Wheel Race Car",
+        "bytes": 179656,
+        "glb_url": "https://mint.gg/examples/kenney-car-kit/open-wheel-race-car.glb"
+      },
+      {
+        "slug": "futuristic-track-car",
+        "name": "Futuristic Track Car",
+        "bytes": 185548,
+        "glb_url": "https://mint.gg/examples/kenney-car-kit/futuristic-track-car.glb"
+      },
+      {
+        "slug": "spoiler-sport-sedan",
+        "name": "Sport Sedan with Spoiler",
+        "bytes": 190056,
+        "glb_url": "https://mint.gg/examples/kenney-car-kit/spoiler-sport-sedan.glb"
+      },
+      {
+        "slug": "flatbed-hauler",
+        "name": "Flatbed Hauler",
+        "bytes": 219840,
+        "glb_url": "https://mint.gg/examples/kenney-car-kit/flatbed-hauler.glb"
+      },
+      {
+        "slug": "flatbed-delivery-van",
+        "name": "Flatbed Delivery Van",
+        "bytes": 226876,
+        "glb_url": "https://mint.gg/examples/kenney-car-kit/flatbed-delivery-van.glb"
+      },
+      {
+        "slug": "front-loader-tractor",
+        "name": "Front Loader Tractor",
+        "bytes": 234964,
+        "glb_url": "https://mint.gg/examples/kenney-car-kit/front-loader-tractor.glb"
+      },
+      {
+        "slug": "driver-go-kart",
+        "name": "Go-Kart with Driver",
+        "bytes": 263888,
+        "glb_url": "https://mint.gg/examples/kenney-car-kit/driver-go-kart.glb"
+      },
+      {
+        "slug": "refuse-collection-truck",
+        "name": "Refuse Collection Truck",
+        "bytes": 280628,
+        "glb_url": "https://mint.gg/examples/kenney-car-kit/refuse-collection-truck.glb"
+      },
+      {
+        "slug": "covered-car",
+        "name": "Covered Car",
+        "bytes": 590752,
+        "glb_url": "https://mint.gg/examples/library-imports/covered-car.glb"
+      },
+      {
+        "slug": "low-poly-gas-pump",
+        "name": "Low Poly Gas Pump",
+        "bytes": 971120,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/a72e15805b70be3543ec8054771c5d35de7db0c0982c359fa9ec27f6a0d5cc63"
+      },
+      {
+        "slug": "cartoon-quad-bike",
+        "name": "Cartoon Quad Bike",
+        "bytes": 1156432,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/98c0dae5ca2383b395a33471c4b3d7d60ec968be170a2416086b3e14f5c12d7b"
+      },
+      {
+        "slug": "low-poly-limousine",
+        "name": "Low Poly Limousine",
+        "bytes": 1157256,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/1307491238bab7378c4796e59f40d4c1975dc29f9cdd02ab27b5616359230f23"
+      },
+      {
+        "slug": "home-ev-wall-charger",
+        "name": "Home EV Wall Charger",
+        "bytes": 1183452,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/6fd3ebbabcaa1cb219db87b9c51acecb2780644e194cef63235bbd87ceae2922"
+      },
+      {
+        "slug": "low-poly-cyberpunk-car",
+        "name": "Low Poly Cyberpunk Car",
+        "bytes": 1219804,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/678888c51ece9e04c23ede15b6d715ad81f9b0db85482a8691f7349bfc81a438"
+      },
+      {
+        "slug": "cartoon-scooter",
+        "name": "Cartoon Scooter",
+        "bytes": 1241132,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/2709142ca6954fb05b7fc16afbb9b0df58c29cf2965642dc833f9450ee9b9923"
+      },
+      {
+        "slug": "black-city-car",
+        "name": "Black City Car",
+        "bytes": 1244896,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/42a0f99062bfefa9120f20c6cc3c3697fb1585c9099beef04576a3668bbfea78"
+      },
+      {
+        "slug": "cartoon-blue-car",
+        "name": "Cartoon Blue Car",
+        "bytes": 1248140,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/1d6e65029a565d8530bffbfc5daffce025ec7de1e89647c9d09e3ba5248413c6"
+      },
+      {
+        "slug": "low-poly-vintage-car",
+        "name": "Low Poly Vintage Car",
+        "bytes": 1252548,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/2cf5b3c89b82a79c6f4f1ced183ae6d42514112f624574ee6b2f61b455092066"
+      },
+      {
+        "slug": "low-poly-police-car",
+        "name": "Low Poly Police Car",
+        "bytes": 1260820,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/a0175af5ad04f46998de7f62eeeecc98673dae3e1ea76bc08ee8938fd5317d7f"
+      },
+      {
+        "slug": "low-poly-black-car",
+        "name": "Low Poly Black Car",
+        "bytes": 1263592,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/932f981b40d7036d0fef299ef66096ca695291ee48811ef39623e0752f6936f2"
+      },
+      {
+        "slug": "cartoon-gas-pump",
+        "name": "Cartoon Gas Pump",
+        "bytes": 1267040,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/4697aff4bbcb487c70d554f64e906447fb77deb517fa5497b8701e1026499de9"
+      },
+      {
+        "slug": "low-poly-burnt-car-wreck",
+        "name": "Low Poly Burnt Car Wreck",
+        "bytes": 1273648,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/265ecb1ea822a4b678b037a3833529661333295d9ff33592e887c5e0a6e4e8ae"
+      },
+      {
+        "slug": "low-poly-minivan",
+        "name": "Low Poly Minivan",
+        "bytes": 1274996,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/9bca9d7d4739d90b816137705ec03e8714e420163b063976aeabe1bb38617dd7"
+      },
+      {
+        "slug": "cartoon-tank",
+        "name": "Cartoon Tank",
+        "bytes": 1285020,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/89e7cba3043ac09f5348c5ce5cd51ba354af73478a8631fd75eea4de915237c7"
+      },
+      {
+        "slug": "cyberpunk-sports-car",
+        "name": "Cyberpunk Sports Car",
+        "bytes": 1289540,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/46182b549c806b54ce5651fd30923441cdf2ae8084afff13e207e43b3e695d98"
+      },
+      {
+        "slug": "low-poly-hatchback",
+        "name": "Low Poly Hatchback",
+        "bytes": 1295748,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/b4a31cea719ffd9407a62ea8cad333ce2e955c894897b3bce5205f1d380883fb"
+      },
+      {
+        "slug": "low-poly-pickup-truck",
+        "name": "Low Poly Pickup Truck",
+        "bytes": 1300112,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/cf2278381f79a221e4920b52d80e9d22a8519102bcdb75b13bd6db8ae8c2a966"
+      },
+      {
+        "slug": "low-poly-monster-truck",
+        "name": "Low Poly Monster Truck",
+        "bytes": 1303652,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/b4b030ca9fb52e726575fc564b0f825ccd183ed236959aa24e2d959f1613bd8a"
+      },
+      {
+        "slug": "lime-green-city-car",
+        "name": "Lime Green City Car",
+        "bytes": 1305728,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/d33a04ff4cf088fd47a10a3b78e7cd416548d096b580c85e11dcd502968b2435"
+      },
+      {
+        "slug": "low-poly-atv-quad",
+        "name": "Low Poly ATV Quad",
+        "bytes": 1322288,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/49e0f99c504b653ec32df725479689355939b89ee2af4e34b375391b84a5b96f"
+      },
+      {
+        "slug": "hybrid-hatchback-car",
+        "name": "Hybrid Hatchback Car",
+        "bytes": 1322376,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/e196c832794859fc4ef473bf5a30b98f3f5881e18b702a93a3b353f1d547bca5"
+      },
+      {
+        "slug": "cartoon-go-kart",
+        "name": "Cartoon Go-Kart",
+        "bytes": 1324752,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/ccdaaa7fb439935ddee384721eb6298778524fbee6cc579af43500ca5fdcb0c7"
+      },
+      {
+        "slug": "cartoon-toy-car",
+        "name": "Cartoon Toy Car",
+        "bytes": 1333164,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/ad8a7d893ad698933bbc1d3970ea64562836b810e473c91c71425c54a141ad81"
+      },
+      {
+        "slug": "low-poly-formula-race-car",
+        "name": "Low Poly Formula Race Car",
+        "bytes": 1336612,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/eb11c953e32063f178fca3c128141bc450da1bc9499ea383f99d913c378d40dd"
+      },
+      {
+        "slug": "low-poly-motorcycle",
+        "name": "Low Poly Motorcycle",
+        "bytes": 1337784,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/7e299d92b16bdce17746c9ee898ba65ceff34d40c41aa4af2191c42c0bcebc3b"
+      },
+      {
+        "slug": "low-poly-scooter",
+        "name": "Low Poly Scooter",
+        "bytes": 1339312,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/3995331f402c8e093242f2e39049c653b3977a8a11793d93caf76d2b5ce23b26"
+      },
+      {
+        "slug": "cartoon-police-car",
+        "name": "Cartoon Police Car",
+        "bytes": 1345536,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/ea690ebff8a0fcb4280bd1340dc9b4908ea6b1f5c328d959782aaf869bda8358"
+      },
+      {
+        "slug": "low-poly-sedan",
+        "name": "Low Poly Sedan",
+        "bytes": 1345920,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/8e395611984b639d8fdaf037eaaba754122e9db171f018ae92b7c6de9a58222e"
+      },
+      {
+        "slug": "self-balancing-hoverboard",
+        "name": "Self-Balancing Hoverboard",
+        "bytes": 1345968,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/4e4de9be1d0d0f6173f0f310a26ae366b1c9f72ac391403fe0459131ba967875"
+      },
+      {
+        "slug": "low-poly-go-kart",
+        "name": "Low Poly Go-Kart",
+        "bytes": 1357536,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/7e73cd68b5173c9b6311a49bab5ce2bccf224de93a0a400d6b028cc6f51650e5"
+      },
+      {
+        "slug": "low-poly-dump-truck",
+        "name": "Low Poly Dump Truck",
+        "bytes": 1360796,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/0bef1b4422c0aa7a87ae91721006d031139d63c1633713b62fd6c2b3cd678906"
+      },
+      {
+        "slug": "low-poly-box-truck",
+        "name": "Low Poly Box Truck",
+        "bytes": 1365120,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/15523466a36dcda94b94f7e79bfd441d2b0daf5f989d959fcce01c561cd12175"
+      },
+      {
+        "slug": "low-poly-ambulance",
+        "name": "Low Poly Ambulance",
+        "bytes": 1368972,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/7e5bf5779824a5c7b370fa9db23232435e7907fd6c6dd2312f86f5b7e836cb07"
+      },
+      {
+        "slug": "cartoon-farm-tractor",
+        "name": "Cartoon Farm Tractor",
+        "bytes": 1370144,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/c72821eb2c1d62f07558b381dc49e3c3b11fc3eac1ab499c520d44b0df98cee0"
+      },
+      {
+        "slug": "cartoon-fire-truck",
+        "name": "Cartoon Fire Truck",
+        "bytes": 1372152,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/21260e1ae4763f48987cd499a79d728eda25c6255082bd1ba48547d19c466b3a"
+      },
+      {
+        "slug": "cartoon-pickup-truck",
+        "name": "Cartoon Pickup Truck",
+        "bytes": 1374264,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/6a937c2768d067b10c17d170295622cc303cba10b032a4a0ff3071a2a6f9fa73"
+      },
+      {
+        "slug": "cartoon-dump-truck",
+        "name": "Cartoon Dump Truck",
+        "bytes": 1377260,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/4fe1e58be9041fcfe71f3debb51f9f68be50d21aeb0f58ad3ed4a854a09074da"
+      },
+      {
+        "slug": "low-poly-city-bus",
+        "name": "Low Poly City Bus",
+        "bytes": 1381228,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/53d8d0ab7eaeb04fae142733a4a0d8c2973f007055ae2f0535909f7e5ae103b0"
+      },
+      {
+        "slug": "cartoon-auto-rickshaw",
+        "name": "Cartoon Auto Rickshaw",
+        "bytes": 1383344,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/ad2f9e2a9aa1f97f74bf0e06a113b7b2ebfa693bfc8816f4be7a4a5af158091a"
+      },
+      {
+        "slug": "cartoon-garbage-truck",
+        "name": "Cartoon Garbage Truck",
+        "bytes": 1391496,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/a44efc67437705ab1995060696097e3e19308537637fff6623cc950dc19c2054"
+      },
+      {
+        "slug": "car-key-fob",
+        "name": "Car Key Fob",
+        "bytes": 1401192,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/9134064e071e9e2d7aa4e2e1c2f2e3d7c3457d43d8f97edde72f973bccb946f0"
+      },
+      {
+        "slug": "black-electric-suv",
+        "name": "Black Electric SUV",
+        "bytes": 1402032,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/3b6333e258bebe973d99487722ce22087410afb40a90ecfa9abafea8fc17e846"
+      },
+      {
+        "slug": "retro-futuristic-hover-car",
+        "name": "Retro Futuristic Hover Car",
+        "bytes": 1402548,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/6b93c8b22073fc1846d9121108a693e5824f5db2e179e004ade8e50cc29005be"
+      },
+      {
+        "slug": "low-poly-green-car",
+        "name": "Low Poly Green Car",
+        "bytes": 1404732,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/fad0126e0b70d1a775c243a1e7511e43a0c66795814927c91821b308b4171c8a"
+      },
+      {
+        "slug": "unmarked-police-sedan",
+        "name": "Unmarked Police Sedan",
+        "bytes": 1405836,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/189c40d6960bd943d1f4bd1178dd7361811989cfd37d4f15e0f0ced7f72af38f"
+      },
+      {
+        "slug": "red-microcar",
+        "name": "Red Microcar",
+        "bytes": 1406004,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/096c566285b67fd4248aef1583f47015d1667dc867720e8456dfc027302df9df"
+      },
+      {
+        "slug": "low-poly-tractor",
+        "name": "Low Poly Tractor",
+        "bytes": 1406560,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/c4ca694fb695d4814be410cbbadd81527e44aa9eefcabd22218d49bd899a7aaa"
+      },
+      {
+        "slug": "vintage-gas-pump",
+        "name": "Vintage Gas Pump",
+        "bytes": 1408204,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/24b4e82b7337a5143f08768c991116b16acbbdff103475dde06e5ec21ce69299"
+      },
+      {
+        "slug": "low-poly-yellow-car",
+        "name": "Low Poly Yellow Car",
+        "bytes": 1417764,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/9cff4351da47286cbe5ac4cf8327c0f8f300856b349fd78cd46d5c657b4ac557"
+      },
+      {
+        "slug": "mail-delivery-truck",
+        "name": "Mail Delivery Truck",
+        "bytes": 1422580,
+        "glb_url": "https://cdn.mint.gg/owned-artifacts/36926df48e090b201135f604697d615c2659228fe5e64e20292268fbbf53aca6"
+      }
+    ]
+  },
+  "kayquer_repos": [
+    {
+      "repo": "kit-cidade-lowpoly",
+      "license": "CC0-1.0",
+      "glb_count": 207,
+      "glb_bytes": 11896128,
+      "description": "Low Poly City Kit: 207 free CC0 low poly 3D models in glTF/GLB for city builders (houses, shops, transport, farms, modular roads and terrain, vehicles, street f"
+    },
+    {
+      "repo": "car-parts-low-poly-3d-models",
+      "license": "CC0-1.0",
+      "glb_count": 190,
+      "glb_bytes": 6190504,
+      "description": "190 free low poly car parts in glTF/GLB (CC0): 31 part types (turbo, gearbox, suspension, brakes, roll cage, rear wing...) from stock to full rally build. Game-"
+    },
+    {
+      "repo": "car-wheels-tires-low-poly-3d-models",
+      "license": "CC0-1.0",
+      "glb_count": 153,
+      "glb_bytes": 14614648,
+      "description": "39 rims, 36 tires in 9 types and 39 wheel and tire sets, low poly glTF/GLB with a retro 64-bit look. Free, CC0."
+    },
+    {
+      "repo": "rally-cars-low-poly-3d-models",
+      "license": "CC0-1.0",
+      "glb_count": 89,
+      "glb_bytes": 17554032,
+      "description": "89 free low poly rally and street cars in glTF/GLB: 7 classes, opening doors, wheels that spin and steer. CC0"
+    },
+    {
+      "repo": "retro-town-buildings-low-poly-3d",
+      "license": "CC0-1.0",
+      "glb_count": 71,
+      "glb_bytes": 13122208,
+      "description": "71 free CC0 low poly town models in glTF/GLB: city blocks, houses, shops, church, rally service park. Retro look."
+    },
+    {
+      "repo": "usina-cana-web",
+      "license": null,
+      "glb_count": 1,
+      "glb_bytes": 1039980,
+      "description": "Usina de cana em 3D para estudantes: como a cana vira açúcar, etanol e energia, sala de controle, logística até o consumidor e o agronegócio depois da porteira "
+    },
+    {
+      "repo": "deai-text",
+      "license": "MIT",
+      "glb_count": 0,
+      "glb_bytes": 0,
+      "description": "Skill do Claude Code que remove padrões de escrita de IA de textos em português (PT-BR) e inglês: cita cada padrão com o ID da regra, reescreve e relê. Também r"
+    }
+  ],
+  "github_brand_search": {
+    "BMW": [
+      {
+        "repo": "Crimson-Coral-X/handtrack-3d-showroom",
+        "license": "none-declared",
+        "license_ok": false,
+        "stars": 0,
+        "size_kb": 17,
+        "description": "Gesture-controlled 3D BMW M5 viewer — rotate and zoom a car model in the browser using webcam hand tracking (MediaPipe + Three.js), with mou"
+      }
+    ],
+    "Mercedes-Benz": [],
+    "Toyota": [],
+    "Hyundai": [],
+    "Kia": [],
+    "Peugeot": [],
+    "Iran Khodro": [],
+    "SAIPA": [],
+    "Pars Khodro": []
+  },
+  "vinish_packs": {
+    "car-parts": {
+      "slug_count": 1,
+      "slugs": [
+        "turbocharger"
+      ]
+    },
+    "engines-and-motors": {
+      "slug_count": 1,
+      "slugs": [
+        "v8-engine"
+      ]
+    },
+    "low-poly-cars": {
+      "slug_count": 1,
+      "slugs": [
+        "race-car-01"
+      ]
+    },
+    "classic-cars": {
+      "slug_count": 1,
+      "slugs": [
+        "vintage-roadster"
+      ]
+    },
+    "drift-and-drag-cars": {
+      "slug_count": 1,
+      "slugs": [
+        "funny-car"
+      ]
+    },
+    "quad-bikes-and-atvs": {
+      "slug_count": 1,
+      "slugs": [
+        "utility-atv"
+      ]
+    }
+  }
+}
