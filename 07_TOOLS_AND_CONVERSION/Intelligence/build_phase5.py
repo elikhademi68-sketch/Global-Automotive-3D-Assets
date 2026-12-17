@@ -611,30 +611,30 @@ SOURCE_OF_PREFIX = {
 }
 
 
-def simready_group(asset_id: str) -> str | None:
-    """The SimReady source prefix of a stored NVIDIA asset id.
+def simready_group(asset: dict) -> str | None:
+    """The SimReady directory prefix of a stored NVIDIA asset.
 
-    A stored id is ``G3D-SIMREADY-<IDENT>-<VARIANT>`` where IDENT is the source
-    file name and VARIANT is the file's own variant token (A01, B01, ...).
-    The result is the file name's prefix up to its first underscore - the same
-    word the dataset's directory listing groups by - except for ``consumable_``,
-    whose files are named by part (lightBulb, fuse, belt, air_filter, hose) and
-    are reported under that part name so a service part is not lost in a bucket
-    of workshop supplies.
+    The prefix is the source file name's word before its first underscore, which
+    is how the dataset's directory listing groups its files and how the plan's
+    prefix map is keyed. The name comes from the asset's own metadata.json
+    (`original_filename`); deriving it from the asset id would lose an
+    underscore, because the id replaces every separator with a dash, so
+    `engine_gasket_head_b01` and an `engine_...` name would both read as
+    `engine`. Only an asset with no recorded original filename falls back to
+    the id.
     """
-    head = "G3D-SIMREADY-"
-    if not asset_id.startswith(head):
-        return None
-    parts = asset_id[len(head):].split("-")
-    if len(parts) > 1 and re.fullmatch(r"[A-Z]\d{2}", parts[-1]):
-        parts = parts[:-1]
-    if not parts:
-        return None
-    ident = parts[0].lower()
-    tokens = ident.split("_")
-    if tokens[0] == "consumable" and len(tokens) > 1:
-        return f"{tokens[0]}_{tokens[1]}"
-    return tokens[0]
+    name = str(metadata_of(asset).get("original_filename") or "")
+    if not name:
+        asset_id = str(asset.get("asset_id") or "")
+        head = "G3D-SIMREADY-"
+        if not asset_id.startswith(head):
+            return None
+        parts = asset_id[len(head):].split("-")
+        if len(parts) > 1 and re.fullmatch(r"[A-Z]\d{2}", parts[-1]):
+            parts = parts[:-1]
+        name = parts[0] if parts else ""
+    tokens = Path(name).stem.lower().split("_")
+    return tokens[0] if tokens and tokens[0] else None
 
 
 def mapped_label(key: str, facts: dict) -> str:
@@ -654,40 +654,36 @@ def mapped_label(key: str, facts: dict) -> str:
 # it only once validate_repo.py --write has rebuilt it, and build_phase5 runs
 # before that, so it is read from the metadata file (cached) when the index
 # entry does not have it.
-_ATTRIBUTION_CACHE: dict[str, bool] = {}
+_META_CACHE: dict[str, dict] = {}
+
+
+def metadata_of(asset: dict) -> dict:
+    """The asset's own metadata.json, cached by path (empty when unreadable)."""
+    path = str(asset.get("metadata_path") or "")
+    if not path:
+        return {}
+    if path not in _META_CACHE:
+        meta = load_json(ROOT / path)
+        _META_CACHE[path] = meta if isinstance(meta, dict) else {}
+    return _META_CACHE[path]
 
 
 def attribution_required_of(asset: dict) -> bool:
     value = asset.get("attribution_required")
     if isinstance(value, bool):
         return value
-    path = str(asset.get("metadata_path") or "")
-    if path:
-        if path in _ATTRIBUTION_CACHE:
-            return _ATTRIBUTION_CACHE[path]
-        meta = load_json(ROOT / path) or {}
-        if isinstance(meta, dict) and isinstance(meta.get("attribution_required"), bool):
-            _ATTRIBUTION_CACHE[path] = meta["attribution_required"]
-            return meta["attribution_required"]
+    meta = metadata_of(asset)
+    if isinstance(meta.get("attribution_required"), bool):
+        return meta["attribution_required"]
     return str(asset.get("license_type")) in {"CC-BY-4.0", "CC-BY-SA-4.0"}
 
 
 def attribution_text_of(asset: dict) -> str:
-    path = str(asset.get("metadata_path") or "")
-    if path:
-        meta = load_json(ROOT / path) or {}
-        if isinstance(meta, dict):
-            return str(meta.get("attribution_text") or "")
-    return ""
+    return str(metadata_of(asset).get("attribution_text") or "")
 
 
 def author_of(asset: dict) -> str:
-    path = str(asset.get("metadata_path") or "")
-    if path:
-        meta = load_json(ROOT / path) or {}
-        if isinstance(meta, dict):
-            return str(meta.get("author") or "")
-    return ""
+    return str(metadata_of(asset).get("author") or "")
 
 
 def source_of(asset_id: str) -> str:
@@ -728,7 +724,7 @@ def write_nvidia_reports(*, assets, hierarchy, vehicles, iran_vehicles, componen
     mapped_by_name: set[str] = {str(ident).split("_")[0].lower() for ident in id_mapped}
     stored_by_group: dict[str, int] = {}
     for asset in assets:
-        group = simready_group(str(asset.get("asset_id") or ""))
+        group = simready_group(asset)
         if group:
             stored_by_group[group] = stored_by_group.get(group, 0) + 1
 
@@ -738,16 +734,24 @@ def write_nvidia_reports(*, assets, hierarchy, vehicles, iran_vehicles, componen
     automotive_files = sum(int(v or 0) for v in prefix_files.values())
     mapped_automotive = sum(int(v or 0) for k, v in prefix_files.items() if k.rstrip("_").lower() in mapped_prefixes)
 
-    # The acquisition runs that actually acquired NVIDIA assets. A run records the
-    # ids it validated (`validated_asset_ids`); the union over every recorded run
-    # is exactly what the acquisition pipeline added. A run that predates that
-    # field is not guessed at from an acquisition date, which several runs share.
+    # The acquisition runs that actually acquired NVIDIA assets. Two things say
+    # an asset came from this phase: a run recorded its id in
+    # `validated_asset_ids`, or its metadata names a source the Phase 5 plan
+    # added (`phase_added: phase5`), which did not exist before. Nothing is
+    # guessed from an acquisition date, which several runs share.
+    phase5_sources = {str(s.get("id")) for s in plan_sources.values() if s.get("phase_added") == "phase5"}
     new_ids: list[str] = []
     for run in runs:
         for source in run.get("sources") or []:
             for asset_id in source.get("validated_asset_ids") or []:
                 if asset_id not in new_ids:
                     new_ids.append(str(asset_id))
+    if phase5_sources:
+        for asset in assets:
+            asset_id = str(asset.get("asset_id") or "")
+            if asset_id and asset_id not in new_ids:
+                if str(metadata_of(asset).get("acquisition_source_id") or "") in phase5_sources:
+                    new_ids.append(asset_id)
     new_ids.sort()
 
     total_assets = summary.get("total_assets", len(assets))
@@ -796,6 +800,7 @@ def write_nvidia_reports(*, assets, hierarchy, vehicles, iran_vehicles, componen
     write_acquisition_report(facts, runs, latest, latest_totals, assets)
     write_assembly_report(assemblies, exploded_assets)
     write_missing_assets_report(facts, scan, component_files)
+    write_viewer_comparison_report(assets)
     write_attribution_file(assets)
 
 
@@ -1097,16 +1102,18 @@ def write_nvidia_asset_report(nvidia: dict, facts: dict, assets: list[dict]) -> 
     if facts["new_asset_ids"]:
         by_group: dict[str, list[str]] = {}
         for asset_id in facts["new_asset_ids"]:
-            by_group.setdefault(simready_group(asset_id) or "other", []).append(asset_id)
+            asset = next((a for a in assets if a.get("asset_id") == asset_id), None)
+            group = (simready_group(asset) if asset else None) or "other"
+            by_group.setdefault(group, []).append(asset_id)
         for group in sorted(by_group):
             lines += [f"### `{group}` ({len(by_group[group])})", ""]
             lines += [f"- `{asset_id}`" for asset_id in sorted(by_group[group])]
             lines.append("")
     else:
         lines += [
-            "No asset was acquired in this phase: the latest acquisition run recorded 0 validated assets,",
-            "so there is nothing to list. The plan, the ingestion path and the validation are in place; the",
-            "run itself found no new file to take.",
+            "No asset was acquired in this phase: no acquisition run recorded a validated asset from the",
+            "Phase 5 plan, so there is nothing to list. The plan, the ingestion path and the validation",
+            "are in place; the run itself found no new file to take.",
             "",
         ]
 
@@ -1137,9 +1144,17 @@ def write_nvidia_asset_report(nvidia: dict, facts: dict, assets: list[dict]) -> 
         "Categories the Phase 5 brief named as missing, and what the NVIDIA set supplied:",
         "",
     ]
+    stored = facts["simready_stored_by_group"]
+    fasteners = stored.get("factory", 0) + stored.get("hardware", 0) + stored.get("screw", 0)
+    hvac = stored.get("consumable", 0) + stored.get("hvac", 0)
+    steering = stored.get("steering", 0)
     decided = [
-        ("Fasteners_And_Small_Parts", "factory_ bolts (M4 to M20), hardware_ brackets, screw_", "acquired"),
-        ("HVAC_System", "consumable_ cabin filters, plus the hvac_ vent-system parts from an earlier phase", "acquired"),
+        ("Fasteners_And_Small_Parts", "factory_ bolts (M4 to M20), hardware_ brackets, screw_",
+         f"{fasteners} assets stored" if fasteners else "none stored"),
+        ("HVAC_System", "consumable_ cabin filters, plus hvac_ vent-system parts",
+         f"{hvac} assets stored" if hvac else "none stored"),
+        ("Steering_Components", "steering_ rack boot and inner/outer tie rods",
+         f"{steering} assets stored" if steering else "none stored"),
         ("AC compressor, condenser, evaporator, blower motor, expansion valve", "none in the SimReady set: the hvac_ prefix is vent-system ducts only", "still missing"),
         ("Transmission_Components (CVT, torque converter)", "no CVT or torque converter in any approved source", "still missing"),
         ("Electrical_Components (wiring harness, EV inverter)", "no wiring harness or EV inverter in any approved source", "still missing"),
@@ -1239,7 +1254,7 @@ def write_master_report(nvidia: dict, facts: dict, assets: list[dict], vehicles:
     by_category = summary.get("by_component_category") or {}
     by_licence = summary.get("by_license_type") or {}
     by_accuracy = summary.get("by_accuracy_class") or {}
-    compat = oem.get("counts") or {}
+    compat = (load_json(DATA / "compatibility" / "index.json") or {}).get("counts") or {}
     sources = nvidia.get("sources") or []
 
     lines = [
@@ -1280,8 +1295,8 @@ def write_master_report(nvidia: dict, facts: dict, assets: list[dict], vehicles:
     ]
     lines += md_table(["Stage", "Count", "Source of the number"], [
         ["Assets in the library now", summary.get("total_assets", len(assets)), "`ASSET_INDEX.json`"],
-        ["Assets in the library before the acquisition runs that record asset ids", facts["baseline_total"], "now minus the ids those runs recorded"],
-        ["Assets those runs validated and added", len(facts["new_asset_ids"]), "`validated_asset_ids` in `acquisition_report.json`"],
+        ["Assets before the Phase 5 acquisitions", facts["baseline_total"], "now minus the Phase 5 assets below"],
+        ["Assets acquired by the Phase 5 plan", len(facts["new_asset_ids"]), "`validated_asset_ids` in `acquisition_report.json`, plus assets whose metadata names a source with `phase_added: phase5`"],
         ["NVIDIA automotive file names discovered", facts["automotive_files"], "the SimReady `glb/` tree listing, automotive prefixes"],
         ["Of those, under a prefix the plan maps", facts["mapped_automotive_files"], "`acquisition_plan.json` `prefix_map`"],
         ["Individually named files the plan maps", facts["id_mapped_files"], "`acquisition_plan.json` `id_map`"],
@@ -1291,9 +1306,15 @@ def write_master_report(nvidia: dict, facts: dict, assets: list[dict], vehicles:
         ["Rejected in the latest run", int(latest_totals.get("assets_rejected") or 0), f"run `{latest.get('run_id')}`"],
         ["Duplicates skipped by SHA-256", int(latest_totals.get("assets_duplicate_skipped") or 0), f"run `{latest.get('run_id')}`"],
         ["Download failures", int(latest_totals.get("assets_failed_download") or 0), f"run `{latest.get('run_id')}`"],
-        ["Already present, not re-downloaded", int(latest_totals.get("assets_already_present") or 0), f"run `{latest.get('run_id')}`"],
-        ["Unmapped files passed over", int(latest_totals.get("assets_skipped_unmapped_part") or 0), f"run `{latest.get('run_id')}`"],
     ])
+    lines += [
+        "",
+        "The `assets_already_present` and `assets_skipped_unmapped_part` totals are summed over every",
+        "source, and several sources read the same dataset, so those two numbers would count a file more",
+        "than once. They are therefore kept per source in",
+        "[`ASSET_ACQUISITION_REPORT.md`](ASSET_ACQUISITION_REPORT.md) and left out of this table.",
+        "",
+    ]
 
     lines += ["", "## Category counts", ""]
     lines += md_table(["Category", "Assets", "Added by NVIDIA"],
@@ -1314,8 +1335,9 @@ def write_master_report(nvidia: dict, facts: dict, assets: list[dict], vehicles:
         "fuses and relays, automotive bulbs, oil seals, coolant and fuel hoses). The Phase 5 plan maps them.",
         "",
         "The cap that had been hiding some of these was the per-file size limit: the measured V6 and V12",
-        "engine assemblies are about 19 MB and the car frame about 18 MB, so a 12 MB cap dropped them. The",
-        "new sources set their own per-source cap instead of lowering it for the whole set.",
+        "engine assemblies are about 19 MB and the car frame about 18 MB, so a 12 MB cap dropped them.",
+        "A source's own `max_file_bytes` now governs both candidate selection and the download cap, and",
+        "the plan default is raised to 20 MiB, still well under GitHub's 50 MiB soft limit.",
         "",
         "The other half of the finding is a limit. The NVIDIA sources most likely to hold OEM automotive",
         "geometry hold none under a redistribution-permitting licence:",
@@ -1362,6 +1384,7 @@ def write_master_report(nvidia: dict, facts: dict, assets: list[dict], vehicles:
         ("OEM_CROSS_REFERENCE_REPORT.md", "the compatibility states, the evidence rule, its rejections"),
         ("IRANIAN_VEHICLE_DATABASE_REPORT.md", "the 21 Iranian-market vehicles and what is known about each"),
         ("ASSET_ACQUISITION_REPORT.md", "every acquisition run, stage by stage"),
+        ("VIEWER_COMPARISON_REPORT.md", "the viewer and its comparison mode"),
         ("COMPARISON_ENGINE_REPORT.md", "compare mode and the limits it states"),
         ("ASSEMBLY_COVERAGE_REPORT.md", "exploded assemblies and the evidence they do and do not carry"),
         ("MISSING_ASSETS_REPORT.md", "what is still missing, per component group"),
@@ -1610,6 +1633,82 @@ def write_missing_assets_report(facts: dict, scan: dict, component_files: dict) 
         "",
     ]
     write_text(REPORTS / "MISSING_ASSETS_REPORT.md", "\n".join(lines))
+
+
+def write_viewer_comparison_report(assets: list[dict]) -> None:
+    """The viewer and its comparison mode, as the brief's report list requires."""
+    total = len(assets)
+    components = sum(1 for a in assets if a.get("asset_type") == "component")
+    lines = [
+        "# Viewer and comparison report",
+        "",
+        "`viewer/index.html` is one page: the sidebar (filters, manufacturer tree, asset list) and",
+        "the 3D viewport with its HUD. Nothing here is a claim that the viewer rendered without",
+        "error: the checks that ran are named at the end.",
+        "",
+        "## Comparison mode",
+        "",
+        "- Two stored assets are loaded into one scene at a shared scale and placed side by side.",
+        "- One camera and one orbit control, so rotation and zoom stay synchronised.",
+        "- The panel compares, row by row, with `null` where a field has no value:",
+        "",
+    ]
+    lines += md_table(["Compared field", "Where it comes from"], [
+        ["Asset id, name, category, subcategory", "`ASSET_INDEX.json` and `data/components/<Category>.json`"],
+        ["World size in metres", "the loaded GLB, measured from the scene (Box3), not the accessor bounds"],
+        ["Documented dimensions", "the component record's `technical_accuracy.known_dimensions`"],
+        ["Triangles, meshes, materials, textures", "counted from the loaded GLB as it renders"],
+        ["Accuracy class, scale confidence, geometry source", "the derived component record"],
+        ["Licence and attribution required", "`metadata.json`"],
+        ["Compatibility state and evidence", "`data/components/<Category>.json` (state A, B or C)"],
+        ["OEM, alternative and superseded part numbers", "the accepted OEM cross-reference entry, `null` when none"],
+        ["Metadata available, source", "`metadata.json` presence and the source URL"],
+    ])
+    lines += [
+        "",
+        "**The comparison states its own limit in the panel:** `Visual comparison only - not an",
+        "interchangeability or fitment claim.` Two parts that look alike are not therefore",
+        "interchangeable, and a matching bounding box is not a fitment. No comparison result sets or",
+        "changes a compatibility state; only an evidence-backed OEM cross-reference entry does that.",
+        "",
+        "## The shareable link",
+        "",
+        "The filters are written into the page URL as they change and restored on load:",
+        "",
+        "`?brand=`, `?vehicle=`, `?year=`, `?category=`, `?accuracy=`, `?licence=`,",
+        "`?compatibility=`, `?part=` (the search text), `?asset=`, `?tab=` (compare or assemblies).",
+        "`?compat=` is still read when a link uses it, and `?q=` still works in place of `?part=`.",
+        "A copy-link button copies the current URL.",
+        "",
+        "## The rest of the page",
+        "",
+        "| Area | Behaviour |",
+        "| --- | --- |",
+        "| Filters | manufacturer, vehicle, year, category, accuracy, licence, compatibility state, search text |",
+        "| Manufacturer tree | manufacturer -> vehicle model -> component categories -> components, from `data/hierarchy/index.json`; a node with no stored data shows an empty state, selecting a node filters the list |",
+        "| X-Ray | opacity slider over the loaded materials |",
+        "| Part pick | raycast on click, the picked mesh is highlighted and named |",
+        "| Exploded view | slider over the assembly record from `data/exploded/index.json`, labelled as a computed visualisation |",
+        "| Compatibility panel | state badge, confidence, OEM and alternative part numbers, compatible vehicles, evidence |",
+        "| Iranian-market panel | the 21 Iranian vehicles from `data/iran_vehicles/index.json` |",
+        "| Mobile layout | single column, scrollable sidebar, touch-sized controls |",
+        "",
+        f"The list and the compare picker cover {total} stored assets, {components} of them components;",
+        "a whole vehicle can be compared with a component, which is how a generic stand-in is judged",
+        "against a real model.",
+        "",
+        "## What was checked, and what was not",
+        "",
+        "- The report data the viewer reads (`ASSET_INDEX.json`, `data/hierarchy`, `data/vehicles`,",
+        "  `data/compatibility`, `data/exploded`, `data/iran_vehicles`, `data/components`) is validated",
+        "  by `07_TOOLS_AND_CONVERSION/Intelligence/validate_intelligence.py` and",
+        "  `07_TOOLS_AND_CONVERSION/Validation/validate_repo.py` on every push.",
+        "- The viewer itself is checked by loading it in a browser and reading",
+        "  `window.__viewerState` and `window.__viewerApi`; a claim about how a particular page",
+        "  rendered belongs in the changelog or commit message where that check was made, not here.",
+        "",
+    ]
+    write_text(REPORTS / "VIEWER_COMPARISON_REPORT.md", "\n".join(lines))
 
 
 def write_attribution_file(assets: list[dict]) -> None:

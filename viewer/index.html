@@ -399,9 +399,12 @@ function writeFiltersToDom() {
 
 function urlParams() {
   const params = new URLSearchParams();
-  for (const key of ['brand', 'vehicle', 'year', 'category', 'accuracy', 'licence', 'compat']) {
+  for (const key of ['brand', 'vehicle', 'year', 'category', 'accuracy', 'licence']) {
     if (filters[key]) params.set(key, filters[key]);
   }
+  // The compatibility state is written as ?compatibility= (the name the load
+  // side reads); ?compat= is still accepted when a link uses it.
+  if (filters.compat) params.set('compatibility', filters.compat);
   if (filters.q) params.set('part', filters.q);
   if (state.loaded) params.set('asset', state.loaded);
   if (mode !== 'explorer') params.set('tab', mode);
@@ -1318,7 +1321,7 @@ try {
   filters.category = params.get('category') || '';
   filters.accuracy = params.get('accuracy') || '';
   filters.licence = params.get('licence') || '';
-  filters.compat = params.get('compatibility') || '';
+  filters.compat = params.get('compatibility') || params.get('compat') || '';
   filters.q = params.get('part') || params.get('q') || '';
   writeFiltersToDom();
   if (params.get('tab') === 'compare' || params.get('tab') === 'assemblies') setMode(params.get('tab'));
