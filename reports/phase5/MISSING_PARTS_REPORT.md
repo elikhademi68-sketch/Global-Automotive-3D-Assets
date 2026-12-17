@@ -1,8 +1,9 @@
 # Missing parts report (generated)
 
 Source: `data/discovery/missing_parts_candidates.json` (scan of the approved SimReady mirror).
-Candidates are file names from the directory listing: none was downloaded, so its licence,
-SHA-256 and geometry are not verified and nothing was acquired in Phase 5.
+Candidates are file names from the directory listing that are not stored in the repository:
+none of them was downloaded, so its licence, SHA-256 and geometry are not verified, and no
+file is acquired by this report.
 
 | Scan measure | Value |
 | --- | --- |
