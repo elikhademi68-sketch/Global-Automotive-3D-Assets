@@ -79,13 +79,19 @@ def _as_index(value: Any) -> int | None:
 def parse_glb(path: str | Path) -> GLBReport:
     """Parse and structurally validate a .glb file. Never raises for bad input."""
     file_path = Path(path)
-    report = GLBReport(path=str(file_path))
-
     if not file_path.is_file():
+        report = GLBReport(path=str(file_path))
         report.errors.append("file not found")
         return report
+    return parse_glb_bytes(file_path.read_bytes(), str(file_path))
 
-    report.sha256, report.size_bytes = sha256_and_size(file_path)
+
+def parse_glb_bytes(data: bytes, label: str = "<bytes>") -> GLBReport:
+    """Parse a GLB held in memory (used by the acquisition pipeline)."""
+    report = GLBReport(path=label)
+    report.size_bytes = len(data)
+    report.sha256 = hashlib.sha256(data).hexdigest()
+
     if report.size_bytes > GITHUB_HARD_BYTES:
         report.errors.append(
             f"file is {report.size_bytes / 1048576:.1f} MiB; GitHub rejects blobs above 100 MiB "
@@ -97,7 +103,6 @@ def parse_glb(path: str | Path) -> GLBReport:
             "(consider Git LFS)"
         )
 
-    data = file_path.read_bytes()
     if len(data) < 12:
         report.errors.append("file is shorter than the 12-byte GLB header")
         return report
