@@ -472,7 +472,7 @@ def validate_assembly(asset_id: str, path: str, record: dict[str, Any]) -> dict[
                    "unreachable_components": len(unreachable), "identity_checked": identity_checked,
                    "name_mismatches": name_mismatch},
         "identity_confidence": identity_confidence,
-        "reachability_ratio": round(reachability_ratio, 5),
+        "reachability_ratio": round(reachable_ratio, 5),
         "radial_extent_model_units": round(radial_extent, 5),
         "semantic": {"classified_components": classified, "unclassified_components": unclassified,
                      "by_system": dict(sorted(semantic_by_system.items())),
