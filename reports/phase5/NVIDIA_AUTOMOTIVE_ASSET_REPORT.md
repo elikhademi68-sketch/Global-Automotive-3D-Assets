@@ -8,29 +8,29 @@ reason, rather than being left out.
 
 | Prefix | Files in the mirror | Stored assets | Phase 5 plan |
 | --- | --- | --- | --- |
-| `airSystem_` | 9 | 9 | mapped |
-| `bodyPart_` | 67 | 67 | mapped |
-| `brakeSystem_` | 12 | 12 | mapped |
-| `carFrame_` | 1 | 0 | mapped |
-| `consumable_` | 77 | 31 | not mapped |
-| `coolingSystem_` | 14 | 13 | mapped |
-| `drivetrain_` | 15 | 15 | mapped |
-| `electricalSystem_` | 12 | 12 | mapped |
-| `engineAssembly_` | 4 | 2 | mapped |
-| `engineComponent_` | 52 | 52 | mapped |
-| `engine_gasket_` | 2 | 0 | mapped |
-| `exhaustSystem_` | 10 | 10 | mapped |
-| `factory_` | 15 | 15 | mapped |
-| `fuelSystem_` | 13 | 13 | mapped |
-| `hardware_` | 3 | 3 | mapped |
-| `hvac_` | 6 | 6 | mapped |
-| `interiorPart_` | 16 | 16 | mapped |
-| `screw_` | 1 | 1 | mapped |
-| `steeringSystem_` | 12 | 12 | mapped |
-| `steering_` | 3 | 0 | not mapped |
-| `suspension_` | 22 | 22 | mapped |
-| `transmissionSystem_` | 0 | 0 | mapped |
-| `wheelAssembly_` | 9 | 9 | mapped |
+| `airSystem_` | 9 | 9 | mapped by prefix |
+| `bodyPart_` | 67 | 67 | mapped by prefix |
+| `brakeSystem_` | 12 | 12 | mapped by prefix |
+| `carFrame_` | 1 | 0 | mapped by prefix |
+| `consumable_` | 77 | 31 | named files only |
+| `coolingSystem_` | 14 | 13 | mapped by prefix |
+| `drivetrain_` | 15 | 15 | mapped by prefix |
+| `electricalSystem_` | 12 | 12 | mapped by prefix |
+| `engineAssembly_` | 4 | 2 | mapped by prefix |
+| `engineComponent_` | 52 | 52 | mapped by prefix |
+| `engine_gasket_` | 2 | 0 | mapped by prefix |
+| `exhaustSystem_` | 10 | 10 | mapped by prefix |
+| `factory_` | 15 | 15 | mapped by prefix |
+| `fuelSystem_` | 13 | 13 | mapped by prefix |
+| `hardware_` | 3 | 3 | mapped by prefix |
+| `hvac_` | 6 | 6 | mapped by prefix |
+| `interiorPart_` | 16 | 16 | mapped by prefix |
+| `screw_` | 1 | 1 | mapped by prefix |
+| `steeringSystem_` | 12 | 12 | mapped by prefix |
+| `steering_` | 3 | 0 | mapped by prefix |
+| `suspension_` | 22 | 22 | mapped by prefix |
+| `transmissionSystem_` | 0 | 0 | mapped by prefix |
+| `wheelAssembly_` | 9 | 9 | mapped by prefix |
 
 `Stored assets` counts the assets in `ASSET_INDEX.json` whose SimReady source file starts with that
 prefix. It includes assets acquired in earlier phases, which is why a prefix can show more stored

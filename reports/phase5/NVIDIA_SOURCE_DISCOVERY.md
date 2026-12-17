@@ -64,31 +64,31 @@ beside the automotive ones. The directory prefix is the only reliable way to tel
 this table is the mapping the acquisition plan uses. A prefix that holds no automotive geometry
 is never mapped.
 
-| Prefix | Files in the mirror | Stored assets | Mapped by the Phase 5 plan |
+| Prefix | Files in the mirror | Stored assets | Phase 5 plan |
 | --- | --- | --- | --- |
-| `airSystem_` | 9 | 9 | yes |
-| `bodyPart_` | 67 | 67 | yes |
-| `brakeSystem_` | 12 | 12 | yes |
-| `carFrame_` | 1 | 0 | yes |
-| `consumable_` | 77 | 31 | no |
-| `coolingSystem_` | 14 | 13 | yes |
-| `drivetrain_` | 15 | 15 | yes |
-| `electricalSystem_` | 12 | 12 | yes |
-| `engineAssembly_` | 4 | 2 | yes |
-| `engineComponent_` | 52 | 52 | yes |
-| `engine_gasket_` | 2 | 0 | yes |
-| `exhaustSystem_` | 10 | 10 | yes |
-| `factory_` | 15 | 15 | yes |
-| `fuelSystem_` | 13 | 13 | yes |
-| `hardware_` | 3 | 3 | yes |
-| `hvac_` | 6 | 6 | yes |
-| `interiorPart_` | 16 | 16 | yes |
-| `screw_` | 1 | 1 | yes |
-| `steeringSystem_` | 12 | 12 | yes |
-| `steering_` | 3 | 0 | no |
-| `suspension_` | 22 | 22 | yes |
-| `transmissionSystem_` | 0 | 0 | yes |
-| `wheelAssembly_` | 9 | 9 | yes |
+| `airSystem_` | 9 | 9 | mapped by prefix |
+| `bodyPart_` | 67 | 67 | mapped by prefix |
+| `brakeSystem_` | 12 | 12 | mapped by prefix |
+| `carFrame_` | 1 | 0 | mapped by prefix |
+| `consumable_` | 77 | 31 | named files only |
+| `coolingSystem_` | 14 | 13 | mapped by prefix |
+| `drivetrain_` | 15 | 15 | mapped by prefix |
+| `electricalSystem_` | 12 | 12 | mapped by prefix |
+| `engineAssembly_` | 4 | 2 | mapped by prefix |
+| `engineComponent_` | 52 | 52 | mapped by prefix |
+| `engine_gasket_` | 2 | 0 | mapped by prefix |
+| `exhaustSystem_` | 10 | 10 | mapped by prefix |
+| `factory_` | 15 | 15 | mapped by prefix |
+| `fuelSystem_` | 13 | 13 | mapped by prefix |
+| `hardware_` | 3 | 3 | mapped by prefix |
+| `hvac_` | 6 | 6 | mapped by prefix |
+| `interiorPart_` | 16 | 16 | mapped by prefix |
+| `screw_` | 1 | 1 | mapped by prefix |
+| `steeringSystem_` | 12 | 12 | mapped by prefix |
+| `steering_` | 3 | 0 | mapped by prefix |
+| `suspension_` | 22 | 22 | mapped by prefix |
+| `transmissionSystem_` | 0 | 0 | mapped by prefix |
+| `wheelAssembly_` | 9 | 9 | mapped by prefix |
 
 `transmissionSystem_` holds **0 files in the GLB mirror**: the plan's mapping of it acquires
 nothing. It stays mapped so a future file under that prefix is picked up rather than silently

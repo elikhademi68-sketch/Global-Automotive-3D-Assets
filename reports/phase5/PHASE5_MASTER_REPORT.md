@@ -32,9 +32,11 @@ validated asset, and no stage is counted twice.
 | Stage | Count | Source of the number |
 | --- | --- | --- |
 | Assets in the library now | 1428 | `ASSET_INDEX.json` |
+| Assets in the library before the acquisition runs that record asset ids | 1428 | now minus the ids those runs recorded |
+| Assets those runs validated and added | 0 | `validated_asset_ids` in `acquisition_report.json` |
 | NVIDIA automotive file names discovered | 375 | the SimReady `glb/` tree listing, automotive prefixes |
-| Of those, under a prefix or name the plan maps | 295 | `acquisition_plan.json` prefix and id maps |
-| Individually named files in the plan (id map) | 31 | `acquisition_plan.json` `id_map` |
+| Of those, under a prefix the plan maps | 298 | `acquisition_plan.json` `prefix_map` |
+| Individually named files the plan maps | 31 | `acquisition_plan.json` `id_map` |
 | Downloaded in the latest run | 63 | run `2026-12-17T20:52:46Z` |
 | Converted in the latest run | 0 | run `2026-12-17T20:52:46Z` |
 | Validated GLB in the latest run | 63 | run `2026-12-17T20:52:46Z` |

@@ -31,10 +31,10 @@ directory listing. A file name is never evidence of a licence, a part number or 
 | Scan measure | Value |
 | --- | --- |
 | GLB files in the mirror | 2595 |
-| Files under a mapped prefix | 324 |
+| Files under a mapped prefix | 327 |
 | Files under an excluded prefix | 22 |
-| Files under no mapped prefix | 2249 |
-| Distinct unmapped prefixes | 172 |
+| Files under no mapped prefix | 2246 |
+| Distinct unmapped prefixes | 171 |
 
 | Group | Candidates | Match rule |
 | --- | --- | --- |
@@ -62,7 +62,6 @@ here with what they turned out to be, so a prefix is never silently ignored:
 | `tiretool` | 6 | 37899016 | tyre-service tools, not parts of a vehicle: not mapped |
 | `vehicle` | 5 | 26749588 | a forklift, not an automotive component: not mapped |
 | `extrusion` | 3 | 996948 | aluminium profile stock, not an automotive part: not mapped |
-| `steering` | 3 | 2229656 | steering-rack parts, mapped to steering |
 | `engine` | 2 | 880104 | engine gaskets, mapped to engine |
 
 ## Industrial assets never classified as automotive

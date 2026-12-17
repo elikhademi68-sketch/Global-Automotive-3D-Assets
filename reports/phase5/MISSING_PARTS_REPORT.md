@@ -8,10 +8,10 @@ file is acquired by this report.
 | Scan measure | Value |
 | --- | --- |
 | GLB files in glb/ | 2595 |
-| Files under mapped prefixes | 324 |
+| Files under mapped prefixes | 327 |
 | Files under excluded prefixes | 22 |
-| Unclassified files | 2249 |
-| Unclassified prefixes | 172 |
+| Unclassified files | 2246 |
+| Unclassified prefixes | 171 |
 | Probe pages read | 3 |
 
 ## Candidate groups
@@ -101,7 +101,7 @@ file is acquired by this report.
 | climate | 6 | 20874092 | climate_heater_dieselTorpedo_a01, climate_heater_electricBox_a01, climate_heater_portableElectric_a01, climate_shopFan_airMover_a01, climate_shopFan_floorAxial_a01 |
 | conveyor | 6 | 30525688 | conveyor_belt_a02, conveyor_belt_a05, conveyor_belt_a08, conveyor_belt_a35, conveyor_belt_a47 |
 
-… 112 more prefixes in the data file.
+… 111 more prefixes in the data file.
 
 ## Next steps for a candidate
 
