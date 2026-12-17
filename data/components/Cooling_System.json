@@ -3,7 +3,7 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
   "category": "Cooling_System",
   "title": "Cooling",
-  "asset_count": 21,
+  "asset_count": 23,
   "subcategories": [
     {
       "id": "radiators",
@@ -42,8 +42,10 @@
     {
       "id": "cooling_misc",
       "title": "Other cooling parts",
-      "asset_count": 7,
+      "asset_count": 9,
       "asset_ids": [
+        "G3D-SIMREADY-CONSUMABLE-HOSE-COOLANT-A01",
+        "G3D-SIMREADY-CONSUMABLE-HOSE-COOLANT-A02",
         "G3D-SIMREADY-COOLINGSYSTEM-COOLANT-RESERVOIR-TANK-A01",
         "G3D-SIMREADY-COOLINGSYSTEM-COOLANT-RESERVOIR-TANK-C01",
         "G3D-SIMREADY-COOLINGSYSTEM-COOLANT-RESERVOIR-TANK-E01",
@@ -543,6 +545,144 @@
         "scale_confidence": "normalised",
         "geometry_quality": "19676 triangles, 19452 vertices, 1 meshes, 1 nodes",
         "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-HOSE-COOLANT-A01",
+      "name": "Hose Coolant (variant a01)",
+      "category": "Cooling_System",
+      "subcategory": "cooling_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Hose_Coolant_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Hose_Coolant_Variant_A01_SimReady/consumable_hose_coolant_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_hose_coolant_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_hose_coolant_a01.glb",
+      "sha256": "9580797c6496a944867ce336689734e4d1292412b7f043c82aee537d3eaebc0c",
+      "file_size_bytes": 258352,
+      "polygon_count": 18174,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Hose_Coolant_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -13093.0,
+            -5852.0,
+            -32767.0
+          ],
+          "max": [
+            13093.0,
+            5852.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -13093.0,
+            -5852.0,
+            -32767.0
+          ],
+          "max": [
+            13093.0,
+            5852.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "18174 triangles, 10068 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-HOSE-COOLANT-A02",
+      "name": "Hose Coolant (variant a02)",
+      "category": "Cooling_System",
+      "subcategory": "cooling_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Hose_Coolant_Variant_A02_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Hose_Coolant_Variant_A02_SimReady/consumable_hose_coolant_a02.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_hose_coolant_a02.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_hose_coolant_a02.glb",
+      "sha256": "48160cf3c3ab7cb8a2572e071f32e0e85cdba0a022db00101dee66f86db6da9e",
+      "file_size_bytes": 286536,
+      "polygon_count": 25272,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Hose_Coolant_Variant_A02_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -8457.0,
+            -4700.0,
+            -32767.0
+          ],
+          "max": [
+            8457.0,
+            4700.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -8457.0,
+            -4700.0,
+            -32767.0
+          ],
+          "max": [
+            8457.0,
+            4700.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "25272 triangles, 14809 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
         "validation_status": "valid"
       }
     },

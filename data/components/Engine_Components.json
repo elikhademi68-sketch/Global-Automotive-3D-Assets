@@ -3,7 +3,7 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
   "category": "Engine_Components",
   "title": "Engine",
-  "asset_count": 122,
+  "asset_count": 137,
   "subcategories": [
     {
       "id": "engine_blocks",
@@ -69,8 +69,11 @@
     {
       "id": "timing_systems",
       "title": "Timing systems (chains, belts, sprockets)",
-      "asset_count": 14,
+      "asset_count": 17,
       "asset_ids": [
+        "G3D-SIMREADY-CONSUMABLE-BELT-SERPENTINE-A01",
+        "G3D-SIMREADY-CONSUMABLE-BELT-TIMING-A01",
+        "G3D-SIMREADY-CONSUMABLE-BELT-TIMING-PACKAGED-A01",
         "G3D-SIMREADY-ENGINECOMPONENT-BELT-SERPENTINE-A01",
         "G3D-SIMREADY-ENGINECOMPONENT-BELT-TENSIONER-A01",
         "G3D-SIMREADY-ENGINECOMPONENT-IDLER-PULLEY-A01",
@@ -159,7 +162,7 @@
     {
       "id": "air_filters",
       "title": "Air filters",
-      "asset_count": 11,
+      "asset_count": 14,
       "asset_ids": [
         "G3D-KAYQUER-CARPARTS-AIR-FILTER-N1",
         "G3D-KAYQUER-CARPARTS-AIR-FILTER-N2",
@@ -171,7 +174,10 @@
         "G3D-SIMREADY-AIRSYSTEM-AIR-FILTER-BOX-A01",
         "G3D-SIMREADY-AIRSYSTEM-AIR-FILTER-BOX-C01",
         "G3D-SIMREADY-AIRSYSTEM-AIR-FILTER-BOX-D01",
-        "G3D-SIMREADY-AIRSYSTEM-AIR-FILTER-C01"
+        "G3D-SIMREADY-AIRSYSTEM-AIR-FILTER-C01",
+        "G3D-SIMREADY-CONSUMABLE-AIR-FILTER-CYLINDRICAL-A01",
+        "G3D-SIMREADY-CONSUMABLE-AIR-FILTER-ENGINE-A01",
+        "G3D-SIMREADY-CONSUMABLE-AIR-FILTER-ENGINE-B01"
       ]
     },
     {
@@ -186,8 +192,10 @@
     {
       "id": "intake_manifolds",
       "title": "Intake manifolds",
-      "asset_count": 0,
-      "asset_ids": []
+      "asset_count": 1,
+      "asset_ids": [
+        "G3D-SIMREADY-ENGINE-GASKET-INTAKEMANIFOLD-A01"
+      ]
     },
     {
       "id": "exhaust_manifolds",
@@ -234,7 +242,7 @@
     {
       "id": "engine_misc",
       "title": "Other engine parts",
-      "asset_count": 9,
+      "asset_count": 11,
       "asset_ids": [
         "G3D-MINT-COMP-FOUR-CYLINDER-CAR-ENGINE",
         "G3D-MINT-COMP-FOUR-STROKE-ENGINE-CUTAWAY",
@@ -244,13 +252,15 @@
         "G3D-MINT-COMP-SMALL-PETROL-ENGINE",
         "G3D-MINT-COMP-TWO-STROKE-ENGINE-CUTAWAY",
         "G3D-MINT-COMP-V12-ENGINE",
-        "G3D-MINT-COMP-V6-CAR-ENGINE"
+        "G3D-MINT-COMP-V6-CAR-ENGINE",
+        "G3D-SIMREADY-ENGINEASSEMBLY-ELECTRIC-ENGINE-A01",
+        "G3D-SIMREADY-ENGINEASSEMBLY-V8-ENGINE-A01"
       ]
     },
     {
       "id": "unclassified",
       "title": "Unclassified (name matched no subcategory keyword)",
-      "asset_count": 10,
+      "asset_count": 16,
       "asset_ids": [
         "G3D-KAYQUER-CARPARTS-INTERCOOLER-N1",
         "G3D-KAYQUER-CARPARTS-INTERCOOLER-N2",
@@ -261,7 +271,13 @@
         "G3D-SIMREADY-AIRSYSTEM-COMPRESSOR-A01",
         "G3D-SIMREADY-AIRSYSTEM-COMPRESSOR-B01",
         "G3D-SIMREADY-AIRSYSTEM-COMPRESSOR-C01",
-        "G3D-SIMREADY-AIRSYSTEM-COMPRESSOR-D01"
+        "G3D-SIMREADY-AIRSYSTEM-COMPRESSOR-D01",
+        "G3D-SIMREADY-CONSUMABLE-OIL-SEAL-LARGE-B01",
+        "G3D-SIMREADY-CONSUMABLE-OIL-SEAL-LARGE-C01",
+        "G3D-SIMREADY-CONSUMABLE-OIL-SEAL-LARGE-D01",
+        "G3D-SIMREADY-CONSUMABLE-OIL-SEAL-LARGE-E01",
+        "G3D-SIMREADY-CONSUMABLE-OIL-SEAL-LARGE-F01",
+        "G3D-SIMREADY-ENGINE-GASKET-HEAD-B01"
       ]
     }
   ],
@@ -5083,6 +5099,1041 @@
         "scale_confidence": "measured",
         "geometry_quality": "244110 triangles, 139894 vertices, 2 meshes, 7 nodes",
         "texture_quality": "27 textures, 27 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-AIR-FILTER-CYLINDRICAL-A01",
+      "name": "Air Filter Cylindrical (variant a01)",
+      "category": "Engine_Components",
+      "subcategory": "air_filters",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Air_Filter_Cylindrical_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Air_Filter_Cylindrical_Variant_A01_SimReady/consumable_air_filter_cylindrical_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_air_filter_cylindrical_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_air_filter_cylindrical_a01.glb",
+      "sha256": "d5924f6a01fad5d609c1a1766b66218a02cb02ded81b027e5c99e68d40ca1029",
+      "file_size_bytes": 3483916,
+      "polygon_count": 330204,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Air_Filter_Cylindrical_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -22778.0,
+            -32767.0,
+            -22778.0
+          ],
+          "max": [
+            22778.0,
+            32767.0,
+            22778.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -22778.0,
+            -32767.0,
+            -22778.0
+          ],
+          "max": [
+            22778.0,
+            32767.0,
+            22778.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "330204 triangles, 196268 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "8 textures, 8 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-AIR-FILTER-ENGINE-A01",
+      "name": "Air Filter Engine (variant a01)",
+      "category": "Engine_Components",
+      "subcategory": "air_filters",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Air_Filter_Engine_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Air_Filter_Engine_Variant_A01_SimReady/consumable_air_filter_engine_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_air_filter_engine_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_air_filter_engine_a01.glb",
+      "sha256": "04edb930e984ce5f665f7b51237eb99a75a0df0811de51d2214a41871cc01353",
+      "file_size_bytes": 3089680,
+      "polygon_count": 436864,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Air_Filter_Engine_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -30763.0,
+            -8008.0,
+            -32767.0
+          ],
+          "max": [
+            30763.0,
+            8008.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -30763.0,
+            -8008.0,
+            -32767.0
+          ],
+          "max": [
+            30763.0,
+            8008.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "436864 triangles, 236514 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "8 textures, 8 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-AIR-FILTER-ENGINE-B01",
+      "name": "Air Filter Engine (variant b01)",
+      "category": "Engine_Components",
+      "subcategory": "air_filters",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Air_Filter_Engine_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Air_Filter_Engine_Variant_B01_SimReady/consumable_air_filter_engine_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_air_filter_engine_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_air_filter_engine_b01.glb",
+      "sha256": "ffc2c34c794f3a89dfc27f66694fb54c24acac5be6234d7d43852f58ea0fe07a",
+      "file_size_bytes": 1707756,
+      "polygon_count": 212448,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Air_Filter_Engine_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -3980.0,
+            -26919.0
+          ],
+          "max": [
+            32767.0,
+            3980.0,
+            26919.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -3980.0,
+            -26919.0
+          ],
+          "max": [
+            32767.0,
+            3980.0,
+            26919.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "212448 triangles, 114751 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-BELT-SERPENTINE-A01",
+      "name": "Belt Serpentine (variant a01)",
+      "category": "Engine_Components",
+      "subcategory": "timing_systems",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Belt_Serpentine_Variant_A01_SimReady_2/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Belt_Serpentine_Variant_A01_SimReady_2/consumable_belt_serpentine_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_belt_serpentine_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_belt_serpentine_a01.glb",
+      "sha256": "fa726409511ddad6cb2e1ebe0e59caeebe2b98f3962b3bf770e67cee0d572bb0",
+      "file_size_bytes": 656640,
+      "polygon_count": 73146,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Belt_Serpentine_Variant_A01_SimReady_2/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -12877.0,
+            -1324.0,
+            -32767.0
+          ],
+          "max": [
+            12877.0,
+            1324.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -12877.0,
+            -1324.0,
+            -32767.0
+          ],
+          "max": [
+            12877.0,
+            1324.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "73146 triangles, 50200 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-BELT-TIMING-A01",
+      "name": "Belt Timing (variant a01)",
+      "category": "Engine_Components",
+      "subcategory": "timing_systems",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Belt_Timing_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Belt_Timing_Variant_A01_SimReady/consumable_belt_timing_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_belt_timing_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_belt_timing_a01.glb",
+      "sha256": "5139f5f45bd974f07bb9a2005838373bc9e7af3e267b391425fc7c49957ddce4",
+      "file_size_bytes": 397576,
+      "polygon_count": 65664,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Belt_Timing_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -3292.0,
+            -29987.0
+          ],
+          "max": [
+            32767.0,
+            3292.0,
+            29987.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -3292.0,
+            -29987.0
+          ],
+          "max": [
+            32767.0,
+            3292.0,
+            29987.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "65664 triangles, 38318 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-BELT-TIMING-PACKAGED-A01",
+      "name": "Belt Timing Packaged (variant a01)",
+      "category": "Engine_Components",
+      "subcategory": "timing_systems",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Belt_Timing_Packaged_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Belt_Timing_Packaged_Variant_A01_SimReady/consumable_belt_timing_packaged_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_belt_timing_packaged_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_belt_timing_packaged_a01.glb",
+      "sha256": "23a0bdcedc2440f5364da661318914d57fdc597ed741b906d365b7b4774789d1",
+      "file_size_bytes": 462460,
+      "polygon_count": 44108,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Belt_Timing_Packaged_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -8729.0,
+            -1500.0,
+            -32767.0
+          ],
+          "max": [
+            8729.0,
+            1500.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -8729.0,
+            -1500.0,
+            -32767.0
+          ],
+          "max": [
+            8729.0,
+            1500.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "44108 triangles, 40120 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-OIL-SEAL-LARGE-B01",
+      "name": "Oil Seal Large (variant b01)",
+      "category": "Engine_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Oil_Seal_Large_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Oil_Seal_Large_Variant_B01_SimReady/consumable_oil_seal_large_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_oil_seal_large_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_oil_seal_large_b01.glb",
+      "sha256": "ce5b0ea3c372e7a8701add299b03f8d8e00feb76ff68cbb624e88884e5f9c2d4",
+      "file_size_bytes": 251808,
+      "polygon_count": 21930,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Oil_Seal_Large_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -2552.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            2552.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -2552.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            2552.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "21930 triangles, 11668 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-OIL-SEAL-LARGE-C01",
+      "name": "Oil Seal Large (variant c01)",
+      "category": "Engine_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Oil_Seal_Large_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Oil_Seal_Large_Variant_C01_SimReady/consumable_oil_seal_large_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_oil_seal_large_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_oil_seal_large_c01.glb",
+      "sha256": "9d66dbc90322f4437185628d31178e573f90e7ca343ffd066c029702b5942b6d",
+      "file_size_bytes": 181348,
+      "polygon_count": 8580,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Oil_Seal_Large_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -3896.0,
+            -32703.0
+          ],
+          "max": [
+            32767.0,
+            3896.0,
+            32703.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -3896.0,
+            -32703.0
+          ],
+          "max": [
+            32767.0,
+            3896.0,
+            32703.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "8580 triangles, 4618 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-OIL-SEAL-LARGE-D01",
+      "name": "Oil Seal Large (variant d01)",
+      "category": "Engine_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Oil_Seal_Large_Variant_D01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Oil_Seal_Large_Variant_D01_SimReady/consumable_oil_seal_large_d01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_oil_seal_large_d01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_oil_seal_large_d01.glb",
+      "sha256": "dabae530b00064cf12512493c00a8e1cdc8f57ca5196329f620d9b29c30f6510",
+      "file_size_bytes": 199180,
+      "polygon_count": 10680,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Oil_Seal_Large_Variant_D01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -4888.0,
+            -32703.0
+          ],
+          "max": [
+            32767.0,
+            4888.0,
+            32703.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -4888.0,
+            -32703.0
+          ],
+          "max": [
+            32767.0,
+            4888.0,
+            32703.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "10680 triangles, 6876 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-OIL-SEAL-LARGE-E01",
+      "name": "Oil Seal Large (variant e01)",
+      "category": "Engine_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Oil_Seal_Large_Variant_E01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Oil_Seal_Large_Variant_E01_SimReady/consumable_oil_seal_large_e01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_oil_seal_large_e01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_oil_seal_large_e01.glb",
+      "sha256": "a68388172b1a4585d7590257d41ad3ea035b78f4d42658137acc6b5b7f7aaaef",
+      "file_size_bytes": 192548,
+      "polygon_count": 9580,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Oil_Seal_Large_Variant_E01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -4728.0,
+            -32703.0
+          ],
+          "max": [
+            32767.0,
+            4728.0,
+            32703.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -4728.0,
+            -32703.0
+          ],
+          "max": [
+            32767.0,
+            4728.0,
+            32703.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "9580 triangles, 6213 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-OIL-SEAL-LARGE-F01",
+      "name": "Oil Seal Large (variant f01)",
+      "category": "Engine_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Oil_Seal_Large_Variant_F01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Oil_Seal_Large_Variant_F01_SimReady/consumable_oil_seal_large_f01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_oil_seal_large_f01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_oil_seal_large_f01.glb",
+      "sha256": "4846d0e79c4c18a377084db261e243e9cb2c85c1fba58b765afd589b381e1354",
+      "file_size_bytes": 189580,
+      "polygon_count": 9180,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Oil_Seal_Large_Variant_F01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -5748.0,
+            -32703.0
+          ],
+          "max": [
+            32767.0,
+            5748.0,
+            32703.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -5748.0,
+            -32703.0
+          ],
+          "max": [
+            32767.0,
+            5748.0,
+            32703.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "9180 triangles, 5876 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-ENGINE-GASKET-HEAD-B01",
+      "name": "Gasket Head (variant b01)",
+      "category": "Engine_Components",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Gasket_Head_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Gasket_Head_Variant_B01_SimReady/engine_gasket_head_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/engine_gasket_head_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-assemblies",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "engine_gasket_head_b01.glb",
+      "sha256": "5adc631e859afb9f704d48ca0e46d273dccc200d8a6d8ba4ce83036cfa2ed702",
+      "file_size_bytes": 332580,
+      "polygon_count": 34328,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Gasket_Head_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -13297.0,
+            -536.0,
+            -32767.0
+          ],
+          "max": [
+            13297.0,
+            536.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); these files declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres - read the real size from the loaded scene Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -13297.0,
+            -536.0,
+            -32767.0
+          ],
+          "max": [
+            13297.0,
+            536.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "34328 triangles, 24047 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-ENGINE-GASKET-INTAKEMANIFOLD-A01",
+      "name": "Gasket IntakeManifold (variant a01)",
+      "category": "Engine_Components",
+      "subcategory": "intake_manifolds",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Gasket_IntakeManifold_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Gasket_IntakeManifold_Variant_A01_SimReady/engine_gasket_intakemanifold_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/engine_gasket_intakeManifold_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-assemblies",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "engine_gasket_intakeManifold_a01.glb",
+      "sha256": "bed8ba71c4402769ebba38dcc08dd6102498a75166323855b9f0bc9770ef9f1e",
+      "file_size_bytes": 547524,
+      "polygon_count": 27440,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Gasket_IntakeManifold_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -9157.0,
+            -3696.0,
+            -32767.0
+          ],
+          "max": [
+            9157.0,
+            3696.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); these files declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres - read the real size from the loaded scene Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -9157.0,
+            -3696.0,
+            -32767.0
+          ],
+          "max": [
+            9157.0,
+            3696.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "27440 triangles, 18443 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "5 textures, 5 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-ENGINEASSEMBLY-ELECTRIC-ENGINE-A01",
+      "name": "Electric Engine (variant a01)",
+      "category": "Engine_Components",
+      "subcategory": "engine_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Electric_Engine_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Electric_Engine_Variant_A01_SimReady/engineassembly_electric_engine_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/engineAssembly_electric_engine_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-assemblies",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "engineAssembly_electric_engine_a01.glb",
+      "sha256": "e0ed9e05df3a5b9ed43f201328737d673dc09ab0ddc5af18481ab7ce3657f515",
+      "file_size_bytes": 3699908,
+      "polygon_count": 544912,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Electric_Engine_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -14713.0,
+            -31887.0
+          ],
+          "max": [
+            32767.0,
+            14713.0,
+            31887.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); these files declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres - read the real size from the loaded scene Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -14713.0,
+            -31887.0
+          ],
+          "max": [
+            32767.0,
+            14713.0,
+            31887.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "544912 triangles, 322040 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "10 textures, 10 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-ENGINEASSEMBLY-V8-ENGINE-A01",
+      "name": "V8 Engine (variant a01)",
+      "category": "Engine_Components",
+      "subcategory": "engine_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/V8_Engine_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/V8_Engine_Variant_A01_SimReady/engineassembly_v8_engine_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/engineAssembly_v8_engine_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-assemblies",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "engineAssembly_v8_engine_a01.glb",
+      "sha256": "81aba741bd84fea0b3021bf11cc874dc38790942049996b23508f9002c6f01d1",
+      "file_size_bytes": 7396128,
+      "polygon_count": 958765,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/V8_Engine_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); these files declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres - read the real size from the loaded scene Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "958765 triangles, 550222 vertices, 11 meshes, 43 nodes",
+        "texture_quality": "44 textures, 44 images, embedded=True, webp=True",
         "validation_status": "valid"
       }
     },

@@ -8,9 +8,9 @@ computed from the committed records.
 
 | Measure | Value |
 | --- | --- |
-| Stored assets | 1365 |
+| Stored assets | 1428 |
 | Complete vehicles | 709 |
-| Components | 656 |
+| Components | 719 |
 | Manufacturer records | 46 |
 | Manufacturers with vehicle records | 11 |
 | Vehicle records | 13 |

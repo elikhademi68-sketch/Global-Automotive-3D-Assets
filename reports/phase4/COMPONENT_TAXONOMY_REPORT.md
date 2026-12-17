@@ -10,20 +10,20 @@ are counted under `unclassified`.
 | Braking_Components | 38 | 8 | 7 | 1 |
 | Chassis_Components | 20 | 4 | 4 | 0 |
 | Complete_Vehicles | 0 | 0 | 0 | 0 |
-| Cooling_System | 21 | 4 | 3 | 1 |
-| Electrical_Components | 21 | 11 | 5 | 6 |
-| Engine_Components | 122 | 20 | 17 | 3 |
+| Cooling_System | 23 | 4 | 3 | 1 |
+| Electrical_Components | 27 | 11 | 5 | 6 |
+| Engine_Components | 137 | 20 | 18 | 2 |
 | Exhaust_System | 24 | 6 | 5 | 1 |
-| Exterior_Components | 88 | 7 | 6 | 1 |
-| Fasteners_And_Small_Parts | 0 | 7 | 0 | 7 |
-| Fuel_System | 13 | 6 | 5 | 1 |
-| HVAC_System | 6 | 7 | 1 | 6 |
+| Exterior_Components | 96 | 7 | 6 | 1 |
+| Fasteners_And_Small_Parts | 19 | 8 | 5 | 3 |
+| Fuel_System | 15 | 6 | 5 | 1 |
+| HVAC_System | 8 | 8 | 2 | 6 |
 | Interior_Components | 28 | 4 | 3 | 1 |
 | Sensors_And_Electronics | 6 | 3 | 1 | 2 |
 | Steering_Components | 15 | 4 | 2 | 2 |
 | Suspension_Components | 44 | 8 | 7 | 1 |
 | Transmission_Components | 49 | 8 | 5 | 3 |
-| Wheels_And_Tires | 161 | 3 | 3 | 0 |
+| Wheels_And_Tires | 170 | 3 | 3 | 0 |
 
 ## Braking (`Braking_Components`)
 
@@ -59,7 +59,7 @@ are counted under `unclassified`.
 | Radiators | radiators | 11 |
 | Cooling fans | fans | 3 |
 | Coolant pumps | pumps | 0 |
-| Other cooling parts | cooling_misc | 7 |
+| Other cooling parts | cooling_misc | 9 |
 
 ## Electrical and electronics (`Electrical_Components`)
 
@@ -75,7 +75,7 @@ are counted under `unclassified`.
 | EV inverters | ev_inverters | 0 |
 | Traction motors | traction_motors | 0 |
 | Sensors | sensors | 0 |
-| Other electrical parts | electrical_misc | 6 |
+| Other electrical parts | electrical_misc | 12 |
 
 ## Engine (`Engine_Components`)
 
@@ -87,20 +87,20 @@ are counted under `unclassified`.
 | Connecting rods | connecting_rods | 0 |
 | Crankshafts | crankshafts | 2 |
 | Camshafts | camshafts | 9 |
-| Timing systems (chains, belts, sprockets) | timing_systems | 14 |
+| Timing systems (chains, belts, sprockets) | timing_systems | 17 |
 | Oil pumps and oil pans | oil_pumps | 16 |
 | Water pumps | water_pumps | 5 |
 | Turbochargers | turbochargers | 10 |
 | Superchargers | superchargers | 10 |
-| Air filters | air_filters | 11 |
+| Air filters | air_filters | 14 |
 | Fuel injectors | fuel_injectors | 2 |
-| Intake manifolds | intake_manifolds | 0 |
+| Intake manifolds | intake_manifolds | 1 |
 | Exhaust manifolds | exhaust_manifolds | 0 |
 | Engine mounts | engine_mounts | 5 |
 | Flywheels | flywheels | 8 |
 | Valves and valve covers | valvetrains | 2 |
-| Other engine parts | engine_misc | 9 |
-| Unclassified | unclassified | 10 |
+| Other engine parts | engine_misc | 11 |
+| Unclassified | unclassified | 16 |
 
 ## Exhaust (`Exhaust_System`)
 
@@ -119,7 +119,7 @@ are counted under `unclassified`.
 | --- | --- | --- |
 | Bumpers | bumpers | 13 |
 | Spoilers and wings | spoilers_wings | 10 |
-| Lights | lights | 7 |
+| Lights | lights | 15 |
 | Mirrors and glass | mirrors_glass | 5 |
 | Body panels and trim | body_panels | 35 |
 | Other exterior parts | exterior_misc | 0 |
@@ -129,13 +129,14 @@ are counted under `unclassified`.
 
 | Subcategory | Id | Assets |
 | --- | --- | --- |
-| Bolts | bolts | 0 |
-| Nuts | nuts | 0 |
+| Bolts | bolts | 5 |
+| Nuts | nuts | 10 |
 | Washers | washers | 0 |
 | Clips | clips | 0 |
-| Brackets | brackets | 0 |
+| Brackets | brackets | 2 |
 | Connectors | connectors | 0 |
-| Mounting hardware | mounting_hardware | 0 |
+| Mounting hardware | mounting_hardware | 1 |
+| Unclassified | unclassified | 1 |
 
 ## Fuel (`Fuel_System`)
 
@@ -146,7 +147,7 @@ are counted under `unclassified`.
 | Fuel injectors and rails | fuel_injectors | 3 |
 | Fuel filters | fuel_filters | 0 |
 | Intake manifolds | intake_manifolds | 4 |
-| Other fuel parts | fuel_misc | 1 |
+| Other fuel parts | fuel_misc | 3 |
 
 ## HVAC (`HVAC_System`)
 
@@ -159,6 +160,7 @@ are counted under `unclassified`.
 | HVAC control units | hvac_control_units | 0 |
 | Air ducts and vents | air_ducts | 6 |
 | Expansion valves | expansion_valves | 0 |
+| Unclassified | unclassified | 2 |
 
 ## Interior (`Interior_Components`)
 
@@ -217,8 +219,8 @@ are counted under `unclassified`.
 | Subcategory | Id | Assets |
 | --- | --- | --- |
 | Wheel and tire sets | wheel_tire_sets | 79 |
-| Tires | tires | 40 |
-| Wheel rims | wheel_rims | 42 |
+| Tires | tires | 44 |
+| Wheel rims | wheel_rims | 47 |
 
 Empty subcategories are listed with count 0 as structured slots. No placeholder asset is created
 to fill a subcategory; see MISSING_ASSETS_REPORT.md for the checked sources.

@@ -8,16 +8,16 @@ Every number below is computed from those files at build time.
 
 | Measure | Value |
 | --- | --- |
-| Stored assets in repository records | 1365 |
+| Stored assets in repository records | 1428 |
 | Complete vehicles (asset_type complete_vehicle) | 709 |
-| Individual components (asset_type component) | 656 |
-| Assets stored in the git tree | 753 |
+| Individual components (asset_type component) | 719 |
+| Assets stored in the git tree | 816 |
 | Assets stored as GitHub Release assets | 612 |
-| Total file size of stored assets (bytes) | 1728501884 |
-| Total triangles | 75051032 |
-| Commercial use permitted (metadata field true) | 1365 |
-| Assets requiring attribution | 273 |
-| Assets validated (validation_status) | valid: 1365 |
+| Total file size of stored assets (bytes) | 1787467180 |
+| Total triangles | 83267630 |
+| Commercial use permitted (metadata field true) | 1428 |
+| Assets requiring attribution | 336 |
+| Assets validated (validation_status) | valid: 1428 |
 | Vehicle records | 13 |
 | Vehicles with brand-verified assets | 0 |
 
@@ -29,14 +29,14 @@ recorded in `06_METADATA/Acquisition/acquisition_report.json` is:
 
 | Latest run field | Value |
 | --- | --- |
-| run_id | 2026-12-17T19:19:20Z |
-| assets_discovered | 0 |
-| assets_downloaded | 0 |
-| assets_validated | 0 |
-| assets_rejected | 0 |
+| run_id | 2026-12-17T20:52:46Z |
+| assets_discovered | 66 |
+| assets_downloaded | 63 |
+| assets_validated | 63 |
+| assets_rejected | 3 |
 | assets_duplicate_skipped | 0 |
 | assets_failed_download | 0 |
-| previews_saved | 0 |
+| previews_saved | 63 |
 
 ## Compatibility and licences
 
@@ -44,14 +44,14 @@ recorded in `06_METADATA/Acquisition/acquisition_report.json` is:
 | --- | --- |
 | Compatibility state A (OEM verified) | 0 |
 | Compatibility state B (source supported) | 0 |
-| Compatibility state C (generic / unknown) | 656 |
+| Compatibility state C (generic / unknown) | 719 |
 | Curated manufacturer records | 46 |
 | Manufacturers with vehicle records | 11 |
 | Manufacturers with verified assets | 0 |
-| Provenance sources with stored assets | 10 |
+| Provenance sources with stored assets | 12 |
 | Licence | Assets |
 | --- | --- |
-| CC-BY-4.0 | 273 |
+| CC-BY-4.0 | 336 |
 | CC0-1.0 | 1092 |
 
 ## Component categories
@@ -61,20 +61,20 @@ recorded in `06_METADATA/Acquisition/acquisition_report.json` is:
 | Braking_Components | 38 | 7 | 1 |
 | Chassis_Components | 20 | 4 | 0 |
 | Complete_Vehicles | 0 | 0 | 0 |
-| Cooling_System | 21 | 3 | 1 |
-| Electrical_Components | 21 | 5 | 6 |
-| Engine_Components | 122 | 17 | 3 |
+| Cooling_System | 23 | 3 | 1 |
+| Electrical_Components | 27 | 5 | 6 |
+| Engine_Components | 137 | 18 | 2 |
 | Exhaust_System | 24 | 5 | 1 |
-| Exterior_Components | 88 | 6 | 1 |
-| Fasteners_And_Small_Parts | 0 | 0 | 7 |
-| Fuel_System | 13 | 5 | 1 |
-| HVAC_System | 6 | 1 | 6 |
+| Exterior_Components | 96 | 6 | 1 |
+| Fasteners_And_Small_Parts | 19 | 5 | 3 |
+| Fuel_System | 15 | 5 | 1 |
+| HVAC_System | 8 | 2 | 6 |
 | Interior_Components | 28 | 3 | 1 |
 | Sensors_And_Electronics | 6 | 1 | 2 |
 | Steering_Components | 15 | 2 | 2 |
 | Suspension_Components | 44 | 7 | 1 |
 | Transmission_Components | 49 | 5 | 3 |
-| Wheels_And_Tires | 161 | 3 | 0 |
+| Wheels_And_Tires | 170 | 3 | 0 |
 
 ## What Phase 4 changed in the repository
 

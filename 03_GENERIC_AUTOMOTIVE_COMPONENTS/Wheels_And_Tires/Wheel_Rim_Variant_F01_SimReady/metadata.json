@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-F01",
+  "asset_name": "Wheel Rim (variant f01)",
+  "original_filename": "wheelAssembly_wheel_rim_f01.glb",
+  "asset_type": "component",
+  "brand": "Unbranded",
+  "vehicle_model": null,
+  "model_year": null,
+  "vehicle_generation": null,
+  "component_name": "Wheel Rim (variant f01)",
+  "component_category": "Wheels_And_Tires",
+  "original_file_format": "GLB",
+  "converted_file_format": null,
+  "original_format_in_source": "GLB",
+  "conversion_history": [],
+  "source_url": "https://2dto3d.app/free-3d-models/car-parts#wheelAssembly_wheel_rim_f01",
+  "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/wheelAssembly_wheel_rim_f01.glb",
+  "author": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+  "license_type": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+  "commercial_use_permitted": true,
+  "attribution_required": true,
+  "attribution_text": "Model by NVIDIA, from NVIDIA SimReady, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). GLB conversion by CodePawl (huggingface.co/datasets/codepawl/simready-glb).",
+  "file_size_bytes": 4935784,
+  "source_file_size_bytes": 4935784,
+  "polygon_count": 897776,
+  "polygon_count_note": "Triangle count computed from the GLB accessors by 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py (mode-aware: triangles/strip/fan).",
+  "texture_info": {
+    "embedded": true,
+    "textures": 8,
+    "images": 8,
+    "note": "Textures, when present, are embedded in the GLB (no external URIs)."
+  },
+  "units_and_dimensions": {
+    "units": "metres, Y-up (glTF 2.0 convention)",
+    "bbox_min_model_units": [
+      -14405.0,
+      -32767.0,
+      -32767.0
+    ],
+    "bbox_max_model_units": [
+      14405.0,
+      32767.0,
+      32767.0
+    ],
+    "documented_dimensions_m": null,
+    "note": "metres at real-world scale (SimReady requirement); these files declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres - read the real size from the loaded scene Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring."
+  },
+  "accuracy_class": "B",
+  "accuracy_notes": "NVIDIA SimReady assembly: measured geometry at real-world scale, authored as a physics/digital-twin asset. A complete engine, wheel or frame assembly, not an OEM CAD part: no part numbers, tolerances or service drawings. Use as a high-fidelity visual/physics stand-in.",
+  "compatibility": {
+    "gltf_version": "2.0",
+    "container": "GLB",
+    "extensions_used": [
+      "EXT_meshopt_compression",
+      "EXT_texture_webp",
+      "KHR_mesh_quantization",
+      "KHR_physics_rigid_bodies",
+      "KHR_texture_transform"
+    ],
+    "extensions_required": [
+      "EXT_meshopt_compression",
+      "EXT_texture_webp",
+      "KHR_mesh_quantization",
+      "KHR_texture_transform"
+    ],
+    "notes": "Needs an EXT_meshopt_compression decoder (MeshoptDecoder in Three.js GLTFLoader, meshoptimizer in Godot 4.3+, glTF-Transform); browsers/loaders without it cannot load the file. Needs KHR_mesh_quantization support; positions are stored as integers, so accessor bounds are quantization-space values, not metres. Textures are WebP (EXT_texture_webp). Carries KHR_physics_rigid_bodies collision data; loaders that ignore it still render the visual mesh."
+  },
+  "download_status": "downloaded",
+  "validation_status": "valid",
+  "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_F01_SimReady/wheelassembly_wheel_rim_f01.glb",
+  "original_local_path": null,
+  "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_F01_SimReady/preview.webp",
+  "preview_source_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/thumbs/wheelAssembly_wheel_rim_f01.webp",
+  "sha256": "86956d746b7dbcb9e8c2c0de0e656d131cdad090d81f0181e0b8e9d35591828e",
+  "duplicate_detection_hash": "86956d746b7dbcb9e8c2c0de0e656d131cdad090d81f0181e0b8e9d35591828e",
+  "duplicate_of": null,
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "glTF-Transform v4.5.1",
+    "size_bytes": 4935784,
+    "sha256": "86956d746b7dbcb9e8c2c0de0e656d131cdad090d81f0181e0b8e9d35591828e",
+    "extensions_used": [
+      "EXT_meshopt_compression",
+      "EXT_texture_webp",
+      "KHR_mesh_quantization",
+      "KHR_physics_rigid_bodies",
+      "KHR_texture_transform"
+    ],
+    "extensions_required": [
+      "EXT_meshopt_compression",
+      "EXT_texture_webp",
+      "KHR_mesh_quantization",
+      "KHR_texture_transform"
+    ],
+    "scenes": 1,
+    "nodes": 3,
+    "meshes": 1,
+    "primitives": 3,
+    "materials": 3,
+    "textures": 8,
+    "images": 8,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 466416,
+    "triangles": 897776,
+    "mesh_names": [
+      "wheelrim_01_mesh_00"
+    ],
+    "bounds_min": [
+      -14405.0,
+      -32767.0,
+      -32767.0
+    ],
+    "bounds_max": [
+      14405.0,
+      32767.0,
+      32767.0
+    ]
+  },
+  "date_added": "2026-12-17",
+  "acquisition_source_id": "nvidia-simready-assemblies",
+  "acquisition": {
+    "source_dataset": "https://huggingface.co/datasets/codepawl/simready-glb",
+    "original_dataset_url": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/wheelAssembly_wheel_rim_f01",
+    "alternate_catalogue": "https://lib.corevisos.com/en/c/model/vehicle/",
+    "source_id_in_catalogue": "wheelAssembly_wheel_rim_f01"
+  },
+  "variant_level": "f01",
+  "notes": [
+    "The per-file cap is 20 MB here rather than 12 MB so the measured V6/V12 engine assemblies (about 19 MB each) and the assembled car frame (about 18 MB) are not lost to a size limit; each file still stays well under GitHub's 50 MiB soft limit.",
+    "These prefixes were unclassified by nvidia-simready-car-parts, which maps component-level prefixes only; the missing-parts scan reported them under unclassified_prefixes."
+  ],
+  "storage": "repository"
+}

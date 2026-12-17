@@ -5,7 +5,7 @@ every asset's metadata.json.
 
 | Licence | Assets | Commercial use permitted | Attribution required |
 | --- | --- | --- | --- |
-| CC-BY-4.0 | 273 | 273 | 273 |
+| CC-BY-4.0 | 336 | 336 | 336 |
 | CC0-1.0 | 1092 | 1092 | 0 |
 
 ## Per source
@@ -19,8 +19,10 @@ every asset's metadata.json.
 | mint-car-parts | 34 | CC0-1.0: 34 | no | Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models |
 | mint-cars-catalog | 612 | CC0-1.0: 612 | no | Mint AI 3D Modeler (Mint originals catalog); catalog snapshot by mintdotgg/free-3d-models |
 | mint-originals | 13 | CC0-1.0: 13 | no | Mint AI 3D Modeler (Mint originals catalog) |
+| nvidia-simready-assemblies | 13 | CC-BY-4.0: 13 | yes | NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl |
 | nvidia-simready-car-parts | 253 | CC-BY-4.0: 253 | yes | NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl |
 | nvidia-simready-hvac | 6 | CC-BY-4.0: 6 | yes | NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl |
+| nvidia-simready-service-parts | 50 | CC-BY-4.0: 50 | yes | NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl |
 | vinish-car-parts | 12 | CC-BY-4.0: 12 | yes | vinish.dev |
 
 ## Rejected and external-only sources

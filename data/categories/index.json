@@ -196,7 +196,7 @@
       "folder": "Cooling_System",
       "title": "Cooling",
       "vehicle_level_component": "Cooling_System",
-      "asset_count": 21,
+      "asset_count": 23,
       "data_file": "data/components/Cooling_System.json",
       "subcategories": [
         {
@@ -236,8 +236,10 @@
         {
           "id": "cooling_misc",
           "title": "Other cooling parts",
-          "asset_count": 7,
+          "asset_count": 9,
           "asset_ids": [
+            "G3D-SIMREADY-CONSUMABLE-HOSE-COOLANT-A01",
+            "G3D-SIMREADY-CONSUMABLE-HOSE-COOLANT-A02",
             "G3D-SIMREADY-COOLINGSYSTEM-COOLANT-RESERVOIR-TANK-A01",
             "G3D-SIMREADY-COOLINGSYSTEM-COOLANT-RESERVOIR-TANK-C01",
             "G3D-SIMREADY-COOLINGSYSTEM-COOLANT-RESERVOIR-TANK-E01",
@@ -256,7 +258,7 @@
       "folder": "Electrical_Components",
       "title": "Electrical and electronics",
       "vehicle_level_component": "Electrical_System",
-      "asset_count": 21,
+      "asset_count": 27,
       "data_file": "data/components/Electrical_Components.json",
       "subcategories": [
         {
@@ -341,14 +343,20 @@
         {
           "id": "electrical_misc",
           "title": "Other electrical parts",
-          "asset_count": 6,
+          "asset_count": 12,
           "asset_ids": [
             "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N1",
             "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N2",
             "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N3",
             "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N4",
             "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N5",
-            "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-STOCK"
+            "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-STOCK",
+            "G3D-SIMREADY-CONSUMABLE-FUSE-MEGA-ORANGE-A01",
+            "G3D-SIMREADY-CONSUMABLE-FUSE-MICRO-GREEN-A01",
+            "G3D-SIMREADY-CONSUMABLE-FUSE-MIDI-WHITE-A01",
+            "G3D-SIMREADY-CONSUMABLE-FUSE-MIDI-YELLOW-A01",
+            "G3D-SIMREADY-CONSUMABLE-FUSE-MINI-YELLOW-A01",
+            "G3D-SIMREADY-CONSUMABLE-FUSE-RELAY-A01"
           ]
         }
       ],
@@ -365,7 +373,7 @@
       "folder": "Engine_Components",
       "title": "Engine",
       "vehicle_level_component": "Engine",
-      "asset_count": 122,
+      "asset_count": 137,
       "data_file": "data/components/Engine_Components.json",
       "subcategories": [
         {
@@ -432,8 +440,11 @@
         {
           "id": "timing_systems",
           "title": "Timing systems (chains, belts, sprockets)",
-          "asset_count": 14,
+          "asset_count": 17,
           "asset_ids": [
+            "G3D-SIMREADY-CONSUMABLE-BELT-SERPENTINE-A01",
+            "G3D-SIMREADY-CONSUMABLE-BELT-TIMING-A01",
+            "G3D-SIMREADY-CONSUMABLE-BELT-TIMING-PACKAGED-A01",
             "G3D-SIMREADY-ENGINECOMPONENT-BELT-SERPENTINE-A01",
             "G3D-SIMREADY-ENGINECOMPONENT-BELT-TENSIONER-A01",
             "G3D-SIMREADY-ENGINECOMPONENT-IDLER-PULLEY-A01",
@@ -522,7 +533,7 @@
         {
           "id": "air_filters",
           "title": "Air filters",
-          "asset_count": 11,
+          "asset_count": 14,
           "asset_ids": [
             "G3D-KAYQUER-CARPARTS-AIR-FILTER-N1",
             "G3D-KAYQUER-CARPARTS-AIR-FILTER-N2",
@@ -534,7 +545,10 @@
             "G3D-SIMREADY-AIRSYSTEM-AIR-FILTER-BOX-A01",
             "G3D-SIMREADY-AIRSYSTEM-AIR-FILTER-BOX-C01",
             "G3D-SIMREADY-AIRSYSTEM-AIR-FILTER-BOX-D01",
-            "G3D-SIMREADY-AIRSYSTEM-AIR-FILTER-C01"
+            "G3D-SIMREADY-AIRSYSTEM-AIR-FILTER-C01",
+            "G3D-SIMREADY-CONSUMABLE-AIR-FILTER-CYLINDRICAL-A01",
+            "G3D-SIMREADY-CONSUMABLE-AIR-FILTER-ENGINE-A01",
+            "G3D-SIMREADY-CONSUMABLE-AIR-FILTER-ENGINE-B01"
           ]
         },
         {
@@ -549,8 +563,10 @@
         {
           "id": "intake_manifolds",
           "title": "Intake manifolds",
-          "asset_count": 0,
-          "asset_ids": []
+          "asset_count": 1,
+          "asset_ids": [
+            "G3D-SIMREADY-ENGINE-GASKET-INTAKEMANIFOLD-A01"
+          ]
         },
         {
           "id": "exhaust_manifolds",
@@ -597,7 +613,7 @@
         {
           "id": "engine_misc",
           "title": "Other engine parts",
-          "asset_count": 9,
+          "asset_count": 11,
           "asset_ids": [
             "G3D-MINT-COMP-FOUR-CYLINDER-CAR-ENGINE",
             "G3D-MINT-COMP-FOUR-STROKE-ENGINE-CUTAWAY",
@@ -607,13 +623,15 @@
             "G3D-MINT-COMP-SMALL-PETROL-ENGINE",
             "G3D-MINT-COMP-TWO-STROKE-ENGINE-CUTAWAY",
             "G3D-MINT-COMP-V12-ENGINE",
-            "G3D-MINT-COMP-V6-CAR-ENGINE"
+            "G3D-MINT-COMP-V6-CAR-ENGINE",
+            "G3D-SIMREADY-ENGINEASSEMBLY-ELECTRIC-ENGINE-A01",
+            "G3D-SIMREADY-ENGINEASSEMBLY-V8-ENGINE-A01"
           ]
         },
         {
           "id": "unclassified",
           "title": "Unclassified",
-          "asset_count": 10,
+          "asset_count": 16,
           "asset_ids": [
             "G3D-KAYQUER-CARPARTS-INTERCOOLER-N1",
             "G3D-KAYQUER-CARPARTS-INTERCOOLER-N2",
@@ -624,13 +642,18 @@
             "G3D-SIMREADY-AIRSYSTEM-COMPRESSOR-A01",
             "G3D-SIMREADY-AIRSYSTEM-COMPRESSOR-B01",
             "G3D-SIMREADY-AIRSYSTEM-COMPRESSOR-C01",
-            "G3D-SIMREADY-AIRSYSTEM-COMPRESSOR-D01"
+            "G3D-SIMREADY-AIRSYSTEM-COMPRESSOR-D01",
+            "G3D-SIMREADY-CONSUMABLE-OIL-SEAL-LARGE-B01",
+            "G3D-SIMREADY-CONSUMABLE-OIL-SEAL-LARGE-C01",
+            "G3D-SIMREADY-CONSUMABLE-OIL-SEAL-LARGE-D01",
+            "G3D-SIMREADY-CONSUMABLE-OIL-SEAL-LARGE-E01",
+            "G3D-SIMREADY-CONSUMABLE-OIL-SEAL-LARGE-F01",
+            "G3D-SIMREADY-ENGINE-GASKET-HEAD-B01"
           ]
         }
       ],
       "empty_subcategories": [
         "connecting_rods",
-        "intake_manifolds",
         "exhaust_manifolds"
       ]
     },
@@ -715,7 +738,7 @@
       "folder": "Exterior_Components",
       "title": "Exterior",
       "vehicle_level_component": "Exterior",
-      "asset_count": 88,
+      "asset_count": 96,
       "data_file": "data/components/Exterior_Components.json",
       "subcategories": [
         {
@@ -758,7 +781,7 @@
         {
           "id": "lights",
           "title": "Lights",
-          "asset_count": 7,
+          "asset_count": 15,
           "asset_ids": [
             "G3D-MINT-COMP-CAR-HEADLIGHT",
             "G3D-SIMREADY-BODYPART-HEADLIGHT-C01",
@@ -766,7 +789,15 @@
             "G3D-SIMREADY-BODYPART-HEADLIGHT-RIGHT-A01",
             "G3D-SIMREADY-BODYPART-TAILLIGHT-A01",
             "G3D-SIMREADY-BODYPART-TAILLIGHT-B01",
-            "G3D-SIMREADY-BODYPART-TAILLIGHT-C01"
+            "G3D-SIMREADY-BODYPART-TAILLIGHT-C01",
+            "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-C5W-A01",
+            "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-H1-A01",
+            "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-H11-A01",
+            "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-H7-A01",
+            "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-P21W-CLEAR-A01",
+            "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-P21W-SMALL-A01",
+            "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-PY21W-AMBER-A01",
+            "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-W5W-A01"
           ]
         },
         {
@@ -863,20 +894,37 @@
       "folder": "Fasteners_And_Small_Parts",
       "title": "Fasteners and small parts",
       "vehicle_level_component": "Fasteners_And_Small_Parts",
-      "asset_count": 0,
+      "asset_count": 19,
       "data_file": "data/components/Fasteners_And_Small_Parts.json",
       "subcategories": [
         {
           "id": "bolts",
           "title": "Bolts",
-          "asset_count": 0,
-          "asset_ids": []
+          "asset_count": 5,
+          "asset_ids": [
+            "G3D-SIMREADY-FACTORY-BOLT-M04-LOOSE",
+            "G3D-SIMREADY-FACTORY-BOLT-M04-TIGHT",
+            "G3D-SIMREADY-FACTORY-BOLT-M20-TIGHT",
+            "G3D-SIMREADY-FACTORY-BOLT-M8-LOOSE",
+            "G3D-SIMREADY-FACTORY-BOLT-M8-TIGHT"
+          ]
         },
         {
           "id": "nuts",
           "title": "Nuts",
-          "asset_count": 0,
-          "asset_ids": []
+          "asset_count": 10,
+          "asset_ids": [
+            "G3D-SIMREADY-FACTORY-NUT-M12-LOOSE",
+            "G3D-SIMREADY-FACTORY-NUT-M12-TIGHT",
+            "G3D-SIMREADY-FACTORY-NUT-M16-LOOSE",
+            "G3D-SIMREADY-FACTORY-NUT-M16-TIGHT",
+            "G3D-SIMREADY-FACTORY-NUT-M20-LOOSE",
+            "G3D-SIMREADY-FACTORY-NUT-M20-TIGHT",
+            "G3D-SIMREADY-FACTORY-NUT-M4-LOOSE",
+            "G3D-SIMREADY-FACTORY-NUT-M4-TIGHT",
+            "G3D-SIMREADY-FACTORY-NUT-M8-LOOSE",
+            "G3D-SIMREADY-FACTORY-NUT-M8-TIGHT"
+          ]
         },
         {
           "id": "washers",
@@ -893,8 +941,11 @@
         {
           "id": "brackets",
           "title": "Brackets",
-          "asset_count": 0,
-          "asset_ids": []
+          "asset_count": 2,
+          "asset_ids": [
+            "G3D-SIMREADY-HARDWARE-BRACKET-LARGECORNER-A01",
+            "G3D-SIMREADY-HARDWARE-BRACKET-SMALLCORNER-A01"
+          ]
         },
         {
           "id": "connectors",
@@ -905,25 +956,31 @@
         {
           "id": "mounting_hardware",
           "title": "Mounting hardware",
-          "asset_count": 0,
-          "asset_ids": []
+          "asset_count": 1,
+          "asset_ids": [
+            "G3D-SIMREADY-HARDWARE-SCREW-99-PHYSICS-A01"
+          ]
+        },
+        {
+          "id": "unclassified",
+          "title": "Unclassified",
+          "asset_count": 1,
+          "asset_ids": [
+            "G3D-SIMREADY-SCREW-HIGH-RES"
+          ]
         }
       ],
       "empty_subcategories": [
-        "bolts",
-        "nuts",
         "washers",
         "clips",
-        "brackets",
-        "connectors",
-        "mounting_hardware"
+        "connectors"
       ]
     },
     {
       "folder": "Fuel_System",
       "title": "Fuel",
       "vehicle_level_component": "Fuel_System",
-      "asset_count": 13,
+      "asset_count": 15,
       "data_file": "data/components/Fuel_System.json",
       "subcategories": [
         {
@@ -975,8 +1032,10 @@
         {
           "id": "fuel_misc",
           "title": "Other fuel parts",
-          "asset_count": 1,
+          "asset_count": 3,
           "asset_ids": [
+            "G3D-SIMREADY-CONSUMABLE-HOSE-FUEL-A01",
+            "G3D-SIMREADY-CONSUMABLE-HOSE-FUEL-A02",
             "G3D-SIMREADY-FUELSYSTEM-CARBURETOR-A01"
           ]
         }
@@ -989,7 +1048,7 @@
       "folder": "HVAC_System",
       "title": "HVAC",
       "vehicle_level_component": "HVAC_System",
-      "asset_count": 6,
+      "asset_count": 8,
       "data_file": "data/components/HVAC_System.json",
       "subcategories": [
         {
@@ -1040,6 +1099,15 @@
           "title": "Expansion valves",
           "asset_count": 0,
           "asset_ids": []
+        },
+        {
+          "id": "unclassified",
+          "title": "Unclassified",
+          "asset_count": 2,
+          "asset_ids": [
+            "G3D-SIMREADY-CONSUMABLE-CABIN-FILTER-CARBON-A01",
+            "G3D-SIMREADY-CONSUMABLE-CABIN-FILTER-ENHANCED-A01"
+          ]
         }
       ],
       "empty_subcategories": [
@@ -1441,7 +1509,7 @@
       "folder": "Wheels_And_Tires",
       "title": "Wheels and tires",
       "vehicle_level_component": "Wheels_And_Tires",
-      "asset_count": 161,
+      "asset_count": 170,
       "data_file": "data/components/Wheels_And_Tires.json",
       "subcategories": [
         {
@@ -1533,7 +1601,7 @@
         {
           "id": "tires",
           "title": "Tires",
-          "asset_count": 40,
+          "asset_count": 44,
           "asset_ids": [
             "G3D-KAYQUER-WHEELS-TIRES-DIRT-TIRE-ORVALHO-MATA-FECHADA",
             "G3D-KAYQUER-WHEELS-TIRES-DIRT-TIRE-PINHAO-RODAGEM-T",
@@ -1574,13 +1642,17 @@
             "G3D-MINT-COMP-CAR-WHEEL-AND-TIRE",
             "G3D-MINT-COMP-OFF-ROAD-MUD-TIRE",
             "G3D-MINT-COMP-OLD-TIRE",
+            "G3D-SIMREADY-WHEELASSEMBLY-TIRE-A01",
+            "G3D-SIMREADY-WHEELASSEMBLY-TIRE-B01",
+            "G3D-SIMREADY-WHEELASSEMBLY-TIRE-C01",
+            "G3D-SIMREADY-WHEELASSEMBLY-TIRE-D01",
             "G3D-VINISH-ALLOY-WHEEL"
           ]
         },
         {
           "id": "wheel_rims",
           "title": "Wheel rims",
-          "asset_count": 42,
+          "asset_count": 47,
           "asset_ids": [
             "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-12-SPOKE-AROEIRA-DOZE-16IN",
             "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-4-SPOKE-TIZIU-CRUZETA-13IN",
@@ -1623,7 +1695,12 @@
             "G3D-KAYQUER-WHEELS-WHEELS-STEEL-WHEEL-SLOTTED-BIGORNA-VENTILADA-15IN",
             "G3D-MINT-COMP-LOW-POLY-CAR-WHEEL",
             "G3D-MINT-COMP-RUSTED-WHEEL-RIM",
-            "G3D-MINT-COMP-WHEEL-ALLOY-001"
+            "G3D-MINT-COMP-WHEEL-ALLOY-001",
+            "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-A01",
+            "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-C01",
+            "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-D01",
+            "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-E01",
+            "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-F01"
           ]
         }
       ],

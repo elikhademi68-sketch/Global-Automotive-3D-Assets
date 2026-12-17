@@ -3,7 +3,7 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
   "category": "Wheels_And_Tires",
   "title": "Wheels and tires",
-  "asset_count": 161,
+  "asset_count": 170,
   "subcategories": [
     {
       "id": "wheel_tire_sets",
@@ -94,7 +94,7 @@
     {
       "id": "tires",
       "title": "Tires",
-      "asset_count": 40,
+      "asset_count": 44,
       "asset_ids": [
         "G3D-KAYQUER-WHEELS-TIRES-DIRT-TIRE-ORVALHO-MATA-FECHADA",
         "G3D-KAYQUER-WHEELS-TIRES-DIRT-TIRE-PINHAO-RODAGEM-T",
@@ -135,13 +135,17 @@
         "G3D-MINT-COMP-CAR-WHEEL-AND-TIRE",
         "G3D-MINT-COMP-OFF-ROAD-MUD-TIRE",
         "G3D-MINT-COMP-OLD-TIRE",
+        "G3D-SIMREADY-WHEELASSEMBLY-TIRE-A01",
+        "G3D-SIMREADY-WHEELASSEMBLY-TIRE-B01",
+        "G3D-SIMREADY-WHEELASSEMBLY-TIRE-C01",
+        "G3D-SIMREADY-WHEELASSEMBLY-TIRE-D01",
         "G3D-VINISH-ALLOY-WHEEL"
       ]
     },
     {
       "id": "wheel_rims",
       "title": "Wheel rims",
-      "asset_count": 42,
+      "asset_count": 47,
       "asset_ids": [
         "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-12-SPOKE-AROEIRA-DOZE-16IN",
         "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-4-SPOKE-TIZIU-CRUZETA-13IN",
@@ -184,7 +188,12 @@
         "G3D-KAYQUER-WHEELS-WHEELS-STEEL-WHEEL-SLOTTED-BIGORNA-VENTILADA-15IN",
         "G3D-MINT-COMP-LOW-POLY-CAR-WHEEL",
         "G3D-MINT-COMP-RUSTED-WHEEL-RIM",
-        "G3D-MINT-COMP-WHEEL-ALLOY-001"
+        "G3D-MINT-COMP-WHEEL-ALLOY-001",
+        "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-A01",
+        "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-C01",
+        "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-D01",
+        "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-E01",
+        "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-F01"
       ]
     }
   ],
@@ -11282,6 +11291,627 @@
         "scale_confidence": "normalised",
         "geometry_quality": "18926 triangles, 14864 vertices, 1 meshes, 1 nodes",
         "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-TIRE-A01",
+      "name": "Tire (variant a01)",
+      "category": "Wheels_And_Tires",
+      "subcategory": "tires",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_A01_SimReady/wheelassembly_tire_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/wheelAssembly_tire_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-assemblies",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "wheelAssembly_tire_a01.glb",
+      "sha256": "1df82c135e2474e9a8e816b10a73f5915d371c95bb5b32d5b7fac3e53e1d0dc5",
+      "file_size_bytes": 2845348,
+      "polygon_count": 499844,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -11993.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            11993.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); these files declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres - read the real size from the loaded scene Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -11993.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            11993.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "499844 triangles, 251910 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "4 textures, 4 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-TIRE-B01",
+      "name": "Tire (variant b01)",
+      "category": "Wheels_And_Tires",
+      "subcategory": "tires",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_B01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_B01_SimReady/wheelassembly_tire_b01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/wheelAssembly_tire_b01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-assemblies",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "wheelAssembly_tire_b01.glb",
+      "sha256": "efbc9c9c937f49b02cdcd7b2d92b34357d6bc9467fda0fb11463e0cebc2ccf71",
+      "file_size_bytes": 8626100,
+      "polygon_count": 1375126,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_B01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -10281.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            10281.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); these files declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres - read the real size from the loaded scene Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -10281.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            10281.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "1375126 triangles, 709551 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-TIRE-C01",
+      "name": "Tire (variant c01)",
+      "category": "Wheels_And_Tires",
+      "subcategory": "tires",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_C01_SimReady/wheelassembly_tire_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/wheelAssembly_tire_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-assemblies",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "wheelAssembly_tire_c01.glb",
+      "sha256": "d8f9013e79ac5568a515af6975767230a0e025696b27851d8a9736c8e23f4380",
+      "file_size_bytes": 1337316,
+      "polygon_count": 227136,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -11773.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            11773.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); these files declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres - read the real size from the loaded scene Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -11773.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            11773.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "227136 triangles, 114812 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "2 textures, 2 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-TIRE-D01",
+      "name": "Tire (variant d01)",
+      "category": "Wheels_And_Tires",
+      "subcategory": "tires",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_D01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_D01_SimReady/wheelassembly_tire_d01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/wheelAssembly_tire_d01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-assemblies",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "wheelAssembly_tire_d01.glb",
+      "sha256": "40ab965b5ff9ca352b48f2661c40df89ed257e520c27f807bd1e53841f6e24b0",
+      "file_size_bytes": 1805672,
+      "polygon_count": 262608,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_D01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -11549.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            11549.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); these files declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres - read the real size from the loaded scene Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -11549.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            11549.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "262608 triangles, 140661 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-A01",
+      "name": "Wheel Rim (variant a01)",
+      "category": "Wheels_And_Tires",
+      "subcategory": "wheel_rims",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_A01_SimReady/wheelassembly_wheel_rim_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/wheelAssembly_wheel_rim_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-assemblies",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "wheelAssembly_wheel_rim_a01.glb",
+      "sha256": "835af32f2e612b21c63ccc26bf339ad9f7a9abb7bbda8947798050d470ecaf36",
+      "file_size_bytes": 889372,
+      "polygon_count": 128916,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -16538.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            16538.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); these files declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres - read the real size from the loaded scene Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -16538.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            16538.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "128916 triangles, 69603 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-C01",
+      "name": "Wheel Rim (variant c01)",
+      "category": "Wheels_And_Tires",
+      "subcategory": "wheel_rims",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_C01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_C01_SimReady/wheelassembly_wheel_rim_c01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/wheelAssembly_wheel_rim_c01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-assemblies",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "wheelAssembly_wheel_rim_c01.glb",
+      "sha256": "9f501dac6938536090fc838720ba91db1f4cdeac8e1c83bc2a28dc20cd100706",
+      "file_size_bytes": 1092864,
+      "polygon_count": 162626,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_C01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -19086.0,
+            -32767.0,
+            -32755.0
+          ],
+          "max": [
+            19086.0,
+            32767.0,
+            32755.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); these files declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres - read the real size from the loaded scene Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -19086.0,
+            -32767.0,
+            -32755.0
+          ],
+          "max": [
+            19086.0,
+            32767.0,
+            32755.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "162626 triangles, 88220 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "5 textures, 5 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-D01",
+      "name": "Wheel Rim (variant d01)",
+      "category": "Wheels_And_Tires",
+      "subcategory": "wheel_rims",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_D01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_D01_SimReady/wheelassembly_wheel_rim_d01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/wheelAssembly_wheel_rim_d01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-assemblies",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "wheelAssembly_wheel_rim_d01.glb",
+      "sha256": "b999e51f7b440388470cdfc753d21bb67d42fc4bcc23755da5421f5af9b28d39",
+      "file_size_bytes": 1382048,
+      "polygon_count": 205614,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_D01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -15177.0,
+            -32767.0,
+            -32751.0
+          ],
+          "max": [
+            15177.0,
+            32767.0,
+            32751.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); these files declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres - read the real size from the loaded scene Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -15177.0,
+            -32767.0,
+            -32751.0
+          ],
+          "max": [
+            15177.0,
+            32767.0,
+            32751.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "205614 triangles, 109396 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-E01",
+      "name": "Wheel Rim (variant e01)",
+      "category": "Wheels_And_Tires",
+      "subcategory": "wheel_rims",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_E01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_E01_SimReady/wheelassembly_wheel_rim_e01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/wheelAssembly_wheel_rim_e01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-assemblies",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "wheelAssembly_wheel_rim_e01.glb",
+      "sha256": "6ee076a0906203eb14a814690d759736e22ffabc351dfa1be4b41f0d34f4ffac",
+      "file_size_bytes": 1421992,
+      "polygon_count": 220976,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_E01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -16321.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            16321.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); these files declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres - read the real size from the loaded scene Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -16321.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            16321.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "220976 triangles, 119737 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "5 textures, 5 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-F01",
+      "name": "Wheel Rim (variant f01)",
+      "category": "Wheels_And_Tires",
+      "subcategory": "wheel_rims",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_F01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_F01_SimReady/wheelassembly_wheel_rim_f01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/wheelAssembly_wheel_rim_f01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-assemblies",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "wheelAssembly_wheel_rim_f01.glb",
+      "sha256": "86956d746b7dbcb9e8c2c0de0e656d131cdad090d81f0181e0b8e9d35591828e",
+      "file_size_bytes": 4935784,
+      "polygon_count": 897776,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_F01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -14405.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            14405.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); these files declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres - read the real size from the loaded scene Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -14405.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            14405.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "897776 triangles, 466416 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "8 textures, 8 images, embedded=True, webp=True",
         "validation_status": "valid"
       }
     },

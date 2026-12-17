@@ -3,7 +3,7 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
   "category": "Electrical_Components",
   "title": "Electrical and electronics",
-  "asset_count": 21,
+  "asset_count": 27,
   "subcategories": [
     {
       "id": "ecus",
@@ -87,14 +87,20 @@
     {
       "id": "electrical_misc",
       "title": "Other electrical parts",
-      "asset_count": 6,
+      "asset_count": 12,
       "asset_ids": [
         "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N1",
         "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N2",
         "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N3",
         "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N4",
         "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N5",
-        "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-STOCK"
+        "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-STOCK",
+        "G3D-SIMREADY-CONSUMABLE-FUSE-MEGA-ORANGE-A01",
+        "G3D-SIMREADY-CONSUMABLE-FUSE-MICRO-GREEN-A01",
+        "G3D-SIMREADY-CONSUMABLE-FUSE-MIDI-WHITE-A01",
+        "G3D-SIMREADY-CONSUMABLE-FUSE-MIDI-YELLOW-A01",
+        "G3D-SIMREADY-CONSUMABLE-FUSE-MINI-YELLOW-A01",
+        "G3D-SIMREADY-CONSUMABLE-FUSE-RELAY-A01"
       ]
     }
   ],
@@ -664,6 +670,420 @@
         "scale_confidence": "normalised",
         "geometry_quality": "19806 triangles, 16568 vertices, 1 meshes, 1 nodes",
         "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-FUSE-MEGA-ORANGE-A01",
+      "name": "Fuse Mega Orange (variant a01)",
+      "category": "Electrical_Components",
+      "subcategory": "electrical_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Fuse_Mega_Orange_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Fuse_Mega_Orange_Variant_A01_SimReady/consumable_fuse_mega_orange_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_fuse_mega_orange_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_fuse_mega_orange_a01.glb",
+      "sha256": "5031e484bb6ae643c296980ee5e5564a825e4bfc1bd58c4d894101cce94cac0f",
+      "file_size_bytes": 219788,
+      "polygon_count": 19240,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Fuse_Mega_Orange_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -12545.0,
+            -12545.0,
+            -32767.0
+          ],
+          "max": [
+            12545.0,
+            12545.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -12545.0,
+            -12545.0,
+            -32767.0
+          ],
+          "max": [
+            12545.0,
+            12545.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "19240 triangles, 10555 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-FUSE-MICRO-GREEN-A01",
+      "name": "Fuse Micro Green (variant a01)",
+      "category": "Electrical_Components",
+      "subcategory": "electrical_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Fuse_Micro_Green_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Fuse_Micro_Green_Variant_A01_SimReady/consumable_fuse_micro_green_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_fuse_micro_green_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_fuse_micro_green_a01.glb",
+      "sha256": "ccfdf28db06ac730ca05d3c9e84684f92e78044d4073b689ca23c8db5d914365",
+      "file_size_bytes": 224536,
+      "polygon_count": 20496,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Fuse_Micro_Green_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -8197.0,
+            -8197.0,
+            -32767.0
+          ],
+          "max": [
+            8197.0,
+            8197.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -8197.0,
+            -8197.0,
+            -32767.0
+          ],
+          "max": [
+            8197.0,
+            8197.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "20496 triangles, 10874 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-FUSE-MIDI-WHITE-A01",
+      "name": "Fuse Midi White (variant a01)",
+      "category": "Electrical_Components",
+      "subcategory": "electrical_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Fuse_Midi_White_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Fuse_Midi_White_Variant_A01_SimReady/consumable_fuse_midi_white_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_fuse_midi_white_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_fuse_midi_white_a01.glb",
+      "sha256": "2fe1b7531bdb3410e8eff60e0d6dc4871d913f42c8d9568e1eb603bdda85a345",
+      "file_size_bytes": 221240,
+      "polygon_count": 20320,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Fuse_Midi_White_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -14253.0,
+            -14253.0,
+            -32767.0
+          ],
+          "max": [
+            14253.0,
+            14253.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -14253.0,
+            -14253.0,
+            -32767.0
+          ],
+          "max": [
+            14253.0,
+            14253.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "20320 triangles, 11166 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-FUSE-MIDI-YELLOW-A01",
+      "name": "Fuse Midi Yellow (variant a01)",
+      "category": "Electrical_Components",
+      "subcategory": "electrical_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Fuse_Midi_Yellow_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Fuse_Midi_Yellow_Variant_A01_SimReady/consumable_fuse_midi_yellow_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_fuse_midi_yellow_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_fuse_midi_yellow_a01.glb",
+      "sha256": "a5fb5cc0738e7b5e95aa3457d45b6af58400235634332ee9f84f187cabf7b496",
+      "file_size_bytes": 205804,
+      "polygon_count": 13198,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Fuse_Midi_Yellow_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -9029.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            9029.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -9029.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            9029.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "13198 triangles, 9292 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "5 textures, 5 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-FUSE-MINI-YELLOW-A01",
+      "name": "Fuse Mini Yellow (variant a01)",
+      "category": "Electrical_Components",
+      "subcategory": "electrical_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Fuse_Mini_Yellow_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Fuse_Mini_Yellow_Variant_A01_SimReady/consumable_fuse_mini_yellow_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_fuse_mini_yellow_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_fuse_mini_yellow_a01.glb",
+      "sha256": "edc9d9aa36263962e277aa4e906471fb2055ca2c5e2a085f6b4976c0e0d34e0d",
+      "file_size_bytes": 337896,
+      "polygon_count": 44096,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Fuse_Mini_Yellow_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -5828.0,
+            -6108.0,
+            -32767.0
+          ],
+          "max": [
+            5828.0,
+            6108.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -5828.0,
+            -6108.0,
+            -32767.0
+          ],
+          "max": [
+            5828.0,
+            6108.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "44096 triangles, 25468 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-FUSE-RELAY-A01",
+      "name": "Fuse Relay (variant a01)",
+      "category": "Electrical_Components",
+      "subcategory": "electrical_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Fuse_Relay_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Fuse_Relay_Variant_A01_SimReady/consumable_fuse_relay_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_fuse_relay_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_fuse_relay_a01.glb",
+      "sha256": "4a5b1e9893c9bab1c448b2d566a177ce97b37dad43521e5a8791f000830cbd4b",
+      "file_size_bytes": 601236,
+      "polygon_count": 101808,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Fuse_Relay_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -22402.0,
+            -12161.0,
+            -32767.0
+          ],
+          "max": [
+            22402.0,
+            12161.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -22402.0,
+            -12161.0,
+            -32767.0
+          ],
+          "max": [
+            22402.0,
+            12161.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "101808 triangles, 60182 vertices, 1 meshes, 3 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
         "validation_status": "valid"
       }
     },

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
   "note": "Aggregates per acquisition source computed from the committed metadata.json files. Every stored asset is CC0 1.0 or CC BY 4.0; no source is listed here that has no stored asset.",
-  "source_count": 10,
+  "source_count": 12,
   "sources": [
     {
       "source_id": "kayquer-car-parts",
@@ -160,6 +160,28 @@
       }
     },
     {
+      "source_id": "nvidia-simready-assemblies",
+      "name": "NVIDIA SimReady whole assemblies and gaskets: V6/V8/V12/electric engine assemblies, wheel+tyre assemblies, the assembled car frame and engine gaskets (the engineAssembly_, wheelAssembly_, carFrame_ and engine_gasket_ prefixes)",
+      "url": "https://2dto3d.app/free-3d-models/car-parts",
+      "licence_type": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "redistribution_permitted": true,
+      "attribution_required": true,
+      "asset_count": 13,
+      "bytes": 36312636,
+      "storage": [
+        "repository"
+      ],
+      "licence_evidence": "Model by NVIDIA, from NVIDIA SimReady, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). GLB conversion by CodePawl (huggingface.co/datasets/codepawl/simready-glb).",
+      "acquisition_dates": [
+        "2026-12-17"
+      ],
+      "licence_mix": {
+        "CC-BY-4.0": 13
+      }
+    },
+    {
       "source_id": "nvidia-simready-car-parts",
       "name": "NVIDIA SimReady car parts: 285 measured models at real size, GLB conversion by CodePawl (mirrors served by 2dto3D and the COREVIS Library)",
       "url": "https://2dto3d.app/free-3d-models/car-parts",
@@ -201,6 +223,28 @@
       ],
       "licence_mix": {
         "CC-BY-4.0": 6
+      }
+    },
+    {
+      "source_id": "nvidia-simready-service-parts",
+      "name": "NVIDIA SimReady workshop fasteners and automotive service parts: bolts, screws, brackets, engine and cabin filters, timing and serpentine belts, blade fuses and relays, automotive bulbs, oil seals and coolant/fuel hoses",
+      "url": "https://2dto3d.app/free-3d-models/car-parts",
+      "licence_type": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "redistribution_permitted": true,
+      "attribution_required": true,
+      "asset_count": 50,
+      "bytes": 22652660,
+      "storage": [
+        "repository"
+      ],
+      "licence_evidence": "Model by NVIDIA, from NVIDIA SimReady, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). GLB conversion by CodePawl (huggingface.co/datasets/codepawl/simready-glb).",
+      "acquisition_dates": [
+        "2026-12-17"
+      ],
+      "licence_mix": {
+        "CC-BY-4.0": 50
       }
     },
     {

@@ -3,7 +3,7 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
   "category": "Exterior_Components",
   "title": "Exterior",
-  "asset_count": 88,
+  "asset_count": 96,
   "subcategories": [
     {
       "id": "bumpers",
@@ -45,7 +45,7 @@
     {
       "id": "lights",
       "title": "Lights",
-      "asset_count": 7,
+      "asset_count": 15,
       "asset_ids": [
         "G3D-MINT-COMP-CAR-HEADLIGHT",
         "G3D-SIMREADY-BODYPART-HEADLIGHT-C01",
@@ -53,7 +53,15 @@
         "G3D-SIMREADY-BODYPART-HEADLIGHT-RIGHT-A01",
         "G3D-SIMREADY-BODYPART-TAILLIGHT-A01",
         "G3D-SIMREADY-BODYPART-TAILLIGHT-B01",
-        "G3D-SIMREADY-BODYPART-TAILLIGHT-C01"
+        "G3D-SIMREADY-BODYPART-TAILLIGHT-C01",
+        "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-C5W-A01",
+        "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-H1-A01",
+        "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-H11-A01",
+        "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-H7-A01",
+        "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-P21W-CLEAR-A01",
+        "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-P21W-SMALL-A01",
+        "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-PY21W-AMBER-A01",
+        "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-W5W-A01"
       ]
     },
     {
@@ -6159,6 +6167,558 @@
         "scale_confidence": "measured",
         "geometry_quality": "155278 triangles, 84562 vertices, 3 meshes, 11 nodes",
         "texture_quality": "10 textures, 10 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-C5W-A01",
+      "name": "LightBulb C5w (variant a01)",
+      "category": "Exterior_Components",
+      "subcategory": "lights",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_C5w_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_C5w_Variant_A01_SimReady/consumable_lightbulb_c5w_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_lightBulb_c5w_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_lightBulb_c5w_a01.glb",
+      "sha256": "8332b538fa0ee20842fe293700d4a677c44b0e219e2b8bfb1ec60f2577b84e80",
+      "file_size_bytes": 183384,
+      "polygon_count": 38956,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_C5w_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -14657.0,
+            -14337.0
+          ],
+          "max": [
+            32767.0,
+            14657.0,
+            14337.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -14657.0,
+            -14337.0
+          ],
+          "max": [
+            32767.0,
+            14657.0,
+            14337.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "38956 triangles, 19993 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-H1-A01",
+      "name": "LightBulb H1 (variant a01)",
+      "category": "Exterior_Components",
+      "subcategory": "lights",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_H1_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_H1_Variant_A01_SimReady/consumable_lightbulb_h1_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_lightBulb_h1_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_lightBulb_h1_a01.glb",
+      "sha256": "ebf745d468acbd6e02d1a6000eb4d6b4060c272668d0dd3b1b14066fcf40d87a",
+      "file_size_bytes": 142992,
+      "polygon_count": 15026,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_H1_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -18442.0,
+            -18438.0
+          ],
+          "max": [
+            32767.0,
+            18442.0,
+            18438.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -18442.0,
+            -18438.0
+          ],
+          "max": [
+            32767.0,
+            18442.0,
+            18438.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "15026 triangles, 8667 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-H11-A01",
+      "name": "LightBulb H11 (variant a01)",
+      "category": "Exterior_Components",
+      "subcategory": "lights",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_H11_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_H11_Variant_A01_SimReady/consumable_lightbulb_h11_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_lightBulb_h11_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_lightBulb_h11_a01.glb",
+      "sha256": "bdcd055315827f3d07e0fb7b95459643e00dc0c2e2161185b9cdb8bac5bf2ae3",
+      "file_size_bytes": 291068,
+      "polygon_count": 33147,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_H11_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -24795.0,
+            -20002.0
+          ],
+          "max": [
+            32767.0,
+            24795.0,
+            20002.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -24795.0,
+            -20002.0
+          ],
+          "max": [
+            32767.0,
+            24795.0,
+            20002.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "33147 triangles, 19717 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "9 textures, 9 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-H7-A01",
+      "name": "LightBulb H7 (variant a01)",
+      "category": "Exterior_Components",
+      "subcategory": "lights",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_H7_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_H7_Variant_A01_SimReady/consumable_lightbulb_h7_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_lightBulb_h7_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_lightBulb_h7_a01.glb",
+      "sha256": "cbc2273dcdf7749c2ca6a699b44b82773f3f40f6aef95d31672a4fe16a0f077e",
+      "file_size_bytes": 243228,
+      "polygon_count": 29852,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_H7_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -16806.0,
+            -15129.0
+          ],
+          "max": [
+            32767.0,
+            16806.0,
+            15129.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -16806.0,
+            -15129.0
+          ],
+          "max": [
+            32767.0,
+            16806.0,
+            15129.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "29852 triangles, 19024 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-P21W-CLEAR-A01",
+      "name": "LightBulb P21w Clear (variant a01)",
+      "category": "Exterior_Components",
+      "subcategory": "lights",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_P21w_Clear_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_P21w_Clear_Variant_A01_SimReady/consumable_lightbulb_p21w_clear_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_lightBulb_p21w_clear_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_lightBulb_p21w_clear_a01.glb",
+      "sha256": "370c8cafbcf1ef7c5d191cc6aa3134a3db82a3d78467888a94946e381f510ba2",
+      "file_size_bytes": 168984,
+      "polygon_count": 26534,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_P21w_Clear_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -29491.0,
+            -29491.0
+          ],
+          "max": [
+            32767.0,
+            29491.0,
+            29491.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -29491.0,
+            -29491.0
+          ],
+          "max": [
+            32767.0,
+            29491.0,
+            29491.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "26534 triangles, 19928 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-P21W-SMALL-A01",
+      "name": "LightBulb P21w Small (variant a01)",
+      "category": "Exterior_Components",
+      "subcategory": "lights",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_P21w_Small_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_P21w_Small_Variant_A01_SimReady/consumable_lightbulb_p21w_small_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_lightBulb_p21w_small_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_lightBulb_p21w_small_a01.glb",
+      "sha256": "d6cb455ac3915dbe507f9472897c78833d2bfad082db8104af1448adf91cb531",
+      "file_size_bytes": 59240,
+      "polygon_count": 7444,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_P21w_Small_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -32767.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            32767.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "7444 triangles, 4598 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-PY21W-AMBER-A01",
+      "name": "LightBulb Py21w Amber (variant a01)",
+      "category": "Exterior_Components",
+      "subcategory": "lights",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_Py21w_Amber_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_Py21w_Amber_Variant_A01_SimReady/consumable_lightbulb_py21w_amber_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_lightBulb_py21w_amber_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_lightBulb_py21w_amber_a01.glb",
+      "sha256": "804d47370248237a5ff0c46ab631bea6085c3da39cb89e9b469f339d0d5f6b55",
+      "file_size_bytes": 169084,
+      "polygon_count": 26534,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_Py21w_Amber_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -29491.0,
+            -29491.0
+          ],
+          "max": [
+            32767.0,
+            29491.0,
+            29491.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -29491.0,
+            -29491.0
+          ],
+          "max": [
+            32767.0,
+            29491.0,
+            29491.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "26534 triangles, 19928 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-LIGHTBULB-W5W-A01",
+      "name": "LightBulb W5w (variant a01)",
+      "category": "Exterior_Components",
+      "subcategory": "lights",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_W5w_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_W5w_Variant_A01_SimReady/consumable_lightbulb_w5w_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_lightBulb_w5w_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_lightBulb_w5w_a01.glb",
+      "sha256": "0c1c7d938faf02ae11d191ef73626643a033dd85b922b75d180a6b11f7fccfb7",
+      "file_size_bytes": 58460,
+      "polygon_count": 8464,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/LightBulb_W5w_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -12349.0,
+            -12321.0
+          ],
+          "max": [
+            32767.0,
+            12349.0,
+            12321.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -12349.0,
+            -12321.0
+          ],
+          "max": [
+            32767.0,
+            12349.0,
+            12321.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "8464 triangles, 5018 vertices, 2 meshes, 7 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
         "validation_status": "valid"
       }
     },

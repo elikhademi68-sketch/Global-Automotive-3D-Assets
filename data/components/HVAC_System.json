@@ -3,7 +3,7 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
   "category": "HVAC_System",
   "title": "HVAC",
-  "asset_count": 6,
+  "asset_count": 8,
   "subcategories": [
     {
       "id": "ac_compressors",
@@ -53,9 +53,156 @@
       "title": "Expansion valves",
       "asset_count": 0,
       "asset_ids": []
+    },
+    {
+      "id": "unclassified",
+      "title": "Unclassified (name matched no subcategory keyword)",
+      "asset_count": 2,
+      "asset_ids": [
+        "G3D-SIMREADY-CONSUMABLE-CABIN-FILTER-CARBON-A01",
+        "G3D-SIMREADY-CONSUMABLE-CABIN-FILTER-ENHANCED-A01"
+      ]
     }
   ],
   "assets": [
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-CABIN-FILTER-CARBON-A01",
+      "name": "Cabin Filter Carbon (variant a01)",
+      "category": "HVAC_System",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Cabin_Filter_Carbon_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Cabin_Filter_Carbon_Variant_A01_SimReady/consumable_cabin_filter_carbon_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_cabin_filter_carbon_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_cabin_filter_carbon_a01.glb",
+      "sha256": "217aa8dab12915c1f4df5e9df517fb5ed50008fc2c76814eeb5ca79a315e3f07",
+      "file_size_bytes": 1367352,
+      "polygon_count": 180020,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Cabin_Filter_Carbon_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -4920.0,
+            -32439.0
+          ],
+          "max": [
+            32767.0,
+            4920.0,
+            32439.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -4920.0,
+            -32439.0
+          ],
+          "max": [
+            32767.0,
+            4920.0,
+            32439.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "180020 triangles, 97738 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-CONSUMABLE-CABIN-FILTER-ENHANCED-A01",
+      "name": "Cabin Filter Enhanced (variant a01)",
+      "category": "HVAC_System",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Cabin_Filter_Enhanced_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Cabin_Filter_Enhanced_Variant_A01_SimReady/consumable_cabin_filter_enhanced_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_cabin_filter_enhanced_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "consumable_cabin_filter_enhanced_a01.glb",
+      "sha256": "a6e5e9fe2424023e1d94f9805c1ae0a5aadd8a1f5b4133752dde79ab422562d3",
+      "file_size_bytes": 2124992,
+      "polygon_count": 300648,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Cabin_Filter_Enhanced_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -2784.0,
+            -18834.0
+          ],
+          "max": [
+            32767.0,
+            2784.0,
+            18834.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -2784.0,
+            -18834.0
+          ],
+          "max": [
+            32767.0,
+            2784.0,
+            18834.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "300648 triangles, 162349 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "5 textures, 5 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
     {
       "schema_version": "1.0",
       "asset_id": "G3D-SIMREADY-HVAC-VENT-SYSTEM-A01",

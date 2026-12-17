@@ -8,22 +8,22 @@ pointer table — do not duplicate binaries there.
 
 | Category folder | Category | Assets |
 | --- | --- | ---: |
-| `Engine_Components` | Engine Components | 122 |
+| `Engine_Components` | Engine Components | 137 |
 | `Transmission_Components` | Transmission Components | 49 |
 | `Suspension_Components` | Suspension Components | 44 |
 | `Braking_Components` | Braking Components | 38 |
 | `Steering_Components` | Steering Components | 15 |
-| `Electrical_Components` | Electrical Components | 21 |
-| `Cooling_System` | Cooling System | 21 |
-| `Fuel_System` | Fuel System | 13 |
+| `Electrical_Components` | Electrical Components | 27 |
+| `Cooling_System` | Cooling System | 23 |
+| `Fuel_System` | Fuel System | 15 |
 | `Exhaust_System` | Exhaust System | 24 |
-| `HVAC_System` | HVAC System | 6 |
+| `HVAC_System` | HVAC System | 8 |
 | `Interior_Components` | Interior Components | 28 |
-| `Exterior_Components` | Exterior Components | 88 |
-| `Wheels_And_Tires` | Wheels And Tires | 161 |
+| `Exterior_Components` | Exterior Components | 96 |
+| `Wheels_And_Tires` | Wheels And Tires | 170 |
 | `Chassis_Components` | Chassis Components | 20 |
 | `Sensors_And_Electronics` | Sensors And Electronics | 6 |
-| `Fasteners_And_Small_Parts` | Fasteners And Small Parts | 0 |
+| `Fasteners_And_Small_Parts` | Fasteners And Small Parts | 19 |
 | `Complete_Vehicles` | Complete Vehicles | 0 |
 
 Each asset's `metadata.json` records the exact licence (CC0 1.0 or CC BY 4.0), creator,

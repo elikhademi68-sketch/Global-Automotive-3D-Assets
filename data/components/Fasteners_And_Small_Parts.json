@@ -3,19 +3,36 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
   "category": "Fasteners_And_Small_Parts",
   "title": "Fasteners and small parts",
-  "asset_count": 0,
+  "asset_count": 19,
   "subcategories": [
     {
       "id": "bolts",
       "title": "Bolts",
-      "asset_count": 0,
-      "asset_ids": []
+      "asset_count": 5,
+      "asset_ids": [
+        "G3D-SIMREADY-FACTORY-BOLT-M04-LOOSE",
+        "G3D-SIMREADY-FACTORY-BOLT-M04-TIGHT",
+        "G3D-SIMREADY-FACTORY-BOLT-M20-TIGHT",
+        "G3D-SIMREADY-FACTORY-BOLT-M8-LOOSE",
+        "G3D-SIMREADY-FACTORY-BOLT-M8-TIGHT"
+      ]
     },
     {
       "id": "nuts",
       "title": "Nuts",
-      "asset_count": 0,
-      "asset_ids": []
+      "asset_count": 10,
+      "asset_ids": [
+        "G3D-SIMREADY-FACTORY-NUT-M12-LOOSE",
+        "G3D-SIMREADY-FACTORY-NUT-M12-TIGHT",
+        "G3D-SIMREADY-FACTORY-NUT-M16-LOOSE",
+        "G3D-SIMREADY-FACTORY-NUT-M16-TIGHT",
+        "G3D-SIMREADY-FACTORY-NUT-M20-LOOSE",
+        "G3D-SIMREADY-FACTORY-NUT-M20-TIGHT",
+        "G3D-SIMREADY-FACTORY-NUT-M4-LOOSE",
+        "G3D-SIMREADY-FACTORY-NUT-M4-TIGHT",
+        "G3D-SIMREADY-FACTORY-NUT-M8-LOOSE",
+        "G3D-SIMREADY-FACTORY-NUT-M8-TIGHT"
+      ]
     },
     {
       "id": "washers",
@@ -32,8 +49,11 @@
     {
       "id": "brackets",
       "title": "Brackets",
-      "asset_count": 0,
-      "asset_ids": []
+      "asset_count": 2,
+      "asset_ids": [
+        "G3D-SIMREADY-HARDWARE-BRACKET-LARGECORNER-A01",
+        "G3D-SIMREADY-HARDWARE-BRACKET-SMALLCORNER-A01"
+      ]
     },
     {
       "id": "connectors",
@@ -44,9 +64,1331 @@
     {
       "id": "mounting_hardware",
       "title": "Mounting hardware",
-      "asset_count": 0,
-      "asset_ids": []
+      "asset_count": 1,
+      "asset_ids": [
+        "G3D-SIMREADY-HARDWARE-SCREW-99-PHYSICS-A01"
+      ]
+    },
+    {
+      "id": "unclassified",
+      "title": "Unclassified (name matched no subcategory keyword)",
+      "asset_count": 1,
+      "asset_ids": [
+        "G3D-SIMREADY-SCREW-HIGH-RES"
+      ]
     }
   ],
-  "assets": []
+  "assets": [
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FACTORY-BOLT-M04-LOOSE",
+      "name": "Bolt M04 Loose",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": "bolts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bolt_M04_Loose_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bolt_M04_Loose_SimReady/factory_bolt_m04_loose.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_bolt_m04_loose.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "factory_bolt_m04_loose.glb",
+      "sha256": "5e15ff8ca560fd759064a2cafd9b764e1b10a36d468331389329524353d22d7d",
+      "file_size_bytes": 355148,
+      "polygon_count": 45149,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bolt_M04_Loose_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -11469.0,
+            -32767.0,
+            -11469.0
+          ],
+          "max": [
+            11469.0,
+            32767.0,
+            11469.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -11469.0,
+            -32767.0,
+            -11469.0
+          ],
+          "max": [
+            11469.0,
+            32767.0,
+            11469.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "45149 triangles, 38456 vertices, 1 meshes, 4 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FACTORY-BOLT-M04-TIGHT",
+      "name": "Bolt M04 Tight",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": "bolts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bolt_M04_Tight_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bolt_M04_Tight_SimReady/factory_bolt_m04_tight.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_bolt_m04_tight.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "factory_bolt_m04_tight.glb",
+      "sha256": "31b9b9d3c9eb93bb70c1cd882d548c97d69864e34d002a3a93644cdf37fd7f4a",
+      "file_size_bytes": 360068,
+      "polygon_count": 45233,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bolt_M04_Tight_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -11469.0,
+            -32767.0,
+            -11469.0
+          ],
+          "max": [
+            11469.0,
+            32767.0,
+            11469.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -11469.0,
+            -32767.0,
+            -11469.0
+          ],
+          "max": [
+            11469.0,
+            32767.0,
+            11469.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "45233 triangles, 38549 vertices, 1 meshes, 4 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FACTORY-BOLT-M20-TIGHT",
+      "name": "Bolt M20 Tight",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": "bolts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bolt_M20_Tight_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bolt_M20_Tight_SimReady/factory_bolt_m20_tight.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_bolt_m20_tight.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "factory_bolt_m20_tight.glb",
+      "sha256": "0ed362da4e0f1dfa82e77bf69bbcffdadd7ae6d94ae504757359a4d65c24dd8d",
+      "file_size_bytes": 317500,
+      "polygon_count": 38754,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bolt_M20_Tight_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -15121.0,
+            -32767.0,
+            -15121.0
+          ],
+          "max": [
+            15121.0,
+            32767.0,
+            15121.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -15121.0,
+            -32767.0,
+            -15121.0
+          ],
+          "max": [
+            15121.0,
+            32767.0,
+            15121.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "38754 triangles, 33411 vertices, 1 meshes, 4 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FACTORY-BOLT-M8-LOOSE",
+      "name": "Bolt M8 Loose",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": "bolts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bolt_M8_Loose_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bolt_M8_Loose_SimReady/factory_bolt_m8_loose.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_bolt_m8_loose.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "factory_bolt_m8_loose.glb",
+      "sha256": "e03e740200a617e2275cbdf864671c01ea79b21ab648507cf65cf10b6d0f71d7",
+      "file_size_bytes": 183196,
+      "polygon_count": 20886,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bolt_M8_Loose_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -16381.0,
+            -32767.0,
+            -16381.0
+          ],
+          "max": [
+            16381.0,
+            32767.0,
+            16381.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -16381.0,
+            -32767.0,
+            -16381.0
+          ],
+          "max": [
+            16381.0,
+            32767.0,
+            16381.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "20886 triangles, 17125 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FACTORY-BOLT-M8-TIGHT",
+      "name": "Bolt M8 Tight",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": "bolts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bolt_M8_Tight_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bolt_M8_Tight_SimReady/factory_bolt_m8_tight.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_bolt_m8_tight.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "factory_bolt_m8_tight.glb",
+      "sha256": "8531f2864239f521e34ba80121dc7a156e32cf6aa4c0f23705df8a65d23261b8",
+      "file_size_bytes": 186556,
+      "polygon_count": 20880,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bolt_M8_Tight_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -16381.0,
+            -32767.0,
+            -16381.0
+          ],
+          "max": [
+            16381.0,
+            32767.0,
+            16381.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -16381.0,
+            -32767.0,
+            -16381.0
+          ],
+          "max": [
+            16381.0,
+            32767.0,
+            16381.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "20880 triangles, 17126 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FACTORY-NUT-M12-LOOSE",
+      "name": "Nut M12 Loose",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": "nuts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M12_Loose_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M12_Loose_SimReady/factory_nut_m12_loose.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m12_loose.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "factory_nut_m12_loose.glb",
+      "sha256": "32cdf3b5bac4a6f68ec56fec8e2ab0ce27e6a4a6869147c645069698702def0e",
+      "file_size_bytes": 109884,
+      "polygon_count": 9234,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M12_Loose_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -28435.0,
+            -14965.0,
+            -32767.0
+          ],
+          "max": [
+            28435.0,
+            14965.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -28435.0,
+            -14965.0,
+            -32767.0
+          ],
+          "max": [
+            28435.0,
+            14965.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "9234 triangles, 8483 vertices, 1 meshes, 4 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FACTORY-NUT-M12-TIGHT",
+      "name": "Nut M12 Tight",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": "nuts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M12_Tight_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M12_Tight_SimReady/factory_nut_m12_tight.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m12_tight.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "factory_nut_m12_tight.glb",
+      "sha256": "727089ead9758969120518ce70023cc2ac4a85f054c05cbd162805a11e0f3fa7",
+      "file_size_bytes": 110784,
+      "polygon_count": 9092,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M12_Tight_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -28459.0,
+            -14977.0,
+            -32767.0
+          ],
+          "max": [
+            28459.0,
+            14977.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -28459.0,
+            -14977.0,
+            -32767.0
+          ],
+          "max": [
+            28459.0,
+            14977.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "9092 triangles, 8370 vertices, 1 meshes, 4 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FACTORY-NUT-M16-LOOSE",
+      "name": "Nut M16 Loose",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": "nuts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M16_Loose_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M16_Loose_SimReady/factory_nut_m16_loose.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m16_loose.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "factory_nut_m16_loose.glb",
+      "sha256": "c80cd9568566da113d451443c6b09e27ba4c324f2a26103ac86680a3a8376b10",
+      "file_size_bytes": 115120,
+      "polygon_count": 10674,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M16_Loose_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -28415.0,
+            -15389.0,
+            -32767.0
+          ],
+          "max": [
+            28415.0,
+            15389.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -28415.0,
+            -15389.0,
+            -32767.0
+          ],
+          "max": [
+            28415.0,
+            15389.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "10674 triangles, 9080 vertices, 1 meshes, 4 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FACTORY-NUT-M16-TIGHT",
+      "name": "Nut M16 Tight",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": "nuts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M16_Tight_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M16_Tight_SimReady/factory_nut_m16_tight.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m16_tight.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "factory_nut_m16_tight.glb",
+      "sha256": "42dff175da416e67e45be7c8d73c0c0bd946d52f859fcc15484ced99e30cd3d9",
+      "file_size_bytes": 114404,
+      "polygon_count": 10465,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M16_Tight_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -28423.0,
+            -15365.0,
+            -32767.0
+          ],
+          "max": [
+            28423.0,
+            15365.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -28423.0,
+            -15365.0,
+            -32767.0
+          ],
+          "max": [
+            28423.0,
+            15365.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "10465 triangles, 8886 vertices, 1 meshes, 4 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FACTORY-NUT-M20-LOOSE",
+      "name": "Nut M20 Loose",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": "nuts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M20_Loose_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M20_Loose_SimReady/factory_nut_m20_loose.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m20_loose.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "factory_nut_m20_loose.glb",
+      "sha256": "685d97fb672206c6a53e7cd478f617fe01f4056dfe86ea790ccc8ca7f6ac0a8c",
+      "file_size_bytes": 134240,
+      "polygon_count": 13010,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M20_Loose_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -28427.0,
+            -15161.0,
+            -32767.0
+          ],
+          "max": [
+            28427.0,
+            15161.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -28427.0,
+            -15161.0,
+            -32767.0
+          ],
+          "max": [
+            28427.0,
+            15161.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "13010 triangles, 11408 vertices, 1 meshes, 4 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FACTORY-NUT-M20-TIGHT",
+      "name": "Nut M20 Tight",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": "nuts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M20_Tight_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M20_Tight_SimReady/factory_nut_m20_tight.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m20_tight.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "factory_nut_m20_tight.glb",
+      "sha256": "7f700d1edb1563d20acb827aa9344b5f87ddf3ccfeb8c96fbb9f8c8d0db9bc95",
+      "file_size_bytes": 141692,
+      "polygon_count": 14166,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M20_Tight_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -28391.0,
+            -15141.0,
+            -32767.0
+          ],
+          "max": [
+            28391.0,
+            15141.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -28391.0,
+            -15141.0,
+            -32767.0
+          ],
+          "max": [
+            28391.0,
+            15141.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "14166 triangles, 12305 vertices, 1 meshes, 4 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FACTORY-NUT-M4-LOOSE",
+      "name": "Nut M4 Loose",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": "nuts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M4_Loose_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M4_Loose_SimReady/factory_nut_m4_loose.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m4_loose.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "factory_nut_m4_loose.glb",
+      "sha256": "5caae72d35e72ae893c2717bdb282278c71cc12b774a365eb7db3a56015c9790",
+      "file_size_bytes": 106540,
+      "polygon_count": 9524,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M4_Loose_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -28407.0,
+            -12985.0,
+            -32767.0
+          ],
+          "max": [
+            28407.0,
+            12985.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -28407.0,
+            -12985.0,
+            -32767.0
+          ],
+          "max": [
+            28407.0,
+            12985.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "9524 triangles, 8247 vertices, 1 meshes, 4 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FACTORY-NUT-M4-TIGHT",
+      "name": "Nut M4 Tight",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": "nuts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M4_Tight_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M4_Tight_SimReady/factory_nut_m4_tight.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m4_tight.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "factory_nut_m4_tight.glb",
+      "sha256": "7d154d34621111329c4a71ea9ede7284c8de63ac6b4a8433ad617f2d0d43a463",
+      "file_size_bytes": 106604,
+      "polygon_count": 9456,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M4_Tight_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -28459.0,
+            -13013.0,
+            -32767.0
+          ],
+          "max": [
+            28459.0,
+            13013.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -28459.0,
+            -13013.0,
+            -32767.0
+          ],
+          "max": [
+            28459.0,
+            13013.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "9456 triangles, 8174 vertices, 1 meshes, 4 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FACTORY-NUT-M8-LOOSE",
+      "name": "Nut M8 Loose",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": "nuts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M8_Loose_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M8_Loose_SimReady/factory_nut_m8_loose.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m8_loose.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "factory_nut_m8_loose.glb",
+      "sha256": "a4e4e84cf30245d66d6511096f68b87b49a7dced8c846434ee1e4ab403b023ae",
+      "file_size_bytes": 126484,
+      "polygon_count": 8496,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M8_Loose_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -28375.0,
+            -14189.0,
+            -32767.0
+          ],
+          "max": [
+            28375.0,
+            14189.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -28375.0,
+            -14189.0,
+            -32767.0
+          ],
+          "max": [
+            28375.0,
+            14189.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "8496 triangles, 7594 vertices, 1 meshes, 2 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-FACTORY-NUT-M8-TIGHT",
+      "name": "Nut M8 Tight",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": "nuts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M8_Tight_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M8_Tight_SimReady/factory_nut_m8_tight.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/factory_nut_m8_tight.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "factory_nut_m8_tight.glb",
+      "sha256": "9773e2a470e17deffc01ecf8b429473e789bd63119c6787dd96594ead06ef6e3",
+      "file_size_bytes": 118304,
+      "polygon_count": 11123,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Nut_M8_Tight_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -28443.0,
+            -14221.0,
+            -32767.0
+          ],
+          "max": [
+            28443.0,
+            14221.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -28443.0,
+            -14221.0,
+            -32767.0
+          ],
+          "max": [
+            28443.0,
+            14221.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "11123 triangles, 9853 vertices, 1 meshes, 4 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-HARDWARE-BRACKET-LARGECORNER-A01",
+      "name": "Bracket LargeCorner (variant a01)",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": "brackets",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bracket_LargeCorner_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bracket_LargeCorner_Variant_A01_SimReady/hardware_bracket_largecorner_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/hardware_bracket_largeCorner_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "hardware_bracket_largeCorner_a01.glb",
+      "sha256": "117e23d7d6d5d91ed83622d814f97fd6d16e20e0622f678baa947b4f376b1049",
+      "file_size_bytes": 45696,
+      "polygon_count": 1728,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bracket_LargeCorner_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -2184.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            2184.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -2184.0,
+            -32767.0
+          ],
+          "max": [
+            32767.0,
+            2184.0,
+            32767.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "1728 triangles, 1172 vertices, 1 meshes, 4 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-HARDWARE-BRACKET-SMALLCORNER-A01",
+      "name": "Bracket SmallCorner (variant a01)",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": "brackets",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bracket_SmallCorner_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bracket_SmallCorner_Variant_A01_SimReady/hardware_bracket_smallcorner_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/hardware_bracket_smallCorner_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "hardware_bracket_smallCorner_a01.glb",
+      "sha256": "dc93d9e07e131e167cd218be58a48c583103aef088f6ef636338da2e9b649eb6",
+      "file_size_bytes": 814520,
+      "polygon_count": 110974,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Bracket_SmallCorner_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -25787.0,
+            -32467.0
+          ],
+          "max": [
+            32767.0,
+            25787.0,
+            32467.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -32767.0,
+            -25787.0,
+            -32467.0
+          ],
+          "max": [
+            32767.0,
+            25787.0,
+            32467.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "110974 triangles, 95607 vertices, 1 meshes, 4 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-HARDWARE-SCREW-99-PHYSICS-A01",
+      "name": "Screw 99 Physics (variant a01)",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": "mounting_hardware",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Screw_99_Physics_Variant_A01_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Screw_99_Physics_Variant_A01_SimReady/hardware_screw_99_physics_a01.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/hardware_screw_99_physics_a01.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "hardware_screw_99_physics_a01.glb",
+      "sha256": "271efbde7ba8625fc97c15e05ab74752b166b309e5e3994d471843fdff3c609b",
+      "file_size_bytes": 388500,
+      "polygon_count": 49514,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/Screw_99_Physics_Variant_A01_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -17478.0,
+            -32767.0,
+            -17478.0
+          ],
+          "max": [
+            17478.0,
+            32767.0,
+            17478.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -17478.0,
+            -32767.0,
+            -17478.0
+          ],
+          "max": [
+            17478.0,
+            32767.0,
+            17478.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "49514 triangles, 44610 vertices, 1 meshes, 4 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-SIMREADY-SCREW-HIGH-RES",
+      "name": "High Res",
+      "category": "Fasteners_And_Small_Parts",
+      "subcategory": null,
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/High_Res_SimReady/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/High_Res_SimReady/screw_high_res.glb",
+      "asset_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/screw_high_res.glb",
+      "storage": "repository",
+      "licence": "CC-BY-4.0",
+      "attribution_required": true,
+      "source_id": "nvidia-simready-service-parts",
+      "creator": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+      "original_filename": "screw_high_res.glb",
+      "sha256": "a1f384929ef034b7d25fee5d4b249daf83a5162a7d7ae618fe78e9cffd20a4b8",
+      "file_size_bytes": 338552,
+      "polygon_count": 41480,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fasteners_And_Small_Parts/High_Res_SimReady/preview.webp",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": null,
+        "bbox_model_units": {
+          "min": [
+            -17474.0,
+            -32767.0,
+            -17474.0
+          ],
+          "max": [
+            17474.0,
+            32767.0,
+            17474.0
+          ]
+        },
+        "quantized_bounds": true
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "B",
+        "geometry_source": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl; glTF generator glTF-Transform v4.5.1",
+        "dimensional_evidence": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring.",
+        "known_dimensions": null,
+        "bbox_model_units": {
+          "min": [
+            -17474.0,
+            -32767.0,
+            -17474.0
+          ],
+          "max": [
+            17474.0,
+            32767.0,
+            17474.0
+          ]
+        },
+        "quantized_bounds": true,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "measured",
+        "geometry_quality": "41480 triangles, 36902 vertices, 1 meshes, 4 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=True",
+        "validation_status": "valid"
+      }
+    }
+  ]
 }

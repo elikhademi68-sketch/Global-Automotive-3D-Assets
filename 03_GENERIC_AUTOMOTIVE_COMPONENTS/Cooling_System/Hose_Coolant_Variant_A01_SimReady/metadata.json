@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-SIMREADY-CONSUMABLE-HOSE-COOLANT-A01",
+  "asset_name": "Hose Coolant (variant a01)",
+  "original_filename": "consumable_hose_coolant_a01.glb",
+  "asset_type": "component",
+  "brand": "Unbranded",
+  "vehicle_model": null,
+  "model_year": null,
+  "vehicle_generation": null,
+  "component_name": "Hose Coolant (variant a01)",
+  "component_category": "Cooling_System",
+  "original_file_format": "GLB",
+  "converted_file_format": null,
+  "original_format_in_source": "GLB",
+  "conversion_history": [],
+  "source_url": "https://2dto3d.app/free-3d-models/car-parts#consumable_hose_coolant_a01",
+  "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/consumable_hose_coolant_a01.glb",
+  "author": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+  "license_type": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+  "commercial_use_permitted": true,
+  "attribution_required": true,
+  "attribution_text": "Model by NVIDIA, from NVIDIA SimReady, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). GLB conversion by CodePawl (huggingface.co/datasets/codepawl/simready-glb).",
+  "file_size_bytes": 258352,
+  "source_file_size_bytes": 258352,
+  "polygon_count": 18174,
+  "polygon_count_note": "Triangle count computed from the GLB accessors by 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py (mode-aware: triangles/strip/fan).",
+  "texture_info": {
+    "embedded": true,
+    "textures": 3,
+    "images": 3,
+    "note": "Textures, when present, are embedded in the GLB (no external URIs)."
+  },
+  "units_and_dimensions": {
+    "units": "metres, Y-up (glTF 2.0 convention)",
+    "bbox_min_model_units": [
+      -13093.0,
+      -5852.0,
+      -32767.0
+    ],
+    "bbox_max_model_units": [
+      13093.0,
+      5852.0,
+      32767.0
+    ],
+    "documented_dimensions_m": null,
+    "note": "metres at real-world scale (SimReady requirement); the files under these prefixes declare KHR_mesh_quantization, so accessor bounds are quantization-space, not metres Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring."
+  },
+  "accuracy_class": "B",
+  "accuracy_notes": "NVIDIA SimReady measured model at real-world scale: a standard-size bolt, screw, bracket, filter, belt, fuse, bulb, seal or hose. A generic service part of its kind, not an OEM part: no OEM part number and no fitment to any vehicle is stated by the source.",
+  "compatibility": {
+    "gltf_version": "2.0",
+    "container": "GLB",
+    "extensions_used": [
+      "EXT_meshopt_compression",
+      "EXT_texture_webp",
+      "KHR_mesh_quantization",
+      "KHR_physics_rigid_bodies"
+    ],
+    "extensions_required": [
+      "EXT_meshopt_compression",
+      "EXT_texture_webp",
+      "KHR_mesh_quantization"
+    ],
+    "notes": "Needs an EXT_meshopt_compression decoder (MeshoptDecoder in Three.js GLTFLoader, meshoptimizer in Godot 4.3+, glTF-Transform); browsers/loaders without it cannot load the file. Needs KHR_mesh_quantization support; positions are stored as integers, so accessor bounds are quantization-space values, not metres. Textures are WebP (EXT_texture_webp). Carries KHR_physics_rigid_bodies collision data; loaders that ignore it still render the visual mesh."
+  },
+  "download_status": "downloaded",
+  "validation_status": "valid",
+  "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Hose_Coolant_Variant_A01_SimReady/consumable_hose_coolant_a01.glb",
+  "original_local_path": null,
+  "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Cooling_System/Hose_Coolant_Variant_A01_SimReady/preview.webp",
+  "preview_source_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/thumbs/consumable_hose_coolant_a01.webp",
+  "sha256": "9580797c6496a944867ce336689734e4d1292412b7f043c82aee537d3eaebc0c",
+  "duplicate_detection_hash": "9580797c6496a944867ce336689734e4d1292412b7f043c82aee537d3eaebc0c",
+  "duplicate_of": null,
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "glTF-Transform v4.5.1",
+    "size_bytes": 258352,
+    "sha256": "9580797c6496a944867ce336689734e4d1292412b7f043c82aee537d3eaebc0c",
+    "extensions_used": [
+      "EXT_meshopt_compression",
+      "EXT_texture_webp",
+      "KHR_mesh_quantization",
+      "KHR_physics_rigid_bodies"
+    ],
+    "extensions_required": [
+      "EXT_meshopt_compression",
+      "EXT_texture_webp",
+      "KHR_mesh_quantization"
+    ],
+    "scenes": 1,
+    "nodes": 3,
+    "meshes": 1,
+    "primitives": 1,
+    "materials": 1,
+    "textures": 3,
+    "images": 3,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 10068,
+    "triangles": 18174,
+    "mesh_names": [
+      "hose_01_mesh_00"
+    ],
+    "bounds_min": [
+      -13093.0,
+      -5852.0,
+      -32767.0
+    ],
+    "bounds_max": [
+      13093.0,
+      5852.0,
+      32767.0
+    ]
+  },
+  "date_added": "2026-12-17",
+  "acquisition_source_id": "nvidia-simready-service-parts",
+  "acquisition": {
+    "source_dataset": "https://huggingface.co/datasets/codepawl/simready-glb",
+    "original_dataset_url": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/consumable_hose_coolant_a01",
+    "alternate_catalogue": "https://lib.corevisos.com/en/c/model/vehicle/",
+    "source_id_in_catalogue": "consumable_hose_coolant_a01"
+  },
+  "variant_level": "a01",
+  "notes": [
+    "The consumable_ prefix holds 77 files, most of them workshop supplies (coolant and oil bottles, cloths, sealant, additives). Only the engine/cabin filters, belts, oil seals, blade fuses, bulbs and coolant/fuel hoses are named in id_map; every other consumable_ file is counted as skipped_unmapped and is not downloaded.",
+    "No OEM part number and no vehicle fitment is claimed for any file here: a standard M8 bolt or an H7 bulb is a generic service part, so its compatibility state stays C."
+  ],
+  "storage": "repository"
+}
