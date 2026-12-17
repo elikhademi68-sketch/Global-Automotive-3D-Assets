@@ -17,13 +17,14 @@ pointer table — do not duplicate binaries there.
 | `Cooling_System` | Cooling System | 21 |
 | `Fuel_System` | Fuel System | 13 |
 | `Exhaust_System` | Exhaust System | 24 |
-| `HVAC_System` | HVAC System | 0 |
+| `HVAC_System` | HVAC System | 6 |
 | `Interior_Components` | Interior Components | 28 |
 | `Exterior_Components` | Exterior Components | 88 |
 | `Wheels_And_Tires` | Wheels And Tires | 161 |
 | `Chassis_Components` | Chassis Components | 20 |
 | `Sensors_And_Electronics` | Sensors And Electronics | 6 |
 | `Fasteners_And_Small_Parts` | Fasteners And Small Parts | 0 |
+| `Complete_Vehicles` | Complete Vehicles | 0 |
 
 Each asset's `metadata.json` records the exact licence (CC0 1.0 or CC BY 4.0), creator,
 attribution text, source and download URL, file size, triangle count, bounding box,
