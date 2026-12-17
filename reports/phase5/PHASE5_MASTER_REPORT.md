@@ -35,7 +35,7 @@ validated asset, and no stage is counted twice.
 | Assets before the Phase 5 acquisitions | 1365 | now minus the Phase 5 assets below |
 | Assets acquired by the Phase 5 plan | 70 | `validated_asset_ids` in `acquisition_report.json`, plus assets whose metadata names a source with `phase_added: phase5` |
 | NVIDIA automotive file names discovered | 375 | the SimReady `glb/` tree listing, automotive prefixes |
-| Of those, under a prefix the plan maps | 296 | `acquisition_plan.json` `prefix_map` |
+| Of those, under a prefix the plan maps | 298 | `acquisition_plan.json` `prefix_map` |
 | Individually named files the plan maps | 31 | `acquisition_plan.json` `id_map` |
 | Downloaded in the latest run | 1 | run `2026-12-17T21:35:37Z` |
 | Converted in the latest run | 0 | run `2026-12-17T21:35:37Z` |
