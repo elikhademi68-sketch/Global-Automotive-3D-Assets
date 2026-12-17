@@ -87,6 +87,7 @@
         <select id="year"><option value="">Any year</option></select>
       </div>
       <select id="category"><option value="">All component categories</option></select>
+      <select id="system"><option value="">All mechanical systems</option></select>
       <div class="row">
         <select id="accuracy"><option value="">Any accuracy</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
         <select id="licence"><option value="">Any licence</option><option>CC0-1.0</option><option>CC-BY-4.0</option></select>
@@ -146,6 +147,7 @@
         <label>X-Ray opacity <input id="xray" type="range" min="0.05" max="1" step="0.05" value="1"></label>
         <label>Exploded view <input id="explode" type="range" min="0" max="1" step="0.05" value="0"></label>
         <span class="badge" id="modeBadge">single asset</span>
+        <span class="badge" id="entityBadge">no asset</span>
       </div>
       <div id="info"></div>
       <div id="meta"></div>
@@ -155,8 +157,26 @@
   <section id="right">
     <h2>Technical information</h2>
     <div id="technical" class="muted">No asset loaded.</div>
+    <h2>Data confidence</h2>
+    <div id="dataConfidence" class="muted">No asset loaded.</div>
+    <h2>OEM identification</h2>
+    <div id="oemIdentification" class="muted">No asset loaded.</div>
     <h2>Compatibility</h2>
     <div id="compatibility" class="muted">No asset loaded.</div>
+    <h2>Compatibility engine</h2>
+    <div id="compatibilityEngine" class="muted">No asset loaded.</div>
+    <h2>Assembly components</h2>
+    <div id="assemblyInfo" class="muted">No exploded assembly loaded.</div>
+    <div class="tree-actions">
+      <button class="btn" type="button" id="showAllComponents">Show all</button>
+      <button class="btn" type="button" id="hideAllComponents">Hide all</button>
+      <button class="btn" type="button" id="isolateComponent">Isolate selected</button>
+      <button class="btn" type="button" id="resetTransforms">Reset transforms</button>
+      <button class="btn" type="button" id="resetView">Reset camera</button>
+    </div>
+    <div id="componentTree" class="muted">Load an asset with an exploded assembly record.</div>
+    <h2>Selected component</h2>
+    <div id="componentPanel" class="muted">Pick a component in the model or the tree.</div>
     <h2>Selection</h2>
     <div id="selection" class="muted">Pick a component in the model or the list.</div>
   </section>
@@ -189,12 +209,20 @@ const state = window.__viewerState = {
   assetCount: 0, filteredCount: 0, vehicleCount: 0, manufacturerCount: 0,
   vehicle: null, manufacturer: null, compatState: null, compatCounts: null,
   metadataPanel: null, filterNote: null, mode: 'explorer',
-  exploded: { asset: null, factor: 0, matched: 0, total: 0, basis: null, mechanicalRelationshipClaimed: null },
+  exploded: { asset: null, factor: 0, matched: 0, total: 0, basis: null, mechanicalRelationshipClaimed: null, matchMethod: null },
   vehiclePanel: { vehicle: null, categories: null, oemVerified: 0 },
   compare: { a: null, b: null, loaded: false, rows: null },
   tree: { nodes: 0, active: null },
   url: null, sharedLink: null, listLimit: 250,
-  dataFiles: { vehicles: false, manufacturers: false, compatibility: false, exploded: false, hierarchy: false, iranian: false }
+  // Phase 5.2: entity kinds, the system dimension, OEM identification,
+  // the compatibility engine assessment and the mechanical validation states.
+  entityKind: null, assemblyKind: null, explodedAssembly: null,
+  systems: null, systemCount: 0, system: null,
+  oem: null, engineAssessment: null, mechanical: null,
+  componentTree: { nodes: 0, depth: 0, selected: null },
+  hiddenMeshes: 0, isolated: null, transformResets: 0,
+  dataFiles: { vehicles: false, manufacturers: false, compatibility: false, exploded: false, hierarchy: false,
+               iranian: false, systems: false, oem: false, mechanical: false, engine: false }
 };
 
 const canvas = document.getElementById('c');
@@ -237,8 +265,24 @@ let hierarchyDoc = null;
 let assembliesDoc = null;
 const componentFiles = new Map();
 const compatFiles = new Map();
-const filters = { q: '', brand: '', vehicle: '', year: '', category: '', accuracy: '', licence: '', compat: '' };
+// asset id -> the vehicle names that list it (from the vehicle records), so the
+// search box can find a part by the vehicle or manufacturer it is listed for.
+const vehicleNamesByAsset = new Map();
+const filters = { q: '', brand: '', vehicle: '', year: '', category: '', system: '', accuracy: '', licence: '', compat: '' };
 let mode = 'explorer';
+// Phase 5.2 data documents (read from data/, never written here).
+let systemsDoc = null;
+let oemDoc = null;
+let mechDoc = null;
+let engineDoc = null;
+// The glTF parser of the loaded asset: its associations map gives each mesh its
+// real node index, which is a reliable reference into the exploded record.
+let currentParser = null;
+// Every mesh's own transform at load, so an exploded offset or a reset never
+// accumulates: the original position / rotation / scale is restored exactly.
+const originalTransforms = new Map();
+const explodedRecord = { components: null, byId: new Map(), record: null };
+const componentMeshes = new Map();
 
 function resize() {
   const rect = canvas.getBoundingClientRect();
@@ -330,6 +374,8 @@ canvas.addEventListener('pointerdown', (event) => {
     const mesh = hits[0].object;
     state.picked = mesh.name || '(unnamed mesh)';
     highlightMesh(mesh);
+    const pickedComponent = componentFor(mesh);
+    if (pickedComponent) selectComponent(pickedComponent.component_id);
   } else {
     state.picked = null;
     clearHighlight();
@@ -400,6 +446,7 @@ function readFiltersFromDom() {
   filters.vehicle = $('vehicle').value;
   filters.year = $('year').value;
   filters.category = $('category').value;
+  filters.system = $('system').value;
   filters.accuracy = $('accuracy').value;
   filters.licence = $('licence').value;
   filters.compat = $('compat').value;
@@ -411,6 +458,7 @@ function writeFiltersToDom() {
   $('accuracy').value = filters.accuracy || '';
   $('licence').value = filters.licence || '';
   $('category').value = filters.category || '';
+  $('system').value = filters.system || '';
   $('compat').value = filters.compat || '';
   fillVehicleSelect(filters.vehicle || '');
   $('year').value = filters.year || '';
@@ -418,7 +466,7 @@ function writeFiltersToDom() {
 
 function urlParams() {
   const params = new URLSearchParams();
-  for (const key of ['brand', 'vehicle', 'year', 'category', 'accuracy', 'licence']) {
+  for (const key of ['brand', 'vehicle', 'year', 'category', 'system', 'accuracy', 'licence']) {
     if (filters[key]) params.set(key, filters[key]);
   }
   // The compatibility state is written as ?compatibility= (the name the load
@@ -532,9 +580,15 @@ async function renderList() {
     // no component record, so it has no state and is not matched by the filter.
     const st = rec ? rec.compatibility_state : null;
     if (filters.compat && st !== filters.compat) return false;
+    // The mechanical system is a classification by the asset's own category and
+    // subcategory (data/systems/index.json), never a fitment filter.
+    const sys = systemsDoc && systemsDoc.assets ? systemsDoc.assets[a.asset_id] : null;
+    if (filters.system && sys !== filters.system) return false;
     if (allowed && !allowed.has(a.asset_id)) return false;
     if (!q) return true;
-    const parts = [a.asset_id, a.component_name, a.vehicle_model, a.component_category];
+    const parts = [a.asset_id, a.component_name, a.vehicle_model, a.component_category, a.brand,
+      sys ? (systemsDoc.systems || []).filter((s) => s.system === sys).map((s) => `${s.system} ${s.title}`).join(' ') : null,
+      ...(vehicleNamesByAsset.get(a.asset_id) || [])];
     if (rec) {
       parts.push(rec.oem_part_number, ...(rec.alternative_part_numbers || []),
         ...(rec.superseded_part_numbers || []));
@@ -742,6 +796,18 @@ $('collapseAll').addEventListener('click', () => {
 });
 $('treeSearch').addEventListener('input', filterTree);
 
+// Phase 5.2 component controls: hide/show, isolate, reset transforms and the camera.
+$('showAllComponents').addEventListener('click', () => showAllComponents());
+$('hideAllComponents').addEventListener('click', () => hideAllComponents());
+$('isolateComponent').addEventListener('click', () => {
+  const selected = state.componentTree.selected;
+  if (selected) isolateComponent(selected);
+  else $('componentPanel').textContent = 'Pick a component first, in the model or the tree.';
+});
+$('resetTransforms').addEventListener('click', () => resetTransforms());
+$('resetView').addEventListener('click', () => resetView());
+$('system').addEventListener('change', renderAll);
+
 // ------------------------------------------------------------------ technical panels
 function kv(rows) {
   const dl = document.createElement('dl');
@@ -812,6 +878,313 @@ function renderCompatibility(entry, record) {
   ]));
 }
 
+// ------------------------------------------------------------------ Phase 5.2 panels
+// The four entity kinds the viewer keeps apart: a complete vehicle, an individual
+// component, a component assembly (the node group of an asset) and an exploded
+// assembly (the radial visualisation record of that asset).
+function entityKindOf(entry) {
+  if (!entry) return null;
+  return entry.asset_type === 'complete_vehicle' ? 'complete vehicle' : 'individual component';
+}
+
+function assemblyKindOf(entry) {
+  if (!entry) return null;
+  const info = explodedIndex.find((x) => x.asset_id === entry.asset_id);
+  return info ? 'exploded assembly' : null;
+}
+
+function oemRecordFor(assetId) {
+  return oemDoc && oemDoc.assets ? oemDoc.assets[assetId] || null : null;
+}
+
+function engineAssessmentFor(assetId) {
+  return engineDoc && engineDoc.component_assessments ? engineDoc.component_assessments[assetId] || null : null;
+}
+
+function renderDataConfidence(entry, record, meta) {
+  const host = $('dataConfidence');
+  host.replaceChildren();
+  const oemRecord = oemRecordFor(entry.asset_id);
+  const assessment = engineAssessmentFor(entry.asset_id);
+  const mechanical = mechDoc && mechDoc.assemblies ? mechDoc.assemblies[entry.asset_id] || null : null;
+  const confidence = oemRecord ? oemRecord.confidence : null;
+  const badge = document.createElement('span');
+  badge.className = 'badge' + (confidence === 'CONFIRMED' ? ' ok' : confidence === 'HIGH_CONFIDENCE' ? ' ok' : ' warn');
+  badge.textContent = confidence ? `OEM identification ${confidence}` : 'OEM identification unavailable';
+  host.appendChild(badge);
+  const missing = [];
+  if (!(oemRecord && (oemRecord.oem_part_numbers || []).length)) missing.push('no OEM part number is recorded for this asset');
+  if (!(oemRecord && (oemRecord.manufacturer_ids || []).length)) missing.push('no manufacturer identity is recorded');
+  if (!record && entry.asset_type !== 'complete_vehicle') missing.push('no component record (state and evidence unavailable)');
+  if (mechanical && !(mechanical.states || {}).MECHANICALLY_VERIFIED) missing.push('no mechanically verified assembly: no source documents the part relationships');
+  if (mechanical && ((mechanical.completeness || {}).status === 'not_verifiable')) missing.push('completeness not verifiable: no reference part list exists');
+  if (entry.storage === 'github_release' || (meta && meta.download_status === 'external_storage')) {
+    missing.push('the GLB is a GitHub Release asset: it is served from asset_url, not from the git tree');
+  }
+  host.appendChild(kv([
+    ['OEM identification confidence', confidence],
+    ['Compatibility engine state', assessment ? `${assessment.state} · score ${assessment.confidence_score}` : null],
+    ['Mechanical validation', mechanical ? Object.entries(mechanical.states || {}).filter(([, v]) => v).map(([k]) => k).join(', ') || 'no state true' : null],
+    ['Component identity confidence', mechanical ? mechanical.identity_confidence : null],
+    ['Accuracy class', entry.accuracy_class],
+    ['Missing data', missing.length ? missing.join('; ') : 'none recorded'],
+  ]));
+  state.confidencePanel = { confidence, engineState: assessment ? assessment.state : null,
+    engineScore: assessment ? assessment.confidence_score : null, missing };
+}
+
+function renderOemIdentification(entry) {
+  const host = $('oemIdentification');
+  host.replaceChildren();
+  const oemRecord = oemRecordFor(entry.asset_id);
+  if (!oemDoc) {
+    host.textContent = 'OEM identification data unavailable (data/oem/index.json).';
+    return;
+  }
+  if (!oemRecord) {
+    host.textContent = 'No OEM identification record for this asset.';
+    return;
+  }
+  const badge = document.createElement('span');
+  badge.className = 'badge' + (oemRecord.confidence === 'CONFIRMED' || oemRecord.confidence === 'HIGH_CONFIDENCE' ? ' ok' : ' warn');
+  badge.textContent = `${oemRecord.confidence} · ${oemRecord.verification_status}`;
+  host.appendChild(badge);
+  host.appendChild(kv([
+    ['OEM part numbers', (oemRecord.oem_part_numbers || []).join(', ') || null],
+    ['Manufacturer ids', (oemRecord.manufacturer_ids || []).join(', ') || null],
+    ['Applicable vehicles', (oemRecord.vehicle_ids || []).join(', ') || null],
+    ['Source', oemRecord.source],
+    ['Evidence', oemRecord.evidence],
+    ['Recorded at', oemRecord.recorded_at],
+    ['Rule', 'An OEM part number is recorded only from an evidence-backed cross-reference entry; null means no evidence, never a guess.'],
+  ]));
+  state.oem = { asset: entry.asset_id, confidence: oemRecord.confidence,
+    verification_status: oemRecord.verification_status, oem_part_numbers: oemRecord.oem_part_numbers || [] };
+}
+
+function renderCompatibilityEngine(entry) {
+  const host = $('compatibilityEngine');
+  host.replaceChildren();
+  const assessment = engineAssessmentFor(entry.asset_id);
+  if (!engineDoc) {
+    host.textContent = 'Compatibility engine data unavailable (data/compatibility/engine.json).';
+    return;
+  }
+  if (!assessment) {
+    host.textContent = 'A complete vehicle has no component compatibility assessment (a compatibility state is a component-record fact).';
+    state.engineAssessment = null;
+    return;
+  }
+  const badge = document.createElement('span');
+  badge.className = 'badge' + (assessment.state === 'A' ? ' ok' : assessment.state === 'C' ? ' warn' : ' ok');
+  badge.textContent = `state ${assessment.state} · score ${assessment.confidence_score}`;
+  host.appendChild(badge);
+  host.appendChild(kv([
+    ['State meaning', assessment.state_label],
+    ['Decision rule', assessment.rule_id],
+    ['Compatible vehicles from an entry', (assessment.compatible_vehicles || []).join(', ') || null],
+    ['Candidate vehicles by category', assessment.candidate_vehicles_by_category],
+    ['Incompatible vehicles from an entry', (assessment.incompatible_vehicles || []).join(', ') || null],
+    ['Score rule', (engineDoc.scoring || {}).formula],
+  ]));
+  const trail = document.createElement('dl');
+  trail.className = 'kv';
+  for (const step of assessment.evidence_trail || []) {
+    const dt = document.createElement('dt');
+    dt.textContent = step.rule_id;
+    const dd = document.createElement('dd');
+    dd.textContent = `${step.outcome}${step.input ? ' — ' + step.input : ''}: ${step.evidence}`;
+    trail.append(dt, dd);
+  }
+  host.appendChild(trail);
+  state.engineAssessment = { asset: entry.asset_id, state: assessment.state,
+    score: assessment.confidence_score, rule: assessment.rule_id,
+    trail: (assessment.evidence_trail || []).length };
+}
+
+// ------------------------------------------------------------------ component tree
+function frameObject(object) {
+  const box = new THREE.Box3().setFromObject(object);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const radius = Math.max(size.length() / 2, 0.005);
+  controls.target.copy(center);
+  camera.position.set(center.x + radius * 1.5, center.y + radius * 1.0, center.z + radius * 1.9);
+  camera.near = Math.max(radius / 200, 0.001);
+  camera.far = radius * 200;
+  camera.updateProjectionMatrix();
+  return size;
+}
+
+function resetView() {
+  if (current) frameObject(current);
+  else if (compareGroup) frameObject(compareGroup);
+  state.transformResets = (state.transformResets || 0);
+}
+
+function resetTransforms() {
+  for (const [object, original] of originalTransforms) {
+    object.position.copy(original.position);
+    object.quaternion.copy(original.quaternion);
+    object.scale.copy(original.scale);
+    object.visible = true;
+    object.updateMatrixWorld();
+  }
+  for (const [object, base] of explodeBases) object.position.copy(base);
+  $('explode').value = '0';
+  state.exploded.factor = 0;
+  state.exploded.matched = 0;
+  state.hiddenMeshes = 0;
+  state.isolated = null;
+  state.transformResets = (state.transformResets || 0) + 1;
+  if (current) applyXray(Number($('xray').value));
+}
+
+function setMeshVisible(object, visible) {
+  if (!object || !originalTransforms.has(object)) return;
+  object.visible = visible;
+  let hidden = 0;
+  for (const o of originalTransforms.keys()) if (!o.visible) hidden += 1;
+  state.hiddenMeshes = hidden;
+}
+
+function showAllComponents() {
+  for (const object of originalTransforms.keys()) object.visible = true;
+  state.hiddenMeshes = 0;
+  state.isolated = null;
+}
+
+function hideAllComponents() {
+  for (const object of originalTransforms.keys()) object.visible = false;
+  state.hiddenMeshes = originalTransforms.size;
+}
+
+function isolateComponent(componentId) {
+  const target = componentMeshes.get(componentId);
+  if (!target) return false;
+  for (const object of originalTransforms.keys()) object.visible = object === target;
+  state.hiddenMeshes = Math.max(0, originalTransforms.size - 1);
+  state.isolated = componentId;
+  selectComponent(componentId);
+  return true;
+}
+
+function componentFor(object) {
+  if (!object) return null;
+  const index = componentIndexFor(object);
+  if (index !== null && explodedRecord.byId.has(`node-${index}`)) return explodedRecord.byId.get(`node-${index}`);
+  return explodedRecord.components ? explodedRecord.components.find((c) => c.name === object.name) || null : null;
+}
+
+function componentIndexFor(object) {
+  if (!currentParser || !currentParser.associations) return null;
+  let node = object;
+  while (node) {
+    try {
+      const assoc = currentParser.associations.get(node);
+      if (assoc && assoc.type === 'nodes' && typeof assoc.index === 'number') return assoc.index;
+    } catch (err) { /* the associations map is optional */ }
+    node = node.parent;
+  }
+  return null;
+}
+
+function selectComponent(componentId) {
+  const component = explodedRecord.byId.get(componentId) || null;
+  const mesh = componentMeshes.get(componentId) || null;
+  state.componentTree.selected = componentId;
+  state.picked = component ? (component.name || componentId) : null;
+  if (mesh) highlightMesh(mesh);
+  const host = $('componentPanel');
+  host.replaceChildren();
+  if (!component) {
+    host.textContent = 'No component of the loaded exploded assembly has this id.';
+    return;
+  }
+  host.appendChild(kv([
+    ['Component id', component.component_id],
+    ['Name', component.name],
+    ['Parent', component.parent_id],
+    ['Mesh index', component.mesh_index],
+    ['Level', component.level],
+    ['Local position', (component.local_position || []).join(', ') || null],
+    ['World position', (component.world_position || []).join(', ') || null],
+    ['Exploded offset', (component.exploded_offset || []).join(', ') || null],
+    ['Evidence', component.evidence],
+    ['Mechanical relationship claimed', String(component.mechanical_relationship_claimed)],
+    ['Mesh in the loaded model', mesh ? 'yes' : 'not matched'],
+  ]));
+  state.componentTree.selected = componentId;
+  state.componentPanel = { component_id: component.component_id, name: component.name,
+    parent_id: component.parent_id, level: component.level, mesh_matched: !!mesh };
+}
+
+function renderComponentTree(hierarchy) {
+  const host = $('componentTree');
+  host.replaceChildren();
+  const record = explodedRecord.record;
+  const components = explodedRecord.components || [];
+  if (!record || !components.length) {
+    host.textContent = 'No exploded assembly record for this asset (only complete vehicles whose GLB is in the tree have one).';
+    state.componentTree = { nodes: 0, depth: 0, selected: null };
+    return;
+  }
+  const byId = explodedRecord.byId;
+  const children = new Map();
+  for (const component of components) {
+    if (component.parent_id && byId.has(component.parent_id)) {
+      if (!children.has(component.parent_id)) children.set(component.parent_id, []);
+      children.get(component.parent_id).push(component.component_id);
+    }
+  }
+  const depthOf = (component) => (component.assembly_hierarchy || []).length - 1;
+  let maxDepth = 0;
+  for (const component of components) maxDepth = Math.max(maxDepth, depthOf(component));
+  const note = document.createElement('div');
+  note.className = 'muted';
+  note.textContent = `${components.length} nodes · ${(record.exploded_layout || {}).basis || 'no basis'} · mechanical claim: ${(record.exploded_layout || {}).mechanical_relationship_claimed === true}`;
+  host.appendChild(note);
+  const sorted = [...components].sort((a, b) => {
+    const na = Number(String(a.component_id).replace(/^node-/, '')) || 0;
+    const nb = Number(String(b.component_id).replace(/^node-/, '')) || 0;
+    return na - nb;
+  });
+  for (const component of sorted) {
+    const depth = Math.max(0, depthOf(component));
+    const row = document.createElement('div');
+    row.style.marginLeft = `${Math.min(depth, 6) * 10}px`;
+    row.style.display = 'flex';
+    row.style.gap = '4px';
+    row.style.alignItems = 'center';
+    const kids = (children.get(component.component_id) || []).length;
+    const label = document.createElement('button');
+    label.type = 'button';
+    label.className = 'item';
+    label.innerHTML = `${String(component.name || component.component_id).replace(/</g, '&lt;')}<small>${component.component_id} · level ${depth}${children.has(component.component_id) ? ` · ${kids} child node(s)` : ''}${component.mesh_index === null || component.mesh_index === undefined ? ' · no mesh' : ` · mesh ${component.mesh_index}`}</small>`;
+    label.addEventListener('click', () => selectComponent(component.component_id));
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'btn';
+    toggle.textContent = componentMeshes.has(component.component_id) ? 'hide' : 'n/a';
+    toggle.addEventListener('click', () => {
+      const mesh = componentMeshes.get(component.component_id);
+      if (!mesh) return;
+      setMeshVisible(mesh, !mesh.visible);
+      toggle.textContent = mesh.visible ? 'hide' : 'show';
+    });
+    row.append(label, toggle);
+    host.appendChild(row);
+  }
+  state.componentTree = { nodes: components.length, depth: maxDepth, selected: state.componentTree.selected || null,
+    children_groups: children.size };
+  $('assemblyInfo').textContent = [
+    `assembly ${record.assembly_id}`,
+    `basis ${(record.exploded_layout || {}).basis || 'null'} · offset factor ${(record.exploded_layout || {}).offset_factor}`,
+    `matched meshes ${state.exploded.matched} of ${components.length} nodes (${state.exploded.matchMethod || 'no match method'})`,
+    'A parent edge is a glTF scene-graph edge; mechanical_relationship_claimed is false unless a source states it.'
+  ].join('\n');
+}
+
 // ------------------------------------------------------------------ loading
 async function loadAsset(entry) {
   if (mode !== 'explorer') setMode('explorer');
@@ -821,29 +1194,43 @@ async function loadAsset(entry) {
   state.picked = null;
   clearHighlight();
   explodeBases.clear();
+  originalTransforms.clear();
+  componentMeshes.clear();
+  explodedRecord.components = null;
+  explodedRecord.byId = new Map();
+  explodedRecord.record = null;
+  currentParser = null;
+  state.componentTree = { nodes: 0, depth: 0, selected: null };
   $('explode').value = '0';
+  $('componentPanel').textContent = 'Pick a component in the model or the tree.';
+  $('componentTree').textContent = 'Load an asset with an exploded assembly record.';
+  $('assemblyInfo').textContent = 'No exploded assembly loaded.';
   await ensureComponentFile(entry.component_category);
   const record = recordFor(entry);
   $('title').textContent = `${entry.component_name || entry.vehicle_model || entry.asset_id}`;
   $('status').textContent = `loading ${entry.asset_id}…`;
+  state.entityKind = entityKindOf(entry);
+  state.assemblyKind = assemblyKindOf(entry);
+  $('entityBadge').textContent = state.assemblyKind
+    ? `${state.entityKind} · ${state.assemblyKind}`
+    : state.entityKind;
   const url = entry.asset_url || (RAW_BASE + entry.local_path);
   try {
     const gltf = await loader.loadAsync(url);
     if (compareGroup) { scene.remove(compareGroup); disposeObject(compareGroup); compareGroup = null; }
     if (current) { scene.remove(current); disposeObject(current); }
     current = gltf.scene;
+    currentParser = gltf.parser || null;
     scene.add(current);
     applyXray(Number($('xray').value));
 
-    const box = new THREE.Box3().setFromObject(current);
-    const size = box.getSize(new THREE.Vector3());
-    const center = box.getCenter(new THREE.Vector3());
-    const radius = Math.max(size.length() / 2, 0.005);
-    controls.target.copy(center);
-    camera.position.set(center.x + radius * 1.5, center.y + radius * 1.0, center.z + radius * 1.9);
-    camera.near = Math.max(radius / 200, 0.001);
-    camera.far = radius * 200;
-    camera.updateProjectionMatrix();
+    const size = frameObject(current);
+    // Keep every mesh's own transform: the exploded slider and a reset work from
+    // these originals, so an offset never accumulates across loads or resets.
+    current.traverse((o) => {
+      if (!o.isMesh) return;
+      originalTransforms.set(o, { position: o.position.clone(), quaternion: o.quaternion.clone(), scale: o.scale.clone() });
+    });
 
     let meshes = 0;
     const mats = new Set();
@@ -892,6 +1279,9 @@ async function loadAsset(entry) {
     const meta = await loadMetadata(entry, record);
     renderTechnical(entry, record, loadedStats, meta);
     renderCompatibility(entry, record);
+    renderOemIdentification(entry);
+    renderCompatibilityEngine(entry);
+    renderDataConfidence(entry, record, meta);
     $('selection').textContent = 'Pick a component in the model to highlight it.';
     await loadExplodedFor(entry);
     syncUrl();
@@ -935,30 +1325,70 @@ async function loadMetadata(entry, record) {
 }
 
 async function loadExplodedFor(entry) {
-  state.exploded = { asset: entry.asset_id, factor: 0, matched: 0, total: 0, basis: null, mechanicalRelationshipClaimed: null };
+  state.exploded = { asset: entry.asset_id, factor: 0, matched: 0, total: 0, basis: null,
+    mechanicalRelationshipClaimed: null, matchMethod: null };
+  state.explodedAssembly = null;
   $('explode').value = '0';
   const info = explodedIndex.find((x) => x.asset_id === entry.asset_id);
-  if (!info) return;
+  if (!info) {
+    renderComponentTree(null);
+    return;
+  }
   try {
     const res = await fetch('../' + info.metadata_path, { cache: 'no-store' });
     if (!res.ok) return;
     const data = await res.json();
     const layout = data.exploded_layout || {};
-    state.exploded.total = (data.components || []).length;
+    const components = (data.components || []).map((c) => ({ ...c,
+      level: Math.max(0, (c.assembly_hierarchy || []).length - 1) }));
+    explodedRecord.record = data;
+    explodedRecord.components = components;
+    explodedRecord.byId = new Map(components.map((c) => [c.component_id, c]));
+    state.exploded.total = components.length;
     state.exploded.basis = layout.basis || null;
     state.exploded.mechanicalRelationshipClaimed = layout.mechanical_relationship_claimed === true;
+    state.explodedAssembly = { asset_id: entry.asset_id, assembly_id: data.assembly_id || info.assembly_id,
+      basis: layout.basis || null, node_count: components.length,
+      mechanical_relationship_claimed: layout.mechanical_relationship_claimed === true };
     if (!current) return;
+    // A reliable node reference: the glTF parser's associations map gives the
+    // real node index of each mesh, which matches the record's component_id
+    // "node-<index>". Only when the parser has no association for a mesh does
+    // the match fall back to the node name, and the method used is recorded.
     const byName = new Map();
-    for (const comp of data.components || []) {
-      if (comp.name && Array.isArray(comp.exploded_offset)) byName.set(comp.name, comp);
+    for (const comp of components) {
+      if (!comp.name || !Array.isArray(comp.exploded_offset)) continue;
+      if (!byName.has(comp.name)) byName.set(comp.name, []);
+      byName.get(comp.name).push(comp);
     }
+    const usedByName = new Map();
+    let matchedByIndex = 0;
+    let matchedByName = 0;
     current.traverse((o) => {
       if (!o.isMesh) return;
-      const comp = byName.get(o.name);
+      let comp = null;
+      const index = componentIndexFor(o);
+      if (index !== null && explodedRecord.byId.has(`node-${index}`)) {
+        comp = explodedRecord.byId.get(`node-${index}`);
+        matchedByIndex += 1;
+      } else if (byName.has(o.name)) {
+        const queue = byName.get(o.name);
+        const taken = usedByName.get(o.name) || 0;
+        comp = queue[Math.min(taken, queue.length - 1)];
+        usedByName.set(o.name, taken + 1);
+        matchedByName += 1;
+      }
       if (!comp) return;
+      componentMeshes.set(comp.component_id, o);
       o.userData.explodedOffset = comp.exploded_offset;
+      o.userData.componentId = comp.component_id;
       explodeBases.set(o, o.position.clone());
     });
+    state.exploded.matchMethod = matchedByIndex >= matchedByName && matchedByIndex ? 'gltf_node_index'
+      : (matchedByName ? 'name_occurrence' : 'none');
+    state.exploded.matchedByIndex = matchedByIndex;
+    state.exploded.matchedByName = matchedByName;
+    renderComponentTree(state.exploded);
     applyExplode(Number($('explode').value));
   } catch (err) {
     state.exploded.error = String((err && err.message) || err);
@@ -1277,7 +1707,8 @@ async function showIranRecord(vehicleId) {
 
 // ------------------------------------------------------------------ boot
 try {
-  const [index, vehicleIndex, makerIndex, compatIndex, exploded, hierarchy, assemblies, iranIndex] = await Promise.all([
+  const [index, vehicleIndex, makerIndex, compatIndex, exploded, hierarchy, assemblies, iranIndex,
+    systems, oem, mechanical, engine] = await Promise.all([
     fetchJson('../ASSET_INDEX.json'),
     fetchJson('../data/vehicles/index.json').catch(() => null),
     fetchJson('../data/manufacturers/index.json').catch(() => null),
@@ -1285,7 +1716,11 @@ try {
     fetchJson('../data/exploded/index.json').catch(() => null),
     fetchJson('../data/hierarchy/index.json').catch(() => null),
     fetchJson('../data/exploded/assemblies.json').catch(() => null),
-    fetchJson('../data/iran_vehicles/index.json').catch(() => null)
+    fetchJson('../data/iran_vehicles/index.json').catch(() => null),
+    fetchJson('../data/systems/index.json').catch(() => null),
+    fetchJson('../data/oem/index.json').catch(() => null),
+    fetchJson('../data/mechanical/validation.json').catch(() => null),
+    fetchJson('../data/compatibility/engine.json').catch(() => null)
   ]);
   assets = index.assets || [];
   state.assetCount = assets.length;
@@ -1295,6 +1730,19 @@ try {
   state.dataFiles.exploded = !!exploded;
   state.dataFiles.hierarchy = !!hierarchy;
   state.dataFiles.iranian = !!iranIndex;
+  systemsDoc = systems;
+  oemDoc = oem;
+  mechDoc = mechanical;
+  engineDoc = engine;
+  state.dataFiles.systems = !!systems;
+  state.dataFiles.oem = !!oem;
+  state.dataFiles.mechanical = !!mechanical;
+  state.dataFiles.engine = !!engine;
+  state.systems = systems ? (systems.counts || null) : null;
+  state.systemCount = systems ? (systems.systems || []).length : 0;
+  state.mechanicalCounts = mechanical ? (mechanical.counts || null) : null;
+  state.oemCounts = oem ? (oem.counts || null) : null;
+  state.engineCounts = engine ? (engine.counts || null) : null;
   iranVehicles = (iranIndex && iranIndex.vehicles) || [];
   state.iranVehicleCount = iranVehicles.length;
   state.compatCounts = compatIndex ? compatIndex.counts : null;
@@ -1350,12 +1798,27 @@ try {
         v.applicable_generic_component_asset_ids = full.applicable_generic_component_asset_ids || [];
         v.generic_proxy_asset_ids = full.generic_proxy_asset_ids || [];
         v.brand_verified_asset_ids = full.brand_verified_asset_ids || [];
+        const name = `${v.manufacturer_name || full.manufacturer_id || ''} ${v.model || full.model || ''}`.trim();
+        for (const id of [...v.applicable_generic_component_asset_ids, ...v.generic_proxy_asset_ids]) {
+          if (!vehicleNamesByAsset.has(id)) vehicleNamesByAsset.set(id, []);
+          vehicleNamesByAsset.get(id).push(name);
+        }
       } catch (err) {
         v.applicable_generic_component_asset_ids = [];
         v.generic_proxy_asset_ids = [];
         v.brand_verified_asset_ids = [];
       }
     }));
+  }
+  if (systems) {
+    const systemSel = $('system');
+    systemSel.options[0].textContent = `All mechanical systems (${(systems.systems || []).length})`;
+    for (const system of systems.systems || []) {
+      const opt = document.createElement('option');
+      opt.value = system.system;
+      opt.textContent = `${system.title} (${system.asset_count})`;
+      systemSel.appendChild(opt);
+    }
   }
   for (const sel of [$('cmpA'), $('cmpB')]) {
     for (const a of assets) {
@@ -1375,6 +1838,7 @@ try {
   filters.vehicle = params.get('vehicle') || '';
   filters.year = params.get('year') || '';
   filters.category = params.get('category') || '';
+  filters.system = params.get('system') || '';
   filters.accuracy = params.get('accuracy') || '';
   filters.licence = params.get('licence') || '';
   filters.compat = params.get('compatibility') || params.get('compat') || '';
@@ -1417,6 +1881,21 @@ try {
       $('explode').value = String(factor);
       return applyExplode(Number(factor));
     },
+    selectComponent: (id) => {
+      selectComponent(id);
+      return state.componentPanel || null;
+    },
+    setComponentVisible: (id, visible) => {
+      const mesh = componentMeshes.get(id);
+      if (!mesh) return false;
+      setMeshVisible(mesh, Boolean(visible));
+      return true;
+    },
+    isolateComponent: (id) => isolateComponent(id),
+    showAllComponents,
+    hideAllComponents,
+    resetTransforms,
+    resetView,
     getState: () => JSON.parse(JSON.stringify(state))
   };
 
