@@ -45,7 +45,7 @@
       28799.0
     ],
     "documented_dimensions_m": null,
-    "note": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work"
+    "note": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring."
   },
   "accuracy_class": "B",
   "accuracy_notes": "NVIDIA SimReady asset: a measured model authored at real-world scale in metres and curated as a physics/digital-twin asset (semantic grouping, real size). Converted to GLB by CodePawl. Not OEM CAD: no part numbers, tolerances or service drawings - use as a high-fidelity visual/physics stand-in, not for manufacturing or repair measurement.",
@@ -63,7 +63,7 @@
       "EXT_texture_webp",
       "KHR_mesh_quantization"
     ],
-    "notes": "Standard GLB for Three.js, Babylon.js, model-viewer, Unity (glTFast), Unreal, Godot and Blender."
+    "notes": "Needs an EXT_meshopt_compression decoder (MeshoptDecoder in Three.js GLTFLoader, meshoptimizer in Godot 4.3+, glTF-Transform); browsers/loaders without it cannot load the file. Needs KHR_mesh_quantization support; positions are stored as integers, so accessor bounds are quantization-space values, not metres. Textures are WebP (EXT_texture_webp). Carries KHR_physics_rigid_bodies collision data; loaders that ignore it still render the visual mesh."
   },
   "download_status": "downloaded",
   "validation_status": "valid",

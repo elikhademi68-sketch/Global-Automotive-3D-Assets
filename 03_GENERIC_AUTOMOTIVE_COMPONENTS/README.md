@@ -8,18 +8,18 @@ pointer table — do not duplicate binaries there.
 
 | Category folder | Category | Assets |
 | --- | --- | ---: |
-| `Engine_Components` | Engine Components | 117 |
-| `Transmission_Components` | Transmission Components | 46 |
-| `Suspension_Components` | Suspension Components | 41 |
+| `Engine_Components` | Engine Components | 122 |
+| `Transmission_Components` | Transmission Components | 49 |
+| `Suspension_Components` | Suspension Components | 44 |
 | `Braking_Components` | Braking Components | 38 |
-| `Steering_Components` | Steering Components | 14 |
-| `Electrical_Components` | Electrical Components | 17 |
-| `Cooling_System` | Cooling System | 18 |
+| `Steering_Components` | Steering Components | 15 |
+| `Electrical_Components` | Electrical Components | 21 |
+| `Cooling_System` | Cooling System | 21 |
 | `Fuel_System` | Fuel System | 13 |
-| `Exhaust_System` | Exhaust System | 22 |
+| `Exhaust_System` | Exhaust System | 24 |
 | `HVAC_System` | HVAC System | 0 |
-| `Interior_Components` | Interior Components | 26 |
-| `Exterior_Components` | Exterior Components | 79 |
+| `Interior_Components` | Interior Components | 28 |
+| `Exterior_Components` | Exterior Components | 88 |
 | `Wheels_And_Tires` | Wheels And Tires | 161 |
 | `Chassis_Components` | Chassis Components | 20 |
 | `Sensors_And_Electronics` | Sensors And Electronics | 6 |

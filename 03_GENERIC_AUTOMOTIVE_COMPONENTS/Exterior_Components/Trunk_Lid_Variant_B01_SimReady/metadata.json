@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-SIMREADY-BODYPART-TRUNK-LID-B01",
+  "asset_name": "Trunk Lid (variant b01)",
+  "original_filename": "bodyPart_trunk_lid_b01.glb",
+  "asset_type": "component",
+  "brand": "Unbranded",
+  "vehicle_model": null,
+  "model_year": null,
+  "vehicle_generation": null,
+  "component_name": "Trunk Lid (variant b01)",
+  "component_category": "Exterior_Components",
+  "original_file_format": "GLB",
+  "converted_file_format": null,
+  "original_format_in_source": "GLB",
+  "conversion_history": [],
+  "source_url": "https://2dto3d.app/free-3d-models/car-parts#bodyPart_trunk_lid_b01",
+  "download_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb/bodyPart_trunk_lid_b01.glb",
+  "author": "NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl",
+  "license_type": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+  "commercial_use_permitted": true,
+  "attribution_required": true,
+  "attribution_text": "Model by NVIDIA, from NVIDIA SimReady, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). GLB conversion by CodePawl (huggingface.co/datasets/codepawl/simready-glb). Catalogued by 2dto3D (https://2dto3d.app/free-3d-models/car-parts) and the COREVIS Library (https://lib.corevisos.com/en/c/model/vehicle/).",
+  "file_size_bytes": 3416652,
+  "source_file_size_bytes": 3416652,
+  "polygon_count": 509080,
+  "polygon_count_note": "Triangle count computed from the GLB accessors by 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py (mode-aware: triangles/strip/fan).",
+  "texture_info": {
+    "embedded": true,
+    "textures": 10,
+    "images": 10,
+    "note": "Textures, when present, are embedded in the GLB (no external URIs)."
+  },
+  "units_and_dimensions": {
+    "units": "metres, Y-up (glTF 2.0 convention)",
+    "bbox_min_model_units": [
+      -20542.0,
+      -5812.0,
+      -32767.0
+    ],
+    "bbox_max_model_units": [
+      20542.0,
+      5812.0,
+      32767.0
+    ],
+    "documented_dimensions_m": null,
+    "note": "metres at real-world scale (SimReady requirement); verify the GLB bounds before fitment work Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are quantization-space, not metres; dequantize before measuring."
+  },
+  "accuracy_class": "B",
+  "accuracy_notes": "NVIDIA SimReady asset: a measured model authored at real-world scale in metres and curated as a physics/digital-twin asset (semantic grouping, real size). Converted to GLB by CodePawl. Not OEM CAD: no part numbers, tolerances or service drawings - use as a high-fidelity visual/physics stand-in, not for manufacturing or repair measurement.",
+  "compatibility": {
+    "gltf_version": "2.0",
+    "container": "GLB",
+    "extensions_used": [
+      "EXT_meshopt_compression",
+      "EXT_texture_webp",
+      "KHR_materials_transmission",
+      "KHR_mesh_quantization",
+      "KHR_physics_rigid_bodies",
+      "KHR_texture_transform"
+    ],
+    "extensions_required": [
+      "EXT_meshopt_compression",
+      "EXT_texture_webp",
+      "KHR_mesh_quantization",
+      "KHR_texture_transform"
+    ],
+    "notes": "Needs an EXT_meshopt_compression decoder (MeshoptDecoder in Three.js GLTFLoader, meshoptimizer in Godot 4.3+, glTF-Transform); browsers/loaders without it cannot load the file. Needs KHR_mesh_quantization support; positions are stored as integers, so accessor bounds are quantization-space values, not metres. Textures are WebP (EXT_texture_webp). Carries KHR_physics_rigid_bodies collision data; loaders that ignore it still render the visual mesh."
+  },
+  "download_status": "downloaded",
+  "validation_status": "valid",
+  "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Trunk_Lid_Variant_B01_SimReady/bodypart_trunk_lid_b01.glb",
+  "original_local_path": null,
+  "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Trunk_Lid_Variant_B01_SimReady/preview.webp",
+  "preview_source_url": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/thumbs/bodyPart_trunk_lid_b01.webp",
+  "sha256": "2e6b2fc3bc5b8a8402b4bb8185dd5e083240a6074701d48a001f11951727d1f0",
+  "duplicate_detection_hash": "2e6b2fc3bc5b8a8402b4bb8185dd5e083240a6074701d48a001f11951727d1f0",
+  "duplicate_of": null,
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "glTF-Transform v4.5.1",
+    "size_bytes": 3416652,
+    "sha256": "2e6b2fc3bc5b8a8402b4bb8185dd5e083240a6074701d48a001f11951727d1f0",
+    "extensions_used": [
+      "EXT_meshopt_compression",
+      "EXT_texture_webp",
+      "KHR_materials_transmission",
+      "KHR_mesh_quantization",
+      "KHR_physics_rigid_bodies",
+      "KHR_texture_transform"
+    ],
+    "extensions_required": [
+      "EXT_meshopt_compression",
+      "EXT_texture_webp",
+      "KHR_mesh_quantization",
+      "KHR_texture_transform"
+    ],
+    "scenes": 1,
+    "nodes": 7,
+    "meshes": 2,
+    "primitives": 6,
+    "materials": 6,
+    "textures": 10,
+    "images": 10,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 278588,
+    "triangles": 509080,
+    "mesh_names": [
+      "glass_01_mesh_00",
+      "trunkLid_01_mesh_00"
+    ],
+    "bounds_min": [
+      -20542.0,
+      -5812.0,
+      -32767.0
+    ],
+    "bounds_max": [
+      20542.0,
+      5812.0,
+      32767.0
+    ]
+  },
+  "date_added": "2026-12-17",
+  "acquisition_source_id": "nvidia-simready-car-parts",
+  "acquisition": {
+    "source_dataset": "https://huggingface.co/datasets/codepawl/simready-glb",
+    "original_dataset_url": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/bodyPart_trunk_lid_b01",
+    "alternate_catalogue": "https://lib.corevisos.com/en/c/model/vehicle/",
+    "source_id_in_catalogue": "bodyPart_trunk_lid_b01"
+  },
+  "variant_level": "b01",
+  "notes": [
+    "COREVIS Library lists the same NVIDIA SimReady models (250 item pages, CC BY 4.0, credited to NVIDIA) and links each one to the original NVIDIA dataset; the CodePawl mirror provides the GLB files."
+  ]
+}

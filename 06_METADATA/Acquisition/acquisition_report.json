@@ -2,6 +2,106 @@
   "schema_version": "1.0",
   "runs": [
     {
+      "run_id": "2026-12-17T16:55:59Z",
+      "trigger": "all enabled sources",
+      "plan": "07_TOOLS_AND_CONVERSION/Acquisition/acquisition_plan.json",
+      "totals": {
+        "assets_discovered": 32,
+        "assets_downloaded": 32,
+        "assets_converted": 0,
+        "assets_validated": 32,
+        "assets_validated_with_warnings": 0,
+        "assets_duplicate_skipped": 0,
+        "assets_rejected": 0,
+        "assets_failed_download": 0,
+        "assets_already_present": 618,
+        "assets_skipped_size_cap": 1,
+        "assets_skipped_budget": 0,
+        "assets_skipped_unmapped_part": 2319,
+        "bytes_stored": 180720356,
+        "previews_saved": 32
+      },
+      "sources": [
+        {
+          "id": "kayquer-car-parts",
+          "kind": "github_tree",
+          "description": "Car Parts Low Poly 3D Models: 190 binary glTF files, 31 part types x stock + 5 upgrade levels + 4 prize parts",
+          "candidates": 0,
+          "skipped_budget": 0,
+          "skipped_existing": 190,
+          "skipped_unmapped": 0
+        },
+        {
+          "id": "kayquer-wheels-tires",
+          "kind": "github_tree",
+          "description": "Car Wheels & Tires Low Poly 3D Models: 39 rims, 36 tires in 9 types and 39 wheel+tire sets (CC0)",
+          "candidates": 0,
+          "skipped_budget": 0,
+          "skipped_existing": 153,
+          "skipped_unmapped": 0
+        },
+        {
+          "id": "mint-car-parts",
+          "kind": "mint_csv",
+          "description": null,
+          "candidates": 0,
+          "skipped_budget": 0,
+          "skipped_existing": 42,
+          "skipped_unmapped": 0
+        },
+        {
+          "id": "nvidia-simready-car-parts",
+          "kind": "hf_dataset",
+          "description": "NVIDIA SimReady car parts: 285 measured models at real size, GLB conversion by CodePawl (mirrors served by 2dto3D and the COREVIS Library)",
+          "bytes_downloaded": 180720356,
+          "bytes_stored": 180720356,
+          "candidates": 32,
+          "downloaded": 32,
+          "previews_saved": 32,
+          "skipped_budget": 0,
+          "skipped_excluded_prefix": 22,
+          "skipped_existing": 221,
+          "skipped_size_cap": 1,
+          "skipped_unmapped": 2319,
+          "validated": 32
+        },
+        {
+          "id": "vinish-car-parts",
+          "kind": "direct_list",
+          "description": "Car Parts pack: 12 designed car parts at real scale, GLB, no login",
+          "candidates": 0,
+          "skipped_budget": 0,
+          "skipped_existing": 12,
+          "skipped_unmapped": 0
+        }
+      ],
+      "component_category_counts": {
+        "Braking_Components": 38,
+        "Chassis_Components": 20,
+        "Cooling_System": 21,
+        "Electrical_Components": 21,
+        "Engine_Components": 122,
+        "Exhaust_System": 24,
+        "Exterior_Components": 88,
+        "Fasteners_And_Small_Parts": 0,
+        "Fuel_System": 13,
+        "HVAC_System": 0,
+        "Interior_Components": 28,
+        "Sensors_And_Electronics": 6,
+        "Steering_Components": 15,
+        "Suspension_Components": 44,
+        "Transmission_Components": 49,
+        "Wheels_And_Tires": 161
+      },
+      "failures": [],
+      "rejections": [],
+      "duplicates": [],
+      "fatal_errors": [],
+      "notes": [
+        "backfilled 626 existing asset metadata.json files with the newer quality-control fields"
+      ]
+    },
+    {
       "run_id": "2026-12-17T16:45:00Z",
       "trigger": "all enabled sources",
       "plan": "07_TOOLS_AND_CONVERSION/Acquisition/acquisition_plan.json",
