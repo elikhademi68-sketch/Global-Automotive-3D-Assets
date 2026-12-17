@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/06_METADATA/Exploded_Views/schema.json",
+  "title": "Exploded-view assembly record",
+  "description": "One assembly record per repairable/visual assembly. It captures the evidence that exists in the source GLB (node hierarchy, local transforms, mesh names) and a computed exploded layout. Node hierarchy and transforms come from the glTF document itself; the exploded_position is a computed layout suggestion, never a claimed mechanical relationship.",
+  "type": "object",
+  "required": ["schema_version", "assembly_id", "asset_id", "source", "units", "components", "exploded_layout"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "assembly_id": {"type": "string", "description": "Stable id for this assembly record, e.g. G3D-KHRONOS-CARCONCEPT-001-EXPLODED"},
+    "asset_id": {"type": "string", "description": "Asset id from the asset metadata.json"},
+    "source": {
+      "type": "object",
+      "required": ["local_path", "gltf_version", "node_count", "mesh_count"],
+      "properties": {
+        "local_path": {"type": "string"},
+        "gltf_version": {"type": "string"},
+        "node_count": {"type": "integer"},
+        "mesh_count": {"type": "integer"},
+        "basis": {"type": "string", "description": "What the hierarchy and transforms are taken from (glTF nodes of the source file)."}
+      }
+    },
+    "units": {"type": "string", "description": "Units are not declared in glTF; the viewer reads metres by convention. Quantized assets need dequantization before measuring."},
+    "exploded_layout": {
+      "type": "object",
+      "required": ["basis", "assembly_centre", "assembly_diagonal", "offset_factor"],
+      "properties": {
+        "basis": {"const": "computed_radial_from_assembly_centre", "description": "Exploded offsets are computed, not mechanical."},
+        "assembly_centre": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+        "assembly_diagonal": {"type": "number"},
+        "offset_factor": {"type": "number", "description": "Fraction of the assembly diagonal used as explode distance."},
+        "mechanical_relationship_claimed": {"const": false}
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["component_id", "name", "parent_id", "local_position", "local_rotation", "local_scale", "assembly_hierarchy", "exploded_position", "evidence"],
+        "properties": {
+          "component_id": {"type": "string", "description": "Stable component id, e.g. node-42"},
+          "name": {"type": "string", "description": "Node name from the glTF document"},
+          "parent_id": {"type": ["string", "null"], "description": "Parent component_id, or null for a scene root"},
+          "mesh_index": {"type": ["integer", "null"]},
+          "local_position": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+          "local_rotation": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4, "description": "Quaternion x,y,z,w as in the glTF node"},
+          "local_scale": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+          "world_position": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+          "assembly_hierarchy": {"type": "array", "items": {"type": "string"}, "description": "Ancestor chain of component ids from the root to this component"},
+          "exploded_position": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+          "exploded_offset": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+          "evidence": {"type": "string", "description": "Where the data came from in the source file"},
+          "mechanical_relationship_claimed": {"const": false}
+        }
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}

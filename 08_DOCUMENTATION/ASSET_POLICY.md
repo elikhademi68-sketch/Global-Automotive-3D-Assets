@@ -52,6 +52,18 @@ exists in this repository. Today this rule applies to the three Khronos
 `glTF-Sample-Models` items (no licence stated) and to every marketplace search
 link listed in `06_METADATA/Models/*.json`.
 
+## Storage tiers (Phase 3)
+
+* `repository` — small/medium GLBs live in the git tree (all assets from
+  kayquer, Khronos, vinish.dev and the NVIDIA SimReady set).
+* `github_release` — bulk sources (the Mint CC0 vehicle catalogue) upload the
+  GLB to a GitHub Release asset and keep only `metadata.json`, `preview.*` and
+  the attribution text in git. Metadata records `storage`, `release_tag`,
+  `asset_url`, `sha256`, `validation_status` and
+  `download_status: "external_storage"`. See `08_DOCUMENTATION/SCALABILITY.md`.
+* Consumers always resolve a binary as `asset_url` first, then
+  `raw.githubusercontent.com/.../<local_path>`.
+
 ## Large files
 
 * Files below 50 MiB (GitHub's soft limit): commit normally. The largest file in

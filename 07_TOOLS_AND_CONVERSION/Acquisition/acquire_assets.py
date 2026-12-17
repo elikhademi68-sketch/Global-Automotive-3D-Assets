@@ -69,6 +69,7 @@ CATEGORY_FOLDERS = {
     "chassis": "Chassis_Components",
     "sensors": "Sensors_And_Electronics",
     "fasteners": "Fasteners_And_Small_Parts",
+    "vehicles": "Complete_Vehicles",
 }
 CATEGORY_TITLES = {
     "engine": "Engine Components",
@@ -87,6 +88,7 @@ CATEGORY_TITLES = {
     "chassis": "Chassis Components",
     "sensors": "Sensors And Electronics",
     "fasteners": "Fasteners And Small Parts",
+    "vehicles": "Complete Vehicles",
 }
 VEHICLE_LEVEL_COMPONENTS = [
     "Exterior", "Interior", "Engine", "Transmission", "Chassis", "Suspension",
@@ -209,6 +211,7 @@ def convert_mesh_bytes(data: bytes, suffix: str) -> tuple[bytes | None, str | No
 def base_candidate(source: dict, **fields: Any) -> dict:
     candidate = {
         "source_id": source["id"],
+        "asset_type": source.get("asset_type"),
         "asset_id": "",
         "name": "",
         "category_key": "",
@@ -249,8 +252,12 @@ def candidates_github_tree(source: dict, stats: dict, existing_urls: set[str]) -
         level = level or "stock"
         mapping = (source.get("part_map") or {}).get(part)
         if not mapping:
-            stats["skipped_unmapped"] += 1
-            continue
+            fallback = source.get("fallback_category")
+            if fallback:
+                mapping = {"category": fallback, "display": part.replace("_", " ").capitalize()}
+            else:
+                stats["skipped_unmapped"] += 1
+                continue
         label = LEVEL_LABELS.get(level, level.replace("_", " "))
         name = f"{mapping['display']} - {label}" if level in LEVEL_LABELS else f"{mapping['display']} - {label}"
         source_url = f"https://github.com/{source['repo']}/blob/{source.get('branch', 'main')}/{path}"
@@ -284,7 +291,12 @@ def candidates_mint(source: dict, stats: dict, existing_urls: set[str], limits: 
         if slug:
             rows[slug] = row
     out: list[dict] = []
-    for slug, category_key in (source.get("slugs") or {}).items():
+    slug_map = source.get("slugs") or {}
+    if slug_map == "all":
+        items = [(slug, source.get("category_key", "vehicles")) for slug in rows]
+    else:
+        items = list(slug_map.items())
+    for slug, category_key in items:
         row = rows.get(slug)
         if not row:
             stats["skipped_missing_catalogue"] += 1
@@ -583,7 +595,7 @@ def build_metadata(source: dict, candidate: dict, record: dict, asset_id: str, l
         "asset_id": asset_id,
         "asset_name": candidate["name"],
         "original_filename": candidate["original_filename"],
-        "asset_type": "component",
+        "asset_type": candidate.get("asset_type") or "component",
         "brand": "Unbranded",
         "vehicle_model": None,
         "model_year": None,
@@ -795,6 +807,70 @@ def update_report(run_entry: dict) -> None:
     out.write_text(json.dumps(existing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+# --------------------------------------------------------------------------- release storage
+RELEASE_IDS: dict[str, int] = {}
+
+
+def api_request(method: str, url: str, body: bytes | None = None, headers: dict | None = None) -> tuple[int, bytes]:
+    token = os.environ.get("GITHUB_TOKEN")
+    request_headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    if token:
+        request_headers["Authorization"] = f"Bearer {token}"
+    request_headers.update(headers or {})
+    request = urllib.request.Request(url, data=body, headers=request_headers, method=method)
+    try:
+        with urllib.request.urlopen(request, timeout=180) as response:
+            return response.status, response.read()
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.read() if exc.fp else b""
+    except Exception as exc:  # noqa: BLE001
+        return 0, str(exc).encode()
+
+
+def release_id_for(tag: str) -> tuple[int | None, str | None]:
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not repo:
+        return None, "GITHUB_REPOSITORY is not set"
+    if not os.environ.get("GITHUB_TOKEN"):
+        return None, "GITHUB_TOKEN is not set"
+    if tag in RELEASE_IDS:
+        return RELEASE_IDS[tag], None
+    status, body = api_request("GET", f"https://api.github.com/repos/{repo}/releases/tags/{urllib.parse.quote(tag)}")
+    if status == 200:
+        RELEASE_IDS[tag] = int(json.loads(body.decode()).get("id"))
+        return RELEASE_IDS[tag], None
+    if status != 404:
+        return None, f"GET release HTTP {status}"
+    payload = json.dumps({
+        "tag_name": tag,
+        "name": f"Asset binaries: {tag}",
+        "body": "Bulk automotive GLB binaries. Licence, creator and attribution are recorded per asset in the repository metadata.json files and in ASSET_INDEX.json.",
+        "draft": False,
+        "prerelease": False,
+    }).encode("utf-8")
+    status, body = api_request("POST", f"https://api.github.com/repos/{repo}/releases", payload, {"Content-Type": "application/json"})
+    if status not in (200, 201):
+        return None, f"create release HTTP {status}: {body[:200]!r}"
+    RELEASE_IDS[tag] = int(json.loads(body.decode()).get("id"))
+    return RELEASE_IDS[tag], None
+
+
+def upload_release_asset(tag: str, filename: str, data: bytes) -> tuple[str | None, str | None]:
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    release_id, error = release_id_for(tag)
+    if release_id is None:
+        return None, error
+    url = f"https://uploads.github.com/repos/{repo}/releases/{release_id}/assets?name={urllib.parse.quote(filename)}"
+    status, body = api_request("POST", url, data, {"Content-Type": "application/octet-stream", "Content-Length": str(len(data))})
+    if status not in (200, 201):
+        return None, f"upload HTTP {status}: {body[:200]!r}"
+    return json.loads(body.decode()).get("browser_download_url"), None
+
+
 # --------------------------------------------------------------------------- main
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Acquire automotive component assets from approved sources.")
@@ -892,30 +968,46 @@ def main(argv: list[str] | None = None) -> int:
             folder_base = f"{folder_part(candidate['name'])}_{source.get('folder_suffix', 'Asset')}"
             folder = folder_base
             category_folder = CATEGORY_FOLDERS[candidate["category_key"]]
+            rel_root = source.get("root") or "03_GENERIC_AUTOMOTIVE_COMPONENTS"
             bump = 1
             while f"{category_folder}/{folder}" in used_folders:
                 bump += 1
                 folder = f"{folder_base}_{bump}"
-            asset_dir = ASSET_ROOT / category_folder / folder
+            asset_dir = ROOT / rel_root / category_folder / folder
             asset_dir.mkdir(parents=True, exist_ok=True)
 
             filename = file_part(candidate["original_filename"], default=f"asset-{suffix}")
             if not filename.endswith(".glb"):
                 filename += ".glb"
-            (asset_dir / filename).write_bytes(record["data"])
-            local_path = f"03_GENERIC_AUTOMOTIVE_COMPONENTS/{category_folder}/{folder}/{filename}"
+            storage = source.get("storage", "repository")
+            local_path = None
+            asset_url = None
+            if storage == "github_release":
+                asset_url, upload_error = upload_release_asset(
+                    source.get("release_tag", "assets-bulk"), filename, record["data"]
+                )
+                if asset_url is None:
+                    counter["failed"] += 1
+                    if len(failures) < 100:
+                        failures.append({"source_id": source_id, "url": candidate["download_url"],
+                                         "reason": f"release upload failed: {upload_error}"})
+                    continue
+                counter["release_uploaded"] += 1
+            else:
+                (asset_dir / filename).write_bytes(record["data"])
+                local_path = f"{rel_root}/{category_folder}/{folder}/{filename}"
 
             original_local_path = None
             if record["outcome"] == "converted" and record.get("original"):
                 original_name = file_part(Path(candidate["original_filename"]).stem + record["original"]["ext"])
                 (asset_dir / original_name).write_bytes(record["original"]["data"])
-                original_local_path = f"03_GENERIC_AUTOMOTIVE_COMPONENTS/{category_folder}/{folder}/{original_name}"
+                original_local_path = f"{rel_root}/{category_folder}/{folder}/{original_name}"
 
             preview_path = None
             if record.get("preview"):
                 preview_name = f"preview{record['preview']['ext']}"
                 (asset_dir / preview_name).write_bytes(record["preview"]["data"])
-                preview_path = f"03_GENERIC_AUTOMOTIVE_COMPONENTS/{category_folder}/{folder}/{preview_name}"
+                preview_path = f"{rel_root}/{category_folder}/{folder}/{preview_name}"
                 counter["previews_saved"] += 1
 
             attribution_text = (source.get("attribution_text") or "").format(
@@ -930,6 +1022,15 @@ def main(argv: list[str] | None = None) -> int:
 
             meta = build_metadata(source, candidate, record, asset_id, local_path, preview_path,
                                    original_local_path, attribution_text)
+            meta["storage"] = storage
+            if storage == "github_release":
+                meta["asset_url"] = asset_url
+                meta["release_tag"] = source.get("release_tag")
+                meta["download_status"] = "external_storage"
+                meta.setdefault("notes", []).append(
+                    f"GLB binary stored as a GitHub Release asset ({source.get('release_tag')}); "
+                    "download it from asset_url. metadata.json and preview stay in the git tree."
+                )
             (asset_dir / "metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
             used_ids.add(asset_id)

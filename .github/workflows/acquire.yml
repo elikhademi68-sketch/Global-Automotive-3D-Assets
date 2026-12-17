@@ -45,6 +45,13 @@ jobs:
       - name: Validate repository and rebuild index, catalog, asset table and README stats
         run: python 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py --write
 
+      - name: Build exploded-view assembly data from the concept car
+        run: |
+          python 07_TOOLS_AND_CONVERSION/GLB_Optimization/exploded_view_builder.py \
+            05_GLB_ASSETS/Complete_Vehicles/Concept_Car_Khronos/CarConcept.glb \
+            --asset-id G3D-KHRONOS-CARCONCEPT-001 \
+            --out 06_METADATA/Exploded_Views/CarConcept_exploded_assembly.json
+
       - name: Commit and push acquired assets
         run: |
           git config user.name "github-actions[bot]"

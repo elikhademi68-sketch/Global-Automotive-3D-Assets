@@ -79,7 +79,7 @@ REQUIRED_METADATA_KEYS = [
 ]
 ALLOWED_ACCURACY = {"A", "B", "C", "D"}
 ALLOWED_ASSET_TYPES = {"complete_vehicle", "component", "cad_assembly", "exploded_view"}
-ALLOWED_DOWNLOAD_STATUS = {"downloaded", "external_link_only", "not_downloaded"}
+ALLOWED_DOWNLOAD_STATUS = {"downloaded", "external_storage", "external_link_only", "not_downloaded"}
 ALLOWED_LICENSES = {
     "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "MIT", "Apache-2.0",
     "Public-Domain", "External-Only-Unverified",
@@ -210,6 +210,18 @@ def validate_asset(asset_dir: Path, report: Report, write: bool) -> dict[str, An
             report.warn(f"{where}: downloaded asset without preview_path (no thumbnail)")
         elif not (ROOT / preview_value).is_file():
             report.error(f"{where}: preview_path does not exist: {preview_value}")
+    elif meta.get("download_status") == "external_storage":
+        url_value = meta.get("asset_url")
+        if not isinstance(url_value, str) or "releases/download/" not in url_value:
+            report.error(f"{where}: external_storage asset needs an asset_url pointing at a GitHub release download")
+        if not meta.get("sha256"):
+            report.error(f"{where}: external_storage asset needs its sha256 duplicate-detection hash")
+        if meta.get("validation_status") not in {"valid", "valid_with_warnings"}:
+            report.error(f"{where}: external_storage asset must carry a valid GLB validation status")
+        if isinstance(preview_value, str) and not (ROOT / preview_value).is_file():
+            report.error(f"{where}: preview_path does not exist: {preview_value}")
+        if isinstance(local_path_value, str) and local_path_value:
+            report.error(f"{where}: external_storage asset must not duplicate the GLB in the git tree (local_path must be null)")
     else:
         if not meta.get("source_url"):
             report.error(f"{where}: asset not downloaded needs a source_url so it can be retrieved")
@@ -399,6 +411,8 @@ def write_index(vehicles: list[dict[str, Any]], asset_metas: list[dict[str, Any]
             "sha256": meta.get("sha256"),
             "source_url": meta.get("source_url"),
             "local_path": meta.get("local_path"),
+            "storage": meta.get("storage"),
+            "asset_url": meta.get("asset_url"),
             "preview_path": meta.get("preview_path"),
             "metadata_path": meta.get("_metadata_path"),
         })
@@ -535,7 +549,7 @@ def write_readme_stats(index: dict[str, Any], report: Report) -> None:
         f"| Complete vehicles | {by_type.get('complete_vehicle', 0)} |",
         f"| Individual components | {by_type.get('component', 0)} |",
         f"| CAD assemblies / exploded views | {by_type.get('cad_assembly', 0) + by_type.get('exploded_view', 0)} |",
-        f"| Downloaded / external-only / not downloaded | {by_status.get('downloaded', 0)} / {by_status.get('external_link_only', 0)} / {by_status.get('not_downloaded', 0)} |",
+        f"| In git tree / GitHub Release assets / external links | {by_status.get('downloaded', 0)} / {by_status.get('external_storage', 0)} / {by_status.get('external_link_only', 0)} |",
         f"| Total size of stored files | {total_bytes:,} bytes (about {total_bytes / 1000000:.1f} MB) |",
         f"| Total triangles | {int(summary.get('downloaded_assets_triangles') or 0):,} |",
         f"| Assets with commercial use permitted | {summary.get('commercial_use_permitted_true', 0)} |",

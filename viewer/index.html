@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Automotive 3D Assets — Viewer</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 -apple-system, system-ui, sans-serif; background: #0d1014; color: #e8edf2; }
+  #app { display: grid; grid-template-columns: 320px 1fr; height: 100vh; }
+  @media (max-width: 760px) { #app { grid-template-columns: 1fr; grid-template-rows: 45vh 1fr; } }
+  #side { overflow: auto; padding: 12px; border-right: 1px solid #1e2732; background: #11161c; }
+  h1 { font-size: 15px; margin: 0 0 8px; }
+  #status { font-size: 12px; color: #8fa3b8; margin-bottom: 8px; }
+  input, select { width: 100%; margin: 0 0 6px; padding: 7px; border-radius: 6px; border: 1px solid #26303c; background: #0d1218; color: #e8edf2; font: inherit; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  #list { display: grid; gap: 4px; margin-top: 8px; }
+  .item { text-align: left; padding: 7px 8px; border-radius: 6px; border: 1px solid #1f2a35; background: #0f151b; color: #e8edf2; cursor: pointer; font: inherit; }
+  .item[aria-current="true"] { border-color: #3b82f6; background: #132133; }
+  .item small { display: block; color: #8fa3b8; }
+  main { position: relative; }
+  canvas { width: 100%; height: 100%; display: block; }
+  #hud { position: absolute; left: 10px; bottom: 10px; right: 10px; padding: 10px; border-radius: 8px; background: rgba(13,16,20,.82); border: 1px solid #1f2a35; font-size: 12px; }
+  #title { font-weight: 600; margin-bottom: 6px; }
+  #xray { width: 160px; vertical-align: middle; }
+  #info { color: #a9bccf; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <h1>Global Automotive 3D Assets</h1>
+    <div id="status">loading index…</div>
+    <input id="search" placeholder="Search name, id or category">
+    <select id="category"><option value="">All categories</option></select>
+    <div class="row">
+      <select id="accuracy"><option value="">Any accuracy</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+      <select id="licence"><option value="">Any licence</option><option>CC0-1.0</option><option>CC-BY-4.0</option></select>
+    </div>
+    <div id="list"></div>
+  </aside>
+  <main>
+    <canvas id="c"></canvas>
+    <div id="hud">
+      <div id="title">Select an asset</div>
+      <label>X-Ray opacity <input id="xray" type="range" min="0.05" max="1" step="0.05" value="1"></label>
+      <div id="info"></div>
+    </div>
+  </main>
+</div>
+<script type="importmap">
+{"imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+const REPO = 'elikhademi68-sketch/Global-Automotive-3D-Assets';
+const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main/`;
+const state = window.__viewerState = {
+  status: 'booting', meshoptReady: false, loaded: null, error: null,
+  sizeMeters: null, meshes: null, materials: null, textures: null, picked: null, assetCount: 0
+};
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0d1014);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.01, 5000);
+camera.position.set(2, 1.6, 3);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x1b2430, 1.1));
+const key = new THREE.DirectionalLight(0xffffff, 2.4);
+key.position.set(3, 5, 4);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0x9fc4ff, 1.0);
+fill.position.set(-4, 2, -3);
+scene.add(fill);
+
+await MeshoptDecoder.ready;
+state.meshoptReady = true;
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+
+let current = null;
+const xray = document.getElementById('xray');
+const titleEl = document.getElementById('title');
+const infoEl = document.getElementById('info');
+const statusEl = document.getElementById('status');
+const listEl = document.getElementById('list');
+
+function resize() {
+  const rect = canvas.getBoundingClientRect();
+  renderer.setSize(rect.width, rect.height, false);
+  camera.aspect = Math.max(rect.width, 1) / Math.max(rect.height, 1);
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(canvas);
+resize();
+
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+
+function applyXray(value) {
+  if (!current) return;
+  current.traverse((o) => {
+    if (!o.isMesh) return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    for (const m of mats) {
+      if (!m) continue;
+      m.transparent = value < 1;
+      m.opacity = value;
+      m.depthWrite = value >= 1;
+      m.needsUpdate = true;
+    }
+  });
+}
+xray.addEventListener('input', () => applyXray(Number(xray.value)));
+
+const raycaster = new THREE.Raycaster();
+canvas.addEventListener('pointerdown', (event) => {
+  if (!current) return;
+  const rect = canvas.getBoundingClientRect();
+  const ndc = new THREE.Vector2(
+    ((event.clientX - rect.left) / rect.width) * 2 - 1,
+    -((event.clientY - rect.top) / rect.height) * 2 + 1
+  );
+  raycaster.setFromCamera(ndc, camera);
+  const hits = raycaster.intersectObject(current, true);
+  state.picked = hits.length ? (hits[0].object.name || '(unnamed mesh)') : null;
+  infoEl.textContent = hits.length
+    ? `${state.infoText}\nPicked part: ${state.picked}`
+    : state.infoText;
+});
+
+async function loadAsset(entry) {
+  state.status = 'loading';
+  state.error = null;
+  state.loaded = null;
+  state.picked = null;
+  titleEl.textContent = `${entry.component_name || entry.vehicle_model || entry.asset_id}`;
+  statusEl.textContent = `loading ${entry.asset_id}…`;
+  const url = entry.asset_url || (RAW_BASE + entry.local_path);
+  try {
+    const gltf = await loader.loadAsync(url);
+    if (current) {
+      scene.remove(current);
+      current.traverse((o) => {
+        if (o.isMesh) {
+          const mats = Array.isArray(o.material) ? o.material : [o.material];
+          for (const m of mats) if (m) { if (m.map) m.map.dispose(); m.dispose(); }
+          o.geometry?.dispose();
+        }
+      });
+    }
+    current = gltf.scene;
+    scene.add(current);
+    applyXray(Number(xray.value));
+
+    const box = new THREE.Box3().setFromObject(current);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    const radius = Math.max(size.length() / 2, 0.005);
+    controls.target.copy(center);
+    camera.position.set(center.x + radius * 1.5, center.y + radius * 1.0, center.z + radius * 1.9);
+    camera.near = Math.max(radius / 200, 0.001);
+    camera.far = radius * 200;
+    camera.updateProjectionMatrix();
+
+    let meshes = 0;
+    const mats = new Set();
+    const textures = new Set();
+    const parts = [];
+    current.traverse((o) => {
+      if (!o.isMesh) return;
+      meshes += 1;
+      if (parts.length < 40 && o.name) parts.push(o.name);
+      const list = Array.isArray(o.material) ? o.material : [o.material];
+      for (const m of list) {
+        if (!m) continue;
+        mats.add(m.uuid);
+        for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) {
+          if (m[k]) textures.add(m[k].uuid);
+        }
+      }
+    });
+    state.loaded = entry.asset_id;
+    state.sizeMeters = { x: +size.x.toFixed(3), y: +size.y.toFixed(3), z: +size.z.toFixed(3) };
+    state.meshes = meshes;
+    state.materials = mats.size;
+    state.textures = textures.size;
+    state.status = 'ready';
+    state.infoText = [
+      `id: ${entry.asset_id} · category: ${entry.component_category} · accuracy: ${entry.accuracy_class} · licence: ${entry.license_type}`,
+      `size (world, m): ${state.sizeMeters.x} × ${state.sizeMeters.y} × ${state.sizeMeters.z}`,
+      `meshes: ${meshes} · materials: ${mats.size} · textures: ${textures.size}`,
+      `source: ${entry.source_url || ''}`
+    ].join('\n');
+    infoEl.textContent = state.infoText;
+    statusEl.textContent = `loaded ${entry.asset_id} (meshopt decoder active)`;
+  } catch (err) {
+    state.status = 'error';
+    state.error = String((err && err.message) || err);
+    statusEl.textContent = `error loading ${entry.asset_id}: ${state.error}`;
+    infoEl.textContent = `Could not load ${url}\n${state.error}`;
+  }
+}
+
+let assets = [];
+function renderList() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const category = document.getElementById('category').value;
+  const accuracy = document.getElementById('accuracy').value;
+  const licence = document.getElementById('licence').value;
+  const filtered = assets.filter((a) => {
+    if (category && a.component_category !== category) return false;
+    if (accuracy && a.accuracy_class !== accuracy) return false;
+    if (licence && a.license_type !== licence) return false;
+    if (!q) return true;
+    return [a.asset_id, a.component_name, a.vehicle_model, a.component_category].some((v) => (v || '').toLowerCase().includes(q));
+  });
+  state.filteredCount = filtered.length;
+  listEl.replaceChildren();
+  for (const entry of filtered.slice(0, 300)) {
+    const button = document.createElement('button');
+    button.className = 'item';
+    button.type = 'button';
+    button.innerHTML = `${(entry.component_name || entry.vehicle_model || entry.asset_id).replace(/</g, '&lt;')}<small>${entry.component_category || ''} · ${entry.accuracy_class || ''} · ${entry.license_type || ''}${entry.storage === 'github_release' ? ' · release' : ''}</small>`;
+    button.addEventListener('click', () => {
+      listEl.querySelectorAll('.item').forEach((b) => b.removeAttribute('aria-current'));
+      button.setAttribute('aria-current', 'true');
+      loadAsset(entry);
+    });
+    listEl.appendChild(button);
+  }
+  if (!filtered.length) {
+    const empty = document.createElement('div');
+    empty.textContent = 'No asset matches these filters.';
+    listEl.appendChild(empty);
+  }
+}
+
+try {
+  const response = await fetch('../ASSET_INDEX.json', { cache: 'no-store' });
+  if (!response.ok) throw new Error(`ASSET_INDEX.json HTTP ${response.status}`);
+  const index = await response.json();
+  assets = index.assets || [];
+  state.assetCount = assets.length;
+  const categorySelect = document.getElementById('category');
+  const seen = new Set();
+  for (const a of assets) {
+    const cat = a.component_category;
+    if (cat && !seen.has(cat)) {
+      seen.add(cat);
+      const opt = document.createElement('option');
+      opt.value = cat;
+      opt.textContent = cat;
+      categorySelect.appendChild(opt);
+    }
+  }
+  for (const id of ['search', 'category', 'accuracy', 'licence']) {
+    document.getElementById(id).addEventListener('input', renderList);
+  }
+  renderList();
+  statusEl.textContent = `${assets.length} assets indexed — pick one`;
+  state.status = 'index-ready';
+  const params = new URLSearchParams(location.search);
+  const wanted = params.get('asset');
+  if (wanted) {
+    const entry = assets.find((a) => a.asset_id === wanted);
+    if (entry) await loadAsset(entry);
+  }
+  window.__viewerApi = { loadAssetId: async (id) => { const e = assets.find((a) => a.asset_id === id); if (!e) throw new Error('unknown asset id ' + id); return loadAsset(e); } };
+} catch (err) {
+  state.status = 'error';
+  state.error = String((err && err.message) || err);
+  statusEl.textContent = `index error: ${state.error}`;
+}
+</script>
+</body>
+</html>

@@ -215,11 +215,25 @@ their accessor bounds are quantization-space integers, not metres. Details:
 
 ## Large files and Git LFS
 
-Files must stay under GitHub's 50 MiB soft limit (the hard limit is 100 MiB); no
-LFS filter is enabled so a plain `git add` works everywhere. The acquisition
-pipeline enforces `max_file_bytes` and `max_total_bytes` per source. For a future
-file above 50 MiB follow [`08_DOCUMENTATION/ASSET_POLICY.md`](08_DOCUMENTATION/ASSET_POLICY.md)
-→ "Large files".
+Files in the git tree stay under GitHub's 50 MiB soft limit (hard limit
+100 MiB); no LFS filter is enabled so a plain `git add` works everywhere.
+Bulk binaries (the Mint CC0 vehicle catalogue) are **not stored in the tree**:
+the acquisition pipeline uploads them as GitHub Release assets and keeps
+`metadata.json` + `preview.*` in git, with `asset_url` in the metadata and in
+`ASSET_INDEX.json`. The viewer (`viewer/index.html`) and any consumer resolve a
+model as `asset_url` first, then `raw.githubusercontent.com/.../<local_path>`.
+Evaluation of LFS vs Releases vs external storage:
+[`08_DOCUMENTATION/SCALABILITY.md`](08_DOCUMENTATION/SCALABILITY.md).
+
+## Viewer
+
+[`viewer/index.html`](viewer/index.html) is a Three.js viewer that loads
+`ASSET_INDEX.json`, filters by category / accuracy / licence, integrates
+`MeshoptDecoder` (so the quantized SimReady assets load), reads the real scale
+from the loaded scene (`Box3`) rather than the raw accessor bounds, reports
+materials and textures, offers an X-Ray opacity slider and part picking by
+raycast. Open it through a static host of the repository (for example
+`https://cdn.jsdelivr.net/gh/elikhademi68-sketch/Global-Automotive-3D-Assets@main/viewer/index.html`).
 
 ## Next steps
 
