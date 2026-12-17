@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/schemas/entity_graph.schema.json",
+  "title": "Normalized entity graph",
+  "type": "object",
+  "required": ["schema_version", "id_scheme", "entity_types", "edge_types", "counts", "sources"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "id_scheme": {
+      "type": "object",
+      "required": ["manufacturer", "brand", "vehicle", "generation", "model_year", "configuration",
+                   "system", "assembly", "component", "asset", "oem_identification", "compatibility_evidence"]
+    },
+    "entity_types": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type", "count", "description"],
+        "properties": {
+          "type": {"enum": ["manufacturer", "brand", "vehicle", "generation", "model_year", "configuration",
+                            "system", "assembly", "component", "asset", "oem_identification",
+                            "compatibility_evidence"]},
+          "count": {"type": "integer", "minimum": 0},
+          "description": {"type": "string"}
+        }
+      }
+    },
+    "edge_types": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["code", "name", "from", "to", "count", "meaning"],
+        "properties": {
+          "code": {"type": "integer", "minimum": 0},
+          "name": {"type": "string", "pattern": "^[a-z_]+$"},
+          "from": {"type": "string"},
+          "to": {"type": "string"},
+          "count": {"type": "integer", "minimum": 0},
+          "meaning": {"type": "string"}
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": ["entities", "edges", "entity_types", "edge_types", "edges_by_type", "entities_by_type"],
+      "properties": {
+        "entities": {"type": "integer", "minimum": 0},
+        "edges": {"type": "integer", "minimum": 0},
+        "entity_types": {"type": "integer", "minimum": 0},
+        "edge_types": {"type": "integer", "minimum": 0},
+        "edges_by_type": {"type": "object"},
+        "entities_by_type": {"type": "object"}
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["document", "schema_version"],
+        "properties": {"document": {"type": "string"}, "schema_version": {"type": ["string", "null"]}}
+      }
+    }
+  }
+}

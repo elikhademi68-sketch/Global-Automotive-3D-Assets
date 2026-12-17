@@ -34,6 +34,9 @@ jobs:
       - name: Build Phase 5 hierarchy, Iranian catalog, assemblies and reports
         run: python 07_TOOLS_AND_CONVERSION/Intelligence/build_phase5.py
 
+      - name: Build the Phase 5.2 platform data (systems, hierarchies, graph, OEM identification, compatibility engine, validation, release inventory)
+        run: python 07_TOOLS_AND_CONVERSION/Intelligence/build_phase5_2.py
+
       - name: Validate intelligence schemas, references and compatibility evidence
         run: python 07_TOOLS_AND_CONVERSION/Intelligence/validate_intelligence.py
 

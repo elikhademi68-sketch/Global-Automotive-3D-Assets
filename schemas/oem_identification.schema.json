@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/schemas/oem_identification.schema.json",
+  "title": "OEM identification record",
+  "type": "object",
+  "required": ["schema_version", "confidence_levels", "rules", "counts", "assets"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "confidence_levels": {
+      "type": "object",
+      "required": ["CONFIRMED", "HIGH_CONFIDENCE", "POSSIBLE", "UNKNOWN"]
+    },
+    "rules": {"type": "array", "items": {"type": "string"}},
+    "counts": {
+      "type": "object",
+      "required": ["assets", "by_confidence", "with_oem_part_number", "with_manufacturer", "with_vehicle_application"],
+      "properties": {
+        "assets": {"type": "integer", "minimum": 0},
+        "with_oem_part_number": {"type": "integer", "minimum": 0},
+        "with_manufacturer": {"type": "integer", "minimum": 0},
+        "with_vehicle_application": {"type": "integer", "minimum": 0},
+        "by_confidence": {
+          "type": "object",
+          "required": ["CONFIRMED", "HIGH_CONFIDENCE", "POSSIBLE", "UNKNOWN"],
+          "properties": {
+            "CONFIRMED": {"type": "integer", "minimum": 0},
+            "HIGH_CONFIDENCE": {"type": "integer", "minimum": 0},
+            "POSSIBLE": {"type": "integer", "minimum": 0},
+            "UNKNOWN": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["asset_id", "identifications", "confidence", "verification_status", "source", "evidence",
+                     "recorded_at", "oem_part_numbers", "manufacturer_ids", "vehicle_ids"],
+        "properties": {
+          "asset_id": {"type": "string"},
+          "confidence": {"enum": ["CONFIRMED", "HIGH_CONFIDENCE", "POSSIBLE", "UNKNOWN"]},
+          "verification_status": {"enum": ["verified", "source_supported", "unverified"]},
+          "source": {"type": "string", "minLength": 1},
+          "evidence": {"type": "string", "minLength": 1},
+          "recorded_at": {"type": ["string", "null"]},
+          "oem_part_numbers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["part_number", "kind", "confidence", "verification_status", "source", "evidence"],
+              "properties": {
+                "part_number": {"type": "string", "minLength": 1},
+                "kind": {"enum": ["primary", "alternative", "superseded"]},
+                "confidence": {"enum": ["CONFIRMED", "HIGH_CONFIDENCE"]},
+                "verification_status": {"enum": ["verified", "source_supported"]},
+                "source": {"type": "string"},
+                "evidence": {"type": ["string", "null"]}
+              }
+            }
+          },
+          "manufacturer_ids": {"type": "array", "items": {"type": "string"}},
+          "vehicle_ids": {"type": "array", "items": {"type": "string"}},
+          "identifications": {
+            "type": "object",
+            "required": ["oem_part_number", "manufacturer_id", "brand", "vehicle_model", "model_year",
+                         "engine_variant", "transmission_variant", "component_category",
+                         "interchange_references", "supplier_reference", "applicable_vehicles"]
+          }
+        }
+      }
+    }
+  }
+}

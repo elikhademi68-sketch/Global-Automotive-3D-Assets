@@ -64,6 +64,9 @@ jobs:
       - name: Rebuild the Phase 5 hierarchy, Iranian catalog and assemblies
         run: python 07_TOOLS_AND_CONVERSION/Intelligence/build_phase5.py
 
+      - name: Rebuild the Phase 5.2 platform data
+        run: python 07_TOOLS_AND_CONVERSION/Intelligence/build_phase5_2.py
+
       - name: Validate the intelligence data
         run: python 07_TOOLS_AND_CONVERSION/Intelligence/validate_intelligence.py
 

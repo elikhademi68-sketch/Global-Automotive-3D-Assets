@@ -1,0 +1,98 @@
+name: Acquire release assets
+
+# Bounded download of the complete vehicles whose GLB is stored as a GitHub Release
+# asset. Each run takes at most `limit` assets and at most `max_bytes` bytes, resumes
+# a partial file with a Range request, checks the size, the SHA-256 and the GLB
+# structure, and commits only the verification record: the GLB itself is uploaded as
+# a workflow artifact, so no binary enters the git tree twice.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "How many assets to fetch in this run"
+        required: false
+        default: "3"
+      max_bytes:
+        description: "Byte budget for this run (default 8 MiB)"
+        required: false
+        default: "8000000"
+      concurrency:
+        description: "Parallel downloads"
+        required: false
+        default: "2"
+      asset_ids:
+        description: "Comma-separated asset ids to fetch (empty = the next pending assets)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: acquire-release-assets
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the bounded batch of Release-asset GLBs and verify each file
+        env:
+          RUN_LIMIT: ${{ github.event.inputs.limit }}
+          RUN_MAX_BYTES: ${{ github.event.inputs.max_bytes }}
+          RUN_CONCURRENCY: ${{ github.event.inputs.concurrency }}
+          RUN_ASSET_IDS: ${{ github.event.inputs.asset_ids }}
+          RELEASE_FETCH_DATE: ${{ github.run_started_at }}
+        run: |
+          python 07_TOOLS_AND_CONVERSION/Acquisition/fetch_release_assets.py \
+            --mode fetch \
+            --limit "${RUN_LIMIT:-3}" \
+            --max-bytes "${RUN_MAX_BYTES:-8000000}" \
+            --concurrency "${RUN_CONCURRENCY:-2}" \
+            --asset-ids "${RUN_ASSET_IDS:-}" \
+            --date "$(date -u +%Y-%m-%d)"
+
+      - name: Keep the verified GLBs as a workflow artifact (not in the git tree)
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-asset-glbs
+          path: 07_TOOLS_AND_CONVERSION/Acquisition/out/*.glb
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Run the repository test suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Commit the verification state and its reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/acquisition reports/phase5_2
+          if git diff --cached --quiet; then
+            echo "No verification change to commit."
+            exit 0
+          fi
+          git commit -m "chore: record the verified Release-asset downloads"
+          for attempt in 1 2 3 4; do
+            if git push; then exit 0; fi
+            git fetch origin main
+            if git merge-base --is-ancestor origin/main HEAD; then continue; fi
+            git reset --mixed origin/main
+            git add data/acquisition reports/phase5_2
+            if git diff --cached --quiet; then
+              echo "origin/main already carries these files"
+              exit 0
+            fi
+            git commit -m "chore: record the verified Release-asset downloads"
+          done
+          echo "could not push the verification state after 4 attempts"
+          exit 1

@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "note": "Evidence-backed incompatibility entries for the Phase 5.2 compatibility engine. An entry is only accepted with a stored asset id, a stored vehicle id, a reason, an https evidence URL and an evidence date; every other entry is rejected and reported. The drop is empty because no source in the repository states that a stored part does not fit a vehicle, and the engine never infers incompatibility from a missing part or a different category.",
+  "states": {
+    "D": "Verified incompatible - an entry here names the vehicle as not compatible with an https evidence URL and a date."
+  },
+  "entry_fields": [
+    "entry_id", "asset_id", "vehicle_id", "reason", "evidence_source", "evidence_url", "evidence_date", "notes"
+  ],
+  "entries": []
+}

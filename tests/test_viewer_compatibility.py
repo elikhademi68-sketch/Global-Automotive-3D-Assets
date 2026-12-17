@@ -21,6 +21,10 @@ DATA_PATHS = [
     "../data/hierarchy/index.json",
     "../data/exploded/assemblies.json",
     "../data/iran_vehicles/index.json",
+    "../data/systems/index.json",
+    "../data/oem/index.json",
+    "../data/mechanical/validation.json",
+    "../data/compatibility/engine.json",
 ]
 DATA_PREFIXES = [
     "../data/components/",
