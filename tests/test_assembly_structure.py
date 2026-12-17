@@ -101,6 +101,24 @@ class AssemblyStructureTest(unittest.TestCase):
             glb = str(source.get("local_path") or "")
             self.assertTrue(glb.startswith("05_GLB_ASSETS/"), f"{path.name}: {glb}")
 
+    def test_every_complete_vehicle_in_the_tree_has_a_record(self) -> None:
+        coverage = load(ROOT / "data" / "exploded" / "coverage.json") or {}
+        in_tree = {str(a.get("asset_id")) for a in self.index.get("assets") or []
+                   if a.get("asset_type") == "complete_vehicle"
+                   and str(a.get("download_status") or "") == "downloaded"}
+        covered: set[str] = set()
+        for record in coverage.get("records") or []:
+            if record.get("status") not in ("built", "existing"):
+                continue
+            asset_id = str(record.get("asset_id"))
+            path = ROOT / str(record.get("metadata_path") or "")
+            self.assertTrue(path.is_file(), f"{asset_id}: {record.get('metadata_path')}")
+            built = load(path) or {}
+            self.assertEqual(str(built.get("asset_id")), asset_id, f"{path.name}: asset id")
+            covered.add(asset_id)
+        self.assertEqual(sorted(in_tree - covered), [],
+                         "a complete vehicle whose GLB is in the tree has no exploded record")
+
     def test_the_coverage_file_lists_every_complete_vehicle(self) -> None:
         coverage = load(ROOT / "data" / "exploded" / "coverage.json") or {}
         complete = sorted(str(a.get("asset_id")) for a in self.index.get("assets") or []

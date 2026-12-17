@@ -120,7 +120,7 @@ def main() -> int:
             records.append(record)
             continue
         local = asset.get("local_path")
-        if str(asset.get("storage") or "") != "repository" or not local:
+        if str(asset.get("download_status") or "") != "downloaded" or not local:
             record.update(status="skipped_release_asset",
                           reason="the GLB is a GitHub Release asset and is not in this checkout; "
                                  "it was not downloaded, so no record is written without reading the file")
@@ -244,7 +244,7 @@ def main() -> int:
     lines += [
         "## What is still missing",
         "",
-        "The 612 complete vehicles stored as GitHub Release assets have no exploded record: their GLB",
+        f"The {counts.get('skipped_release_asset', 0)} complete vehicles stored as GitHub Release assets have no exploded record: their GLB",
         "is not in the git tree, so the builder would have to download about 1.1 GB in CI first. They",
         "are listed in `data/exploded/coverage.json` as `skipped_release_asset`. Downloading them",
         "and rebuilding is the next step; none is claimed as covered here.",
