@@ -287,17 +287,25 @@ class ReleaseDownloadTest(unittest.TestCase):
             self.assertEqual((third["runs"][-1]["selected"]), 0, "a verified asset is not downloaded again")
 
     def test_a_byte_budget_bounds_the_run(self) -> None:
+        data = minimal_glb()
+        sha = hashlib.sha256(data).hexdigest()
         index = {"assets": [
             {"asset_id": f"G3D-TEST-{i}", "asset_type": "complete_vehicle", "download_status": "external_storage",
              "storage": "github_release", "license_type": "CC0-1.0", "component_category": "Complete_Vehicles",
-             "asset_url": f"https://github.com/o/r/releases/download/t/{i}.glb", "sha256": "1" * 64,
+             "asset_url": f"https://github.com/o/r/releases/download/t/{i}.glb", "sha256": sha,
              "file_size_bytes": 1000, "source_url": "https://example.test", "metadata_path": "m.json"}
             for i in range(4)
         ]}
-        state = release.run_fetch(index, release.empty_state(), limit=10, max_bytes=2500, concurrency=1,
-                                  timeout=1, retries=1, work_dir=Path(tempfile.mkdtemp()), run_id="budget",
-                                  date="2026-01-01")
-        self.assertEqual(state["runs"][-1]["selected"], 2, "two 1000-byte assets fit a 2500-byte budget")
+        with FakeServer({f"{i}.glb": data for i in range(4)}) as server:
+            for i, asset in enumerate(index["assets"]):
+                asset["asset_url"] = f"{server.base}/{i}.glb"
+                asset["file_size_bytes"] = len(data)
+            state = release.run_fetch(index, release.empty_state(), limit=10, max_bytes=len(data) * 2,
+                                      concurrency=1, timeout=5, retries=1,
+                                      work_dir=Path(tempfile.mkdtemp()), run_id="budget", date="2026-01-01")
+            self.assertEqual(state["runs"][-1]["selected"], 2, "two assets fit a budget of two files")
+            self.assertEqual(state["counts"]["verified"], 2)
+            self.assertEqual(state["counts"]["pending"], 2)
 
     def test_a_minimal_glb_fixture_parses_with_the_repository_parser(self) -> None:
         report = parse_glb_bytes(minimal_glb(), label="fixture.glb")

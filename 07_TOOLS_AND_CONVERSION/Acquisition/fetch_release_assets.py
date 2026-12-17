@@ -660,6 +660,10 @@ def main(argv: list[str] | None = None) -> int:
                           asset_ids=[a for a in args.asset_ids.split(",")] if args.asset_ids else None)
         write_json(STATE_PATH, state)
         wrote_state = True
+    else:
+        # The state file is kept present and current in inventory and report mode: a
+        # release asset without a record is written as pending, never as verified.
+        write_json(STATE_PATH, state)
 
     inventory_doc = inventory()
     write_reports(inventory_doc, state, written_state=wrote_state)

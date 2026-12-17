@@ -15,6 +15,7 @@ fixture and is idempotent on an already-migrated document.
 """
 from __future__ import annotations
 
+import copy
 from typing import Any, Callable
 
 # The current version of every document kind the platform writes or reads.
@@ -163,7 +164,9 @@ def migrate(kind: str, doc: dict[str, Any], target_version: str | None = None) -
         result = MIGRATIONS[step](result)
         if result.get("schema_version") != step[2]:
             raise MigrationError(f"{kind}: migration {step} did not set version {step[2]}")
-    return result
+    # A document already at the target version is returned as an equal copy, never as
+    # the caller's own object, so a caller can never mutate the source document.
+    return result if result is not doc else copy.deepcopy(doc)
 
 
 def check_document(kind: str, doc: dict[str, Any]) -> list[str]:
