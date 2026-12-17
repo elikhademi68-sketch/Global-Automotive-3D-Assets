@@ -43,6 +43,6 @@ Phase 5 brief) joined with the existing Phase 4 records.
 
 Every Iranian record carries `generation_state`, `engine_state`, `transmission_state` and
 `oem_reference_state` set to `missing_evidence` except where the existing Phase 4 vehicle record
-holds a value, and `major_assemblies` lists all seven systems as
+holds a value, and `major_assemblies` lists every system as
 `no_evidence_backed_assembly`. The BYD entry has no model name in the brief, so its `model` is
 the brief's wording rather than a model name.

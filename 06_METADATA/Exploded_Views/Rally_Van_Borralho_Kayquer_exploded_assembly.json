@@ -1,0 +1,1004 @@
+{
+  "schema_version": "1.0",
+  "assembly_id": "G3D-KAYQUER-RALLY-RALLY-VAN-BORRALHO-EXPLODED",
+  "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-BORRALHO",
+  "source": {
+    "local_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Rally_Van_Borralho_Kayquer/rally_van_borralho.glb",
+    "gltf_version": "2.0",
+    "node_count": 23,
+    "mesh_count": 14,
+    "basis": "glTF node hierarchy and node TRS as stored in the source GLB; world transforms composed by the builder"
+  },
+  "units": "metres by glTF convention (Y-up); the GLB declares no unit; quantized assets must be dequantized before measuring",
+  "exploded_layout": {
+    "basis": "computed_radial_from_assembly_centre",
+    "assembly_centre": [
+      0.0,
+      0.88249,
+      0.0
+    ],
+    "assembly_diagonal": 6.21334,
+    "offset_factor": 0.25,
+    "mechanical_relationship_claimed": false
+  },
+  "components": [
+    {
+      "component_id": "node-0",
+      "name": "Body",
+      "parent_id": null,
+      "mesh_index": 0,
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assembly_hierarchy": [
+        "node-0"
+      ],
+      "exploded_position": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "exploded_offset": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-1",
+      "name": "Headlights",
+      "parent_id": null,
+      "mesh_index": 1,
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assembly_hierarchy": [
+        "node-1"
+      ],
+      "exploded_position": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "exploded_offset": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-2",
+      "name": "Taillights",
+      "parent_id": null,
+      "mesh_index": 2,
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assembly_hierarchy": [
+        "node-2"
+      ],
+      "exploded_position": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "exploded_offset": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-3",
+      "name": "Hood_mesh",
+      "parent_id": "node-4",
+      "mesh_index": 3,
+      "local_position": [
+        0.0,
+        -0.91161,
+        -1.12
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assembly_hierarchy": [
+        "node-4",
+        "node-3"
+      ],
+      "exploded_position": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "exploded_offset": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-4",
+      "name": "Hood",
+      "parent_id": null,
+      "mesh_index": null,
+      "local_position": [
+        0.0,
+        0.91161,
+        1.12
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.0,
+        0.91161,
+        1.12
+      ],
+      "assembly_hierarchy": [
+        "node-4"
+      ],
+      "exploded_position": [
+        0.0,
+        0.952,
+        2.67281
+      ],
+      "exploded_offset": [
+        0.0,
+        0.04038,
+        1.55281
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-5",
+      "name": "Tailgate_L_mesh",
+      "parent_id": "node-6",
+      "mesh_index": 4,
+      "local_position": [
+        -0.595,
+        -1.08,
+        2.385
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assembly_hierarchy": [
+        "node-6",
+        "node-5"
+      ],
+      "exploded_position": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "exploded_offset": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-6",
+      "name": "Tailgate_L",
+      "parent_id": null,
+      "mesh_index": null,
+      "local_position": [
+        0.595,
+        1.08,
+        -2.385
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.595,
+        1.08,
+        -2.385
+      ],
+      "assembly_hierarchy": [
+        "node-6"
+      ],
+      "exploded_position": [
+        0.96979,
+        1.20441,
+        -3.8873
+      ],
+      "exploded_offset": [
+        0.37479,
+        0.12441,
+        -1.5023
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-7",
+      "name": "Tailgate_R_mesh",
+      "parent_id": "node-8",
+      "mesh_index": 5,
+      "local_position": [
+        0.595,
+        -1.08,
+        2.385
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assembly_hierarchy": [
+        "node-8",
+        "node-7"
+      ],
+      "exploded_position": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "exploded_offset": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-8",
+      "name": "Tailgate_R",
+      "parent_id": null,
+      "mesh_index": null,
+      "local_position": [
+        -0.595,
+        1.08,
+        -2.385
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        -0.595,
+        1.08,
+        -2.385
+      ],
+      "assembly_hierarchy": [
+        "node-8"
+      ],
+      "exploded_position": [
+        -0.96979,
+        1.20441,
+        -3.8873
+      ],
+      "exploded_offset": [
+        -0.37479,
+        0.12441,
+        -1.5023
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-9",
+      "name": "Door_L_mesh",
+      "parent_id": "node-10",
+      "mesh_index": 6,
+      "local_position": [
+        -0.81,
+        -0.61829,
+        -0.79
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assembly_hierarchy": [
+        "node-10",
+        "node-9"
+      ],
+      "exploded_position": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "exploded_offset": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-10",
+      "name": "Door_L",
+      "parent_id": null,
+      "mesh_index": null,
+      "local_position": [
+        0.81,
+        0.61829,
+        0.79
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.81,
+        0.61829,
+        0.79
+      ],
+      "assembly_hierarchy": [
+        "node-10"
+      ],
+      "exploded_position": [
+        1.89289,
+        0.26509,
+        1.84615
+      ],
+      "exploded_offset": [
+        1.08289,
+        -0.3532,
+        1.05615
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-11",
+      "name": "Door_R_mesh",
+      "parent_id": "node-12",
+      "mesh_index": 7,
+      "local_position": [
+        0.81,
+        -0.61829,
+        -0.79
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assembly_hierarchy": [
+        "node-12",
+        "node-11"
+      ],
+      "exploded_position": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "exploded_offset": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-12",
+      "name": "Door_R",
+      "parent_id": null,
+      "mesh_index": null,
+      "local_position": [
+        -0.81,
+        0.61829,
+        0.79
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        -0.81,
+        0.61829,
+        0.79
+      ],
+      "assembly_hierarchy": [
+        "node-12"
+      ],
+      "exploded_position": [
+        -1.89289,
+        0.26509,
+        1.84615
+      ],
+      "exploded_offset": [
+        -1.08289,
+        -0.3532,
+        1.05615
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-13",
+      "name": "Door_RL_mesh",
+      "parent_id": "node-14",
+      "mesh_index": 8,
+      "local_position": [
+        -0.81,
+        -0.62189,
+        0.16
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assembly_hierarchy": [
+        "node-14",
+        "node-13"
+      ],
+      "exploded_position": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "exploded_offset": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-14",
+      "name": "Door_RL",
+      "parent_id": null,
+      "mesh_index": null,
+      "local_position": [
+        0.81,
+        0.62189,
+        -0.16
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.81,
+        0.62189,
+        -0.16
+      ],
+      "assembly_hierarchy": [
+        "node-14"
+      ],
+      "exploded_position": [
+        2.26322,
+        0.15435,
+        -0.44706
+      ],
+      "exploded_offset": [
+        1.45322,
+        -0.46754,
+        -0.28706
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-15",
+      "name": "Door_RR_mesh",
+      "parent_id": "node-16",
+      "mesh_index": 9,
+      "local_position": [
+        0.81,
+        -0.62189,
+        0.16
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assembly_hierarchy": [
+        "node-16",
+        "node-15"
+      ],
+      "exploded_position": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "exploded_offset": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-16",
+      "name": "Door_RR",
+      "parent_id": null,
+      "mesh_index": null,
+      "local_position": [
+        -0.81,
+        0.62189,
+        -0.16
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        -0.81,
+        0.62189,
+        -0.16
+      ],
+      "assembly_hierarchy": [
+        "node-16"
+      ],
+      "exploded_position": [
+        -2.26322,
+        0.15435,
+        -0.44706
+      ],
+      "exploded_offset": [
+        -1.45322,
+        -0.46754,
+        -0.28706
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-17",
+      "name": "Interior",
+      "parent_id": null,
+      "mesh_index": 10,
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assembly_hierarchy": [
+        "node-17"
+      ],
+      "exploded_position": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "exploded_offset": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-18",
+      "name": "Wheel_FL",
+      "parent_id": null,
+      "mesh_index": 11,
+      "local_position": [
+        0.71,
+        0.31,
+        1.28
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.71,
+        0.31,
+        1.28
+      ],
+      "assembly_hierarchy": [
+        "node-18"
+      ],
+      "exploded_position": [
+        1.4117,
+        -0.2558,
+        2.54504
+      ],
+      "exploded_offset": [
+        0.7017,
+        -0.5658,
+        1.26504
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-19",
+      "name": "Wheel_FR",
+      "parent_id": null,
+      "mesh_index": 12,
+      "local_position": [
+        -0.71,
+        0.31,
+        1.28
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        -0.71,
+        0.31,
+        1.28
+      ],
+      "assembly_hierarchy": [
+        "node-19"
+      ],
+      "exploded_position": [
+        -1.4117,
+        -0.2558,
+        2.54504
+      ],
+      "exploded_offset": [
+        -0.7017,
+        -0.5658,
+        1.26504
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-20",
+      "name": "Wheel_RL",
+      "parent_id": null,
+      "mesh_index": 11,
+      "local_position": [
+        0.7,
+        0.31,
+        -1.28
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.7,
+        0.31,
+        -1.28
+      ],
+      "assembly_hierarchy": [
+        "node-20"
+      ],
+      "exploded_position": [
+        1.3938,
+        -0.25742,
+        -2.54867
+      ],
+      "exploded_offset": [
+        0.6938,
+        -0.56742,
+        -1.26867
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-21",
+      "name": "Wheel_RR",
+      "parent_id": null,
+      "mesh_index": 12,
+      "local_position": [
+        -0.7,
+        0.31,
+        -1.28
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        -0.7,
+        0.31,
+        -1.28
+      ],
+      "assembly_hierarchy": [
+        "node-21"
+      ],
+      "exploded_position": [
+        -1.3938,
+        -0.25742,
+        -2.54867
+      ],
+      "exploded_offset": [
+        -0.6938,
+        -0.56742,
+        -1.26867
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-22",
+      "name": "Shadow",
+      "parent_id": null,
+      "mesh_index": 13,
+      "local_position": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "assembly_hierarchy": [
+        "node-22"
+      ],
+      "exploded_position": [
+        0.0,
+        -1.52334,
+        0.0
+      ],
+      "exploded_offset": [
+        0.0,
+        -1.55334,
+        0.0
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    }
+  ],
+  "notes": [
+    "Exploded positions are a computed radial layout (direction from the assembly centre x offset factor x diagonal); they are not a mechanical disassembly order.",
+    "Hierarchy and local transforms are copied from the source glTF nodes; nodes that already carry pivots in the source (for example a car door) can be rotated in place by a viewer.",
+    "Property names that suggest interchangeable parts (left/right, A01/B01 variants) are NOT merged or linked: the source file carries no fitment data."
+  ]
+}

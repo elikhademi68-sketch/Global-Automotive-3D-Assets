@@ -1,0 +1,1651 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_phase5.py",
+  "note": "Per-vehicle system coverage: how many generic (state C) component assets each vehicle record can show in each system. A vehicle is not claimed to have sufficient coverage, and no assembly is claimed to be complete or mechanically verified.",
+  "counts": {
+    "vehicles": 13,
+    "systems_per_vehicle": 10,
+    "vehicles_with_any_generic_asset": 13,
+    "vehicles_with_brand_verified_assets": 0
+  },
+  "vehicles": [
+    {
+      "vehicle_id": "BMW_X5_2024",
+      "manufacturer_id": "bmw",
+      "model": "X5",
+      "model_year": 2024,
+      "systems": [
+        {
+          "system": "engine",
+          "title": "Engine",
+          "categories_listed_for_this_vehicle": [
+            "Engine_Components"
+          ],
+          "generic_asset_count": 139,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "transmission",
+          "title": "Transmission",
+          "categories_listed_for_this_vehicle": [
+            "Transmission_Components"
+          ],
+          "generic_asset_count": 49,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "suspension",
+          "title": "Suspension",
+          "categories_listed_for_this_vehicle": [
+            "Suspension_Components"
+          ],
+          "generic_asset_count": 44,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "steering",
+          "title": "Steering",
+          "categories_listed_for_this_vehicle": [
+            "Steering_Components"
+          ],
+          "generic_asset_count": 18,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "chassis",
+          "title": "Chassis",
+          "categories_listed_for_this_vehicle": [
+            "Chassis_Components"
+          ],
+          "generic_asset_count": 21,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "braking",
+          "title": "Braking system",
+          "categories_listed_for_this_vehicle": [
+            "Braking_Components"
+          ],
+          "generic_asset_count": 38,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "cooling",
+          "title": "Cooling",
+          "categories_listed_for_this_vehicle": [
+            "Cooling_System"
+          ],
+          "generic_asset_count": 24,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "electrical",
+          "title": "Electrical system",
+          "categories_listed_for_this_vehicle": [
+            "Electrical_Components",
+            "Sensors_And_Electronics"
+          ],
+          "generic_asset_count": 33,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "body",
+          "title": "Body",
+          "categories_listed_for_this_vehicle": [
+            "Exterior_Components",
+            "Interior_Components",
+            "Wheels_And_Tires"
+          ],
+          "generic_asset_count": 294,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "hvac",
+          "title": "HVAC",
+          "categories_listed_for_this_vehicle": [
+            "HVAC_System"
+          ],
+          "generic_asset_count": 8,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        }
+      ],
+      "systems_with_generic_assets": 10,
+      "systems_without_any_asset": [],
+      "brand_verified_asset_count": 0,
+      "compatibility_state": "C",
+      "note": "Coverage only: these are the generic (state C) assets the vehicle record lists by component category. No fitment, OEM part number or mechanical assembly is claimed."
+    },
+    {
+      "vehicle_id": "Dena",
+      "manufacturer_id": "iran_khodro",
+      "model": "Dena",
+      "model_year": null,
+      "systems": [
+        {
+          "system": "engine",
+          "title": "Engine",
+          "categories_listed_for_this_vehicle": [
+            "Engine_Components"
+          ],
+          "generic_asset_count": 139,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "transmission",
+          "title": "Transmission",
+          "categories_listed_for_this_vehicle": [
+            "Transmission_Components"
+          ],
+          "generic_asset_count": 49,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "suspension",
+          "title": "Suspension",
+          "categories_listed_for_this_vehicle": [
+            "Suspension_Components"
+          ],
+          "generic_asset_count": 44,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "steering",
+          "title": "Steering",
+          "categories_listed_for_this_vehicle": [
+            "Steering_Components"
+          ],
+          "generic_asset_count": 18,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "chassis",
+          "title": "Chassis",
+          "categories_listed_for_this_vehicle": [
+            "Chassis_Components"
+          ],
+          "generic_asset_count": 21,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "braking",
+          "title": "Braking system",
+          "categories_listed_for_this_vehicle": [
+            "Braking_Components"
+          ],
+          "generic_asset_count": 38,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "cooling",
+          "title": "Cooling",
+          "categories_listed_for_this_vehicle": [
+            "Cooling_System"
+          ],
+          "generic_asset_count": 24,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "electrical",
+          "title": "Electrical system",
+          "categories_listed_for_this_vehicle": [
+            "Electrical_Components",
+            "Sensors_And_Electronics"
+          ],
+          "generic_asset_count": 33,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "body",
+          "title": "Body",
+          "categories_listed_for_this_vehicle": [
+            "Exterior_Components",
+            "Interior_Components",
+            "Wheels_And_Tires"
+          ],
+          "generic_asset_count": 294,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "hvac",
+          "title": "HVAC",
+          "categories_listed_for_this_vehicle": [
+            "HVAC_System"
+          ],
+          "generic_asset_count": 8,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        }
+      ],
+      "systems_with_generic_assets": 10,
+      "systems_without_any_asset": [],
+      "brand_verified_asset_count": 0,
+      "compatibility_state": "C",
+      "note": "Coverage only: these are the generic (state C) assets the vehicle record lists by component category. No fitment, OEM part number or mechanical assembly is claimed."
+    },
+    {
+      "vehicle_id": "Hyundai_Tucson_2024",
+      "manufacturer_id": "hyundai",
+      "model": "Tucson",
+      "model_year": 2024,
+      "systems": [
+        {
+          "system": "engine",
+          "title": "Engine",
+          "categories_listed_for_this_vehicle": [
+            "Engine_Components"
+          ],
+          "generic_asset_count": 139,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "transmission",
+          "title": "Transmission",
+          "categories_listed_for_this_vehicle": [
+            "Transmission_Components"
+          ],
+          "generic_asset_count": 49,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "suspension",
+          "title": "Suspension",
+          "categories_listed_for_this_vehicle": [
+            "Suspension_Components"
+          ],
+          "generic_asset_count": 44,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "steering",
+          "title": "Steering",
+          "categories_listed_for_this_vehicle": [
+            "Steering_Components"
+          ],
+          "generic_asset_count": 18,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "chassis",
+          "title": "Chassis",
+          "categories_listed_for_this_vehicle": [
+            "Chassis_Components"
+          ],
+          "generic_asset_count": 21,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "braking",
+          "title": "Braking system",
+          "categories_listed_for_this_vehicle": [
+            "Braking_Components"
+          ],
+          "generic_asset_count": 38,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "cooling",
+          "title": "Cooling",
+          "categories_listed_for_this_vehicle": [
+            "Cooling_System"
+          ],
+          "generic_asset_count": 24,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "electrical",
+          "title": "Electrical system",
+          "categories_listed_for_this_vehicle": [
+            "Electrical_Components",
+            "Sensors_And_Electronics"
+          ],
+          "generic_asset_count": 33,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "body",
+          "title": "Body",
+          "categories_listed_for_this_vehicle": [
+            "Exterior_Components",
+            "Interior_Components",
+            "Wheels_And_Tires"
+          ],
+          "generic_asset_count": 294,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "hvac",
+          "title": "HVAC",
+          "categories_listed_for_this_vehicle": [
+            "HVAC_System"
+          ],
+          "generic_asset_count": 8,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        }
+      ],
+      "systems_with_generic_assets": 10,
+      "systems_without_any_asset": [],
+      "brand_verified_asset_count": 0,
+      "compatibility_state": "C",
+      "note": "Coverage only: these are the generic (state C) assets the vehicle record lists by component category. No fitment, OEM part number or mechanical assembly is claimed."
+    },
+    {
+      "vehicle_id": "Kia_Sportage_2024",
+      "manufacturer_id": "kia",
+      "model": "Sportage",
+      "model_year": 2024,
+      "systems": [
+        {
+          "system": "engine",
+          "title": "Engine",
+          "categories_listed_for_this_vehicle": [
+            "Engine_Components"
+          ],
+          "generic_asset_count": 139,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "transmission",
+          "title": "Transmission",
+          "categories_listed_for_this_vehicle": [
+            "Transmission_Components"
+          ],
+          "generic_asset_count": 49,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "suspension",
+          "title": "Suspension",
+          "categories_listed_for_this_vehicle": [
+            "Suspension_Components"
+          ],
+          "generic_asset_count": 44,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "steering",
+          "title": "Steering",
+          "categories_listed_for_this_vehicle": [
+            "Steering_Components"
+          ],
+          "generic_asset_count": 18,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "chassis",
+          "title": "Chassis",
+          "categories_listed_for_this_vehicle": [
+            "Chassis_Components"
+          ],
+          "generic_asset_count": 21,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "braking",
+          "title": "Braking system",
+          "categories_listed_for_this_vehicle": [
+            "Braking_Components"
+          ],
+          "generic_asset_count": 38,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "cooling",
+          "title": "Cooling",
+          "categories_listed_for_this_vehicle": [
+            "Cooling_System"
+          ],
+          "generic_asset_count": 24,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "electrical",
+          "title": "Electrical system",
+          "categories_listed_for_this_vehicle": [
+            "Electrical_Components",
+            "Sensors_And_Electronics"
+          ],
+          "generic_asset_count": 33,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "body",
+          "title": "Body",
+          "categories_listed_for_this_vehicle": [
+            "Exterior_Components",
+            "Interior_Components",
+            "Wheels_And_Tires"
+          ],
+          "generic_asset_count": 294,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "hvac",
+          "title": "HVAC",
+          "categories_listed_for_this_vehicle": [
+            "HVAC_System"
+          ],
+          "generic_asset_count": 8,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        }
+      ],
+      "systems_with_generic_assets": 10,
+      "systems_without_any_asset": [],
+      "brand_verified_asset_count": 0,
+      "compatibility_state": "C",
+      "note": "Coverage only: these are the generic (state C) assets the vehicle record lists by component category. No fitment, OEM part number or mechanical assembly is claimed."
+    },
+    {
+      "vehicle_id": "Mercedes-Benz_E-Class_2024",
+      "manufacturer_id": "mercedes_benz",
+      "model": "E-Class",
+      "model_year": 2024,
+      "systems": [
+        {
+          "system": "engine",
+          "title": "Engine",
+          "categories_listed_for_this_vehicle": [
+            "Engine_Components"
+          ],
+          "generic_asset_count": 139,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "transmission",
+          "title": "Transmission",
+          "categories_listed_for_this_vehicle": [
+            "Transmission_Components"
+          ],
+          "generic_asset_count": 49,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "suspension",
+          "title": "Suspension",
+          "categories_listed_for_this_vehicle": [
+            "Suspension_Components"
+          ],
+          "generic_asset_count": 44,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "steering",
+          "title": "Steering",
+          "categories_listed_for_this_vehicle": [
+            "Steering_Components"
+          ],
+          "generic_asset_count": 18,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "chassis",
+          "title": "Chassis",
+          "categories_listed_for_this_vehicle": [
+            "Chassis_Components"
+          ],
+          "generic_asset_count": 21,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "braking",
+          "title": "Braking system",
+          "categories_listed_for_this_vehicle": [
+            "Braking_Components"
+          ],
+          "generic_asset_count": 38,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "cooling",
+          "title": "Cooling",
+          "categories_listed_for_this_vehicle": [
+            "Cooling_System"
+          ],
+          "generic_asset_count": 24,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "electrical",
+          "title": "Electrical system",
+          "categories_listed_for_this_vehicle": [
+            "Electrical_Components",
+            "Sensors_And_Electronics"
+          ],
+          "generic_asset_count": 33,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "body",
+          "title": "Body",
+          "categories_listed_for_this_vehicle": [
+            "Exterior_Components",
+            "Interior_Components",
+            "Wheels_And_Tires"
+          ],
+          "generic_asset_count": 294,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "hvac",
+          "title": "HVAC",
+          "categories_listed_for_this_vehicle": [
+            "HVAC_System"
+          ],
+          "generic_asset_count": 8,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        }
+      ],
+      "systems_with_generic_assets": 10,
+      "systems_without_any_asset": [],
+      "brand_verified_asset_count": 0,
+      "compatibility_state": "C",
+      "note": "Coverage only: these are the generic (state C) assets the vehicle record lists by component category. No fitment, OEM part number or mechanical assembly is claimed."
+    },
+    {
+      "vehicle_id": "Peugeot_206",
+      "manufacturer_id": "peugeot",
+      "model": "206",
+      "model_year": "1998-2012 (production range)",
+      "systems": [
+        {
+          "system": "engine",
+          "title": "Engine",
+          "categories_listed_for_this_vehicle": [
+            "Engine_Components"
+          ],
+          "generic_asset_count": 139,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "transmission",
+          "title": "Transmission",
+          "categories_listed_for_this_vehicle": [
+            "Transmission_Components"
+          ],
+          "generic_asset_count": 49,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "suspension",
+          "title": "Suspension",
+          "categories_listed_for_this_vehicle": [
+            "Suspension_Components"
+          ],
+          "generic_asset_count": 44,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "steering",
+          "title": "Steering",
+          "categories_listed_for_this_vehicle": [
+            "Steering_Components"
+          ],
+          "generic_asset_count": 18,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "chassis",
+          "title": "Chassis",
+          "categories_listed_for_this_vehicle": [
+            "Chassis_Components"
+          ],
+          "generic_asset_count": 21,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "braking",
+          "title": "Braking system",
+          "categories_listed_for_this_vehicle": [
+            "Braking_Components"
+          ],
+          "generic_asset_count": 38,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "cooling",
+          "title": "Cooling",
+          "categories_listed_for_this_vehicle": [
+            "Cooling_System"
+          ],
+          "generic_asset_count": 24,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "electrical",
+          "title": "Electrical system",
+          "categories_listed_for_this_vehicle": [
+            "Electrical_Components",
+            "Sensors_And_Electronics"
+          ],
+          "generic_asset_count": 33,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "body",
+          "title": "Body",
+          "categories_listed_for_this_vehicle": [
+            "Exterior_Components",
+            "Interior_Components",
+            "Wheels_And_Tires"
+          ],
+          "generic_asset_count": 294,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "hvac",
+          "title": "HVAC",
+          "categories_listed_for_this_vehicle": [
+            "HVAC_System"
+          ],
+          "generic_asset_count": 8,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        }
+      ],
+      "systems_with_generic_assets": 10,
+      "systems_without_any_asset": [],
+      "brand_verified_asset_count": 0,
+      "compatibility_state": "C",
+      "note": "Coverage only: these are the generic (state C) assets the vehicle record lists by component category. No fitment, OEM part number or mechanical assembly is claimed."
+    },
+    {
+      "vehicle_id": "Peugeot_Pars",
+      "manufacturer_id": "pars_khodro",
+      "model": "Peugeot Pars",
+      "model_year": null,
+      "systems": [
+        {
+          "system": "engine",
+          "title": "Engine",
+          "categories_listed_for_this_vehicle": [
+            "Engine_Components"
+          ],
+          "generic_asset_count": 139,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "transmission",
+          "title": "Transmission",
+          "categories_listed_for_this_vehicle": [
+            "Transmission_Components"
+          ],
+          "generic_asset_count": 49,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "suspension",
+          "title": "Suspension",
+          "categories_listed_for_this_vehicle": [
+            "Suspension_Components"
+          ],
+          "generic_asset_count": 44,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "steering",
+          "title": "Steering",
+          "categories_listed_for_this_vehicle": [
+            "Steering_Components"
+          ],
+          "generic_asset_count": 18,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "chassis",
+          "title": "Chassis",
+          "categories_listed_for_this_vehicle": [
+            "Chassis_Components"
+          ],
+          "generic_asset_count": 21,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "braking",
+          "title": "Braking system",
+          "categories_listed_for_this_vehicle": [
+            "Braking_Components"
+          ],
+          "generic_asset_count": 38,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "cooling",
+          "title": "Cooling",
+          "categories_listed_for_this_vehicle": [
+            "Cooling_System"
+          ],
+          "generic_asset_count": 24,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "electrical",
+          "title": "Electrical system",
+          "categories_listed_for_this_vehicle": [
+            "Electrical_Components",
+            "Sensors_And_Electronics"
+          ],
+          "generic_asset_count": 33,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "body",
+          "title": "Body",
+          "categories_listed_for_this_vehicle": [
+            "Exterior_Components",
+            "Interior_Components",
+            "Wheels_And_Tires"
+          ],
+          "generic_asset_count": 294,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "hvac",
+          "title": "HVAC",
+          "categories_listed_for_this_vehicle": [
+            "HVAC_System"
+          ],
+          "generic_asset_count": 8,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        }
+      ],
+      "systems_with_generic_assets": 10,
+      "systems_without_any_asset": [],
+      "brand_verified_asset_count": 0,
+      "compatibility_state": "C",
+      "note": "Coverage only: these are the generic (state C) assets the vehicle record lists by component category. No fitment, OEM part number or mechanical assembly is claimed."
+    },
+    {
+      "vehicle_id": "Porsche_Cayenne_2024",
+      "manufacturer_id": "porsche",
+      "model": "Cayenne",
+      "model_year": 2024,
+      "systems": [
+        {
+          "system": "engine",
+          "title": "Engine",
+          "categories_listed_for_this_vehicle": [
+            "Engine_Components"
+          ],
+          "generic_asset_count": 139,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "transmission",
+          "title": "Transmission",
+          "categories_listed_for_this_vehicle": [
+            "Transmission_Components"
+          ],
+          "generic_asset_count": 49,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "suspension",
+          "title": "Suspension",
+          "categories_listed_for_this_vehicle": [
+            "Suspension_Components"
+          ],
+          "generic_asset_count": 44,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "steering",
+          "title": "Steering",
+          "categories_listed_for_this_vehicle": [
+            "Steering_Components"
+          ],
+          "generic_asset_count": 18,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "chassis",
+          "title": "Chassis",
+          "categories_listed_for_this_vehicle": [
+            "Chassis_Components"
+          ],
+          "generic_asset_count": 21,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "braking",
+          "title": "Braking system",
+          "categories_listed_for_this_vehicle": [
+            "Braking_Components"
+          ],
+          "generic_asset_count": 38,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "cooling",
+          "title": "Cooling",
+          "categories_listed_for_this_vehicle": [
+            "Cooling_System"
+          ],
+          "generic_asset_count": 24,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "electrical",
+          "title": "Electrical system",
+          "categories_listed_for_this_vehicle": [
+            "Electrical_Components",
+            "Sensors_And_Electronics"
+          ],
+          "generic_asset_count": 33,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "body",
+          "title": "Body",
+          "categories_listed_for_this_vehicle": [
+            "Exterior_Components",
+            "Interior_Components",
+            "Wheels_And_Tires"
+          ],
+          "generic_asset_count": 294,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "hvac",
+          "title": "HVAC",
+          "categories_listed_for_this_vehicle": [
+            "HVAC_System"
+          ],
+          "generic_asset_count": 8,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        }
+      ],
+      "systems_with_generic_assets": 10,
+      "systems_without_any_asset": [],
+      "brand_verified_asset_count": 0,
+      "compatibility_state": "C",
+      "note": "Coverage only: these are the generic (state C) assets the vehicle record lists by component category. No fitment, OEM part number or mechanical assembly is claimed."
+    },
+    {
+      "vehicle_id": "Pride",
+      "manufacturer_id": "saipa",
+      "model": "Pride",
+      "model_year": null,
+      "systems": [
+        {
+          "system": "engine",
+          "title": "Engine",
+          "categories_listed_for_this_vehicle": [
+            "Engine_Components"
+          ],
+          "generic_asset_count": 139,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "transmission",
+          "title": "Transmission",
+          "categories_listed_for_this_vehicle": [
+            "Transmission_Components"
+          ],
+          "generic_asset_count": 49,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "suspension",
+          "title": "Suspension",
+          "categories_listed_for_this_vehicle": [
+            "Suspension_Components"
+          ],
+          "generic_asset_count": 44,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "steering",
+          "title": "Steering",
+          "categories_listed_for_this_vehicle": [
+            "Steering_Components"
+          ],
+          "generic_asset_count": 18,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "chassis",
+          "title": "Chassis",
+          "categories_listed_for_this_vehicle": [
+            "Chassis_Components"
+          ],
+          "generic_asset_count": 21,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "braking",
+          "title": "Braking system",
+          "categories_listed_for_this_vehicle": [
+            "Braking_Components"
+          ],
+          "generic_asset_count": 38,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "cooling",
+          "title": "Cooling",
+          "categories_listed_for_this_vehicle": [
+            "Cooling_System"
+          ],
+          "generic_asset_count": 24,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "electrical",
+          "title": "Electrical system",
+          "categories_listed_for_this_vehicle": [
+            "Electrical_Components",
+            "Sensors_And_Electronics"
+          ],
+          "generic_asset_count": 33,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "body",
+          "title": "Body",
+          "categories_listed_for_this_vehicle": [
+            "Exterior_Components",
+            "Interior_Components",
+            "Wheels_And_Tires"
+          ],
+          "generic_asset_count": 294,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "hvac",
+          "title": "HVAC",
+          "categories_listed_for_this_vehicle": [
+            "HVAC_System"
+          ],
+          "generic_asset_count": 8,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        }
+      ],
+      "systems_with_generic_assets": 10,
+      "systems_without_any_asset": [],
+      "brand_verified_asset_count": 0,
+      "compatibility_state": "C",
+      "note": "Coverage only: these are the generic (state C) assets the vehicle record lists by component category. No fitment, OEM part number or mechanical assembly is claimed."
+    },
+    {
+      "vehicle_id": "Samand",
+      "manufacturer_id": "iran_khodro",
+      "model": "Samand",
+      "model_year": null,
+      "systems": [
+        {
+          "system": "engine",
+          "title": "Engine",
+          "categories_listed_for_this_vehicle": [
+            "Engine_Components"
+          ],
+          "generic_asset_count": 139,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "transmission",
+          "title": "Transmission",
+          "categories_listed_for_this_vehicle": [
+            "Transmission_Components"
+          ],
+          "generic_asset_count": 49,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "suspension",
+          "title": "Suspension",
+          "categories_listed_for_this_vehicle": [
+            "Suspension_Components"
+          ],
+          "generic_asset_count": 44,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "steering",
+          "title": "Steering",
+          "categories_listed_for_this_vehicle": [
+            "Steering_Components"
+          ],
+          "generic_asset_count": 18,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "chassis",
+          "title": "Chassis",
+          "categories_listed_for_this_vehicle": [
+            "Chassis_Components"
+          ],
+          "generic_asset_count": 21,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "braking",
+          "title": "Braking system",
+          "categories_listed_for_this_vehicle": [
+            "Braking_Components"
+          ],
+          "generic_asset_count": 38,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "cooling",
+          "title": "Cooling",
+          "categories_listed_for_this_vehicle": [
+            "Cooling_System"
+          ],
+          "generic_asset_count": 24,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "electrical",
+          "title": "Electrical system",
+          "categories_listed_for_this_vehicle": [
+            "Electrical_Components",
+            "Sensors_And_Electronics"
+          ],
+          "generic_asset_count": 33,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "body",
+          "title": "Body",
+          "categories_listed_for_this_vehicle": [
+            "Exterior_Components",
+            "Interior_Components",
+            "Wheels_And_Tires"
+          ],
+          "generic_asset_count": 294,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "hvac",
+          "title": "HVAC",
+          "categories_listed_for_this_vehicle": [
+            "HVAC_System"
+          ],
+          "generic_asset_count": 8,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        }
+      ],
+      "systems_with_generic_assets": 10,
+      "systems_without_any_asset": [],
+      "brand_verified_asset_count": 0,
+      "compatibility_state": "C",
+      "note": "Coverage only: these are the generic (state C) assets the vehicle record lists by component category. No fitment, OEM part number or mechanical assembly is claimed."
+    },
+    {
+      "vehicle_id": "Shahin",
+      "manufacturer_id": "saipa",
+      "model": "Shahin",
+      "model_year": null,
+      "systems": [
+        {
+          "system": "engine",
+          "title": "Engine",
+          "categories_listed_for_this_vehicle": [
+            "Engine_Components"
+          ],
+          "generic_asset_count": 139,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "transmission",
+          "title": "Transmission",
+          "categories_listed_for_this_vehicle": [
+            "Transmission_Components"
+          ],
+          "generic_asset_count": 49,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "suspension",
+          "title": "Suspension",
+          "categories_listed_for_this_vehicle": [
+            "Suspension_Components"
+          ],
+          "generic_asset_count": 44,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "steering",
+          "title": "Steering",
+          "categories_listed_for_this_vehicle": [
+            "Steering_Components"
+          ],
+          "generic_asset_count": 18,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "chassis",
+          "title": "Chassis",
+          "categories_listed_for_this_vehicle": [
+            "Chassis_Components"
+          ],
+          "generic_asset_count": 21,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "braking",
+          "title": "Braking system",
+          "categories_listed_for_this_vehicle": [
+            "Braking_Components"
+          ],
+          "generic_asset_count": 38,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "cooling",
+          "title": "Cooling",
+          "categories_listed_for_this_vehicle": [
+            "Cooling_System"
+          ],
+          "generic_asset_count": 24,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "electrical",
+          "title": "Electrical system",
+          "categories_listed_for_this_vehicle": [
+            "Electrical_Components",
+            "Sensors_And_Electronics"
+          ],
+          "generic_asset_count": 33,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "body",
+          "title": "Body",
+          "categories_listed_for_this_vehicle": [
+            "Exterior_Components",
+            "Interior_Components",
+            "Wheels_And_Tires"
+          ],
+          "generic_asset_count": 294,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "hvac",
+          "title": "HVAC",
+          "categories_listed_for_this_vehicle": [
+            "HVAC_System"
+          ],
+          "generic_asset_count": 8,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        }
+      ],
+      "systems_with_generic_assets": 10,
+      "systems_without_any_asset": [],
+      "brand_verified_asset_count": 0,
+      "compatibility_state": "C",
+      "note": "Coverage only: these are the generic (state C) assets the vehicle record lists by component category. No fitment, OEM part number or mechanical assembly is claimed."
+    },
+    {
+      "vehicle_id": "Tesla_Model_Y_2024",
+      "manufacturer_id": "tesla",
+      "model": "Model Y",
+      "model_year": 2024,
+      "systems": [
+        {
+          "system": "engine",
+          "title": "Engine",
+          "categories_listed_for_this_vehicle": [
+            "Engine_Components"
+          ],
+          "generic_asset_count": 139,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "transmission",
+          "title": "Transmission",
+          "categories_listed_for_this_vehicle": [
+            "Transmission_Components"
+          ],
+          "generic_asset_count": 49,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "suspension",
+          "title": "Suspension",
+          "categories_listed_for_this_vehicle": [
+            "Suspension_Components"
+          ],
+          "generic_asset_count": 44,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "steering",
+          "title": "Steering",
+          "categories_listed_for_this_vehicle": [
+            "Steering_Components"
+          ],
+          "generic_asset_count": 18,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "chassis",
+          "title": "Chassis",
+          "categories_listed_for_this_vehicle": [
+            "Chassis_Components"
+          ],
+          "generic_asset_count": 21,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "braking",
+          "title": "Braking system",
+          "categories_listed_for_this_vehicle": [
+            "Braking_Components"
+          ],
+          "generic_asset_count": 38,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "cooling",
+          "title": "Cooling",
+          "categories_listed_for_this_vehicle": [
+            "Cooling_System"
+          ],
+          "generic_asset_count": 24,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "electrical",
+          "title": "Electrical system",
+          "categories_listed_for_this_vehicle": [
+            "Electrical_Components",
+            "Sensors_And_Electronics"
+          ],
+          "generic_asset_count": 33,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "body",
+          "title": "Body",
+          "categories_listed_for_this_vehicle": [
+            "Exterior_Components",
+            "Interior_Components",
+            "Wheels_And_Tires"
+          ],
+          "generic_asset_count": 294,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "hvac",
+          "title": "HVAC",
+          "categories_listed_for_this_vehicle": [
+            "HVAC_System"
+          ],
+          "generic_asset_count": 8,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        }
+      ],
+      "systems_with_generic_assets": 10,
+      "systems_without_any_asset": [],
+      "brand_verified_asset_count": 0,
+      "compatibility_state": "C",
+      "note": "Coverage only: these are the generic (state C) assets the vehicle record lists by component category. No fitment, OEM part number or mechanical assembly is claimed."
+    },
+    {
+      "vehicle_id": "Toyota_Camry_2024",
+      "manufacturer_id": "toyota",
+      "model": "Camry",
+      "model_year": 2024,
+      "systems": [
+        {
+          "system": "engine",
+          "title": "Engine",
+          "categories_listed_for_this_vehicle": [
+            "Engine_Components"
+          ],
+          "generic_asset_count": 139,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "transmission",
+          "title": "Transmission",
+          "categories_listed_for_this_vehicle": [
+            "Transmission_Components"
+          ],
+          "generic_asset_count": 49,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "suspension",
+          "title": "Suspension",
+          "categories_listed_for_this_vehicle": [
+            "Suspension_Components"
+          ],
+          "generic_asset_count": 44,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "steering",
+          "title": "Steering",
+          "categories_listed_for_this_vehicle": [
+            "Steering_Components"
+          ],
+          "generic_asset_count": 18,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "chassis",
+          "title": "Chassis",
+          "categories_listed_for_this_vehicle": [
+            "Chassis_Components"
+          ],
+          "generic_asset_count": 21,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "braking",
+          "title": "Braking system",
+          "categories_listed_for_this_vehicle": [
+            "Braking_Components"
+          ],
+          "generic_asset_count": 38,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "cooling",
+          "title": "Cooling",
+          "categories_listed_for_this_vehicle": [
+            "Cooling_System"
+          ],
+          "generic_asset_count": 24,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "electrical",
+          "title": "Electrical system",
+          "categories_listed_for_this_vehicle": [
+            "Electrical_Components",
+            "Sensors_And_Electronics"
+          ],
+          "generic_asset_count": 33,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "body",
+          "title": "Body",
+          "categories_listed_for_this_vehicle": [
+            "Exterior_Components",
+            "Interior_Components",
+            "Wheels_And_Tires"
+          ],
+          "generic_asset_count": 294,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        },
+        {
+          "system": "hvac",
+          "title": "HVAC",
+          "categories_listed_for_this_vehicle": [
+            "HVAC_System"
+          ],
+          "generic_asset_count": 8,
+          "state": "generic_assets_by_category",
+          "fitment_claimed": false,
+          "mechanical_assembly_claimed": false
+        }
+      ],
+      "systems_with_generic_assets": 10,
+      "systems_without_any_asset": [],
+      "brand_verified_asset_count": 0,
+      "compatibility_state": "C",
+      "note": "Coverage only: these are the generic (state C) assets the vehicle record lists by component category. No fitment, OEM part number or mechanical assembly is claimed."
+    }
+  ]
+}

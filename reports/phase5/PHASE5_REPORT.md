@@ -19,7 +19,7 @@ and the parity checks that go with them.
 | Compatibility state A / B / C (assets) | 0 / 0 / 726 |
 | OEM cross-reference entries accepted | 0 |
 | OEM cross-reference entries rejected | 0 |
-| Exploded assemblies | 1 |
+| Exploded assemblies | 90 |
 | Mechanically verified assemblies | 0 |
 | Iranian-market vehicle records | 21 |
 

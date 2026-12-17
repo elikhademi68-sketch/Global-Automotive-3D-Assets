@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Validation/audit_data_quality.py",
+  "note": "Every finding is a defect in the stored record, reported with its asset id and its evidence. This audit never edits an asset, a licence, an attribution or an asset id, and a finding does not fail a build: it is fixed in the source metadata or with a plan change.",
+  "checked": {
+    "assets": 1435,
+    "metadata": 1435,
+    "files_hashed": 823,
+    "hashes_matched": 823
+  },
+  "counts": {
+    "assets": 1435,
+    "assets_with_a_finding": 0,
+    "findings": 0
+  },
+  "findings": []
+}

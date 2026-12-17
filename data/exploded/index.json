@@ -2,13 +2,814 @@
   "schema_version": "1.0",
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
   "note": "Exploded assembly data per asset. Radially offset positions are a visualisation computed from node world transforms, not a claim of mechanical assembly.",
-  "count": 1,
+  "count": 90,
   "assets": [
     {
       "asset_id": "G3D-KHRONOS-CARCONCEPT-001",
       "assembly_id": "G3D-KHRONOS-CARCONCEPT-001-EXPLODED",
       "metadata_path": "06_METADATA/Exploded_Views/CarConcept_exploded_assembly.json",
       "node_count": 101,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-ATOLEIRO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-ATOLEIRO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Convertible_Atoleiro_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-CANJICA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-CANJICA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Convertible_Canjica_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-FORNALHA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-FORNALHA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Convertible_Fornalha_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-PIRILAMPO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-PIRILAMPO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Convertible_Pirilampo_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-PROCELA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-PROCELA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Convertible_Procela_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-RAJADA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-RAJADA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Convertible_Rajada_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-BASALTO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-BASALTO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Coupe_Basalto_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-BRASA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-BRASA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Coupe_Brasa_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-BRASEIRO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-BRASEIRO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Coupe_Braseiro_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-CHISPA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-CHISPA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Coupe_Chispa_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-FOGAREIRO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-FOGAREIRO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Coupe_Fogareiro_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-LAMPIAO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-LAMPIAO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Coupe_Lampiao_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-REDEMOINHO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-REDEMOINHO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Coupe_Redemoinho_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-SERROTE",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-SERROTE-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Coupe_Serrote_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-TEMPORAL",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-TEMPORAL-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Coupe_Temporal_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-AGATA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-AGATA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Agata_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-AMETISTA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-AMETISTA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Ametista_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-BAIXIO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-BAIXIO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Baixio_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CALDEIRA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CALDEIRA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Caldeira_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CENTELHA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CENTELHA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Centelha_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CHUCHU",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CHUCHU-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Chuchu_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CORISCO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CORISCO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Corisco_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-FAGULHA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-FAGULHA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Fagulha_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-FAISCA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-FAISCA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Faisca_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-GURI",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-GURI-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Guri_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-LABAREDA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-LABAREDA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Labareda_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-LUFADA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-LUFADA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Lufada_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-MIUDO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-MIUDO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Miudo_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-QUARTZO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-QUARTZO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Quartzo_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-REBOJO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-REBOJO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Rebojo_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-ROJAO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-ROJAO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Rojao_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TERRAL",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TERRAL-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Terral_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TURMALINA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TURMALINA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Turmalina_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TURQUESA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TURQUESA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Turquesa_Kayquer_exploded_assembly.json",
+      "node_count": 11,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-VENDAVAL",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-VENDAVAL-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Vendaval_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-VENTANIA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-VENTANIA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Ventania_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-XODO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-XODO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Hatchback_Xodo_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-AGUACEIRO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-AGUACEIRO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Minivan_Aguaceiro_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-MALAQUITA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-MALAQUITA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Minivan_Malaquita_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-PACOCA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-PACOCA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Minivan_Pacoca_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-RABANADA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-RABANADA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Minivan_Rabanada_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-TOCHA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-TOCHA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Minivan_Tocha_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-VEREDA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-VEREDA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Minivan_Vereda_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-CUSCUZ",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-CUSCUZ-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Pickup_Cuscuz_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-GRANIZO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-GRANIZO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Pickup_Granizo_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-GROTA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-GROTA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Pickup_Grota_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-ISQUEIRO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-ISQUEIRO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Pickup_Isqueiro_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-JARARACA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-JARARACA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Pickup_Jararaca_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-OBSIDIANA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-OBSIDIANA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Pickup_Obsidiana_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-TABULEIRO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-TABULEIRO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Pickup_Tabuleiro_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-TICAO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-TICAO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Pickup_Ticao_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-CANDEIA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-CANDEIA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Sedan_Candeia_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-GRANITO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-GRANITO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Sedan_Granito_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-MINUANO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-MINUANO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Sedan_Minuano_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-PAVIO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-PAVIO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Sedan_Pavio_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-QUINDIM",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-QUINDIM-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Sedan_Quindim_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-RELAMPAGO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-RELAMPAGO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Sedan_Relampago_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-TROVAO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-TROVAO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Sedan_Trovao_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-ARACATI",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-SUV-ARACATI-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Suv_Aracati_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-BOQUEIRAO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-SUV-BOQUEIRAO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Suv_Boqueirao_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-BORRASCA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-SUV-BORRASCA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Suv_Borrasca_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-CAATINGA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-SUV-CAATINGA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Suv_Caatinga_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-CITRINO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-SUV-CITRINO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Suv_Citrino_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-PAMONHA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-SUV-PAMONHA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Suv_Pamonha_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-RESCALDO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-SUV-RESCALDO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Suv_Rescaldo_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-BORRALHO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-VAN-BORRALHO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Van_Borralho_Kayquer_exploded_assembly.json",
+      "node_count": 23,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-CAFUNE",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-VAN-CAFUNE-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Van_Cafune_Kayquer_exploded_assembly.json",
+      "node_count": 23,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-CHUVARADA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-VAN-CHUVARADA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Van_Chuvarada_Kayquer_exploded_assembly.json",
+      "node_count": 23,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-LAJEDO",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-VAN-LAJEDO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Van_Lajedo_Kayquer_exploded_assembly.json",
+      "node_count": 23,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-LESTADA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-VAN-LESTADA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Van_Lestada_Kayquer_exploded_assembly.json",
+      "node_count": 23,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-CHAPADA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-CHAPADA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Wagon_Chapada_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-ESTOPIM",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-ESTOPIM-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Wagon_Estopim_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-FORJA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-FORJA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Wagon_Forja_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-JASPE",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-JASPE-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Wagon_Jaspe_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-PIPOCA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-PIPOCA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Wagon_Pipoca_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-TORMENTA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-TORMENTA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Wagon_Tormenta_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-TROVOADA",
+      "assembly_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-TROVOADA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Rally_Wagon_Trovoada_Kayquer_exploded_assembly.json",
+      "node_count": 21,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-COUPE-DENGO",
+      "assembly_id": "G3D-KAYQUER-RALLY-STREET-COUPE-DENGO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Street_Coupe_Dengo_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-BOMBOM",
+      "assembly_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-BOMBOM-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Street_Hatchback_Bombom_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-BRIGADEIRO",
+      "assembly_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-BRIGADEIRO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Street_Hatchback_Brigadeiro_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-COCADA",
+      "assembly_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-COCADA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Street_Hatchback_Cocada_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-FOSFORO",
+      "assembly_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-FOSFORO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Street_Hatchback_Fosforo_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-JUJUBA",
+      "assembly_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-JUJUBA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Street_Hatchback_Jujuba_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-LAMPEJO",
+      "assembly_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-LAMPEJO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Street_Hatchback_Lampejo_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-PIRULITO",
+      "assembly_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-PIRULITO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Street_Hatchback_Pirulito_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-POLVORA",
+      "assembly_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-POLVORA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Street_Hatchback_Polvora_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-RASTILHO",
+      "assembly_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-RASTILHO-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Street_Hatchback_Rastilho_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-MINIVAN-PUDIM",
+      "assembly_id": "G3D-KAYQUER-RALLY-STREET-MINIVAN-PUDIM-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Street_Minivan_Pudim_Kayquer_exploded_assembly.json",
+      "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-WAGON-RAPADURA",
+      "assembly_id": "G3D-KAYQUER-RALLY-STREET-WAGON-RAPADURA-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Street_Wagon_Rapadura_Kayquer_exploded_assembly.json",
+      "node_count": 17,
       "offset_factor": 0.25,
       "positions_basis": "computed_radial_from_assembly_centre",
       "mechanical_relationship_claimed": false
