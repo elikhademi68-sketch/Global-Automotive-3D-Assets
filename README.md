@@ -207,6 +207,12 @@ The Khronos concept car has named, pivoted parts (part picking, doors and hatch
 rotate); the other assets are single/few-mesh models and need a part-separation
 pass before exploded views.
 
+**Loader note.** The NVIDIA SimReady assets (class B) declare required extensions
+`EXT_meshopt_compression`, `KHR_mesh_quantization` and `EXT_texture_webp`: a
+viewer needs a meshopt decoder (for example `MeshoptDecoder` in Three.js), and
+their accessor bounds are quantization-space integers, not metres. Details:
+[`08_DOCUMENTATION/FILE_FORMATS.md`](08_DOCUMENTATION/FILE_FORMATS.md).
+
 ## Large files and Git LFS
 
 Files must stay under GitHub's 50 MiB soft limit (the hard limit is 100 MiB); no

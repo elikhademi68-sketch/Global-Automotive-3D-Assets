@@ -36,3 +36,20 @@ see `requirements.txt`). It:
 CAD-aware conversion (true B-Rep tessellation with units and assembly structure)
 needs OpenCascade/FreeCAD (`pythonocc-core` or FreeCAD's `ImportGui`) or Blender
 with the STEP importer; both run in the Blender/CAD scripts, not in plain CI.
+
+## Loader support notes for the stored GLB files
+
+Most stored assets are plain glTF 2.0. The NVIDIA SimReady assets (accuracy
+class B) are different: they are quantized and compressed, and declare required
+extensions in `extensionsRequired`:
+
+| Extension | Effect on loading |
+| --- | --- |
+| `EXT_meshopt_compression` | Needed to decompress geometry. Three.js needs `MeshoptDecoder` from `three/addons/libs/meshopt_decoder.module.js`; Godot 4.3+ and glTF-Transform support it; loaders without a meshopt decoder fail on these files. |
+| `KHR_mesh_quantization` | Positions are stored as integers. The accessor `min`/`max` values (recorded as `bbox_min/max_model_units` in `metadata.json`) are **quantization-space**, not metres; dequantize (or evaluate the mesh) before measuring. |
+| `EXT_texture_webp` | Textures are WebP. |
+| `KHR_physics_rigid_bodies` | Optional collision data; loaders that ignore it still render the visual mesh. |
+
+The other four sources (Khronos, Mint, kayquer, vinish) use core glTF 2.0 plus
+optional KHR material extensions only, so they load in Three.js, Babylon.js,
+model-viewer, Unity glTFast, Unreal, Godot and Blender without extra decoders.

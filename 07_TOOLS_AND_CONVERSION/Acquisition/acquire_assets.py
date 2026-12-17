@@ -522,6 +522,43 @@ def scan_existing() -> dict:
     return state
 
 
+def units_note_for(source: dict, extensions_used: list[str]) -> str:
+    note = source.get("units_note") or "Units are not declared in glTF; check the source notes."
+    if "KHR_mesh_quantization" in extensions_used:
+        note += (
+            " Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are "
+            "quantization-space, not metres; dequantize before measuring."
+        )
+    return note
+
+
+def compatibility_note(extensions_used: list[str], extensions_required: list[str]) -> str:
+    """Describe loader requirements truthfully from the GLB's extension lists."""
+    parts = []
+    if "EXT_meshopt_compression" in extensions_required or "EXT_meshopt_compression" in extensions_used:
+        parts.append(
+            "Needs an EXT_meshopt_compression decoder (MeshoptDecoder in Three.js GLTFLoader, "
+            "meshoptimizer in Godot 4.3+, glTF-Transform); browsers/loaders without it cannot load the file."
+        )
+    if "KHR_mesh_quantization" in extensions_required or "KHR_mesh_quantization" in extensions_used:
+        parts.append(
+            "Needs KHR_mesh_quantization support; positions are stored as integers, so accessor bounds are "
+            "quantization-space values, not metres."
+        )
+    if "EXT_texture_webp" in extensions_required or "EXT_texture_webp" in extensions_used:
+        parts.append("Textures are WebP (EXT_texture_webp).")
+    if "KHR_physics_rigid_bodies" in extensions_used and "KHR_physics_rigid_bodies" not in extensions_required:
+        parts.append(
+            "Carries KHR_physics_rigid_bodies collision data; loaders that ignore it still render the visual mesh."
+        )
+    if not parts:
+        parts.append(
+            "Core glTF 2.0 plus the listed material extensions; loads in Three.js, Babylon.js, model-viewer, "
+            "Unity (glTFast), Unreal, Godot and Blender."
+        )
+    return " ".join(parts)
+
+
 # --------------------------------------------------------------------------- metadata
 def build_metadata(source: dict, candidate: dict, record: dict, asset_id: str, local_path: str,
                    preview_path: str | None, original_local_path: str | None, attribution_text: str) -> dict:
@@ -532,7 +569,7 @@ def build_metadata(source: dict, candidate: dict, record: dict, asset_id: str, l
         "bbox_min_model_units": report.bounds_min,
         "bbox_max_model_units": report.bounds_max,
         "documented_dimensions_m": candidate.get("documented_dimensions_m"),
-        "note": source.get("units_note") or "Units are not declared in glTF; check the source notes.",
+        "note": units_note_for(source, report.extensions_used),
     }
     notes = list(source.get("extra_notes") or [])
     if candidate["category_key"] == "sensors":
@@ -592,7 +629,7 @@ def build_metadata(source: dict, candidate: dict, record: dict, asset_id: str, l
             "container": "GLB",
             "extensions_used": report.extensions_used,
             "extensions_required": report.extensions_required,
-            "notes": "Standard GLB for Three.js, Babylon.js, model-viewer, Unity (glTFast), Unreal, Godot and Blender.",
+            "notes": compatibility_note(report.extensions_used, report.extensions_required),
         },
         "download_status": "downloaded",
         "validation_status": "invalid" if not report.valid else ("valid_with_warnings" if report.warnings else "valid"),
@@ -642,6 +679,24 @@ def backfill_existing_metadata() -> int:
         if not isinstance(meta, dict) or "asset_id" not in meta:
             continue
         changed = False
+        glb = meta.get("glb_report") or {}
+        used = glb.get("extensions_used") or []
+        required = glb.get("extensions_required") or []
+        if glb:
+            expected_compat = compatibility_note(used, required)
+            compatibility = meta.setdefault("compatibility", {})
+            if compatibility.get("notes") != expected_compat:
+                compatibility["notes"] = expected_compat
+                changed = True
+            if "KHR_mesh_quantization" in used:
+                units = meta.setdefault("units_and_dimensions", {})
+                current = units.get("note") or ""
+                if "quantization-space" not in current:
+                    units["note"] = current + (
+                        " Positions are KHR_mesh_quantization integer values: bbox_min/max_model_units are "
+                        "quantization-space, not metres; dequantize before measuring."
+                    )
+                    changed = True
         if meta.get("asset_type") == "component":
             if "duplicate_detection_hash" not in meta and isinstance(meta.get("sha256"), str):
                 meta["duplicate_detection_hash"] = meta["sha256"]
