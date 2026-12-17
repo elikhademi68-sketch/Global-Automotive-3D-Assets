@@ -51,6 +51,9 @@ jobs:
             --asset-id G3D-KHRONOS-CARCONCEPT-001 \
             --out 06_METADATA/Exploded_Views/CarConcept_exploded_assembly.json
 
+      - name: Build an exploded-view assembly record for every other complete vehicle in the tree
+        run: python 07_TOOLS_AND_CONVERSION/GLB_Optimization/build_all_exploded.py
+
       - name: Scan the SimReady directory for the missing component groups
         continue-on-error: true
         run: python 07_TOOLS_AND_CONVERSION/Intelligence/missing_parts_scan.py

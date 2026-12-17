@@ -284,8 +284,16 @@ def main() -> int:
                 errors.append(f"iran vehicles: {record.get('vehicle_id')} stored_vehicle_record is not a vehicle record file: {stored}")
     assemblies = load(DATA / "exploded" / "assemblies.json") or {}
     systems = assemblies.get("systems") or []
-    if len(systems) != 7:
-        errors.append(f"assemblies: expected 7 systems, found {len(systems)}")
+    # Every vehicle system the brief names must have a coverage entry, and no
+    # system may be listed twice.
+    required_systems = {"engine", "transmission", "suspension", "steering", "chassis",
+                        "braking", "cooling", "electrical", "body", "hvac"}
+    system_ids = {str(s.get("system")) for s in systems}
+    missing_systems = sorted(required_systems - system_ids)
+    if missing_systems:
+        errors.append(f"assemblies: missing systems {missing_systems}")
+    if len(systems) != len(system_ids):
+        errors.append("assemblies: a system is listed more than once")
     for system in systems:
         if system.get("mechanically_verified_assemblies") and system.get("state") != "mechanically_verified":
             errors.append(f"assemblies: {system.get('system')} has verified assemblies but state {system.get('state')}")

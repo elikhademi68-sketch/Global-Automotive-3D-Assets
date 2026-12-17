@@ -34,8 +34,14 @@
   .panel[hidden] { display: none; }
   #list { display: grid; gap: 3px; }
   .item { display: block; width: 100%; text-align: left; padding: 6px 7px; border-radius: 5px; border: 1px solid #1d2833; background: #0d131a; color: #e6ecf3; cursor: pointer; }
+  #list .item { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px; align-items: center; padding: 5px 7px; }
+  #list .item .item-text { min-width: 0; }
   .item[aria-current="true"] { border-color: #3b82f6; background: #12243a; }
   .item small { display: block; color: #8da2b8; }
+  .thumb { width: 44px; height: 44px; object-fit: contain; border-radius: 4px; background: #0a0f15; border: 1px solid #1a232e; display: block; }
+  #showMore { width: 100%; margin-top: 6px; }
+  #hudPreview { display: none; width: 64px; height: 64px; object-fit: contain; border-radius: 5px; border: 1px solid #1a232e; background: #0a0f15; margin-bottom: 6px; }
+  #hudPreview.shown { display: block; }
   .muted { color: #8da2b8; font-size: 11px; }
   .badge { display: inline-block; padding: 0 5px; border-radius: 4px; border: 1px solid #2a3745; font-size: 10px; color: #9fb4c9; }
   .badge.warn { border-color: #6b4a12; color: #e0b25c; }
@@ -125,7 +131,7 @@
     </section>
 
     <section class="panel" id="assembliesPanel" hidden>
-      <div class="muted">Reusable assembly coverage for the seven systems. A mechanically verified assembly is listed
+      <div class="muted">Reusable assembly coverage for every vehicle system (engine, transmission, suspension, steering, chassis, braking, cooling, electrical, body, HVAC). A mechanically verified assembly is listed
         only where component relationships have evidence; the radial exploded view is a visualisation.</div>
       <div id="systemList"></div>
     </section>
@@ -134,6 +140,7 @@
   <main>
     <canvas id="c"></canvas>
     <div id="hud">
+      <img id="hudPreview" alt="">
       <div id="title">Select an asset</div>
       <div id="controls">
         <label>X-Ray opacity <input id="xray" type="range" min="0.05" max="1" step="0.05" value="1"></label>
@@ -168,6 +175,14 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const REPO = 'elikhademi68-sketch/Global-Automotive-3D-Assets';
 const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main/`;
+
+// A stored preview image is a path in the git tree; only the GLB binaries live
+// outside it, so every preview is served from the repository itself.
+function previewUrl(entry) {
+  const path = String(entry.preview_path || '');
+  if (!path) return null;
+  return RAW_BASE + path.split('/').map(encodeURIComponent).join('/');
+}
 const state = window.__viewerState = {
   status: 'booting', meshoptReady: false, loaded: null, error: null,
   sizeMeters: null, meshes: null, materials: null, textures: null, picked: null,
@@ -178,7 +193,7 @@ const state = window.__viewerState = {
   vehiclePanel: { vehicle: null, categories: null, oemVerified: 0 },
   compare: { a: null, b: null, loaded: false, rows: null },
   tree: { nodes: 0, active: null },
-  url: null, sharedLink: null,
+  url: null, sharedLink: null, listLimit: 250,
   dataFiles: { vehicles: false, manufacturers: false, compatibility: false, exploded: false, hierarchy: false, iranian: false }
 };
 
@@ -203,6 +218,10 @@ fill.position.set(-4, 2, -3);
 scene.add(fill);
 await MeshoptDecoder.ready;
 state.meshoptReady = true;
+// The SimReady GLBs declare EXT_meshopt_compression, EXT_texture_webp and
+// KHR_mesh_quantization. MeshoptDecoder decodes the meshopt buffers, and three
+// reads the WebP textures and the quantized accessors. An asset that needs the
+// decoder cannot load until it is ready, which is why this is awaited above.
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
 const $ = (id) => document.getElementById(id);
@@ -509,7 +528,9 @@ async function renderList() {
     if (filters.accuracy && a.accuracy_class !== filters.accuracy) return false;
     if (filters.licence && a.license_type !== filters.licence) return false;
     const rec = recordFor(a);
-    const st = (rec && rec.compatibility_state) || 'C';
+    // A compatibility state is a component-record fact. A complete vehicle has
+    // no component record, so it has no state and is not matched by the filter.
+    const st = rec ? rec.compatibility_state : null;
     if (filters.compat && st !== filters.compat) return false;
     if (allowed && !allowed.has(a.asset_id)) return false;
     if (!q) return true;
@@ -546,16 +567,34 @@ async function renderList() {
     note.textContent = 'No component, vehicle or OEM part number matched. The search covers asset ids, component names, vehicle models, categories, OEM part numbers, alternative part numbers and superseded part numbers.';
     listEl.appendChild(note);
   }
-  for (const entry of filtered.slice(0, 250)) {
+  // The list shows 250 at a time with a "Show more" button, so every stored
+  // asset is reachable without rendering 1,435 buttons and thumbnails at once.
+  const limit = state.listLimit || 250;
+  for (const entry of filtered.slice(0, limit)) {
     const button = document.createElement('button');
     button.className = 'item';
     button.type = 'button';
     const rec = recordFor(entry);
-    const st = (rec && rec.compatibility_state) || 'C';
+    const st = rec && rec.compatibility_state ? ` · state ${rec.compatibility_state}` : '';
     const part = rec && rec.oem_part_number ? ` · OEM ${rec.oem_part_number}` : '';
-    button.innerHTML = `${(entry.component_name || entry.vehicle_model || entry.asset_id).replace(/</g, '&lt;')}<small>${entry.component_category || ''} · ${entry.accuracy_class || ''} · ${entry.license_type || ''} · state ${st}${part}${entry.storage === 'github_release' ? ' · release' : ''}</small>`;
+    const thumb = entry.preview_path
+      ? `<img class="thumb" loading="lazy" alt="" src="${previewUrl(entry)}">`
+      : '<span class="thumb"></span>';
+    button.innerHTML = `${thumb}<span class="item-text">${(entry.component_name || entry.vehicle_model || entry.asset_id).replace(/</g, '&lt;')}<small>${entry.component_category || ''} · ${entry.accuracy_class || ''} · ${entry.license_type || ''}${st}${part}${entry.storage === 'github_release' ? ' · release' : ''}</small></span>`;
     button.addEventListener('click', () => { loadAsset(entry); });
     listEl.appendChild(button);
+  }
+  if (filtered.length > limit) {
+    const more = document.createElement('button');
+    more.className = 'btn';
+    more.type = 'button';
+    more.id = 'showMore';
+    more.textContent = `Show more (${filtered.length - limit} of ${filtered.length} remaining)`;
+    more.addEventListener('click', () => {
+      state.listLimit = limit + 250;
+      renderList();
+    });
+    listEl.appendChild(more);
   }
   if (!filtered.length && !(filters.compat && !filtered.length) && !(q && /^[a-z0-9-]{4,}$/.test(q))) {
     const empty = document.createElement('div');
@@ -827,13 +866,25 @@ async function loadAsset(entry) {
     state.meshes = meshes;
     state.materials = mats.size;
     state.textures = textures.size;
-    state.compatState = record ? record.compatibility_state : 'C';
+    state.compatState = record ? record.compatibility_state : null;
     state.status = 'ready';
+    const preview = previewUrl(entry);
+    const previewEl = $('hudPreview');
+    if (preview) {
+      previewEl.src = preview;
+      previewEl.classList.add('shown');
+    } else {
+      previewEl.removeAttribute('src');
+      previewEl.classList.remove('shown');
+    }
+    state.previewShown = !!preview;
     state.infoText = [
       `id: ${entry.asset_id} · category: ${entry.component_category} · accuracy: ${entry.accuracy_class} · licence: ${entry.license_type}`,
       `size (world, m): ${sizeMeters.x} × ${sizeMeters.y} × ${sizeMeters.z}`,
       `meshes: ${meshes} · materials: ${mats.size} · textures: ${textures.size}`,
-      `compatibility state: ${state.compatState} — ${state.compatState === 'C' ? 'generic / unknown, no OEM fitment data' : (record.compatibility_evidence || 'evidence in the component record')}`,
+      state.compatState
+        ? `compatibility state: ${state.compatState} — ${state.compatState === 'C' ? 'generic / unknown, no OEM fitment data' : (record.compatibility_evidence || 'evidence in the component record')}`
+        : 'compatibility state: not applicable (a complete vehicle has no component record)',
       `source: ${entry.source_url || ''}`
     ].join('\n');
     $('info').textContent = state.infoText;
@@ -1135,6 +1186,8 @@ for (const button of $('modeTabs').querySelectorAll('button')) {
 
 function renderAll() {
   readFiltersFromDom();
+  // A filter change re-renders the list from the first page.
+  state.listLimit = 250;
   fillVehicleSelect(filters.vehicle || '');
   state.vehicle = filters.vehicle || null;
   state.manufacturer = filters.brand || null;
@@ -1253,7 +1306,8 @@ try {
   const stateCounts = { A: 0, B: 0, C: 0 };
   for (const a of assets) {
     const rec = recordFor(a);
-    const st = (rec && rec.compatibility_state) || 'C';
+    if (!rec) continue;
+    const st = rec.compatibility_state || 'C';
     stateCounts[st] = (stateCounts[st] || 0) + 1;
   }
   state.compatCounts = stateCounts;

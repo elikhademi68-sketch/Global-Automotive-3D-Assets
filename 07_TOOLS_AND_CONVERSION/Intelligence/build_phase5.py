@@ -30,14 +30,22 @@ ROOT = HERE.parents[1]
 DATA = ROOT / "data"
 REPORTS = ROOT / "reports" / "phase5"
 IRAN_INPUT = HERE / "iranian_catalog.json"
+# The vehicle systems the assembly coverage is organised into. Every category the
+# repository holds is in exactly one system; a system lists the generic (state C)
+# component assets of its categories. It is not a claim that the parts assemble:
+# no source documents a parent/child mechanical relationship, so no system has a
+# mechanically verified assembly.
 SYSTEMS = [
     ("engine", "Engine", ["Engine_Components"]),
     ("transmission", "Transmission", ["Transmission_Components"]),
     ("suspension", "Suspension", ["Suspension_Components"]),
+    ("steering", "Steering", ["Steering_Components"]),
+    ("chassis", "Chassis", ["Chassis_Components"]),
     ("braking", "Braking system", ["Braking_Components"]),
-    ("steering", "Steering system", ["Steering_Components"]),
-    ("hvac", "HVAC", ["HVAC_System", "Cooling_System"]),
+    ("cooling", "Cooling", ["Cooling_System"]),
     ("electrical", "Electrical system", ["Electrical_Components", "Sensors_And_Electronics"]),
+    ("body", "Body", ["Exterior_Components", "Interior_Components", "Wheels_And_Tires"]),
+    ("hvac", "HVAC", ["HVAC_System"]),
 ]
 
 
@@ -303,7 +311,7 @@ def main() -> int:
     assemblies = {
         "schema_version": "1.0",
         "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_phase5.py",
-        "note": "Reusable assembly coverage for the seven systems. A mechanically verified assembly is listed only where component relationships have evidence; none exists, so every system lists zero verified assemblies and the visual exploded assembly stays labelled as a visualisation.",
+        "note": "Reusable assembly coverage for every vehicle system the repository tracks (engine, transmission, suspension, steering, chassis, braking, cooling, electrical, body and HVAC). A mechanically verified assembly is listed only where component relationships have evidence; none exists, so every system lists zero verified assemblies and the visual exploded assembly stays labelled as a visualisation.",
         "states": {
             "mechanically_verified": "Component parent/child relationships are documented by a source (URL and date).",
             "visual_only": "Radial offsets computed from node world transforms; not a mechanical claim.",
@@ -318,6 +326,63 @@ def main() -> int:
         },
     }
     write_json(DATA / "exploded" / "assemblies.json", assemblies)
+
+    # ---------------- per-vehicle system coverage
+    # What generic (state C) component assets each vehicle record can show, system
+    # by system. It is a coverage count, not a claim of fitment or of a complete
+    # or mechanically verified assembly.
+    system_categories = {system_id: categories for system_id, _title, categories in SYSTEMS}
+    vehicle_coverage = []
+    for vehicle in vehicles:
+        vid = vehicle["vehicle_id"]
+        compat = vehicle_categories.get(vid) or {}
+        cats = compat.get("categories") or {}
+        systems_for_vehicle = []
+        for system_id, title, _categories in SYSTEMS:
+            available = {}
+            for category in system_categories[system_id]:
+                if category in cats:
+                    available[category] = len(cats.get(category) or [])
+            systems_for_vehicle.append({
+                "system": system_id,
+                "title": title,
+                "categories_listed_for_this_vehicle": sorted(available),
+                "generic_asset_count": sum(available.values()),
+                "state": "generic_assets_by_category" if sum(available.values()) else "no_generic_asset",
+                "fitment_claimed": False,
+                "mechanical_assembly_claimed": False,
+            })
+        vehicle_coverage.append({
+            "vehicle_id": vid,
+            "manufacturer_id": vehicle.get("manufacturer_id"),
+            "model": vehicle.get("model"),
+            "model_year": vehicle.get("model_year"),
+            "systems": systems_for_vehicle,
+            "systems_with_generic_assets": sum(1 for s in systems_for_vehicle
+                                               if s["generic_asset_count"]),
+            "systems_without_any_asset": [s["system"] for s in systems_for_vehicle
+                                           if not s["generic_asset_count"]],
+            "brand_verified_asset_count": len(vehicle.get("brand_verified_asset_ids") or []),
+            "compatibility_state": "C",
+            "note": "Coverage only: these are the generic (state C) assets the vehicle record lists by "
+                    "component category. No fitment, OEM part number or mechanical assembly is claimed.",
+        })
+    write_json(DATA / "exploded" / "vehicle_coverage.json", {
+        "schema_version": "1.0",
+        "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_phase5.py",
+        "note": "Per-vehicle system coverage: how many generic (state C) component assets each vehicle "
+                "record can show in each system. A vehicle is not claimed to have sufficient coverage, "
+                "and no assembly is claimed to be complete or mechanically verified.",
+        "counts": {
+            "vehicles": len(vehicle_coverage),
+            "systems_per_vehicle": len(SYSTEMS),
+            "vehicles_with_any_generic_asset": sum(1 for v in vehicle_coverage
+                                                    if v["systems_with_generic_assets"]),
+            "vehicles_with_brand_verified_assets": sum(1 for v in vehicle_coverage
+                                                       if v["brand_verified_asset_count"]),
+        },
+        "vehicles": vehicle_coverage,
+    })
 
     # ---------------- reports
     write_reports(assets=assets, asset_ids=asset_ids, makers_tree=makers_tree, hierarchy=hierarchy,
@@ -482,7 +547,7 @@ def write_reports(*, assets, asset_ids, makers_tree, hierarchy, vehicles, iran_v
         "",
         "Every Iranian record carries `generation_state`, `engine_state`, `transmission_state` and",
         "`oem_reference_state` set to `missing_evidence` except where the existing Phase 4 vehicle record",
-        "holds a value, and `major_assemblies` lists all seven systems as",
+        "holds a value, and `major_assemblies` lists every system as",
         "`no_evidence_backed_assembly`. The BYD entry has no model name in the brief, so its `model` is",
         "the brief's wording rather than a model name.",
         "",

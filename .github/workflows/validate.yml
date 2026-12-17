@@ -25,6 +25,9 @@ jobs:
         continue-on-error: true
         run: python 07_TOOLS_AND_CONVERSION/Intelligence/missing_parts_scan.py
 
+      - name: Build an exploded-view assembly record for every complete vehicle in the git tree
+        run: python 07_TOOLS_AND_CONVERSION/GLB_Optimization/build_all_exploded.py
+
       - name: Build intelligence database and Phase 4 reports
         run: python 07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py
 
@@ -40,12 +43,18 @@ jobs:
       - name: Inspect every stored GLB
         run: python 07_TOOLS_AND_CONVERSION/GLB_Optimization/inspect_glb.py 03_GENERIC_AUTOMOTIVE_COMPONENTS 04_CAD_ASSETS 05_GLB_ASSETS --summary
 
+      - name: Audit automotive data quality
+        run: python 07_TOOLS_AND_CONVERSION/Validation/audit_data_quality.py
+
+      - name: Run the repository test suite
+        run: python -m unittest discover -s tests -v
+
       - name: Commit regenerated index, catalog and vehicle records
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ASSET_INDEX.json VEHICLE_CATALOG.csv LICENSE-ATTRIBUTION.txt 01_FOREIGN_VEHICLES 02_IRAN_MARKET_VEHICLES 03_GENERIC_AUTOMOTIVE_COMPONENTS 04_CAD_ASSETS 05_GLB_ASSETS 06_METADATA 08_DOCUMENTATION README.md data schemas reports
+          git add ASSET_INDEX.json VEHICLE_CATALOG.csv LICENSE-ATTRIBUTION.txt 01_FOREIGN_VEHICLES 02_IRAN_MARKET_VEHICLES 03_GENERIC_AUTOMOTIVE_COMPONENTS 04_CAD_ASSETS 05_GLB_ASSETS 06_METADATA 08_DOCUMENTATION README.md data schemas reports tests
           if git diff --cached --quiet; then
             echo "No generated changes to commit."
             exit 0
@@ -58,7 +67,7 @@ jobs:
             # Another workflow committed meanwhile: keep its tree and re-apply
             # only the files this workflow regenerated on top of it.
             git reset --mixed origin/main
-            git add ASSET_INDEX.json VEHICLE_CATALOG.csv LICENSE-ATTRIBUTION.txt 01_FOREIGN_VEHICLES 02_IRAN_MARKET_VEHICLES 03_GENERIC_AUTOMOTIVE_COMPONENTS 04_CAD_ASSETS 05_GLB_ASSETS 06_METADATA 08_DOCUMENTATION README.md data schemas reports
+            git add ASSET_INDEX.json VEHICLE_CATALOG.csv LICENSE-ATTRIBUTION.txt 01_FOREIGN_VEHICLES 02_IRAN_MARKET_VEHICLES 03_GENERIC_AUTOMOTIVE_COMPONENTS 04_CAD_ASSETS 05_GLB_ASSETS 06_METADATA 08_DOCUMENTATION README.md data schemas reports tests
             if git diff --cached --quiet; then
               echo "origin/main already carries these regenerated files"
               exit 0
