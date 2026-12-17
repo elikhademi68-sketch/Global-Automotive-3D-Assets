@@ -21,7 +21,7 @@
   "file_size_bytes": 188296,
   "file_size_source": "Mint vehicles.csv (glb_bytes)",
   "polygon_count": 2086,
-  "polygon_count_note": "Triangle count as listed in Mint vehicles.csv; verified by CI GLB parse.",
+  "polygon_count_note": "Triangle count computed from the GLB accessors by 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py (mode-aware: triangles/strip/fan).",
   "texture_info": {
     "embedded": true,
     "note": "Low-poly kit model; vertex colours / small embedded textures typical of the Kenney Car Kit. Texture count not stated by the source."
@@ -44,12 +44,54 @@
     "notes": "Standard low-poly GLB for web/Three.js, Unity, Unreal, Godot and Blender import."
   },
   "download_status": "downloaded",
-  "validation_status": "pending_ci",
+  "validation_status": "valid",
   "local_path": "05_GLB_ASSETS/Complete_Vehicles/Generic_SUV_LowPoly/luxury-suv.glb",
   "preview_path": "05_GLB_ASSETS/Complete_Vehicles/Generic_SUV_LowPoly/preview.webp",
-  "sha256": null,
+  "sha256": "e4dc446075ca5b1c498a532042d64451bd8723a825e3236288461821fcf6076f",
   "date_added": "2026-12-16",
   "notes": [
     "Catalog entry: https://github.com/mintdotgg/free-3d-models (CC0 catalog snapshot; category Cars and road vehicles)."
-  ]
+  ],
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "UnityGLTF",
+    "size_bytes": 188296,
+    "sha256": "e4dc446075ca5b1c498a532042d64451bd8723a825e3236288461821fcf6076f",
+    "extensions_used": [
+      "KHR_texture_transform"
+    ],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 5,
+    "meshes": 5,
+    "primitives": 5,
+    "materials": 1,
+    "textures": 1,
+    "images": 1,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 3254,
+    "triangles": 2086,
+    "mesh_names": [
+      "wheel-back-right",
+      "wheel-front-right",
+      "wheel-front-left",
+      "body",
+      "wheel-back-left"
+    ],
+    "bounds_min": [
+      -0.75,
+      -0.30000001192092896,
+      -1.4250000715255737
+    ],
+    "bounds_max": [
+      0.75,
+      1.1749999523162842,
+      1.4250000715255737
+    ]
+  }
 }

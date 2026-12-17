@@ -21,7 +21,7 @@
   "file_size_bytes": 1556488,
   "file_size_source": "Mint vehicles.csv (glb_bytes)",
   "polygon_count": 18812,
-  "polygon_count_note": "Triangle count as listed in Mint vehicles.csv; verified by CI GLB parse.",
+  "polygon_count_note": "Triangle count computed from the GLB accessors by 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py (mode-aware: triangles/strip/fan).",
   "texture_info": {
     "embedded": true,
     "note": "AI-generated textured GLB. Texture count not stated by the source."
@@ -44,12 +44,48 @@
     "notes": "Standard GLB for web/Three.js, Unity, Unreal, Godot and Blender import."
   },
   "download_status": "downloaded",
-  "validation_status": "pending_ci",
+  "validation_status": "valid",
   "local_path": "05_GLB_ASSETS/Complete_Vehicles/Generic_EV_AI/white-electric-car.glb",
   "preview_path": "05_GLB_ASSETS/Complete_Vehicles/Generic_EV_AI/preview.webp",
-  "sha256": null,
+  "sha256": "634660c99a462cb12bf3bb76792ded4ee863b88ee2081dc066be5271ac5cee83",
   "date_added": "2026-12-16",
   "notes": [
     "Catalog entry: https://github.com/mintdotgg/free-3d-models (CC0 catalog snapshot; category Cars and road vehicles)."
-  ]
+  ],
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "pygltflib@v1.16.5",
+    "size_bytes": 1556488,
+    "sha256": "634660c99a462cb12bf3bb76792ded4ee863b88ee2081dc066be5271ac5cee83",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 1,
+    "meshes": 1,
+    "primitives": 1,
+    "materials": 1,
+    "textures": 3,
+    "images": 3,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 12572,
+    "triangles": 18812,
+    "mesh_names": [
+      "mesh_0"
+    ],
+    "bounds_min": [
+      -0.40489083528518677,
+      -0.28486496210098267,
+      -0.947068452835083
+    ],
+    "bounds_max": [
+      0.4039151072502136,
+      0.28786540031433105,
+      0.9452826976776123
+    ]
+  }
 }

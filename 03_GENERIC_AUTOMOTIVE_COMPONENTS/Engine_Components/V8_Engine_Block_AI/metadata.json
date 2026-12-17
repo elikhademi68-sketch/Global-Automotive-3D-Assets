@@ -21,7 +21,7 @@
   "file_size_bytes": 2088120,
   "file_size_source": "Mint vehicles.csv (glb_bytes)",
   "polygon_count": 18718,
-  "polygon_count_note": "Triangle count as listed in Mint vehicles.csv; verified by CI GLB parse.",
+  "polygon_count_note": "Triangle count computed from the GLB accessors by 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py (mode-aware: triangles/strip/fan).",
   "texture_info": {
     "embedded": true,
     "note": "AI-generated textured GLB."
@@ -44,12 +44,48 @@
     "notes": "Standard GLB; single visual mesh group."
   },
   "download_status": "downloaded",
-  "validation_status": "pending_ci",
+  "validation_status": "valid",
   "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/V8_Engine_Block_AI/v8-engine-block.glb",
   "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/V8_Engine_Block_AI/preview.webp",
-  "sha256": null,
+  "sha256": "e7be50626173afc3d6580b38ff0c7b709946e6bdbea50f961863c7e151fc9c63",
   "date_added": "2026-12-16",
   "notes": [
     "Catalog entry: https://github.com/mintdotgg/free-3d-models (CC0 catalog snapshot)."
-  ]
+  ],
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "pygltflib@v1.16.5",
+    "size_bytes": 2088120,
+    "sha256": "e7be50626173afc3d6580b38ff0c7b709946e6bdbea50f961863c7e151fc9c63",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 1,
+    "meshes": 1,
+    "primitives": 1,
+    "materials": 1,
+    "textures": 3,
+    "images": 3,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 18197,
+    "triangles": 18718,
+    "mesh_names": [
+      "mesh_0"
+    ],
+    "bounds_min": [
+      -0.8807069659233093,
+      -0.9432462453842163,
+      -0.8932971954345703
+    ],
+    "bounds_max": [
+      0.8800886273384094,
+      0.9419628381729126,
+      0.8834707736968994
+    ]
+  }
 }

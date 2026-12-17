@@ -21,7 +21,7 @@
   "file_size_bytes": 1738028,
   "file_size_source": "Mint vehicles.csv (glb_bytes)",
   "polygon_count": 19024,
-  "polygon_count_note": "Triangle count as listed in Mint vehicles.csv; verified by CI GLB parse.",
+  "polygon_count_note": "Triangle count computed from the GLB accessors by 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py (mode-aware: triangles/strip/fan).",
   "texture_info": {
     "embedded": true,
     "note": "AI-generated textured GLB. Texture count not stated by the source."
@@ -44,12 +44,48 @@
     "notes": "Standard GLB for web/Three.js, Unity, Unreal, Godot and Blender import."
   },
   "download_status": "downloaded",
-  "validation_status": "pending_ci",
+  "validation_status": "valid",
   "local_path": "05_GLB_ASSETS/Complete_Vehicles/Generic_SUV_AI/compact-suv.glb",
   "preview_path": "05_GLB_ASSETS/Complete_Vehicles/Generic_SUV_AI/preview.webp",
-  "sha256": null,
+  "sha256": "579ca1c187ef3106260539f3489b830ac6ef269950f142743cf3433407a0cadf",
   "date_added": "2026-12-16",
   "notes": [
     "Catalog entry: https://github.com/mintdotgg/free-3d-models (CC0 catalog snapshot; category Cars and road vehicles)."
-  ]
+  ],
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "pygltflib@v1.16.5",
+    "size_bytes": 1738028,
+    "sha256": "579ca1c187ef3106260539f3489b830ac6ef269950f142743cf3433407a0cadf",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 1,
+    "meshes": 1,
+    "primitives": 1,
+    "materials": 1,
+    "textures": 3,
+    "images": 3,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 18190,
+    "triangles": 19024,
+    "mesh_names": [
+      "mesh_0"
+    ],
+    "bounds_min": [
+      -0.4494262933731079,
+      -0.37963640689849854,
+      -0.9486002922058105
+    ],
+    "bounds_max": [
+      0.45153844356536865,
+      0.38220542669296265,
+      0.9535589218139648
+    ]
+  }
 }

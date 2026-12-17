@@ -21,7 +21,7 @@
   "file_size_bytes": 2676904,
   "file_size_source": "Mint vehicles.csv (glb_bytes)",
   "polygon_count": 18882,
-  "polygon_count_note": "Triangle count as listed in Mint vehicles.csv; verified by CI GLB parse.",
+  "polygon_count_note": "Triangle count computed from the GLB accessors by 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py (mode-aware: triangles/strip/fan).",
   "texture_info": {
     "embedded": true,
     "note": "AI-generated textured GLB."
@@ -44,12 +44,48 @@
     "notes": "Standard GLB for web/Three.js, Unity, Unreal, Godot and Blender import."
   },
   "download_status": "downloaded",
-  "validation_status": "pending_ci",
+  "validation_status": "valid",
   "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Transmission_AI/car-gearbox-transmission.glb",
   "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Transmission_Components/Gearbox_Transmission_AI/preview.webp",
-  "sha256": null,
+  "sha256": "0ba10889313b29f4a5de51ace24b0f142eccb13e8da87ebfde82936e25b67a8e",
   "date_added": "2026-12-16",
   "notes": [
     "Catalog entry: https://github.com/mintdotgg/free-3d-models (CC0 catalog snapshot)."
-  ]
+  ],
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "pygltflib@v1.16.5",
+    "size_bytes": 2676904,
+    "sha256": "0ba10889313b29f4a5de51ace24b0f142eccb13e8da87ebfde82936e25b67a8e",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 1,
+    "meshes": 1,
+    "primitives": 1,
+    "materials": 1,
+    "textures": 3,
+    "images": 3,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 18738,
+    "triangles": 18882,
+    "mesh_names": [
+      "mesh_0"
+    ],
+    "bounds_min": [
+      -0.9427158832550049,
+      -0.9384177923202515,
+      -0.6414775848388672
+    ],
+    "bounds_max": [
+      0.9434539079666138,
+      0.9390602111816406,
+      0.6532832384109497
+    ]
+  }
 }

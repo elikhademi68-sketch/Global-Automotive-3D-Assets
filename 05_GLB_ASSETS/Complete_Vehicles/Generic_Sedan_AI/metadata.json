@@ -21,7 +21,7 @@
   "file_size_bytes": 2043396,
   "file_size_source": "Mint vehicles.csv (glb_bytes)",
   "polygon_count": 19112,
-  "polygon_count_note": "Triangle count as listed in Mint vehicles.csv; verified by CI GLB parse.",
+  "polygon_count_note": "Triangle count computed from the GLB accessors by 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py (mode-aware: triangles/strip/fan).",
   "texture_info": {
     "embedded": true,
     "note": "AI-generated textured GLB. Texture count not stated by the source."
@@ -44,13 +44,49 @@
     "notes": "Standard GLB for web/Three.js, Unity, Unreal, Godot and Blender import. Single visual mesh set; not part-separated."
   },
   "download_status": "downloaded",
-  "validation_status": "pending_ci",
+  "validation_status": "valid",
   "local_path": "05_GLB_ASSETS/Complete_Vehicles/Generic_Sedan_AI/teal-sedan-car.glb",
   "preview_path": "05_GLB_ASSETS/Complete_Vehicles/Generic_Sedan_AI/preview.webp",
-  "sha256": null,
+  "sha256": "6c892347e4831059666c1826b894e91649f5849534a7709cadd300d61a6d2490",
   "date_added": "2026-12-16",
   "notes": [
     "Catalog entry: https://github.com/mintdotgg/free-3d-models (CC0 catalog snapshot; category Cars and road vehicles).",
     "AI-generated geometry can contain non-manifold parts and inconsistent naming; validate before use in X-Ray or exploded-view features."
-  ]
+  ],
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "pygltflib@v1.16.5",
+    "size_bytes": 2043396,
+    "sha256": "6c892347e4831059666c1826b894e91649f5849534a7709cadd300d61a6d2490",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 1,
+    "meshes": 1,
+    "primitives": 1,
+    "materials": 1,
+    "textures": 3,
+    "images": 3,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 17579,
+    "triangles": 19112,
+    "mesh_names": [
+      "mesh_0"
+    ],
+    "bounds_min": [
+      -0.44915828108787537,
+      -0.3192282021045685,
+      -0.950602650642395
+    ],
+    "bounds_max": [
+      0.4471944272518158,
+      0.3219315707683563,
+      0.9532889127731323
+    ]
+  }
 }

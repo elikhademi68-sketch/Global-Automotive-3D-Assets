@@ -21,7 +21,7 @@
   "file_size_bytes": 2235068,
   "file_size_source": "Mint vehicles.csv (glb_bytes)",
   "polygon_count": 18808,
-  "polygon_count_note": "Triangle count as listed in Mint vehicles.csv; verified by CI GLB parse.",
+  "polygon_count_note": "Triangle count computed from the GLB accessors by 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py (mode-aware: triangles/strip/fan).",
   "texture_info": {
     "embedded": true,
     "note": "AI-generated textured GLB."
@@ -44,13 +44,49 @@
     "notes": "Standard GLB for web/Three.js, Unity, Unreal, Godot and Blender import."
   },
   "download_status": "downloaded",
-  "validation_status": "pending_ci",
+  "validation_status": "valid",
   "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Electric_Car_Chassis_AI/electric-car-chassis.glb",
   "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Chassis_Components/Electric_Car_Chassis_AI/preview.webp",
-  "sha256": null,
+  "sha256": "3a676b7c9927fc834581ed7be4f532b829f4da3aa80c0d038d725524e812a39d",
   "date_added": "2026-12-16",
   "notes": [
     "Catalog entry: https://github.com/mintdotgg/free-3d-models (CC0 catalog snapshot).",
     "Category Chassis_Components is an addition to the original 03_GENERIC_AUTOMOTIVE_COMPONENTS layout (chassis was only listed under 01 vehicle folders)."
-  ]
+  ],
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "pygltflib@v1.16.5",
+    "size_bytes": 2235068,
+    "sha256": "3a676b7c9927fc834581ed7be4f532b829f4da3aa80c0d038d725524e812a39d",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 1,
+    "meshes": 1,
+    "primitives": 1,
+    "materials": 1,
+    "textures": 3,
+    "images": 3,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 19873,
+    "triangles": 18808,
+    "mesh_names": [
+      "mesh_0"
+    ],
+    "bounds_min": [
+      -0.6486634612083435,
+      -0.21133536100387573,
+      -0.9566410779953003
+    ],
+    "bounds_max": [
+      0.6492686867713928,
+      0.21004632115364075,
+      0.9579819440841675
+    ]
+  }
 }

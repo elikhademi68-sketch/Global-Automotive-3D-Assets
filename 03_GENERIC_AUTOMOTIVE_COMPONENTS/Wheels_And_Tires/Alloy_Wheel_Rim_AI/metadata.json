@@ -21,7 +21,7 @@
   "file_size_bytes": 2369720,
   "file_size_source": "Mint vehicles.csv (glb_bytes)",
   "polygon_count": 18926,
-  "polygon_count_note": "Triangle count as listed in Mint vehicles.csv; verified by CI GLB parse.",
+  "polygon_count_note": "Triangle count computed from the GLB accessors by 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py (mode-aware: triangles/strip/fan).",
   "texture_info": {
     "embedded": true,
     "note": "AI-generated textured GLB."
@@ -44,13 +44,49 @@
     "notes": "Standard GLB for web/Three.js, Unity, Unreal, Godot and Blender import."
   },
   "download_status": "downloaded",
-  "validation_status": "pending_ci",
+  "validation_status": "valid",
   "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Alloy_Wheel_Rim_AI/alloy-wheel-rim.glb",
   "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Alloy_Wheel_Rim_AI/preview.webp",
-  "sha256": null,
+  "sha256": "981cef8029b859b615bf728de407f26535e0a47d790893ecb389b27327fce864",
   "date_added": "2026-12-16",
   "notes": [
     "Catalog entry: https://github.com/mintdotgg/free-3d-models (CC0 catalog snapshot).",
     "Category Wheels_And_Tires is an addition to the original 03_GENERIC_AUTOMOTIVE_COMPONENTS layout (no wheel category was listed)."
-  ]
+  ],
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "pygltflib@v1.16.5",
+    "size_bytes": 2369720,
+    "sha256": "981cef8029b859b615bf728de407f26535e0a47d790893ecb389b27327fce864",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 1,
+    "meshes": 1,
+    "primitives": 1,
+    "materials": 1,
+    "textures": 3,
+    "images": 3,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 14864,
+    "triangles": 18926,
+    "mesh_names": [
+      "mesh_0"
+    ],
+    "bounds_min": [
+      -0.9487741589546204,
+      -0.9496110677719116,
+      -0.15817280113697052
+    ],
+    "bounds_max": [
+      0.9484437108039856,
+      0.9495193958282471,
+      0.1570485383272171
+    ]
+  }
 }

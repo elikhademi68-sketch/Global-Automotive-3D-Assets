@@ -21,7 +21,7 @@
   "file_size_bytes": 1437644,
   "file_size_source": "Mint vehicles.csv (glb_bytes)",
   "polygon_count": 18616,
-  "polygon_count_note": "Triangle count as listed in Mint vehicles.csv; verified by CI GLB parse.",
+  "polygon_count_note": "Triangle count computed from the GLB accessors by 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py (mode-aware: triangles/strip/fan).",
   "texture_info": {
     "embedded": true,
     "note": "AI-generated textured GLB."
@@ -44,13 +44,49 @@
     "notes": "Standard GLB; single visual mesh group, not guaranteed to be separated into sub-parts."
   },
   "download_status": "downloaded",
-  "validation_status": "pending_ci",
+  "validation_status": "valid",
   "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Crankshaft_AI/engine-crankshaft.glb",
   "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Engine_Components/Crankshaft_AI/preview.webp",
-  "sha256": null,
+  "sha256": "779a35fd2a6e23e1344484a3b9aaff59063c4f8f526f6385c85ba81a78060c3a",
   "date_added": "2026-12-16",
   "notes": [
     "Catalog entry: https://github.com/mintdotgg/free-3d-models (CC0 catalog snapshot).",
     "Suggested vehicle mapping: none (generic). Do not present as OEM part data."
-  ]
+  ],
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "pygltflib@v1.16.5",
+    "size_bytes": 1437644,
+    "sha256": "779a35fd2a6e23e1344484a3b9aaff59063c4f8f526f6385c85ba81a78060c3a",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 1,
+    "meshes": 1,
+    "primitives": 1,
+    "materials": 1,
+    "textures": 3,
+    "images": 3,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 16050,
+    "triangles": 18616,
+    "mesh_names": [
+      "mesh_0"
+    ],
+    "bounds_min": [
+      -0.9569725394248962,
+      -0.5162991285324097,
+      -0.9632673859596252
+    ],
+    "bounds_max": [
+      0.9573782086372375,
+      0.5107283592224121,
+      0.9626101851463318
+    ]
+  }
 }

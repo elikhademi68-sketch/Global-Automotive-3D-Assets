@@ -21,7 +21,7 @@
   "file_size_bytes": 210188,
   "file_size_source": "Mint vehicles.csv (glb_bytes)",
   "polygon_count": 2088,
-  "polygon_count_note": "Triangle count as listed in Mint vehicles.csv; verified by CI GLB parse.",
+  "polygon_count_note": "Triangle count computed from the GLB accessors by 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py (mode-aware: triangles/strip/fan).",
   "texture_info": {
     "embedded": true,
     "note": "Low-poly kit model; texture count not stated by the source."
@@ -44,12 +44,54 @@
     "notes": "Standard low-poly GLB for web/Three.js, Unity, Unreal, Godot and Blender import."
   },
   "download_status": "downloaded",
-  "validation_status": "pending_ci",
+  "validation_status": "valid",
   "local_path": "05_GLB_ASSETS/Complete_Vehicles/Generic_Hatchback_LowPoly/sport-hatchback.glb",
   "preview_path": "05_GLB_ASSETS/Complete_Vehicles/Generic_Hatchback_LowPoly/preview.webp",
-  "sha256": null,
+  "sha256": "f15faf3b550b7a3ba000b2b3766edc1c25fde138015ce47d26efd349a7aee5a8",
   "date_added": "2026-12-16",
   "notes": [
     "Catalog entry: https://github.com/mintdotgg/free-3d-models (CC0 catalog snapshot; category Cars and road vehicles)."
-  ]
+  ],
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "UnityGLTF",
+    "size_bytes": 210188,
+    "sha256": "f15faf3b550b7a3ba000b2b3766edc1c25fde138015ce47d26efd349a7aee5a8",
+    "extensions_used": [
+      "KHR_texture_transform"
+    ],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 5,
+    "meshes": 5,
+    "primitives": 5,
+    "materials": 1,
+    "textures": 1,
+    "images": 1,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 3709,
+    "triangles": 2088,
+    "mesh_names": [
+      "wheel-front-right",
+      "wheel-front-left",
+      "wheel-back-right",
+      "wheel-back-left",
+      "body"
+    ],
+    "bounds_min": [
+      -0.6499999761581421,
+      -0.30000001192092896,
+      -1.4250000715255737
+    ],
+    "bounds_max": [
+      0.6499999761581421,
+      0.949999988079071,
+      1.4250000715255737
+    ]
+  }
 }

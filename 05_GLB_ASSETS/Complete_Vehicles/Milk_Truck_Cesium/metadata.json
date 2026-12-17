@@ -18,10 +18,10 @@
   "commercial_use_permitted": true,
   "attribution_required": true,
   "attribution_text": "CesiumMilkTruck (c) 2017 Cesium, licensed CC BY 4.0. Source: KhronosGroup/glTF-Sample-Assets. The Cesium logo is a trademark of Cesium; inclusion does not imply endorsement.",
-  "file_size_bytes": null,
+  "file_size_bytes": 369980,
   "file_size_reported": "361 KB (reported by the download tool; exact byte size computed by CI)",
-  "polygon_count": null,
-  "polygon_count_note": "Triangle count is computed by CI (validate_repo.py --write).",
+  "polygon_count": 2856,
+  "polygon_count_note": "Triangle count computed from the GLB accessors by 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py (mode-aware: triangles/strip/fan).",
   "texture_info": {
     "embedded": true,
     "note": "Textured, multiple nodes/meshes, with animations as documented in the source README."
@@ -40,13 +40,50 @@
     "notes": "Core glTF 2.0 asset (no extensions needed)."
   },
   "download_status": "downloaded",
-  "validation_status": "pending_ci",
+  "validation_status": "valid",
   "local_path": "05_GLB_ASSETS/Complete_Vehicles/Milk_Truck_Cesium/CesiumMilkTruck.glb",
   "preview_path": "05_GLB_ASSETS/Complete_Vehicles/Milk_Truck_Cesium/preview.gif",
-  "sha256": null,
+  "sha256": "09371b34608116de5842d23abe260bf11acf3e1554daf334a647eb566eee5c49",
   "date_added": "2026-12-16",
   "notes": [
     "Source legal notice: https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/CesiumMilkTruck/README.md",
     "The source README lists the Cesium trademark as a separate non-copyrightable mark; keep attribution intact if redistributed."
-  ]
+  ],
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "Khronos glTF Blender I/O v1.0.5",
+    "size_bytes": 369980,
+    "sha256": "09371b34608116de5842d23abe260bf11acf3e1554daf334a647eb566eee5c49",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 6,
+    "meshes": 2,
+    "primitives": 4,
+    "materials": 4,
+    "textures": 2,
+    "images": 1,
+    "animations": 1,
+    "cameras": 0,
+    "vertices": 3995,
+    "triangles": 2856,
+    "mesh_names": [
+      "Wheels",
+      "Cesium_Milk_Truck"
+    ],
+    "bounds_min": [
+      -2.430910110473633,
+      -1.3960000276565552,
+      -2.5843698978424072
+    ],
+    "bounds_max": [
+      2.437999963760376,
+      1.3960000276565552,
+      0.4277999997138977
+    ]
+  }
 }

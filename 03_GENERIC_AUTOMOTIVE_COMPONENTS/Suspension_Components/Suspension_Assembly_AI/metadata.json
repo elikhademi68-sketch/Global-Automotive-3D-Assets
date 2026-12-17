@@ -21,7 +21,7 @@
   "file_size_bytes": 2239756,
   "file_size_source": "Mint vehicles.csv (glb_bytes)",
   "polygon_count": 18858,
-  "polygon_count_note": "Triangle count as listed in Mint vehicles.csv; verified by CI GLB parse.",
+  "polygon_count_note": "Triangle count computed from the GLB accessors by 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py (mode-aware: triangles/strip/fan).",
   "texture_info": {
     "embedded": true,
     "note": "AI-generated textured GLB."
@@ -44,12 +44,48 @@
     "notes": "Standard GLB for web/Three.js, Unity, Unreal, Godot and Blender import."
   },
   "download_status": "downloaded",
-  "validation_status": "pending_ci",
+  "validation_status": "valid",
   "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Suspension_Assembly_AI/car-suspension-assembly.glb",
   "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Suspension_Components/Suspension_Assembly_AI/preview.webp",
-  "sha256": null,
+  "sha256": "a5d389022cf0bd12768f4af7d41f873f25e7bba69efbc68cfc86baf8d284d45e",
   "date_added": "2026-12-16",
   "notes": [
     "Catalog entry: https://github.com/mintdotgg/free-3d-models (CC0 catalog snapshot)."
-  ]
+  ],
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "pygltflib@v1.16.5",
+    "size_bytes": 2239756,
+    "sha256": "a5d389022cf0bd12768f4af7d41f873f25e7bba69efbc68cfc86baf8d284d45e",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 1,
+    "meshes": 1,
+    "primitives": 1,
+    "materials": 1,
+    "textures": 3,
+    "images": 3,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 18765,
+    "triangles": 18858,
+    "mesh_names": [
+      "mesh_0"
+    ],
+    "bounds_min": [
+      -0.8322014212608337,
+      -0.8828434944152832,
+      -0.9464530944824219
+    ],
+    "bounds_max": [
+      0.833829939365387,
+      0.8878861665725708,
+      0.9436331987380981
+    ]
+  }
 }
