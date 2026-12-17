@@ -15,9 +15,33 @@ inflate.
 ## Current library status
 
 <!-- STATS:START -->
+
 | Metric | Value |
 | --- | ---: |
-| Stored 3D assets | run `validate_repo.py --write` (CI does this on every push) |
+| Stored 3D assets | **16** |
+| Complete vehicles | 8 |
+| Individual components | 8 |
+| CAD assemblies / exploded views | 0 |
+| Downloaded / external-only / not downloaded | 16 / 0 / 0 |
+| Total size of stored files | 39,787,240 bytes (about 39.8 MB) |
+| Total triangles | 536,769 |
+| Assets with commercial use permitted | 16 |
+| Licence mix | CC-BY-4.0: 2, CC0-1.0: 14 |
+| Accuracy classes | C: 3, D: 13 |
+| Categories populated | 7 |
+| Vehicle catalog records | 13 |
+| Vehicles with brand-verified assets | 0 |
+
+| Component category | Assets |
+| --- | ---: |
+| Braking_Components | 1 |
+| Chassis_Components | 1 |
+| Complete_Vehicles | 8 |
+| Engine_Components | 3 |
+| Suspension_Components | 1 |
+| Transmission_Components | 1 |
+| Wheels_And_Tires | 1 |
+
 <!-- STATS:END -->
 
 * Per-asset table (generated): [08_DOCUMENTATION/ASSET_TABLE.md](08_DOCUMENTATION/ASSET_TABLE.md)
