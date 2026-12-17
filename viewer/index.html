@@ -100,6 +100,9 @@
       </div>
       <div id="tree" class="muted">loading hierarchy…</div>
 
+      <h2>Iran-market vehicles</h2>
+      <div id="iranList" class="muted">loading Iranian catalog…</div>
+
       <h2>Components</h2>
       <div id="list"></div>
     </section>
@@ -1005,6 +1008,7 @@ async function runCompare(idA, idB) {
   if (compareGroup) { scene.remove(compareGroup); disposeObject(compareGroup); compareGroup = null; }
   explodeBases.clear();
   $('compareTable').replaceChildren();
+  if (mode !== 'compare') setMode('compare');
   state.mode = 'compare';
   try {
     const [a, b] = [await measureAsset(entryA), await measureAsset(entryB)];
@@ -1145,16 +1149,69 @@ $('year').addEventListener('change', renderAll);
 $('compareBtn').addEventListener('click', () => runCompare($('cmpA').value, $('cmpB').value));
 $('clearCompare').addEventListener('click', clearCompare);
 
+let iranVehicles = [];
+function renderIran() {
+  const host = $('iranList');
+  host.replaceChildren();
+  if (!iranVehicles.length) {
+    host.textContent = 'Iranian catalog data unavailable.';
+    return;
+  }
+  for (const v of iranVehicles) {
+    const hasRecord = !!v.stored_vehicle_record;
+    const btn = leafButton(`${v.manufacturer_name} ${v.model}<small>${hasRecord ? 'stored vehicle record' : 'no stored vehicle record'} · ${v.model_year || 'year null'} · state ${v.compatibility_state}</small>`, async () => {
+      showIranRecord(v.vehicle_id);
+      if (hasRecord) {
+        filters.brand = v.manufacturer_id;
+        filters.vehicle = v.vehicle_id;
+        writeFiltersToDom();
+        renderAll();
+      }
+    });
+    host.appendChild(btn);
+  }
+}
+
+async function showIranRecord(vehicleId) {
+  try {
+    const record = await fetchJson('../data/iran_vehicles/' + vehicleId + '.json');
+    state.iranRecord = { vehicle_id: vehicleId, generation_state: record.generation_state, engine_state: record.engine_state, transmission_state: record.transmission_state, oem_reference_state: record.oem_reference_state };
+    const host = $('technical');
+    host.replaceChildren();
+    const badge = document.createElement('span');
+    badge.className = 'badge warn';
+    badge.textContent = 'Iran-market record · missing-data flags';
+    host.appendChild(badge);
+    host.appendChild(kv([
+      ['Vehicle', vehicleId],
+      ['Manufacturer', `${record.manufacturer_name} (${record.manufacturer_id})`],
+      ['Model', record.model],
+      ['Stored vehicle record', record.stored_vehicle_record],
+      ['Production generation', `${(record.production_generation || []).length} · ${record.generation_state}`],
+      ['Model year', record.model_year],
+      ['Engine', `${record.engine} · ${record.engine_state}`],
+      ['Transmission', `${record.transmission} · ${record.transmission_state}`],
+      ['OEM component references', `${(record.oem_component_references || []).length} · ${record.oem_reference_state}`],
+      ['Generic proxy assets', (record.available_3d_assets.generic_proxies || []).join(', ') || null],
+      ['Generic component categories', Object.entries(record.available_3d_assets.compatible_generic_categories || {}).map(([k, v]) => `${k}: ${v}`).join(', ') || null],
+      ['Notes', record.notes]
+    ]));
+  } catch (err) {
+    $('technical').textContent = `Iranian record unavailable: ${String((err && err.message) || err)}`;
+  }
+}
+
 // ------------------------------------------------------------------ boot
 try {
-  const [index, vehicleIndex, makerIndex, compatIndex, exploded, hierarchy, assemblies] = await Promise.all([
+  const [index, vehicleIndex, makerIndex, compatIndex, exploded, hierarchy, assemblies, iranIndex] = await Promise.all([
     fetchJson('../ASSET_INDEX.json'),
     fetchJson('../data/vehicles/index.json').catch(() => null),
     fetchJson('../data/manufacturers/index.json').catch(() => null),
     fetchJson('../data/compatibility/index.json').catch(() => null),
     fetchJson('../data/exploded/index.json').catch(() => null),
     fetchJson('../data/hierarchy/index.json').catch(() => null),
-    fetchJson('../data/exploded/assemblies.json').catch(() => null)
+    fetchJson('../data/exploded/assemblies.json').catch(() => null),
+    fetchJson('../data/iran_vehicles/index.json').catch(() => null)
   ]);
   assets = index.assets || [];
   state.assetCount = assets.length;
@@ -1163,6 +1220,9 @@ try {
   state.dataFiles.compatibility = !!compatIndex;
   state.dataFiles.exploded = !!exploded;
   state.dataFiles.hierarchy = !!hierarchy;
+  state.dataFiles.iranian = !!iranIndex;
+  iranVehicles = (iranIndex && iranIndex.vehicles) || [];
+  state.iranVehicleCount = iranVehicles.length;
   state.compatCounts = compatIndex ? compatIndex.counts : null;
   explodedIndex = (exploded && exploded.assets) || [];
   hierarchyDoc = hierarchy;
@@ -1224,6 +1284,7 @@ try {
   fillVehicleSelect('');
   buildTree();
   renderAssemblies();
+  renderIran();
 
   const params = new URLSearchParams(location.search);
   filters.brand = params.get('brand') || '';
