@@ -25,6 +25,9 @@ licence. Counts in this README are regenerated from the files themselves by
 | Assets with commercial use permitted | 16 |
 | Assets under CC0 1.0 | 14 |
 | Assets under CC BY 4.0 | 2 |
+| Assets passing GLB validation | 16 of 16 |
+| Total size of stored files | 39,787,240 bytes (≈ 39.8 MB) |
+| Total triangles of stored files | 536,769 |
 | Assets available through external links only | 0 files stored (39 search links recorded) |
 | Vehicles in the catalog | 13 |
 | Accuracy class A / B / C / D | 0 / 0 / 3 / 13 |
@@ -35,9 +38,9 @@ Machine-readable: [`ASSET_INDEX.json`](ASSET_INDEX.json) · [`VEHICLE_CATALOG.cs
 
 | Asset id | What it is | Format | Accuracy | Licence | Size | Triangles |
 | --- | --- | --- | :---: | --- | ---: | ---: |
-| `G3D-KHRONOS-CARCONCEPT-001` | Khronos "CarConcept" concept car (complete, material variants) | GLB | C | CC BY 4.0 | 11.2 MB | see index |
-| `G3D-KHRONOS-TOYCAR-001` | Khronos "ToyCar" (complete, clearcoat/transmission demo) | GLB | C | CC0 | 5.2 MB | see index |
-| `G3D-KHRONOS-MILKTRUCK-001` | Cesium Milk Truck (complete, animated, core glTF 2.0) | GLB | C | CC BY 4.0 | 361 KB | see index |
+| `G3D-KHRONOS-CARCONCEPT-001` | Khronos "CarConcept" concept car (complete, material variants) | GLB | C | CC BY 4.0 | 11.78 MB | 213,347 |
+| `G3D-KHRONOS-TOYCAR-001` | Khronos "ToyCar" (complete, clearcoat/transmission demo) | GLB | C | CC0 | 5.42 MB | 108,936 |
+| `G3D-KHRONOS-MILKTRUCK-001` | Cesium Milk Truck (complete, animated, core glTF 2.0) | GLB | C | CC BY 4.0 | 370 KB | 2,856 |
 | `G3D-MINT-GEN-SUV-AI-001` | Compact SUV (generic, AI-generated) | GLB | D | CC0 | 1.7 MB | 19,024 |
 | `G3D-MINT-GEN-SUV-LOWPOLY-001` | Luxury SUV (Kenney Car Kit, low-poly) | GLB | D | CC0 | 184 KB | 2,086 |
 | `G3D-MINT-GEN-SEDAN-AI-001` | Teal Sedan Car (generic, AI-generated) | GLB | D | CC0 | 1.9 MB | 19,112 |
@@ -52,8 +55,11 @@ Machine-readable: [`ASSET_INDEX.json`](ASSET_INDEX.json) · [`VEHICLE_CATALOG.cs
 | `G3D-MINT-COMP-WHEEL-ALLOY-001` | Alloy wheel rim | GLB | D | CC0 | 2.3 MB | 18,926 |
 | `G3D-MINT-COMP-CHASSIS-EV-001` | Electric-car chassis | GLB | D | CC0 | 2.1 MB | 18,808 |
 
-The Khronos files' triangle counts, SHA-256 hashes and bounds are computed by CI
-on push and written into `metadata.json` and `ASSET_INDEX.json`.
+Every stored GLB was parsed by the CI workflow (container, JSON chunk, accessor
+references, bounds); all 16 report `validation_status: "valid"` with zero
+warnings. SHA-256 hashes, sizes, triangle counts, mesh names and bounds are
+stored in each asset's `metadata.json` under `glb_report`. The concept car is
+the richest asset: 97 meshes, 29 materials, 15 textures, 101 nodes.
 
 ### Initial 13 vehicles — status
 
