@@ -16,8 +16,8 @@ written matched its recorded size and SHA-256 and parsed as a valid GLB.
 | asset_url https on an approved host | 612 |
 | asset_url rejected (scheme or host) | 0 |
 | Total expected size (bytes) | 1,166,644,560 |
-| Verified by a download run | 0 |
-| Still pending | 612 |
+| Verified by a download run | 3 |
+| Still pending | 609 |
 | Attempted and failed | 0 |
 
 ## By licence and category
@@ -52,9 +52,11 @@ written matched its recorded size and SHA-256 and parsed as a valid GLB.
 
 ## Verified downloads
 
-No Release-asset GLB has been verified by a download run yet. The state file marks
-all 612 assets `pending`; nothing is claimed as downloaded.
-
+| Asset | Verified size (bytes) | Verified SHA-256 | Nodes | Meshes | Triangles |
+| --- | --- | --- | --- | --- | --- |
+| G3D-MINT-VEH-1920S-BOATTAIL-SPEEDSTER | 2545584 | 8243ef243e559e3846e99ce60b3b4d09f1e000050813583988047f7d0b337fd0 | 1 | 1 | 19268 |
+| G3D-MINT-VEH-1920S-ROADSTER-CAR | 2207284 | 03721ce3a588bd16b6d79887b8d559e024f6459289f6ef6ca419394d391ca8da | 1 | 1 | 19504 |
+| G3D-MINT-VEH-1920S-VINTAGE-TOURING-CAR | 1769904 | dfee01c4617df6ec1a69132a04d738ac8e93c0e46ba4745381ee03dbe732339c | 1 | 1 | 19428 |
 
 ## Failed attempts
 
@@ -62,8 +64,9 @@ No attempt has failed.
 
 ## Download runs
 
-No download run has been recorded; the workflow
-`.github/workflows/acquire_release_assets.yml` runs it on demand.
+| Run | Date | Selected | Verified | Failed | Bytes written | Limit | Concurrency |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 50183969370 | 2026-12-17 | 3 | 3 | 0 | 6522772 | 3 | 2 |
 
 ## What is not done
 
