@@ -68,8 +68,13 @@ jobs:
             git fetch origin main
             if git merge-base --is-ancestor origin/main HEAD; then continue; fi
             # Another workflow committed meanwhile: keep its tree and re-apply
-            # only the files this workflow regenerated on top of it.
+            # only the files this workflow regenerated on top of it. The release
+            # acquisition state and its two reports belong to the acquire-release
+            # workflow, so they are taken from origin/main rather than re-written
+            # from this (older) checkout.
             git reset --mixed origin/main
+            git checkout origin/main -- data/acquisition \
+              reports/phase5_2/ACQUISITION_REPORT.md reports/phase5_2/REMAINING_DOWNLOADS.md
             git add ASSET_INDEX.json VEHICLE_CATALOG.csv LICENSE-ATTRIBUTION.txt 01_FOREIGN_VEHICLES 02_IRAN_MARKET_VEHICLES 03_GENERIC_AUTOMOTIVE_COMPONENTS 04_CAD_ASSETS 05_GLB_ASSETS 06_METADATA 08_DOCUMENTATION README.md data schemas reports tests
             if git diff --cached --quiet; then
               echo "origin/main already carries these regenerated files"

@@ -4,7 +4,9 @@ name: Acquire release assets
 # asset. Each run takes at most `limit` assets and at most `max_bytes` bytes, resumes
 # a partial file with a Range request, checks the size, the SHA-256 and the GLB
 # structure, and commits only the verification record: the GLB itself is uploaded as
-# a workflow artifact, so no binary enters the git tree twice.
+# a workflow artifact, so no binary enters the git tree twice. The validate workflow
+# leaves data/acquisition and its two reports alone, so a concurrent validate run
+# cannot revert a verification record.
 on:
   workflow_dispatch:
     inputs:

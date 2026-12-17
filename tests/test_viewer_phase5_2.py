@@ -57,6 +57,8 @@ class ViewerPhase52Test(unittest.TestCase):
 
     def test_the_exploded_match_uses_the_gltf_node_reference_before_the_name(self) -> None:
         self.assertIn("associations", self.source, "the parser's node associations are not used")
+        self.assertIn("typeof assoc.nodes === 'number'", self.source,
+                      "the parser's association node index (assoc.nodes) is not read")
         self.assertIn("function componentIndexFor", self.source)
         self.assertIn("matchedByIndex", self.source)
         self.assertIn("name_occurrence", self.source)

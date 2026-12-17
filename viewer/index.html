@@ -1082,7 +1082,12 @@ function componentIndexFor(object) {
   while (node) {
     try {
       const assoc = currentParser.associations.get(node);
-      if (assoc && assoc.type === 'nodes' && typeof assoc.index === 'number') return assoc.index;
+      if (assoc) {
+        // three's GLTFParser stores the glTF node index on the node's association
+        // entry as `nodes`; an older shape is { type: 'nodes', index }.
+        if (typeof assoc.nodes === 'number') return assoc.nodes;
+        if (assoc.type === 'nodes' && typeof assoc.index === 'number') return assoc.index;
+      }
     } catch (err) { /* the associations map is optional */ }
     node = node.parent;
   }
