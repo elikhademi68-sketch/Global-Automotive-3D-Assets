@@ -21,8 +21,18 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Scan the SimReady directory for the missing component groups
+        continue-on-error: true
+        run: python 07_TOOLS_AND_CONVERSION/Intelligence/missing_parts_scan.py
+
       - name: Build intelligence database and Phase 4 reports
         run: python 07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py
+
+      - name: Build Phase 5 hierarchy, Iranian catalog, assemblies and reports
+        run: python 07_TOOLS_AND_CONVERSION/Intelligence/build_phase5.py
+
+      - name: Validate intelligence schemas, references and compatibility evidence
+        run: python 07_TOOLS_AND_CONVERSION/Intelligence/validate_intelligence.py
 
       - name: Validate structure, metadata and GLB integrity; rebuild index
         run: python 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py --write

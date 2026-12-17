@@ -10,9 +10,9 @@
       "type": "object",
       "required": ["A", "B", "C"],
       "properties": {
-        "A": {"const": "Verified OEM compatibility — manufacturer or OEM source names the part number and fitment"},
-        "B": {"const": "Source-supported compatibility — the source documents fitment (catalogue listing, year range) but not an OEM part number"},
-        "C": {"const": "Generic / unknown compatibility — no fitment evidence; visual or generic part only"}
+        "A": {"const": "Verified OEM compatibility - manufacturer or OEM source names the part number and fitment"},
+        "B": {"const": "Source-supported compatibility - the source documents fitment (catalogue listing, year range) but not an OEM part number"},
+        "C": {"const": "Generic / unknown compatibility - no fitment evidence; visual or generic part only"}
       }
     },
     "rules": {"type": "array", "items": {"type": "string"}},

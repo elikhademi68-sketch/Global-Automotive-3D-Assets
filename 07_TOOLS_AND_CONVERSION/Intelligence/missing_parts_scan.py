@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Scan the shared SimReady GLB directory for the Phase 5 missing component groups.
+
+Reads the file listing of the approved Hugging Face dataset (metadata only: no
+model file is downloaded) and looks for file names that match the groups the
+repository has no asset for yet: fasteners, AC compressor, condenser, evaporator,
+blower motor, expansion valve, wiring harness, EV inverter, CVT transmission and
+torque converter. Every prefix of the directory is classified as mapped (in the
+acquisition plan prefix map), excluded, or unclassified, so the 296 files under
+prefixes outside the mapped set are reported by name instead of being left
+unaccounted for.
+
+Candidates are listed for review only. Nothing is downloaded, no licence is
+assumed per file, and no SHA-256 or geometry is recorded for a file that was
+not downloaded: those fields stay null until a file is actually acquired.
+
+Writes data/discovery/missing_parts_candidates.json. Standard library only.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections import defaultdict
+from pathlib import Path
+from typing import Any
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+PLAN = ROOT / "07_TOOLS_AND_CONVERSION" / "Acquisition" / "acquisition_plan.json"
+OUT = ROOT / "data" / "discovery" / "missing_parts_candidates.json"
+USER_AGENT = "Global-Automotive-3D-Assets missing-parts-scan/1.0"
+TREE_URL = "https://huggingface.co/api/datasets/codepawl/simready-glb/tree/main/glb?limit=1000"
+RESOLVE_BASE = "https://huggingface.co/datasets/codepawl/simready-glb/resolve/main/glb"
+
+FASTENER_TOKENS = {"bolt", "bolts", "nut", "nuts", "washer", "washers", "screw", "screws",
+                   "fastener", "fasteners", "clip", "clips", "bracket", "brackets",
+                   "connector", "connectors", "rivet", "rivets", "stud", "studs",
+                   "clamp", "clamps", "grommet", "grommets"}
+WASHER_SYSTEM_WORDS = ("windshield", "wiper", "reservoir", "fluid", "nozzle", "washer_pump", "washer_pump")
+
+TARGETS: list[tuple[str, str, str]] = [
+    ("fasteners", "Fasteners (bolts, nuts, washers, screws, clips, brackets, connectors, rivets, studs, clamps)",
+     "token in FASTENER_TOKENS unless the name is a windshield-washer system part"),
+    ("ac_compressor", "AC compressor", "name has a 'compressor' token and an air/ac/condition token"),
+    ("condenser", "Condenser", "name has a 'condenser' token"),
+    ("evaporator", "Evaporator", "name has an 'evaporator' token"),
+    ("blower_motor", "Blower motor", "name has a 'blower' token"),
+    ("expansion_valve", "Expansion valve", "name has both 'expansion' and 'valve' tokens"),
+    ("wiring_harness", "Wiring harness", "name has a 'harness' token, or 'wiring'/'wire' with 'harness'"),
+    ("ev_inverter", "EV inverter", "name has an 'inverter' token"),
+    ("cvt_transmission", "CVT transmission", "name has a 'cvt' token, or 'continuously' with 'variable'"),
+    ("torque_converter", "Torque converter", "name has both 'torque' and 'converter' tokens"),
+]
+
+
+def fetch(url: str, timeout: int = 60) -> tuple[int, dict[str, str], bytes]:
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return response.status, dict(response.headers), response.read()
+    except urllib.error.HTTPError as exc:
+        return exc.code, dict(exc.headers or {}), b""
+
+
+def next_link(link_header: str | None, base: str) -> str | None:
+    for part in (link_header or "").split(","):
+        if 'rel="next"' in part:
+            return urllib.parse.urljoin(base, part.split(";")[0].strip().strip("<>"))
+    return None
+
+
+def tokens_of(stem: str) -> set[str]:
+    return {t for t in re.split(r"[^a-z0-9]+", stem.lower()) if t}
+
+
+def matches(target_id: str, low: str, tokens: set[str]) -> bool:
+    if target_id == "fasteners":
+        if not tokens & FASTENER_TOKENS:
+            return False
+        if any(word in low for word in WASHER_SYSTEM_WORDS):
+            return False
+        return True
+    if target_id == "ac_compressor":
+        return "compressor" in tokens and bool(tokens & {"air", "ac", "hvac", "condition", "conditioning"})
+    if target_id == "condenser":
+        return "condenser" in tokens
+    if target_id == "evaporator":
+        return "evaporator" in tokens
+    if target_id == "blower_motor":
+        return "blower" in tokens
+    if target_id == "expansion_valve":
+        return "expansion" in tokens and "valve" in tokens
+    if target_id == "wiring_harness":
+        return "harness" in tokens or (bool(tokens & {"wiring", "wire", "wires", "wireharness"}) and "harness" in low)
+    if target_id == "ev_inverter":
+        return "inverter" in tokens
+    if target_id == "cvt_transmission":
+        return "cvt" in tokens or ("continuously" in tokens and "variable" in tokens)
+    if target_id == "torque_converter":
+        return "torque" in tokens and "converter" in tokens
+    return False
+
+
+def main() -> int:
+    plan = json.loads(PLAN.read_text(encoding="utf-8"))
+    source = next((s for s in plan.get("sources", []) if s.get("id") == "nvidia-simready-car-parts"), None)
+    if not source:
+        print("FATAL: nvidia-simready-car-parts missing from the acquisition plan", file=sys.stderr)
+        return 1
+    prefix_map = {str(k).lower() for k in (source.get("prefix_map") or {})}
+    exclude = {str(k).lower() for k in (source.get("exclude_prefixes") or [])}
+    dataset_licence = source.get("license_type") or "CC-BY-4.0"
+
+    entries: list[dict[str, Any]] = []
+    url = TREE_URL
+    pages = 0
+    while url and pages < 20:
+        status, headers, body = fetch(url)
+        if status != 200:
+            print(f"FATAL: Hugging Face tree listing failed with HTTP {status}", file=sys.stderr)
+            return 1
+        entries.extend(json.loads(body.decode("utf-8")))
+        pages += 1
+        url = next_link(headers.get("Link") or headers.get("link"), url)
+        time.sleep(0.2)
+
+    files = [e for e in entries if str(e.get("path", "")).lower().endswith(".glb")]
+    unclassified: dict[str, dict[str, Any]] = defaultdict(lambda: {"count": 0, "bytes": 0, "examples": []})
+    target_hits: dict[str, list[dict[str, Any]]] = {t[0]: [] for t in TARGETS}
+    mapped_count = excluded_count = 0
+    for entry in files:
+        path = str(entry.get("path", ""))
+        stem = Path(path).stem
+        size = int(entry.get("size") or 0)
+        prefix = stem.split("_")[0].lower()
+        tokens = tokens_of(stem)
+        low = stem.lower()
+        is_mapped = prefix in prefix_map
+        is_excluded = prefix in exclude
+        if is_mapped:
+            mapped_count += 1
+        elif is_excluded:
+            excluded_count += 1
+        else:
+            bucket = unclassified[prefix]
+            bucket["count"] += 1
+            bucket["bytes"] += size
+            if len(bucket["examples"]) < 5:
+                bucket["examples"].append(stem)
+        for target_id, title, rule in TARGETS:
+            if matches(target_id, low, tokens):
+                target_hits[target_id].append({
+                    "id": stem,
+                    "prefix": prefix,
+                    "bytes": size,
+                    "download_url": f"{RESOLVE_BASE}/{urllib.parse.quote(stem)}.glb",
+                    "source_url": f"https://2dto3d.app/free-3d-models/car-parts#{stem}",
+                    "dataset_licence": dataset_licence,
+                    "dataset_licence_url": source.get("license_url"),
+                    "file_licence_verified": False,
+                    "sha256": None,
+                    "geometry_validated": False,
+                    "downloaded": False,
+                    "prefix_in_acquisition_plan": prefix in prefix_map,
+                    "rule": rule,
+                })
+    unclassified_total = sum(b["count"] for b in unclassified.values())
+    unclassified_bytes = sum(b["bytes"] for b in unclassified.values())
+    targets_out = []
+    for target_id, title, rule in TARGETS:
+        hits = sorted(target_hits[target_id], key=lambda h: (-h["bytes"], h["id"]))
+        targets_out.append({
+            "id": target_id,
+            "title": title,
+            "rule": rule,
+            "candidate_count": len(hits),
+            "candidates": hits[:80],
+            "note": "Candidates are file names from the dataset listing only: none was downloaded, its per-file licence, SHA-256 and geometry are not verified.",
+        })
+    out = {
+        "schema_version": "1.0",
+        "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/missing_parts_scan.py",
+        "note": "Directory listing scan of the approved SimReady mirror. No model file is downloaded: candidates carry their source URL, dataset licence and size, and null SHA-256 / geometry until an acquisition run verifies them. A file name is never evidence of a licence, of a part number or of fitment.",
+        "source": {
+            "dataset": "codepawl/simready-glb",
+            "dir": "glb",
+            "tree_api": TREE_URL,
+            "resolve_base": RESOLVE_BASE,
+            "dataset_licence": dataset_licence,
+            "dataset_licence_url": source.get("license_url"),
+            "pages_read": pages,
+        },
+        "file_count": len(files),
+        "mapped_prefix_count": mapped_count,
+        "excluded_prefix_count": excluded_count,
+        "unclassified_file_count": unclassified_total,
+        "unclassified_bytes": unclassified_bytes,
+        "unclassified_prefixes": [
+            {"prefix": k, "count": v["count"], "bytes": v["bytes"], "examples": v["examples"]}
+            for k, v in sorted(unclassified.items(), key=lambda kv: (-kv[1]["count"], kv[0]))
+        ],
+        "targets": targets_out,
+    }
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(
+        f"missing parts scan: {len(files)} files, mapped {mapped_count}, excluded {excluded_count}, "
+        f"unclassified {unclassified_total} across {len(unclassified)} prefixes"
+    )
+    for target in targets_out:
+        print(f"  {target['id']}: {target['candidate_count']} candidate(s)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

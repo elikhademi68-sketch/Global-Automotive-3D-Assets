@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "note": "Iranian-market priority vehicle list from the Phase 5 brief. Only the vehicle identity (marque, model name, market) is taken from the brief. Generation, model year, engine, transmission, trim and OEM part numbers are NOT asserted here: they stay null/empty until a reliable source is recorded with an evidence URL. existing_vehicle_record names a record that already exists in 06_METADATA/Models (its market field may say foreign; it is listed here because the brief puts it in the Iran priority group).",
+  "vehicles": [
+    {"vehicle_id": "Peugeot_206", "manufacturer_id": "peugeot", "model": "206", "market": "iran", "existing_vehicle_record": "Peugeot_206", "aliases": ["206"], "notes": "Stored vehicle record Peugeot_206 carries market foreign and model_year 1998-2012; the brief lists the 206 in the Iran priority group."},
+    {"vehicle_id": "Peugeot_207", "manufacturer_id": "peugeot", "model": "207", "market": "iran", "existing_vehicle_record": null, "aliases": ["207"], "notes": ""},
+    {"vehicle_id": "Peugeot_405", "manufacturer_id": "peugeot", "model": "405", "market": "iran", "existing_vehicle_record": null, "aliases": ["405"], "notes": ""},
+    {"vehicle_id": "Peugeot_Pars", "manufacturer_id": "pars_khodro", "model": "Peugeot Pars", "market": "iran", "existing_vehicle_record": "Peugeot_Pars", "aliases": ["Pars", "Peugeot Pars"], "notes": "Stored vehicle record Peugeot_Pars has brand Pars Khodro."},
+    {"vehicle_id": "Samand", "manufacturer_id": "iran_khodro", "model": "Samand", "market": "iran", "existing_vehicle_record": "Samand", "aliases": [], "notes": ""},
+    {"vehicle_id": "Dena", "manufacturer_id": "iran_khodro", "model": "Dena", "market": "iran", "existing_vehicle_record": "Dena", "aliases": [], "notes": ""},
+    {"vehicle_id": "Tara", "manufacturer_id": "iran_khodro", "model": "Tara", "market": "iran", "existing_vehicle_record": null, "aliases": [], "notes": ""},
+    {"vehicle_id": "Runna", "manufacturer_id": "iran_khodro", "model": "Runna", "market": "iran", "existing_vehicle_record": null, "aliases": [], "notes": ""},
+    {"vehicle_id": "Pride", "manufacturer_id": "saipa", "model": "Pride", "market": "iran", "existing_vehicle_record": "Pride", "aliases": [], "notes": ""},
+    {"vehicle_id": "Tiba", "manufacturer_id": "saipa", "model": "Tiba", "market": "iran", "existing_vehicle_record": null, "aliases": [], "notes": ""},
+    {"vehicle_id": "Quick", "manufacturer_id": "saipa", "model": "Quick", "market": "iran", "existing_vehicle_record": null, "aliases": [], "notes": ""},
+    {"vehicle_id": "Shahin", "manufacturer_id": "saipa", "model": "Shahin", "market": "iran", "existing_vehicle_record": "Shahin", "aliases": [], "notes": ""},
+    {"vehicle_id": "Renault_Logan", "manufacturer_id": "renault", "model": "Logan", "market": "iran", "existing_vehicle_record": null, "aliases": ["Logan", "L90"], "notes": "L90 is the local name reported for this model in Iran; the alias is from the brief's model family only."},
+    {"vehicle_id": "Renault_Sandero", "manufacturer_id": "renault", "model": "Sandero", "market": "iran", "existing_vehicle_record": null, "aliases": [], "notes": ""},
+    {"vehicle_id": "Chery_Tiggo", "manufacturer_id": "chery", "model": "Tiggo", "market": "iran", "existing_vehicle_record": null, "aliases": [], "notes": ""},
+    {"vehicle_id": "MVM_X22", "manufacturer_id": "mvm", "model": "X22", "market": "iran", "existing_vehicle_record": null, "aliases": [], "notes": ""},
+    {"vehicle_id": "MVM_X33", "manufacturer_id": "mvm", "model": "X33", "market": "iran", "existing_vehicle_record": null, "aliases": [], "notes": ""},
+    {"vehicle_id": "JAC_S5", "manufacturer_id": "jac", "model": "S5", "market": "iran", "existing_vehicle_record": null, "aliases": [], "notes": ""},
+    {"vehicle_id": "KMC_J7", "manufacturer_id": "kmc", "model": "J7", "market": "iran", "existing_vehicle_record": null, "aliases": [], "notes": ""},
+    {"vehicle_id": "Haima_S7", "manufacturer_id": "haima", "model": "S7", "market": "iran", "existing_vehicle_record": null, "aliases": [], "notes": ""},
+    {"vehicle_id": "BYD_Iran_Lineup", "manufacturer_id": "byd", "model": "BYD models available in Iran", "market": "iran", "existing_vehicle_record": null, "aliases": [], "notes": "The brief names the BYD marque for Iran without a model. The model name is null until a source names the models sold in Iran."}
+  ]
+}

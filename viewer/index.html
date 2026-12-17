@@ -3,61 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Global Automotive 3D Assets — Viewer</title>
+<title>Global Automotive 3D Assets — Parts Intelligence</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 14px/1.4 -apple-system, system-ui, sans-serif; background: #0d1014; color: #e8edf2; }
-  #app { display: grid; grid-template-columns: 340px 1fr; height: 100vh; }
-  @media (max-width: 760px) {
-    #app { grid-template-columns: 1fr; grid-template-rows: 52vh 1fr; }
-    #side { border-right: 0; border-bottom: 1px solid #1e2732; }
-    #hud { font-size: 11px; max-height: 44%; overflow: auto; }
+  body { margin: 0; font: 13px/1.4 -apple-system, system-ui, sans-serif; background: #0b0e12; color: #e6ecf3; }
+  #app { display: grid; grid-template-columns: 320px minmax(0, 1fr) 320px; height: 100vh; }
+  @media (max-width: 900px) {
+    #app { display: block; height: auto; }
+    body { overflow: auto; }
+    #left, #right { border: 0; border-bottom: 1px solid #1c2530; max-height: none; }
+    main { height: 46vh; }
+    #hud { font-size: 11px; max-height: 52%; overflow: auto; }
     #xray, #explode { width: 110px; }
   }
-  #side { overflow: auto; padding: 12px; border-right: 1px solid #1e2732; background: #11161c; }
-  h1 { font-size: 15px; margin: 0 0 8px; }
-  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #8fa3b8; margin: 14px 0 6px; }
-  #status { font-size: 12px; color: #8fa3b8; margin-bottom: 8px; }
-  input, select { width: 100%; margin: 0 0 6px; padding: 7px; border-radius: 6px; border: 1px solid #26303c; background: #0d1218; color: #e8edf2; font: inherit; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  #list, #vehiclePanel { display: grid; gap: 4px; margin-top: 8px; }
-  .item { text-align: left; padding: 7px 8px; border-radius: 6px; border: 1px solid #1f2a35; background: #0f151b; color: #e8edf2; cursor: pointer; font: inherit; }
-  .item[aria-current="true"] { border-color: #3b82f6; background: #132133; }
-  .item small { display: block; color: #8fa3b8; }
-  #hint { color: #8fa3b8; font-size: 12px; }
-  main { position: relative; }
+  aside, #right { overflow: auto; padding: 10px; background: #0f141a; }
+  #left { border-right: 1px solid #1c2530; }
+  #right { border-left: 1px solid #1c2530; }
+  h1 { font-size: 14px; margin: 0 0 4px; }
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #8da2b8; margin: 12px 0 5px; }
+  #status { font-size: 11px; color: #8da2b8; margin-bottom: 8px; }
+  input, select, button { font: inherit; }
+  input, select { width: 100%; margin: 0 0 5px; padding: 6px; border-radius: 5px; border: 1px solid #24303c; background: #0b1016; color: #e6ecf3; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .btn { padding: 6px 8px; border-radius: 5px; border: 1px solid #24303c; background: #131b24; color: #e6ecf3; cursor: pointer; }
+  .btn:hover { border-color: #3b82f6; }
+  .btn.primary { border-color: #2c5fa8; background: #12233a; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin-bottom: 8px; }
+  .tabs .btn[aria-selected="true"] { border-color: #3b82f6; background: #132338; }
+  .panel[hidden] { display: none; }
+  #list { display: grid; gap: 3px; }
+  .item { display: block; width: 100%; text-align: left; padding: 6px 7px; border-radius: 5px; border: 1px solid #1d2833; background: #0d131a; color: #e6ecf3; cursor: pointer; }
+  .item[aria-current="true"] { border-color: #3b82f6; background: #12243a; }
+  .item small { display: block; color: #8da2b8; }
+  .muted { color: #8da2b8; font-size: 11px; }
+  .badge { display: inline-block; padding: 0 5px; border-radius: 4px; border: 1px solid #2a3745; font-size: 10px; color: #9fb4c9; }
+  .badge.warn { border-color: #6b4a12; color: #e0b25c; }
+  .badge.ok { border-color: #1f5c3a; color: #6ad39a; }
+  details { border-left: 1px solid #1c2530; padding-left: 6px; margin: 2px 0 2px 4px; }
+  summary { cursor: pointer; padding: 2px 0; list-style-position: inside; }
+  summary::marker { color: #4b6178; }
+  .node-model > summary, .node-cat > summary { color: #cfe0f2; }
+  .tree-actions { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 4px; }
+  .tree-actions .btn { padding: 2px 6px; font-size: 11px; }
+  main { position: relative; min-width: 0; }
   canvas { width: 100%; height: 100%; display: block; }
-  #hud { position: absolute; left: 10px; bottom: 10px; right: 10px; padding: 10px; border-radius: 8px; background: rgba(13,16,20,.82); border: 1px solid #1f2a35; font-size: 12px; }
-  #title { font-weight: 600; margin-bottom: 6px; }
-  #controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 6px; }
-  #xray, #explode { width: 150px; vertical-align: middle; }
-  #info { color: #a9bccf; white-space: pre-wrap; }
-  #meta { color: #cfe0f0; white-space: pre-wrap; margin-top: 6px; }
+  #hud { position: absolute; left: 8px; bottom: 8px; right: 8px; padding: 8px 10px; border-radius: 7px; background: rgba(11,14,18,.86); border: 1px solid #1d2833; font-size: 12px; }
+  #title { font-weight: 600; margin-bottom: 5px; }
+  #controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 5px; }
+  #xray, #explode { width: 140px; vertical-align: middle; }
+  #info, #meta { color: #a9bccf; white-space: pre-wrap; }
+  #meta { margin-top: 5px; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 11px; }
+  table.cmp th, table.cmp td { border: 1px solid #1d2833; padding: 4px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  table.cmp th { color: #9fb4c9; font-weight: 600; background: #0d131a; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; }
+  .kv dt { color: #8da2b8; }
+  .kv dd { margin: 0; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
 <div id="app">
-  <aside id="side">
+  <aside id="left">
     <h1>Global Automotive 3D Assets</h1>
     <div id="status">loading index…</div>
-    <input id="search" placeholder="Search component name, model or OEM part number">
-    <select id="manufacturer"><option value="">All manufacturers (vehicle records)</option></select>
-    <div class="row">
-      <select id="vehicle"><option value="">All vehicle models</option></select>
-      <select id="year"><option value="">Any production year</option></select>
+    <div class="tabs" id="modeTabs">
+      <button class="btn" type="button" data-mode="explorer" aria-selected="true">Explorer</button>
+      <button class="btn" type="button" data-mode="compare" aria-selected="false">Compare</button>
+      <button class="btn" type="button" data-mode="assemblies" aria-selected="false">Assemblies</button>
     </div>
-    <select id="category"><option value="">All categories</option></select>
-    <div class="row">
-      <select id="accuracy"><option value="">Any accuracy</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
-      <select id="licence"><option value="">Any licence</option><option>CC0-1.0</option><option>CC-BY-4.0</option></select>
-    </div>
-    <select id="compat"><option value="">Any compatibility state</option><option value="A">A — verified OEM compatibility</option><option value="B">B — source-supported compatibility</option><option value="C">C — generic / unknown compatibility</option></select>
-    <h2>Vehicle components</h2>
-    <nav id="vehiclePanel"><div id="hint">Pick a vehicle record to list its compatible generic components by category.</div></nav>
-    <h2>Assets</h2>
-    <div id="list"></div>
+
+    <section class="panel" id="explorerPanel">
+      <input id="q" placeholder="Search component, model, part or asset id">
+      <select id="brand"><option value="">All manufacturers (46)</option></select>
+      <div class="row">
+        <select id="vehicle"><option value="">All vehicle models</option></select>
+        <select id="year"><option value="">Any year</option></select>
+      </div>
+      <select id="category"><option value="">All component categories</option></select>
+      <div class="row">
+        <select id="accuracy"><option value="">Any accuracy</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+        <select id="licence"><option value="">Any licence</option><option>CC0-1.0</option><option>CC-BY-4.0</option></select>
+      </div>
+      <div class="row">
+        <select id="compat"><option value="">Any compatibility</option><option value="A">A — verified OEM</option><option value="B">B — source supported</option><option value="C">C — generic</option></select>
+        <button class="btn" type="button" id="copyLink">Copy link</button>
+      </div>
+      <button class="btn" type="button" id="resetFilters">Clear filters</button>
+      <div class="muted" id="urlState"></div>
+
+      <h2>Vehicle hierarchy</h2>
+      <input id="treeSearch" placeholder="Filter the hierarchy">
+      <div class="tree-actions">
+        <button class="btn" type="button" id="expandAll">Expand all</button>
+        <button class="btn" type="button" id="collapseAll">Collapse</button>
+      </div>
+      <div id="tree" class="muted">loading hierarchy…</div>
+
+      <h2>Components</h2>
+      <div id="list"></div>
+    </section>
+
+    <section class="panel" id="comparePanel" hidden>
+      <div class="muted">Add two assets to compare their geometry and records. Comparison is visual only: two similar
+        parts are not necessarily interchangeable.</div>
+      <h2>Asset A</h2>
+      <select id="cmpA"><option value="">Pick an asset</option></select>
+      <h2>Asset B</h2>
+      <select id="cmpB"><option value="">Pick an asset</option></select>
+      <div class="row">
+        <button class="btn primary" type="button" id="compareBtn">Compare</button>
+        <button class="btn" type="button" id="clearCompare">Clear</button>
+      </div>
+      <div id="compareState" class="muted"></div>
+      <div id="compareTable"></div>
+      <div class="muted" style="margin-top:8px">Synchronised: one camera orbits and zooms both assets together at the same
+        scale (metres).</div>
+    </section>
+
+    <section class="panel" id="assembliesPanel" hidden>
+      <div class="muted">Reusable assembly coverage for the seven systems. A mechanically verified assembly is listed
+        only where component relationships have evidence; the radial exploded view is a visualisation.</div>
+      <div id="systemList"></div>
+    </section>
   </aside>
+
   <main>
     <canvas id="c"></canvas>
     <div id="hud">
@@ -65,11 +135,21 @@
       <div id="controls">
         <label>X-Ray opacity <input id="xray" type="range" min="0.05" max="1" step="0.05" value="1"></label>
         <label>Exploded view <input id="explode" type="range" min="0" max="1" step="0.05" value="0"></label>
+        <span class="badge" id="modeBadge">single asset</span>
       </div>
       <div id="info"></div>
       <div id="meta"></div>
     </div>
   </main>
+
+  <section id="right">
+    <h2>Technical information</h2>
+    <div id="technical" class="muted">No asset loaded.</div>
+    <h2>Compatibility</h2>
+    <div id="compatibility" class="muted">No asset loaded.</div>
+    <h2>Selection</h2>
+    <div id="selection" class="muted">Pick a component in the model or the list.</div>
+  </section>
 </div>
 <script type="importmap">
 {"imports": {
@@ -90,10 +170,13 @@ const state = window.__viewerState = {
   sizeMeters: null, meshes: null, materials: null, textures: null, picked: null,
   assetCount: 0, filteredCount: 0, vehicleCount: 0, manufacturerCount: 0,
   vehicle: null, manufacturer: null, compatState: null, compatCounts: null,
-  metadataPanel: null, filterNote: null,
+  metadataPanel: null, filterNote: null, mode: 'explorer',
   exploded: { asset: null, factor: 0, matched: 0, total: 0, basis: null, mechanicalRelationshipClaimed: null },
   vehiclePanel: { vehicle: null, categories: null, oemVerified: 0 },
-  dataFiles: { vehicles: false, manufacturers: false, compatibility: false, exploded: false }
+  compare: { a: null, b: null, loaded: false, rows: null },
+  tree: { nodes: 0, active: null },
+  url: null, sharedLink: null,
+  dataFiles: { vehicles: false, manufacturers: false, compatibility: false, exploded: false, hierarchy: false, iranian: false }
 };
 
 const canvas = document.getElementById('c');
@@ -101,15 +184,13 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0d1014);
+scene.background = new THREE.Color(0x0b0e12);
 const camera = new THREE.PerspectiveCamera(45, 1, 0.01, 5000);
 camera.position.set(2, 1.6, 3);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
-
 scene.add(new THREE.HemisphereLight(0xffffff, 0x1b2430, 1.1));
 const key = new THREE.DirectionalLight(0xffffff, 2.4);
 key.position.set(3, 5, 4);
@@ -117,28 +198,25 @@ scene.add(key);
 const fill = new THREE.DirectionalLight(0x9fc4ff, 1.0);
 fill.position.set(-4, 2, -3);
 scene.add(fill);
-
 await MeshoptDecoder.ready;
 state.meshoptReady = true;
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
+const $ = (id) => document.getElementById(id);
 let current = null;
+let compareGroup = null;
 const explodeBases = new Map();
 const highlight = { mesh: null, saved: [] };
-const xray = document.getElementById('xray');
-const explodeSlider = document.getElementById('explode');
-const titleEl = document.getElementById('title');
-const infoEl = document.getElementById('info');
-const metaEl = document.getElementById('meta');
-const statusEl = document.getElementById('status');
-const listEl = document.getElementById('list');
-const vehiclePanelEl = document.getElementById('vehiclePanel');
-
 let assets = [];
 let vehicles = [];
 let manufacturers = [];
 let explodedIndex = [];
+let hierarchyDoc = null;
+let assembliesDoc = null;
 const componentFiles = new Map();
+const compatFiles = new Map();
+const filters = { q: '', brand: '', vehicle: '', year: '', category: '', accuracy: '', licence: '', compat: '' };
+let mode = 'explorer';
 
 function resize() {
   const rect = canvas.getBoundingClientRect();
@@ -154,6 +232,15 @@ function materialsOf(o) {
   return Array.isArray(o.material) ? o.material : [o.material];
 }
 
+function disposeObject(root) {
+  if (!root) return;
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    for (const m of materialsOf(o)) if (m) { if (m.map) m.map.dispose(); m.dispose(); }
+    o.geometry?.dispose();
+  });
+}
+
 function applyXray(value) {
   if (!current) return;
   current.traverse((o) => {
@@ -167,7 +254,7 @@ function applyXray(value) {
     }
   });
 }
-xray.addEventListener('input', () => applyXray(Number(xray.value)));
+$('xray').addEventListener('input', () => applyXray(Number($('xray').value)));
 
 function clearHighlight() {
   if (!highlight.mesh) return;
@@ -179,7 +266,6 @@ function clearHighlight() {
   highlight.mesh = null;
   highlight.saved = [];
 }
-
 function highlightMesh(mesh) {
   clearHighlight();
   if (!mesh) return;
@@ -205,18 +291,19 @@ function applyExplode(factor) {
   state.exploded.matched = matched;
   return matched;
 }
-explodeSlider.addEventListener('input', () => applyExplode(Number(explodeSlider.value)));
+$('explode').addEventListener('input', () => applyExplode(Number($('explode').value)));
 
 const raycaster = new THREE.Raycaster();
 canvas.addEventListener('pointerdown', (event) => {
-  if (!current) return;
+  const target = current || compareGroup;
+  if (!target || typeof event.clientX !== 'number') return;
   const rect = canvas.getBoundingClientRect();
   const ndc = new THREE.Vector2(
     ((event.clientX - rect.left) / rect.width) * 2 - 1,
     -((event.clientY - rect.top) / rect.height) * 2 + 1
   );
   raycaster.setFromCamera(ndc, camera);
-  const hits = raycaster.intersectObject(current, true);
+  const hits = raycaster.intersectObject(target, true);
   if (hits.length) {
     const mesh = hits[0].object;
     state.picked = mesh.name || '(unnamed mesh)';
@@ -225,29 +312,558 @@ canvas.addEventListener('pointerdown', (event) => {
     state.picked = null;
     clearHighlight();
   }
-  infoEl.textContent = state.infoText + (state.picked ? `\nPicked part: ${state.picked} (highlighted)` : '');
+  $('selection').textContent = state.picked
+    ? `Picked part: ${state.picked} (highlighted)`
+    : 'No part picked at this point.';
+  if (state.infoText) {
+    $('info').textContent = state.infoText + (state.picked ? `\nPicked part: ${state.picked} (highlighted)` : '');
+  }
 });
 
-function componentInfo(entry) {
+// ------------------------------------------------------------------ data access
+async function fetchJson(path) {
+  const res = await fetch(path, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`${path} HTTP ${res.status}`);
+  return res.json();
+}
+
+async function ensureComponentFile(category) {
+  if (!category || componentFiles.has(category)) return componentFiles.get(category);
+  try {
+    const doc = await fetchJson('../data/components/' + category + '.json');
+    componentFiles.set(category, doc);
+  } catch (err) {
+    componentFiles.set(category, { assets: [] });
+  }
+  return componentFiles.get(category);
+}
+
+async function ensureCompatFile(vehicleId) {
+  if (!vehicleId || compatFiles.has(vehicleId)) return compatFiles.get(vehicleId);
+  try {
+    const doc = await fetchJson('../data/compatibility/vehicles/' + vehicleId + '.json');
+    compatFiles.set(vehicleId, doc);
+  } catch (err) {
+    compatFiles.set(vehicleId, null);
+  }
+  return compatFiles.get(vehicleId);
+}
+
+function recordFor(entry) {
   const file = componentFiles.get(entry.component_category);
   if (!file) return null;
   return (file.assets || []).find((a) => a.asset_id === entry.asset_id) || null;
 }
 
-async function ensureComponentFile(category) {
-  if (!category || componentFiles.has(category)) return;
+function vehicleById(id) {
+  return vehicles.find((v) => v.vehicle_id === id) || null;
+}
+
+function yearsOfVehicle(v) {
+  if (!v || v.model_year === null || v.model_year === undefined) return [];
+  const text = String(v.model_year);
+  const range = text.match(/(\d{4})\s*-\s*(\d{4})/);
+  if (range) {
+    const out = [];
+    for (let y = Number(range[1]); y <= Number(range[2]); y += 1) out.push(String(y));
+    return out;
+  }
+  return [text];
+}
+
+// ------------------------------------------------------------------ filters + URL
+function readFiltersFromDom() {
+  filters.q = $('q').value.trim();
+  filters.brand = $('brand').value;
+  filters.vehicle = $('vehicle').value;
+  filters.year = $('year').value;
+  filters.category = $('category').value;
+  filters.accuracy = $('accuracy').value;
+  filters.licence = $('licence').value;
+  filters.compat = $('compat').value;
+}
+
+function writeFiltersToDom() {
+  $('q').value = filters.q || '';
+  $('brand').value = filters.brand || '';
+  $('accuracy').value = filters.accuracy || '';
+  $('licence').value = filters.licence || '';
+  $('category').value = filters.category || '';
+  $('compat').value = filters.compat || '';
+  fillVehicleSelect(filters.vehicle || '');
+  $('year').value = filters.year || '';
+}
+
+function urlParams() {
+  const params = new URLSearchParams();
+  for (const key of ['brand', 'vehicle', 'year', 'category', 'accuracy', 'licence', 'compat']) {
+    if (filters[key]) params.set(key, filters[key]);
+  }
+  if (filters.q) params.set('part', filters.q);
+  if (state.loaded) params.set('asset', state.loaded);
+  if (mode !== 'explorer') params.set('tab', mode);
+  return params;
+}
+
+function syncUrl() {
+  const query = urlParams().toString();
+  const url = location.pathname + (query ? '?' + query : '');
+  state.url = query;
+  $('urlState').textContent = query ? `?${query}` : 'no filters — full list';
+  try { history.replaceState(null, '', url); } catch (err) { /* ignore */ }
+}
+
+$('copyLink').addEventListener('click', async () => {
+  const link = location.origin + location.pathname + (state.url ? '?' + state.url : '');
+  state.sharedLink = link;
+  let copied = false;
   try {
-    const res = await fetch('../data/components/' + category + '.json', { cache: 'no-store' });
-    if (res.ok) componentFiles.set(category, await res.json());
-    else componentFiles.set(category, { assets: [] });
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(link);
+      copied = true;
+    }
+  } catch (err) { copied = false; }
+  $('copyLink').textContent = copied ? 'Copied' : 'Link ready in the field';
+  setTimeout(() => { $('copyLink').textContent = 'Copy link'; }, 1800);
+});
+
+$('resetFilters').addEventListener('click', () => {
+  for (const key of Object.keys(filters)) filters[key] = '';
+  writeFiltersToDom();
+  renderAll();
+});
+
+function fillVehicleSelect(preset) {
+  const sel = $('vehicle');
+  const brandId = $('brand').value;
+  sel.replaceChildren();
+  const all = document.createElement('option');
+  all.value = '';
+  all.textContent = 'All vehicle models';
+  sel.appendChild(all);
+  const pool = brandId ? vehicles.filter((v) => v.manufacturer_id === brandId) : vehicles;
+  for (const v of pool) {
+    const opt = document.createElement('option');
+    opt.value = v.vehicle_id;
+    opt.textContent = `${v.manufacturer_name} ${v.model}${v.model_year ? ' · ' + v.model_year : ''}`;
+    sel.appendChild(opt);
+  }
+  if (preset && pool.some((v) => v.vehicle_id === preset)) sel.value = preset;
+  const years = new Set();
+  for (const v of (brandId ? pool : vehicles)) for (const y of yearsOfVehicle(v)) years.add(y);
+  const ysel = $('year');
+  const keep = preset ? ysel.value : ysel.value;
+  ysel.replaceChildren();
+  const anyYear = document.createElement('option');
+  anyYear.value = '';
+  anyYear.textContent = 'Any year';
+  ysel.appendChild(anyYear);
+  for (const y of [...years].sort()) {
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.textContent = y;
+    ysel.appendChild(opt);
+  }
+  if (keep) ysel.value = keep;
+}
+
+function matchingVehicles() {
+  return vehicles.filter((v) => {
+    if (filters.brand && v.manufacturer_id !== filters.brand) return false;
+    if (filters.vehicle && v.vehicle_id !== filters.vehicle) return false;
+    if (filters.year && !yearsOfVehicle(v).includes(filters.year)) return false;
+    return true;
+  });
+}
+
+async function allowedAssetIds() {
+  if (!(filters.brand || filters.vehicle || filters.year)) return null;
+  const ids = new Set();
+  for (const v of matchingVehicles()) {
+    for (const id of v.applicable_generic_component_asset_ids || []) ids.add(id);
+    for (const id of v.generic_proxy_asset_ids || []) ids.add(id);
+    const compat = await ensureCompatFile(v.vehicle_id);
+    const cats = (compat && compat.categories) || {};
+    for (const [cat, list] of Object.entries(cats)) {
+      if (cat === 'Complete_Vehicles') continue;
+      for (const id of list) ids.add(id);
+    }
+  }
+  return ids;
+}
+
+let filterToken = 0;
+async function renderList() {
+  const token = ++filterToken;
+  const allowed = await allowedAssetIds();
+  if (token !== filterToken) return;
+  const q = filters.q.toLowerCase();
+  const filtered = assets.filter((a) => {
+    if (filters.category && a.component_category !== filters.category) return false;
+    if (filters.accuracy && a.accuracy_class !== filters.accuracy) return false;
+    if (filters.licence && a.license_type !== filters.licence) return false;
+    if (filters.compat && filters.compat !== 'C') return false;
+    if (allowed && !allowed.has(a.asset_id)) return false;
+    if (!q) return true;
+    return [a.asset_id, a.component_name, a.vehicle_model, a.component_category]
+      .some((v) => (v || '').toLowerCase().includes(q));
+  });
+  state.filteredCount = filtered.length;
+  state.filterNote = allowed
+    ? `${matchingVehicles().length} vehicle record(s) in scope — generic assets compatible by category (state C, no OEM fitment)`
+    : null;
+  const listEl = $('list');
+  listEl.replaceChildren();
+  if (state.filterNote) {
+    const note = document.createElement('div');
+    note.className = 'muted';
+    note.textContent = state.filterNote;
+    listEl.appendChild(note);
+  }
+  if (filters.compat && filters.compat !== 'C') {
+    const none = document.createElement('div');
+    none.className = 'muted';
+    none.textContent = `No asset is compatibility state ${filters.compat}: every stored asset is state C (no OEM fitment data recorded).`;
+    listEl.appendChild(none);
+    return;
+  }
+  if (q && /^[a-z0-9-]{4,}$/.test(q) && !filtered.length) {
+    const note = document.createElement('div');
+    note.className = 'muted';
+    note.textContent = 'No component or vehicle matched. No OEM part number is recorded in the repository, so an OEM part number search returns no records.';
+    listEl.appendChild(note);
+  }
+  for (const entry of filtered.slice(0, 250)) {
+    const button = document.createElement('button');
+    button.className = 'item';
+    button.type = 'button';
+    button.innerHTML = `${(entry.component_name || entry.vehicle_model || entry.asset_id).replace(/</g, '&lt;')}<small>${entry.component_category || ''} · ${entry.accuracy_class || ''} · ${entry.license_type || ''}${entry.storage === 'github_release' ? ' · release' : ''}</small>`;
+    button.addEventListener('click', () => { loadAsset(entry); });
+    listEl.appendChild(button);
+  }
+  if (!filtered.length && !(filters.compat && filters.compat !== 'C') && !(q && /^[a-z0-9-]{4,}$/.test(q))) {
+    const empty = document.createElement('div');
+    empty.className = 'muted';
+    empty.textContent = 'No asset matches these filters.';
+    listEl.appendChild(empty);
+  }
+}
+
+// ------------------------------------------------------------------ hierarchy tree
+function detailNode(cls, labelHtml) {
+  const el = document.createElement('details');
+  if (cls) el.className = cls;
+  const sum = document.createElement('summary');
+  sum.innerHTML = labelHtml;
+  el.appendChild(sum);
+  return el;
+}
+
+function leafButton(labelHtml, onClick) {
+  const b = document.createElement('button');
+  b.className = 'item';
+  b.type = 'button';
+  b.innerHTML = labelHtml;
+  b.addEventListener('click', onClick);
+  return b;
+}
+
+let treeNodeCount = 0;
+function buildTree() {
+  const host = $('tree');
+  host.replaceChildren();
+  treeNodeCount = 0;
+  if (!hierarchyDoc) {
+    host.textContent = 'Hierarchy data unavailable.';
+    return;
+  }
+  for (const maker of hierarchyDoc.manufacturers || []) {
+    treeNodeCount += 1;
+    const makerEl = detailNode('node-maker', `<strong>${maker.name}</strong> <span class="badge">${maker.model_count} models</span> <span class="badge warn">${maker.verified_asset_count} verified</span> <small class="muted">${maker.country} · ${(maker.market_scope || []).join(', ')}</small>`);
+    const makerActions = document.createElement('div');
+    makerActions.className = 'tree-actions';
+    makerActions.appendChild(leafButton('Filter assets by manufacturer', () => {
+      filters.brand = maker.node_id;
+      filters.vehicle = '';
+      writeFiltersToDom();
+      renderAll();
+    }));
+    makerEl.appendChild(makerActions);
+    if (!(maker.models || []).length) {
+      const none = document.createElement('div');
+      none.className = 'muted';
+      none.textContent = 'No vehicle record for this manufacturer (identity record only).';
+      makerEl.appendChild(none);
+    }
+    for (const model of maker.models || []) {
+      treeNodeCount += 1;
+      const modelEl = detailNode('node-model', `${model.manufacturer_name || maker.name} ${model.model} <span class="badge">${model.model_year || 'year null'}</span> <span class="badge">${model.compatibility_state}</span> <span class="badge warn">${model.brand_verified_asset_count} verified assets</span>`);
+      const actions = document.createElement('div');
+      actions.className = 'tree-actions';
+      actions.appendChild(leafButton('Filter by vehicle', () => {
+        filters.brand = maker.node_id;
+        filters.vehicle = model.vehicle_id;
+        writeFiltersToDom();
+        renderAll();
+        state.vehicle = model.vehicle_id;
+      }));
+      modelEl.appendChild(actions);
+      const genGroup = detailNode('node-missing', `Generation <span class="badge warn">${(model.generations || []).length} · missing evidence</span>`);
+      genGroup.appendChild(Object.assign(document.createElement('div'), { className: 'muted', textContent: 'No generation supported by a source; stays empty (not a placeholder).' }));
+      modelEl.appendChild(genGroup);
+      for (const [label, value] of [['Production year', model.model_year || 'null'], ['Trim', 'null'], ['Engine', 'null'], ['Transmission', 'null']]) {
+        const row = document.createElement('div');
+        row.className = 'muted';
+        row.innerHTML = `${label}: <strong>${value}</strong>`;
+        modelEl.appendChild(row);
+      }
+      const catsGroup = detailNode('', `Component categories <span class="badge">${(model.categories || []).length}</span>`);
+      for (const cat of model.categories || []) {
+        treeNodeCount += 1;
+        const catEl = detailNode('node-cat', `${cat.category} <span class="badge">${cat.generic_asset_count} generic</span> ${cat.has_manufacturer_specific_assets ? '<span class="badge ok">brand</span>' : '<span class="badge warn">no brand asset</span>'}`);
+        catEl.addEventListener('toggle', async () => {
+          if (!catEl.open || catEl.dataset.loaded === '1') return;
+          catEl.dataset.loaded = '1';
+          const doc = await ensureComponentFile(cat.category);
+          let shown = 0;
+          for (const rec of doc.assets || []) {
+            const entry = assets.find((a) => a.asset_id === rec.asset_id);
+            if (!entry) continue;
+            shown += 1;
+            if (shown > 120) { break; }
+            catEl.appendChild(leafButton(`${rec.name.replace(/</g, '&lt;')}<small>${rec.subcategory || 'unclassified'} · ${rec.technical_accuracy.accuracy_class} · state ${rec.compatibility_state}</small>`, () => loadAsset(entry)));
+          }
+          if (!shown) {
+            const none = document.createElement('div');
+            none.className = 'muted';
+            none.textContent = 'No stored component in this category.';
+            catEl.appendChild(none);
+          } else if ((doc.assets || []).length > 120) {
+            const more = document.createElement('div');
+            more.className = 'muted';
+            more.textContent = `Showing 120 of ${(doc.assets || []).length}; use the list search to narrow.`;
+            catEl.appendChild(more);
+          }
+        });
+        catsGroup.appendChild(catEl);
+      }
+      modelEl.appendChild(catsGroup);
+      makerEl.appendChild(modelEl);
+    }
+    host.appendChild(makerEl);
+  }
+  state.tree = { nodes: treeNodeCount, active: null, manufacturers: (hierarchyDoc.manufacturers || []).length };
+}
+
+function filterTree() {
+  const query = $('treeSearch').value.trim().toLowerCase();
+  const items = $('tree').querySelectorAll('details');
+  if (!query) {
+    for (const d of items) d.hidden = false;
+    return;
+  }
+  const hit = (el) => (el.textContent || '').toLowerCase().includes(query);
+  for (const d of items) {
+    const ownSummary = d.querySelector('summary');
+    const flat = d.cloneNode(true);
+    for (const child of flat.querySelectorAll('details')) child.remove();
+    const selfHit = (flat.textContent || '').toLowerCase().includes(query);
+    d.hidden = !(selfHit);
+    if (selfHit) d.open = true;
+    if (ownSummary && selfHit) d.hidden = false;
+  }
+  for (const d of [...items].reverse()) {
+    if (d.hidden) continue;
+    const kids = [...d.children].filter((c) => c.tagName === 'DETAILS' && !c.hidden);
+    if (kids.length) d.open = true;
+  }
+}
+
+$('expandAll').addEventListener('click', () => {
+  for (const d of $('tree').querySelectorAll('details')) { d.hidden = false; d.open = true; }
+});
+$('collapseAll').addEventListener('click', () => {
+  for (const d of $('tree').querySelectorAll('details')) d.open = false;
+});
+$('treeSearch').addEventListener('input', filterTree);
+
+// ------------------------------------------------------------------ technical panels
+function kv(rows) {
+  const dl = document.createElement('dl');
+  dl.className = 'kv';
+  for (const [k, v] of rows) {
+    const dt = document.createElement('dt');
+    dt.textContent = k;
+    const dd = document.createElement('dd');
+    dd.textContent = v === null || v === undefined || v === '' ? 'null' : String(v);
+    dl.append(dt, dd);
+  }
+  return dl;
+}
+
+function renderTechnical(entry, record, loadedStats, meta) {
+  const host = $('technical');
+  host.replaceChildren();
+  const ta = record ? record.technical_accuracy : null;
+  host.appendChild(kv([
+    ['Asset id', entry.asset_id],
+    ['Name', entry.component_name || entry.asset_id],
+    ['Category', entry.component_category],
+    ['Subcategory', record ? record.subcategory : null],
+    ['Manufacturer', record ? record.manufacturer : null],
+    ['Compatible vehicles', record && (record.compatible_vehicles || []).length ? record.compatible_vehicles.join(', ') : null],
+    ['Accuracy class', entry.accuracy_class],
+    ['Scale confidence', ta ? ta.scale_confidence : null],
+    ['Geometry source', ta ? ta.geometry_source : null],
+    ['Units', ta ? ta.units : null],
+    ['World size (m)', loadedStats ? `${loadedStats.x} × ${loadedStats.y} × ${loadedStats.z}` : null],
+    ['Documented dimensions', ta && ta.known_dimensions ? JSON.stringify(ta.known_dimensions) : null],
+    ['Quantized bounds', ta ? String(ta.quantized_bounds) : null],
+    ['Triangles', entry.polygon_count ?? (meta && meta.polygon_count) ?? null],
+    ['Meshes / materials / textures', loadedStats ? `${loadedStats.meshes} / ${loadedStats.materials} / ${loadedStats.textures}` : null],
+    ['Licence', entry.license_type],
+    ['Attribution required', String(entry.attribution_required ?? null)],
+    ['Creator', meta ? meta.author : null],
+    ['Source', entry.source_url],
+    ['Storage', entry.storage || (entry.asset_url ? 'github_release' : 'repository')],
+    ['Validation', entry.validation_status]
+  ]));
+}
+
+function renderCompatibility(entry, record) {
+  const host = $('compatibility');
+  host.replaceChildren();
+  if (!record) {
+    host.textContent = 'Derived component record unavailable (component category file not loaded).';
+    return;
+  }
+  const badge = document.createElement('span');
+  badge.className = 'badge' + (record.compatibility_state === 'C' ? ' warn' : ' ok');
+  badge.textContent = `state ${record.compatibility_state} · ${record.compatibility_confidence}`;
+  host.appendChild(badge);
+  host.appendChild(kv([
+    ['State', record.compatibility_state],
+    ['Confidence', record.compatibility_confidence],
+    ['OEM part number', record.oem_part_number],
+    ['Alternative part numbers', (record.alternative_part_numbers || []).join(', ') || null],
+    ['Superseded part numbers', (record.superseded_part_numbers || []).join(', ') || null],
+    ['Compatible vehicles', (record.compatible_vehicles || []).join(', ') || null],
+    ['Evidence', record.compatibility_evidence],
+    ['Note', 'State C means no fitment evidence exists. Geometry never implies interchangeability.']
+  ]));
+}
+
+// ------------------------------------------------------------------ loading
+async function loadAsset(entry) {
+  if (mode !== 'explorer') setMode('explorer');
+  state.status = 'loading';
+  state.error = null;
+  state.loaded = null;
+  state.picked = null;
+  clearHighlight();
+  explodeBases.clear();
+  $('explode').value = '0';
+  await ensureComponentFile(entry.component_category);
+  const record = recordFor(entry);
+  $('title').textContent = `${entry.component_name || entry.vehicle_model || entry.asset_id}`;
+  $('status').textContent = `loading ${entry.asset_id}…`;
+  const url = entry.asset_url || (RAW_BASE + entry.local_path);
+  try {
+    const gltf = await loader.loadAsync(url);
+    if (compareGroup) { scene.remove(compareGroup); disposeObject(compareGroup); compareGroup = null; }
+    if (current) { scene.remove(current); disposeObject(current); }
+    current = gltf.scene;
+    scene.add(current);
+    applyXray(Number($('xray').value));
+
+    const box = new THREE.Box3().setFromObject(current);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    const radius = Math.max(size.length() / 2, 0.005);
+    controls.target.copy(center);
+    camera.position.set(center.x + radius * 1.5, center.y + radius * 1.0, center.z + radius * 1.9);
+    camera.near = Math.max(radius / 200, 0.001);
+    camera.far = radius * 200;
+    camera.updateProjectionMatrix();
+
+    let meshes = 0;
+    const mats = new Set();
+    const textures = new Set();
+    current.traverse((o) => {
+      if (!o.isMesh) return;
+      meshes += 1;
+      for (const m of materialsOf(o)) {
+        if (!m) continue;
+        mats.add(m.uuid);
+        for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) {
+          if (m[k]) textures.add(m[k].uuid);
+        }
+      }
+    });
+    const sizeMeters = { x: +size.x.toFixed(3), y: +size.y.toFixed(3), z: +size.z.toFixed(3) };
+    const loadedStats = { ...sizeMeters, meshes, materials: mats.size, textures: textures.size };
+    state.loaded = entry.asset_id;
+    state.sizeMeters = sizeMeters;
+    state.meshes = meshes;
+    state.materials = mats.size;
+    state.textures = textures.size;
+    state.compatState = record ? record.compatibility_state : 'C';
+    state.status = 'ready';
+    state.infoText = [
+      `id: ${entry.asset_id} · category: ${entry.component_category} · accuracy: ${entry.accuracy_class} · licence: ${entry.license_type}`,
+      `size (world, m): ${sizeMeters.x} × ${sizeMeters.y} × ${sizeMeters.z}`,
+      `meshes: ${meshes} · materials: ${mats.size} · textures: ${textures.size}`,
+      `compatibility state: ${state.compatState} (generic / unknown — no OEM fitment data)`,
+      `source: ${entry.source_url || ''}`
+    ].join('\n');
+    $('info').textContent = state.infoText;
+    $('status').textContent = `loaded ${entry.asset_id} (meshopt decoder active)`;
+    const meta = await loadMetadata(entry);
+    renderTechnical(entry, record, loadedStats, meta);
+    renderCompatibility(entry, record);
+    $('selection').textContent = 'Pick a component in the model to highlight it.';
+    await loadExplodedFor(entry);
+    syncUrl();
   } catch (err) {
-    componentFiles.set(category, { assets: [] });
+    state.status = 'error';
+    state.error = String((err && err.message) || err);
+    $('status').textContent = `error loading ${entry.asset_id}: ${state.error}`;
+    $('info').textContent = `Could not load ${url}\n${state.error}`;
+  }
+}
+
+async function loadMetadata(entry) {
+  $('meta').textContent = '';
+  if (!entry.metadata_path) return null;
+  try {
+    const res = await fetch('../' + entry.metadata_path, { cache: 'no-store' });
+    if (!res.ok) return null;
+    const meta = await res.json();
+    const units = meta.units_and_dimensions || {};
+    const tex = meta.texture_info || {};
+    const rep = meta.glb_report || {};
+    const storage = meta.storage === 'github_release' || meta.download_status === 'external_storage' ? 'github_release' : 'repository';
+    state.metadataPanel = {
+      asset_id: meta.asset_id, licence: meta.license_type, accuracy: meta.accuracy_class,
+      compatibility_state: 'C', storage
+    };
+    const lines = [
+      `metadata.json: accuracy ${meta.accuracy_class} — ${meta.accuracy_notes || ''}`,
+      `units: ${units.units || 'not stated'} — ${units.note || ''}`,
+      `extensions: ${(rep.extensions_used || []).join(', ') || 'none'} · attribution: ${meta.attribution_required === true ? 'required' : 'not required'}`,
+      meta.attribution_text ? `attribution: ${meta.attribution_text}` : ''
+    ];
+    $('meta').textContent = lines.filter(Boolean).join('\n');
+    return meta;
+  } catch (err) {
+    $('meta').textContent = `metadata.json unavailable: ${String((err && err.message) || err)}`;
+    return null;
   }
 }
 
 async function loadExplodedFor(entry) {
   state.exploded = { asset: entry.asset_id, factor: 0, matched: 0, total: 0, basis: null, mechanicalRelationshipClaimed: null };
-  explodeSlider.value = '0';
+  $('explode').value = '0';
   const info = explodedIndex.find((x) => x.asset_id === entry.asset_id);
   if (!info) return;
   try {
@@ -270,321 +886,275 @@ async function loadExplodedFor(entry) {
       o.userData.explodedOffset = comp.exploded_offset;
       explodeBases.set(o, o.position.clone());
     });
-    applyExplode(Number(explodeSlider.value));
+    applyExplode(Number($('explode').value));
   } catch (err) {
     state.exploded.error = String((err && err.message) || err);
   }
 }
 
-async function showMetadata(entry) {
-  metaEl.textContent = '';
-  if (!entry.metadata_path) return;
-  try {
-    const res = await fetch('../' + entry.metadata_path, { cache: 'no-store' });
-    if (!res.ok) return;
-    const meta = await res.json();
-    const units = meta.units_and_dimensions || {};
-    const tex = meta.texture_info || {};
-    const rep = meta.glb_report || {};
-    const storage = meta.storage === 'github_release' || meta.download_status === 'external_storage' ? 'github_release' : 'repository';
-    state.metadataPanel = {
-      asset_id: meta.asset_id,
-      licence: meta.license_type,
-      accuracy: meta.accuracy_class,
-      compatibility_state: 'C',
-      storage
-    };
-    const lines = [
-      `asset id: ${meta.asset_id} · type: ${meta.asset_type} · category: ${meta.component_category}`,
-      `licence: ${meta.license_type} · attribution required: ${meta.attribution_required === true} · commercial use: ${meta.commercial_use_permitted === true}`,
-      `creator: ${meta.author || 'unknown'} · storage: ${storage}`,
-      `accuracy: ${meta.accuracy_class} — ${meta.accuracy_notes || ''}`,
-      `compatibility state: C (generic / unknown) — no OEM part number or fitment data in this metadata.json`,
-      `units: ${units.units || 'not stated'} — ${units.note || ''}`,
-      `triangles: ${rep.triangles ?? meta.polygon_count ?? 'n/a'} · textures: ${tex.textures ?? rep.textures ?? 'n/a'} · extensions: ${(rep.extensions_used || []).join(', ') || 'none'}`,
-      `source: ${meta.source_url || ''}`,
-      meta.attribution_text ? `attribution: ${meta.attribution_text}` : ''
-    ];
-    metaEl.textContent = lines.filter(Boolean).join('\n');
-  } catch (err) {
-    metaEl.textContent = `metadata unavailable: ${String((err && err.message) || err)}`;
-  }
+// ------------------------------------------------------------------ compare mode
+function assetById(id) {
+  return assets.find((a) => a.asset_id === id) || null;
 }
 
-async function loadAsset(entry) {
-  state.status = 'loading';
-  state.error = null;
-  state.loaded = null;
-  state.picked = null;
-  clearHighlight();
-  explodeBases.clear();
-  explodeSlider.value = '0';
-  await ensureComponentFile(entry.component_category);
-  const record = componentInfo(entry);
-  state.compatState = 'C';
-  titleEl.textContent = `${entry.component_name || entry.vehicle_model || entry.asset_id}`;
-  statusEl.textContent = `loading ${entry.asset_id}…`;
+async function measureAsset(entry) {
   const url = entry.asset_url || (RAW_BASE + entry.local_path);
-  try {
-    const gltf = await loader.loadAsync(url);
-    if (current) {
-      scene.remove(current);
-      current.traverse((o) => {
-        if (o.isMesh) {
-          for (const m of materialsOf(o)) if (m) { if (m.map) m.map.dispose(); m.dispose(); }
-          o.geometry?.dispose();
-        }
-      });
+  const gltf = await loader.loadAsync(url);
+  const root = gltf.scene;
+  const box = new THREE.Box3().setFromObject(root);
+  const size = box.getSize(new THREE.Vector3());
+  let meshes = 0;
+  const mats = new Set();
+  const textures = new Set();
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    meshes += 1;
+    for (const m of materialsOf(o)) {
+      if (!m) continue;
+      mats.add(m.uuid);
+      for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) {
+        if (m[k]) textures.add(m[k].uuid);
+      }
     }
-    current = gltf.scene;
-    scene.add(current);
-    applyXray(Number(xray.value));
+  });
+  await ensureComponentFile(entry.component_category);
+  const record = recordFor(entry);
+  let meta = null;
+  if (entry.metadata_path) {
+    try {
+      const res = await fetch('../' + entry.metadata_path, { cache: 'no-store' });
+      if (res.ok) meta = await res.json();
+    } catch (err) { meta = null; }
+  }
+  return {
+    entry, root, record, meta, box,
+    stats: {
+      size: { x: +size.x.toFixed(3), y: +size.y.toFixed(3), z: +size.z.toFixed(3) },
+      meshes, materials: mats.size, textures: textures.size,
+      triangles: entry.polygon_count ?? (meta && meta.polygon_count) ?? null
+    }
+  };
+}
 
-    const box = new THREE.Box3().setFromObject(current);
+function renderCompareTable(results) {
+  const host = $('compareTable');
+  host.replaceChildren();
+  if (!results.length) {
+    state.compare = { a: null, b: null, loaded: false, rows: null };
+    return;
+  }
+  const table = document.createElement('table');
+  table.className = 'cmp';
+  const head = document.createElement('tr');
+  head.innerHTML = '<th>Field</th><th>A</th><th>B</th>';
+  table.appendChild(head);
+  state.compare = { a: results[0].entry.asset_id, b: results[1].entry.asset_id, loaded: results.length === 2, rows: null };
+  if (results.length !== 2) return;
+  const [a, b] = results;
+  const rows = [
+    ['Asset id', a.entry.asset_id, b.entry.asset_id],
+    ['Name', a.entry.component_name, b.entry.component_name],
+    ['Category', a.entry.component_category, b.entry.component_category],
+    ['Subcategory', a.record ? a.record.subcategory : null, b.record ? b.record.subcategory : null],
+    ['World size (m)', `${a.stats.size.x} × ${a.stats.size.y} × ${a.stats.size.z}`, `${b.stats.size.x} × ${b.stats.size.y} × ${b.stats.size.z}`],
+    ['Documented dimensions', a.record && a.record.technical_accuracy.known_dimensions ? JSON.stringify(a.record.technical_accuracy.known_dimensions) : null, b.record && b.record.technical_accuracy.known_dimensions ? JSON.stringify(b.record.technical_accuracy.known_dimensions) : null],
+    ['Triangles', a.stats.triangles, b.stats.triangles],
+    ['Meshes', a.stats.meshes, b.stats.meshes],
+    ['Materials', a.stats.materials, b.stats.materials],
+    ['Textures', a.stats.textures, b.stats.textures],
+    ['Accuracy class', a.entry.accuracy_class, b.entry.accuracy_class],
+    ['Scale confidence', a.record ? a.record.technical_accuracy.scale_confidence : null, b.record ? b.record.technical_accuracy.scale_confidence : null],
+    ['Geometry source', a.record ? a.record.technical_accuracy.geometry_source : null, b.record ? b.record.technical_accuracy.geometry_source : null],
+    ['Licence', a.entry.license_type, b.entry.license_type],
+    ['Attribution required', String(a.entry.attribution_required ?? null), String(b.entry.attribution_required ?? null)],
+    ['Compatibility state', a.record ? a.record.compatibility_state : 'C', b.record ? b.record.compatibility_state : 'C'],
+    ['Compatibility evidence', a.record ? a.record.compatibility_evidence : null, b.record ? b.record.compatibility_evidence : null],
+    ['OEM part number', a.record ? a.record.oem_part_number : null, b.record ? b.record.oem_part_number : null],
+    ['Metadata available', a.meta ? 'yes' : 'no', b.meta ? 'yes' : 'no'],
+    ['Source', a.entry.source_url, b.entry.source_url]
+  ];
+  for (const row of rows) {
+    const tr = document.createElement('tr');
+    for (const cell of row) {
+      const td = document.createElement('td');
+      td.textContent = cell === null || cell === undefined || cell === '' ? 'null' : String(cell);
+      tr.appendChild(td);
+    }
+    table.appendChild(tr);
+  }
+  host.appendChild(table);
+  state.compare.rows = rows.length;
+  $('compareState').textContent = `Comparing ${a.entry.asset_id} and ${b.entry.asset_id} at the same scale. Visual comparison only — not an interchangeability or fitment claim.`;
+}
+
+async function runCompare(idA, idB) {
+  const entryA = assetById(idA);
+  const entryB = assetById(idB);
+  if (!entryA || !entryB) {
+    $('compareState').textContent = 'Pick two stored assets to compare.';
+    return false;
+  }
+  if (idA === idB) {
+    $('compareState').textContent = 'Pick two different assets.';
+    return false;
+  }
+  $('compareState').textContent = 'Loading both assets…';
+  state.status = 'loading';
+  clearHighlight();
+  if (current) { scene.remove(current); disposeObject(current); current = null; }
+  if (compareGroup) { scene.remove(compareGroup); disposeObject(compareGroup); compareGroup = null; }
+  explodeBases.clear();
+  $('compareTable').replaceChildren();
+  state.mode = 'compare';
+  try {
+    const [a, b] = [await measureAsset(entryA), await measureAsset(entryB)];
+    const gap = Math.max(0.05, (a.stats.size.x + b.stats.size.x) * 0.08);
+    const cxA = -gap / 2 - a.stats.size.x / 2;
+    const cxB = gap / 2 + b.stats.size.x / 2;
+    a.root.position.set(cxA, 0, 0);
+    b.root.position.set(cxB, 0, 0);
+    compareGroup = new THREE.Group();
+    compareGroup.add(a.root, b.root);
+    scene.add(compareGroup);
+    const box = new THREE.Box3().setFromObject(compareGroup);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
-    const radius = Math.max(size.length() / 2, 0.005);
+    const radius = Math.max(size.length() / 2, 0.01);
     controls.target.copy(center);
-    camera.position.set(center.x + radius * 1.5, center.y + radius * 1.0, center.z + radius * 1.9);
+    camera.position.set(center.x + radius * 1.1, center.y + radius * 0.9, center.z + radius * 1.9);
     camera.near = Math.max(radius / 200, 0.001);
     camera.far = radius * 200;
     camera.updateProjectionMatrix();
-
-    let meshes = 0;
-    const mats = new Set();
-    const textures = new Set();
-    const parts = [];
-    current.traverse((o) => {
-      if (!o.isMesh) return;
-      meshes += 1;
-      if (parts.length < 40 && o.name) parts.push(o.name);
-      for (const m of materialsOf(o)) {
-        if (!m) continue;
-        mats.add(m.uuid);
-        for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) {
-          if (m[k]) textures.add(m[k].uuid);
-        }
-      }
-    });
-    state.loaded = entry.asset_id;
-    state.sizeMeters = { x: +size.x.toFixed(3), y: +size.y.toFixed(3), z: +size.z.toFixed(3) };
-    state.meshes = meshes;
-    state.materials = mats.size;
-    state.textures = textures.size;
-    state.status = 'ready';
-    const accuracy = record ? record.technical_accuracy : null;
-    state.compatState = record ? record.compatibility_state : 'C';
-    state.infoText = [
-      `id: ${entry.asset_id} · category: ${entry.component_category} · accuracy: ${entry.accuracy_class} · licence: ${entry.license_type}`,
-      `size (world, m): ${state.sizeMeters.x} × ${state.sizeMeters.y} × ${state.sizeMeters.z}`,
-      `meshes: ${meshes} · materials: ${mats.size} · textures: ${textures.size}`,
-      `compatibility state: ${state.compatState} (generic / unknown — no OEM fitment data)`,
-      accuracy ? `scale confidence: ${accuracy.scale_confidence} · subcategory: ${record.subcategory || 'unclassified'} · quantized bounds: ${accuracy.quantized_bounds}` : 'derived component record unavailable',
-      `source: ${entry.source_url || ''}`
+    renderCompareTable([a, b]);
+    $('title').textContent = `Compare: ${a.entry.asset_id} vs ${b.entry.asset_id}`;
+    $('info').textContent = [
+      `A: ${a.entry.asset_id} — ${a.stats.size.x} × ${a.stats.size.y} × ${a.stats.size.z} m, ${a.stats.triangles} triangles, state ${a.record ? a.record.compatibility_state : 'C'}`,
+      `B: ${b.entry.asset_id} — ${b.stats.size.x} × ${b.stats.size.y} × ${b.stats.size.z} m, ${b.stats.triangles} triangles, state ${b.record ? b.record.compatibility_state : 'C'}`,
+      'Shared scale in metres; one camera rotates and zooms both. Geometric comparison only — not engineering interchangeability.',
+      'Picking a part reports its name, as in the single-asset view.'
     ].join('\n');
-    infoEl.textContent = state.infoText;
-    statusEl.textContent = `loaded ${entry.asset_id} (meshopt decoder active)`;
-    await Promise.all([loadExplodedFor(entry), showMetadata(entry)]);
+    $('meta').textContent = '';
+    state.compare = { a: a.entry.asset_id, b: b.entry.asset_id, loaded: true, rows: 20,
+      aSize: a.stats.size, bSize: b.stats.size, aTriangles: a.stats.triangles, bTriangles: b.stats.triangles };
+    state.status = 'ready';
+    state.loaded = null;
+    state.mode = 'compare';
+    $('modeBadge').textContent = 'comparison';
+    syncUrl();
+    $('status').textContent = `comparing ${a.entry.asset_id} and ${b.entry.asset_id}`;
+    return true;
   } catch (err) {
     state.status = 'error';
     state.error = String((err && err.message) || err);
-    statusEl.textContent = `error loading ${entry.asset_id}: ${state.error}`;
-    infoEl.textContent = `Could not load ${url}\n${state.error}`;
+    $('compareState').textContent = `Could not load both assets: ${state.error}`;
+    return false;
   }
 }
 
-function yearsOfVehicle(v) {
-  if (v.model_year === null || v.model_year === undefined) return [];
-  const text = String(v.model_year);
-  const range = text.match(/(\d{4})\s*-\s*(\d{4})/);
-  if (range) {
-    const out = [];
-    for (let y = Number(range[1]); y <= Number(range[2]); y += 1) out.push(String(y));
-    return out;
-  }
-  return [text];
+function clearCompare() {
+  if (compareGroup) { scene.remove(compareGroup); disposeObject(compareGroup); compareGroup = null; }
+  renderCompareTable([]);
+  $('compareState').textContent = 'Comparison cleared.';
+  $('modeBadge').textContent = 'single asset';
+  $('title').textContent = 'Select an asset';
+  state.compare = { a: null, b: null, loaded: false, rows: null };
 }
 
-async function openVehicle(vehicleId) {
-  const vehicle = vehicles.find((v) => v.vehicle_id === vehicleId);
-  if (!vehicle) return;
-  state.vehicle = vehicleId;
-  state.manufacturer = vehicle.manufacturer_id;
-  const makerSel = document.getElementById('manufacturer');
-  makerSel.value = vehicle.manufacturer_id;
-  fillVehicleSelect();
-  document.getElementById('vehicle').value = vehicleId;
-  renderList();
-  vehiclePanelEl.replaceChildren();
-  const head = document.createElement('div');
-  head.className = 'item';
-  head.innerHTML = `${vehicle.manufacturer_name} ${vehicle.model}<small>${vehicle.model_year || 'year unspecified'} · state C · ${vehicle.brand_verified_asset_ids.length} brand-verified assets</small>`;
-  vehiclePanelEl.appendChild(head);
-  try {
-    const res = await fetch('../' + vehicle.compatPath, { cache: 'no-store' });
-    const compat = res.ok ? await res.json() : (vehicle.compatFile || {});
-    const cats = compat.categories || {};
-    let shown = 0;
-    for (const [cat, list] of Object.entries(cats)) {
-      if (cat === 'Complete_Vehicles' || !list.length) continue;
-      const btn = document.createElement('button');
-      btn.className = 'item';
-      btn.type = 'button';
-      btn.innerHTML = `${cat}<small>${list.length} generic assets (state C) — no OEM fitment</small>`;
-      btn.addEventListener('click', async () => {
-        const entry = assets.find((a) => a.asset_id === list[0]);
-        statusEl.textContent = `${vehicle.model}: loading a ${cat} generic asset (state C)…`;
-        if (entry) await loadAsset(entry);
-      });
-      vehiclePanelEl.appendChild(btn);
-      shown += 1;
-    }
-    if (!shown) {
-      const none = document.createElement('div');
-      none.textContent = 'No compatible component category has a stored asset.';
-      vehiclePanelEl.appendChild(none);
-    }
-    state.vehiclePanel = { vehicle: vehicleId, categories: Object.keys(cats).filter((c) => c !== 'Complete_Vehicles'), oemVerified: 0 };
-  } catch (err) {
-    const warn = document.createElement('div');
-    warn.textContent = `compatibility file unavailable: ${String((err && err.message) || err)}`;
-    vehiclePanelEl.appendChild(warn);
-  }
-}
-
-function fillVehicleSelect() {
-  const makerSel = document.getElementById('manufacturer');
-  const vehSel = document.getElementById('vehicle');
-  const yearSel = document.getElementById('year');
-  const makerId = makerSel.value;
-  const keepVehicle = vehSel.value;
-  vehSel.replaceChildren();
-  const all = document.createElement('option');
-  all.value = '';
-  all.textContent = 'All vehicle models';
-  vehSel.appendChild(all);
-  const pool = makerId ? vehicles.filter((v) => v.manufacturer_id === makerId) : vehicles;
-  for (const v of pool) {
-    const opt = document.createElement('option');
-    opt.value = v.vehicle_id;
-    opt.textContent = `${v.manufacturer_name} ${v.model}${v.model_year ? ' · ' + v.model_year : ''}`;
-    vehSel.appendChild(opt);
-  }
-  if (keepVehicle && pool.some((v) => v.vehicle_id === keepVehicle)) vehSel.value = keepVehicle;
-  const years = new Set();
-  for (const v of pool) for (const y of yearsOfVehicle(v)) years.add(y);
-  yearSel.replaceChildren();
-  const anyYear = document.createElement('option');
-  anyYear.value = '';
-  anyYear.textContent = 'Any production year';
-  yearSel.appendChild(anyYear);
-  for (const y of [...years].sort()) {
-    const opt = document.createElement('option');
-    opt.value = y;
-    opt.textContent = y;
-    yearSel.appendChild(opt);
-  }
-}
-
-function renderList() {
-  const q = document.getElementById('search').value.trim().toLowerCase();
-  const category = document.getElementById('category').value;
-  const accuracy = document.getElementById('accuracy').value;
-  const licence = document.getElementById('licence').value;
-  const compat = document.getElementById('compat').value;
-  const makerId = document.getElementById('manufacturer').value;
-  const vehicleId = document.getElementById('vehicle').value;
-  const year = document.getElementById('year').value;
-
-  // A manufacturer / vehicle / year filter scopes the list to the generic
-  // assets those vehicle records list as compatible (state C, by category).
-  // No stored asset is brand-specific, so a brand match would always be empty.
-  let allowedIds = null;
-  let compatNote = '';
-  const scopedVehicles = vehicles.filter((v) => {
-    if (makerId && v.manufacturer_id !== makerId) return false;
-    if (vehicleId && v.vehicle_id !== vehicleId) return false;
-    if (year && !yearsOfVehicle(v).includes(year)) return false;
-    return true;
-  });
-  if (makerId || vehicleId || year) {
-    allowedIds = new Set();
-    for (const v of scopedVehicles) {
-      for (const id of v.applicable_generic_component_asset_ids || []) allowedIds.add(id);
-      for (const id of v.generic_proxy_asset_ids || []) allowedIds.add(id);
-      const cats = (v.compatFile && v.compatFile.categories) || {};
-      for (const [cat, list] of Object.entries(cats)) {
-        if (cat === 'Complete_Vehicles') continue;
-        for (const id of list) allowedIds.add(id);
-      }
-    }
-    compatNote = `${scopedVehicles.length} vehicle record(s) in scope — showing generic assets compatible by category (state C, no OEM fitment)`;
-  }
-
-  const filtered = assets.filter((a) => {
-    if (category && a.component_category !== category) return false;
-    if (accuracy && a.accuracy_class !== accuracy) return false;
-    if (licence && a.license_type !== licence) return false;
-    if (compat && compat !== 'C') return false;
-    if (allowedIds && !allowedIds.has(a.asset_id)) return false;
-    if (!q) return true;
-    return [a.asset_id, a.component_name, a.vehicle_model, a.component_category]
-      .some((v) => (v || '').toLowerCase().includes(q));
-  });
-  state.filteredCount = filtered.length;
-  state.filterNote = compatNote || null;
-  state.compatFilter = compat || null;
-  listEl.replaceChildren();
-  if (compatNote) {
-    const note = document.createElement('div');
-    note.textContent = compatNote;
-    note.style.color = '#8fa3b8';
-    listEl.appendChild(note);
-  }
-  if (compat && compat !== 'C') {
-    const none = document.createElement('div');
-    none.textContent = `No asset is compatibility state ${compat}: every stored asset is state C (no OEM fitment data recorded).`;
-    listEl.appendChild(none);
+// ------------------------------------------------------------------ assemblies tab
+function renderAssemblies() {
+  const host = $('systemList');
+  host.replaceChildren();
+  if (!assembliesDoc) {
+    host.textContent = 'Assembly coverage data unavailable.';
     return;
   }
-  if (q && /^[a-z0-9-]{4,}$/.test(q) && !filtered.length) {
-    const note = document.createElement('div');
-    note.textContent = 'No component or vehicle matched. No OEM part number is recorded in the repository, so an OEM part number search returns no records.';
-    note.style.color = '#8fa3b8';
-    listEl.appendChild(note);
+  for (const system of assembliesDoc.systems || []) {
+    const el = detailNode('node-cat', `${system.title} <span class="badge ${system.mechanically_verified_assemblies.length ? 'ok' : 'warn'}">${system.mechanically_verified_assemblies.length} verified</span> <span class="badge">${system.visual_assemblies.length} visual</span>`);
+    el.appendChild(kv([
+      ['Component categories', Object.entries(system.generic_component_assets || {}).map(([k, v]) => `${k}: ${v}`).join(', ')],
+      ['State', system.state],
+      ['Mechanically verified assemblies', (system.mechanically_verified_assemblies || []).join(', ') || null],
+      ['Visual assemblies', (system.visual_assemblies || []).join(', ') || null],
+      ['Evidence', system.evidence]
+    ]));
+    host.appendChild(el);
   }
-  for (const entry of filtered.slice(0, 300)) {
-    const button = document.createElement('button');
-    button.className = 'item';
-    button.type = 'button';
-    button.innerHTML = `${(entry.component_name || entry.vehicle_model || entry.asset_id).replace(/</g, '&lt;')}<small>${entry.component_category || ''} · ${entry.accuracy_class || ''} · ${entry.license_type || ''} · state C${entry.storage === 'github_release' ? ' · release' : ''}</small>`;
-    button.addEventListener('click', () => {
-      listEl.querySelectorAll('.item').forEach((b) => b.removeAttribute('aria-current'));
-      button.setAttribute('aria-current', 'true');
-      loadAsset(entry);
+  const visual = assembliesDoc.exploded_assets || [];
+  for (const item of visual) {
+    const btn = leafButton(`Load exploded visualisation: ${item.asset_id}<small>${item.node_count} nodes · ${item.positions_basis} · mechanical claim: ${item.mechanical_relationship_claimed}</small>`, async () => {
+      const entry = assetById(item.asset_id);
+      if (entry) {
+        await loadAsset(entry);
+        $('explode').value = '1';
+        applyExplode(1);
+      }
     });
-    listEl.appendChild(button);
-  }
-  if (!filtered.length && !(compat && compat !== 'C') && !(q && /^[a-z0-9-]{4,}$/.test(q))) {
-    const empty = document.createElement('div');
-    empty.textContent = 'No asset matches these filters.';
-    listEl.appendChild(empty);
+    host.appendChild(btn);
   }
 }
 
-async function fetchJson(path) {
-  const res = await fetch(path, { cache: 'no-store' });
-  if (!res.ok) throw new Error(`${path} HTTP ${res.status}`);
-  return res.json();
+// ------------------------------------------------------------------ modes
+function setMode(next) {
+  mode = next;
+  state.mode = next;
+  for (const button of $('modeTabs').querySelectorAll('button')) {
+    button.setAttribute('aria-selected', button.dataset.mode === next ? 'true' : 'false');
+  }
+  $('explorerPanel').hidden = next !== 'explorer';
+  $('comparePanel').hidden = next !== 'compare';
+  $('assembliesPanel').hidden = next !== 'assemblies';
+  $('modeBadge').textContent = next === 'compare' ? 'comparison' : next === 'assemblies' ? 'assemblies' : (state.loaded ? 'single asset' : 'single asset');
+  syncUrl();
+}
+for (const button of $('modeTabs').querySelectorAll('button')) {
+  button.addEventListener('click', () => setMode(button.dataset.mode));
 }
 
+function renderAll() {
+  readFiltersFromDom();
+  fillVehicleSelect(filters.vehicle || '');
+  state.vehicle = filters.vehicle || null;
+  state.manufacturer = filters.brand || null;
+  renderList();
+  syncUrl();
+}
+
+for (const id of ['q', 'category', 'accuracy', 'licence', 'compat']) {
+  $(id).addEventListener('input', renderAll);
+}
+$('brand').addEventListener('change', () => {
+  filters.brand = $('brand').value;
+  readFiltersFromDom();
+  fillVehicleSelect('');
+  renderAll();
+});
+$('vehicle').addEventListener('change', () => {
+  filters.vehicle = $('vehicle').value;
+  readFiltersFromDom();
+  renderAll();
+  if (filters.vehicle) {
+    const compat = compatFiles.get(filters.vehicle);
+    state.vehiclePanel = {
+      vehicle: filters.vehicle,
+      categories: compat ? Object.keys(compat.categories || {}).filter((c) => c !== 'Complete_Vehicles') : null,
+      oemVerified: 0
+    };
+  }
+});
+$('year').addEventListener('change', renderAll);
+$('compareBtn').addEventListener('click', () => runCompare($('cmpA').value, $('cmpB').value));
+$('clearCompare').addEventListener('click', clearCompare);
+
+// ------------------------------------------------------------------ boot
 try {
-  const [index, vehicleIndex, makerIndex, compatIndex, exploded] = await Promise.all([
+  const [index, vehicleIndex, makerIndex, compatIndex, exploded, hierarchy, assemblies] = await Promise.all([
     fetchJson('../ASSET_INDEX.json'),
     fetchJson('../data/vehicles/index.json').catch(() => null),
     fetchJson('../data/manufacturers/index.json').catch(() => null),
     fetchJson('../data/compatibility/index.json').catch(() => null),
-    fetchJson('../data/exploded/index.json').catch(() => null)
+    fetchJson('../data/exploded/index.json').catch(() => null),
+    fetchJson('../data/hierarchy/index.json').catch(() => null),
+    fetchJson('../data/exploded/assemblies.json').catch(() => null)
   ]);
   assets = index.assets || [];
   state.assetCount = assets.length;
@@ -592,17 +1162,18 @@ try {
   state.dataFiles.manufacturers = !!makerIndex;
   state.dataFiles.compatibility = !!compatIndex;
   state.dataFiles.exploded = !!exploded;
+  state.dataFiles.hierarchy = !!hierarchy;
   state.compatCounts = compatIndex ? compatIndex.counts : null;
+  explodedIndex = (exploded && exploded.assets) || [];
+  hierarchyDoc = hierarchy;
+  assembliesDoc = assemblies;
   if (compatIndex && compatIndex.counts) {
     const c = compatIndex.counts;
-    const compatSelect = document.getElementById('compat');
-    compatSelect.options[1].textContent = `A — verified OEM compatibility (${c.A})`;
-    compatSelect.options[2].textContent = `B — source-supported compatibility (${c.B})`;
-    compatSelect.options[3].textContent = `C — generic / unknown compatibility (${c.C})`;
+    $('compat').options[1].textContent = `A — verified OEM (${c.A})`;
+    $('compat').options[2].textContent = `B — source supported (${c.B})`;
+    $('compat').options[3].textContent = `C — generic (${c.C})`;
   }
-  explodedIndex = (exploded && exploded.assets) || [];
-
-  const categorySelect = document.getElementById('category');
+  const catSel = $('category');
   const seen = new Set();
   for (const a of assets) {
     const cat = a.component_category;
@@ -610,86 +1181,112 @@ try {
       seen.add(cat);
       const opt = document.createElement('option');
       opt.value = cat;
-      opt.textContent = cat;
-      categorySelect.appendChild(opt);
+      opt.textContent = `${cat} (${assets.filter((x) => x.component_category === cat).length})`;
+      catSel.appendChild(opt);
     }
   }
-
   if (makerIndex) {
     manufacturers = makerIndex.manufacturers || [];
     state.manufacturerCount = manufacturers.length;
-    const makerSel = document.getElementById('manufacturer');
+    const brandSel = $('brand');
+    brandSel.options[0].textContent = `All manufacturers (${manufacturers.length})`;
     for (const m of manufacturers) {
       const opt = document.createElement('option');
       opt.value = m.id;
-      opt.textContent = `${m.name} (${m.catalog_vehicle_count} vehicle record${m.catalog_vehicle_count === 1 ? '' : 's'})`;
-      makerSel.appendChild(opt);
+      opt.textContent = `${m.name} · ${m.catalog_vehicle_count} vehicle record${m.catalog_vehicle_count === 1 ? '' : 's'}`;
+      brandSel.appendChild(opt);
     }
   }
   if (vehicleIndex) {
     vehicles = vehicleIndex.vehicles || [];
     state.vehicleCount = vehicles.length;
     await Promise.all(vehicles.map(async (v) => {
-      const rel = 'data/compatibility/vehicles/' + v.vehicle_id + '.json';
-      v.compatPath = rel;
-      try {
-        v.compatFile = await fetchJson('../' + rel);
-      } catch (err) {
-        v.compatFile = null;
-      }
       try {
         const full = await fetchJson('../data/vehicles/' + v.vehicle_id + '.json');
-        v.brand_verified_asset_ids = full.brand_verified_asset_ids || [];
         v.applicable_generic_component_asset_ids = full.applicable_generic_component_asset_ids || [];
         v.generic_proxy_asset_ids = full.generic_proxy_asset_ids || [];
+        v.brand_verified_asset_ids = full.brand_verified_asset_ids || [];
       } catch (err) {
-        v.brand_verified_asset_ids = [];
         v.applicable_generic_component_asset_ids = [];
         v.generic_proxy_asset_ids = [];
+        v.brand_verified_asset_ids = [];
       }
     }));
-    fillVehicleSelect();
   }
-
-  for (const id of ['search', 'category', 'accuracy', 'licence', 'compat']) {
-    document.getElementById(id).addEventListener('input', renderList);
+  for (const sel of [$('cmpA'), $('cmpB')]) {
+    for (const a of assets) {
+      const opt = document.createElement('option');
+      opt.value = a.asset_id;
+      opt.textContent = `${a.component_name || a.asset_id} · ${a.component_category}`;
+      sel.appendChild(opt);
+    }
   }
-  document.getElementById('manufacturer').addEventListener('change', () => {
-    fillVehicleSelect();
-    renderList();
-  });
-  document.getElementById('vehicle').addEventListener('change', (event) => {
-    if (event.target.value) openVehicle(event.target.value);
-    else { state.vehicle = null; renderList(); }
-  });
-  document.getElementById('year').addEventListener('change', renderList);
+  fillVehicleSelect('');
+  buildTree();
+  renderAssemblies();
 
-  renderList();
-  statusEl.textContent = `${assets.length} assets indexed · ${vehicles.length} vehicle records · ${manufacturers.length} manufacturers — pick one`;
-  state.status = 'index-ready';
   const params = new URLSearchParams(location.search);
+  filters.brand = params.get('brand') || '';
+  filters.vehicle = params.get('vehicle') || '';
+  filters.year = params.get('year') || '';
+  filters.category = params.get('category') || '';
+  filters.accuracy = params.get('accuracy') || '';
+  filters.licence = params.get('licence') || '';
+  filters.compat = params.get('compatibility') || '';
+  filters.q = params.get('part') || params.get('q') || '';
+  writeFiltersToDom();
+  if (params.get('tab') === 'compare' || params.get('tab') === 'assemblies') setMode(params.get('tab'));
+  renderAll();
   const wanted = params.get('asset');
-  if (wanted) {
-    const entry = assets.find((a) => a.asset_id === wanted);
-    if (entry) await loadAsset(entry);
-  }
-  if (params.get('vehicle')) await openVehicle(params.get('vehicle'));
+  $('status').textContent = `${assets.length} assets · ${vehicles.length} vehicle records · ${manufacturers.length} manufacturers — pick one`;
+  state.status = 'index-ready';
+
   window.__viewerApi = {
     loadAssetId: async (id) => {
-      const e = assets.find((a) => a.asset_id === id);
+      const e = assetById(id);
       if (!e) throw new Error('unknown asset id ' + id);
       return loadAsset(e);
     },
-    selectVehicle: openVehicle,
+    selectVehicle: async (id) => {
+      filters.vehicle = id;
+      writeFiltersToDom();
+      renderAll();
+      return id;
+    },
+    setFilters: (next) => {
+      for (const key of Object.keys(filters)) {
+        if (next && key in next) filters[key] = next[key] || '';
+      }
+      writeFiltersToDom();
+      renderAll();
+      return { ...filters };
+    },
+    setMode,
+    compare: async (a, b) => {
+      $('cmpA').value = a;
+      $('cmpB').value = b;
+      return runCompare(a, b);
+    },
+    clearCompare,
     setExplode: (factor) => {
-      explodeSlider.value = String(factor);
+      $('explode').value = String(factor);
       return applyExplode(Number(factor));
-    }
+    },
+    getState: () => JSON.parse(JSON.stringify(state))
   };
+
+  if (wanted) {
+    const entry = assetById(wanted);
+    if (entry) await loadAsset(entry);
+  }
+  if (params.get('compare')) {
+    const [a, b] = params.get('compare').split(',');
+    if (a && b) await runCompare(a, b);
+  }
 } catch (err) {
   state.status = 'error';
   state.error = String((err && err.message) || err);
-  statusEl.textContent = `index error: ${state.error}`;
+  $('status').textContent = `index error: ${state.error}`;
 }
 </script>
 </body>

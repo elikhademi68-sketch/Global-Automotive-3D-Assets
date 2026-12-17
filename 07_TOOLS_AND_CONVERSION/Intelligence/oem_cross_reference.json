@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "note": "OEM cross-reference data drop for the Phase 5 compatibility engine. It starts empty on purpose: an entry is only accepted with a traceable evidence URL and evidence date, and no public OEM parts catalogue was searched or licensed in this phase. The builder (Intelligence/build_intelligence.py) reads this file; every entry whose evidence is missing or invalid is rejected and reported, and no asset is ever promoted to state A or B without an entry naming the part number (A) or the fitment document (B). Never infer compatibility from visual similarity or from a part name.",
+  "compatibility_states": {
+    "A": "Verified OEM compatibility: the entry names an OEM part number and an OEM fitment source (parts catalogue, service document, OEM portal) with an evidence URL and date.",
+    "B": "Source-supported compatibility: the entry names a source that documents fitment to the vehicle (year range, engine code, catalogue listing) with an evidence URL and date, without an OEM part number.",
+    "C": "Generic / unknown compatibility: no fitment evidence in the repository."
+  },
+  "entry_fields": [
+    "entry_id", "asset_id", "state", "manufacturer_id", "vehicle_id", "model_year",
+    "engine_code", "transmission_code", "oem_part_number", "alternative_part_numbers",
+    "superseded_part_numbers", "fitment_statement", "evidence_source", "evidence_url",
+    "evidence_date", "evidence_quote", "notes"
+  ],
+  "entries": [],
+  "catalogue_sources": [
+    {"id": "oem_parts_portals", "name": "OEM and licensed parts catalogues (manufacturer parts portals such as Peugeot, Renault, Toyota, Hyundai/Kia parts catalogues; regional parts catalogues)", "url": null, "status": "not_searched", "notes": "Requires an account or license agreement on every portal; no terms were reviewed in this phase and no part number was copied."},
+    {"id": "public_parts_catalogues", "name": "Public parts-catalogue sites (parts cross-reference databases)", "url": null, "status": "not_searched", "notes": "Public interfaces exist, but redistribution/terms and data quality were not verified in this phase; a source only becomes a source once its terms are recorded."},
+    {"id": "service_documents", "name": "Service and workshop documents", "url": null, "status": "not_searched", "notes": "Not distributed with any stored asset; no fitment document is in the repository."}
+  ],
+  "rejected_entry_rules": [
+    "An entry without evidence_url or evidence_date is rejected.",
+    "A state A entry without both oem_part_number and an OEM fitment source is rejected.",
+    "A state B entry without a fitment_statement naming the vehicle is rejected.",
+    "An entry whose asset_id is not a stored asset is rejected.",
+    "Visual similarity, part names and bounding-box sizes are never accepted as evidence."
+  ]
+}

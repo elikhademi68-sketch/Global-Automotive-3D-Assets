@@ -53,6 +53,7 @@ COVERAGE_PATH = TOOLS / "Discovery" / "discovery_coverage.json"
 PROBE_PATH = ROOT / "06_METADATA" / "Acquisition" / "source_probe.json"
 ACQ_REPORT_PATH = ROOT / "06_METADATA" / "Acquisition" / "acquisition_report.json"
 ACQ_PLAN_PATH = TOOLS / "Acquisition" / "acquisition_plan.json"
+OEM_PATH = HERE / "oem_cross_reference.json"
 
 COMPAT_STATES = {
     "A": "Verified OEM compatibility - manufacturer or OEM source names the part number and fitment",
@@ -394,6 +395,58 @@ def manufacturer_lookup(catalog: dict[str, Any]) -> dict[str, str]:
     return lookup
 
 
+def load_oem_entries(asset_ids: set[str]) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
+    """Read the curated OEM cross-reference drop and accept only evidence-backed entries.
+
+    Returns (accepted entries keyed by asset_id, rejected entries with the reason).
+    An entry without an evidence URL and date, without a stored asset id, or
+    without the part number (state A) / fitment statement (state B) that its state
+    requires is rejected; it never changes an asset's compatibility state.
+    """
+    doc = load_json(OEM_PATH)
+    accepted: dict[str, dict[str, Any]] = {}
+    rejected: list[dict[str, Any]] = []
+    if not isinstance(doc, dict):
+        return accepted, rejected
+    for raw in doc.get("entries") or []:
+        if not isinstance(raw, dict):
+            continue
+        entry_id = str(raw.get("entry_id") or "")
+        state = str(raw.get("state") or "")
+        problems = []
+        if state not in {"A", "B"}:
+            problems.append("state must be A or B")
+        asset_id = str(raw.get("asset_id") or "")
+        if asset_id not in asset_ids:
+            problems.append("asset_id is not a stored asset")
+        for key in ("evidence_url", "evidence_date", "evidence_source"):
+            if not str(raw.get(key) or "").strip():
+                problems.append(f"missing {key}")
+        evidence_url = str(raw.get("evidence_url") or "")
+        if not evidence_url.startswith("https://"):
+            problems.append("evidence_url must be https")
+        if state == "A" and not str(raw.get("oem_part_number") or "").strip():
+            problems.append("state A needs oem_part_number")
+        if state == "B" and not str(raw.get("fitment_statement") or "").strip():
+            problems.append("state B needs fitment_statement")
+        if problems:
+            rejected.append({"entry_id": entry_id, "asset_id": asset_id, "state": state, "reasons": problems})
+            continue
+        vehicle_ids = raw.get("vehicle_ids") if isinstance(raw.get("vehicle_ids"), list) else []
+        accepted[asset_id] = {
+            "entry_id": entry_id,
+            "state": state,
+            "manufacturer_id": raw.get("manufacturer_id"),
+            "vehicle_ids": sorted(str(v) for v in vehicle_ids),
+            "oem_part_number": raw.get("oem_part_number") or None,
+            "alternative_part_numbers": list(raw.get("alternative_part_numbers") or []),
+            "superseded_part_numbers": list(raw.get("superseded_part_numbers") or []),
+            "evidence": f"{raw.get('evidence_source')} (`{evidence_url}`, {raw.get('evidence_date')}): "
+            + str(raw.get("fitment_statement") or raw.get("evidence_quote") or "OEM fitment source named in the entry"),
+        }
+    return accepted, rejected
+
+
 # --------------------------------------------------------------------------- collect
 def collect_assets() -> list[dict[str, Any]]:
     assets: list[dict[str, Any]] = []
@@ -410,7 +463,7 @@ def collect_assets() -> list[dict[str, Any]]:
     return assets
 
 
-def component_record(item: dict[str, Any]) -> dict[str, Any]:
+def component_record(item: dict[str, Any], oem: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
     meta = item["meta"]
     source_id = source_id_for(meta)
     report = meta.get("glb_report") or {}
@@ -429,6 +482,14 @@ def component_record(item: dict[str, Any]) -> dict[str, Any]:
         tex_count = report.get("textures")
     if img_count is None:
         img_count = report.get("images")
+    entry = (oem or {}).get(meta["asset_id"])
+    state = entry["state"] if entry else "C"
+    evidence = entry["evidence"] if entry else (
+        "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: "
+        + str(meta.get("brand") or "null")
+        + ")."
+    )
+    confidence = {"A": "verified", "B": "source_supported"}.get(state, "unknown")
     record = {
         "schema_version": "1.0",
         "asset_id": meta["asset_id"],
@@ -449,10 +510,19 @@ def component_record(item: dict[str, Any]) -> dict[str, Any]:
         "polygon_count": meta.get("polygon_count"),
         "preview_path": meta.get("preview_path"),
         "validation_status": meta.get("validation_status"),
-        "compatibility_state": "C",
-        "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: "
-        + str(meta.get("brand") or "null")
-        + ").",
+        "manufacturer": entry.get("manufacturer_id") if entry else None,
+        "compatible_vehicles": entry.get("vehicle_ids", []) if entry else [],
+        "oem_part_number": entry.get("oem_part_number") if entry else None,
+        "alternative_part_numbers": entry.get("alternative_part_numbers", []) if entry else [],
+        "superseded_part_numbers": entry.get("superseded_part_numbers", []) if entry else [],
+        "dimensions": {
+            "known": known,
+            "bbox_model_units": bbox,
+            "quantized_bounds": "KHR_mesh_quantization" in extensions,
+        },
+        "compatibility_state": state,
+        "compatibility_confidence": confidence,
+        "compatibility_evidence": evidence,
         "technical_accuracy": {
             "accuracy_class": meta.get("accuracy_class"),
             "geometry_source": f"{meta.get('author') or 'unknown creator'}; glTF generator {report.get('generator') or 'unknown'}",
@@ -536,7 +606,12 @@ def main() -> int:
         print("FATAL: no asset metadata.json found under the asset roots", file=sys.stderr)
         return 1
 
-    components = [component_record(item) for item in assets if (item["meta"].get("asset_type") != "complete_vehicle")]
+    components = []
+    oem_entries, oem_rejected = load_oem_entries({item["meta"]["asset_id"] for item in assets})
+    for item in assets:
+        if item["meta"].get("asset_type") == "complete_vehicle":
+            continue
+        components.append(component_record(item, oem_entries))
     all_records = []
     for item in assets:
         meta = item["meta"]
@@ -696,13 +771,13 @@ def main() -> int:
     compat_records = [
         {
             "asset_id": record["asset_id"],
-            "state": "C",
-            "manufacturer": None,
+            "state": record["compatibility_state"],
+            "manufacturer": record["manufacturer"],
             "vehicle_model": None,
             "year_range": None,
-            "oem_part_number": None,
-            "alternative_part_numbers": [],
-            "confidence": "unknown",
+            "oem_part_number": record["oem_part_number"],
+            "alternative_part_numbers": record["alternative_part_numbers"],
+            "confidence": record["compatibility_confidence"],
             "evidence": record["compatibility_evidence"],
         }
         for record in components
@@ -725,6 +800,32 @@ def main() -> int:
             for v in vehicles
         ],
         "asset_records": compat_records,
+    })
+    oem_doc = load_json(OEM_PATH) or {}
+    write_json(DATA_DIR / "compatibility" / "oem_cross_reference.json", {
+        "schema_version": "1.0",
+        "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
+        "source_drop": "07_TOOLS_AND_CONVERSION/Intelligence/oem_cross_reference.json",
+        "note": "OEM part numbers, alternative and superseded numbers, vehicle application and evidence for assets whose compatibility is state A or B. An entry is accepted only with an https evidence URL, an evidence date and a source; every other entry is listed under rejected_entries and changes nothing. The drop is empty in Phase 5 because no public OEM parts catalogue was searched or licensed.",
+        "states": COMPAT_STATES,
+        "counts": {"A": counts.get("A", 0), "B": counts.get("B", 0), "entries_in_drop": len(oem_doc.get("entries") or [])},
+        "accepted_entries": [
+            {
+                "entry_id": entry["entry_id"],
+                "asset_id": asset_id,
+                "state": entry["state"],
+                "manufacturer_id": entry["manufacturer_id"],
+                "vehicle_ids": entry["vehicle_ids"],
+                "oem_part_number": entry["oem_part_number"],
+                "alternative_part_numbers": entry["alternative_part_numbers"],
+                "superseded_part_numbers": entry["superseded_part_numbers"],
+                "evidence": entry["evidence"],
+            }
+            for asset_id, entry in sorted(oem_entries.items())
+        ],
+        "rejected_entries": oem_rejected,
+        "catalogue_sources": oem_doc.get("catalogue_sources") or [],
+        "rejected_entry_rules": oem_doc.get("rejected_entry_rules") or [],
     })
     category_asset_ids = {c: sorted(r["asset_id"] for r in records_by_category.get(c, [])) for c in known_categories}
     for vehicle in vehicles:
