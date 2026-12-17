@@ -27,14 +27,14 @@ Latest acquisition run (`06_METADATA/Acquisition/acquisition_report.json`)
 
 | Field | Value |
 | --- | --- |
-| run_id | 2026-12-17T21:23:54Z |
-| assets_discovered | 6 |
-| assets_downloaded | 6 |
-| assets_validated | 6 |
+| run_id | 2026-12-17T21:31:59Z |
+| assets_discovered | 0 |
+| assets_downloaded | 0 |
+| assets_validated | 0 |
 | assets_rejected | 0 |
 | assets_duplicate_skipped | 0 |
 | assets_failed_download | 0 |
-| previews_saved | 6 |
+| previews_saved | 0 |
 
 ## What Phase 5 adds
 

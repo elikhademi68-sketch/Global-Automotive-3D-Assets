@@ -37,12 +37,12 @@ validated asset, and no stage is counted twice.
 | NVIDIA automotive file names discovered | 375 | the SimReady `glb/` tree listing, automotive prefixes |
 | Of those, under a prefix the plan maps | 298 | `acquisition_plan.json` `prefix_map` |
 | Individually named files the plan maps | 31 | `acquisition_plan.json` `id_map` |
-| Downloaded in the latest run | 6 | run `2026-12-17T21:23:54Z` |
-| Converted in the latest run | 0 | run `2026-12-17T21:23:54Z` |
-| Validated GLB in the latest run | 6 | run `2026-12-17T21:23:54Z` |
-| Rejected in the latest run | 0 | run `2026-12-17T21:23:54Z` |
-| Duplicates skipped by SHA-256 | 0 | run `2026-12-17T21:23:54Z` |
-| Download failures | 0 | run `2026-12-17T21:23:54Z` |
+| Downloaded in the latest run | 0 | run `2026-12-17T21:31:59Z` |
+| Converted in the latest run | 0 | run `2026-12-17T21:31:59Z` |
+| Validated GLB in the latest run | 0 | run `2026-12-17T21:31:59Z` |
+| Rejected in the latest run | 0 | run `2026-12-17T21:31:59Z` |
+| Duplicates skipped by SHA-256 | 0 | run `2026-12-17T21:31:59Z` |
+| Download failures | 0 | run `2026-12-17T21:31:59Z` |
 
 The `assets_already_present` and `assets_skipped_unmapped_part` totals are summed over every
 source, and several sources read the same dataset, so those two numbers would count a file more
