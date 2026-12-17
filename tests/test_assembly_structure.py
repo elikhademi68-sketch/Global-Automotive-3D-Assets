@@ -87,9 +87,11 @@ class AssemblyStructureTest(unittest.TestCase):
                 parent = component.get("parent_id")
                 if parent is not None:
                     self.assertIn(str(parent), ids, f"{path.name}: unknown parent {parent}")
-                for ancestor in component.get("assembly_hierarchy") or []:
+                hierarchy = component.get("assembly_hierarchy") or []
+                for ancestor in hierarchy:
                     self.assertIn(str(ancestor), ids, f"{path.name}: unknown ancestor {ancestor}")
-                self.assertEqual(str(component.get("assembly_hierarchy") or [None])[-1],
+                self.assertTrue(hierarchy, f"{path.name}: empty assembly_hierarchy")
+                self.assertEqual(str(hierarchy[-1]),
                                  str(component.get("component_id")),
                                  f"{path.name}: hierarchy does not end at the component")
 

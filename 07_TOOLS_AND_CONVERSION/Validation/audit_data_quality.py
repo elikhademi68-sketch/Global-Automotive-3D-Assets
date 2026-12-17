@@ -242,7 +242,7 @@ def main() -> int:
             finding("download_failed", asset_id, "a download failed in the latest acquisition run")
         if asset_id in rejected_ids:
             finding("acquisition_rejected", asset_id, "rejected in the latest acquisition run")
-        if meta.get("download_status") == "downloaded" and meta.get("storage") == "repository":
+        if meta.get("download_status") == "downloaded":
             local = str(meta.get("local_path") or "")
             path = ROOT / local
             if not local or not path.is_file():
