@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "vehicle_id": "Samand",
+  "manufacturer_id": "iran_khodro",
+  "manufacturer_name": "Iran Khodro (IKCO)",
+  "model": "Samand",
+  "aliases": [],
+  "market": "iran",
+  "production_generation": [],
+  "generation_state": "missing_evidence",
+  "model_year": null,
+  "model_year_note": "Only a stored vehicle record states a year; a new Iranian-market record keeps model_year null until a source records it.",
+  "engine": null,
+  "transmission": null,
+  "engine_state": "missing_evidence",
+  "transmission_state": "missing_evidence",
+  "major_assemblies": [
+    {
+      "system": "engine",
+      "title": "Engine",
+      "state": "no_evidence_backed_assembly",
+      "categories": [
+        "Engine_Components"
+      ]
+    },
+    {
+      "system": "transmission",
+      "title": "Transmission",
+      "state": "no_evidence_backed_assembly",
+      "categories": [
+        "Transmission_Components"
+      ]
+    },
+    {
+      "system": "suspension",
+      "title": "Suspension",
+      "state": "no_evidence_backed_assembly",
+      "categories": [
+        "Suspension_Components"
+      ]
+    },
+    {
+      "system": "braking",
+      "title": "Braking system",
+      "state": "no_evidence_backed_assembly",
+      "categories": [
+        "Braking_Components"
+      ]
+    },
+    {
+      "system": "steering",
+      "title": "Steering system",
+      "state": "no_evidence_backed_assembly",
+      "categories": [
+        "Steering_Components"
+      ]
+    },
+    {
+      "system": "hvac",
+      "title": "HVAC",
+      "state": "no_evidence_backed_assembly",
+      "categories": [
+        "HVAC_System",
+        "Cooling_System"
+      ]
+    },
+    {
+      "system": "electrical",
+      "title": "Electrical system",
+      "state": "no_evidence_backed_assembly",
+      "categories": [
+        "Electrical_Components",
+        "Sensors_And_Electronics"
+      ]
+    }
+  ],
+  "oem_component_references": [],
+  "oem_reference_state": "missing_evidence",
+  "stored_vehicle_record": "06_METADATA/Models/Samand.json",
+  "available_3d_assets": {
+    "brand_verified": [],
+    "generic_proxies": [
+      "G3D-MINT-GEN-SEDAN-AI-001"
+    ],
+    "compatible_generic_categories": {
+      "Braking_Components": 38,
+      "Chassis_Components": 20,
+      "Cooling_System": 21,
+      "Electrical_Components": 21,
+      "Engine_Components": 122,
+      "Exhaust_System": 24,
+      "Exterior_Components": 88,
+      "Fasteners_And_Small_Parts": 0,
+      "Fuel_System": 13,
+      "HVAC_System": 6,
+      "Interior_Components": 28,
+      "Sensors_And_Electronics": 6,
+      "Steering_Components": 15,
+      "Suspension_Components": 44,
+      "Transmission_Components": 49,
+      "Wheels_And_Tires": 161
+    }
+  },
+  "compatibility_state": "C",
+  "notes": ""
+}

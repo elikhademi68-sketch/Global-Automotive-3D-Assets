@@ -1,0 +1,3986 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_phase5.py",
+  "note": "Manufacturer -> model -> generation -> production year -> trim -> engine -> transmission -> component categories -> components. Only fields supported by committed records are populated; generations, trims, engines and transmissions are empty lists with state missing_evidence, and component categories list generic (state C) assets only.",
+  "levels": [
+    "manufacturer",
+    "model",
+    "generation",
+    "production_year",
+    "trim",
+    "engine",
+    "transmission",
+    "component_categories",
+    "components"
+  ],
+  "counts": {
+    "manufacturers": 46,
+    "manufacturers_with_models": 11,
+    "vehicle_models": 13,
+    "generations": 0,
+    "trims": 0,
+    "engines": 0,
+    "transmissions": 0,
+    "component_categories": 208,
+    "verified_assets": 0
+  },
+  "manufacturers": [
+    {
+      "node_id": "audi",
+      "type": "manufacturer",
+      "name": "Audi",
+      "country": "Germany",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/audi.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "bmw",
+      "type": "manufacturer",
+      "name": "BMW",
+      "country": "Germany",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 1,
+      "verified_asset_count": 0,
+      "availability": "vehicle_records_only",
+      "data_file": "data/manufacturers/bmw.json",
+      "models": [
+        {
+          "node_id": "BMW_X5_2024",
+          "type": "vehicle_model",
+          "vehicle_id": "BMW_X5_2024",
+          "model": "X5",
+          "model_year": 2024,
+          "market": "foreign",
+          "generations": [],
+          "trims": [],
+          "engines": [],
+          "transmissions": [],
+          "generation_state": "missing_evidence",
+          "trim_state": "missing_evidence",
+          "engine_state": "missing_evidence",
+          "transmission_state": "missing_evidence",
+          "component_categories": 16,
+          "compatibility_state": "C",
+          "brand_verified_asset_count": 0,
+          "generic_proxy_asset_count": 2,
+          "source_record": "06_METADATA/Models/BMW_X5_2024.json",
+          "data_file": "data/vehicles/BMW_X5_2024.json",
+          "nodes": [
+            {
+              "node_id": "BMW_X5_2024/generations",
+              "type": "generation_group",
+              "count": 0,
+              "availability": "missing",
+              "note": "No generation record is supported by a source in the repository; the list stays empty."
+            }
+          ],
+          "categories": [
+            {
+              "node_id": "BMW_X5_2024/Braking_Components",
+              "type": "component_category",
+              "category": "Braking_Components",
+              "generic_asset_count": 38,
+              "category_asset_count": 38,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Braking_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "BMW_X5_2024/Chassis_Components",
+              "type": "component_category",
+              "category": "Chassis_Components",
+              "generic_asset_count": 20,
+              "category_asset_count": 20,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Chassis_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "BMW_X5_2024/Cooling_System",
+              "type": "component_category",
+              "category": "Cooling_System",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Cooling_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "BMW_X5_2024/Electrical_Components",
+              "type": "component_category",
+              "category": "Electrical_Components",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Electrical_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "BMW_X5_2024/Engine_Components",
+              "type": "component_category",
+              "category": "Engine_Components",
+              "generic_asset_count": 122,
+              "category_asset_count": 122,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Engine_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "BMW_X5_2024/Exhaust_System",
+              "type": "component_category",
+              "category": "Exhaust_System",
+              "generic_asset_count": 24,
+              "category_asset_count": 24,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exhaust_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "BMW_X5_2024/Exterior_Components",
+              "type": "component_category",
+              "category": "Exterior_Components",
+              "generic_asset_count": 88,
+              "category_asset_count": 88,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exterior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "BMW_X5_2024/Fasteners_And_Small_Parts",
+              "type": "component_category",
+              "category": "Fasteners_And_Small_Parts",
+              "generic_asset_count": 0,
+              "category_asset_count": 0,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fasteners_And_Small_Parts.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "BMW_X5_2024/Fuel_System",
+              "type": "component_category",
+              "category": "Fuel_System",
+              "generic_asset_count": 13,
+              "category_asset_count": 13,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fuel_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "BMW_X5_2024/HVAC_System",
+              "type": "component_category",
+              "category": "HVAC_System",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/HVAC_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "BMW_X5_2024/Interior_Components",
+              "type": "component_category",
+              "category": "Interior_Components",
+              "generic_asset_count": 28,
+              "category_asset_count": 28,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Interior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "BMW_X5_2024/Sensors_And_Electronics",
+              "type": "component_category",
+              "category": "Sensors_And_Electronics",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Sensors_And_Electronics.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "BMW_X5_2024/Steering_Components",
+              "type": "component_category",
+              "category": "Steering_Components",
+              "generic_asset_count": 15,
+              "category_asset_count": 15,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Steering_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "BMW_X5_2024/Suspension_Components",
+              "type": "component_category",
+              "category": "Suspension_Components",
+              "generic_asset_count": 44,
+              "category_asset_count": 44,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Suspension_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "BMW_X5_2024/Transmission_Components",
+              "type": "component_category",
+              "category": "Transmission_Components",
+              "generic_asset_count": 49,
+              "category_asset_count": 49,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Transmission_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "BMW_X5_2024/Wheels_And_Tires",
+              "type": "component_category",
+              "category": "Wheels_And_Tires",
+              "generic_asset_count": 161,
+              "category_asset_count": 161,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Wheels_And_Tires.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            }
+          ]
+        }
+      ],
+      "missing": {
+        "models": false,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "brilliance",
+      "type": "manufacturer",
+      "name": "Brilliance",
+      "country": "China",
+      "market_scope": [
+        "iran"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/brilliance.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "byd",
+      "type": "manufacturer",
+      "name": "BYD",
+      "country": "China",
+      "market_scope": [
+        "international",
+        "iran"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/byd.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "changan",
+      "type": "manufacturer",
+      "name": "Changan",
+      "country": "China",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/changan.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "chery",
+      "type": "manufacturer",
+      "name": "Chery",
+      "country": "China",
+      "market_scope": [
+        "international",
+        "iran"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/chery.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "chevrolet",
+      "type": "manufacturer",
+      "name": "Chevrolet",
+      "country": "United States",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/chevrolet.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "citroen",
+      "type": "manufacturer",
+      "name": "Citroën",
+      "country": "France",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/citroen.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "dodge",
+      "type": "manufacturer",
+      "name": "Dodge",
+      "country": "United States",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/dodge.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "dongfeng",
+      "type": "manufacturer",
+      "name": "Dongfeng",
+      "country": "China",
+      "market_scope": [
+        "iran"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/dongfeng.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "ford",
+      "type": "manufacturer",
+      "name": "Ford",
+      "country": "United States",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/ford.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "fownix",
+      "type": "manufacturer",
+      "name": "Fownix",
+      "country": "Iran",
+      "market_scope": [
+        "iran"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/fownix.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "geely",
+      "type": "manufacturer",
+      "name": "Geely",
+      "country": "China",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/geely.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "gmc",
+      "type": "manufacturer",
+      "name": "GMC",
+      "country": "United States",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/gmc.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "great_wall",
+      "type": "manufacturer",
+      "name": "Great Wall",
+      "country": "China",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/great_wall.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "haima",
+      "type": "manufacturer",
+      "name": "Haima",
+      "country": "China",
+      "market_scope": [
+        "iran"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/haima.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "haval",
+      "type": "manufacturer",
+      "name": "Haval",
+      "country": "China",
+      "market_scope": [
+        "international",
+        "iran"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/haval.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "honda",
+      "type": "manufacturer",
+      "name": "Honda",
+      "country": "Japan",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/honda.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "hyundai",
+      "type": "manufacturer",
+      "name": "Hyundai",
+      "country": "South Korea",
+      "market_scope": [
+        "international",
+        "iran"
+      ],
+      "model_count": 1,
+      "verified_asset_count": 0,
+      "availability": "vehicle_records_only",
+      "data_file": "data/manufacturers/hyundai.json",
+      "models": [
+        {
+          "node_id": "Hyundai_Tucson_2024",
+          "type": "vehicle_model",
+          "vehicle_id": "Hyundai_Tucson_2024",
+          "model": "Tucson",
+          "model_year": 2024,
+          "market": "foreign",
+          "generations": [],
+          "trims": [],
+          "engines": [],
+          "transmissions": [],
+          "generation_state": "missing_evidence",
+          "trim_state": "missing_evidence",
+          "engine_state": "missing_evidence",
+          "transmission_state": "missing_evidence",
+          "component_categories": 16,
+          "compatibility_state": "C",
+          "brand_verified_asset_count": 0,
+          "generic_proxy_asset_count": 1,
+          "source_record": "06_METADATA/Models/Hyundai_Tucson_2024.json",
+          "data_file": "data/vehicles/Hyundai_Tucson_2024.json",
+          "nodes": [
+            {
+              "node_id": "Hyundai_Tucson_2024/generations",
+              "type": "generation_group",
+              "count": 0,
+              "availability": "missing",
+              "note": "No generation record is supported by a source in the repository; the list stays empty."
+            }
+          ],
+          "categories": [
+            {
+              "node_id": "Hyundai_Tucson_2024/Braking_Components",
+              "type": "component_category",
+              "category": "Braking_Components",
+              "generic_asset_count": 38,
+              "category_asset_count": 38,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Braking_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Hyundai_Tucson_2024/Chassis_Components",
+              "type": "component_category",
+              "category": "Chassis_Components",
+              "generic_asset_count": 20,
+              "category_asset_count": 20,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Chassis_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Hyundai_Tucson_2024/Cooling_System",
+              "type": "component_category",
+              "category": "Cooling_System",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Cooling_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Hyundai_Tucson_2024/Electrical_Components",
+              "type": "component_category",
+              "category": "Electrical_Components",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Electrical_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Hyundai_Tucson_2024/Engine_Components",
+              "type": "component_category",
+              "category": "Engine_Components",
+              "generic_asset_count": 122,
+              "category_asset_count": 122,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Engine_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Hyundai_Tucson_2024/Exhaust_System",
+              "type": "component_category",
+              "category": "Exhaust_System",
+              "generic_asset_count": 24,
+              "category_asset_count": 24,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exhaust_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Hyundai_Tucson_2024/Exterior_Components",
+              "type": "component_category",
+              "category": "Exterior_Components",
+              "generic_asset_count": 88,
+              "category_asset_count": 88,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exterior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Hyundai_Tucson_2024/Fasteners_And_Small_Parts",
+              "type": "component_category",
+              "category": "Fasteners_And_Small_Parts",
+              "generic_asset_count": 0,
+              "category_asset_count": 0,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fasteners_And_Small_Parts.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Hyundai_Tucson_2024/Fuel_System",
+              "type": "component_category",
+              "category": "Fuel_System",
+              "generic_asset_count": 13,
+              "category_asset_count": 13,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fuel_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Hyundai_Tucson_2024/HVAC_System",
+              "type": "component_category",
+              "category": "HVAC_System",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/HVAC_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Hyundai_Tucson_2024/Interior_Components",
+              "type": "component_category",
+              "category": "Interior_Components",
+              "generic_asset_count": 28,
+              "category_asset_count": 28,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Interior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Hyundai_Tucson_2024/Sensors_And_Electronics",
+              "type": "component_category",
+              "category": "Sensors_And_Electronics",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Sensors_And_Electronics.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Hyundai_Tucson_2024/Steering_Components",
+              "type": "component_category",
+              "category": "Steering_Components",
+              "generic_asset_count": 15,
+              "category_asset_count": 15,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Steering_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Hyundai_Tucson_2024/Suspension_Components",
+              "type": "component_category",
+              "category": "Suspension_Components",
+              "generic_asset_count": 44,
+              "category_asset_count": 44,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Suspension_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Hyundai_Tucson_2024/Transmission_Components",
+              "type": "component_category",
+              "category": "Transmission_Components",
+              "generic_asset_count": 49,
+              "category_asset_count": 49,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Transmission_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Hyundai_Tucson_2024/Wheels_And_Tires",
+              "type": "component_category",
+              "category": "Wheels_And_Tires",
+              "generic_asset_count": 161,
+              "category_asset_count": 161,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Wheels_And_Tires.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            }
+          ]
+        }
+      ],
+      "missing": {
+        "models": false,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "iran_khodro",
+      "type": "manufacturer",
+      "name": "Iran Khodro (IKCO)",
+      "country": "Iran",
+      "market_scope": [
+        "iran"
+      ],
+      "model_count": 2,
+      "verified_asset_count": 0,
+      "availability": "vehicle_records_only",
+      "data_file": "data/manufacturers/iran_khodro.json",
+      "models": [
+        {
+          "node_id": "Dena",
+          "type": "vehicle_model",
+          "vehicle_id": "Dena",
+          "model": "Dena",
+          "model_year": null,
+          "market": "iran",
+          "generations": [],
+          "trims": [],
+          "engines": [],
+          "transmissions": [],
+          "generation_state": "missing_evidence",
+          "trim_state": "missing_evidence",
+          "engine_state": "missing_evidence",
+          "transmission_state": "missing_evidence",
+          "component_categories": 16,
+          "compatibility_state": "C",
+          "brand_verified_asset_count": 0,
+          "generic_proxy_asset_count": 1,
+          "source_record": "06_METADATA/Models/Dena.json",
+          "data_file": "data/vehicles/Dena.json",
+          "nodes": [
+            {
+              "node_id": "Dena/generations",
+              "type": "generation_group",
+              "count": 0,
+              "availability": "missing",
+              "note": "No generation record is supported by a source in the repository; the list stays empty."
+            }
+          ],
+          "categories": [
+            {
+              "node_id": "Dena/Braking_Components",
+              "type": "component_category",
+              "category": "Braking_Components",
+              "generic_asset_count": 38,
+              "category_asset_count": 38,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Braking_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Dena/Chassis_Components",
+              "type": "component_category",
+              "category": "Chassis_Components",
+              "generic_asset_count": 20,
+              "category_asset_count": 20,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Chassis_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Dena/Cooling_System",
+              "type": "component_category",
+              "category": "Cooling_System",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Cooling_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Dena/Electrical_Components",
+              "type": "component_category",
+              "category": "Electrical_Components",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Electrical_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Dena/Engine_Components",
+              "type": "component_category",
+              "category": "Engine_Components",
+              "generic_asset_count": 122,
+              "category_asset_count": 122,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Engine_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Dena/Exhaust_System",
+              "type": "component_category",
+              "category": "Exhaust_System",
+              "generic_asset_count": 24,
+              "category_asset_count": 24,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exhaust_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Dena/Exterior_Components",
+              "type": "component_category",
+              "category": "Exterior_Components",
+              "generic_asset_count": 88,
+              "category_asset_count": 88,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exterior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Dena/Fasteners_And_Small_Parts",
+              "type": "component_category",
+              "category": "Fasteners_And_Small_Parts",
+              "generic_asset_count": 0,
+              "category_asset_count": 0,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fasteners_And_Small_Parts.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Dena/Fuel_System",
+              "type": "component_category",
+              "category": "Fuel_System",
+              "generic_asset_count": 13,
+              "category_asset_count": 13,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fuel_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Dena/HVAC_System",
+              "type": "component_category",
+              "category": "HVAC_System",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/HVAC_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Dena/Interior_Components",
+              "type": "component_category",
+              "category": "Interior_Components",
+              "generic_asset_count": 28,
+              "category_asset_count": 28,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Interior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Dena/Sensors_And_Electronics",
+              "type": "component_category",
+              "category": "Sensors_And_Electronics",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Sensors_And_Electronics.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Dena/Steering_Components",
+              "type": "component_category",
+              "category": "Steering_Components",
+              "generic_asset_count": 15,
+              "category_asset_count": 15,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Steering_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Dena/Suspension_Components",
+              "type": "component_category",
+              "category": "Suspension_Components",
+              "generic_asset_count": 44,
+              "category_asset_count": 44,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Suspension_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Dena/Transmission_Components",
+              "type": "component_category",
+              "category": "Transmission_Components",
+              "generic_asset_count": 49,
+              "category_asset_count": 49,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Transmission_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Dena/Wheels_And_Tires",
+              "type": "component_category",
+              "category": "Wheels_And_Tires",
+              "generic_asset_count": 161,
+              "category_asset_count": 161,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Wheels_And_Tires.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            }
+          ]
+        },
+        {
+          "node_id": "Samand",
+          "type": "vehicle_model",
+          "vehicle_id": "Samand",
+          "model": "Samand",
+          "model_year": null,
+          "market": "iran",
+          "generations": [],
+          "trims": [],
+          "engines": [],
+          "transmissions": [],
+          "generation_state": "missing_evidence",
+          "trim_state": "missing_evidence",
+          "engine_state": "missing_evidence",
+          "transmission_state": "missing_evidence",
+          "component_categories": 16,
+          "compatibility_state": "C",
+          "brand_verified_asset_count": 0,
+          "generic_proxy_asset_count": 1,
+          "source_record": "06_METADATA/Models/Samand.json",
+          "data_file": "data/vehicles/Samand.json",
+          "nodes": [
+            {
+              "node_id": "Samand/generations",
+              "type": "generation_group",
+              "count": 0,
+              "availability": "missing",
+              "note": "No generation record is supported by a source in the repository; the list stays empty."
+            }
+          ],
+          "categories": [
+            {
+              "node_id": "Samand/Braking_Components",
+              "type": "component_category",
+              "category": "Braking_Components",
+              "generic_asset_count": 38,
+              "category_asset_count": 38,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Braking_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Samand/Chassis_Components",
+              "type": "component_category",
+              "category": "Chassis_Components",
+              "generic_asset_count": 20,
+              "category_asset_count": 20,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Chassis_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Samand/Cooling_System",
+              "type": "component_category",
+              "category": "Cooling_System",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Cooling_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Samand/Electrical_Components",
+              "type": "component_category",
+              "category": "Electrical_Components",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Electrical_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Samand/Engine_Components",
+              "type": "component_category",
+              "category": "Engine_Components",
+              "generic_asset_count": 122,
+              "category_asset_count": 122,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Engine_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Samand/Exhaust_System",
+              "type": "component_category",
+              "category": "Exhaust_System",
+              "generic_asset_count": 24,
+              "category_asset_count": 24,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exhaust_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Samand/Exterior_Components",
+              "type": "component_category",
+              "category": "Exterior_Components",
+              "generic_asset_count": 88,
+              "category_asset_count": 88,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exterior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Samand/Fasteners_And_Small_Parts",
+              "type": "component_category",
+              "category": "Fasteners_And_Small_Parts",
+              "generic_asset_count": 0,
+              "category_asset_count": 0,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fasteners_And_Small_Parts.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Samand/Fuel_System",
+              "type": "component_category",
+              "category": "Fuel_System",
+              "generic_asset_count": 13,
+              "category_asset_count": 13,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fuel_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Samand/HVAC_System",
+              "type": "component_category",
+              "category": "HVAC_System",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/HVAC_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Samand/Interior_Components",
+              "type": "component_category",
+              "category": "Interior_Components",
+              "generic_asset_count": 28,
+              "category_asset_count": 28,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Interior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Samand/Sensors_And_Electronics",
+              "type": "component_category",
+              "category": "Sensors_And_Electronics",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Sensors_And_Electronics.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Samand/Steering_Components",
+              "type": "component_category",
+              "category": "Steering_Components",
+              "generic_asset_count": 15,
+              "category_asset_count": 15,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Steering_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Samand/Suspension_Components",
+              "type": "component_category",
+              "category": "Suspension_Components",
+              "generic_asset_count": 44,
+              "category_asset_count": 44,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Suspension_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Samand/Transmission_Components",
+              "type": "component_category",
+              "category": "Transmission_Components",
+              "generic_asset_count": 49,
+              "category_asset_count": 49,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Transmission_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Samand/Wheels_And_Tires",
+              "type": "component_category",
+              "category": "Wheels_And_Tires",
+              "generic_asset_count": 161,
+              "category_asset_count": 161,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Wheels_And_Tires.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            }
+          ]
+        }
+      ],
+      "missing": {
+        "models": false,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "jac",
+      "type": "manufacturer",
+      "name": "JAC",
+      "country": "China",
+      "market_scope": [
+        "iran"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/jac.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "jaguar",
+      "type": "manufacturer",
+      "name": "Jaguar",
+      "country": "United Kingdom",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/jaguar.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "jeep",
+      "type": "manufacturer",
+      "name": "Jeep",
+      "country": "United States",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/jeep.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "kia",
+      "type": "manufacturer",
+      "name": "Kia",
+      "country": "South Korea",
+      "market_scope": [
+        "international",
+        "iran"
+      ],
+      "model_count": 1,
+      "verified_asset_count": 0,
+      "availability": "vehicle_records_only",
+      "data_file": "data/manufacturers/kia.json",
+      "models": [
+        {
+          "node_id": "Kia_Sportage_2024",
+          "type": "vehicle_model",
+          "vehicle_id": "Kia_Sportage_2024",
+          "model": "Sportage",
+          "model_year": 2024,
+          "market": "foreign",
+          "generations": [],
+          "trims": [],
+          "engines": [],
+          "transmissions": [],
+          "generation_state": "missing_evidence",
+          "trim_state": "missing_evidence",
+          "engine_state": "missing_evidence",
+          "transmission_state": "missing_evidence",
+          "component_categories": 16,
+          "compatibility_state": "C",
+          "brand_verified_asset_count": 0,
+          "generic_proxy_asset_count": 2,
+          "source_record": "06_METADATA/Models/Kia_Sportage_2024.json",
+          "data_file": "data/vehicles/Kia_Sportage_2024.json",
+          "nodes": [
+            {
+              "node_id": "Kia_Sportage_2024/generations",
+              "type": "generation_group",
+              "count": 0,
+              "availability": "missing",
+              "note": "No generation record is supported by a source in the repository; the list stays empty."
+            }
+          ],
+          "categories": [
+            {
+              "node_id": "Kia_Sportage_2024/Braking_Components",
+              "type": "component_category",
+              "category": "Braking_Components",
+              "generic_asset_count": 38,
+              "category_asset_count": 38,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Braking_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Kia_Sportage_2024/Chassis_Components",
+              "type": "component_category",
+              "category": "Chassis_Components",
+              "generic_asset_count": 20,
+              "category_asset_count": 20,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Chassis_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Kia_Sportage_2024/Cooling_System",
+              "type": "component_category",
+              "category": "Cooling_System",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Cooling_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Kia_Sportage_2024/Electrical_Components",
+              "type": "component_category",
+              "category": "Electrical_Components",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Electrical_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Kia_Sportage_2024/Engine_Components",
+              "type": "component_category",
+              "category": "Engine_Components",
+              "generic_asset_count": 122,
+              "category_asset_count": 122,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Engine_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Kia_Sportage_2024/Exhaust_System",
+              "type": "component_category",
+              "category": "Exhaust_System",
+              "generic_asset_count": 24,
+              "category_asset_count": 24,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exhaust_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Kia_Sportage_2024/Exterior_Components",
+              "type": "component_category",
+              "category": "Exterior_Components",
+              "generic_asset_count": 88,
+              "category_asset_count": 88,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exterior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Kia_Sportage_2024/Fasteners_And_Small_Parts",
+              "type": "component_category",
+              "category": "Fasteners_And_Small_Parts",
+              "generic_asset_count": 0,
+              "category_asset_count": 0,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fasteners_And_Small_Parts.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Kia_Sportage_2024/Fuel_System",
+              "type": "component_category",
+              "category": "Fuel_System",
+              "generic_asset_count": 13,
+              "category_asset_count": 13,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fuel_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Kia_Sportage_2024/HVAC_System",
+              "type": "component_category",
+              "category": "HVAC_System",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/HVAC_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Kia_Sportage_2024/Interior_Components",
+              "type": "component_category",
+              "category": "Interior_Components",
+              "generic_asset_count": 28,
+              "category_asset_count": 28,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Interior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Kia_Sportage_2024/Sensors_And_Electronics",
+              "type": "component_category",
+              "category": "Sensors_And_Electronics",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Sensors_And_Electronics.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Kia_Sportage_2024/Steering_Components",
+              "type": "component_category",
+              "category": "Steering_Components",
+              "generic_asset_count": 15,
+              "category_asset_count": 15,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Steering_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Kia_Sportage_2024/Suspension_Components",
+              "type": "component_category",
+              "category": "Suspension_Components",
+              "generic_asset_count": 44,
+              "category_asset_count": 44,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Suspension_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Kia_Sportage_2024/Transmission_Components",
+              "type": "component_category",
+              "category": "Transmission_Components",
+              "generic_asset_count": 49,
+              "category_asset_count": 49,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Transmission_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Kia_Sportage_2024/Wheels_And_Tires",
+              "type": "component_category",
+              "category": "Wheels_And_Tires",
+              "generic_asset_count": 161,
+              "category_asset_count": 161,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Wheels_And_Tires.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            }
+          ]
+        }
+      ],
+      "missing": {
+        "models": false,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "kmc",
+      "type": "manufacturer",
+      "name": "KMC (Kerman Motor)",
+      "country": "Iran",
+      "market_scope": [
+        "iran"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/kmc.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "lamari",
+      "type": "manufacturer",
+      "name": "Lamari",
+      "country": "Iran",
+      "market_scope": [
+        "iran"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/lamari.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "land_rover",
+      "type": "manufacturer",
+      "name": "Land Rover",
+      "country": "United Kingdom",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/land_rover.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "lexus",
+      "type": "manufacturer",
+      "name": "Lexus",
+      "country": "Japan",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/lexus.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "lifan",
+      "type": "manufacturer",
+      "name": "Lifan",
+      "country": "China",
+      "market_scope": [
+        "iran"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/lifan.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "mazda",
+      "type": "manufacturer",
+      "name": "Mazda",
+      "country": "Japan",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/mazda.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "mercedes_benz",
+      "type": "manufacturer",
+      "name": "Mercedes-Benz",
+      "country": "Germany",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 1,
+      "verified_asset_count": 0,
+      "availability": "vehicle_records_only",
+      "data_file": "data/manufacturers/mercedes_benz.json",
+      "models": [
+        {
+          "node_id": "Mercedes-Benz_E-Class_2024",
+          "type": "vehicle_model",
+          "vehicle_id": "Mercedes-Benz_E-Class_2024",
+          "model": "E-Class",
+          "model_year": 2024,
+          "market": "foreign",
+          "generations": [],
+          "trims": [],
+          "engines": [],
+          "transmissions": [],
+          "generation_state": "missing_evidence",
+          "trim_state": "missing_evidence",
+          "engine_state": "missing_evidence",
+          "transmission_state": "missing_evidence",
+          "component_categories": 16,
+          "compatibility_state": "C",
+          "brand_verified_asset_count": 0,
+          "generic_proxy_asset_count": 1,
+          "source_record": "06_METADATA/Models/Mercedes-Benz_E-Class_2024.json",
+          "data_file": "data/vehicles/Mercedes-Benz_E-Class_2024.json",
+          "nodes": [
+            {
+              "node_id": "Mercedes-Benz_E-Class_2024/generations",
+              "type": "generation_group",
+              "count": 0,
+              "availability": "missing",
+              "note": "No generation record is supported by a source in the repository; the list stays empty."
+            }
+          ],
+          "categories": [
+            {
+              "node_id": "Mercedes-Benz_E-Class_2024/Braking_Components",
+              "type": "component_category",
+              "category": "Braking_Components",
+              "generic_asset_count": 38,
+              "category_asset_count": 38,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Braking_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Mercedes-Benz_E-Class_2024/Chassis_Components",
+              "type": "component_category",
+              "category": "Chassis_Components",
+              "generic_asset_count": 20,
+              "category_asset_count": 20,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Chassis_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Mercedes-Benz_E-Class_2024/Cooling_System",
+              "type": "component_category",
+              "category": "Cooling_System",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Cooling_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Mercedes-Benz_E-Class_2024/Electrical_Components",
+              "type": "component_category",
+              "category": "Electrical_Components",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Electrical_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Mercedes-Benz_E-Class_2024/Engine_Components",
+              "type": "component_category",
+              "category": "Engine_Components",
+              "generic_asset_count": 122,
+              "category_asset_count": 122,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Engine_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Mercedes-Benz_E-Class_2024/Exhaust_System",
+              "type": "component_category",
+              "category": "Exhaust_System",
+              "generic_asset_count": 24,
+              "category_asset_count": 24,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exhaust_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Mercedes-Benz_E-Class_2024/Exterior_Components",
+              "type": "component_category",
+              "category": "Exterior_Components",
+              "generic_asset_count": 88,
+              "category_asset_count": 88,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exterior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Mercedes-Benz_E-Class_2024/Fasteners_And_Small_Parts",
+              "type": "component_category",
+              "category": "Fasteners_And_Small_Parts",
+              "generic_asset_count": 0,
+              "category_asset_count": 0,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fasteners_And_Small_Parts.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Mercedes-Benz_E-Class_2024/Fuel_System",
+              "type": "component_category",
+              "category": "Fuel_System",
+              "generic_asset_count": 13,
+              "category_asset_count": 13,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fuel_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Mercedes-Benz_E-Class_2024/HVAC_System",
+              "type": "component_category",
+              "category": "HVAC_System",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/HVAC_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Mercedes-Benz_E-Class_2024/Interior_Components",
+              "type": "component_category",
+              "category": "Interior_Components",
+              "generic_asset_count": 28,
+              "category_asset_count": 28,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Interior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Mercedes-Benz_E-Class_2024/Sensors_And_Electronics",
+              "type": "component_category",
+              "category": "Sensors_And_Electronics",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Sensors_And_Electronics.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Mercedes-Benz_E-Class_2024/Steering_Components",
+              "type": "component_category",
+              "category": "Steering_Components",
+              "generic_asset_count": 15,
+              "category_asset_count": 15,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Steering_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Mercedes-Benz_E-Class_2024/Suspension_Components",
+              "type": "component_category",
+              "category": "Suspension_Components",
+              "generic_asset_count": 44,
+              "category_asset_count": 44,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Suspension_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Mercedes-Benz_E-Class_2024/Transmission_Components",
+              "type": "component_category",
+              "category": "Transmission_Components",
+              "generic_asset_count": 49,
+              "category_asset_count": 49,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Transmission_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Mercedes-Benz_E-Class_2024/Wheels_And_Tires",
+              "type": "component_category",
+              "category": "Wheels_And_Tires",
+              "generic_asset_count": 161,
+              "category_asset_count": 161,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Wheels_And_Tires.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            }
+          ]
+        }
+      ],
+      "missing": {
+        "models": false,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "mg",
+      "type": "manufacturer",
+      "name": "MG",
+      "country": "United Kingdom",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/mg.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "mitsubishi",
+      "type": "manufacturer",
+      "name": "Mitsubishi",
+      "country": "Japan",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/mitsubishi.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "mvm",
+      "type": "manufacturer",
+      "name": "MVM",
+      "country": "Iran",
+      "market_scope": [
+        "iran"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/mvm.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "nissan",
+      "type": "manufacturer",
+      "name": "Nissan",
+      "country": "Japan",
+      "market_scope": [
+        "international",
+        "iran"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/nissan.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "pars_khodro",
+      "type": "manufacturer",
+      "name": "Pars Khodro",
+      "country": "Iran",
+      "market_scope": [
+        "iran"
+      ],
+      "model_count": 1,
+      "verified_asset_count": 0,
+      "availability": "vehicle_records_only",
+      "data_file": "data/manufacturers/pars_khodro.json",
+      "models": [
+        {
+          "node_id": "Peugeot_Pars",
+          "type": "vehicle_model",
+          "vehicle_id": "Peugeot_Pars",
+          "model": "Peugeot Pars",
+          "model_year": null,
+          "market": "iran",
+          "generations": [],
+          "trims": [],
+          "engines": [],
+          "transmissions": [],
+          "generation_state": "missing_evidence",
+          "trim_state": "missing_evidence",
+          "engine_state": "missing_evidence",
+          "transmission_state": "missing_evidence",
+          "component_categories": 16,
+          "compatibility_state": "C",
+          "brand_verified_asset_count": 0,
+          "generic_proxy_asset_count": 1,
+          "source_record": "06_METADATA/Models/Peugeot_Pars.json",
+          "data_file": "data/vehicles/Peugeot_Pars.json",
+          "nodes": [
+            {
+              "node_id": "Peugeot_Pars/generations",
+              "type": "generation_group",
+              "count": 0,
+              "availability": "missing",
+              "note": "No generation record is supported by a source in the repository; the list stays empty."
+            }
+          ],
+          "categories": [
+            {
+              "node_id": "Peugeot_Pars/Braking_Components",
+              "type": "component_category",
+              "category": "Braking_Components",
+              "generic_asset_count": 38,
+              "category_asset_count": 38,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Braking_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_Pars/Chassis_Components",
+              "type": "component_category",
+              "category": "Chassis_Components",
+              "generic_asset_count": 20,
+              "category_asset_count": 20,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Chassis_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_Pars/Cooling_System",
+              "type": "component_category",
+              "category": "Cooling_System",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Cooling_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_Pars/Electrical_Components",
+              "type": "component_category",
+              "category": "Electrical_Components",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Electrical_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_Pars/Engine_Components",
+              "type": "component_category",
+              "category": "Engine_Components",
+              "generic_asset_count": 122,
+              "category_asset_count": 122,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Engine_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_Pars/Exhaust_System",
+              "type": "component_category",
+              "category": "Exhaust_System",
+              "generic_asset_count": 24,
+              "category_asset_count": 24,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exhaust_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_Pars/Exterior_Components",
+              "type": "component_category",
+              "category": "Exterior_Components",
+              "generic_asset_count": 88,
+              "category_asset_count": 88,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exterior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_Pars/Fasteners_And_Small_Parts",
+              "type": "component_category",
+              "category": "Fasteners_And_Small_Parts",
+              "generic_asset_count": 0,
+              "category_asset_count": 0,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fasteners_And_Small_Parts.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_Pars/Fuel_System",
+              "type": "component_category",
+              "category": "Fuel_System",
+              "generic_asset_count": 13,
+              "category_asset_count": 13,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fuel_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_Pars/HVAC_System",
+              "type": "component_category",
+              "category": "HVAC_System",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/HVAC_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_Pars/Interior_Components",
+              "type": "component_category",
+              "category": "Interior_Components",
+              "generic_asset_count": 28,
+              "category_asset_count": 28,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Interior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_Pars/Sensors_And_Electronics",
+              "type": "component_category",
+              "category": "Sensors_And_Electronics",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Sensors_And_Electronics.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_Pars/Steering_Components",
+              "type": "component_category",
+              "category": "Steering_Components",
+              "generic_asset_count": 15,
+              "category_asset_count": 15,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Steering_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_Pars/Suspension_Components",
+              "type": "component_category",
+              "category": "Suspension_Components",
+              "generic_asset_count": 44,
+              "category_asset_count": 44,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Suspension_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_Pars/Transmission_Components",
+              "type": "component_category",
+              "category": "Transmission_Components",
+              "generic_asset_count": 49,
+              "category_asset_count": 49,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Transmission_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_Pars/Wheels_And_Tires",
+              "type": "component_category",
+              "category": "Wheels_And_Tires",
+              "generic_asset_count": 161,
+              "category_asset_count": 161,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Wheels_And_Tires.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            }
+          ]
+        }
+      ],
+      "missing": {
+        "models": false,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "peugeot",
+      "type": "manufacturer",
+      "name": "Peugeot",
+      "country": "France",
+      "market_scope": [
+        "international",
+        "iran"
+      ],
+      "model_count": 1,
+      "verified_asset_count": 0,
+      "availability": "vehicle_records_only",
+      "data_file": "data/manufacturers/peugeot.json",
+      "models": [
+        {
+          "node_id": "Peugeot_206",
+          "type": "vehicle_model",
+          "vehicle_id": "Peugeot_206",
+          "model": "206",
+          "model_year": "1998-2012 (production range)",
+          "market": "foreign",
+          "generations": [],
+          "trims": [],
+          "engines": [],
+          "transmissions": [],
+          "generation_state": "missing_evidence",
+          "trim_state": "missing_evidence",
+          "engine_state": "missing_evidence",
+          "transmission_state": "missing_evidence",
+          "component_categories": 16,
+          "compatibility_state": "C",
+          "brand_verified_asset_count": 0,
+          "generic_proxy_asset_count": 1,
+          "source_record": "06_METADATA/Models/Peugeot_206.json",
+          "data_file": "data/vehicles/Peugeot_206.json",
+          "nodes": [
+            {
+              "node_id": "Peugeot_206/generations",
+              "type": "generation_group",
+              "count": 0,
+              "availability": "missing",
+              "note": "No generation record is supported by a source in the repository; the list stays empty."
+            }
+          ],
+          "categories": [
+            {
+              "node_id": "Peugeot_206/Braking_Components",
+              "type": "component_category",
+              "category": "Braking_Components",
+              "generic_asset_count": 38,
+              "category_asset_count": 38,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Braking_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_206/Chassis_Components",
+              "type": "component_category",
+              "category": "Chassis_Components",
+              "generic_asset_count": 20,
+              "category_asset_count": 20,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Chassis_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_206/Cooling_System",
+              "type": "component_category",
+              "category": "Cooling_System",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Cooling_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_206/Electrical_Components",
+              "type": "component_category",
+              "category": "Electrical_Components",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Electrical_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_206/Engine_Components",
+              "type": "component_category",
+              "category": "Engine_Components",
+              "generic_asset_count": 122,
+              "category_asset_count": 122,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Engine_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_206/Exhaust_System",
+              "type": "component_category",
+              "category": "Exhaust_System",
+              "generic_asset_count": 24,
+              "category_asset_count": 24,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exhaust_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_206/Exterior_Components",
+              "type": "component_category",
+              "category": "Exterior_Components",
+              "generic_asset_count": 88,
+              "category_asset_count": 88,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exterior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_206/Fasteners_And_Small_Parts",
+              "type": "component_category",
+              "category": "Fasteners_And_Small_Parts",
+              "generic_asset_count": 0,
+              "category_asset_count": 0,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fasteners_And_Small_Parts.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_206/Fuel_System",
+              "type": "component_category",
+              "category": "Fuel_System",
+              "generic_asset_count": 13,
+              "category_asset_count": 13,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fuel_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_206/HVAC_System",
+              "type": "component_category",
+              "category": "HVAC_System",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/HVAC_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_206/Interior_Components",
+              "type": "component_category",
+              "category": "Interior_Components",
+              "generic_asset_count": 28,
+              "category_asset_count": 28,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Interior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_206/Sensors_And_Electronics",
+              "type": "component_category",
+              "category": "Sensors_And_Electronics",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Sensors_And_Electronics.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_206/Steering_Components",
+              "type": "component_category",
+              "category": "Steering_Components",
+              "generic_asset_count": 15,
+              "category_asset_count": 15,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Steering_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_206/Suspension_Components",
+              "type": "component_category",
+              "category": "Suspension_Components",
+              "generic_asset_count": 44,
+              "category_asset_count": 44,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Suspension_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_206/Transmission_Components",
+              "type": "component_category",
+              "category": "Transmission_Components",
+              "generic_asset_count": 49,
+              "category_asset_count": 49,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Transmission_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Peugeot_206/Wheels_And_Tires",
+              "type": "component_category",
+              "category": "Wheels_And_Tires",
+              "generic_asset_count": 161,
+              "category_asset_count": 161,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Wheels_And_Tires.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            }
+          ]
+        }
+      ],
+      "missing": {
+        "models": false,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "porsche",
+      "type": "manufacturer",
+      "name": "Porsche",
+      "country": "Germany",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 1,
+      "verified_asset_count": 0,
+      "availability": "vehicle_records_only",
+      "data_file": "data/manufacturers/porsche.json",
+      "models": [
+        {
+          "node_id": "Porsche_Cayenne_2024",
+          "type": "vehicle_model",
+          "vehicle_id": "Porsche_Cayenne_2024",
+          "model": "Cayenne",
+          "model_year": 2024,
+          "market": "foreign",
+          "generations": [],
+          "trims": [],
+          "engines": [],
+          "transmissions": [],
+          "generation_state": "missing_evidence",
+          "trim_state": "missing_evidence",
+          "engine_state": "missing_evidence",
+          "transmission_state": "missing_evidence",
+          "component_categories": 16,
+          "compatibility_state": "C",
+          "brand_verified_asset_count": 0,
+          "generic_proxy_asset_count": 2,
+          "source_record": "06_METADATA/Models/Porsche_Cayenne_2024.json",
+          "data_file": "data/vehicles/Porsche_Cayenne_2024.json",
+          "nodes": [
+            {
+              "node_id": "Porsche_Cayenne_2024/generations",
+              "type": "generation_group",
+              "count": 0,
+              "availability": "missing",
+              "note": "No generation record is supported by a source in the repository; the list stays empty."
+            }
+          ],
+          "categories": [
+            {
+              "node_id": "Porsche_Cayenne_2024/Braking_Components",
+              "type": "component_category",
+              "category": "Braking_Components",
+              "generic_asset_count": 38,
+              "category_asset_count": 38,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Braking_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Porsche_Cayenne_2024/Chassis_Components",
+              "type": "component_category",
+              "category": "Chassis_Components",
+              "generic_asset_count": 20,
+              "category_asset_count": 20,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Chassis_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Porsche_Cayenne_2024/Cooling_System",
+              "type": "component_category",
+              "category": "Cooling_System",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Cooling_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Porsche_Cayenne_2024/Electrical_Components",
+              "type": "component_category",
+              "category": "Electrical_Components",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Electrical_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Porsche_Cayenne_2024/Engine_Components",
+              "type": "component_category",
+              "category": "Engine_Components",
+              "generic_asset_count": 122,
+              "category_asset_count": 122,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Engine_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Porsche_Cayenne_2024/Exhaust_System",
+              "type": "component_category",
+              "category": "Exhaust_System",
+              "generic_asset_count": 24,
+              "category_asset_count": 24,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exhaust_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Porsche_Cayenne_2024/Exterior_Components",
+              "type": "component_category",
+              "category": "Exterior_Components",
+              "generic_asset_count": 88,
+              "category_asset_count": 88,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exterior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Porsche_Cayenne_2024/Fasteners_And_Small_Parts",
+              "type": "component_category",
+              "category": "Fasteners_And_Small_Parts",
+              "generic_asset_count": 0,
+              "category_asset_count": 0,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fasteners_And_Small_Parts.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Porsche_Cayenne_2024/Fuel_System",
+              "type": "component_category",
+              "category": "Fuel_System",
+              "generic_asset_count": 13,
+              "category_asset_count": 13,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fuel_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Porsche_Cayenne_2024/HVAC_System",
+              "type": "component_category",
+              "category": "HVAC_System",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/HVAC_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Porsche_Cayenne_2024/Interior_Components",
+              "type": "component_category",
+              "category": "Interior_Components",
+              "generic_asset_count": 28,
+              "category_asset_count": 28,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Interior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Porsche_Cayenne_2024/Sensors_And_Electronics",
+              "type": "component_category",
+              "category": "Sensors_And_Electronics",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Sensors_And_Electronics.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Porsche_Cayenne_2024/Steering_Components",
+              "type": "component_category",
+              "category": "Steering_Components",
+              "generic_asset_count": 15,
+              "category_asset_count": 15,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Steering_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Porsche_Cayenne_2024/Suspension_Components",
+              "type": "component_category",
+              "category": "Suspension_Components",
+              "generic_asset_count": 44,
+              "category_asset_count": 44,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Suspension_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Porsche_Cayenne_2024/Transmission_Components",
+              "type": "component_category",
+              "category": "Transmission_Components",
+              "generic_asset_count": 49,
+              "category_asset_count": 49,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Transmission_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Porsche_Cayenne_2024/Wheels_And_Tires",
+              "type": "component_category",
+              "category": "Wheels_And_Tires",
+              "generic_asset_count": 161,
+              "category_asset_count": 161,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Wheels_And_Tires.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            }
+          ]
+        }
+      ],
+      "missing": {
+        "models": false,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "renault",
+      "type": "manufacturer",
+      "name": "Renault",
+      "country": "France",
+      "market_scope": [
+        "international",
+        "iran"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/renault.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "saipa",
+      "type": "manufacturer",
+      "name": "SAIPA",
+      "country": "Iran",
+      "market_scope": [
+        "iran"
+      ],
+      "model_count": 2,
+      "verified_asset_count": 0,
+      "availability": "vehicle_records_only",
+      "data_file": "data/manufacturers/saipa.json",
+      "models": [
+        {
+          "node_id": "Pride",
+          "type": "vehicle_model",
+          "vehicle_id": "Pride",
+          "model": "Pride",
+          "model_year": null,
+          "market": "iran",
+          "generations": [],
+          "trims": [],
+          "engines": [],
+          "transmissions": [],
+          "generation_state": "missing_evidence",
+          "trim_state": "missing_evidence",
+          "engine_state": "missing_evidence",
+          "transmission_state": "missing_evidence",
+          "component_categories": 16,
+          "compatibility_state": "C",
+          "brand_verified_asset_count": 0,
+          "generic_proxy_asset_count": 1,
+          "source_record": "06_METADATA/Models/Pride.json",
+          "data_file": "data/vehicles/Pride.json",
+          "nodes": [
+            {
+              "node_id": "Pride/generations",
+              "type": "generation_group",
+              "count": 0,
+              "availability": "missing",
+              "note": "No generation record is supported by a source in the repository; the list stays empty."
+            }
+          ],
+          "categories": [
+            {
+              "node_id": "Pride/Braking_Components",
+              "type": "component_category",
+              "category": "Braking_Components",
+              "generic_asset_count": 38,
+              "category_asset_count": 38,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Braking_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Pride/Chassis_Components",
+              "type": "component_category",
+              "category": "Chassis_Components",
+              "generic_asset_count": 20,
+              "category_asset_count": 20,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Chassis_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Pride/Cooling_System",
+              "type": "component_category",
+              "category": "Cooling_System",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Cooling_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Pride/Electrical_Components",
+              "type": "component_category",
+              "category": "Electrical_Components",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Electrical_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Pride/Engine_Components",
+              "type": "component_category",
+              "category": "Engine_Components",
+              "generic_asset_count": 122,
+              "category_asset_count": 122,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Engine_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Pride/Exhaust_System",
+              "type": "component_category",
+              "category": "Exhaust_System",
+              "generic_asset_count": 24,
+              "category_asset_count": 24,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exhaust_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Pride/Exterior_Components",
+              "type": "component_category",
+              "category": "Exterior_Components",
+              "generic_asset_count": 88,
+              "category_asset_count": 88,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exterior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Pride/Fasteners_And_Small_Parts",
+              "type": "component_category",
+              "category": "Fasteners_And_Small_Parts",
+              "generic_asset_count": 0,
+              "category_asset_count": 0,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fasteners_And_Small_Parts.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Pride/Fuel_System",
+              "type": "component_category",
+              "category": "Fuel_System",
+              "generic_asset_count": 13,
+              "category_asset_count": 13,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fuel_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Pride/HVAC_System",
+              "type": "component_category",
+              "category": "HVAC_System",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/HVAC_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Pride/Interior_Components",
+              "type": "component_category",
+              "category": "Interior_Components",
+              "generic_asset_count": 28,
+              "category_asset_count": 28,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Interior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Pride/Sensors_And_Electronics",
+              "type": "component_category",
+              "category": "Sensors_And_Electronics",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Sensors_And_Electronics.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Pride/Steering_Components",
+              "type": "component_category",
+              "category": "Steering_Components",
+              "generic_asset_count": 15,
+              "category_asset_count": 15,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Steering_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Pride/Suspension_Components",
+              "type": "component_category",
+              "category": "Suspension_Components",
+              "generic_asset_count": 44,
+              "category_asset_count": 44,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Suspension_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Pride/Transmission_Components",
+              "type": "component_category",
+              "category": "Transmission_Components",
+              "generic_asset_count": 49,
+              "category_asset_count": 49,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Transmission_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Pride/Wheels_And_Tires",
+              "type": "component_category",
+              "category": "Wheels_And_Tires",
+              "generic_asset_count": 161,
+              "category_asset_count": 161,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Wheels_And_Tires.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            }
+          ]
+        },
+        {
+          "node_id": "Shahin",
+          "type": "vehicle_model",
+          "vehicle_id": "Shahin",
+          "model": "Shahin",
+          "model_year": null,
+          "market": "iran",
+          "generations": [],
+          "trims": [],
+          "engines": [],
+          "transmissions": [],
+          "generation_state": "missing_evidence",
+          "trim_state": "missing_evidence",
+          "engine_state": "missing_evidence",
+          "transmission_state": "missing_evidence",
+          "component_categories": 16,
+          "compatibility_state": "C",
+          "brand_verified_asset_count": 0,
+          "generic_proxy_asset_count": 1,
+          "source_record": "06_METADATA/Models/Shahin.json",
+          "data_file": "data/vehicles/Shahin.json",
+          "nodes": [
+            {
+              "node_id": "Shahin/generations",
+              "type": "generation_group",
+              "count": 0,
+              "availability": "missing",
+              "note": "No generation record is supported by a source in the repository; the list stays empty."
+            }
+          ],
+          "categories": [
+            {
+              "node_id": "Shahin/Braking_Components",
+              "type": "component_category",
+              "category": "Braking_Components",
+              "generic_asset_count": 38,
+              "category_asset_count": 38,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Braking_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Shahin/Chassis_Components",
+              "type": "component_category",
+              "category": "Chassis_Components",
+              "generic_asset_count": 20,
+              "category_asset_count": 20,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Chassis_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Shahin/Cooling_System",
+              "type": "component_category",
+              "category": "Cooling_System",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Cooling_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Shahin/Electrical_Components",
+              "type": "component_category",
+              "category": "Electrical_Components",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Electrical_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Shahin/Engine_Components",
+              "type": "component_category",
+              "category": "Engine_Components",
+              "generic_asset_count": 122,
+              "category_asset_count": 122,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Engine_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Shahin/Exhaust_System",
+              "type": "component_category",
+              "category": "Exhaust_System",
+              "generic_asset_count": 24,
+              "category_asset_count": 24,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exhaust_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Shahin/Exterior_Components",
+              "type": "component_category",
+              "category": "Exterior_Components",
+              "generic_asset_count": 88,
+              "category_asset_count": 88,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exterior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Shahin/Fasteners_And_Small_Parts",
+              "type": "component_category",
+              "category": "Fasteners_And_Small_Parts",
+              "generic_asset_count": 0,
+              "category_asset_count": 0,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fasteners_And_Small_Parts.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Shahin/Fuel_System",
+              "type": "component_category",
+              "category": "Fuel_System",
+              "generic_asset_count": 13,
+              "category_asset_count": 13,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fuel_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Shahin/HVAC_System",
+              "type": "component_category",
+              "category": "HVAC_System",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/HVAC_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Shahin/Interior_Components",
+              "type": "component_category",
+              "category": "Interior_Components",
+              "generic_asset_count": 28,
+              "category_asset_count": 28,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Interior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Shahin/Sensors_And_Electronics",
+              "type": "component_category",
+              "category": "Sensors_And_Electronics",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Sensors_And_Electronics.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Shahin/Steering_Components",
+              "type": "component_category",
+              "category": "Steering_Components",
+              "generic_asset_count": 15,
+              "category_asset_count": 15,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Steering_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Shahin/Suspension_Components",
+              "type": "component_category",
+              "category": "Suspension_Components",
+              "generic_asset_count": 44,
+              "category_asset_count": 44,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Suspension_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Shahin/Transmission_Components",
+              "type": "component_category",
+              "category": "Transmission_Components",
+              "generic_asset_count": 49,
+              "category_asset_count": 49,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Transmission_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Shahin/Wheels_And_Tires",
+              "type": "component_category",
+              "category": "Wheels_And_Tires",
+              "generic_asset_count": 161,
+              "category_asset_count": 161,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Wheels_And_Tires.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            }
+          ]
+        }
+      ],
+      "missing": {
+        "models": false,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "subaru",
+      "type": "manufacturer",
+      "name": "Subaru",
+      "country": "Japan",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/subaru.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "suzuki",
+      "type": "manufacturer",
+      "name": "Suzuki",
+      "country": "Japan",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/suzuki.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "tesla",
+      "type": "manufacturer",
+      "name": "Tesla",
+      "country": "United States",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 1,
+      "verified_asset_count": 0,
+      "availability": "vehicle_records_only",
+      "data_file": "data/manufacturers/tesla.json",
+      "models": [
+        {
+          "node_id": "Tesla_Model_Y_2024",
+          "type": "vehicle_model",
+          "vehicle_id": "Tesla_Model_Y_2024",
+          "model": "Model Y",
+          "model_year": 2024,
+          "market": "foreign",
+          "generations": [],
+          "trims": [],
+          "engines": [],
+          "transmissions": [],
+          "generation_state": "missing_evidence",
+          "trim_state": "missing_evidence",
+          "engine_state": "missing_evidence",
+          "transmission_state": "missing_evidence",
+          "component_categories": 16,
+          "compatibility_state": "C",
+          "brand_verified_asset_count": 0,
+          "generic_proxy_asset_count": 1,
+          "source_record": "06_METADATA/Models/Tesla_Model_Y_2024.json",
+          "data_file": "data/vehicles/Tesla_Model_Y_2024.json",
+          "nodes": [
+            {
+              "node_id": "Tesla_Model_Y_2024/generations",
+              "type": "generation_group",
+              "count": 0,
+              "availability": "missing",
+              "note": "No generation record is supported by a source in the repository; the list stays empty."
+            }
+          ],
+          "categories": [
+            {
+              "node_id": "Tesla_Model_Y_2024/Braking_Components",
+              "type": "component_category",
+              "category": "Braking_Components",
+              "generic_asset_count": 38,
+              "category_asset_count": 38,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Braking_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Tesla_Model_Y_2024/Chassis_Components",
+              "type": "component_category",
+              "category": "Chassis_Components",
+              "generic_asset_count": 20,
+              "category_asset_count": 20,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Chassis_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Tesla_Model_Y_2024/Cooling_System",
+              "type": "component_category",
+              "category": "Cooling_System",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Cooling_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Tesla_Model_Y_2024/Electrical_Components",
+              "type": "component_category",
+              "category": "Electrical_Components",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Electrical_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Tesla_Model_Y_2024/Engine_Components",
+              "type": "component_category",
+              "category": "Engine_Components",
+              "generic_asset_count": 122,
+              "category_asset_count": 122,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Engine_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Tesla_Model_Y_2024/Exhaust_System",
+              "type": "component_category",
+              "category": "Exhaust_System",
+              "generic_asset_count": 24,
+              "category_asset_count": 24,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exhaust_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Tesla_Model_Y_2024/Exterior_Components",
+              "type": "component_category",
+              "category": "Exterior_Components",
+              "generic_asset_count": 88,
+              "category_asset_count": 88,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exterior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Tesla_Model_Y_2024/Fasteners_And_Small_Parts",
+              "type": "component_category",
+              "category": "Fasteners_And_Small_Parts",
+              "generic_asset_count": 0,
+              "category_asset_count": 0,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fasteners_And_Small_Parts.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Tesla_Model_Y_2024/Fuel_System",
+              "type": "component_category",
+              "category": "Fuel_System",
+              "generic_asset_count": 13,
+              "category_asset_count": 13,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fuel_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Tesla_Model_Y_2024/HVAC_System",
+              "type": "component_category",
+              "category": "HVAC_System",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/HVAC_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Tesla_Model_Y_2024/Interior_Components",
+              "type": "component_category",
+              "category": "Interior_Components",
+              "generic_asset_count": 28,
+              "category_asset_count": 28,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Interior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Tesla_Model_Y_2024/Sensors_And_Electronics",
+              "type": "component_category",
+              "category": "Sensors_And_Electronics",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Sensors_And_Electronics.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Tesla_Model_Y_2024/Steering_Components",
+              "type": "component_category",
+              "category": "Steering_Components",
+              "generic_asset_count": 15,
+              "category_asset_count": 15,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Steering_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Tesla_Model_Y_2024/Suspension_Components",
+              "type": "component_category",
+              "category": "Suspension_Components",
+              "generic_asset_count": 44,
+              "category_asset_count": 44,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Suspension_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Tesla_Model_Y_2024/Transmission_Components",
+              "type": "component_category",
+              "category": "Transmission_Components",
+              "generic_asset_count": 49,
+              "category_asset_count": 49,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Transmission_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Tesla_Model_Y_2024/Wheels_And_Tires",
+              "type": "component_category",
+              "category": "Wheels_And_Tires",
+              "generic_asset_count": 161,
+              "category_asset_count": 161,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Wheels_And_Tires.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            }
+          ]
+        }
+      ],
+      "missing": {
+        "models": false,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "toyota",
+      "type": "manufacturer",
+      "name": "Toyota",
+      "country": "Japan",
+      "market_scope": [
+        "international",
+        "iran"
+      ],
+      "model_count": 1,
+      "verified_asset_count": 0,
+      "availability": "vehicle_records_only",
+      "data_file": "data/manufacturers/toyota.json",
+      "models": [
+        {
+          "node_id": "Toyota_Camry_2024",
+          "type": "vehicle_model",
+          "vehicle_id": "Toyota_Camry_2024",
+          "model": "Camry",
+          "model_year": 2024,
+          "market": "foreign",
+          "generations": [],
+          "trims": [],
+          "engines": [],
+          "transmissions": [],
+          "generation_state": "missing_evidence",
+          "trim_state": "missing_evidence",
+          "engine_state": "missing_evidence",
+          "transmission_state": "missing_evidence",
+          "component_categories": 16,
+          "compatibility_state": "C",
+          "brand_verified_asset_count": 0,
+          "generic_proxy_asset_count": 1,
+          "source_record": "06_METADATA/Models/Toyota_Camry_2024.json",
+          "data_file": "data/vehicles/Toyota_Camry_2024.json",
+          "nodes": [
+            {
+              "node_id": "Toyota_Camry_2024/generations",
+              "type": "generation_group",
+              "count": 0,
+              "availability": "missing",
+              "note": "No generation record is supported by a source in the repository; the list stays empty."
+            }
+          ],
+          "categories": [
+            {
+              "node_id": "Toyota_Camry_2024/Braking_Components",
+              "type": "component_category",
+              "category": "Braking_Components",
+              "generic_asset_count": 38,
+              "category_asset_count": 38,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Braking_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Toyota_Camry_2024/Chassis_Components",
+              "type": "component_category",
+              "category": "Chassis_Components",
+              "generic_asset_count": 20,
+              "category_asset_count": 20,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Chassis_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Toyota_Camry_2024/Cooling_System",
+              "type": "component_category",
+              "category": "Cooling_System",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Cooling_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Toyota_Camry_2024/Electrical_Components",
+              "type": "component_category",
+              "category": "Electrical_Components",
+              "generic_asset_count": 21,
+              "category_asset_count": 21,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Electrical_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Toyota_Camry_2024/Engine_Components",
+              "type": "component_category",
+              "category": "Engine_Components",
+              "generic_asset_count": 122,
+              "category_asset_count": 122,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Engine_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Toyota_Camry_2024/Exhaust_System",
+              "type": "component_category",
+              "category": "Exhaust_System",
+              "generic_asset_count": 24,
+              "category_asset_count": 24,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exhaust_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Toyota_Camry_2024/Exterior_Components",
+              "type": "component_category",
+              "category": "Exterior_Components",
+              "generic_asset_count": 88,
+              "category_asset_count": 88,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Exterior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Toyota_Camry_2024/Fasteners_And_Small_Parts",
+              "type": "component_category",
+              "category": "Fasteners_And_Small_Parts",
+              "generic_asset_count": 0,
+              "category_asset_count": 0,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fasteners_And_Small_Parts.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Toyota_Camry_2024/Fuel_System",
+              "type": "component_category",
+              "category": "Fuel_System",
+              "generic_asset_count": 13,
+              "category_asset_count": 13,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Fuel_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Toyota_Camry_2024/HVAC_System",
+              "type": "component_category",
+              "category": "HVAC_System",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/HVAC_System.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Toyota_Camry_2024/Interior_Components",
+              "type": "component_category",
+              "category": "Interior_Components",
+              "generic_asset_count": 28,
+              "category_asset_count": 28,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Interior_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Toyota_Camry_2024/Sensors_And_Electronics",
+              "type": "component_category",
+              "category": "Sensors_And_Electronics",
+              "generic_asset_count": 6,
+              "category_asset_count": 6,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Sensors_And_Electronics.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Toyota_Camry_2024/Steering_Components",
+              "type": "component_category",
+              "category": "Steering_Components",
+              "generic_asset_count": 15,
+              "category_asset_count": 15,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Steering_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Toyota_Camry_2024/Suspension_Components",
+              "type": "component_category",
+              "category": "Suspension_Components",
+              "generic_asset_count": 44,
+              "category_asset_count": 44,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Suspension_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Toyota_Camry_2024/Transmission_Components",
+              "type": "component_category",
+              "category": "Transmission_Components",
+              "generic_asset_count": 49,
+              "category_asset_count": 49,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Transmission_Components.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            },
+            {
+              "node_id": "Toyota_Camry_2024/Wheels_And_Tires",
+              "type": "component_category",
+              "category": "Wheels_And_Tires",
+              "generic_asset_count": 161,
+              "category_asset_count": 161,
+              "compatibility_state": "C",
+              "availability": "generic_only",
+              "has_manufacturer_specific_assets": false,
+              "data_file": "data/components/Wheels_And_Tires.json",
+              "source": "No OEM fitment data exists for this vehicle. Compatible components are listed by category only (all generic unbranded assets in that category) plus the vehicle record's own generic proxy and applicable component ids."
+            }
+          ]
+        }
+      ],
+      "missing": {
+        "models": false,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "volkswagen",
+      "type": "manufacturer",
+      "name": "Volkswagen",
+      "country": "Germany",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/volkswagen.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "volvo",
+      "type": "manufacturer",
+      "name": "Volvo",
+      "country": "Sweden",
+      "market_scope": [
+        "international"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/volvo.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    }
+  ]
+}
