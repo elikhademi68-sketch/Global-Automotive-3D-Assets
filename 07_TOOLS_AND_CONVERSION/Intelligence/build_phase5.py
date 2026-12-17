@@ -640,13 +640,27 @@ def simready_group(asset: dict) -> str | None:
     return tokens[0] if tokens and tokens[0] else None
 
 
+def prefix_mapped_by(key: str, mapped_prefixes: set[str]) -> bool:
+    """True when the plan's prefix_map reaches files under this directory prefix.
+
+    A prefix_map key is a file-name prefix, while the dataset's directory prefix
+    is the file name's first word: `engine_gasket_head_b01` sits under the
+    directory prefix `engine`. So a prefix is reached when the plan maps it
+    exactly or maps a longer prefix that starts with it.
+    """
+    low = key.lower()
+    if low in mapped_prefixes:
+        return True
+    return any(m.startswith(low) for m in mapped_prefixes)
+
+
 def mapped_label(key: str, facts: dict) -> str:
-    """How the Phase 5 plan reaches a SimReady prefix.
+    """How the Phase 5 plan reaches a SimReady directory prefix.
 
     A prefix in a prefix_map is taken whole; a prefix reached only through
     id_map has named files taken while the rest of the prefix is left alone.
     """
-    if key in facts["mapped_prefixes"]:
+    if prefix_mapped_by(key, facts["mapped_prefixes"]):
         return "mapped by prefix"
     if key in facts["mapped_by_name"]:
         return "named files only"
@@ -727,6 +741,8 @@ def write_nvidia_reports(*, assets, hierarchy, vehicles, iran_vehicles, componen
     mapped_by_name: set[str] = {str(ident).split("_")[0].lower() for ident in id_mapped}
     stored_by_group: dict[str, int] = {}
     for asset in assets:
+        if source_of(str(asset.get("asset_id") or "")) != "nvidia-simready":
+            continue
         group = simready_group(asset)
         if group:
             stored_by_group[group] = stored_by_group.get(group, 0) + 1
@@ -735,7 +751,8 @@ def write_nvidia_reports(*, assets, hierarchy, vehicles, iran_vehicles, componen
     prefix_files: dict[str, int] = dict(simready_source.get("automotive_prefixes") or {})
     prefix_files.update(simready_source.get("service_part_prefixes") or {})
     automotive_files = sum(int(v or 0) for v in prefix_files.values())
-    mapped_automotive = sum(int(v or 0) for k, v in prefix_files.items() if k.rstrip("_").lower() in mapped_prefixes)
+    mapped_automotive = sum(int(v or 0) for k, v in prefix_files.items()
+                            if prefix_mapped_by(k.rstrip("_").lower(), mapped_prefixes))
 
     # The acquisition runs that actually acquired NVIDIA assets. Two things say
     # an asset came from this phase: a run recorded its id in
@@ -952,8 +969,10 @@ def write_inventory_report(nvidia: dict, facts: dict) -> None:
         "- Each package is a SimReady digital twin: a USD stage with PhysX, MuJoCo and Newton payloads, a",
         "  physics description, textures and 256 px and 512 px thumbnails.",
         f"- Automotive geometry across {len(facts['simready_prefix_file_counts'])} prefixes: **{facts['automotive_files']} files**.",
-        f"  Of those, {facts['mapped_automotive_files']} fall under a prefix or file name the Phase 5 plan maps;",
-        "  the rest were acquired in an earlier phase or sit above the remaining per-source budget.",
+        f"  Of those, {facts['mapped_automotive_files']} fall under a prefix the Phase 5 plan maps, and",
+        f"  {facts['id_mapped_files']} more are named one by one in its `id_map` (all inside the",
+        "  `consumable_` prefix, whose other 46 files are workshop supplies). The remainder was acquired",
+        "  in an earlier phase or sits above the remaining per-source budget.",
         "- The catalogue is mixed, so the prefix - not the dataset title - is what separates an automotive",
         "  part from a kitchen appliance.",
         "",
