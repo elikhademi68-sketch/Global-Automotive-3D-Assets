@@ -826,12 +826,12 @@ def main() -> int:
                 continue
             layout = data.get("exploded_layout") or {}
             source = data.get("source") or {}
-            components = data.get("components") or []
+            assembly_components = data.get("components") or []
             exploded_assets.append({
                 "asset_id": data.get("asset_id"),
                 "assembly_id": data.get("assembly_id"),
                 "metadata_path": rel(path),
-                "node_count": source.get("node_count") or len(components),
+                "node_count": source.get("node_count") or len(assembly_components),
                 "offset_factor": layout.get("offset_factor"),
                 "positions_basis": layout.get("basis"),
                 "mechanical_relationship_claimed": bool(layout.get("mechanical_relationship_claimed")),
