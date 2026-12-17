@@ -32,6 +32,18 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python 07_TOOLS_AND_CONVERSION/Discovery/source_probe.py
 
+      - name: Discover candidates and HEAD-check their download URLs
+        continue-on-error: true
+        run: python 07_TOOLS_AND_CONVERSION/Discovery/discover_assets.py --out out/candidates.json --verify-remote
+
+      - name: Upload the discovery candidates artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: discovery-candidates
+          path: out/candidates.json
+          if-no-files-found: warn
+
       - name: Rebuild the intelligence database and Phase 4 reports
         run: python 07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py
 

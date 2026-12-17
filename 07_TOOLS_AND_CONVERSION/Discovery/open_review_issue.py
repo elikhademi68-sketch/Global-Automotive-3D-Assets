@@ -25,6 +25,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PROBE = ROOT / "06_METADATA" / "Acquisition" / "source_probe.json"
 COVERAGE = HERE / "discovery_coverage.json"
+CANDIDATES = ROOT / "out" / "candidates.json"
+INDEX = ROOT / "ASSET_INDEX.json"
 TITLE = "Phase 4 discovery review"
 FASTENER_WORDS = ("bolt", "nut", "screw", "washer", "clip", "bracket", "connector", "fasten")
 
@@ -55,7 +57,59 @@ def api(url: str, token: str, method: str = "GET", payload: dict | None = None) 
         return 0, None
 
 
-def build_body(probe: dict, coverage: dict) -> str:
+def build_candidate_section(candidates_doc: dict, index: dict) -> list[str]:
+    candidates = candidates_doc.get("candidates") or []
+    link_only = candidates_doc.get("external_search_links") or []
+    failures = candidates_doc.get("failures") or []
+    urls = " ".join(
+        str(a.get("source_url") or "") for a in (index.get("assets") or []) if isinstance(a, dict)
+    ).lower()
+    fresh = []
+    already = 0
+    for cand in candidates:
+        if not isinstance(cand, dict):
+            continue
+        name = str(cand.get("name") or "").strip()
+        key = name.lower().replace(" ", "-")
+        if key and key in urls:
+            already += 1
+            continue
+        fresh.append(cand)
+    lines = [
+        "## Candidates from Discovery/discover_assets.py",
+        "",
+        f"Discovery output: {len(candidates)} candidate(s), {already} already matching a stored asset's source URL, "
+        f"{len(fresh)} new, {len(link_only)} link-only search link(s), {len(failures)} source failure(s).",
+        "",
+    ]
+    if failures:
+        lines += ["Source failures:"] + [f"- {f}" for f in failures[:20]] + [""]
+    if fresh:
+        lines += ["| Candidate | Source | Detected licence | Licence evidence | Download allowed | Remote check |",
+                  "| --- | --- | --- | --- | --- | --- |"]
+        for cand in fresh[:60]:
+            remote = cand.get("remote_check") or {}
+            lines.append(
+                "| "
+                + " | ".join([
+                    str(cand.get("name") or "").replace("|", "/"),
+                    str(cand.get("source") or "").replace("|", "/"),
+                    str(cand.get("licence") or "unknown").replace("|", "/"),
+                    str(cand.get("licence_evidence") or "").replace("|", "/")[:120],
+                    "yes" if cand.get("download_allowed") else "no",
+                    f"HTTP {remote.get('status')}" if remote.get("status") else str(remote.get("note") or "not checked"),
+                ])
+                + " |"
+            )
+        if len(fresh) > 60:
+            lines.append(f"| … {len(fresh) - 60} more in the workflow artifact `discovery-candidates` | | | | | |")
+        lines.append("")
+    else:
+        lines += ["No new candidate was listed by this run.", ""]
+    return lines
+
+
+def build_body(probe: dict, coverage: dict, candidates_doc: dict | None = None, index: dict | None = None) -> str:
     hf = probe.get("huggingface_simready") or {}
     prefixes = hf.get("prefixes_all") or []
     items = coverage.get("items") or []
@@ -80,13 +134,22 @@ def build_body(probe: dict, coverage: dict) -> str:
         lines += [f"- `{entry}` (prefix:count:bytes:example-id) - candidate only, not acquired" for entry in fastener]
     else:
         lines.append("- None in the current 192-prefix histogram (see the missing assets report).")
+    lines.append("")
+    if candidates_doc is None:
+        lines += [
+            "## Candidates from Discovery/discover_assets.py",
+            "",
+            "No `out/candidates.json` was produced by this run; check the workflow log.",
+            "",
+        ]
+    else:
+        lines += build_candidate_section(candidates_doc, index or {})
     lines += [
-        "",
         "## Review checklist",
         "",
         "- Confirm each `not_searched` group has a source to check next.",
         "- For a candidate file, verify the creator and licence before adding it to the",
-        "  acquisition plan; never treat a file name as proof of a licence.",
+        "  acquisition plan; never treat a file name or a detected licence string as proof of a licence.",
         "- Full details: `reports/phase4/MISSING_ASSETS_REPORT.md` and",
         "  `reports/phase4/LICENCE_AUDIT_REPORT.md`.",
         "",
@@ -103,10 +166,12 @@ def main() -> int:
         return 0
     probe = load(PROBE)
     coverage = load(COVERAGE)
+    candidates_doc = load(CANDIDATES) if CANDIDATES.is_file() else None
+    index = load(INDEX)
     if not probe and not coverage:
         print("Neither the probe nor the coverage file is readable; nothing to review.", file=sys.stderr)
         return 1
-    body = build_body(probe, coverage)
+    body = build_body(probe, coverage, candidates_doc, index)
     api_base = os.environ.get("GITHUB_API_URL") or "https://api.github.com"
     existing = None
     for page in range(1, 6):
