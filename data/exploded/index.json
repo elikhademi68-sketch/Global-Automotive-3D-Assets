@@ -2,13 +2,40 @@
   "schema_version": "1.0",
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
   "note": "Exploded assembly data per asset. Radially offset positions are a visualisation computed from node world transforms, not a claim of mechanical assembly.",
-  "count": 90,
+  "count": 94,
   "assets": [
     {
       "asset_id": "G3D-KHRONOS-CARCONCEPT-001",
       "assembly_id": "G3D-KHRONOS-CARCONCEPT-001-EXPLODED",
       "metadata_path": "06_METADATA/Exploded_Views/CarConcept_exploded_assembly.json",
       "node_count": 101,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-MINT-GEN-HATCH-LOWPOLY-001",
+      "assembly_id": "G3D-MINT-GEN-HATCH-LOWPOLY-001-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Generic_Hatchback_LowPoly_exploded_assembly.json",
+      "node_count": 5,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-MINT-GEN-SUV-LOWPOLY-001",
+      "assembly_id": "G3D-MINT-GEN-SUV-LOWPOLY-001-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Generic_SUV_LowPoly_exploded_assembly.json",
+      "node_count": 5,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KHRONOS-MILKTRUCK-001",
+      "assembly_id": "G3D-KHRONOS-MILKTRUCK-001-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Milk_Truck_Cesium_exploded_assembly.json",
+      "node_count": 6,
       "offset_factor": 0.25,
       "positions_basis": "computed_radial_from_assembly_centre",
       "mechanical_relationship_claimed": false
@@ -810,6 +837,15 @@
       "assembly_id": "G3D-KAYQUER-RALLY-STREET-WAGON-RAPADURA-EXPLODED",
       "metadata_path": "06_METADATA/Exploded_Views/Street_Wagon_Rapadura_Kayquer_exploded_assembly.json",
       "node_count": 17,
+      "offset_factor": 0.25,
+      "positions_basis": "computed_radial_from_assembly_centre",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "asset_id": "G3D-KHRONOS-TOYCAR-001",
+      "assembly_id": "G3D-KHRONOS-TOYCAR-001-EXPLODED",
+      "metadata_path": "06_METADATA/Exploded_Views/Toy_Car_Khronos_exploded_assembly.json",
+      "node_count": 11,
       "offset_factor": 0.25,
       "positions_basis": "computed_radial_from_assembly_centre",
       "mechanical_relationship_claimed": false

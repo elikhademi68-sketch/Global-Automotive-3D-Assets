@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0",
+  "assembly_id": "G3D-MINT-GEN-HATCH-LOWPOLY-001-EXPLODED",
+  "asset_id": "G3D-MINT-GEN-HATCH-LOWPOLY-001",
+  "source": {
+    "local_path": "05_GLB_ASSETS/Complete_Vehicles/Generic_Hatchback_LowPoly/sport-hatchback.glb",
+    "gltf_version": "2.0",
+    "node_count": 5,
+    "mesh_count": 5,
+    "basis": "glTF node hierarchy and node TRS as stored in the source GLB; world transforms composed by the builder"
+  },
+  "units": "metres by glTF convention (Y-up); the GLB declares no unit; quantized assets must be dequantized before measuring",
+  "exploded_layout": {
+    "basis": "computed_radial_from_assembly_centre",
+    "assembly_centre": [
+      0.0,
+      0.55,
+      -0.025
+    ],
+    "assembly_diagonal": 3.32002,
+    "offset_factor": 0.25,
+    "mechanical_relationship_claimed": false
+  },
+  "components": [
+    {
+      "component_id": "node-0",
+      "name": "wheel-front-right",
+      "parent_id": null,
+      "mesh_index": 0,
+      "local_position": [
+        -0.3,
+        0.3,
+        0.81
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        -0.3,
+        0.3,
+        0.81
+      ],
+      "assembly_hierarchy": [
+        "node-0"
+      ],
+      "exploded_position": [
+        -0.57012,
+        0.0749,
+        1.56184
+      ],
+      "exploded_offset": [
+        -0.27012,
+        -0.2251,
+        0.75184
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-1",
+      "name": "wheel-front-left",
+      "parent_id": null,
+      "mesh_index": 1,
+      "local_position": [
+        0.3,
+        0.3,
+        0.81
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.3,
+        0.3,
+        0.81
+      ],
+      "assembly_hierarchy": [
+        "node-1"
+      ],
+      "exploded_position": [
+        0.57012,
+        0.0749,
+        1.56184
+      ],
+      "exploded_offset": [
+        0.27012,
+        -0.2251,
+        0.75184
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-2",
+      "name": "wheel-back-right",
+      "parent_id": null,
+      "mesh_index": 2,
+      "local_position": [
+        -0.3,
+        0.3,
+        -0.81
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        -0.3,
+        0.3,
+        -0.81
+      ],
+      "assembly_hierarchy": [
+        "node-2"
+      ],
+      "exploded_position": [
+        -0.584,
+        0.06333,
+        -1.55313
+      ],
+      "exploded_offset": [
+        -0.284,
+        -0.23667,
+        -0.74313
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-3",
+      "name": "wheel-back-left",
+      "parent_id": null,
+      "mesh_index": 3,
+      "local_position": [
+        0.3,
+        0.3,
+        -0.81
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.3,
+        0.3,
+        -0.81
+      ],
+      "assembly_hierarchy": [
+        "node-3"
+      ],
+      "exploded_position": [
+        0.584,
+        0.06333,
+        -1.55313
+      ],
+      "exploded_offset": [
+        0.284,
+        -0.23667,
+        -0.74313
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-4",
+      "name": "body",
+      "parent_id": null,
+      "mesh_index": 4,
+      "local_position": [
+        0.0,
+        0.15,
+        -0.025
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.0,
+        0.15,
+        -0.025
+      ],
+      "assembly_hierarchy": [
+        "node-4"
+      ],
+      "exploded_position": [
+        0.0,
+        -0.68,
+        -0.025
+      ],
+      "exploded_offset": [
+        0.0,
+        -0.83,
+        -0.0
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    }
+  ],
+  "notes": [
+    "Exploded positions are a computed radial layout (direction from the assembly centre x offset factor x diagonal); they are not a mechanical disassembly order.",
+    "Hierarchy and local transforms are copied from the source glTF nodes; nodes that already carry pivots in the source (for example a car door) can be rotated in place by a viewer.",
+    "Property names that suggest interchangeable parts (left/right, A01/B01 variants) are NOT merged or linked: the source file carries no fitment data."
+  ]
+}

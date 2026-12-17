@@ -1,0 +1,493 @@
+{
+  "schema_version": "1.0",
+  "assembly_id": "G3D-KHRONOS-TOYCAR-001-EXPLODED",
+  "asset_id": "G3D-KHRONOS-TOYCAR-001",
+  "source": {
+    "local_path": "05_GLB_ASSETS/Complete_Vehicles/Toy_Car_Khronos/ToyCar.glb",
+    "gltf_version": "2.0",
+    "node_count": 11,
+    "mesh_count": 3,
+    "basis": "glTF node hierarchy and node TRS as stored in the source GLB; world transforms composed by the builder"
+  },
+  "units": "metres by glTF convention (Y-up); the GLB declares no unit; quantized assets must be dequantized before measuring",
+  "exploded_layout": {
+    "basis": "computed_radial_from_assembly_centre",
+    "assembly_centre": [
+      0.00173,
+      -0.00179,
+      -0.0
+    ],
+    "assembly_diagonal": 0.10814,
+    "offset_factor": 0.25,
+    "mechanical_relationship_claimed": false
+  },
+  "components": [
+    {
+      "component_id": "node-0",
+      "name": "ToyCar",
+      "parent_id": null,
+      "mesh_index": 0,
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        0.70711,
+        0.0,
+        0.0,
+        0.70711
+      ],
+      "local_scale": [
+        0.0001,
+        0.0001,
+        0.0001
+      ],
+      "world_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assembly_hierarchy": [
+        "node-0"
+      ],
+      "exploded_position": [
+        -0.01874,
+        0.01949,
+        0.0
+      ],
+      "exploded_offset": [
+        -0.01874,
+        0.01949,
+        0.0
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-1",
+      "name": "Fabric",
+      "parent_id": null,
+      "mesh_index": 1,
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        0.70711,
+        0.0,
+        0.0,
+        0.70711
+      ],
+      "local_scale": [
+        0.0001,
+        0.0001,
+        0.0001
+      ],
+      "world_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assembly_hierarchy": [
+        "node-1"
+      ],
+      "exploded_position": [
+        -0.01874,
+        0.01949,
+        0.0
+      ],
+      "exploded_offset": [
+        -0.01874,
+        0.01949,
+        0.0
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-2",
+      "name": "Glass",
+      "parent_id": null,
+      "mesh_index": 2,
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        0.70711,
+        0.0,
+        0.0,
+        0.70711
+      ],
+      "local_scale": [
+        0.0001,
+        0.0001,
+        0.0001
+      ],
+      "world_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assembly_hierarchy": [
+        "node-2"
+      ],
+      "exploded_position": [
+        -0.01874,
+        0.01949,
+        0.0
+      ],
+      "exploded_offset": [
+        -0.01874,
+        0.01949,
+        0.0
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-3",
+      "name": "Camera001",
+      "parent_id": null,
+      "mesh_index": null,
+      "local_position": [
+        -0.0169,
+        0.02536,
+        0.03023
+      ],
+      "local_rotation": [
+        -0.33099,
+        -0.2743,
+        -0.10119,
+        0.8972
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        -0.0169,
+        0.02536,
+        0.03023
+      ],
+      "assembly_hierarchy": [
+        "node-3"
+      ],
+      "exploded_position": [
+        -0.02817,
+        0.04178,
+        0.04852
+      ],
+      "exploded_offset": [
+        -0.01127,
+        0.01642,
+        0.01828
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-4",
+      "name": "Camera002",
+      "parent_id": null,
+      "mesh_index": null,
+      "local_position": [
+        -0.04333,
+        0.0236,
+        0.0761
+      ],
+      "local_rotation": [
+        -0.12161,
+        -0.2651,
+        -0.03373,
+        0.95593
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        -0.04333,
+        0.0236,
+        0.0761
+      ],
+      "assembly_hierarchy": [
+        "node-4"
+      ],
+      "exploded_position": [
+        -0.05657,
+        0.03106,
+        0.09846
+      ],
+      "exploded_offset": [
+        -0.01324,
+        0.00746,
+        0.02236
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-5",
+      "name": "Camera003",
+      "parent_id": null,
+      "mesh_index": null,
+      "local_position": [
+        -0.01215,
+        0.01017,
+        0.02693
+      ],
+      "local_rotation": [
+        -0.10383,
+        -0.29892,
+        -0.03274,
+        0.94805
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        -0.01215,
+        0.01017,
+        0.02693
+      ],
+      "assembly_hierarchy": [
+        "node-5"
+      ],
+      "exploded_position": [
+        -0.02368,
+        0.0201,
+        0.04928
+      ],
+      "exploded_offset": [
+        -0.01152,
+        0.00993,
+        0.02235
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-6",
+      "name": "Camera004",
+      "parent_id": null,
+      "mesh_index": null,
+      "local_position": [
+        -0.0391,
+        -0.00724,
+        0.04976
+      ],
+      "local_rotation": [
+        0.00262,
+        -0.33381,
+        0.00093,
+        0.94264
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        -0.0391,
+        -0.00724,
+        0.04976
+      ],
+      "assembly_hierarchy": [
+        "node-6"
+      ],
+      "exploded_position": [
+        -0.05619,
+        -0.00953,
+        0.07058
+      ],
+      "exploded_offset": [
+        -0.01709,
+        -0.00228,
+        0.02083
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-7",
+      "name": "Camera005",
+      "parent_id": null,
+      "mesh_index": null,
+      "local_position": [
+        -0.00748,
+        0.01081,
+        -0.02084
+      ],
+      "local_rotation": [
+        -0.04646,
+        -0.93347,
+        -0.13119,
+        0.33056
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        -0.00748,
+        0.01081,
+        -0.02084
+      ],
+      "assembly_hierarchy": [
+        "node-7"
+      ],
+      "exploded_position": [
+        -0.01703,
+        0.02389,
+        -0.04249
+      ],
+      "exploded_offset": [
+        -0.00955,
+        0.01308,
+        -0.02164
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-8",
+      "name": "Camera006",
+      "parent_id": null,
+      "mesh_index": null,
+      "local_position": [
+        -0.04173,
+        0.0273,
+        -0.04835
+      ],
+      "local_rotation": [
+        -0.11815,
+        -0.88138,
+        -0.30779,
+        0.33833
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        -0.04173,
+        0.0273,
+        -0.04835
+      ],
+      "assembly_hierarchy": [
+        "node-8"
+      ],
+      "exploded_position": [
+        -0.05823,
+        0.03834,
+        -0.0667
+      ],
+      "exploded_offset": [
+        -0.0165,
+        0.01104,
+        -0.01835
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-9",
+      "name": "Camera007",
+      "parent_id": null,
+      "mesh_index": null,
+      "local_position": [
+        0.01372,
+        0.00917,
+        -0.02444
+      ],
+      "local_rotation": [
+        0.04967,
+        -0.92848,
+        -0.13462,
+        -0.34253
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.01372,
+        0.00917,
+        -0.02444
+      ],
+      "assembly_hierarchy": [
+        "node-9"
+      ],
+      "exploded_position": [
+        0.02477,
+        0.01927,
+        -0.04696
+      ],
+      "exploded_offset": [
+        0.01105,
+        0.0101,
+        -0.02251
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-10",
+      "name": "Camera008",
+      "parent_id": null,
+      "mesh_index": null,
+      "local_position": [
+        -0.00653,
+        0.01258,
+        0.01183
+      ],
+      "local_rotation": [
+        -0.21798,
+        -0.30079,
+        -0.07083,
+        0.92574
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        -0.00653,
+        0.01258,
+        0.01183
+      ],
+      "assembly_hierarchy": [
+        "node-10"
+      ],
+      "exploded_position": [
+        -0.0175,
+        0.03167,
+        0.02753
+      ],
+      "exploded_offset": [
+        -0.01096,
+        0.01909,
+        0.0157
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    }
+  ],
+  "notes": [
+    "Exploded positions are a computed radial layout (direction from the assembly centre x offset factor x diagonal); they are not a mechanical disassembly order.",
+    "Hierarchy and local transforms are copied from the source glTF nodes; nodes that already carry pivots in the source (for example a car door) can be rotated in place by a viewer.",
+    "Property names that suggest interchangeable parts (left/right, A01/B01 variants) are NOT merged or linked: the source file carries no fitment data."
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "schema_version": "1.0",
+  "assembly_id": "G3D-KHRONOS-MILKTRUCK-001-EXPLODED",
+  "asset_id": "G3D-KHRONOS-MILKTRUCK-001",
+  "source": {
+    "local_path": "05_GLB_ASSETS/Complete_Vehicles/Milk_Truck_Cesium/CesiumMilkTruck.glb",
+    "gltf_version": "2.0",
+    "node_count": 6,
+    "mesh_count": 2,
+    "basis": "glTF node hierarchy and node TRS as stored in the source GLB; world transforms composed by the builder"
+  },
+  "units": "metres by glTF convention (Y-up); the GLB declares no unit; quantized assets must be dequantized before measuring",
+  "exploded_layout": {
+    "basis": "computed_radial_from_assembly_centre",
+    "assembly_centre": [
+      -0.0,
+      1.25779,
+      0.00354
+    ],
+    "assembly_diagonal": 6.20812,
+    "offset_factor": 0.25,
+    "mechanical_relationship_claimed": false
+  },
+  "components": [
+    {
+      "component_id": "node-0",
+      "name": "Wheels",
+      "parent_id": "node-1",
+      "mesh_index": 0,
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        0.0,
+        0.08849,
+        0.0,
+        -0.99608
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        -0.0,
+        0.42772,
+        1.43267
+      ],
+      "assembly_hierarchy": [
+        "node-5",
+        "node-4",
+        "node-1",
+        "node-0"
+      ],
+      "exploded_position": [
+        -0.0,
+        -0.35179,
+        2.77475
+      ],
+      "exploded_offset": [
+        -0.0,
+        -0.77951,
+        1.34208
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-1",
+      "name": "Node",
+      "parent_id": "node-4",
+      "mesh_index": null,
+      "local_position": [
+        1.43267,
+        0.0,
+        -0.42772
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        -0.0,
+        0.42772,
+        1.43267
+      ],
+      "assembly_hierarchy": [
+        "node-5",
+        "node-4",
+        "node-1"
+      ],
+      "exploded_position": [
+        -0.0,
+        -0.35179,
+        2.77475
+      ],
+      "exploded_offset": [
+        -0.0,
+        -0.77951,
+        1.34208
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-2",
+      "name": "Wheels.001",
+      "parent_id": "node-3",
+      "mesh_index": 0,
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        0.0,
+        0.08849,
+        0.0,
+        -0.99608
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.0,
+        0.42772,
+        -1.35233
+      ],
+      "assembly_hierarchy": [
+        "node-5",
+        "node-4",
+        "node-3",
+        "node-2"
+      ],
+      "exploded_position": [
+        0.0,
+        -0.38263,
+        -2.67601
+      ],
+      "exploded_offset": [
+        0.0,
+        -0.81036,
+        -1.32368
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-3",
+      "name": "Node.001",
+      "parent_id": "node-4",
+      "mesh_index": null,
+      "local_position": [
+        -1.35233,
+        0.0,
+        -0.42772
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.0,
+        0.42772,
+        -1.35233
+      ],
+      "assembly_hierarchy": [
+        "node-5",
+        "node-4",
+        "node-3"
+      ],
+      "exploded_position": [
+        0.0,
+        -0.38263,
+        -2.67601
+      ],
+      "exploded_offset": [
+        0.0,
+        -0.81036,
+        -1.32368
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-4",
+      "name": "Cesium_Milk_Truck",
+      "parent_id": "node-5",
+      "mesh_index": 1,
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assembly_hierarchy": [
+        "node-5",
+        "node-4"
+      ],
+      "exploded_position": [
+        0.0,
+        -1.55203,
+        -0.00437
+      ],
+      "exploded_offset": [
+        0.0,
+        -1.55203,
+        -0.00437
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    },
+    {
+      "component_id": "node-5",
+      "name": "Yup2Zup",
+      "parent_id": null,
+      "mesh_index": null,
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assembly_hierarchy": [
+        "node-5"
+      ],
+      "exploded_position": [
+        0.0,
+        -1.55203,
+        -0.00437
+      ],
+      "exploded_offset": [
+        0.0,
+        -1.55203,
+        -0.00437
+      ],
+      "evidence": "glTF node translation/rotation/scale (or matrix) and parent chain from the source file",
+      "mechanical_relationship_claimed": false
+    }
+  ],
+  "notes": [
+    "Exploded positions are a computed radial layout (direction from the assembly centre x offset factor x diagonal); they are not a mechanical disassembly order.",
+    "Hierarchy and local transforms are copied from the source glTF nodes; nodes that already carry pivots in the source (for example a car door) can be rotated in place by a viewer.",
+    "Property names that suggest interchangeable parts (left/right, A01/B01 variants) are NOT merged or linked: the source file carries no fitment data."
+  ]
+}

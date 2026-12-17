@@ -4,20 +4,20 @@ Source: `data/exploded/assemblies.json` and `data/exploded/index.json`.
 
 - Systems tracked: **10**
 - Mechanically verified assemblies: **0**
-- Visual exploded assemblies: **90**
+- Visual exploded assemblies: **94**
 
 | System | Component categories | Assets | Verified assemblies | Visual assemblies | State |
 | --- | --- | --- | --- | --- | --- |
-| Engine | Engine_Components | 139 | 0 | 90 | no_evidence_backed_mechanical_assembly |
-| Transmission | Transmission_Components | 49 | 0 | 90 | no_evidence_backed_mechanical_assembly |
-| Suspension | Suspension_Components | 44 | 0 | 90 | no_evidence_backed_mechanical_assembly |
-| Steering | Steering_Components | 18 | 0 | 90 | no_evidence_backed_mechanical_assembly |
-| Chassis | Chassis_Components | 21 | 0 | 90 | no_evidence_backed_mechanical_assembly |
-| Braking system | Braking_Components | 38 | 0 | 90 | no_evidence_backed_mechanical_assembly |
-| Cooling | Cooling_System | 24 | 0 | 90 | no_evidence_backed_mechanical_assembly |
-| Electrical system | Electrical_Components, Sensors_And_Electronics | 33 | 0 | 90 | no_evidence_backed_mechanical_assembly |
-| Body | Exterior_Components, Interior_Components, Wheels_And_Tires | 294 | 0 | 90 | no_evidence_backed_mechanical_assembly |
-| HVAC | HVAC_System | 8 | 0 | 90 | no_evidence_backed_mechanical_assembly |
+| Engine | Engine_Components | 139 | 0 | 94 | no_evidence_backed_mechanical_assembly |
+| Transmission | Transmission_Components | 49 | 0 | 94 | no_evidence_backed_mechanical_assembly |
+| Suspension | Suspension_Components | 44 | 0 | 94 | no_evidence_backed_mechanical_assembly |
+| Steering | Steering_Components | 18 | 0 | 94 | no_evidence_backed_mechanical_assembly |
+| Chassis | Chassis_Components | 21 | 0 | 94 | no_evidence_backed_mechanical_assembly |
+| Braking system | Braking_Components | 38 | 0 | 94 | no_evidence_backed_mechanical_assembly |
+| Cooling | Cooling_System | 24 | 0 | 94 | no_evidence_backed_mechanical_assembly |
+| Electrical system | Electrical_Components, Sensors_And_Electronics | 33 | 0 | 94 | no_evidence_backed_mechanical_assembly |
+| Body | Exterior_Components, Interior_Components, Wheels_And_Tires | 294 | 0 | 94 | no_evidence_backed_mechanical_assembly |
+| HVAC | HVAC_System | 8 | 0 | 94 | no_evidence_backed_mechanical_assembly |
 
 ## The rule for an assembly claim
 
@@ -31,6 +31,9 @@ labelled visualisation.
 | Asset | Assembly | Nodes | Offset factor | Basis | Mechanical claim |
 | --- | --- | --- | --- | --- | --- |
 | G3D-KHRONOS-CARCONCEPT-001 | G3D-KHRONOS-CARCONCEPT-001-EXPLODED | 101 | 0.25 | computed_radial_from_assembly_centre | False |
+| G3D-MINT-GEN-HATCH-LOWPOLY-001 | G3D-MINT-GEN-HATCH-LOWPOLY-001-EXPLODED | 5 | 0.25 | computed_radial_from_assembly_centre | False |
+| G3D-MINT-GEN-SUV-LOWPOLY-001 | G3D-MINT-GEN-SUV-LOWPOLY-001-EXPLODED | 5 | 0.25 | computed_radial_from_assembly_centre | False |
+| G3D-KHRONOS-MILKTRUCK-001 | G3D-KHRONOS-MILKTRUCK-001-EXPLODED | 6 | 0.25 | computed_radial_from_assembly_centre | False |
 | G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-ATOLEIRO | G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-ATOLEIRO-EXPLODED | 17 | 0.25 | computed_radial_from_assembly_centre | False |
 | G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-CANJICA | G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-CANJICA-EXPLODED | 17 | 0.25 | computed_radial_from_assembly_centre | False |
 | G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-FORNALHA | G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-FORNALHA-EXPLODED | 17 | 0.25 | computed_radial_from_assembly_centre | False |
@@ -120,6 +123,7 @@ labelled visualisation.
 | G3D-KAYQUER-RALLY-STREET-HATCHBACK-RASTILHO | G3D-KAYQUER-RALLY-STREET-HATCHBACK-RASTILHO-EXPLODED | 17 | 0.25 | computed_radial_from_assembly_centre | False |
 | G3D-KAYQUER-RALLY-STREET-MINIVAN-PUDIM | G3D-KAYQUER-RALLY-STREET-MINIVAN-PUDIM-EXPLODED | 17 | 0.25 | computed_radial_from_assembly_centre | False |
 | G3D-KAYQUER-RALLY-STREET-WAGON-RAPADURA | G3D-KAYQUER-RALLY-STREET-WAGON-RAPADURA-EXPLODED | 17 | 0.25 | computed_radial_from_assembly_centre | False |
+| G3D-KHRONOS-TOYCAR-001 | G3D-KHRONOS-TOYCAR-001-EXPLODED | 11 | 0.25 | computed_radial_from_assembly_centre | False |
 
 Each exploded record is built by `07_TOOLS_AND_CONVERSION/GLB_Optimization/exploded_view_builder.py`
 from the GLB's own node hierarchy: node names, local transforms and parent chains are read from the

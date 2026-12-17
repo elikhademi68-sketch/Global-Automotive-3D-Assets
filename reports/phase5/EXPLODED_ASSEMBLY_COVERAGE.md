@@ -7,13 +7,13 @@ GLB's own node hierarchy; nothing is invented.
 | Measure | Complete vehicles |
 | --- | --- |
 | Complete vehicles in the repository | 709 |
-| Exploded records built in this run | 89 |
-| Exploded records already present | 1 |
-| Skipped: GitHub Release asset (not in the tree) | 619 |
-| Skipped: single node, nothing to separate | 0 |
+| Exploded records built in this run | 4 |
+| Exploded records already present | 90 |
+| Skipped: GitHub Release asset (not in the tree) | 612 |
+| Skipped: single node, nothing to separate | 3 |
 | Skipped: local file missing or unreadable | 0 |
 | Skipped: folder name clash | 0 |
-| Exploded records after this run | 90 |
+| Exploded records after this run | 94 |
 
 ## What an exploded record is, and what it is not
 
@@ -27,105 +27,105 @@ GLB's own node hierarchy; nothing is invented.
 
 ## Vehicles by category
 
-### Complete_Vehicles (709, 89 built)
+### Complete_Vehicles (709, 4 built)
 
-- `G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-ATOLEIRO` — built
-- `G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-CANJICA` — built
-- `G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-FORNALHA` — built
-- `G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-PIRILAMPO` — built
-- `G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-PROCELA` — built
-- `G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-RAJADA` — built
-- `G3D-KAYQUER-RALLY-RALLY-COUPE-BASALTO` — built
-- `G3D-KAYQUER-RALLY-RALLY-COUPE-BRASA` — built
-- `G3D-KAYQUER-RALLY-RALLY-COUPE-BRASEIRO` — built
-- `G3D-KAYQUER-RALLY-RALLY-COUPE-CHISPA` — built
-- `G3D-KAYQUER-RALLY-RALLY-COUPE-FOGAREIRO` — built
-- `G3D-KAYQUER-RALLY-RALLY-COUPE-LAMPIAO` — built
-- `G3D-KAYQUER-RALLY-RALLY-COUPE-REDEMOINHO` — built
-- `G3D-KAYQUER-RALLY-RALLY-COUPE-SERROTE` — built
-- `G3D-KAYQUER-RALLY-RALLY-COUPE-TEMPORAL` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-AGATA` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-AMETISTA` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-BAIXIO` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CALDEIRA` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CENTELHA` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CHUCHU` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CORISCO` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-FAGULHA` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-FAISCA` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-GURI` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-LABAREDA` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-LUFADA` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-MIUDO` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-QUARTZO` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-REBOJO` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-ROJAO` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TERRAL` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TURMALINA` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TURQUESA` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-VENDAVAL` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-VENTANIA` — built
-- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-XODO` — built
-- `G3D-KAYQUER-RALLY-RALLY-MINIVAN-AGUACEIRO` — built
-- `G3D-KAYQUER-RALLY-RALLY-MINIVAN-MALAQUITA` — built
-- `G3D-KAYQUER-RALLY-RALLY-MINIVAN-PACOCA` — built
-- `G3D-KAYQUER-RALLY-RALLY-MINIVAN-RABANADA` — built
-- `G3D-KAYQUER-RALLY-RALLY-MINIVAN-TOCHA` — built
-- `G3D-KAYQUER-RALLY-RALLY-MINIVAN-VEREDA` — built
-- `G3D-KAYQUER-RALLY-RALLY-PICKUP-CUSCUZ` — built
-- `G3D-KAYQUER-RALLY-RALLY-PICKUP-GRANIZO` — built
-- `G3D-KAYQUER-RALLY-RALLY-PICKUP-GROTA` — built
-- `G3D-KAYQUER-RALLY-RALLY-PICKUP-ISQUEIRO` — built
-- `G3D-KAYQUER-RALLY-RALLY-PICKUP-JARARACA` — built
-- `G3D-KAYQUER-RALLY-RALLY-PICKUP-OBSIDIANA` — built
-- `G3D-KAYQUER-RALLY-RALLY-PICKUP-TABULEIRO` — built
-- `G3D-KAYQUER-RALLY-RALLY-PICKUP-TICAO` — built
-- `G3D-KAYQUER-RALLY-RALLY-SEDAN-CANDEIA` — built
-- `G3D-KAYQUER-RALLY-RALLY-SEDAN-GRANITO` — built
-- `G3D-KAYQUER-RALLY-RALLY-SEDAN-MINUANO` — built
-- `G3D-KAYQUER-RALLY-RALLY-SEDAN-PAVIO` — built
-- `G3D-KAYQUER-RALLY-RALLY-SEDAN-QUINDIM` — built
-- `G3D-KAYQUER-RALLY-RALLY-SEDAN-RELAMPAGO` — built
-- `G3D-KAYQUER-RALLY-RALLY-SEDAN-TROVAO` — built
-- `G3D-KAYQUER-RALLY-RALLY-SUV-ARACATI` — built
-- `G3D-KAYQUER-RALLY-RALLY-SUV-BOQUEIRAO` — built
-- `G3D-KAYQUER-RALLY-RALLY-SUV-BORRASCA` — built
-- `G3D-KAYQUER-RALLY-RALLY-SUV-CAATINGA` — built
-- `G3D-KAYQUER-RALLY-RALLY-SUV-CITRINO` — built
-- `G3D-KAYQUER-RALLY-RALLY-SUV-PAMONHA` — built
-- `G3D-KAYQUER-RALLY-RALLY-SUV-RESCALDO` — built
-- `G3D-KAYQUER-RALLY-RALLY-VAN-BORRALHO` — built
-- `G3D-KAYQUER-RALLY-RALLY-VAN-CAFUNE` — built
-- `G3D-KAYQUER-RALLY-RALLY-VAN-CHUVARADA` — built
-- `G3D-KAYQUER-RALLY-RALLY-VAN-LAJEDO` — built
-- `G3D-KAYQUER-RALLY-RALLY-VAN-LESTADA` — built
-- `G3D-KAYQUER-RALLY-RALLY-WAGON-CHAPADA` — built
-- `G3D-KAYQUER-RALLY-RALLY-WAGON-ESTOPIM` — built
-- `G3D-KAYQUER-RALLY-RALLY-WAGON-FORJA` — built
-- `G3D-KAYQUER-RALLY-RALLY-WAGON-JASPE` — built
-- `G3D-KAYQUER-RALLY-RALLY-WAGON-PIPOCA` — built
-- `G3D-KAYQUER-RALLY-RALLY-WAGON-TORMENTA` — built
-- `G3D-KAYQUER-RALLY-RALLY-WAGON-TROVOADA` — built
-- `G3D-KAYQUER-RALLY-STREET-COUPE-DENGO` — built
-- `G3D-KAYQUER-RALLY-STREET-HATCHBACK-BOMBOM` — built
-- `G3D-KAYQUER-RALLY-STREET-HATCHBACK-BRIGADEIRO` — built
-- `G3D-KAYQUER-RALLY-STREET-HATCHBACK-COCADA` — built
-- `G3D-KAYQUER-RALLY-STREET-HATCHBACK-FOSFORO` — built
-- `G3D-KAYQUER-RALLY-STREET-HATCHBACK-JUJUBA` — built
-- `G3D-KAYQUER-RALLY-STREET-HATCHBACK-LAMPEJO` — built
-- `G3D-KAYQUER-RALLY-STREET-HATCHBACK-PIRULITO` — built
-- `G3D-KAYQUER-RALLY-STREET-HATCHBACK-POLVORA` — built
-- `G3D-KAYQUER-RALLY-STREET-HATCHBACK-RASTILHO` — built
-- `G3D-KAYQUER-RALLY-STREET-MINIVAN-PUDIM` — built
-- `G3D-KAYQUER-RALLY-STREET-WAGON-RAPADURA` — built
+- `G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-ATOLEIRO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-CANJICA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-FORNALHA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-PIRILAMPO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-PROCELA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-RAJADA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-COUPE-BASALTO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-COUPE-BRASA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-COUPE-BRASEIRO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-COUPE-CHISPA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-COUPE-FOGAREIRO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-COUPE-LAMPIAO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-COUPE-REDEMOINHO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-COUPE-SERROTE` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-COUPE-TEMPORAL` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-AGATA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-AMETISTA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-BAIXIO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CALDEIRA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CENTELHA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CHUCHU` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CORISCO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-FAGULHA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-FAISCA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-GURI` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-LABAREDA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-LUFADA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-MIUDO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-QUARTZO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-REBOJO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-ROJAO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TERRAL` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TURMALINA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TURQUESA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-VENDAVAL` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-VENTANIA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-HATCHBACK-XODO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-MINIVAN-AGUACEIRO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-MINIVAN-MALAQUITA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-MINIVAN-PACOCA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-MINIVAN-RABANADA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-MINIVAN-TOCHA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-MINIVAN-VEREDA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-PICKUP-CUSCUZ` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-PICKUP-GRANIZO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-PICKUP-GROTA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-PICKUP-ISQUEIRO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-PICKUP-JARARACA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-PICKUP-OBSIDIANA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-PICKUP-TABULEIRO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-PICKUP-TICAO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-SEDAN-CANDEIA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-SEDAN-GRANITO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-SEDAN-MINUANO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-SEDAN-PAVIO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-SEDAN-QUINDIM` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-SEDAN-RELAMPAGO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-SEDAN-TROVAO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-SUV-ARACATI` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-SUV-BOQUEIRAO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-SUV-BORRASCA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-SUV-CAATINGA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-SUV-CITRINO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-SUV-PAMONHA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-SUV-RESCALDO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-VAN-BORRALHO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-VAN-CAFUNE` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-VAN-CHUVARADA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-VAN-LAJEDO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-VAN-LESTADA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-WAGON-CHAPADA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-WAGON-ESTOPIM` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-WAGON-FORJA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-WAGON-JASPE` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-WAGON-PIPOCA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-WAGON-TORMENTA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-RALLY-WAGON-TROVOADA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-STREET-COUPE-DENGO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-STREET-HATCHBACK-BOMBOM` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-STREET-HATCHBACK-BRIGADEIRO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-STREET-HATCHBACK-COCADA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-STREET-HATCHBACK-FOSFORO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-STREET-HATCHBACK-JUJUBA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-STREET-HATCHBACK-LAMPEJO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-STREET-HATCHBACK-PIRULITO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-STREET-HATCHBACK-POLVORA` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-STREET-HATCHBACK-RASTILHO` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-STREET-MINIVAN-PUDIM` — existing (an exploded assembly record already exists for this vehicle)
+- `G3D-KAYQUER-RALLY-STREET-WAGON-RAPADURA` — existing (an exploded assembly record already exists for this vehicle)
 - `G3D-KHRONOS-CARCONCEPT-001` — existing (an exploded assembly record already exists for this vehicle)
-- `G3D-KHRONOS-MILKTRUCK-001` — skipped_release_asset (the GLB is a GitHub Release asset and is not in this checkout; it was not downloaded, so no record is written without reading the file)
-- `G3D-KHRONOS-TOYCAR-001` — skipped_release_asset (the GLB is a GitHub Release asset and is not in this checkout; it was not downloaded, so no record is written without reading the file)
-- `G3D-MINT-GEN-EV-AI-001` — skipped_release_asset (the GLB is a GitHub Release asset and is not in this checkout; it was not downloaded, so no record is written without reading the file)
-- `G3D-MINT-GEN-HATCH-LOWPOLY-001` — skipped_release_asset (the GLB is a GitHub Release asset and is not in this checkout; it was not downloaded, so no record is written without reading the file)
-- `G3D-MINT-GEN-SEDAN-AI-001` — skipped_release_asset (the GLB is a GitHub Release asset and is not in this checkout; it was not downloaded, so no record is written without reading the file)
-- `G3D-MINT-GEN-SUV-AI-001` — skipped_release_asset (the GLB is a GitHub Release asset and is not in this checkout; it was not downloaded, so no record is written without reading the file)
-- `G3D-MINT-GEN-SUV-LOWPOLY-001` — skipped_release_asset (the GLB is a GitHub Release asset and is not in this checkout; it was not downloaded, so no record is written without reading the file)
+- `G3D-KHRONOS-MILKTRUCK-001` — built
+- `G3D-KHRONOS-TOYCAR-001` — built
+- `G3D-MINT-GEN-EV-AI-001` — skipped_single_node (the GLB has one node, so there is nothing to separate and no exploded layout is claimed)
+- `G3D-MINT-GEN-HATCH-LOWPOLY-001` — built
+- `G3D-MINT-GEN-SEDAN-AI-001` — skipped_single_node (the GLB has one node, so there is nothing to separate and no exploded layout is claimed)
+- `G3D-MINT-GEN-SUV-AI-001` — skipped_single_node (the GLB has one node, so there is nothing to separate and no exploded layout is claimed)
+- `G3D-MINT-GEN-SUV-LOWPOLY-001` — built
 - `G3D-MINT-VEH-1920S-BOATTAIL-SPEEDSTER` — skipped_release_asset (the GLB is a GitHub Release asset and is not in this checkout; it was not downloaded, so no record is written without reading the file)
 - `G3D-MINT-VEH-1920S-ROADSTER-CAR` — skipped_release_asset (the GLB is a GitHub Release asset and is not in this checkout; it was not downloaded, so no record is written without reading the file)
 - `G3D-MINT-VEH-1920S-VINTAGE-TOURING-CAR` — skipped_release_asset (the GLB is a GitHub Release asset and is not in this checkout; it was not downloaded, so no record is written without reading the file)
