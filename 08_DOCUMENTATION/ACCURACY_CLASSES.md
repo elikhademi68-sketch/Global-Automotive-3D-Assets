@@ -23,14 +23,16 @@ Every asset's `metadata.json` carries `accuracy_class` (A, B, C or D) and an
    sedan is not a Peugeot Pars, and the Chinese-market or Iranian-market
    vehicles in this catalog have **no** brand-verified model at all.
 
-## Inventory by class (after the 2026-12-17 acquisition run)
+## Inventory by class (after the 2026-12-17 acquisition runs)
 
 | Class | Assets | Where they come from |
 | --- | ---: | --- |
 | A | 0 | none |
-| B | 221 | NVIDIA SimReady car parts (2dto3D / COREVIS catalogue, GLB mirror codepawl/simready-glb) |
+| B | 253 | NVIDIA SimReady car parts (2dto3D / COREVIS catalogue, GLB mirror codepawl/simready-glb) |
 | C | 15 | 3 Khronos glTF sample models + 12 vinish.dev car parts |
 | D | 390 | 343 kayquer/kkyqr low-poly parts and wheels, 47 Mint catalog models (including the Kenney Car Kit vehicles) |
+
+Total stored: 658 assets (8 complete vehicles, 650 components).
 
 Counts are regenerated into the README statistics block by `validate_repo.py --write`
 and the component taxonomy by `acquire_assets.py`; the per-asset class and reason

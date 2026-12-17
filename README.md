@@ -118,7 +118,7 @@ binary is stored twice.
 | --- | --- | --- | --- |
 | KhronosGroup/glTF-Sample-Assets | show-car and demo models | CC0 1.0 / CC BY 4.0 (per model) | per asset |
 | mintdotgg/free-3d-models (CC0 catalog) | generic AI-generated cars and car parts | CC0 1.0 | not required |
-| kayquer / kkyqr low-poly packs (GitHub) | 190 script-built car parts across 31 part types, plus 114 wheels, tyres and sets | CC0 1.0 | not required |
+| kayquer / kkyqr low-poly packs (GitHub) | 190 script-built car parts across 31 part types, plus 153 wheel, tyre and wheel+tyre set models | CC0 1.0 | not required |
 | NVIDIA SimReady, GLB mirror `codepawl/simready-glb` (catalogued by 2dto3D and COREVIS) | measured car parts at real-world scale | CC BY 4.0 | NVIDIA + CC BY 4.0 |
 | vinish.dev car-parts pack | 12 designed car parts at real-world scale | CC BY 4.0 | vinish.dev |
 

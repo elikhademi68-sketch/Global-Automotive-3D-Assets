@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_updated_by": "acquisition run 2026-12-17T16:45:00Z + manual registry refresh",
+  "last_updated_by": "acquisition runs 2026-12-17T16:45:00Z (610 assets) and 2026-12-17T16:55:59Z (32 more SimReady assets) + manual registry refresh",
   "policy": {
     "stored_files_require_permissive_license": true,
     "allowed_license_types": ["CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "Public-Domain", "MIT", "Apache-2.0"],
@@ -32,17 +32,17 @@
       "redistribution_permitted": true,
       "commercial_use_permitted": true,
       "attribution_required": true,
-      "assets_stored": 235,
+      "assets_stored": 267,
       "attributions": [
         {"asset_id": "G3D-KHRONOS-CARCONCEPT-001", "text": "Car Concept (c) 2024 Darmstadt Graphics Group GmbH, model and textures by Eric Chadwick, licensed CC BY 4.0. Source: KhronosGroup/glTF-Sample-Assets. Original concept car by Unity Fan (CC0). Khronos logo is a Khronos Group trademark."},
         {"asset_id": "G3D-KHRONOS-MILKTRUCK-001", "text": "CesiumMilkTruck (c) 2017 Cesium, licensed CC BY 4.0. Source: KhronosGroup/glTF-Sample-Assets. Cesium logo is a trademark of Cesium; inclusion does not imply endorsement."},
-        {"source": "nvidia-simready-car-parts (221 assets)", "text": "Model by NVIDIA, from NVIDIA SimReady, licensed CC BY 4.0. GLB conversion by CodePawl (huggingface.co/datasets/codepawl/simready-glb). Catalogued by 2dto3D (https://2dto3d.app/free-3d-models/car-parts) and the COREVIS Library (https://lib.corevisos.com/en/c/model/vehicle/)."},
+        {"source": "nvidia-simready-car-parts (253 assets, downloaded across two acquisition runs: 221 then 32)", "text": "Model by NVIDIA, from NVIDIA SimReady, licensed CC BY 4.0. GLB conversion by CodePawl (huggingface.co/datasets/codepawl/simready-glb). Catalogued by 2dto3D (https://2dto3d.app/free-3d-models/car-parts) and the COREVIS Library (https://lib.corevisos.com/en/c/model/vehicle/)."},
         {"source": "vinish-car-parts (12 assets)", "text": "\"<asset name>\" by vinish.dev (https://vinish.dev/free-3d-models/car-parts), licensed CC BY 4.0. Source file: https://vinish-models.pages.dev/car-parts/<slug>.glb. Every stored vinish.dev asset also carries its own LICENSE-ATTRIBUTION.txt."}
       ]
     }
   ],
   "sources_checked": [
-    {"source": "2dto3d.app — Free car part 3D models (285 NVIDIA models)", "url": "https://2dto3d.app/free-3d-models/car-parts", "result": "CC BY 4.0 stated on the page. The page's GLB files are served from the Hugging Face mirror codepawl/simready-glb (thumbnails at .../codepawl/simready-glb/resolve/main/thumbs/<id>.webp). 221 assets with car-part prefixes were stored within the 240 MB source budget; 32 more were skipped by the budget, 1 by the 12 MB per-file cap."},
+    {"source": "2dto3d.app — Free car part 3D models (285 NVIDIA models)", "url": "https://2dto3d.app/free-3d-models/car-parts", "result": "CC BY 4.0 stated on the page. The page's GLB files are served from the Hugging Face mirror codepawl/simready-glb (thumbnails at .../codepawl/simready-glb/resolve/main/thumbs/<id>.webp). 253 car-part assets stored in total (221 in the first run, 32 more in the second); 1 asset over the 12 MB per-file cap was skipped."},
     {"source": "COREVIS Library — 250 car part 3D models", "url": "https://lib.corevisos.com/en/c/model/vehicle/", "result": "CC BY 4.0, credited to NVIDIA, each item linking to the original huggingface.co/datasets/nvidia/simready-assets tree. Lists the same NVIDIA SimReady set as 2dto3D, so its items are cross-referenced on the stored SimReady assets rather than downloaded a second time."},
     {"source": "kkyqr.itch.io — Car Parts Low Poly 3D Models (190 GLBs, CC0)", "url": "https://kkyqr.itch.io/car-parts-low-poly-3d-models", "result": "CC0 1.0 stated on the page. The same pack is published as a GitHub repository, so the 190 GLBs were fetched file-by-file from kayquer/car-parts-low-poly-3d-models instead of the itch.io zip."},
     {"source": "mint.gg — car-parts collection (42 models, CC0)", "url": "https://mint.gg/free-3d-models/collection/car-parts", "result": "CC0 1.0. 34 new models stored; the 8 already present from the earlier release were skipped as already integrated (their metadata source_url matched)."},
@@ -61,9 +61,10 @@
     {"source": "Manufacturer 3D portals (OEM press/CAD libraries)", "url": null, "result": "Not reached in this pass: most OEM portals require an account and forbid redistribution of their CAD files. No files stored."}
   ],
   "conversion_notes": "In this run all 610 acquired files were already GLB (0 conversions). The pipeline converts STL/OBJ/PLY/OFF/DAE with trimesh and keeps the original file; no permitted non-GLB automotive component source was found in this pass, so the conversion path is ready but unused.",
-  "skipped_in_last_run": {
-    "already_present": 8,
-    "nvidia_skipped_budget": 32,
+  "skipped_in_acquisition_runs": {
+    "already_present_before_runs": 8,
+    "already_present_in_second_run": 618,
+    "nvidia_downloaded_total": 253,
     "nvidia_skipped_size_cap": 1,
     "nvidia_excluded_garage_equipment": 22,
     "nvidia_non_car_part_entries_in_shared_dir": 2319
