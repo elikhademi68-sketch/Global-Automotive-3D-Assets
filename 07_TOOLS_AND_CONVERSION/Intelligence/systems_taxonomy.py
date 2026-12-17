@@ -48,10 +48,15 @@ SYSTEM_CATEGORIES: dict[str, list[str]] = {s[0]: list(s[2]) for s in SYSTEMS}
 SYSTEM_NOTES: dict[str, str] = {s[0]: s[3] for s in SYSTEMS}
 
 # The category -> system default.  Every component category of the repository is
-# in exactly one system, so an asset always has a system even when no
-# subcategory rule applies.
+# in exactly one default system, so an asset always has a system even when no
+# subcategory rule applies.  A system whose parts are carved out of another
+# system's category (drivetrain, inside Transmission_Components) has no category
+# default of its own: it is reached only by its subcategory overrides.
+NO_CATEGORY_DEFAULT = {"drivetrain"}
 CATEGORY_DEFAULT: dict[str, str] = {}
 for _system, _title, _categories, _note in SYSTEMS:
+    if _system in NO_CATEGORY_DEFAULT:
+        continue
     for _category in _categories:
         if _category in CATEGORY_DEFAULT:
             raise SystemExit(f"category {_category} is in two systems")
