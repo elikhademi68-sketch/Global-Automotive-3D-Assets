@@ -117,7 +117,11 @@ index. It reports and never edits an asset, a licence or an id.
   layout basis, parent and hierarchy resolution, coverage of every complete vehicle.
 
 CI runs `python -m unittest discover -s tests -v` after the generators and validators.
-`github_checks` reported the `validate` workflow **passing** on `b3800be` and on `8b846a2`.
+`github_checks` reported the `validate` workflow passing on `dc3f11d`, `b3800be` and
+`6d4454e`. The bot commit `8b846a2` (the regenerated records) has no check run of its own,
+because GitHub does not start a workflow for a push made with the workflow token. Re-running
+the builders on `6d4454e` produced `1bc555e`, which only rewrites the coverage files to their
+steady state: 94 records already present, 0 built, 612 Release assets, 3 single-node skips.
 
 ## 5. Defects found and fixed
 
