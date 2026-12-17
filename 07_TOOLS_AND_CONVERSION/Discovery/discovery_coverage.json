@@ -88,24 +88,26 @@
     {
       "id": "fasteners_bolts_nuts_washers",
       "title": "Bolts, nuts, washers, screws",
-      "status": "found_not_acquired",
+      "status": "found_and_approved",
       "sources": {
+        "nvidia-simready-service-parts": "Acquired: the factory_ prefix (workshop bolts and nuts M4/M8/M12/M16/M20, loose and tight), hardware_ screw and screw_high_res were added to the acquisition plan and stored by the acquisition run. Each is a SimReady measured part under CC BY 4.0 and stays compatibility state C: no OEM part number and no vehicle fitment is stated.",
         "nvidia-simready-car-parts": "The fasteners keyword bucket matched 80 SimReady file names, but the samples are false positives (household appliances, windshield-washer parts). The full 192-prefix histogram (prefixes_all) contains exactly one fastener-named prefix: screw, 1 file, 338,552 bytes, example id screw_high_res (prefixes_all entry 'screw:1:338552:screw_high_res'). It has not been downloaded, its licence recorded, its geometry validated or its identity confirmed. No bolt, nut or washer prefix exists.",
         "mint-car-parts": "Keyword bucket 'fasteners' has 0 models.",
         "github-brand-search": "No redistribution-permitted repository."
       },
-      "evidence": "source_probe.json huggingface_simready.prefixes_all (prefix:count:bytes:example-id) and keyword_hits.fasteners; mint_catalog.keyword_buckets.fasteners.count = 0"
+      "evidence": "acquisition_plan.json sources nvidia-simready-service-parts and the stored assets in data/components/Fasteners_And_Small_Parts.json; source_probe.json prefixes_all and keyword_hits.fasteners"
     },
     {
       "id": "fasteners_clips_brackets_connectors",
       "title": "Clips, brackets, connectors, mounting hardware",
-      "status": "not_found_in_checked_sources",
+      "status": "found_and_approved",
       "sources": {
+        "nvidia-simready-service-parts": "Acquired: the hardware_ brackets (large corner and small corner brackets) were stored as generic service parts (state C). No clip, connector, rivet, stud or mounting-hardware file was found under hardware_.",
         "nvidia-simready-car-parts": "No clip/bracket/connector/mount prefix in the 192-prefix glb/ histogram (the timing-chain clip and engine-mount parts are engine components, not standalone fasteners).",
         "mint-car-parts": "Keyword bucket 0; no fastener-type slug.",
         "github-brand-search": "No redistribution-permitted repository."
       },
-      "evidence": "source_probe.json prefixes_all and keyword_hits.fasteners"
+      "evidence": "acquisition_plan.json source nvidia-simready-service-parts and hardware_ assets in data/components/Fasteners_And_Small_Parts.json; source_probe.json prefixes_all"
     },
     {
       "id": "transmission_cvt",

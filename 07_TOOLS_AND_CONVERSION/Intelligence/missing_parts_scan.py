@@ -146,6 +146,22 @@ def main() -> int:
         time.sleep(0.2)
 
     files = [e for e in entries if str(e.get("path", "")).lower().endswith(".glb")]
+    # Ids already stored in the repository: every SimReady asset's source_url ends
+    # with "#<id>" (or the id appears in download_url), so a candidate whose id is
+    # already in ASSET_INDEX.json is reported as stored, not as a candidate.
+    stored_ids: set[str] = set()
+    index_path = ROOT / "ASSET_INDEX.json"
+    if index_path.is_file():
+        try:
+            for asset in json.loads(index_path.read_text(encoding="utf-8")).get("assets") or []:
+                for key in ("source_url", "asset_url", "local_path"):
+                    text = str(asset.get(key) or "")
+                    if "#" in text:
+                        stored_ids.add(text.rsplit("#", 1)[-1].lower())
+                    if "/" in text:
+                        stored_ids.add(Path(text.split("?")[0]).stem.lower())
+        except Exception:  # noqa: BLE001
+            stored_ids = set()
     unclassified: dict[str, dict[str, Any]] = defaultdict(lambda: {"count": 0, "bytes": 0, "examples": []})
     target_hits: dict[str, list[dict[str, Any]]] = {t[0]: [] for t in TARGETS}
     mapped_count = excluded_count = 0
@@ -171,6 +187,8 @@ def main() -> int:
                 bucket["examples"].append(stem)
         for target_id, title, rule in TARGETS:
             if matches(target_id, low, ordered):
+                if stem.lower() in stored_ids:
+                    continue
                 target_hits[target_id].append({
                     "id": stem,
                     "prefix": prefix,

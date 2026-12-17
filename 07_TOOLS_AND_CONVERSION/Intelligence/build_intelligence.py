@@ -1019,9 +1019,9 @@ def write_reports(*, assets, components, all_records, vehicles, manufacturers, s
         "",
         "## Phase 4 addition",
         "",
-        "Phase 4 ran no acquisition: `07_TOOLS_AND_CONVERSION/Acquisition/acquisition_plan.json` was not",
-        "changed, so the validated asset count did not grow in this phase. The latest acquisition run",
-        "recorded in `06_METADATA/Acquisition/acquisition_report.json` is:",
+        "This builder acquires nothing: assets are only added when the acquisition workflow",
+        "(`acquire.yml`) downloads, validates and commits them. The latest acquisition run recorded",
+        "in `06_METADATA/Acquisition/acquisition_report.json` is:",
         "",
     ]
     lines += md_table(["Latest run field", "Value"], [
