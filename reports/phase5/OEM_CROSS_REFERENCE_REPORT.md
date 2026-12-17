@@ -9,7 +9,7 @@ state A entry also needs an OEM part number and a state B entry a fitment statem
 - Entries in the drop: **0**
 - Assets in state A: **0**
 - Assets in state B: **0**
-- Assets in state C: **0**
+- Assets in state C: **725**
 
 ## Catalogue sources investigated
 
