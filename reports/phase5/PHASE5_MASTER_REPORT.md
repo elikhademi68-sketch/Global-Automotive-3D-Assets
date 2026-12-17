@@ -22,7 +22,7 @@ written as `unavailable` rather than estimated.
 | Categories populated | 17 |
 | Vehicle records | 13 |
 | Iranian-market vehicle records | 21 |
-| Compatibility states A / B / C | 0 / 0 / 0 |
+| Compatibility states A / B / C | 0 / 0 / 725 |
 
 ## The pipeline stage by stage
 
@@ -32,8 +32,8 @@ validated asset, and no stage is counted twice.
 | Stage | Count | Source of the number |
 | --- | --- | --- |
 | Assets in the library now | 1434 | `ASSET_INDEX.json` |
-| Assets in the library before the acquisition runs that record asset ids | 1428 | now minus the ids those runs recorded |
-| Assets those runs validated and added | 6 | `validated_asset_ids` in `acquisition_report.json` |
+| Assets before the Phase 5 acquisitions | 1365 | now minus the Phase 5 assets below |
+| Assets acquired by the Phase 5 plan | 69 | `validated_asset_ids` in `acquisition_report.json`, plus assets whose metadata names a source with `phase_added: phase5` |
 | NVIDIA automotive file names discovered | 375 | the SimReady `glb/` tree listing, automotive prefixes |
 | Of those, under a prefix the plan maps | 298 | `acquisition_plan.json` `prefix_map` |
 | Individually named files the plan maps | 31 | `acquisition_plan.json` `id_map` |
@@ -43,29 +43,33 @@ validated asset, and no stage is counted twice.
 | Rejected in the latest run | 0 | run `2026-12-17T21:23:54Z` |
 | Duplicates skipped by SHA-256 | 0 | run `2026-12-17T21:23:54Z` |
 | Download failures | 0 | run `2026-12-17T21:23:54Z` |
-| Already present, not re-downloaded | 1467 | run `2026-12-17T21:23:54Z` |
-| Unmapped files passed over | 10029 | run `2026-12-17T21:23:54Z` |
+
+The `assets_already_present` and `assets_skipped_unmapped_part` totals are summed over every
+source, and several sources read the same dataset, so those two numbers would count a file more
+than once. They are therefore kept per source in
+[`ASSET_ACQUISITION_REPORT.md`](ASSET_ACQUISITION_REPORT.md) and left out of this table.
+
 
 ## Category counts
 
 | Category | Assets | Added by NVIDIA |
 | --- | --- | --- |
 | Complete_Vehicles | 709 | 0 |
-| Wheels_And_Tires | 170 | 0 |
-| Engine_Components | 139 | 2 |
-| Exterior_Components | 96 | 0 |
+| Wheels_And_Tires | 170 | 9 |
+| Engine_Components | 139 | 17 |
+| Exterior_Components | 96 | 8 |
 | Transmission_Components | 49 | 0 |
 | Suspension_Components | 44 | 0 |
 | Braking_Components | 38 | 0 |
 | Interior_Components | 28 | 0 |
-| Electrical_Components | 27 | 0 |
+| Electrical_Components | 27 | 6 |
 | Exhaust_System | 24 | 0 |
-| Cooling_System | 23 | 0 |
+| Cooling_System | 23 | 2 |
 | Chassis_Components | 21 | 1 |
-| Fasteners_And_Small_Parts | 19 | 0 |
+| Fasteners_And_Small_Parts | 19 | 19 |
 | Steering_Components | 18 | 3 |
-| Fuel_System | 15 | 0 |
-| HVAC_System | 8 | 0 |
+| Fuel_System | 15 | 2 |
+| HVAC_System | 8 | 2 |
 | Sensors_And_Electronics | 6 | 0 |
 
 ## NVIDIA: the finding that mattered
@@ -80,8 +84,9 @@ service parts inside `consumable_` (engine and cabin filters, timing and serpent
 fuses and relays, automotive bulbs, oil seals, coolant and fuel hoses). The Phase 5 plan maps them.
 
 The cap that had been hiding some of these was the per-file size limit: the measured V6 and V12
-engine assemblies are about 19 MB and the car frame about 18 MB, so a 12 MB cap dropped them. The
-new sources set their own per-source cap instead of lowering it for the whole set.
+engine assemblies are about 19 MB and the car frame about 18 MB, so a 12 MB cap dropped them.
+A source's own `max_file_bytes` now governs both candidate selection and the download cap, and
+the plan default is raised to 20 MiB, still well under GitHub's 50 MiB soft limit.
 
 The other half of the finding is a limit. The NVIDIA sources most likely to hold OEM automotive
 geometry hold none under a redistribution-permitting licence:
@@ -123,6 +128,7 @@ Of the 11 NVIDIA sources audited: 2 approved for acquisition, the rest inspected
 - [`OEM_CROSS_REFERENCE_REPORT.md`](OEM_CROSS_REFERENCE_REPORT.md) - the compatibility states, the evidence rule, its rejections
 - [`IRANIAN_VEHICLE_DATABASE_REPORT.md`](IRANIAN_VEHICLE_DATABASE_REPORT.md) - the 21 Iranian-market vehicles and what is known about each
 - [`ASSET_ACQUISITION_REPORT.md`](ASSET_ACQUISITION_REPORT.md) - every acquisition run, stage by stage
+- [`VIEWER_COMPARISON_REPORT.md`](VIEWER_COMPARISON_REPORT.md) - the viewer and its comparison mode
 - [`COMPARISON_ENGINE_REPORT.md`](COMPARISON_ENGINE_REPORT.md) - compare mode and the limits it states
 - [`ASSEMBLY_COVERAGE_REPORT.md`](ASSEMBLY_COVERAGE_REPORT.md) - exploded assemblies and the evidence they do and do not carry
 - [`MISSING_ASSETS_REPORT.md`](MISSING_ASSETS_REPORT.md) - what is still missing, per component group
