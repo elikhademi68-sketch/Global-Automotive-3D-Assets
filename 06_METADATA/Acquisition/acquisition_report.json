@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "runs": [
+    {
+      "run_id": "2026-12-17T16:45:00Z",
+      "trigger": "all enabled sources",
+      "plan": "07_TOOLS_AND_CONVERSION/Acquisition/acquisition_plan.json",
+      "totals": {
+        "assets_discovered": 610,
+        "assets_downloaded": 610,
+        "assets_converted": 0,
+        "assets_validated": 610,
+        "assets_validated_with_warnings": 0,
+        "assets_duplicate_skipped": 0,
+        "assets_rejected": 0,
+        "assets_failed_download": 0,
+        "assets_already_present": 8,
+        "assets_skipped_size_cap": 1,
+        "assets_skipped_budget": 32,
+        "assets_skipped_unmapped_part": 2319,
+        "bytes_stored": 321749004,
+        "previews_saved": 571
+      },
+      "sources": [
+        {
+          "id": "kayquer-car-parts",
+          "kind": "github_tree",
+          "description": "Car Parts Low Poly 3D Models: 190 binary glTF files, 31 part types x stock + 5 upgrade levels + 4 prize parts",
+          "bytes_downloaded": 6190504,
+          "bytes_stored": 6190504,
+          "candidates": 190,
+          "downloaded": 190,
+          "previews_saved": 190,
+          "skipped_budget": 0,
+          "skipped_existing": 0,
+          "skipped_unmapped": 0,
+          "validated": 190
+        },
+        {
+          "id": "kayquer-wheels-tires",
+          "kind": "github_tree",
+          "description": "Car Wheels & Tires Low Poly 3D Models: 39 rims, 36 tires in 9 types and 39 wheel+tire sets (CC0)",
+          "bytes_downloaded": 14614648,
+          "bytes_stored": 14614648,
+          "candidates": 153,
+          "downloaded": 153,
+          "previews_saved": 114,
+          "skipped_budget": 0,
+          "skipped_existing": 0,
+          "skipped_unmapped": 0,
+          "validated": 153
+        },
+        {
+          "id": "mint-car-parts",
+          "kind": "mint_csv",
+          "description": null,
+          "bytes_downloaded": 61570764,
+          "bytes_stored": 61570764,
+          "candidates": 34,
+          "downloaded": 34,
+          "previews_saved": 34,
+          "skipped_budget": 0,
+          "skipped_existing": 8,
+          "skipped_unmapped": 0,
+          "validated": 34
+        },
+        {
+          "id": "nvidia-simready-car-parts",
+          "kind": "hf_dataset",
+          "description": "NVIDIA SimReady car parts: 285 measured models at real size, GLB conversion by CodePawl (mirrors served by 2dto3D and the COREVIS Library)",
+          "bytes_downloaded": 237152324,
+          "bytes_stored": 237152324,
+          "candidates": 221,
+          "downloaded": 221,
+          "previews_saved": 221,
+          "skipped_budget": 32,
+          "skipped_excluded_prefix": 22,
+          "skipped_existing": 0,
+          "skipped_size_cap": 1,
+          "skipped_unmapped": 2319,
+          "validated": 221
+        },
+        {
+          "id": "vinish-car-parts",
+          "kind": "direct_list",
+          "description": "Car Parts pack: 12 designed car parts at real scale, GLB, no login",
+          "bytes_downloaded": 2220764,
+          "bytes_stored": 2220764,
+          "candidates": 12,
+          "downloaded": 12,
+          "previews_saved": 12,
+          "skipped_budget": 0,
+          "skipped_existing": 0,
+          "skipped_unmapped": 0,
+          "validated": 12
+        }
+      ],
+      "component_category_counts": {
+        "Braking_Components": 38,
+        "Chassis_Components": 20,
+        "Cooling_System": 18,
+        "Electrical_Components": 17,
+        "Engine_Components": 117,
+        "Exhaust_System": 22,
+        "Exterior_Components": 79,
+        "Fasteners_And_Small_Parts": 0,
+        "Fuel_System": 13,
+        "HVAC_System": 0,
+        "Interior_Components": 26,
+        "Sensors_And_Electronics": 6,
+        "Steering_Components": 14,
+        "Suspension_Components": 41,
+        "Transmission_Components": 46,
+        "Wheels_And_Tires": 161
+      },
+      "failures": [],
+      "rejections": [],
+      "duplicates": [],
+      "fatal_errors": [],
+      "notes": [
+        "backfilled 8 existing asset metadata.json files with the newer quality-control fields"
+      ]
+    }
+  ]
+}

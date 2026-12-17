@@ -18,29 +18,37 @@ inflate.
 
 | Metric | Value |
 | --- | ---: |
-| Stored 3D assets | **16** |
+| Stored 3D assets | **626** |
 | Complete vehicles | 8 |
-| Individual components | 8 |
+| Individual components | 618 |
 | CAD assemblies / exploded views | 0 |
-| Downloaded / external-only / not downloaded | 16 / 0 / 0 |
-| Total size of stored files | 39,787,240 bytes (about 39.8 MB) |
-| Total triangles | 536,769 |
-| Assets with commercial use permitted | 16 |
-| Licence mix | CC-BY-4.0: 2, CC0-1.0: 14 |
-| Accuracy classes | C: 3, D: 13 |
-| Categories populated | 7 |
+| Downloaded / external-only / not downloaded | 626 / 0 / 0 |
+| Total size of stored files | 361,536,244 bytes (about 361.5 MB) |
+| Total triangles | 34,182,893 |
+| Assets with commercial use permitted | 626 |
+| Licence mix | CC-BY-4.0: 235, CC0-1.0: 391 |
+| Accuracy classes | B: 221, C: 15, D: 390 |
+| Categories populated | 15 |
 | Vehicle catalog records | 13 |
 | Vehicles with brand-verified assets | 0 |
 
 | Component category | Assets |
 | --- | ---: |
-| Braking_Components | 1 |
-| Chassis_Components | 1 |
+| Braking_Components | 38 |
+| Chassis_Components | 20 |
 | Complete_Vehicles | 8 |
-| Engine_Components | 3 |
-| Suspension_Components | 1 |
-| Transmission_Components | 1 |
-| Wheels_And_Tires | 1 |
+| Cooling_System | 18 |
+| Electrical_Components | 17 |
+| Engine_Components | 117 |
+| Exhaust_System | 22 |
+| Exterior_Components | 79 |
+| Fuel_System | 13 |
+| Interior_Components | 26 |
+| Sensors_And_Electronics | 6 |
+| Steering_Components | 14 |
+| Suspension_Components | 41 |
+| Transmission_Components | 46 |
+| Wheels_And_Tires | 161 |
 
 <!-- STATS:END -->
 
