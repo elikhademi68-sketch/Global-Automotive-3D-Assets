@@ -22,7 +22,7 @@ inflate.
 | Complete vehicles | 8 |
 | Individual components | 650 |
 | CAD assemblies / exploded views | 0 |
-| Downloaded / external-only / not downloaded | 658 / 0 / 0 |
+| In git tree / GitHub Release assets / external links | 658 / 0 / 0 |
 | Total size of stored files | 542,256,600 bytes (about 542.3 MB) |
 | Total triangles | 62,897,772 |
 | Assets with commercial use permitted | 658 |
