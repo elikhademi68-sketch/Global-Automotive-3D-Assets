@@ -211,8 +211,8 @@
       "exclude_prefixes": ["vehicleSupport_"],
       "max_assets": 320,
       "max_total_bytes": 240000000,
-      "max_file_bytes": 12000000,
-      "extra_notes": ["COREVIS Library lists the same NVIDIA SimReady models (250 item pages, CC BY 4.0, credited to NVIDIA) and links each one to the original NVIDIA dataset; the CodePawl mirror provides the GLB files."]
+      "max_file_bytes": 20000000,
+      "extra_notes": ["COREVIS Library lists the same NVIDIA SimReady models (250 item pages, CC BY 4.0, credited to NVIDIA) and links each one to the original NVIDIA dataset; the CodePawl mirror provides the GLB files.", "The per-file cap is 20 MB rather than 12 MB so the one mapped automotive file that was reported as skipped_size_cap is not lost to a size limit; it still stays well under GitHub's 50 MiB soft limit."]
     },
     {
       "id": "vinish-car-parts",

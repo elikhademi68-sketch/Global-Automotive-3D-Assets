@@ -352,6 +352,9 @@ def write_reports(*, assets, asset_ids, makers_tree, hierarchy, vehicles, iran_v
         key = str(a.get("license_type"))
         licences[key] = licences.get(key, 0) + 1
     compat_counts = oem.get("counts") or {}
+    # The state counts cover every asset, so they come from the compatibility
+    # index (written by build_intelligence.py, read as asset_states above), not
+    # from the OEM drop's own counts, which only count the drop's entries.
     systems = assemblies["systems"]
     component_total = sum(1 for a in assets if a.get("asset_type") == "component")
 
@@ -422,9 +425,9 @@ def write_reports(*, assets, asset_ids, makers_tree, hierarchy, vehicles, iran_v
         f"- Accepted entries: **{len(oem.get('accepted_entries') or [])}**",
         f"- Rejected entries: **{len(oem.get('rejected_entries') or [])}**",
         f"- Entries in the drop: **{compat_counts.get('entries_in_drop', 0)}**",
-        f"- Assets in state A: **{compat_counts.get('A', 0)}**",
-        f"- Assets in state B: **{compat_counts.get('B', 0)}**",
-        f"- Assets in state C: **{compat_counts.get('C', 0)}**",
+        f"- Assets in state A: **{asset_states.get('A', 0)}**",
+        f"- Assets in state B: **{asset_states.get('B', 0)}**",
+        f"- Assets in state C: **{asset_states.get('C', 0)}**",
         "",
         "## Catalogue sources investigated",
         "",
