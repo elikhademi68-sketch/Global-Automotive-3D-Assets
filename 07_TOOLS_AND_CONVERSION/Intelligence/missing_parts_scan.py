@@ -76,11 +76,21 @@ TARGETS: list[tuple[str, str, str]] = [
 
 def fetch(url: str, timeout: int = 60) -> tuple[int, dict[str, str], bytes]:
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            return response.status, dict(response.headers), response.read()
-    except urllib.error.HTTPError as exc:
-        return exc.code, dict(exc.headers or {}), b""
+    last = None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return response.status, dict(response.headers), response.read()
+        except urllib.error.HTTPError as exc:
+            last = exc
+            if exc.code != 429:
+                return exc.code, dict(exc.headers or {}), b""
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+        time.sleep(4.0 * (attempt + 1))
+    status = getattr(last, "code", 0) or 0
+    print(f"fetch failed for {url}: {last}", file=sys.stderr)
+    return status, {}, b""
 
 
 def next_link(link_header: str | None, base: str) -> str | None:

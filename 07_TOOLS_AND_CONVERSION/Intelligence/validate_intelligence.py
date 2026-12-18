@@ -244,14 +244,16 @@ def main() -> int:
         if not str(entry.get("evidence") or "").startswith(("http", "https")) and "http" not in str(entry.get("evidence") or ""):
             errors.append(f"oem cross reference: entry {entry.get('entry_id')} has no evidence URL")
 
-    vre = load(DATA / "compatibility" / "vehicle_reference_evidence.json")
+    vre_path = DATA / "compatibility" / "vehicle_reference_evidence.json"
+    vre = load(vre_path) if vre_path.is_file() else None
     if isinstance(vre, dict):
         for rec in vre.get("records") or []:
             if rec.get("listed") is not None and (not rec.get("source_url") or not rec.get("retrieved_utc")):
                 errors.append(f"vehicle_reference_evidence: {rec.get('vehicle_id')} has a result without source_url/retrieved_utc")
     else:
         warnings.append("vehicle_reference_evidence.json is missing")
-    ncls = load(DATA / "discovery" / "nvidia_classification.json")
+    ncls_path = DATA / "discovery" / "nvidia_classification.json"
+    ncls = load(ncls_path) if ncls_path.is_file() else None
     if isinstance(ncls, dict):
         totals = ncls.get("totals") or {}
         if sum(int(totals.get(k) or 0) for k in ("automotive", "related", "unrelated")) != int(ncls.get("file_count") or 0):
