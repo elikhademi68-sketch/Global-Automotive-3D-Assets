@@ -73,7 +73,36 @@
       "run_id": "50190350995"
     }
   ],
-  "glb_model": null,
-  "availability": "images_only",
+  "glb_model": {
+    "file": "assets/vehicles/North-America/Tesla/Model-3/first-generation/3d/tesla-model-3.glb",
+    "sha256": "093aa601ff9e8cdef7046da551cbb7de4f9a35b3023c94e55462f7d21fca8456",
+    "bytes": 2957832,
+    "nodes": 287,
+    "meshes": 162,
+    "triangles": 345710,
+    "licence": "CC-BY-4.0",
+    "licence_basis": "README.md licence statement: | Tesla Model 3 (2018) | 162 | 684k | Ameer Studio (uchiha.321abc) | CC BY 4.0 |",
+    "attribution_required": true,
+    "source": "github_discovered_vehicles",
+    "asset_id": "github:ahnuchen/auto-atlas:public/models/tesla_2018_model_3.glb",
+    "source_url": "https://raw.githubusercontent.com/ahnuchen/auto-atlas/master/public/models/tesla_2018_model_3.glb",
+    "source_page": "https://github.com/ahnuchen/auto-atlas/blob/master/public/models/tesla_2018_model_3.glb",
+    "match_kind": "production_vehicle",
+    "acquired_on": "2026-12-18",
+    "run_id": "50272306125",
+    "match": {
+      "basis": "source_name_brand_and_model_tokens",
+      "confidence": "verified",
+      "evidence": [
+        "brand tokens in source: tesla",
+        "source name: Tesla 2018 Model 3 tesla_2018_model_3",
+        "model phrase in source: model 3",
+        "model year 2018 in the source, within catalog years 2017-",
+        "source path: ahnuchen/auto-atlas public/models/tesla_2018_model_3.glb",
+        "licence: CC-BY-4.0 (README.md licence statement: | Tesla Model 3 (2018) | 162 | 684k | Ameer Studio (uchiha.321abc) | CC BY 4.0 |)"
+      ]
+    }
+  },
+  "availability": "images_and_glb",
   "note": "Identity is curated (07_TOOLS_AND_CONVERSION/Collection/vehicle_catalog.json) or read from the source asset's own metadata; a field that no source states stays null. Images and GLBs are recorded only with their licence and SHA-256."
 }

@@ -1,21 +1,58 @@
 {
   "schema_version": "1.0",
   "generated_by": "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py",
-  "note": "Verified asset-to-vehicle mapping of the complete GLB collection. Every complete GLB is listed once with the vehicle it belongs to and the basis of that match: 'catalog_identity' or 'source_name_brand_and_model_tokens' (a catalog vehicle matched on its brand and model tokens in the source's own name), or 'source_asset_identity' (a vehicle whose identity comes from the source asset itself, not from the curated catalog). No GLB is assigned on one weak word.",
+  "note": "Verified asset-to-vehicle mapping of the complete GLB collection. Every complete GLB is listed once with the vehicle it belongs to and the basis of that match: 'catalog_identity' or 'source_name_brand_and_model_tokens' (a catalog vehicle matched on its brand and model tokens in the source's own name), or 'source_asset_identity' (a vehicle whose identity comes from the source asset itself, not from the curated catalog). A catalog match is a production vehicle; every other complete GLB is a generic vehicle. No GLB is assigned on one weak word.",
   "counts": {
-    "glb_records": 157,
-    "catalog_glb_records": 0,
-    "unmatched_catalog_glbs": 157,
-    "catalog_vehicles": 95,
-    "catalog_vehicles_with_glb": 0,
-    "catalog_vehicles_without_glb": 95,
+    "glb_records": 171,
+    "catalog_glb_records": 2,
+    "production_vehicle_glbs": 2,
+    "generic_vehicle_glbs": 169,
+    "unmatched_catalog_glbs": 169,
+    "catalog_vehicles": 96,
+    "catalog_vehicles_with_glb": 2,
+    "catalog_vehicles_without_glb": 94,
     "partial_models": 9,
     "possible_duplicate_models": 0
   },
   "entries": [
     {
+      "vehicle_id": "bmw-m3-e30",
+      "catalog_vehicle": true,
+      "asset_class": "production_vehicle",
+      "brand": "BMW",
+      "model": "M3",
+      "generation": "E30",
+      "model_years": "1986-1991",
+      "glb": {
+        "file": "assets/vehicles/Europe/BMW/M3/E30/3d/bmw-m3-e30.glb",
+        "sha256": "4806a9b24954a784efc349b6b2ab2b0c347f3802422f1baf1054f45e44a933d1",
+        "bytes": 2975260,
+        "triangles": 74922,
+        "meshes": 26,
+        "licence": "CC-BY-4.0",
+        "source": "github_discovered_vehicles",
+        "source_url": "https://raw.githubusercontent.com/ahnuchen/auto-atlas/master/public/models/free_bmw_m3_e30.glb",
+        "asset_id": "github:ahnuchen/auto-atlas:public/models/free_bmw_m3_e30.glb"
+      },
+      "match": {
+        "basis": "source_name_brand_and_model_tokens",
+        "confidence": "verified",
+        "evidence": [
+          "brand tokens in source: bmw",
+          "source name: Free Bmw M3 E30 free_bmw_m3_e30",
+          "model phrase in source: m3",
+          "generation tokens in source: e30",
+          "source path: ahnuchen/auto-atlas public/models/free_bmw_m3_e30.glb",
+          "licence: CC-BY-4.0 (README.md licence statement: | BMW M3 E30 (1986–1991) | 26 | 115k | Martin Trafas (TinoD2) | CC BY 4.0 |)",
+          "source: github_discovered_vehicles",
+          "asset: github:ahnuchen/auto-atlas:public/models/free_bmw_m3_e30.glb"
+        ]
+      }
+    },
+    {
       "vehicle_id": "kayquer-Rally-convertible-atoleiro",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - convertible atoleiro",
       "generation": "unspecified",
@@ -45,6 +82,7 @@
     {
       "vehicle_id": "kayquer-Rally-convertible-canjica",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - convertible canjica",
       "generation": "unspecified",
@@ -74,6 +112,7 @@
     {
       "vehicle_id": "kayquer-Rally-convertible-fornalha",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - convertible fornalha",
       "generation": "unspecified",
@@ -103,6 +142,7 @@
     {
       "vehicle_id": "kayquer-Rally-convertible-pirilampo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - convertible pirilampo",
       "generation": "unspecified",
@@ -132,6 +172,7 @@
     {
       "vehicle_id": "kayquer-Rally-convertible-procela",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - convertible procela",
       "generation": "unspecified",
@@ -161,6 +202,7 @@
     {
       "vehicle_id": "kayquer-Rally-convertible-rajada",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - convertible rajada",
       "generation": "unspecified",
@@ -190,6 +232,7 @@
     {
       "vehicle_id": "kayquer-Rally-coupe-basalto",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - coupe basalto",
       "generation": "unspecified",
@@ -219,6 +262,7 @@
     {
       "vehicle_id": "kayquer-Rally-coupe-brasa",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - coupe brasa",
       "generation": "unspecified",
@@ -248,6 +292,7 @@
     {
       "vehicle_id": "kayquer-Rally-coupe-braseiro",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - coupe braseiro",
       "generation": "unspecified",
@@ -277,6 +322,7 @@
     {
       "vehicle_id": "kayquer-Rally-coupe-chispa",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - coupe chispa",
       "generation": "unspecified",
@@ -306,6 +352,7 @@
     {
       "vehicle_id": "kayquer-Rally-coupe-fogareiro",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - coupe fogareiro",
       "generation": "unspecified",
@@ -335,6 +382,7 @@
     {
       "vehicle_id": "kayquer-Rally-coupe-lampiao",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - coupe lampiao",
       "generation": "unspecified",
@@ -364,6 +412,7 @@
     {
       "vehicle_id": "kayquer-Rally-coupe-redemoinho",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - coupe redemoinho",
       "generation": "unspecified",
@@ -393,6 +442,7 @@
     {
       "vehicle_id": "kayquer-Rally-coupe-serrote",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - coupe serrote",
       "generation": "unspecified",
@@ -422,6 +472,7 @@
     {
       "vehicle_id": "kayquer-Rally-coupe-temporal",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - coupe temporal",
       "generation": "unspecified",
@@ -451,6 +502,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-agata",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback agata",
       "generation": "unspecified",
@@ -480,6 +532,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-ametista",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback ametista",
       "generation": "unspecified",
@@ -509,6 +562,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-baixio",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback baixio",
       "generation": "unspecified",
@@ -538,6 +592,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-caldeira",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback caldeira",
       "generation": "unspecified",
@@ -567,6 +622,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-centelha",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback centelha",
       "generation": "unspecified",
@@ -596,6 +652,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-chuchu",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback chuchu",
       "generation": "unspecified",
@@ -625,6 +682,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-corisco",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback corisco",
       "generation": "unspecified",
@@ -654,6 +712,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-fagulha",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback fagulha",
       "generation": "unspecified",
@@ -683,6 +742,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-faisca",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback faisca",
       "generation": "unspecified",
@@ -712,6 +772,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-guri",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback guri",
       "generation": "unspecified",
@@ -741,6 +802,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-labareda",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback labareda",
       "generation": "unspecified",
@@ -770,6 +832,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-lufada",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback lufada",
       "generation": "unspecified",
@@ -799,6 +862,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-miudo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback miudo",
       "generation": "unspecified",
@@ -828,6 +892,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-quartzo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback quartzo",
       "generation": "unspecified",
@@ -857,6 +922,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-rebojo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback rebojo",
       "generation": "unspecified",
@@ -886,6 +952,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-rojao",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback rojao",
       "generation": "unspecified",
@@ -915,6 +982,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-terral",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback terral",
       "generation": "unspecified",
@@ -944,6 +1012,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-turmalina",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback turmalina",
       "generation": "unspecified",
@@ -973,6 +1042,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-turquesa",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback turquesa",
       "generation": "unspecified",
@@ -1002,6 +1072,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-vendaval",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback vendaval",
       "generation": "unspecified",
@@ -1031,6 +1102,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-ventania",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback ventania",
       "generation": "unspecified",
@@ -1060,6 +1132,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-xodo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback xodo",
       "generation": "unspecified",
@@ -1089,6 +1162,7 @@
     {
       "vehicle_id": "kayquer-Rally-minivan-aguaceiro",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - minivan aguaceiro",
       "generation": "unspecified",
@@ -1118,6 +1192,7 @@
     {
       "vehicle_id": "kayquer-Rally-minivan-malaquita",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - minivan malaquita",
       "generation": "unspecified",
@@ -1147,6 +1222,7 @@
     {
       "vehicle_id": "kayquer-Rally-minivan-pacoca",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - minivan pacoca",
       "generation": "unspecified",
@@ -1176,6 +1252,7 @@
     {
       "vehicle_id": "kayquer-Rally-minivan-rabanada",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - minivan rabanada",
       "generation": "unspecified",
@@ -1205,6 +1282,7 @@
     {
       "vehicle_id": "kayquer-Rally-minivan-tocha",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - minivan tocha",
       "generation": "unspecified",
@@ -1234,6 +1312,7 @@
     {
       "vehicle_id": "kayquer-Rally-minivan-vereda",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - minivan vereda",
       "generation": "unspecified",
@@ -1263,6 +1342,7 @@
     {
       "vehicle_id": "kayquer-Rally-pickup-cuscuz",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - pickup cuscuz",
       "generation": "unspecified",
@@ -1292,6 +1372,7 @@
     {
       "vehicle_id": "kayquer-Rally-pickup-granizo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - pickup granizo",
       "generation": "unspecified",
@@ -1321,6 +1402,7 @@
     {
       "vehicle_id": "kayquer-Rally-pickup-grota",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - pickup grota",
       "generation": "unspecified",
@@ -1350,6 +1432,7 @@
     {
       "vehicle_id": "kayquer-Rally-pickup-isqueiro",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - pickup isqueiro",
       "generation": "unspecified",
@@ -1379,6 +1462,7 @@
     {
       "vehicle_id": "kayquer-Rally-pickup-jararaca",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - pickup jararaca",
       "generation": "unspecified",
@@ -1408,6 +1492,7 @@
     {
       "vehicle_id": "kayquer-Rally-pickup-obsidiana",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - pickup obsidiana",
       "generation": "unspecified",
@@ -1437,6 +1522,7 @@
     {
       "vehicle_id": "kayquer-Rally-pickup-tabuleiro",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - pickup tabuleiro",
       "generation": "unspecified",
@@ -1466,6 +1552,7 @@
     {
       "vehicle_id": "kayquer-Rally-pickup-ticao",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - pickup ticao",
       "generation": "unspecified",
@@ -1495,6 +1582,7 @@
     {
       "vehicle_id": "kayquer-Rally-sedan-candeia",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - sedan candeia",
       "generation": "unspecified",
@@ -1524,6 +1612,7 @@
     {
       "vehicle_id": "kayquer-Rally-sedan-granito",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - sedan granito",
       "generation": "unspecified",
@@ -1553,6 +1642,7 @@
     {
       "vehicle_id": "kayquer-Rally-sedan-minuano",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - sedan minuano",
       "generation": "unspecified",
@@ -1582,6 +1672,7 @@
     {
       "vehicle_id": "kayquer-Rally-sedan-pavio",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - sedan pavio",
       "generation": "unspecified",
@@ -1611,6 +1702,7 @@
     {
       "vehicle_id": "kayquer-Rally-sedan-quindim",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - sedan quindim",
       "generation": "unspecified",
@@ -1640,6 +1732,7 @@
     {
       "vehicle_id": "kayquer-Rally-sedan-relampago",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - sedan relampago",
       "generation": "unspecified",
@@ -1669,6 +1762,7 @@
     {
       "vehicle_id": "kayquer-Rally-sedan-trovao",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - sedan trovao",
       "generation": "unspecified",
@@ -1698,6 +1792,7 @@
     {
       "vehicle_id": "kayquer-Rally-suv-aracati",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - suv aracati",
       "generation": "unspecified",
@@ -1727,6 +1822,7 @@
     {
       "vehicle_id": "kayquer-Rally-suv-boqueirao",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - suv boqueirao",
       "generation": "unspecified",
@@ -1756,6 +1852,7 @@
     {
       "vehicle_id": "kayquer-Rally-suv-borrasca",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - suv borrasca",
       "generation": "unspecified",
@@ -1785,6 +1882,7 @@
     {
       "vehicle_id": "kayquer-Rally-suv-caatinga",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - suv caatinga",
       "generation": "unspecified",
@@ -1814,6 +1912,7 @@
     {
       "vehicle_id": "kayquer-Rally-suv-citrino",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - suv citrino",
       "generation": "unspecified",
@@ -1843,6 +1942,7 @@
     {
       "vehicle_id": "kayquer-Rally-suv-pamonha",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - suv pamonha",
       "generation": "unspecified",
@@ -1872,6 +1972,7 @@
     {
       "vehicle_id": "kayquer-Rally-suv-rescaldo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - suv rescaldo",
       "generation": "unspecified",
@@ -1901,6 +2002,7 @@
     {
       "vehicle_id": "kayquer-Rally-van-borralho",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - van borralho",
       "generation": "unspecified",
@@ -1930,6 +2032,7 @@
     {
       "vehicle_id": "kayquer-Rally-van-cafune",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - van cafune",
       "generation": "unspecified",
@@ -1959,6 +2062,7 @@
     {
       "vehicle_id": "kayquer-Rally-van-chuvarada",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - van chuvarada",
       "generation": "unspecified",
@@ -1988,6 +2092,7 @@
     {
       "vehicle_id": "kayquer-Rally-van-lajedo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - van lajedo",
       "generation": "unspecified",
@@ -2017,6 +2122,7 @@
     {
       "vehicle_id": "kayquer-Rally-van-lestada",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - van lestada",
       "generation": "unspecified",
@@ -2046,6 +2152,7 @@
     {
       "vehicle_id": "kayquer-Rally-wagon-chapada",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - wagon chapada",
       "generation": "unspecified",
@@ -2075,6 +2182,7 @@
     {
       "vehicle_id": "kayquer-Rally-wagon-estopim",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - wagon estopim",
       "generation": "unspecified",
@@ -2104,6 +2212,7 @@
     {
       "vehicle_id": "kayquer-Rally-wagon-forja",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - wagon forja",
       "generation": "unspecified",
@@ -2133,6 +2242,7 @@
     {
       "vehicle_id": "kayquer-Rally-wagon-jaspe",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - wagon jaspe",
       "generation": "unspecified",
@@ -2162,6 +2272,7 @@
     {
       "vehicle_id": "kayquer-Rally-wagon-pipoca",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - wagon pipoca",
       "generation": "unspecified",
@@ -2191,6 +2302,7 @@
     {
       "vehicle_id": "kayquer-Rally-wagon-tormenta",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - wagon tormenta",
       "generation": "unspecified",
@@ -2220,6 +2332,7 @@
     {
       "vehicle_id": "kayquer-Rally-wagon-trovoada",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - wagon trovoada",
       "generation": "unspecified",
@@ -2249,6 +2362,7 @@
     {
       "vehicle_id": "kayquer-Street-coupe-dengo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - coupe dengo",
       "generation": "unspecified",
@@ -2278,6 +2392,7 @@
     {
       "vehicle_id": "kayquer-Street-hatchback-bombom",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - hatchback bombom",
       "generation": "unspecified",
@@ -2307,6 +2422,7 @@
     {
       "vehicle_id": "kayquer-Street-hatchback-brigadeiro",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - hatchback brigadeiro",
       "generation": "unspecified",
@@ -2336,6 +2452,7 @@
     {
       "vehicle_id": "kayquer-Street-hatchback-cocada",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - hatchback cocada",
       "generation": "unspecified",
@@ -2365,6 +2482,7 @@
     {
       "vehicle_id": "kayquer-Street-hatchback-fosforo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - hatchback fosforo",
       "generation": "unspecified",
@@ -2394,6 +2512,7 @@
     {
       "vehicle_id": "kayquer-Street-hatchback-jujuba",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - hatchback jujuba",
       "generation": "unspecified",
@@ -2423,6 +2542,7 @@
     {
       "vehicle_id": "kayquer-Street-hatchback-lampejo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - hatchback lampejo",
       "generation": "unspecified",
@@ -2452,6 +2572,7 @@
     {
       "vehicle_id": "kayquer-Street-hatchback-pirulito",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - hatchback pirulito",
       "generation": "unspecified",
@@ -2481,6 +2602,7 @@
     {
       "vehicle_id": "kayquer-Street-hatchback-polvora",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - hatchback polvora",
       "generation": "unspecified",
@@ -2510,6 +2632,7 @@
     {
       "vehicle_id": "kayquer-Street-hatchback-rastilho",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - hatchback rastilho",
       "generation": "unspecified",
@@ -2539,6 +2662,7 @@
     {
       "vehicle_id": "kayquer-Street-minivan-pudim",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - minivan pudim",
       "generation": "unspecified",
@@ -2568,6 +2692,7 @@
     {
       "vehicle_id": "kayquer-Street-wagon-rapadura",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - wagon rapadura",
       "generation": "unspecified",
@@ -2597,6 +2722,7 @@
     {
       "vehicle_id": "kayquer-gh-brazil-farm-low-poly-legacy-caminhao-boiadeiro",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Caminhao Boiadeiro",
       "generation": "unspecified",
@@ -2626,6 +2752,7 @@
     {
       "vehicle_id": "kayquer-gh-brazil-farm-low-poly-legacy-caminhao-canavieiro",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Caminhao Canavieiro",
       "generation": "unspecified",
@@ -2655,6 +2782,7 @@
     {
       "vehicle_id": "kayquer-gh-kit-cidade-lowpoly-caminhao-bombeiros",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Caminhao Bombeiros",
       "generation": "unspecified",
@@ -2684,6 +2812,7 @@
     {
       "vehicle_id": "khronos-Complete-vehicle-truck-body-and-wheels-with-wheel-spin-animation",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Khronos glTF Sample Assets",
       "model": "Complete vehicle: truck body and wheels with wheel-spin animation",
       "generation": "unspecified",
@@ -2713,6 +2842,7 @@
     {
       "vehicle_id": "mint-originals-1920s-Boattail-Speedster",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1920s Boattail Speedster",
       "generation": "unspecified",
@@ -2742,6 +2872,7 @@
     {
       "vehicle_id": "mint-originals-1920s-Roadster-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1920s Roadster Car",
       "generation": "unspecified",
@@ -2771,6 +2902,7 @@
     {
       "vehicle_id": "mint-originals-1920s-Vintage-Touring-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1920s Vintage Touring Car",
       "generation": "unspecified",
@@ -2800,6 +2932,7 @@
     {
       "vehicle_id": "mint-originals-1930s-Art-Deco-Coupe",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1930s Art Deco Coupe",
       "generation": "unspecified",
@@ -2829,6 +2962,7 @@
     {
       "vehicle_id": "mint-originals-1930s-Black-Sedan",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1930s Black Sedan",
       "generation": "unspecified",
@@ -2858,6 +2992,7 @@
     {
       "vehicle_id": "mint-originals-1930s-Luxury-Limousine",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1930s Luxury Limousine",
       "generation": "unspecified",
@@ -2887,6 +3022,7 @@
     {
       "vehicle_id": "mint-originals-1930s-Streamliner-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1930s Streamliner Car",
       "generation": "unspecified",
@@ -2916,6 +3052,7 @@
     {
       "vehicle_id": "mint-originals-1940s-Classic-Sedan",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1940s Classic Sedan",
       "generation": "unspecified",
@@ -2945,6 +3082,7 @@
     {
       "vehicle_id": "mint-originals-1940s-Convertible-Coupe",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1940s Convertible Coupe",
       "generation": "unspecified",
@@ -2974,6 +3112,7 @@
     {
       "vehicle_id": "mint-originals-1950s-Classic-Sedan",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1950s Classic Sedan",
       "generation": "unspecified",
@@ -3003,6 +3142,7 @@
     {
       "vehicle_id": "mint-originals-1950s-Classic-Station-Wagon",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1950s Classic Station Wagon",
       "generation": "unspecified",
@@ -3032,6 +3172,7 @@
     {
       "vehicle_id": "mint-originals-1950s-European-Sports-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1950s European Sports Car",
       "generation": "unspecified",
@@ -3061,6 +3202,7 @@
     {
       "vehicle_id": "mint-originals-1950s-Luxury-Coupe",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1950s Luxury Coupe",
       "generation": "unspecified",
@@ -3090,6 +3232,7 @@
     {
       "vehicle_id": "mint-originals-1950s-Tailfin-Convertible",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1950s Tailfin Convertible",
       "generation": "unspecified",
@@ -3119,6 +3262,7 @@
     {
       "vehicle_id": "mint-originals-1960s-British-Roadster",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1960s British Roadster",
       "generation": "unspecified",
@@ -3148,6 +3292,7 @@
     {
       "vehicle_id": "mint-originals-1960s-Classic-Convertible",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1960s Classic Convertible",
       "generation": "unspecified",
@@ -3177,6 +3322,7 @@
     {
       "vehicle_id": "mint-originals-1960s-Fastback-Coupe",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1960s Fastback Coupe",
       "generation": "unspecified",
@@ -3206,6 +3352,7 @@
     {
       "vehicle_id": "mint-originals-1960s-Italian-Sports-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1960s Italian Sports Car",
       "generation": "unspecified",
@@ -3235,6 +3382,7 @@
     {
       "vehicle_id": "mint-originals-1960s-Luxury-Sedan",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1960s Luxury Sedan",
       "generation": "unspecified",
@@ -3264,6 +3412,7 @@
     {
       "vehicle_id": "mint-originals-1970s-Compact-Hatchback",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1970s Compact Hatchback",
       "generation": "unspecified",
@@ -3293,6 +3442,7 @@
     {
       "vehicle_id": "mint-originals-1970s-Custom-Van",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1970s Custom Van",
       "generation": "unspecified",
@@ -3322,6 +3472,7 @@
     {
       "vehicle_id": "mint-originals-1970s-Japanese-Coupe",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1970s Japanese Coupe",
       "generation": "unspecified",
@@ -3351,6 +3502,7 @@
     {
       "vehicle_id": "mint-originals-1970s-Personal-Luxury-Coupe",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1970s Personal Luxury Coupe",
       "generation": "unspecified",
@@ -3380,6 +3532,7 @@
     {
       "vehicle_id": "mint-originals-1970s-Two-Door-SUV",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1970s Two-Door SUV",
       "generation": "unspecified",
@@ -3409,6 +3562,7 @@
     {
       "vehicle_id": "mint-originals-1980s-Boxy-Hatchback",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1980s Boxy Hatchback",
       "generation": "unspecified",
@@ -3438,6 +3592,7 @@
     {
       "vehicle_id": "mint-originals-1980s-Boxy-Sedan",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1980s Boxy Sedan",
       "generation": "unspecified",
@@ -3467,6 +3622,7 @@
     {
       "vehicle_id": "mint-originals-1980s-Boxy-Station-Wagon",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1980s Boxy Station Wagon",
       "generation": "unspecified",
@@ -3496,6 +3652,7 @@
     {
       "vehicle_id": "mint-originals-1980s-Hot-Hatch",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1980s Hot Hatch",
       "generation": "unspecified",
@@ -3525,6 +3682,7 @@
     {
       "vehicle_id": "mint-originals-1980s-Square-Body-Pickup",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1980s Square Body Pickup",
       "generation": "unspecified",
@@ -3554,6 +3712,7 @@
     {
       "vehicle_id": "mint-originals-1980s-Wedge-Sports-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1980s Wedge Sports Car",
       "generation": "unspecified",
@@ -3583,6 +3742,7 @@
     {
       "vehicle_id": "mint-originals-1990s-Boxy-SUV",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1990s Boxy SUV",
       "generation": "unspecified",
@@ -3612,6 +3772,7 @@
     {
       "vehicle_id": "mint-originals-1990s-Compact-Hatchback",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1990s Compact Hatchback",
       "generation": "unspecified",
@@ -3641,6 +3802,7 @@
     {
       "vehicle_id": "mint-originals-1990s-Family-Sedan",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1990s Family Sedan",
       "generation": "unspecified",
@@ -3670,6 +3832,7 @@
     {
       "vehicle_id": "mint-originals-1990s-Luxury-Sedan",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1990s Luxury Sedan",
       "generation": "unspecified",
@@ -3699,6 +3862,7 @@
     {
       "vehicle_id": "mint-originals-1990s-Minivan",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1990s Minivan",
       "generation": "unspecified",
@@ -3728,6 +3892,7 @@
     {
       "vehicle_id": "mint-originals-1990s-Pop-Up-Headlight-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1990s Pop-Up Headlight Car",
       "generation": "unspecified",
@@ -3757,6 +3922,7 @@
     {
       "vehicle_id": "mint-originals-1990s-Supercar",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1990s Supercar",
       "generation": "unspecified",
@@ -3786,6 +3952,7 @@
     {
       "vehicle_id": "mint-originals-1990s-Tuner-Coupe",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1990s Tuner Coupe",
       "generation": "unspecified",
@@ -3815,6 +3982,7 @@
     {
       "vehicle_id": "mint-originals-2000s-Sport-Compact-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "2000s Sport Compact Car",
       "generation": "unspecified",
@@ -3844,6 +4012,7 @@
     {
       "vehicle_id": "mint-originals-Adult-Kick-Scooter",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Adult Kick Scooter",
       "generation": "unspecified",
@@ -3873,6 +4042,7 @@
     {
       "vehicle_id": "mint-originals-Adventure-Touring-Motorcycle",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Adventure Touring Motorcycle",
       "generation": "unspecified",
@@ -3902,6 +4072,7 @@
     {
       "vehicle_id": "mint-originals-Aerial-Ladder-Fire-Truck",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Aerial Ladder Fire Truck",
       "generation": "unspecified",
@@ -3931,6 +4102,7 @@
     {
       "vehicle_id": "mint-originals-Airport-Fire-Truck",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Airport Fire Truck",
       "generation": "unspecified",
@@ -3960,6 +4132,7 @@
     {
       "vehicle_id": "mint-originals-Airport-Shuttle-Bus",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Airport Shuttle Bus",
       "generation": "unspecified",
@@ -3989,6 +4162,7 @@
     {
       "vehicle_id": "mint-originals-All-Terrain-Station-Wagon",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "All-Terrain Station Wagon",
       "generation": "unspecified",
@@ -4018,6 +4192,7 @@
     {
       "vehicle_id": "mint-originals-Amphibious-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Amphibious Car",
       "generation": "unspecified",
@@ -4047,6 +4222,7 @@
     {
       "vehicle_id": "mint-originals-Antique-Electric-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Antique Electric Car",
       "generation": "unspecified",
@@ -4076,6 +4252,7 @@
     {
       "vehicle_id": "mint-originals-Antique-Horseless-Carriage",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Antique Horseless Carriage",
       "generation": "unspecified",
@@ -4103,8 +4280,339 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-Armored-Black-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Armored Black SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Black-SUV/unspecified/3d/mint-originals-Armored-Black-SUV.glb",
+        "sha256": "5f58e968479d4d9134baf745a07c2f62207b4aeab6b498dfae2913c35bf6e333",
+        "bytes": 2117932,
+        "triangles": 19086,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/armored-black-suv",
+        "asset_id": "G3D-MINT-VEH-ARMORED-BLACK-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/armored-black-suv",
+          "asset: G3D-MINT-VEH-ARMORED-BLACK-SUV",
+          "identity: Mint originals (AI-generated vehicles) Armored Black SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Armored-Personnel-Carrier",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Armored Personnel Carrier",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Personnel-Carrier/unspecified/3d/mint-originals-Armored-Personnel-Carrier.glb",
+        "sha256": "e17cc406371caf99df4241b9f1bdbd1f5f4d4f281379bf9479675ce4ec6d04b8",
+        "bytes": 2131436,
+        "triangles": 19454,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/armored-personnel-carrier",
+        "asset_id": "G3D-MINT-VEH-ARMORED-PERSONNEL-CARRIER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/armored-personnel-carrier",
+          "asset: G3D-MINT-VEH-ARMORED-PERSONNEL-CARRIER",
+          "identity: Mint originals (AI-generated vehicles) Armored Personnel Carrier (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Armored-Security-Van",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Armored Security Van",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Security-Van/unspecified/3d/mint-originals-Armored-Security-Van.glb",
+        "sha256": "a183ec0636d062320a732661438e81bf260192a4e490a1436756826a515fdc23",
+        "bytes": 2739492,
+        "triangles": 19306,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/armored-security-van",
+        "asset_id": "G3D-MINT-VEH-ARMORED-SECURITY-VAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/armored-security-van",
+          "asset: G3D-MINT-VEH-ARMORED-SECURITY-VAN",
+          "identity: Mint originals (AI-generated vehicles) Armored Security Van (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Army-Cargo-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Army Cargo Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Army-Cargo-Truck/unspecified/3d/mint-originals-Army-Cargo-Truck.glb",
+        "sha256": "629cf023d02ce360361744d3b33e1ab37286a56a10b9ed64823ee74ffe2be196",
+        "bytes": 2020220,
+        "triangles": 19680,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/army-cargo-truck",
+        "asset_id": "G3D-MINT-VEH-ARMY-CARGO-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/army-cargo-truck",
+          "asset: G3D-MINT-VEH-ARMY-CARGO-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Army Cargo Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Auto-Rickshaw",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Auto Rickshaw",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Auto-Rickshaw/unspecified/3d/mint-originals-Auto-Rickshaw.glb",
+        "sha256": "05b14288bd131c524a3383235c74b6b2820af9f111710b0b24b364ea0075bc11",
+        "bytes": 1904580,
+        "triangles": 19428,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/auto-rickshaw",
+        "asset_id": "G3D-MINT-VEH-AUTO-RICKSHAW"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/auto-rickshaw",
+          "asset: G3D-MINT-VEH-AUTO-RICKSHAW",
+          "identity: Mint originals (AI-generated vehicles) Auto Rickshaw (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Autonomous-Robotaxi-Pod",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Autonomous Robotaxi Pod",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Autonomous-Robotaxi-Pod/unspecified/3d/mint-originals-Autonomous-Robotaxi-Pod.glb",
+        "sha256": "d3dd46335e2cc63a8e8a3c40d265821808b03a4bdfe524dd58ab6b1f026bbc32",
+        "bytes": 1527476,
+        "triangles": 18882,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/autonomous-robotaxi-pod",
+        "asset_id": "G3D-MINT-VEH-AUTONOMOUS-ROBOTAXI-POD"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/autonomous-robotaxi-pod",
+          "asset: G3D-MINT-VEH-AUTONOMOUS-ROBOTAXI-POD",
+          "identity: Mint originals (AI-generated vehicles) Autonomous Robotaxi Pod (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Baja-Trophy-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Baja Trophy Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Baja-Trophy-Truck/unspecified/3d/mint-originals-Baja-Trophy-Truck.glb",
+        "sha256": "91d5bd592fc85538333209cde492f963ff95659d289c5d5e5439a817e8bc1b40",
+        "bytes": 2229592,
+        "triangles": 19882,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/baja-trophy-truck",
+        "asset_id": "G3D-MINT-VEH-BAJA-TROPHY-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/baja-trophy-truck",
+          "asset: G3D-MINT-VEH-BAJA-TROPHY-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Baja Trophy Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Bangladeshi-Cycle-Rickshaw",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Bangladeshi Cycle Rickshaw",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Bangladeshi-Cycle-Rickshaw/unspecified/3d/mint-originals-Bangladeshi-Cycle-Rickshaw.glb",
+        "sha256": "61608bd660f52d32cc1dbda56b9b5af4474eb06d096e12f5a764823e547e3af4",
+        "bytes": 3672072,
+        "triangles": 18830,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/bangladeshi-cycle-rickshaw",
+        "asset_id": "G3D-MINT-VEH-BANGLADESHI-CYCLE-RICKSHAW"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/bangladeshi-cycle-rickshaw",
+          "asset: G3D-MINT-VEH-BANGLADESHI-CYCLE-RICKSHAW",
+          "identity: Mint originals (AI-generated vehicles) Bangladeshi Cycle Rickshaw (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Beach-Cruiser-Bicycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Beach Cruiser Bicycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beach-Cruiser-Bicycle/unspecified/3d/mint-originals-Beach-Cruiser-Bicycle.glb",
+        "sha256": "e7e5f9f34fa977df2bbf3662f5b14db1868c735368e652a004add89ecb625fc0",
+        "bytes": 2540540,
+        "triangles": 18742,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/beach-cruiser-bicycle",
+        "asset_id": "G3D-MINT-VEH-BEACH-CRUISER-BICYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/beach-cruiser-bicycle",
+          "asset: G3D-MINT-VEH-BEACH-CRUISER-BICYCLE",
+          "identity: Mint originals (AI-generated vehicles) Beach Cruiser Bicycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Beige-Hatchback-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Beige Hatchback Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Hatchback-Car/unspecified/3d/mint-originals-Beige-Hatchback-Car.glb",
+        "sha256": "c65ff042a8b8ed55d004d4238d42c7c2d1c84a7d268da15702d38c31f3ba1dbf",
+        "bytes": 2081472,
+        "triangles": 19618,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/beige-hatchback-car",
+        "asset_id": "G3D-MINT-VEH-BEIGE-HATCHBACK-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/beige-hatchback-car",
+          "asset: G3D-MINT-VEH-BEIGE-HATCHBACK-CAR",
+          "identity: Mint originals (AI-generated vehicles) Beige Hatchback Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Beige-Sedan-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Beige Sedan Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Sedan-Car/unspecified/3d/mint-originals-Beige-Sedan-Car.glb",
+        "sha256": "9ea65e483c781d3609cc5b531cdfc7d6261852baf3325dbb0793e13bfdcb20a0",
+        "bytes": 1877840,
+        "triangles": 19594,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/beige-sedan-car",
+        "asset_id": "G3D-MINT-VEH-BEIGE-SEDAN-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/beige-sedan-car",
+          "asset: G3D-MINT-VEH-BEIGE-SEDAN-CAR",
+          "identity: Mint originals (AI-generated vehicles) Beige Sedan Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-Complete-vehicle-exterior-SUV-body-glass-wheels",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Complete vehicle exterior: SUV body, glass, wheels",
       "generation": "unspecified",
@@ -4134,6 +4642,7 @@
     {
       "vehicle_id": "mint-originals-Complete-vehicle-exterior-electric-car-body-glass-wheels",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Complete vehicle exterior: electric car body, glass, wheels",
       "generation": "unspecified",
@@ -4163,6 +4672,7 @@
     {
       "vehicle_id": "mint-originals-Complete-vehicle-exterior-sedan-body-glass-wheels",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Complete vehicle exterior: sedan body, glass, wheels",
       "generation": "unspecified",
@@ -4192,6 +4702,7 @@
     {
       "vehicle_id": "mint-originals-Complete-vehicle-low-poly-SUV-body-and-wheels",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Complete vehicle: low-poly SUV body and wheels",
       "generation": "unspecified",
@@ -4221,6 +4732,7 @@
     {
       "vehicle_id": "mint-originals-Complete-vehicle-low-poly-hatchback-body-and-wheels",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Complete vehicle: low-poly hatchback body and wheels",
       "generation": "unspecified",
@@ -4248,8 +4760,73 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-Go-Kart-with-Driver",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Go-Kart with Driver",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Go-Kart-with-Driver/unspecified/3d/mint-originals-Go-Kart-with-Driver.glb",
+        "sha256": "79a98fbecbbc9efc1f38240a3cad12d9cd27604ffd44b728c531fba4f682cb5c",
+        "bytes": 263888,
+        "triangles": 2884,
+        "meshes": 6,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/driver-go-kart",
+        "asset_id": "G3D-MINT-VEH-DRIVER-GO-KART"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/driver-go-kart",
+          "asset: G3D-MINT-VEH-DRIVER-GO-KART",
+          "identity: Mint originals (AI-generated vehicles) Go-Kart with Driver (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "tesla-model-3",
+      "catalog_vehicle": true,
+      "asset_class": "production_vehicle",
+      "brand": "Tesla",
+      "model": "Model 3",
+      "generation": "first generation",
+      "model_years": "2017-",
+      "glb": {
+        "file": "assets/vehicles/North-America/Tesla/Model-3/first-generation/3d/tesla-model-3.glb",
+        "sha256": "093aa601ff9e8cdef7046da551cbb7de4f9a35b3023c94e55462f7d21fca8456",
+        "bytes": 2957832,
+        "triangles": 345710,
+        "meshes": 162,
+        "licence": "CC-BY-4.0",
+        "source": "github_discovered_vehicles",
+        "source_url": "https://raw.githubusercontent.com/ahnuchen/auto-atlas/master/public/models/tesla_2018_model_3.glb",
+        "asset_id": "github:ahnuchen/auto-atlas:public/models/tesla_2018_model_3.glb"
+      },
+      "match": {
+        "basis": "source_name_brand_and_model_tokens",
+        "confidence": "verified",
+        "evidence": [
+          "brand tokens in source: tesla",
+          "source name: Tesla 2018 Model 3 tesla_2018_model_3",
+          "model phrase in source: model 3",
+          "model year 2018 in the source, within catalog years 2017-",
+          "source path: ahnuchen/auto-atlas public/models/tesla_2018_model_3.glb",
+          "licence: CC-BY-4.0 (README.md licence statement: | Tesla Model 3 (2018) | 162 | 684k | Ameer Studio (uchiha.321abc) | CC BY 4.0 |)",
+          "source: github_discovered_vehicles",
+          "asset: github:ahnuchen/auto-atlas:public/models/tesla_2018_model_3.glb"
+        ]
+      }
+    },
+    {
       "vehicle_id": "vuena-gh-free-game-assets-mega-starter-cc0-fire-red",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Vuena free game assets",
       "model": "Fire Red",
       "generation": "unspecified",
@@ -4279,6 +4856,7 @@
     {
       "vehicle_id": "vuena-gh-free-game-assets-mega-starter-cc0-icecream-pink",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Vuena free game assets",
       "model": "Icecream Pink",
       "generation": "unspecified",
@@ -4308,6 +4886,7 @@
     {
       "vehicle_id": "vuena-gh-free-game-assets-mega-starter-cc0-monster-orange",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Vuena free game assets",
       "model": "Monster Orange",
       "generation": "unspecified",
@@ -4337,6 +4916,7 @@
     {
       "vehicle_id": "vuena-gh-free-game-assets-mega-starter-cc0-muscle-blue",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Vuena free game assets",
       "model": "Muscle Blue",
       "generation": "unspecified",
@@ -4366,6 +4946,7 @@
     {
       "vehicle_id": "vuena-gh-free-game-assets-mega-starter-cc0-police-classic",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Vuena free game assets",
       "model": "Police Classic",
       "generation": "unspecified",
@@ -4395,6 +4976,7 @@
     {
       "vehicle_id": "zuujis-cc0-gh-free-game-assets-cars-bluehour",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Zuujis CC0 game assets",
       "model": "Blue Hour",
       "generation": "unspecified",
@@ -4424,6 +5006,7 @@
     {
       "vehicle_id": "zuujis-cc0-gh-free-game-assets-cars-broadside",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Zuujis CC0 game assets",
       "model": "Broadside",
       "generation": "unspecified",
@@ -4453,6 +5036,7 @@
     {
       "vehicle_id": "zuujis-cc0-gh-free-game-assets-cars-longnote",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Zuujis CC0 game assets",
       "model": "Longnote",
       "generation": "unspecified",
@@ -4482,6 +5066,7 @@
     {
       "vehicle_id": "zuujis-cc0-gh-free-game-assets-cars-quickstep",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Zuujis CC0 game assets",
       "model": "Quickstep",
       "generation": "unspecified",
@@ -4511,6 +5096,7 @@
     {
       "vehicle_id": "zuujis-cc0-gh-free-game-assets-cars-skipjack",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Zuujis CC0 game assets",
       "model": "Skipjack",
       "generation": "unspecified",
@@ -4540,6 +5126,7 @@
     {
       "vehicle_id": "zuujis-cc0-gh-free-game-assets-cars-windshift",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Zuujis CC0 game assets",
       "model": "Windshift",
       "generation": "unspecified",
@@ -4567,10 +5154,81 @@
       }
     }
   ],
+  "catalog_matches": [
+    {
+      "vehicle_id": "bmw-m3-e30",
+      "catalog_vehicle": true,
+      "asset_class": "production_vehicle",
+      "brand": "BMW",
+      "model": "M3",
+      "generation": "E30",
+      "model_years": "1986-1991",
+      "glb": {
+        "file": "assets/vehicles/Europe/BMW/M3/E30/3d/bmw-m3-e30.glb",
+        "sha256": "4806a9b24954a784efc349b6b2ab2b0c347f3802422f1baf1054f45e44a933d1",
+        "bytes": 2975260,
+        "triangles": 74922,
+        "meshes": 26,
+        "licence": "CC-BY-4.0",
+        "source": "github_discovered_vehicles",
+        "source_url": "https://raw.githubusercontent.com/ahnuchen/auto-atlas/master/public/models/free_bmw_m3_e30.glb",
+        "asset_id": "github:ahnuchen/auto-atlas:public/models/free_bmw_m3_e30.glb"
+      },
+      "match": {
+        "basis": "source_name_brand_and_model_tokens",
+        "confidence": "verified",
+        "evidence": [
+          "brand tokens in source: bmw",
+          "source name: Free Bmw M3 E30 free_bmw_m3_e30",
+          "model phrase in source: m3",
+          "generation tokens in source: e30",
+          "source path: ahnuchen/auto-atlas public/models/free_bmw_m3_e30.glb",
+          "licence: CC-BY-4.0 (README.md licence statement: | BMW M3 E30 (1986–1991) | 26 | 115k | Martin Trafas (TinoD2) | CC BY 4.0 |)",
+          "source: github_discovered_vehicles",
+          "asset: github:ahnuchen/auto-atlas:public/models/free_bmw_m3_e30.glb"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "tesla-model-3",
+      "catalog_vehicle": true,
+      "asset_class": "production_vehicle",
+      "brand": "Tesla",
+      "model": "Model 3",
+      "generation": "first generation",
+      "model_years": "2017-",
+      "glb": {
+        "file": "assets/vehicles/North-America/Tesla/Model-3/first-generation/3d/tesla-model-3.glb",
+        "sha256": "093aa601ff9e8cdef7046da551cbb7de4f9a35b3023c94e55462f7d21fca8456",
+        "bytes": 2957832,
+        "triangles": 345710,
+        "meshes": 162,
+        "licence": "CC-BY-4.0",
+        "source": "github_discovered_vehicles",
+        "source_url": "https://raw.githubusercontent.com/ahnuchen/auto-atlas/master/public/models/tesla_2018_model_3.glb",
+        "asset_id": "github:ahnuchen/auto-atlas:public/models/tesla_2018_model_3.glb"
+      },
+      "match": {
+        "basis": "source_name_brand_and_model_tokens",
+        "confidence": "verified",
+        "evidence": [
+          "brand tokens in source: tesla",
+          "source name: Tesla 2018 Model 3 tesla_2018_model_3",
+          "model phrase in source: model 3",
+          "model year 2018 in the source, within catalog years 2017-",
+          "source path: ahnuchen/auto-atlas public/models/tesla_2018_model_3.glb",
+          "licence: CC-BY-4.0 (README.md licence statement: | Tesla Model 3 (2018) | 162 | 684k | Ameer Studio (uchiha.321abc) | CC BY 4.0 |)",
+          "source: github_discovered_vehicles",
+          "asset: github:ahnuchen/auto-atlas:public/models/tesla_2018_model_3.glb"
+        ]
+      }
+    }
+  ],
   "unmatched_catalog_glbs": [
     {
       "vehicle_id": "kayquer-Rally-convertible-atoleiro",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - convertible atoleiro",
       "generation": "unspecified",
@@ -4600,6 +5258,7 @@
     {
       "vehicle_id": "kayquer-Rally-convertible-canjica",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - convertible canjica",
       "generation": "unspecified",
@@ -4629,6 +5288,7 @@
     {
       "vehicle_id": "kayquer-Rally-convertible-fornalha",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - convertible fornalha",
       "generation": "unspecified",
@@ -4658,6 +5318,7 @@
     {
       "vehicle_id": "kayquer-Rally-convertible-pirilampo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - convertible pirilampo",
       "generation": "unspecified",
@@ -4687,6 +5348,7 @@
     {
       "vehicle_id": "kayquer-Rally-convertible-procela",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - convertible procela",
       "generation": "unspecified",
@@ -4716,6 +5378,7 @@
     {
       "vehicle_id": "kayquer-Rally-convertible-rajada",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - convertible rajada",
       "generation": "unspecified",
@@ -4745,6 +5408,7 @@
     {
       "vehicle_id": "kayquer-Rally-coupe-basalto",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - coupe basalto",
       "generation": "unspecified",
@@ -4774,6 +5438,7 @@
     {
       "vehicle_id": "kayquer-Rally-coupe-brasa",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - coupe brasa",
       "generation": "unspecified",
@@ -4803,6 +5468,7 @@
     {
       "vehicle_id": "kayquer-Rally-coupe-braseiro",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - coupe braseiro",
       "generation": "unspecified",
@@ -4832,6 +5498,7 @@
     {
       "vehicle_id": "kayquer-Rally-coupe-chispa",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - coupe chispa",
       "generation": "unspecified",
@@ -4861,6 +5528,7 @@
     {
       "vehicle_id": "kayquer-Rally-coupe-fogareiro",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - coupe fogareiro",
       "generation": "unspecified",
@@ -4890,6 +5558,7 @@
     {
       "vehicle_id": "kayquer-Rally-coupe-lampiao",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - coupe lampiao",
       "generation": "unspecified",
@@ -4919,6 +5588,7 @@
     {
       "vehicle_id": "kayquer-Rally-coupe-redemoinho",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - coupe redemoinho",
       "generation": "unspecified",
@@ -4948,6 +5618,7 @@
     {
       "vehicle_id": "kayquer-Rally-coupe-serrote",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - coupe serrote",
       "generation": "unspecified",
@@ -4977,6 +5648,7 @@
     {
       "vehicle_id": "kayquer-Rally-coupe-temporal",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - coupe temporal",
       "generation": "unspecified",
@@ -5006,6 +5678,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-agata",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback agata",
       "generation": "unspecified",
@@ -5035,6 +5708,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-ametista",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback ametista",
       "generation": "unspecified",
@@ -5064,6 +5738,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-baixio",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback baixio",
       "generation": "unspecified",
@@ -5093,6 +5768,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-caldeira",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback caldeira",
       "generation": "unspecified",
@@ -5122,6 +5798,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-centelha",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback centelha",
       "generation": "unspecified",
@@ -5151,6 +5828,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-chuchu",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback chuchu",
       "generation": "unspecified",
@@ -5180,6 +5858,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-corisco",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback corisco",
       "generation": "unspecified",
@@ -5209,6 +5888,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-fagulha",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback fagulha",
       "generation": "unspecified",
@@ -5238,6 +5918,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-faisca",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback faisca",
       "generation": "unspecified",
@@ -5267,6 +5948,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-guri",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback guri",
       "generation": "unspecified",
@@ -5296,6 +5978,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-labareda",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback labareda",
       "generation": "unspecified",
@@ -5325,6 +6008,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-lufada",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback lufada",
       "generation": "unspecified",
@@ -5354,6 +6038,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-miudo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback miudo",
       "generation": "unspecified",
@@ -5383,6 +6068,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-quartzo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback quartzo",
       "generation": "unspecified",
@@ -5412,6 +6098,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-rebojo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback rebojo",
       "generation": "unspecified",
@@ -5441,6 +6128,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-rojao",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback rojao",
       "generation": "unspecified",
@@ -5470,6 +6158,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-terral",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback terral",
       "generation": "unspecified",
@@ -5499,6 +6188,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-turmalina",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback turmalina",
       "generation": "unspecified",
@@ -5528,6 +6218,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-turquesa",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback turquesa",
       "generation": "unspecified",
@@ -5557,6 +6248,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-vendaval",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback vendaval",
       "generation": "unspecified",
@@ -5586,6 +6278,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-ventania",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback ventania",
       "generation": "unspecified",
@@ -5615,6 +6308,7 @@
     {
       "vehicle_id": "kayquer-Rally-hatchback-xodo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - hatchback xodo",
       "generation": "unspecified",
@@ -5644,6 +6338,7 @@
     {
       "vehicle_id": "kayquer-Rally-minivan-aguaceiro",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - minivan aguaceiro",
       "generation": "unspecified",
@@ -5673,6 +6368,7 @@
     {
       "vehicle_id": "kayquer-Rally-minivan-malaquita",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - minivan malaquita",
       "generation": "unspecified",
@@ -5702,6 +6398,7 @@
     {
       "vehicle_id": "kayquer-Rally-minivan-pacoca",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - minivan pacoca",
       "generation": "unspecified",
@@ -5731,6 +6428,7 @@
     {
       "vehicle_id": "kayquer-Rally-minivan-rabanada",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - minivan rabanada",
       "generation": "unspecified",
@@ -5760,6 +6458,7 @@
     {
       "vehicle_id": "kayquer-Rally-minivan-tocha",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - minivan tocha",
       "generation": "unspecified",
@@ -5789,6 +6488,7 @@
     {
       "vehicle_id": "kayquer-Rally-minivan-vereda",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - minivan vereda",
       "generation": "unspecified",
@@ -5818,6 +6518,7 @@
     {
       "vehicle_id": "kayquer-Rally-pickup-cuscuz",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - pickup cuscuz",
       "generation": "unspecified",
@@ -5847,6 +6548,7 @@
     {
       "vehicle_id": "kayquer-Rally-pickup-granizo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - pickup granizo",
       "generation": "unspecified",
@@ -5876,6 +6578,7 @@
     {
       "vehicle_id": "kayquer-Rally-pickup-grota",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - pickup grota",
       "generation": "unspecified",
@@ -5905,6 +6608,7 @@
     {
       "vehicle_id": "kayquer-Rally-pickup-isqueiro",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - pickup isqueiro",
       "generation": "unspecified",
@@ -5934,6 +6638,7 @@
     {
       "vehicle_id": "kayquer-Rally-pickup-jararaca",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - pickup jararaca",
       "generation": "unspecified",
@@ -5963,6 +6668,7 @@
     {
       "vehicle_id": "kayquer-Rally-pickup-obsidiana",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - pickup obsidiana",
       "generation": "unspecified",
@@ -5992,6 +6698,7 @@
     {
       "vehicle_id": "kayquer-Rally-pickup-tabuleiro",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - pickup tabuleiro",
       "generation": "unspecified",
@@ -6021,6 +6728,7 @@
     {
       "vehicle_id": "kayquer-Rally-pickup-ticao",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - pickup ticao",
       "generation": "unspecified",
@@ -6050,6 +6758,7 @@
     {
       "vehicle_id": "kayquer-Rally-sedan-candeia",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - sedan candeia",
       "generation": "unspecified",
@@ -6079,6 +6788,7 @@
     {
       "vehicle_id": "kayquer-Rally-sedan-granito",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - sedan granito",
       "generation": "unspecified",
@@ -6108,6 +6818,7 @@
     {
       "vehicle_id": "kayquer-Rally-sedan-minuano",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - sedan minuano",
       "generation": "unspecified",
@@ -6137,6 +6848,7 @@
     {
       "vehicle_id": "kayquer-Rally-sedan-pavio",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - sedan pavio",
       "generation": "unspecified",
@@ -6166,6 +6878,7 @@
     {
       "vehicle_id": "kayquer-Rally-sedan-quindim",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - sedan quindim",
       "generation": "unspecified",
@@ -6195,6 +6908,7 @@
     {
       "vehicle_id": "kayquer-Rally-sedan-relampago",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - sedan relampago",
       "generation": "unspecified",
@@ -6224,6 +6938,7 @@
     {
       "vehicle_id": "kayquer-Rally-sedan-trovao",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - sedan trovao",
       "generation": "unspecified",
@@ -6253,6 +6968,7 @@
     {
       "vehicle_id": "kayquer-Rally-suv-aracati",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - suv aracati",
       "generation": "unspecified",
@@ -6282,6 +6998,7 @@
     {
       "vehicle_id": "kayquer-Rally-suv-boqueirao",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - suv boqueirao",
       "generation": "unspecified",
@@ -6311,6 +7028,7 @@
     {
       "vehicle_id": "kayquer-Rally-suv-borrasca",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - suv borrasca",
       "generation": "unspecified",
@@ -6340,6 +7058,7 @@
     {
       "vehicle_id": "kayquer-Rally-suv-caatinga",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - suv caatinga",
       "generation": "unspecified",
@@ -6369,6 +7088,7 @@
     {
       "vehicle_id": "kayquer-Rally-suv-citrino",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - suv citrino",
       "generation": "unspecified",
@@ -6398,6 +7118,7 @@
     {
       "vehicle_id": "kayquer-Rally-suv-pamonha",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - suv pamonha",
       "generation": "unspecified",
@@ -6427,6 +7148,7 @@
     {
       "vehicle_id": "kayquer-Rally-suv-rescaldo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - suv rescaldo",
       "generation": "unspecified",
@@ -6456,6 +7178,7 @@
     {
       "vehicle_id": "kayquer-Rally-van-borralho",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - van borralho",
       "generation": "unspecified",
@@ -6485,6 +7208,7 @@
     {
       "vehicle_id": "kayquer-Rally-van-cafune",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - van cafune",
       "generation": "unspecified",
@@ -6514,6 +7238,7 @@
     {
       "vehicle_id": "kayquer-Rally-van-chuvarada",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - van chuvarada",
       "generation": "unspecified",
@@ -6543,6 +7268,7 @@
     {
       "vehicle_id": "kayquer-Rally-van-lajedo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - van lajedo",
       "generation": "unspecified",
@@ -6572,6 +7298,7 @@
     {
       "vehicle_id": "kayquer-Rally-van-lestada",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - van lestada",
       "generation": "unspecified",
@@ -6601,6 +7328,7 @@
     {
       "vehicle_id": "kayquer-Rally-wagon-chapada",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - wagon chapada",
       "generation": "unspecified",
@@ -6630,6 +7358,7 @@
     {
       "vehicle_id": "kayquer-Rally-wagon-estopim",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - wagon estopim",
       "generation": "unspecified",
@@ -6659,6 +7388,7 @@
     {
       "vehicle_id": "kayquer-Rally-wagon-forja",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - wagon forja",
       "generation": "unspecified",
@@ -6688,6 +7418,7 @@
     {
       "vehicle_id": "kayquer-Rally-wagon-jaspe",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - wagon jaspe",
       "generation": "unspecified",
@@ -6717,6 +7448,7 @@
     {
       "vehicle_id": "kayquer-Rally-wagon-pipoca",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - wagon pipoca",
       "generation": "unspecified",
@@ -6746,6 +7478,7 @@
     {
       "vehicle_id": "kayquer-Rally-wagon-tormenta",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - wagon tormenta",
       "generation": "unspecified",
@@ -6775,6 +7508,7 @@
     {
       "vehicle_id": "kayquer-Rally-wagon-trovoada",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Rally - wagon trovoada",
       "generation": "unspecified",
@@ -6804,6 +7538,7 @@
     {
       "vehicle_id": "kayquer-Street-coupe-dengo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - coupe dengo",
       "generation": "unspecified",
@@ -6833,6 +7568,7 @@
     {
       "vehicle_id": "kayquer-Street-hatchback-bombom",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - hatchback bombom",
       "generation": "unspecified",
@@ -6862,6 +7598,7 @@
     {
       "vehicle_id": "kayquer-Street-hatchback-brigadeiro",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - hatchback brigadeiro",
       "generation": "unspecified",
@@ -6891,6 +7628,7 @@
     {
       "vehicle_id": "kayquer-Street-hatchback-cocada",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - hatchback cocada",
       "generation": "unspecified",
@@ -6920,6 +7658,7 @@
     {
       "vehicle_id": "kayquer-Street-hatchback-fosforo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - hatchback fosforo",
       "generation": "unspecified",
@@ -6949,6 +7688,7 @@
     {
       "vehicle_id": "kayquer-Street-hatchback-jujuba",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - hatchback jujuba",
       "generation": "unspecified",
@@ -6978,6 +7718,7 @@
     {
       "vehicle_id": "kayquer-Street-hatchback-lampejo",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - hatchback lampejo",
       "generation": "unspecified",
@@ -7007,6 +7748,7 @@
     {
       "vehicle_id": "kayquer-Street-hatchback-pirulito",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - hatchback pirulito",
       "generation": "unspecified",
@@ -7036,6 +7778,7 @@
     {
       "vehicle_id": "kayquer-Street-hatchback-polvora",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - hatchback polvora",
       "generation": "unspecified",
@@ -7065,6 +7808,7 @@
     {
       "vehicle_id": "kayquer-Street-hatchback-rastilho",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - hatchback rastilho",
       "generation": "unspecified",
@@ -7094,6 +7838,7 @@
     {
       "vehicle_id": "kayquer-Street-minivan-pudim",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - minivan pudim",
       "generation": "unspecified",
@@ -7123,6 +7868,7 @@
     {
       "vehicle_id": "kayquer-Street-wagon-rapadura",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Street - wagon rapadura",
       "generation": "unspecified",
@@ -7152,6 +7898,7 @@
     {
       "vehicle_id": "kayquer-gh-brazil-farm-low-poly-legacy-caminhao-boiadeiro",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Caminhao Boiadeiro",
       "generation": "unspecified",
@@ -7181,6 +7928,7 @@
     {
       "vehicle_id": "kayquer-gh-brazil-farm-low-poly-legacy-caminhao-canavieiro",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Caminhao Canavieiro",
       "generation": "unspecified",
@@ -7210,6 +7958,7 @@
     {
       "vehicle_id": "kayquer-gh-kit-cidade-lowpoly-caminhao-bombeiros",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Kayquer (low-poly 3D models)",
       "model": "Caminhao Bombeiros",
       "generation": "unspecified",
@@ -7239,6 +7988,7 @@
     {
       "vehicle_id": "khronos-Complete-vehicle-truck-body-and-wheels-with-wheel-spin-animation",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Khronos glTF Sample Assets",
       "model": "Complete vehicle: truck body and wheels with wheel-spin animation",
       "generation": "unspecified",
@@ -7268,6 +8018,7 @@
     {
       "vehicle_id": "mint-originals-1920s-Boattail-Speedster",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1920s Boattail Speedster",
       "generation": "unspecified",
@@ -7297,6 +8048,7 @@
     {
       "vehicle_id": "mint-originals-1920s-Roadster-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1920s Roadster Car",
       "generation": "unspecified",
@@ -7326,6 +8078,7 @@
     {
       "vehicle_id": "mint-originals-1920s-Vintage-Touring-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1920s Vintage Touring Car",
       "generation": "unspecified",
@@ -7355,6 +8108,7 @@
     {
       "vehicle_id": "mint-originals-1930s-Art-Deco-Coupe",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1930s Art Deco Coupe",
       "generation": "unspecified",
@@ -7384,6 +8138,7 @@
     {
       "vehicle_id": "mint-originals-1930s-Black-Sedan",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1930s Black Sedan",
       "generation": "unspecified",
@@ -7413,6 +8168,7 @@
     {
       "vehicle_id": "mint-originals-1930s-Luxury-Limousine",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1930s Luxury Limousine",
       "generation": "unspecified",
@@ -7442,6 +8198,7 @@
     {
       "vehicle_id": "mint-originals-1930s-Streamliner-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1930s Streamliner Car",
       "generation": "unspecified",
@@ -7471,6 +8228,7 @@
     {
       "vehicle_id": "mint-originals-1940s-Classic-Sedan",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1940s Classic Sedan",
       "generation": "unspecified",
@@ -7500,6 +8258,7 @@
     {
       "vehicle_id": "mint-originals-1940s-Convertible-Coupe",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1940s Convertible Coupe",
       "generation": "unspecified",
@@ -7529,6 +8288,7 @@
     {
       "vehicle_id": "mint-originals-1950s-Classic-Sedan",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1950s Classic Sedan",
       "generation": "unspecified",
@@ -7558,6 +8318,7 @@
     {
       "vehicle_id": "mint-originals-1950s-Classic-Station-Wagon",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1950s Classic Station Wagon",
       "generation": "unspecified",
@@ -7587,6 +8348,7 @@
     {
       "vehicle_id": "mint-originals-1950s-European-Sports-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1950s European Sports Car",
       "generation": "unspecified",
@@ -7616,6 +8378,7 @@
     {
       "vehicle_id": "mint-originals-1950s-Luxury-Coupe",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1950s Luxury Coupe",
       "generation": "unspecified",
@@ -7645,6 +8408,7 @@
     {
       "vehicle_id": "mint-originals-1950s-Tailfin-Convertible",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1950s Tailfin Convertible",
       "generation": "unspecified",
@@ -7674,6 +8438,7 @@
     {
       "vehicle_id": "mint-originals-1960s-British-Roadster",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1960s British Roadster",
       "generation": "unspecified",
@@ -7703,6 +8468,7 @@
     {
       "vehicle_id": "mint-originals-1960s-Classic-Convertible",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1960s Classic Convertible",
       "generation": "unspecified",
@@ -7732,6 +8498,7 @@
     {
       "vehicle_id": "mint-originals-1960s-Fastback-Coupe",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1960s Fastback Coupe",
       "generation": "unspecified",
@@ -7761,6 +8528,7 @@
     {
       "vehicle_id": "mint-originals-1960s-Italian-Sports-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1960s Italian Sports Car",
       "generation": "unspecified",
@@ -7790,6 +8558,7 @@
     {
       "vehicle_id": "mint-originals-1960s-Luxury-Sedan",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1960s Luxury Sedan",
       "generation": "unspecified",
@@ -7819,6 +8588,7 @@
     {
       "vehicle_id": "mint-originals-1970s-Compact-Hatchback",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1970s Compact Hatchback",
       "generation": "unspecified",
@@ -7848,6 +8618,7 @@
     {
       "vehicle_id": "mint-originals-1970s-Custom-Van",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1970s Custom Van",
       "generation": "unspecified",
@@ -7877,6 +8648,7 @@
     {
       "vehicle_id": "mint-originals-1970s-Japanese-Coupe",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1970s Japanese Coupe",
       "generation": "unspecified",
@@ -7906,6 +8678,7 @@
     {
       "vehicle_id": "mint-originals-1970s-Personal-Luxury-Coupe",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1970s Personal Luxury Coupe",
       "generation": "unspecified",
@@ -7935,6 +8708,7 @@
     {
       "vehicle_id": "mint-originals-1970s-Two-Door-SUV",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1970s Two-Door SUV",
       "generation": "unspecified",
@@ -7964,6 +8738,7 @@
     {
       "vehicle_id": "mint-originals-1980s-Boxy-Hatchback",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1980s Boxy Hatchback",
       "generation": "unspecified",
@@ -7993,6 +8768,7 @@
     {
       "vehicle_id": "mint-originals-1980s-Boxy-Sedan",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1980s Boxy Sedan",
       "generation": "unspecified",
@@ -8022,6 +8798,7 @@
     {
       "vehicle_id": "mint-originals-1980s-Boxy-Station-Wagon",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1980s Boxy Station Wagon",
       "generation": "unspecified",
@@ -8051,6 +8828,7 @@
     {
       "vehicle_id": "mint-originals-1980s-Hot-Hatch",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1980s Hot Hatch",
       "generation": "unspecified",
@@ -8080,6 +8858,7 @@
     {
       "vehicle_id": "mint-originals-1980s-Square-Body-Pickup",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1980s Square Body Pickup",
       "generation": "unspecified",
@@ -8109,6 +8888,7 @@
     {
       "vehicle_id": "mint-originals-1980s-Wedge-Sports-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1980s Wedge Sports Car",
       "generation": "unspecified",
@@ -8138,6 +8918,7 @@
     {
       "vehicle_id": "mint-originals-1990s-Boxy-SUV",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1990s Boxy SUV",
       "generation": "unspecified",
@@ -8167,6 +8948,7 @@
     {
       "vehicle_id": "mint-originals-1990s-Compact-Hatchback",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1990s Compact Hatchback",
       "generation": "unspecified",
@@ -8196,6 +8978,7 @@
     {
       "vehicle_id": "mint-originals-1990s-Family-Sedan",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1990s Family Sedan",
       "generation": "unspecified",
@@ -8225,6 +9008,7 @@
     {
       "vehicle_id": "mint-originals-1990s-Luxury-Sedan",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1990s Luxury Sedan",
       "generation": "unspecified",
@@ -8254,6 +9038,7 @@
     {
       "vehicle_id": "mint-originals-1990s-Minivan",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1990s Minivan",
       "generation": "unspecified",
@@ -8283,6 +9068,7 @@
     {
       "vehicle_id": "mint-originals-1990s-Pop-Up-Headlight-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1990s Pop-Up Headlight Car",
       "generation": "unspecified",
@@ -8312,6 +9098,7 @@
     {
       "vehicle_id": "mint-originals-1990s-Supercar",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1990s Supercar",
       "generation": "unspecified",
@@ -8341,6 +9128,7 @@
     {
       "vehicle_id": "mint-originals-1990s-Tuner-Coupe",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "1990s Tuner Coupe",
       "generation": "unspecified",
@@ -8370,6 +9158,7 @@
     {
       "vehicle_id": "mint-originals-2000s-Sport-Compact-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "2000s Sport Compact Car",
       "generation": "unspecified",
@@ -8399,6 +9188,7 @@
     {
       "vehicle_id": "mint-originals-Adult-Kick-Scooter",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Adult Kick Scooter",
       "generation": "unspecified",
@@ -8428,6 +9218,7 @@
     {
       "vehicle_id": "mint-originals-Adventure-Touring-Motorcycle",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Adventure Touring Motorcycle",
       "generation": "unspecified",
@@ -8457,6 +9248,7 @@
     {
       "vehicle_id": "mint-originals-Aerial-Ladder-Fire-Truck",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Aerial Ladder Fire Truck",
       "generation": "unspecified",
@@ -8486,6 +9278,7 @@
     {
       "vehicle_id": "mint-originals-Airport-Fire-Truck",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Airport Fire Truck",
       "generation": "unspecified",
@@ -8515,6 +9308,7 @@
     {
       "vehicle_id": "mint-originals-Airport-Shuttle-Bus",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Airport Shuttle Bus",
       "generation": "unspecified",
@@ -8544,6 +9338,7 @@
     {
       "vehicle_id": "mint-originals-All-Terrain-Station-Wagon",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "All-Terrain Station Wagon",
       "generation": "unspecified",
@@ -8573,6 +9368,7 @@
     {
       "vehicle_id": "mint-originals-Amphibious-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Amphibious Car",
       "generation": "unspecified",
@@ -8602,6 +9398,7 @@
     {
       "vehicle_id": "mint-originals-Antique-Electric-Car",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Antique Electric Car",
       "generation": "unspecified",
@@ -8631,6 +9428,7 @@
     {
       "vehicle_id": "mint-originals-Antique-Horseless-Carriage",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Antique Horseless Carriage",
       "generation": "unspecified",
@@ -8658,8 +9456,339 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-Armored-Black-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Armored Black SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Black-SUV/unspecified/3d/mint-originals-Armored-Black-SUV.glb",
+        "sha256": "5f58e968479d4d9134baf745a07c2f62207b4aeab6b498dfae2913c35bf6e333",
+        "bytes": 2117932,
+        "triangles": 19086,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/armored-black-suv",
+        "asset_id": "G3D-MINT-VEH-ARMORED-BLACK-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/armored-black-suv",
+          "asset: G3D-MINT-VEH-ARMORED-BLACK-SUV",
+          "identity: Mint originals (AI-generated vehicles) Armored Black SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Armored-Personnel-Carrier",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Armored Personnel Carrier",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Personnel-Carrier/unspecified/3d/mint-originals-Armored-Personnel-Carrier.glb",
+        "sha256": "e17cc406371caf99df4241b9f1bdbd1f5f4d4f281379bf9479675ce4ec6d04b8",
+        "bytes": 2131436,
+        "triangles": 19454,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/armored-personnel-carrier",
+        "asset_id": "G3D-MINT-VEH-ARMORED-PERSONNEL-CARRIER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/armored-personnel-carrier",
+          "asset: G3D-MINT-VEH-ARMORED-PERSONNEL-CARRIER",
+          "identity: Mint originals (AI-generated vehicles) Armored Personnel Carrier (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Armored-Security-Van",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Armored Security Van",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Security-Van/unspecified/3d/mint-originals-Armored-Security-Van.glb",
+        "sha256": "a183ec0636d062320a732661438e81bf260192a4e490a1436756826a515fdc23",
+        "bytes": 2739492,
+        "triangles": 19306,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/armored-security-van",
+        "asset_id": "G3D-MINT-VEH-ARMORED-SECURITY-VAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/armored-security-van",
+          "asset: G3D-MINT-VEH-ARMORED-SECURITY-VAN",
+          "identity: Mint originals (AI-generated vehicles) Armored Security Van (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Army-Cargo-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Army Cargo Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Army-Cargo-Truck/unspecified/3d/mint-originals-Army-Cargo-Truck.glb",
+        "sha256": "629cf023d02ce360361744d3b33e1ab37286a56a10b9ed64823ee74ffe2be196",
+        "bytes": 2020220,
+        "triangles": 19680,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/army-cargo-truck",
+        "asset_id": "G3D-MINT-VEH-ARMY-CARGO-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/army-cargo-truck",
+          "asset: G3D-MINT-VEH-ARMY-CARGO-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Army Cargo Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Auto-Rickshaw",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Auto Rickshaw",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Auto-Rickshaw/unspecified/3d/mint-originals-Auto-Rickshaw.glb",
+        "sha256": "05b14288bd131c524a3383235c74b6b2820af9f111710b0b24b364ea0075bc11",
+        "bytes": 1904580,
+        "triangles": 19428,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/auto-rickshaw",
+        "asset_id": "G3D-MINT-VEH-AUTO-RICKSHAW"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/auto-rickshaw",
+          "asset: G3D-MINT-VEH-AUTO-RICKSHAW",
+          "identity: Mint originals (AI-generated vehicles) Auto Rickshaw (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Autonomous-Robotaxi-Pod",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Autonomous Robotaxi Pod",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Autonomous-Robotaxi-Pod/unspecified/3d/mint-originals-Autonomous-Robotaxi-Pod.glb",
+        "sha256": "d3dd46335e2cc63a8e8a3c40d265821808b03a4bdfe524dd58ab6b1f026bbc32",
+        "bytes": 1527476,
+        "triangles": 18882,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/autonomous-robotaxi-pod",
+        "asset_id": "G3D-MINT-VEH-AUTONOMOUS-ROBOTAXI-POD"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/autonomous-robotaxi-pod",
+          "asset: G3D-MINT-VEH-AUTONOMOUS-ROBOTAXI-POD",
+          "identity: Mint originals (AI-generated vehicles) Autonomous Robotaxi Pod (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Baja-Trophy-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Baja Trophy Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Baja-Trophy-Truck/unspecified/3d/mint-originals-Baja-Trophy-Truck.glb",
+        "sha256": "91d5bd592fc85538333209cde492f963ff95659d289c5d5e5439a817e8bc1b40",
+        "bytes": 2229592,
+        "triangles": 19882,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/baja-trophy-truck",
+        "asset_id": "G3D-MINT-VEH-BAJA-TROPHY-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/baja-trophy-truck",
+          "asset: G3D-MINT-VEH-BAJA-TROPHY-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Baja Trophy Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Bangladeshi-Cycle-Rickshaw",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Bangladeshi Cycle Rickshaw",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Bangladeshi-Cycle-Rickshaw/unspecified/3d/mint-originals-Bangladeshi-Cycle-Rickshaw.glb",
+        "sha256": "61608bd660f52d32cc1dbda56b9b5af4474eb06d096e12f5a764823e547e3af4",
+        "bytes": 3672072,
+        "triangles": 18830,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/bangladeshi-cycle-rickshaw",
+        "asset_id": "G3D-MINT-VEH-BANGLADESHI-CYCLE-RICKSHAW"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/bangladeshi-cycle-rickshaw",
+          "asset: G3D-MINT-VEH-BANGLADESHI-CYCLE-RICKSHAW",
+          "identity: Mint originals (AI-generated vehicles) Bangladeshi Cycle Rickshaw (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Beach-Cruiser-Bicycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Beach Cruiser Bicycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beach-Cruiser-Bicycle/unspecified/3d/mint-originals-Beach-Cruiser-Bicycle.glb",
+        "sha256": "e7e5f9f34fa977df2bbf3662f5b14db1868c735368e652a004add89ecb625fc0",
+        "bytes": 2540540,
+        "triangles": 18742,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/beach-cruiser-bicycle",
+        "asset_id": "G3D-MINT-VEH-BEACH-CRUISER-BICYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/beach-cruiser-bicycle",
+          "asset: G3D-MINT-VEH-BEACH-CRUISER-BICYCLE",
+          "identity: Mint originals (AI-generated vehicles) Beach Cruiser Bicycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Beige-Hatchback-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Beige Hatchback Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Hatchback-Car/unspecified/3d/mint-originals-Beige-Hatchback-Car.glb",
+        "sha256": "c65ff042a8b8ed55d004d4238d42c7c2d1c84a7d268da15702d38c31f3ba1dbf",
+        "bytes": 2081472,
+        "triangles": 19618,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/beige-hatchback-car",
+        "asset_id": "G3D-MINT-VEH-BEIGE-HATCHBACK-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/beige-hatchback-car",
+          "asset: G3D-MINT-VEH-BEIGE-HATCHBACK-CAR",
+          "identity: Mint originals (AI-generated vehicles) Beige Hatchback Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Beige-Sedan-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Beige Sedan Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Sedan-Car/unspecified/3d/mint-originals-Beige-Sedan-Car.glb",
+        "sha256": "9ea65e483c781d3609cc5b531cdfc7d6261852baf3325dbb0793e13bfdcb20a0",
+        "bytes": 1877840,
+        "triangles": 19594,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/beige-sedan-car",
+        "asset_id": "G3D-MINT-VEH-BEIGE-SEDAN-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/beige-sedan-car",
+          "asset: G3D-MINT-VEH-BEIGE-SEDAN-CAR",
+          "identity: Mint originals (AI-generated vehicles) Beige Sedan Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-Complete-vehicle-exterior-SUV-body-glass-wheels",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Complete vehicle exterior: SUV body, glass, wheels",
       "generation": "unspecified",
@@ -8689,6 +9818,7 @@
     {
       "vehicle_id": "mint-originals-Complete-vehicle-exterior-electric-car-body-glass-wheels",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Complete vehicle exterior: electric car body, glass, wheels",
       "generation": "unspecified",
@@ -8718,6 +9848,7 @@
     {
       "vehicle_id": "mint-originals-Complete-vehicle-exterior-sedan-body-glass-wheels",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Complete vehicle exterior: sedan body, glass, wheels",
       "generation": "unspecified",
@@ -8747,6 +9878,7 @@
     {
       "vehicle_id": "mint-originals-Complete-vehicle-low-poly-SUV-body-and-wheels",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Complete vehicle: low-poly SUV body and wheels",
       "generation": "unspecified",
@@ -8776,6 +9908,7 @@
     {
       "vehicle_id": "mint-originals-Complete-vehicle-low-poly-hatchback-body-and-wheels",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Mint originals (AI-generated vehicles)",
       "model": "Complete vehicle: low-poly hatchback body and wheels",
       "generation": "unspecified",
@@ -8803,8 +9936,39 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-Go-Kart-with-Driver",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Go-Kart with Driver",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Go-Kart-with-Driver/unspecified/3d/mint-originals-Go-Kart-with-Driver.glb",
+        "sha256": "79a98fbecbbc9efc1f38240a3cad12d9cd27604ffd44b728c531fba4f682cb5c",
+        "bytes": 263888,
+        "triangles": 2884,
+        "meshes": 6,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/driver-go-kart",
+        "asset_id": "G3D-MINT-VEH-DRIVER-GO-KART"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/driver-go-kart",
+          "asset: G3D-MINT-VEH-DRIVER-GO-KART",
+          "identity: Mint originals (AI-generated vehicles) Go-Kart with Driver (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "vuena-gh-free-game-assets-mega-starter-cc0-fire-red",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Vuena free game assets",
       "model": "Fire Red",
       "generation": "unspecified",
@@ -8834,6 +9998,7 @@
     {
       "vehicle_id": "vuena-gh-free-game-assets-mega-starter-cc0-icecream-pink",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Vuena free game assets",
       "model": "Icecream Pink",
       "generation": "unspecified",
@@ -8863,6 +10028,7 @@
     {
       "vehicle_id": "vuena-gh-free-game-assets-mega-starter-cc0-monster-orange",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Vuena free game assets",
       "model": "Monster Orange",
       "generation": "unspecified",
@@ -8892,6 +10058,7 @@
     {
       "vehicle_id": "vuena-gh-free-game-assets-mega-starter-cc0-muscle-blue",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Vuena free game assets",
       "model": "Muscle Blue",
       "generation": "unspecified",
@@ -8921,6 +10088,7 @@
     {
       "vehicle_id": "vuena-gh-free-game-assets-mega-starter-cc0-police-classic",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Vuena free game assets",
       "model": "Police Classic",
       "generation": "unspecified",
@@ -8950,6 +10118,7 @@
     {
       "vehicle_id": "zuujis-cc0-gh-free-game-assets-cars-bluehour",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Zuujis CC0 game assets",
       "model": "Blue Hour",
       "generation": "unspecified",
@@ -8979,6 +10148,7 @@
     {
       "vehicle_id": "zuujis-cc0-gh-free-game-assets-cars-broadside",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Zuujis CC0 game assets",
       "model": "Broadside",
       "generation": "unspecified",
@@ -9008,6 +10178,7 @@
     {
       "vehicle_id": "zuujis-cc0-gh-free-game-assets-cars-longnote",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Zuujis CC0 game assets",
       "model": "Longnote",
       "generation": "unspecified",
@@ -9037,6 +10208,7 @@
     {
       "vehicle_id": "zuujis-cc0-gh-free-game-assets-cars-quickstep",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Zuujis CC0 game assets",
       "model": "Quickstep",
       "generation": "unspecified",
@@ -9066,6 +10238,7 @@
     {
       "vehicle_id": "zuujis-cc0-gh-free-game-assets-cars-skipjack",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Zuujis CC0 game assets",
       "model": "Skipjack",
       "generation": "unspecified",
@@ -9095,6 +10268,7 @@
     {
       "vehicle_id": "zuujis-cc0-gh-free-game-assets-cars-windshift",
       "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
       "brand": "Zuujis CC0 game assets",
       "model": "Windshift",
       "generation": "unspecified",
@@ -9207,7 +10381,6 @@
     "smart-fortwo-c453",
     "subaru-impreza-gt",
     "tata-nexon",
-    "tesla-model-3",
     "tesla-model-y",
     "toyota-camry-xv70",
     "toyota-corolla-e210",
