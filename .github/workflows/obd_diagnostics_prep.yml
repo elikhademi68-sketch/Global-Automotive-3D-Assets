@@ -1,0 +1,93 @@
+name: OBD diagnostics Phase 2 validation
+
+on:
+  push:
+    branches: [workstream/obd-ai-diagnostics-prep]
+    paths:
+      - "OBD_DIAGNOSTICS_PREP/**"
+      - ".github/workflows/obd_diagnostics_prep.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: obd-diagnostics-prep-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the workstream branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install jsonschema
+        run: python -m pip install --disable-pip-version-check "jsonschema>=4.22"
+
+      - name: Download the OBDex reviewed generic database to a cache directory
+        run: |
+          mkdir -p .phase2_cache
+          curl -fsSL --retry 4 --retry-delay 3 \
+            https://foerbsnavi.github.io/OBDex/generic.min.json \
+            -o .phase2_cache/obdex_generic.min.json
+
+      - name: Run the Phase 1 asset index builder and validator
+        id: phase1
+        continue-on-error: true
+        run: |
+          python OBD_DIAGNOSTICS_PREP/tools/build_workstream_a_index.py --output /tmp/asset_index.full.json
+          python OBD_DIAGNOSTICS_PREP/tools/validate_workstream.py
+
+      - name: Audit all diagnostic-relevant assets
+        id: audit
+        continue-on-error: true
+        run: python OBD_DIAGNOSTICS_PREP/tools/phase2_audit_assets.py
+
+      - name: Expand the DTC knowledge base and build relationships and coverage
+        id: dtc
+        continue-on-error: true
+        run: python OBD_DIAGNOSTICS_PREP/tools/phase2_expand_dtc.py --obdex .phase2_cache/obdex_generic.min.json
+
+      - name: Build the compatibility evidence matrix
+        id: matrix
+        continue-on-error: true
+        run: python OBD_DIAGNOSTICS_PREP/tools/phase2_build_compatibility_matrix.py
+
+      - name: Validate preparation data against schemas and references
+        id: validate
+        continue-on-error: true
+        run: python OBD_DIAGNOSTICS_PREP/tools/phase2_validate.py
+
+      - name: Commit generated Phase 2 reports and datasets
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add OBD_DIAGNOSTICS_PREP/phase2 OBD_DIAGNOSTICS_PREP/data/phase2 \
+            OBD_DIAGNOSTICS_PREP/data/workstream_b/dtc_knowledge_base_phase2.json
+          if git diff --cached --quiet; then
+            echo "No generated Phase 2 changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(obd-prep): regenerate Phase 2 validation and audit reports [skip ci]"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:workstream/obd-ai-diagnostics-prep; then exit 0; fi
+            git fetch origin workstream/obd-ai-diagnostics-prep
+            git rebase origin/workstream/obd-ai-diagnostics-prep || exit 1
+          done
+          echo "could not push the generated Phase 2 reports after 4 attempts"
+          exit 1
+
+      - name: Fail when a validation or generation step failed
+        if: steps.phase1.outcome == 'failure' || steps.audit.outcome == 'failure' || steps.dtc.outcome == 'failure' || steps.matrix.outcome == 'failure' || steps.validate.outcome == 'failure'
+        run: exit 1

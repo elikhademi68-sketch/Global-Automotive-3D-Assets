@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/obd-diagnostics-prep/phase2_compatibility_matrix.schema.json",
+  "title": "Phase 2 Iran compatibility evidence matrix",
+  "type": "object",
+  "required": ["schema_version", "workstream", "phase", "rule", "confidence_levels", "counts", "vehicles"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "workstream": {"const": "obd-ai-diagnostics-preparation"},
+    "phase": {"const": "phase2_compatibility_evidence"},
+    "rule": {"type": "string", "minLength": 20},
+    "confidence_levels": {"type": "object", "required": ["high", "medium", "low", "none"]},
+    "counts": {
+      "type": "object",
+      "required": ["vehicles", "vehicles_with_ecu_evidence", "vehicles_with_protocol_evidence", "vehicles_with_any_evidence", "compatibility_claims"],
+      "properties": {"compatibility_claims": {"const": 0}}
+    },
+    "vehicles": {
+      "type": "array",
+      "minItems": 37,
+      "items": {
+        "type": "object",
+        "required": ["vehicle_id", "priority_rank", "make", "model", "manufacturer_group", "engine_variants", "ecu_evidence", "protocol_evidence", "model_equivalence_evidence", "compatibility_claimed", "overall_evidence_confidence", "evidence_count", "gaps"],
+        "properties": {
+          "compatibility_claimed": {"const": false},
+          "overall_evidence_confidence": {"enum": ["high", "medium", "low", "none"]},
+          "ecu_evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+          "protocol_evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+          "model_equivalence_evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["evidence_id", "kind", "claim", "evidence_ref", "source_confidence", "applicability_confidence", "verification_status", "limitations"],
+      "properties": {
+        "source_confidence": {"enum": ["high", "medium", "low", "none"]},
+        "applicability_confidence": {"enum": ["high", "medium", "low", "none"]},
+        "limitations": {"type": "string", "minLength": 5}
+      }
+    }
+  }
+}

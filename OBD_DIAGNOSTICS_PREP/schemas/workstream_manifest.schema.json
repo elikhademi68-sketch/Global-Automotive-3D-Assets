@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/obd-diagnostics-prep/workstream_manifest.schema.json",
+  "title": "OBD diagnostics preparation workstream manifest",
+  "type": "object",
+  "required": ["schema_version", "workstream", "title", "status", "evidence_date", "branch", "scope_path", "boundaries", "deliverables", "workstreams", "validation", "limitations"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "workstream": {"const": "obd-ai-diagnostics-preparation"},
+    "branch": {"type": "string", "minLength": 1},
+    "scope_path": {"const": "OBD_DIAGNOSTICS_PREP"},
+    "boundaries": {"type": "object", "required": ["independent_of", "shared_ci_modified", "existing_files_modified", "new_files_only", "merge_rule"]},
+    "deliverables": {"type": "object"},
+    "workstreams": {"type": "array", "minItems": 4, "items": {"type": "object", "required": ["id", "title", "status"]}},
+    "validation": {"type": "object", "required": ["command", "executed"]},
+    "limitations": {"type": "array", "minItems": 1}
+  }
+}

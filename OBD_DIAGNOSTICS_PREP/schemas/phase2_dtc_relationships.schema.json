@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/obd-diagnostics-prep/phase2_dtc_relationships.schema.json",
+  "title": "Phase 2 DTC relationships",
+  "type": "object",
+  "required": ["schema_version", "workstream", "phase", "counts", "procedures", "relationships"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "workstream": {"const": "obd-ai-diagnostics-preparation"},
+    "phase": {"const": "phase2_dtc_relationships"},
+    "counts": {
+      "type": "object",
+      "required": ["codes_without_sensor_pids", "codes_without_related_components", "codes_without_component_asset_examples", "codes_without_obdex_related_codes", "total_relationships"],
+      "properties": {"total_relationships": {"type": "integer", "minimum": 37}}
+    },
+    "procedures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["procedure_id", "title", "system", "services", "pids", "steps", "tests", "evidence_refs", "limitations"],
+        "properties": {
+          "procedure_id": {"type": "string", "pattern": "^PROC-[A-Z0-9-]+$"},
+          "tests": {"type": "array", "minItems": 1},
+          "evidence_refs": {"type": "array", "minItems": 1}
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 37,
+      "items": {
+        "type": "object",
+        "required": ["code", "system", "subsystem", "procedure_ids", "sensor_pids", "sensor_labels", "component_names", "component_categories", "related_codes", "symptoms_count", "possible_cause_count", "missing_relationships"],
+        "properties": {
+          "code": {"type": "string", "pattern": "^[PCBU][0-9A-F]{4}$"},
+          "procedure_ids": {"type": "array", "minItems": 1},
+          "sensor_pids": {"type": "array", "minItems": 1},
+          "missing_relationships": {"type": "array"}
+        }
+      }
+    }
+  }
+}

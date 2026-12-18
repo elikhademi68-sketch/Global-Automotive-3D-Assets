@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/obd-diagnostics-prep/phase2_asset_audit.schema.json",
+  "title": "Phase 2 asset intelligence audit",
+  "type": "object",
+  "required": ["schema_version", "workstream", "phase", "counts", "missing_components", "missing_component_keys", "missing_diagnostic_evidence", "discovered_candidates", "assets"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "workstream": {"const": "obd-ai-diagnostics-preparation"},
+    "phase": {"const": "phase2_asset_intelligence"},
+    "counts": {
+      "type": "object",
+      "required": ["total_diagnostic_assets", "by_category", "by_diagnostic_group", "by_usefulness", "useful_for_diagnostics", "context_only", "by_acquisition_class", "assets_with_oem_part_number", "assets_with_documented_compatible_vehicles", "discovered_candidates", "candidates_acquired_by_this_workstream"],
+      "properties": {
+        "total_diagnostic_assets": {"const": 1054},
+        "candidates_acquired_by_this_workstream": {"const": 0}
+      }
+    },
+    "missing_components": {"type": "array", "minItems": 1},
+    "missing_diagnostic_evidence": {"type": "array", "minItems": 1},
+    "discovered_candidates": {"type": "array", "items": {"type": "object", "required": ["candidate_id", "acquisition_status", "validation_status", "reference_class"]}},
+    "assets": {
+      "type": "array",
+      "minItems": 1054,
+      "maxItems": 1054,
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "name", "category", "diagnostic_group", "usefulness", "useful_for_diagnostics", "acquisition_class", "compatibility_state", "licence", "accuracy_class", "validation_status", "sha256_present"],
+        "properties": {
+          "acquisition_class": {"enum": ["acquired_in_git_tree", "acquired_release_asset", "metadata_only_local_file_missing", "metadata_only_release_url_missing", "unknown_storage"]},
+          "compatibility_state": {"enum": ["A", "B", "C"]}
+        }
+      }
+    }
+  }
+}

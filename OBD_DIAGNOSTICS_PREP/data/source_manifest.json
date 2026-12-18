@@ -374,6 +374,154 @@
       "workstream_claims_using_it": [
         "discovery link candidates with sha256 null and acquisition_status discovered_only"
       ]
+    },
+    {
+      "source_id": "src-obdex-generic-database",
+      "title": "OBDex — reviewed open database of generic OBD-II codes (foerbsnavi/OBDex)",
+      "url": "https://foerbsnavi.github.io/OBDex/generic.min.json",
+      "publisher": "foerbsnavi (GitHub)",
+      "source_type": "open_reviewed_community_database",
+      "accessed": "2026-12-18",
+      "used_by": ["workstream_b", "phase2"],
+      "supports": [
+        "9,533 generic OBD-II code entries with English and German titles",
+        "per-code reviewed date, source URLs, related codes and flags",
+        "per-code common causes with a likelihood and symptoms (vehicle-generic, not vehicle-specific)"
+      ],
+      "licence_note": "Repository README states CC0; code entries are free to use under CC0. The database is a community review, not the official SAE J2012 text.",
+      "evidence_quality": "reviewed_open_database_with_cited_sources",
+      "limitations": "Community-maintained. Each entry lists sources and a reviewed date, but those source URLs were not re-fetched by this workstream. Titles include OEM usage notes; generic code names can still vary or be contradicted by a manufacturer. Not a confirmed diagnosis for any vehicle.",
+      "workstream_claims_using_it": [
+        "expanded DTC knowledge base descriptions, generic causes, symptoms and related codes",
+        "every cause remains a possible cause (confirmed=false) and every confirmed_fault stays null"
+      ]
+    },
+    {
+      "source_id": "src-pinoutguide-peugeot-obd",
+      "title": "PinoutGuide — Peugeot OBD II diagnostic connector pins and compatibility list",
+      "url": "https://pinoutguide.com/CarElectronics/peugeot_obd_ii_diag_pinout.shtml",
+      "publisher": "PinoutGuide.com (pinouts.ru)",
+      "source_type": "community_pinout_database",
+      "accessed": "2026-12-18",
+      "used_by": ["phase2"],
+      "supports": [
+        "Peugeot OBD-II connector pin names for 2006+ CAN and alternative pinout",
+        "Peugeot model/year/engine OBD protocol compatibility table (206, 207, 407, 306, 307, 406 and others) with KWP FAST/KWP SLOW/ISO 14230-4/ISO 9141-2/CAN 11bit (500kb)"
+      ],
+      "licence_note": "Community pinout database; facts used with attribution to the page URL and its note that the list is not 100% complete.",
+      "evidence_quality": "secondary_community_pinout_database",
+      "limitations": "The page says the compatibility list is not 100% complete and the pinout status is +1/-0 from 3 reports. The table covers global Peugeot models, not the Iran-built Peugeot 206/207/407 ECUs, whose calibration may differ. The page was last updated 2022-05-11.",
+      "workstream_claims_using_it": [
+        "Peugeot 206/207/407 protocol candidates as global model evidence, marked not Iran-specific"
+      ]
+    },
+    {
+      "source_id": "src-google-search-samand-ef7",
+      "title": "Google search results: Samand EF7 ECU ME7.4.9 OBD2 protocol (AI overview and snippets)",
+      "url": "https://www.google.com/search?q=Samand+EF7+ECU+ME7.4.9+OBD2+protocol",
+      "publisher": "Google search (generated overview and result snippets)",
+      "source_type": "search_engine_generated_summary_and_snippets",
+      "accessed": "2026-12-18",
+      "used_by": ["phase2"],
+      "supports": [
+        "AI overview states the Bosch ME7.4.9 ECU in the IKCO Samand EF7 communicates via ISO 14230-4 (KWP2000) over K-Line",
+        "result snippets name a Scribd document '0101044-Fuel Injection System-Samand LX Petrol EF7 Bosch ME7.4.9'"
+      ],
+      "evidence_quality": "search_engine_generated_summary",
+      "limitations": "The AI overview is generated text and the Scribd document was not opened; snippets only. Low-confidence lead, not a verified protocol or ECU part number.",
+      "workstream_claims_using_it": [
+        "Samand EF7 ECU/protocol candidates at low confidence only; adapter runtime detection remains required"
+      ]
+    },
+    {
+      "source_id": "src-google-search-samand-kwp",
+      "title": "Google search results: \"Samand\" \"KWP2000\" OR \"ISO 14230\" ECU",
+      "url": "https://www.google.com/search?q=%22Samand%22+%22KWP2000%22+OR+%22ISO+14230%22+ECU",
+      "publisher": "Google search (result snippets)",
+      "source_type": "search_engine_generated_summary_and_snippets",
+      "accessed": "2026-12-18",
+      "used_by": ["phase2"],
+      "supports": [
+        "snippet: hobDrive changelog lists 'IKCO Samand CNG units Siemens CI4 (DTC only)'",
+        "snippets: trip-computer compatibility PDFs list Samand (except Siemens) 2006 1.8 under ISO 9141/ISO 14230 columns",
+        "snippet: a forum discussion mentions Samand and KWP2000"
+      ],
+      "evidence_quality": "search_result_snippet",
+      "limitations": "Snippets not read on the source pages; PDF table column meaning and applicability to a specific model/year were not verified.",
+      "workstream_claims_using_it": [
+        "Samand CNG Siemens CI4 ECU-family candidate and ISO 9141/ISO 14230 low-confidence leads only"
+      ]
+    },
+    {
+      "source_id": "src-google-search-pars-obd",
+      "title": "Google search results: Peugeot Pars ECU OBD2 protocol (AI overview and snippets)",
+      "url": "https://www.google.com/search?q=Peugeot+Pars+ECU+OBD2+protocol",
+      "publisher": "Google search (generated overview and result snippets)",
+      "source_type": "search_engine_generated_summary_and_snippets",
+      "accessed": "2026-12-18",
+      "used_by": ["phase2"],
+      "supports": [
+        "AI overview states most Peugeot Pars ECUs use K-Line (ISO 14230-4 / KWP2000) and some older/PSA-derived builds ISO 9141-2, not CAN on pins 6/14",
+        "snippet names Bosch ME7.4.x or Valeo/Johnson J34P ECU families as examples"
+      ],
+      "evidence_quality": "search_engine_generated_summary",
+      "limitations": "AI overview and snippets only; no primary source fetched. The overview itself notes protocol depends on the ECU fitted; low confidence and not model-year-specific.",
+      "workstream_claims_using_it": [
+        "Peugeot Pars K-line protocol candidate at low confidence only; no compatibility claim"
+      ]
+    },
+    {
+      "source_id": "src-google-search-mvm-x22",
+      "title": "Google search results: MVM X22 ECU OBD2 protocol (AI overview and snippets)",
+      "url": "https://www.google.com/search?q=MVM+X22+ECU+OBD2+protocol",
+      "publisher": "Google search (generated overview and result snippets)",
+      "source_type": "search_engine_generated_summary_and_snippets",
+      "accessed": "2026-12-18",
+      "used_by": ["phase2"],
+      "supports": [
+        "AI overview states MVM X22 (also sold as Chery Tiggo 2 / Tiggo 3x) uses ISO 15765-4 CAN, 11-bit ID, 500 kbaud, with Bosch or UAES ECU and K-Line fallback",
+        "result snippets state MVM X22 Pro is sold/assembled in Iran under the Chery brand and references a Chery Tiggo 2 Pro name"
+      ],
+      "evidence_quality": "search_engine_generated_summary",
+      "limitations": "AI overview and seller/parts snippets only; model equivalence and protocol not verified in a primary document. Low confidence; adapter detection required.",
+      "workstream_claims_using_it": [
+        "MVM X22 CAN 11-bit 500 kbaud and Chery Tiggo 2/3x equivalence as low-confidence leads only"
+      ]
+    },
+    {
+      "source_id": "src-google-search-pride",
+      "title": "Google search results: Pride Siemens ECU OBD2 protocol (AI overview and snippets)",
+      "url": "https://www.google.com/search?q=Pride+Siemens+ECU+OBD2+protocol",
+      "publisher": "Google search (generated overview and result snippets)",
+      "source_type": "search_engine_generated_summary_and_snippets",
+      "accessed": "2026-12-18",
+      "used_by": ["phase2"],
+      "supports": [
+        "AI overview states Pride ECU variants include Siemens, Valeo, Sagem or locally produced units and that OBD-II support varies",
+        "snippet: an Arduino forum thread asks how to read live data on a Kia Pride ECU"
+      ],
+      "evidence_quality": "search_engine_generated_summary",
+      "limitations": "Overview is generated; the forum thread was not read; no specific ECU part number or protocol was confirmed.",
+      "workstream_claims_using_it": [
+        "Pride ECU-variant uncertainty recorded as low confidence; no compatibility claim"
+      ]
+    },
+    {
+      "source_id": "src-google-search-iranian-obd",
+      "title": "Google search results: Iranian car ECU OBD2 diagnostic protocols ELM327",
+      "url": "https://www.google.com/search?q=Iranian+car+ECU+OBD2+diagnostic+protocols+ELM327",
+      "publisher": "Google search (generated overview and result snippets)",
+      "source_type": "search_engine_generated_summary_and_snippets",
+      "accessed": "2026-12-18",
+      "used_by": ["phase2"],
+      "supports": [
+        "AI overview: older/base Iranian-market ECUs commonly rely on ISO 14230-4 KWP2000 on K-line and newer multiplex/CAN architectures on ISO 15765-4 CAN, with many manufacturer-specific modules"
+      ],
+      "evidence_quality": "search_engine_generated_summary",
+      "limitations": "Generic overview, not a per-vehicle source; no specific model or ECU claim should be inferred from it.",
+      "workstream_claims_using_it": [
+        "background only; not used as per-vehicle evidence"
+      ]
     }
   ]
 }

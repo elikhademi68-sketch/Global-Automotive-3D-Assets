@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/obd-diagnostics-prep/source_manifest.schema.json",
+  "title": "OBD diagnostics preparation source manifest",
+  "type": "object",
+  "required": ["schema_version", "evidence_date", "note", "sources"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "evidence_date": {"type": "string"},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "title", "url", "publisher", "source_type", "accessed", "used_by", "supports", "licence_note", "evidence_quality", "limitations", "workstream_claims_using_it"],
+        "properties": {
+          "source_id": {"type": "string", "pattern": "^src-[a-z0-9-]+$"},
+          "url": {"type": "string", "minLength": 1},
+          "accessed": {"type": ["string", "null"]},
+          "used_by": {"type": "array", "minItems": 1},
+          "supports": {"type": "array", "minItems": 1},
+          "workstream_claims_using_it": {"type": "array", "minItems": 1}
+        }
+      }
+    }
+  }
+}
