@@ -25,13 +25,15 @@
   section.screen.active { display: grid; }
   @media (max-width: 860px) {
     section.screen.active { grid-template-columns: 1fr; }
-    .phone { position: static; }
   }
   @media (max-width: 640px) {
     nav.tabs { flex-wrap: wrap; overflow-x: visible; }
     nav.tabs button { padding: 8px 10px; font-size: 12px; }
   }
   .phone { border: 1px solid var(--line); border-radius: 28px; background: #0e151f; padding: 10px; box-shadow: 0 18px 50px rgba(0,0,0,.35); position: sticky; top: 12px; }
+  @media (max-width: 860px) {
+    .phone { position: static; }
+  }
   .phone-inner { border-radius: 20px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; }
   .statusbar { display: flex; justify-content: space-between; padding: 7px 14px; font-size: 11px; color: var(--muted); background: #0a0f15; border-bottom: 1px solid var(--line); }
   .appbar { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
