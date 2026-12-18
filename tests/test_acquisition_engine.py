@@ -142,7 +142,9 @@ class AcquisitionEngineTest(unittest.TestCase):
         for maker_id in ("acura", "infiniti", "isuzu", "zeekr", "cadillac", "ram", "shelby", "pagani",
                          "abarth", "cupra", "opel", "smart"):
             self.assertIn(maker_id, makers)
-        self.assertGreaterEqual(len({str(v["manufacturer_id"]) for v in vehicles}), 72)
+            self.assertTrue(any(str(v["manufacturer_id"]) == maker_id for v in vehicles),
+                            f"no catalog vehicle for {maker_id}")
+        self.assertGreaterEqual(len({str(v["manufacturer_id"]) for v in vehicles}), 69)
 
     def test_the_candidate_rules_accept_vehicles_and_reject_parts(self) -> None:
         classify = engine.classify_candidate

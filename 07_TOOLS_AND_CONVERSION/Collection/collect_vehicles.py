@@ -1767,8 +1767,9 @@ def build_index(catalog: dict[str, Any], ledger: dict[str, Any]) -> dict[str, An
             "images": [{k: image.get(k) for k in ("file", "view", "licence", "licence_url", "author",
                                                   "source", "source_page", "sha256", "mime", "bytes")}
                        for image in record.get("images") or []],
-            "glb": ({k: record["glb"].get(k) for k in ("file", "licence", "sha256", "bytes", "nodes", "meshes",
-                                                        "triangles", "source", "source_url", "asset_id")}
+            "glb": ({k: record["glb"].get(k) for k in ("file", "licence", "licence_basis", "sha256", "bytes",
+                                                        "nodes", "meshes", "triangles", "source", "source_url",
+                                                        "source_page", "asset_id")}
                     if record.get("glb") else None),
             "metadata_path": record.get("metadata_path"),
             "directory": record.get("directory"),
