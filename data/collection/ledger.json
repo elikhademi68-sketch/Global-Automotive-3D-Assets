@@ -6,74 +6,74 @@
     "manufacturers": 74,
     "manufacturer_ids": 74,
     "brands": 74,
-    "models": 809,
-    "generations": 809,
-    "vehicles": 809,
+    "models": 810,
+    "generations": 810,
+    "vehicles": 810,
     "catalog_vehicles": 87,
-    "images": 272,
-    "glb_models": 132,
-    "vehicles_with_images": 116,
-    "vehicles_with_glb": 132,
-    "vehicles_with_both": 38,
-    "vehicles_with_neither": 599,
-    "complete_vehicles_verified": 132,
-    "rejected_incomplete_models": 9,
-    "image_bytes": 68515117,
-    "glb_bytes": 78936176
+    "images": 303,
+    "glb_models": 145,
+    "vehicles_with_images": 135,
+    "vehicles_with_glb": 145,
+    "vehicles_with_both": 51,
+    "vehicles_with_neither": 581,
+    "complete_vehicles_verified": 145,
+    "rejected_incomplete_models": 17,
+    "image_bytes": 74435797,
+    "glb_bytes": 100794128
   },
   "sources": {
     "wikimedia_commons": {
-      "searched": 166,
-      "candidates": 245,
-      "acquired": 234,
-      "rejected_licence": 9,
+      "searched": 176,
+      "candidates": 269,
+      "acquired": 252,
+      "rejected_licence": 14,
       "rejected_format": 0,
       "rejected_irrelevant": 0,
-      "rejected_duplicate": 2,
+      "rejected_duplicate": 3,
       "failed": 0,
-      "bytes": 67252426
+      "bytes": 73039023
     },
     "repository_complete_vehicles": {
-      "considered": 2227,
+      "considered": 2936,
       "copied": 95,
-      "skipped_existing": 317,
-      "skipped_too_large": 6,
+      "skipped_existing": 436,
+      "skipped_too_large": 8,
       "rejected_incomplete_model": 0,
       "bytes": 23660408
     },
     "mint_free_3d_models": {
-      "considered": 54,
-      "downloaded": 24,
+      "considered": 90,
+      "downloaded": 36,
       "failed": 0,
       "rejected_incomplete_model": 0,
-      "bytes": 47711908
+      "bytes": 69508812
     },
     "github_discovered_vehicles": {
-      "search_queries": 8,
-      "repositories": 9,
-      "considered": 30,
-      "downloaded": 13,
+      "search_queries": 30,
+      "repositories": 20,
+      "considered": 39,
+      "downloaded": 14,
       "converted_from_gltf": 0,
       "rejected_part": 273,
-      "rejected_irrelevant": 4,
-      "rejected_licence": 0,
-      "rejected_incomplete_model": 9,
+      "rejected_irrelevant": 8,
+      "rejected_licence": 2,
+      "rejected_incomplete_model": 17,
       "skipped_existing": 0,
       "skipped_duplicate": 8,
       "skipped_too_large": 0,
-      "skipped_cached": 0,
+      "skipped_cached": 7,
       "failed": 0,
-      "bytes": 7563860
+      "bytes": 7624908
     },
     "huggingface_datasets": {
-      "search_queries": 4,
-      "datasets": 4,
+      "search_queries": 12,
+      "datasets": 14,
       "considered": 0,
       "downloaded": 0,
       "converted_from_gltf": 0,
       "rejected_part": 0,
       "rejected_irrelevant": 0,
-      "rejected_licence": 4,
+      "rejected_licence": 14,
       "rejected_incomplete_model": 0,
       "skipped_existing": 0,
       "skipped_duplicate": 0,
@@ -84,7 +84,7 @@
       "bytes": 0
     },
     "sketchfab_discovered": {
-      "search_queries": 3,
+      "search_queries": 6,
       "models_recorded": 20,
       "compatible_licence_models": 15,
       "downloaded": 0,
@@ -139,6 +139,18 @@
       "sketchfab_glbs": 0,
       "converted_from_gltf": 0,
       "bytes": 56972620
+    },
+    {
+      "run_id": "50264452231",
+      "date": "2026-12-18",
+      "images": 18,
+      "repository_glbs": 0,
+      "release_glbs": 12,
+      "github_glbs": 1,
+      "huggingface_glbs": 0,
+      "sketchfab_glbs": 0,
+      "converted_from_gltf": 0,
+      "bytes": 27644549
     }
   ],
   "vehicles": {
@@ -3470,7 +3482,68 @@
         "origin": "catalog"
       },
       "directory": "assets/vehicles/Europe/Peugeot/206/T1",
-      "images": [],
+      "images": [
+        {
+          "file": "assets/vehicles/Europe/Peugeot/206/T1/images/unclassified-1408267.jpg",
+          "view": "unclassified",
+          "sha256": "ca0ac8c45a5f34496e5e16609ebb92c742608ea3a454cc16a96977703f60619e",
+          "bytes": 420785,
+          "width": 1280,
+          "height": 960,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "author": "Christopher Batt",
+          "credit": "Flickr",
+          "description": "Juuso Pykälistö (FIN) in his Peugeot 206 WRC during the 2003 Swedish Rally .",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3APeugeot_206_WRC.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Peugeot_206_WRC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "query": "Peugeot 206",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        },
+        {
+          "file": "assets/vehicles/Europe/Peugeot/206/T1/images/front-66222600.jpg",
+          "view": "front",
+          "sha256": "d36e6b85c89c18b4238513b04fbe039b57ad48e4e7653f8b508e8614fb434ab9",
+          "bytes": 206408,
+          "width": 1280,
+          "height": 632,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Vauxford",
+          "credit": "Own work",
+          "description": "2002 Peugeot 206 LX 1.4 Front Taken in Leamington Spa",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A2002_Peugeot_206_LX_1.4_Front.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/2002_Peugeot_206_LX_1.4_Front.jpg/1280px-2002_Peugeot_206_LX_1.4_Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Peugeot 206",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        },
+        {
+          "file": "assets/vehicles/Europe/Peugeot/206/T1/images/unclassified-108944335.jpg",
+          "view": "unclassified",
+          "sha256": "08d91abe8b92daf6bf9ef01f45b686b273bcfaa782ad99be43548ef7f7344106",
+          "bytes": 361354,
+          "width": 1280,
+          "height": 851,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "A.BourgeoisP",
+          "credit": "Own work",
+          "description": "Peugeot 206, 2000, engine 1.9 diesel 70 hp.",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A2000_-_Peugeot_206_-_03.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/2000_-_Peugeot_206_-_03.jpg/1280px-2000_-_Peugeot_206_-_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Peugeot 206",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Europe/Peugeot/206/T1/metadata.json"
     },
@@ -6325,7 +6398,68 @@
         "origin": "catalog"
       },
       "directory": "assets/vehicles/Middle-East/SAIPA/Pride/first-generation",
-      "images": [],
+      "images": [
+        {
+          "file": "assets/vehicles/Middle-East/SAIPA/Pride/first-generation/images/unclassified-19304015.jpg",
+          "view": "unclassified",
+          "sha256": "6226371f640f99781fbabe269ac8a71e32f65e068787c662445d8d61b3be6c89",
+          "bytes": 261755,
+          "width": 1280,
+          "height": 684,
+          "mime": "image/jpeg",
+          "licence": "CC BY 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by/3.0",
+          "author": "auoob -farabi ; Cropped and levels adjusted by Mr.choppers",
+          "credit": "panoramio",
+          "description": "A Saipa Pride GLXi sedan",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ASaipa_Pride_GLXi_sedan.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Saipa_Pride_GLXi_sedan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "query": "Saipa Pride",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        },
+        {
+          "file": "assets/vehicles/Middle-East/SAIPA/Pride/first-generation/images/unclassified-27742570.jpg",
+          "view": "unclassified",
+          "sha256": "4f271a84690d23405fb796ca4b8cb45d5e0aecaa131fd29ffe33c9d1929f6d80",
+          "bytes": 263192,
+          "width": 1280,
+          "height": 720,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "author": "Sonia Sevilla",
+          "credit": "Own work",
+          "description": "Saipa Kia Pride - Kashmar",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ASaipa_Kia_Pride_-_Kashmar_1.JPG",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Saipa_Kia_Pride_-_Kashmar_1.JPG/1280px-Saipa_Kia_Pride_-_Kashmar_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Saipa Pride",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        },
+        {
+          "file": "assets/vehicles/Middle-East/SAIPA/Pride/first-generation/images/unclassified-27742572.jpg",
+          "view": "unclassified",
+          "sha256": "c4900e8c45a70a14d521a0bcbbed4b1736b229a53b296bc124de1ff8c7a1065c",
+          "bytes": 214225,
+          "width": 1280,
+          "height": 906,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "author": "Sonia Sevilla",
+          "credit": "Own work",
+          "description": "Saipa Kia Pride - Kashmar",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ASaipa_Kia_Pride_-_Kashmar_2.JPG",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Saipa_Kia_Pride_-_Kashmar_2.JPG/1280px-Saipa_Kia_Pride_-_Kashmar_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Saipa Pride",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Middle-East/SAIPA/Pride/first-generation/metadata.json"
     },
@@ -6588,7 +6722,68 @@
         "origin": "catalog"
       },
       "directory": "assets/vehicles/Asia/Perodua/Axia/first-generation",
-      "images": [],
+      "images": [
+        {
+          "file": "assets/vehicles/Asia/Perodua/Axia/first-generation/images/front-113280611.jpg",
+          "view": "front",
+          "sha256": "646ac712e0b56dfffd59f710546527317447ed907a118cae2bc2ba448d3fd8df",
+          "bytes": 159949,
+          "width": 1280,
+          "height": 632,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Koenigseggvibes",
+          "credit": "Own work",
+          "description": "Perodua Axia SE (pre-facelift styling) - Photographed in Pudu, WP",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A2014_Perodua_Axia_SE_Front.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/2014_Perodua_Axia_SE_Front.jpg/1280px-2014_Perodua_Axia_SE_Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Perodua Axia",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        },
+        {
+          "file": "assets/vehicles/Asia/Perodua/Axia/first-generation/images/front-187730299.jpg",
+          "view": "front",
+          "sha256": "7c617a59db738f233ad85a9f39b21e0bb7580ca31a4db99f10384e717bdba974",
+          "bytes": 232063,
+          "width": 1280,
+          "height": 687,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "LuvsMG481",
+          "credit": "Own work",
+          "description": "2018 Perodua Axia base in Penang, Malaysia.",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A2018_Perodua_Axia_base_front.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/2018_Perodua_Axia_base_front.jpg/1280px-2018_Perodua_Axia_base_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Perodua Axia",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        },
+        {
+          "file": "assets/vehicles/Asia/Perodua/Axia/first-generation/images/front-187731318.jpg",
+          "view": "front",
+          "sha256": "81d189064983b8b99d89236227aa0104f90bd5bdf00c25376c19c2bddeee5895",
+          "bytes": 245327,
+          "width": 1280,
+          "height": 669,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "LuvsMG481",
+          "credit": "Own work",
+          "description": "2020 Perodua Axia IX in Penang, Malaysia.",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A2020_Perodua_Axia_IX_front.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/2020_Perodua_Axia_IX_front.jpg/1280px-2020_Perodua_Axia_IX_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Perodua Axia",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Asia/Perodua/Axia/first-generation/metadata.json"
     },
@@ -6689,7 +6884,68 @@
         "origin": "catalog"
       },
       "directory": "assets/vehicles/Europe/Lada/Niva-Legend/first-generation",
-      "images": [],
+      "images": [
+        {
+          "file": "assets/vehicles/Europe/Lada/Niva-Legend/first-generation/images/unclassified-52452955.jpg",
+          "view": "unclassified",
+          "sha256": "738ce5867cd3c3e4f73855516c012bdbb9ca4dcb24a95abf32db8ab2f54cfa8d",
+          "bytes": 529325,
+          "width": 1280,
+          "height": 853,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Diego Delso",
+          "credit": "Own work",
+          "description": "Lada Niva next to the Noravank Monastery, Armenia",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ALada_junto_al_monasterio_Noravank%2C_Armenia%2C_2016-10-01%2C_DD_27.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Lada_junto_al_monasterio_Noravank%2C_Armenia%2C_2016-10-01%2C_DD_27.jpg/1280px-Lada_junto_al_monasterio_Noravank%2C_Armenia%2C_2016-10-01%2C_DD_27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Lada Niva",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        },
+        {
+          "file": "assets/vehicles/Europe/Lada/Niva-Legend/first-generation/images/unclassified-80828775.jpg",
+          "view": "unclassified",
+          "sha256": "873966bab60ef122735c0493caf33f27ad54cb16b4badbc42876f5f9a9da06c8",
+          "bytes": 266220,
+          "width": 1280,
+          "height": 960,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Matti Blume",
+          "credit": "Own work",
+          "description": "Lada Niva in Azerbaijan",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ALada_Niva%2C_Sabir_%28P1090298%29.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Lada_Niva%2C_Sabir_%28P1090298%29.jpg/1280px-Lada_Niva%2C_Sabir_%28P1090298%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Lada Niva",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        },
+        {
+          "file": "assets/vehicles/Europe/Lada/Niva-Legend/first-generation/images/unclassified-95836734.jpg",
+          "view": "unclassified",
+          "sha256": "be2495d6998a4fbd05f90c82c83c336167f060e32658a6a74cb35e7a0c6a3963",
+          "bytes": 441415,
+          "width": 1280,
+          "height": 955,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Milhouse35",
+          "credit": "Own work",
+          "description": "Внедорожник Лада Нива (экземпляр 2020 года)",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ALada_Niva_2020.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Lada_Niva_2020.jpg/1280px-Lada_Niva_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Lada Niva",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Europe/Lada/Niva-Legend/first-generation/metadata.json"
     },
@@ -10698,8 +10954,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Boxy-Hatchback/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Boxy-Hatchback/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "91125646d63d240be9f23d415762add56e9899914d709e6b9985bdba24d7d5eb",
+          "bytes": 11902,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/1980s-boxy-hatchback",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1980s-boxy-hatchback.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Boxy-Hatchback/unspecified/3d/mint-originals-1980s-Boxy-Hatchback.glb",
+        "sha256": "652124da100370f1b070d3c1836d2dce47b624a9fb1ca61502035bcd4b473308",
+        "bytes": 1759720,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19624,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-1980S-BOXY-HATCHBACK",
+        "source_url": "https://mint.gg/free-3d-models/1980s-boxy-hatchback",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1980s-boxy-hatchback.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/1980s_Boxy_Hatchback_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50264452231"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Boxy-Hatchback/unspecified/metadata.json"
     },
     "mint-originals-1980s-Boxy-Sedan": {
@@ -10718,8 +11006,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Boxy-Sedan/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Boxy-Sedan/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "553505451e2fee22ef2c1bdc7d712c6971099f5f47556a2a083f27a700a19119",
+          "bytes": 7910,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/1980s-boxy-sedan",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1980s-boxy-sedan.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Boxy-Sedan/unspecified/3d/mint-originals-1980s-Boxy-Sedan.glb",
+        "sha256": "b5964d0333eceb1c3388382fce8bc650c0cc7add3df2a7767340946fe75a04cb",
+        "bytes": 1885544,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19424,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-1980S-BOXY-SEDAN",
+        "source_url": "https://mint.gg/free-3d-models/1980s-boxy-sedan",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1980s-boxy-sedan.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/1980s_Boxy_Sedan_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50264452231"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Boxy-Sedan/unspecified/metadata.json"
     },
     "mint-originals-1980s-Boxy-Station-Wagon": {
@@ -10738,8 +11058,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Boxy-Station-Wagon/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Boxy-Station-Wagon/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "08b495ba914fef685e0d783c517a3e7ce2a29ceea4dfb556e20895a3bda53360",
+          "bytes": 9292,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/1980s-boxy-station-wagon",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1980s-boxy-station-wagon.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Boxy-Station-Wagon/unspecified/3d/mint-originals-1980s-Boxy-Station-Wagon.glb",
+        "sha256": "340b886c75b0412c9c07e2d701a717e6729d7cd2c42b86cbc79cccc651caa97f",
+        "bytes": 1804288,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19558,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-1980S-BOXY-STATION-WAGON",
+        "source_url": "https://mint.gg/free-3d-models/1980s-boxy-station-wagon",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1980s-boxy-station-wagon.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/1980s_Boxy_Station_Wagon_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50264452231"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Boxy-Station-Wagon/unspecified/metadata.json"
     },
     "mint-originals-1980s-Hot-Hatch": {
@@ -10758,8 +11110,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Hot-Hatch/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Hot-Hatch/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "0adab5632c49dc5a839ae383b0ce84495d658718e697eaefeccf4553b22f9448",
+          "bytes": 9764,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/1980s-hot-hatch",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1980s-hot-hatch.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Hot-Hatch/unspecified/3d/mint-originals-1980s-Hot-Hatch.glb",
+        "sha256": "98617f18b6072453e73913735d513d9f1484f219371b839441c6582e4abf9415",
+        "bytes": 1905688,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19094,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-1980S-HOT-HATCH",
+        "source_url": "https://mint.gg/free-3d-models/1980s-hot-hatch",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1980s-hot-hatch.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/1980s_Hot_Hatch_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50264452231"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Hot-Hatch/unspecified/metadata.json"
     },
     "mint-originals-1980s-Square-Body-Pickup": {
@@ -10778,8 +11162,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Square-Body-Pickup/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Square-Body-Pickup/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "f85f51c13d326f9c9718c9990b63d20308a50dd4bfd702b2ede1ae9f22042198",
+          "bytes": 10944,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/1980s-square-body-pickup",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1980s-square-body-pickup.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Square-Body-Pickup/unspecified/3d/mint-originals-1980s-Square-Body-Pickup.glb",
+        "sha256": "bc55083870991a86f2d81251ee831f25cf54d3439956a03d24bfacfb147cd0e2",
+        "bytes": 2048836,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19762,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-1980S-SQUARE-BODY-PICKUP",
+        "source_url": "https://mint.gg/free-3d-models/1980s-square-body-pickup",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1980s-square-body-pickup.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/1980s_Square_Body_Pickup_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50264452231"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Square-Body-Pickup/unspecified/metadata.json"
     },
     "mint-originals-1980s-Wedge-Sports-Car": {
@@ -10798,8 +11214,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Wedge-Sports-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Wedge-Sports-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "16aafd407bd2291491e4e29ce639e739f84835433ce4ffd6bc28ce97d8e51cb2",
+          "bytes": 7048,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/1980s-wedge-sports-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1980s-wedge-sports-car.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Wedge-Sports-Car/unspecified/3d/mint-originals-1980s-Wedge-Sports-Car.glb",
+        "sha256": "a12c984d955249836216c57f84e3d44b603810c452439e5929aac48a5d52b800",
+        "bytes": 1791092,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19976,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-1980S-WEDGE-SPORTS-CAR",
+        "source_url": "https://mint.gg/free-3d-models/1980s-wedge-sports-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1980s-wedge-sports-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/1980s_Wedge_Sports_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50264452231"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Wedge-Sports-Car/unspecified/metadata.json"
     },
     "mint-originals-1990s-Boxy-SUV": {
@@ -10818,8 +11266,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Boxy-SUV/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Boxy-SUV/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "e3640c78cc797455244b82dd3037e511d83f6c4bb8c69aa69f03308fbc756545",
+          "bytes": 9482,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/1990s-boxy-suv",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1990s-boxy-suv.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Boxy-SUV/unspecified/3d/mint-originals-1990s-Boxy-SUV.glb",
+        "sha256": "2218ac0f9f4cf47899cc1fac0c8347d83019e953def3a5e8c3c8000dbcf202b8",
+        "bytes": 1710408,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19882,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-1990S-BOXY-SUV",
+        "source_url": "https://mint.gg/free-3d-models/1990s-boxy-suv",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1990s-boxy-suv.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/1990s_Boxy_SUV_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50264452231"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Boxy-SUV/unspecified/metadata.json"
     },
     "mint-originals-1990s-Compact-Hatchback": {
@@ -10838,8 +11318,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Compact-Hatchback/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Compact-Hatchback/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "a2c138ecd7b8de62840d7cae50d581684e1a377e44800419760ac724a27267f4",
+          "bytes": 11630,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/1990s-compact-hatchback",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1990s-compact-hatchback.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Compact-Hatchback/unspecified/3d/mint-originals-1990s-Compact-Hatchback.glb",
+        "sha256": "8b51aa67ae736701d294b80e26d67037588bbfdab22f2045f22e1843c445b731",
+        "bytes": 1803740,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19734,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-1990S-COMPACT-HATCHBACK",
+        "source_url": "https://mint.gg/free-3d-models/1990s-compact-hatchback",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1990s-compact-hatchback.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/1990s_Compact_Hatchback_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50264452231"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Compact-Hatchback/unspecified/metadata.json"
     },
     "mint-originals-1990s-Family-Sedan": {
@@ -10858,8 +11370,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Family-Sedan/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Family-Sedan/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "3703a0fb7c344e874b2c9a9e2cdfd89729dcf6657ecb1e0f92535cf13856a50d",
+          "bytes": 9632,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/1990s-family-sedan",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1990s-family-sedan.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Family-Sedan/unspecified/3d/mint-originals-1990s-Family-Sedan.glb",
+        "sha256": "b38959c8955f5516e85ba17e65804fd142ec3411a4f53934a5436e1536fa6328",
+        "bytes": 1791052,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19938,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-1990S-FAMILY-SEDAN",
+        "source_url": "https://mint.gg/free-3d-models/1990s-family-sedan",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1990s-family-sedan.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/1990s_Family_Sedan_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50264452231"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Family-Sedan/unspecified/metadata.json"
     },
     "mint-originals-1990s-Luxury-Sedan": {
@@ -10878,8 +11422,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Luxury-Sedan/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Luxury-Sedan/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "d35a35e6a12dc80dc935d77ac8427e29f333a643183779260dc99d3d16e332b9",
+          "bytes": 10526,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/1990s-luxury-sedan",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1990s-luxury-sedan.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Luxury-Sedan/unspecified/3d/mint-originals-1990s-Luxury-Sedan.glb",
+        "sha256": "0880e5648b4ce7ca987e938255e621a8e7e7e15ed245cc2b9160c87740166061",
+        "bytes": 1912248,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19772,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-1990S-LUXURY-SEDAN",
+        "source_url": "https://mint.gg/free-3d-models/1990s-luxury-sedan",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1990s-luxury-sedan.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/1990s_Luxury_Sedan_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50264452231"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Luxury-Sedan/unspecified/metadata.json"
     },
     "mint-originals-1990s-Minivan": {
@@ -10898,8 +11474,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Minivan/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Minivan/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "2862882fb606df8b83c40e8449bfb9502b7c632b898821e229a7bd79b18a4617",
+          "bytes": 9620,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/1990s-minivan",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1990s-minivan.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Minivan/unspecified/3d/mint-originals-1990s-Minivan.glb",
+        "sha256": "181f30293cc97ac1d173b45e339572d502187e37de22fd1c610ee49d424b37d2",
+        "bytes": 1507316,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19096,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-1990S-MINIVAN",
+        "source_url": "https://mint.gg/free-3d-models/1990s-minivan",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1990s-minivan.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/1990s_Minivan_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50264452231"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Minivan/unspecified/metadata.json"
     },
     "mint-originals-1990s-Pop-Up-Headlight-Car": {
@@ -10918,8 +11526,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Pop-Up-Headlight-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Pop-Up-Headlight-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "68afde23a8b8eb334eb518d59691f6c94ad82977510b1281b539b02bd6d1d7bb",
+          "bytes": 12170,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/1990s-pop-up-headlight-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1990s-pop-up-headlight-car.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Pop-Up-Headlight-Car/unspecified/3d/mint-originals-1990s-Pop-Up-Headlight-Car.glb",
+        "sha256": "cace5faf1dbd818db7930618efa490fa6e83a02f87dd5f886d7dcd54fc0df4ad",
+        "bytes": 1876972,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19998,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-1990S-POP-UP-HEADLIGHT-CAR",
+        "source_url": "https://mint.gg/free-3d-models/1990s-pop-up-headlight-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1990s-pop-up-headlight-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/1990s_Pop_Up_Headlight_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50264452231"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Pop-Up-Headlight-Car/unspecified/metadata.json"
     },
     "mint-originals-1990s-Supercar": {
@@ -22923,7 +23563,68 @@
         "origin": "catalog"
       },
       "directory": "assets/vehicles/Europe/Abarth/595/first-generation",
-      "images": [],
+      "images": [
+        {
+          "file": "assets/vehicles/Europe/Abarth/595/first-generation/images/unclassified-43562512.jpg",
+          "view": "unclassified",
+          "sha256": "08af9109d80a2d748f95a0f34df48541f7fa2141c8e0a0aacf14b750180fe2ae",
+          "bytes": 609435,
+          "width": 1280,
+          "height": 1707,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "J.Q. Jones",
+          "credit": "Own work",
+          "description": "Abarth 595 auf der IAA 2015",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AAbarth_595.JPG",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Abarth_595.JPG/1280px-Abarth_595.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Abarth 595",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        },
+        {
+          "file": "assets/vehicles/Europe/Abarth/595/first-generation/images/unclassified-55680100.jpg",
+          "view": "unclassified",
+          "sha256": "e36545d2382d5e02fe531d22daba41bcf8814eeb54035c816a2232cb561c20bb",
+          "bytes": 340209,
+          "width": 1280,
+          "height": 960,
+          "mime": "image/jpeg",
+          "licence": "Public domain",
+          "licence_url": null,
+          "author": "Jacapa090",
+          "credit": "Own work ( Original text )",
+          "description": "Kit abarth Elaborazione 595 - Vano motore",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AAbarth_595_Elaborazione_-_Vano_motore.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Abarth_595_Elaborazione_-_Vano_motore.jpg/1280px-Abarth_595_Elaborazione_-_Vano_motore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Abarth 595",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        },
+        {
+          "file": "assets/vehicles/Europe/Abarth/595/first-generation/images/unclassified-79034896.jpg",
+          "view": "unclassified",
+          "sha256": "9086e2843e6462d99c7dda749c8d2f7e16fb6376fcc078af028f72c3169aa3c7",
+          "bytes": 323393,
+          "width": 1280,
+          "height": 960,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Handelsgeselschaft",
+          "credit": "Own work",
+          "description": "An Abarth 595 Turismo.",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AAbarth_595_Turismo_1.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Abarth_595_Turismo_1.jpg/1280px-Abarth_595_Turismo_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Abarth 595",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Europe/Abarth/595/first-generation/metadata.json"
     },
@@ -23024,7 +23725,68 @@
         "origin": "catalog"
       },
       "directory": "assets/vehicles/Europe/Opel/Astra/L",
-      "images": [],
+      "images": [
+        {
+          "file": "assets/vehicles/Europe/Opel/Astra/L/images/unclassified-117713142.jpg",
+          "view": "unclassified",
+          "sha256": "ca2ad5eb2c618ac00a7cc8d892a7dd1ffbe87a387f94fa056c14ddf6b89aa80c",
+          "bytes": 316403,
+          "width": 1280,
+          "height": 854,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Alexander Migl",
+          "credit": "Own work",
+          "description": "Opel_Astra_L in Leinfelden-Echterdingen",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AOpel_Astra_L_1X7A0336.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Opel_Astra_L_1X7A0336.jpg/1280px-Opel_Astra_L_1X7A0336.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Opel Astra L",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        },
+        {
+          "file": "assets/vehicles/Europe/Opel/Astra/L/images/unclassified-122863713.jpg",
+          "view": "unclassified",
+          "sha256": "c8e8c0caf71a6fbba42c42f2a62b0565a80c8cb4a8075026fe463d01f94d34c2",
+          "bytes": 278677,
+          "width": 1280,
+          "height": 632,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Alexander Migl",
+          "credit": "Own work",
+          "description": "Opel_Astra_L_Sports_Tourer at Leonberger Autoschau 2022",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AOpel_Astra_L_Sports_Tourer_Leonberg_2022_1X7A0417.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Opel_Astra_L_Sports_Tourer_Leonberg_2022_1X7A0417.jpg/1280px-Opel_Astra_L_Sports_Tourer_Leonberg_2022_1X7A0417.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Opel Astra L",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        },
+        {
+          "file": "assets/vehicles/Europe/Opel/Astra/L/images/unclassified-122863722.jpg",
+          "view": "unclassified",
+          "sha256": "0637e375156a59ed2b281c8389c37f3899829ac6ae3f71f1effc2813cba43e8e",
+          "bytes": 316462,
+          "width": 1280,
+          "height": 778,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Alexander Migl",
+          "credit": "Own work",
+          "description": "Opel_Astra_L_Sports_Tourer at Leonberger Autoschau 2022",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AOpel_Astra_L_Sports_Tourer_Leonberg_2022_1X7A0421.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Opel_Astra_L_Sports_Tourer_Leonberg_2022_1X7A0421.jpg/1280px-Opel_Astra_L_Sports_Tourer_Leonberg_2022_1X7A0421.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Opel Astra L",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Europe/Opel/Astra/L/metadata.json"
     },
@@ -23720,6 +24482,60 @@
         "run_id": "50258954039"
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Caminhao-Canavieiro/unspecified/metadata.json"
+    },
+    "kayquer-gh-kit-cidade-lowpoly-caminhao-bombeiros": {
+      "vehicle_id": "kayquer-gh-kit-cidade-lowpoly-caminhao-bombeiros",
+      "identity": {
+        "manufacturer_id": "kayquer",
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Caminhao Bombeiros",
+        "generation": "unspecified",
+        "model_years": null,
+        "body_style": null,
+        "category": "pickup",
+        "fuel": "unknown",
+        "country": "Unknown",
+        "region": "World",
+        "origin": "discovered"
+      },
+      "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Caminhao-Bombeiros/unspecified",
+      "images": [
+        {
+          "file": "assets/vehicles/World/Kayquer-low-poly-3D-models/Caminhao-Bombeiros/unspecified/images/unclassified-caminhao-bombeiros.jpg",
+          "view": "unclassified",
+          "sha256": "84b2fb5259889b530d3a7c46a4bd0bc32dd48c45e87e464315d48c5ab62a93f9",
+          "bytes": 14163,
+          "mime": "image/jpeg",
+          "licence": "CC0-1.0",
+          "licence_basis": "repository licence file as reported by the GitHub API (cc0-1.0)",
+          "author": null,
+          "description": "the source model's own preview image",
+          "source": "github_discovered_vehicles",
+          "source_page": "https://github.com/kayquer/kit-cidade-lowpoly/blob/main/previews/veiculos/caminhao_bombeiros.jpg",
+          "source_url": "https://raw.githubusercontent.com/kayquer/kit-cidade-lowpoly/main/previews/veiculos/caminhao_bombeiros.jpg",
+          "asset_id": "github:kayquer/kit-cidade-lowpoly:previews/veiculos/caminhao_bombeiros.jpg",
+          "acquired_on": "2026-12-18",
+          "run_id": "50264452231"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Kayquer-low-poly-3D-models/Caminhao-Bombeiros/unspecified/3d/kayquer-gh-kit-cidade-lowpoly-caminhao-bombeiros.glb",
+        "sha256": "570dbafde420f9408e8af9622cda7c742b36dba4a8a5fb91642be89f3ff1645e",
+        "bytes": 61048,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 1028,
+        "licence": "CC0-1.0",
+        "licence_basis": "repository licence file as reported by the GitHub API (cc0-1.0)",
+        "attribution_required": false,
+        "source": "github_discovered_vehicles",
+        "asset_id": "github:kayquer/kit-cidade-lowpoly:models/veiculos/caminhao_bombeiros.glb",
+        "source_url": "https://raw.githubusercontent.com/kayquer/kit-cidade-lowpoly/main/models/veiculos/caminhao_bombeiros.glb",
+        "source_page": "https://github.com/kayquer/kit-cidade-lowpoly/blob/main/models/veiculos/caminhao_bombeiros.glb",
+        "acquired_on": "2026-12-18",
+        "run_id": "50264452231"
+      },
+      "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Caminhao-Bombeiros/unspecified/metadata.json"
     }
   },
   "rejections": [
@@ -23767,6 +24583,54 @@
       "asset_id": "github:kayquer/brazil-farm-low-poly-legacy:modelos/carro_de_boi.glb",
       "source": "github_discovered_vehicles",
       "reason": "not a complete vehicle: 3 mesh(es), 996 triangles (under 1000)"
+    },
+    {
+      "asset_id": "github:kayquer/rally-cars-low-poly-3d-models:models/street_hatchback_rastilho.glb",
+      "source": "github_discovered_vehicles",
+      "classification": "individual_component",
+      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel"
+    },
+    {
+      "asset_id": "github:kayquer/rally-cars-low-poly-3d-models:models/street_hatchback_jujuba.glb",
+      "source": "github_discovered_vehicles",
+      "classification": "individual_component",
+      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel"
+    },
+    {
+      "asset_id": "github:kayquer/rally-cars-low-poly-3d-models:models/street_hatchback_brigadeiro.glb",
+      "source": "github_discovered_vehicles",
+      "classification": "individual_component",
+      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel"
+    },
+    {
+      "asset_id": "github:kayquer/rally-cars-low-poly-3d-models:models/street_hatchback_polvora.glb",
+      "source": "github_discovered_vehicles",
+      "classification": "individual_component",
+      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel"
+    },
+    {
+      "asset_id": "github:kayquer/rally-cars-low-poly-3d-models:models/street_hatchback_pirulito.glb",
+      "source": "github_discovered_vehicles",
+      "classification": "individual_component",
+      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel"
+    },
+    {
+      "asset_id": "github:kayquer/rally-cars-low-poly-3d-models:models/rally_hatchback_xodo.glb",
+      "source": "github_discovered_vehicles",
+      "classification": "individual_component",
+      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel"
+    },
+    {
+      "asset_id": "github:kayquer/rally-cars-low-poly-3d-models:models/street_coupe_dengo.glb",
+      "source": "github_discovered_vehicles",
+      "classification": "individual_component",
+      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel"
+    },
+    {
+      "asset_id": "github:kayquer/rally-cars-low-poly-3d-models:models/rally_hatchback_miudo.glb",
+      "source": "github_discovered_vehicles",
+      "classification": "individual_component",
+      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel"
     }
   ]
 }
