@@ -16,7 +16,7 @@ executed, and what a conversion loses.
 
 ## What was executed in this phase
 
-- Conversions executed: **0**. Stored assets by original format: GLB: 1435 (of 1435).
+- Conversions executed: **0**. Stored assets by original format: GLB: 1446 (of 1446).
 - Every NVIDIA asset acquired is already GLB, served by the CodePawl mirror. No USD file was
   downloaded, so no conversion was needed for any stored asset and none is claimed here.
 - The USD-only sources were ruled out before conversion became relevant: AllSides and the gated

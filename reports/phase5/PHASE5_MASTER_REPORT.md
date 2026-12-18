@@ -9,20 +9,20 @@ written as `unavailable` rather than estimated.
 
 | Measure | Value |
 | --- | --- |
-| Stored 3D assets | 1435 |
+| Stored 3D assets | 1446 |
 | Complete vehicles | 709 |
-| Individual components | 726 |
-| Downloaded into the tree | 823 |
+| Individual components | 737 |
+| Downloaded into the tree | 834 |
 | Stored as GitHub Release assets | 612 |
-| Total size of stored files | 692,448,032 bytes |
-| Total triangles | 81,834,655 |
-| Commercial use permitted | 1435 |
-| Licence mix | CC-BY-4.0: 343, CC0-1.0: 1092 |
-| Accuracy classes | B: 329, C: 15, D: 1091 |
-| Categories populated | 17 |
+| Total size of stored files | 725,376,916 bytes |
+| Total triangles | 82,127,062 |
+| Commercial use permitted | 1446 |
+| Licence mix | CC-BY-4.0: 343, CC0-1.0: 1103 |
+| Accuracy classes | B: 329, C: 26, D: 1091 |
+| Categories populated | 18 |
 | Vehicle records | 13 |
 | Iranian-market vehicle records | 24 |
-| Compatibility states A / B / C | 0 / 0 / 726 |
+| Compatibility states A / B / C | 0 / 0 / 737 |
 
 ## The pipeline stage by stage
 
@@ -31,18 +31,18 @@ validated asset, and no stage is counted twice.
 
 | Stage | Count | Source of the number |
 | --- | --- | --- |
-| Assets in the library now | 1435 | `ASSET_INDEX.json` |
+| Assets in the library now | 1446 | `ASSET_INDEX.json` |
 | Assets before the Phase 5 acquisitions | 1365 | now minus the Phase 5 assets below |
-| Assets acquired by the Phase 5 plan | 70 | `validated_asset_ids` in `acquisition_report.json`, plus assets whose metadata names a source with `phase_added: phase5` |
+| Assets acquired by the Phase 5 plan | 81 | `validated_asset_ids` in `acquisition_report.json`, plus assets whose metadata names a source with `phase_added: phase5` |
 | NVIDIA automotive file names discovered | 375 | the SimReady `glb/` tree listing, automotive prefixes |
 | Of those, under a prefix the plan maps | 298 | `acquisition_plan.json` `prefix_map` |
 | Individually named files the plan maps | 31 | `acquisition_plan.json` `id_map` |
-| Downloaded in the latest run | 0 | run `2026-12-18T10:12:32Z` |
-| Converted in the latest run | 0 | run `2026-12-18T10:12:32Z` |
-| Validated GLB in the latest run | 0 | run `2026-12-18T10:12:32Z` |
-| Rejected in the latest run | 0 | run `2026-12-18T10:12:32Z` |
-| Duplicates skipped by SHA-256 | 0 | run `2026-12-18T10:12:32Z` |
-| Download failures | 0 | run `2026-12-18T10:12:32Z` |
+| Downloaded in the latest run | 11 | run `2026-12-18T10:31:19Z` |
+| Converted in the latest run | 11 | run `2026-12-18T10:31:19Z` |
+| Validated GLB in the latest run | 11 | run `2026-12-18T10:31:19Z` |
+| Rejected in the latest run | 0 | run `2026-12-18T10:31:19Z` |
+| Duplicates skipped by SHA-256 | 0 | run `2026-12-18T10:31:19Z` |
+| Download failures | 0 | run `2026-12-18T10:31:19Z` |
 
 The `assets_already_present` and `assets_skipped_unmapped_part` totals are summed over every
 source, and several sources read the same dataset, so those two numbers would count a file more
@@ -61,16 +61,17 @@ than once. They are therefore kept per source in
 | Transmission_Components | 49 | 0 |
 | Suspension_Components | 44 | 0 |
 | Braking_Components | 38 | 0 |
+| Electrical_Components | 29 | 8 |
 | Interior_Components | 28 | 0 |
-| Electrical_Components | 27 | 6 |
 | Cooling_System | 24 | 3 |
 | Exhaust_System | 24 | 0 |
 | Chassis_Components | 21 | 1 |
 | Fasteners_And_Small_Parts | 19 | 19 |
 | Steering_Components | 18 | 3 |
-| Fuel_System | 15 | 2 |
-| HVAC_System | 8 | 2 |
+| Fuel_System | 16 | 3 |
+| HVAC_System | 10 | 4 |
 | Sensors_And_Electronics | 6 | 0 |
+| Workshop_Equipment | 6 | 6 |
 
 ## NVIDIA: the finding that mattered
 

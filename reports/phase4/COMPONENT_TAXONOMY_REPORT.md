@@ -11,20 +11,20 @@ are counted under `unclassified`.
 | Chassis_Components | 21 | 4 | 4 | 0 |
 | Complete_Vehicles | 0 | 0 | 0 | 0 |
 | Cooling_System | 24 | 4 | 3 | 1 |
-| Electrical_Components | 27 | 11 | 5 | 6 |
+| Electrical_Components | 29 | 11 | 5 | 6 |
 | Engine_Components | 139 | 20 | 18 | 2 |
 | Exhaust_System | 24 | 6 | 5 | 1 |
 | Exterior_Components | 96 | 7 | 6 | 1 |
 | Fasteners_And_Small_Parts | 19 | 8 | 5 | 3 |
-| Fuel_System | 15 | 6 | 5 | 1 |
-| HVAC_System | 8 | 8 | 2 | 6 |
+| Fuel_System | 16 | 6 | 5 | 1 |
+| HVAC_System | 10 | 8 | 2 | 6 |
 | Interior_Components | 28 | 4 | 3 | 1 |
 | Sensors_And_Electronics | 6 | 3 | 1 | 2 |
 | Steering_Components | 18 | 4 | 3 | 1 |
 | Suspension_Components | 44 | 8 | 7 | 1 |
 | Transmission_Components | 49 | 8 | 5 | 3 |
 | Wheels_And_Tires | 170 | 3 | 3 | 0 |
-| Workshop_Equipment | 0 | 6 | 0 | 6 |
+| Workshop_Equipment | 6 | 6 | 3 | 3 |
 
 ## Braking (`Braking_Components`)
 
@@ -76,7 +76,7 @@ are counted under `unclassified`.
 | EV inverters | ev_inverters | 0 |
 | Traction motors | traction_motors | 0 |
 | Sensors | sensors | 0 |
-| Other electrical parts | electrical_misc | 12 |
+| Other electrical parts | electrical_misc | 14 |
 
 ## Engine (`Engine_Components`)
 
@@ -148,7 +148,7 @@ are counted under `unclassified`.
 | Fuel injectors and rails | fuel_injectors | 3 |
 | Fuel filters | fuel_filters | 0 |
 | Intake manifolds | intake_manifolds | 4 |
-| Other fuel parts | fuel_misc | 3 |
+| Other fuel parts | fuel_misc | 4 |
 
 ## HVAC (`HVAC_System`)
 
@@ -159,7 +159,7 @@ are counted under `unclassified`.
 | Evaporators | evaporators | 0 |
 | Blower motors | blower_motors | 0 |
 | HVAC control units | hvac_control_units | 0 |
-| Air ducts and vents | air_ducts | 6 |
+| Air ducts and vents | air_ducts | 8 |
 | Expansion valves | expansion_valves | 0 |
 | Unclassified | unclassified | 2 |
 
@@ -227,12 +227,12 @@ are counted under `unclassified`.
 
 | Subcategory | Id | Assets |
 | --- | --- | --- |
-| Multimeters and meters | multimeters | 0 |
+| Multimeters and meters | multimeters | 1 |
 | Oscilloscopes | oscilloscopes | 0 |
 | Battery testers and chargers | battery_testers | 0 |
 | OBD-II scan tools and adapters | scan_tools | 0 |
-| Air compressors | air_compressors | 0 |
-| Other workshop equipment | workshop_equipment_misc | 0 |
+| Air compressors | air_compressors | 1 |
+| Other workshop equipment | workshop_equipment_misc | 4 |
 
 Empty subcategories are listed with count 0 as structured slots. No placeholder asset is created
 to fill a subcategory; see MISSING_ASSETS_REPORT.md for the checked sources.

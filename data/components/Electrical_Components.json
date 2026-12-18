@@ -3,7 +3,7 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
   "category": "Electrical_Components",
   "title": "Electrical and electronics",
-  "asset_count": 27,
+  "asset_count": 29,
   "subcategories": [
     {
       "id": "ecus",
@@ -87,7 +87,7 @@
     {
       "id": "electrical_misc",
       "title": "Other electrical parts",
-      "asset_count": 12,
+      "asset_count": 14,
       "asset_ids": [
         "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N1",
         "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N2",
@@ -95,6 +95,8 @@
         "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N4",
         "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N5",
         "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-STOCK",
+        "G3D-POLYHAVEN-MODULAR-ELECTRIC-CABLES",
+        "G3D-POLYHAVEN-POWER-BOX-01",
         "G3D-SIMREADY-CONSUMABLE-FUSE-MEGA-ORANGE-A01",
         "G3D-SIMREADY-CONSUMABLE-FUSE-MICRO-GREEN-A01",
         "G3D-SIMREADY-CONSUMABLE-FUSE-MIDI-WHITE-A01",
@@ -669,6 +671,160 @@
         "units": "metres, Y-up (glTF 2.0 convention)",
         "scale_confidence": "normalised",
         "geometry_quality": "19806 triangles, 16568 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-POLYHAVEN-MODULAR-ELECTRIC-CABLES",
+      "name": "Modular Electric Cables",
+      "category": "Electrical_Components",
+      "subcategory": "electrical_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Modular_Electric_Cables_PolyHaven/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Modular_Electric_Cables_PolyHaven/modular_electric_cables_1k.glb",
+      "asset_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_electric_cables/modular_electric_cables_1k.gltf",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "polyhaven-workshop-equipment",
+      "creator": "Kuutti Siitonen (Poly Haven)",
+      "original_filename": "modular_electric_cables_1k.glb",
+      "sha256": "dc373b91755db044ccbb06b27884adbbb6ce7c2284c3fe8faf705bf9ddf64f2c",
+      "file_size_bytes": 5984356,
+      "polygon_count": 42078,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Modular_Electric_Cables_PolyHaven/preview.png",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": {
+          "x": 2.0766,
+          "y": 0.2145,
+          "z": 0.7573
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.10725206136703491,
+            -0.3715727627277374,
+            -0.22081449627876282
+          ],
+          "max": [
+            0.1072520986199379,
+            0.6140738725662231,
+            0.09999999403953552
+          ]
+        },
+        "quantized_bounds": false
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "C",
+        "geometry_source": "Kuutti Siitonen (Poly Haven); glTF generator Khronos glTF Blender I/O v4.4.56",
+        "dimensional_evidence": "metres, +Y up (glTF 2.0); the .gltf bundle is authored at real-world scale and documented_dimensions_m is the source-stated dimensions divided by 1000",
+        "known_dimensions": {
+          "x": 2.0766,
+          "y": 0.2145,
+          "z": 0.7573
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.10725206136703491,
+            -0.3715727627277374,
+            -0.22081449627876282
+          ],
+          "max": [
+            0.1072520986199379,
+            0.6140738725662231,
+            0.09999999403953552
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "42078 triangles, 40964 vertices, 49 meshes, 49 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-POLYHAVEN-POWER-BOX-01",
+      "name": "Power Box 01",
+      "category": "Electrical_Components",
+      "subcategory": "electrical_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Power_Box_01_PolyHaven/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Power_Box_01_PolyHaven/power_box_01_1k.glb",
+      "asset_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/power_box_01/power_box_01_1k.gltf",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "polyhaven-workshop-equipment",
+      "creator": "Rico Cilliers, Yann Kervran (Poly Haven)",
+      "original_filename": "power_box_01_1k.glb",
+      "sha256": "cfc3a8d9e37a45e05c891b72a6f74f7beb0d183d4f6abf87baed9dea76e403e8",
+      "file_size_bytes": 2723964,
+      "polygon_count": 21272,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Electrical_Components/Power_Box_01_PolyHaven/preview.png",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": {
+          "x": 0.3775,
+          "y": 0.4185,
+          "z": 0.5031
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.17049908638000488,
+            -0.251571387052536,
+            -0.04748108983039856
+          ],
+          "max": [
+            0.32854655385017395,
+            0.251571387052536,
+            0.04702533781528473
+          ]
+        },
+        "quantized_bounds": false
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "C",
+        "geometry_source": "Rico Cilliers, Yann Kervran (Poly Haven); glTF generator Khronos glTF Blender I/O v3.6.27",
+        "dimensional_evidence": "metres, +Y up (glTF 2.0); the .gltf bundle is authored at real-world scale and documented_dimensions_m is the source-stated dimensions divided by 1000",
+        "known_dimensions": {
+          "x": 0.3775,
+          "y": 0.4185,
+          "z": 0.5031
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.17049908638000488,
+            -0.251571387052536,
+            -0.04748108983039856
+          ],
+          "max": [
+            0.32854655385017395,
+            0.251571387052536,
+            0.04702533781528473
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "21272 triangles, 20452 vertices, 2 meshes, 2 nodes",
         "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
         "validation_status": "valid"
       }

@@ -6,7 +6,7 @@ Computed from `data/manufacturers/*.json` (Iran-market entries) and the vehicle 
 - Iran-market manufacturers in the curated list: **22**
 - Iranian vehicle records: **5**
 - Vehicle records with brand-verified assets: **0**
-- Generic component assets available as placeholders: 726
+- Generic component assets available as placeholders: 737
 
 ## Iran-market manufacturers
 

@@ -18,17 +18,17 @@ inflate.
 
 | Metric | Value |
 | --- | ---: |
-| Stored 3D assets | **1435** |
+| Stored 3D assets | **1446** |
 | Complete vehicles | 709 |
-| Individual components | 726 |
+| Individual components | 737 |
 | CAD assemblies / exploded views | 0 |
-| In git tree / GitHub Release assets / external links | 823 / 612 / 0 |
-| Total size of stored files | 692,448,032 bytes (about 692.4 MB) |
-| Total triangles | 81,834,655 |
-| Assets with commercial use permitted | 1435 |
-| Licence mix | CC-BY-4.0: 343, CC0-1.0: 1092 |
-| Accuracy classes | B: 329, C: 15, D: 1091 |
-| Categories populated | 17 |
+| In git tree / GitHub Release assets / external links | 834 / 612 / 0 |
+| Total size of stored files | 725,376,916 bytes (about 725.4 MB) |
+| Total triangles | 82,127,062 |
+| Assets with commercial use permitted | 1446 |
+| Licence mix | CC-BY-4.0: 343, CC0-1.0: 1103 |
+| Accuracy classes | B: 329, C: 26, D: 1091 |
+| Categories populated | 18 |
 | Vehicle catalog records | 13 |
 | Vehicles with brand-verified assets | 0 |
 
@@ -38,19 +38,20 @@ inflate.
 | Chassis_Components | 21 |
 | Complete_Vehicles | 709 |
 | Cooling_System | 24 |
-| Electrical_Components | 27 |
+| Electrical_Components | 29 |
 | Engine_Components | 139 |
 | Exhaust_System | 24 |
 | Exterior_Components | 96 |
 | Fasteners_And_Small_Parts | 19 |
-| Fuel_System | 15 |
-| HVAC_System | 8 |
+| Fuel_System | 16 |
+| HVAC_System | 10 |
 | Interior_Components | 28 |
 | Sensors_And_Electronics | 6 |
 | Steering_Components | 18 |
 | Suspension_Components | 44 |
 | Transmission_Components | 49 |
 | Wheels_And_Tires | 170 |
+| Workshop_Equipment | 6 |
 
 <!-- STATS:END -->
 

@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-POLYHAVEN-PORTABLE-GENERATOR",
+  "asset_name": "Portable Generator",
+  "original_filename": "portable_generator_1k.glb",
+  "asset_type": "component",
+  "brand": "Unbranded",
+  "vehicle_model": null,
+  "model_year": null,
+  "vehicle_generation": null,
+  "component_name": "Portable Generator",
+  "component_category": "Workshop_Equipment",
+  "original_file_format": "GLB",
+  "converted_file_format": "GLB",
+  "original_format_in_source": "GLTF",
+  "conversion_history": [
+    {
+      "step": "convert_to_glb",
+      "tool": "07_TOOLS_AND_CONVERSION/Acquisition/gltf_to_glb.py",
+      "from": "GLTF",
+      "to": "GLB",
+      "original_file_preserved_at": null,
+      "performed_utc": "2026-12-18T10:31:18Z"
+    }
+  ],
+  "source_url": "https://polyhaven.com/a/portable_generator",
+  "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/portable_generator/portable_generator_1k.gltf",
+  "author": "James Ray Cock (Poly Haven)",
+  "license_type": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "commercial_use_permitted": true,
+  "attribution_required": false,
+  "attribution_text": "CC0 1.0 public domain dedication. Source: Poly Haven (https://polyhaven.com/a/portable_generator). Poly Haven publishes all of its assets under CC0 (https://polyhaven.com/license); credit is not required.",
+  "file_size_bytes": 3430432,
+  "source_file_size_bytes": 3434440,
+  "polygon_count": 26419,
+  "polygon_count_note": "Triangle count computed from the GLB accessors by 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py (mode-aware: triangles/strip/fan).",
+  "texture_info": {
+    "embedded": true,
+    "textures": 7,
+    "images": 5,
+    "note": "Textures, when present, are embedded in the GLB (no external URIs)."
+  },
+  "units_and_dimensions": {
+    "units": "metres, Y-up (glTF 2.0 convention)",
+    "bbox_min_model_units": [
+      -0.41451746225357056,
+      -0.009099133312702179,
+      -0.28200000524520874
+    ],
+    "bbox_max_model_units": [
+      0.4038233458995819,
+      0.5769813060760498,
+      0.28200000524520874
+    ],
+    "documented_dimensions_m": {
+      "x": 0.8183,
+      "y": 0.564,
+      "z": 0.5769
+    },
+    "note": "metres, +Y up (glTF 2.0); the .gltf bundle is authored at real-world scale and documented_dimensions_m is the source-stated dimensions divided by 1000"
+  },
+  "accuracy_class": "C",
+  "accuracy_notes": "Poly Haven model: a realistic PBR model authored by Poly Haven, with the source-stated overall dimensions in millimetres converted here to metres. A generic workshop or electrical item, not a vehicle part: no OEM part number, no fitment to any vehicle and no manufacturing tolerances. Stored as the 1k texture variant packed into one GLB from the source's glTF bundle.",
+  "compatibility": {
+    "gltf_version": "2.0",
+    "container": "GLB",
+    "extensions_used": [
+      "KHR_materials_specular",
+      "KHR_materials_transmission"
+    ],
+    "extensions_required": [],
+    "notes": "Core glTF 2.0 plus the listed material extensions; loads in Three.js, Babylon.js, model-viewer, Unity (glTFast), Unreal, Godot and Blender."
+  },
+  "download_status": "downloaded",
+  "validation_status": "valid",
+  "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Portable_Generator_PolyHaven/portable_generator_1k.glb",
+  "original_local_path": null,
+  "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Portable_Generator_PolyHaven/preview.png",
+  "preview_source_url": "https://cdn.polyhaven.com/asset_img/thumbs/portable_generator.png?width=512&height=512",
+  "sha256": "9f15fb4095054d761263122180de3c87c2c559d79937c4516eb1633f697307e1",
+  "duplicate_detection_hash": "9f15fb4095054d761263122180de3c87c2c559d79937c4516eb1633f697307e1",
+  "duplicate_of": null,
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "Khronos glTF Blender I/O v5.1.20",
+    "size_bytes": 3430432,
+    "sha256": "9f15fb4095054d761263122180de3c87c2c559d79937c4516eb1633f697307e1",
+    "extensions_used": [
+      "KHR_materials_specular",
+      "KHR_materials_transmission"
+    ],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 4,
+    "meshes": 4,
+    "primitives": 5,
+    "materials": 2,
+    "textures": 7,
+    "images": 5,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 24408,
+    "triangles": 26419,
+    "mesh_names": [
+      "Cube.023",
+      "Cylinder.061",
+      "Cube.050",
+      "Cube.057"
+    ],
+    "bounds_min": [
+      -0.41451746225357056,
+      -0.009099133312702179,
+      -0.28200000524520874
+    ],
+    "bounds_max": [
+      0.4038233458995819,
+      0.5769813060760498,
+      0.28200000524520874
+    ]
+  },
+  "date_added": "2026-12-18",
+  "acquisition_source_id": "polyhaven-workshop-equipment",
+  "acquisition": {
+    "polyhaven_asset_id": "portable_generator",
+    "polyhaven_catalogue": "https://api.polyhaven.com/assets?t=models",
+    "polyhaven_category": "Industrial & Infrastructure/Utility Equipment",
+    "polyhaven_tags": [
+      "gasoline",
+      "backup power",
+      "construction equipment",
+      "power generator",
+      "petrol",
+      "garage",
+      "power",
+      "engine"
+    ],
+    "polyhaven_polycount_reported": 26419,
+    "source_file": "portable_generator_1k.gltf",
+    "source_bundle_files": [
+      "portable_generator.bin",
+      "textures/portable_generator_arm_1k.jpg",
+      "textures/portable_generator_diff_1k.jpg",
+      "textures/portable_generator_nor_gl_1k.jpg",
+      "textures/portable_generator_spec_1k.jpg"
+    ],
+    "licence_evidence": "https://polyhaven.com/license"
+  },
+  "variant_level": "1k",
+  "notes": [
+    "Acquired through the Poly Haven public API only (api.polyhaven.com, under its API Terms) and the download URLs the files API returns; no page is scraped.",
+    "The source publishes a .gltf bundle (one .gltf, one .bin and the 1k textures). 07_TOOLS_AND_CONVERSION/Acquisition/gltf_to_glb.py packs it into one self-contained GLB with the textures embedded; the separate .bin and texture files are not stored.",
+    "CC0 requires no attribution; each model's author is still recorded in its metadata.json and the Poly Haven licence page is kept in 06_METADATA/Licensing/sources.",
+    "These are workshop and electrical items, not vehicle parts: no part number and no vehicle fitment is claimed, so each asset stays compatibility state C."
+  ],
+  "storage": "repository"
+}

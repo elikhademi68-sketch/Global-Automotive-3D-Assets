@@ -3,7 +3,7 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
   "category": "Fuel_System",
   "title": "Fuel",
-  "asset_count": 15,
+  "asset_count": 16,
   "subcategories": [
     {
       "id": "fuel_tanks",
@@ -54,8 +54,9 @@
     {
       "id": "fuel_misc",
       "title": "Other fuel parts",
-      "asset_count": 3,
+      "asset_count": 4,
       "asset_ids": [
+        "G3D-POLYHAVEN-METAL-JERRYCAN-GREEN",
         "G3D-SIMREADY-CONSUMABLE-HOSE-FUEL-A01",
         "G3D-SIMREADY-CONSUMABLE-HOSE-FUEL-A02",
         "G3D-SIMREADY-FUELSYSTEM-CARBURETOR-A01"
@@ -63,6 +64,83 @@
     }
   ],
   "assets": [
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-POLYHAVEN-METAL-JERRYCAN-GREEN",
+      "name": "Metal Jerrycan Green",
+      "category": "Fuel_System",
+      "subcategory": "fuel_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Metal_Jerrycan_Green_PolyHaven/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Metal_Jerrycan_Green_PolyHaven/metal_jerrycan_green_1k.glb",
+      "asset_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_jerrycan_green/metal_jerrycan_green_1k.gltf",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "polyhaven-workshop-equipment",
+      "creator": "Ulan Cabanilla (Poly Haven)",
+      "original_filename": "metal_jerrycan_green_1k.glb",
+      "sha256": "ba0bfd5480b73ead3d8d9cd7bdf6b2b801d3bba1018fd47e1533dc788acf03fd",
+      "file_size_bytes": 2651316,
+      "polygon_count": 9636,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Fuel_System/Metal_Jerrycan_Green_PolyHaven/preview.png",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": {
+          "x": 0.3739,
+          "y": 0.1709,
+          "z": 0.5009
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.17802883684635162,
+            -0.03609670326113701,
+            -0.08543366193771362
+          ],
+          "max": [
+            0.17236989736557007,
+            0.48277783393859863,
+            0.08543366193771362
+          ]
+        },
+        "quantized_bounds": false
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "C",
+        "geometry_source": "Ulan Cabanilla (Poly Haven); glTF generator Khronos glTF Blender I/O v5.1.20",
+        "dimensional_evidence": "metres, +Y up (glTF 2.0); the .gltf bundle is authored at real-world scale and documented_dimensions_m is the source-stated dimensions divided by 1000",
+        "known_dimensions": {
+          "x": 0.3739,
+          "y": 0.1709,
+          "z": 0.5009
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.17802883684635162,
+            -0.03609670326113701,
+            -0.08543366193771362
+          ],
+          "max": [
+            0.17236989736557007,
+            0.48277783393859863,
+            0.08543366193771362
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "9636 triangles, 6736 vertices, 5 meshes, 5 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
     {
       "schema_version": "1.0",
       "asset_id": "G3D-SIMREADY-CONSUMABLE-HOSE-FUEL-A01",

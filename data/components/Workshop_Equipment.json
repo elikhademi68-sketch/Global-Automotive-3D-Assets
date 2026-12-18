@@ -3,13 +3,15 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
   "category": "Workshop_Equipment",
   "title": "Workshop equipment",
-  "asset_count": 0,
+  "asset_count": 6,
   "subcategories": [
     {
       "id": "multimeters",
       "title": "Multimeters and meters",
-      "asset_count": 0,
-      "asset_ids": []
+      "asset_count": 1,
+      "asset_ids": [
+        "G3D-POLYHAVEN-RETRO-MULTIMETER"
+      ]
     },
     {
       "id": "oscilloscopes",
@@ -32,15 +34,485 @@
     {
       "id": "air_compressors",
       "title": "Air compressors",
-      "asset_count": 0,
-      "asset_ids": []
+      "asset_count": 1,
+      "asset_ids": [
+        "G3D-POLYHAVEN-OLD-MILITARY-COMPRESSOR"
+      ]
     },
     {
       "id": "workshop_equipment_misc",
       "title": "Other workshop equipment",
-      "asset_count": 0,
-      "asset_ids": []
+      "asset_count": 4,
+      "asset_ids": [
+        "G3D-POLYHAVEN-BENCH-VICE-01",
+        "G3D-POLYHAVEN-METAL-TOOL-CHEST",
+        "G3D-POLYHAVEN-PORTABLE-GENERATOR",
+        "G3D-POLYHAVEN-PORTABLE-WELDING-CART"
+      ]
     }
   ],
-  "assets": []
+  "assets": [
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-POLYHAVEN-BENCH-VICE-01",
+      "name": "Bench Vice 01",
+      "category": "Workshop_Equipment",
+      "subcategory": "workshop_equipment_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Bench_Vice_01_PolyHaven/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Bench_Vice_01_PolyHaven/bench_vice_01_1k.glb",
+      "asset_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/bench_vice_01/bench_vice_01_1k.gltf",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "polyhaven-workshop-equipment",
+      "creator": "Antanas Kep, Yann Kervran (Poly Haven)",
+      "original_filename": "bench_vice_01_1k.glb",
+      "sha256": "4dc3378d2d63e16e18dafaa82bb16eb59d4bcd7b57c1543f450da22c18141c1e",
+      "file_size_bytes": 2434304,
+      "polygon_count": 2864,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Bench_Vice_01_PolyHaven/preview.png",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": {
+          "x": 0.2005,
+          "y": 0.3958,
+          "z": 0.2717
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.10035783052444458,
+            -0.08558614552021027,
+            -0.18122732639312744
+          ],
+          "max": [
+            0.1001245379447937,
+            0.19956251978874207,
+            0.21449433267116547
+          ]
+        },
+        "quantized_bounds": false
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "C",
+        "geometry_source": "Antanas Kep, Yann Kervran (Poly Haven); glTF generator Khronos glTF Blender I/O v3.4.50",
+        "dimensional_evidence": "metres, +Y up (glTF 2.0); the .gltf bundle is authored at real-world scale and documented_dimensions_m is the source-stated dimensions divided by 1000",
+        "known_dimensions": {
+          "x": 0.2005,
+          "y": 0.3958,
+          "z": 0.2717
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.10035783052444458,
+            -0.08558614552021027,
+            -0.18122732639312744
+          ],
+          "max": [
+            0.1001245379447937,
+            0.19956251978874207,
+            0.21449433267116547
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "2864 triangles, 2183 vertices, 4 meshes, 16 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-POLYHAVEN-METAL-TOOL-CHEST",
+      "name": "Metal Tool Chest",
+      "category": "Workshop_Equipment",
+      "subcategory": "workshop_equipment_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Metal_Tool_Chest_PolyHaven/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Metal_Tool_Chest_PolyHaven/metal_tool_chest_1k.glb",
+      "asset_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_tool_chest/metal_tool_chest_1k.gltf",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "polyhaven-workshop-equipment",
+      "creator": "John Hutcheson, Yann Kervran (Poly Haven)",
+      "original_filename": "metal_tool_chest_1k.glb",
+      "sha256": "e1bcd07991c2c01df17bb628c5e621a0da170db2313b025aa2d918b156e27803",
+      "file_size_bytes": 2354472,
+      "polygon_count": 13360,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Metal_Tool_Chest_PolyHaven/preview.png",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": {
+          "x": 0.6854,
+          "y": 0.4072,
+          "z": 0.6518
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.3426942229270935,
+            -0.19000005722045898,
+            -0.16089928150177002
+          ],
+          "max": [
+            0.3426941931247711,
+            0.3076028823852539,
+            0.1547558605670929
+          ]
+        },
+        "quantized_bounds": false
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "C",
+        "geometry_source": "John Hutcheson, Yann Kervran (Poly Haven); glTF generator Khronos glTF Blender I/O v3.4.50",
+        "dimensional_evidence": "metres, +Y up (glTF 2.0); the .gltf bundle is authored at real-world scale and documented_dimensions_m is the source-stated dimensions divided by 1000",
+        "known_dimensions": {
+          "x": 0.6854,
+          "y": 0.4072,
+          "z": 0.6518
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.3426942229270935,
+            -0.19000005722045898,
+            -0.16089928150177002
+          ],
+          "max": [
+            0.3426941931247711,
+            0.3076028823852539,
+            0.1547558605670929
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "13360 triangles, 11073 vertices, 7 meshes, 7 nodes",
+        "texture_quality": "3 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-POLYHAVEN-OLD-MILITARY-COMPRESSOR",
+      "name": "Old Military Compressor",
+      "category": "Workshop_Equipment",
+      "subcategory": "air_compressors",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Old_Military_Compressor_PolyHaven/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Old_Military_Compressor_PolyHaven/old_military_compressor_1k.glb",
+      "asset_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/old_military_compressor/old_military_compressor_1k.gltf",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "polyhaven-workshop-equipment",
+      "creator": "Brian Speight (Poly Haven)",
+      "original_filename": "old_military_compressor_1k.glb",
+      "sha256": "e20f71e78504e0dbcba4603ec35ea43963475a0d9135dd1f83f655a612ce5b5f",
+      "file_size_bytes": 4430876,
+      "polygon_count": 79042,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Old_Military_Compressor_PolyHaven/preview.png",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": {
+          "x": 0.5983,
+          "y": 1.6755,
+          "z": 1.1791
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.721126139163971,
+            -0.0016261767596006393,
+            -5.056589126586914
+          ],
+          "max": [
+            -0.12284350395202637,
+            1.1774601936340332,
+            -3.381044864654541
+          ]
+        },
+        "quantized_bounds": false
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "C",
+        "geometry_source": "Brian Speight (Poly Haven); glTF generator Khronos glTF Blender I/O v5.1.19",
+        "dimensional_evidence": "metres, +Y up (glTF 2.0); the .gltf bundle is authored at real-world scale and documented_dimensions_m is the source-stated dimensions divided by 1000",
+        "known_dimensions": {
+          "x": 0.5983,
+          "y": 1.6755,
+          "z": 1.1791
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.721126139163971,
+            -0.0016261767596006393,
+            -5.056589126586914
+          ],
+          "max": [
+            -0.12284350395202637,
+            1.1774601936340332,
+            -3.381044864654541
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "79042 triangles, 58353 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "6 textures, 4 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-POLYHAVEN-PORTABLE-GENERATOR",
+      "name": "Portable Generator",
+      "category": "Workshop_Equipment",
+      "subcategory": "workshop_equipment_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Portable_Generator_PolyHaven/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Portable_Generator_PolyHaven/portable_generator_1k.glb",
+      "asset_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/portable_generator/portable_generator_1k.gltf",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "polyhaven-workshop-equipment",
+      "creator": "James Ray Cock (Poly Haven)",
+      "original_filename": "portable_generator_1k.glb",
+      "sha256": "9f15fb4095054d761263122180de3c87c2c559d79937c4516eb1633f697307e1",
+      "file_size_bytes": 3430432,
+      "polygon_count": 26419,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Portable_Generator_PolyHaven/preview.png",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": {
+          "x": 0.8183,
+          "y": 0.564,
+          "z": 0.5769
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.41451746225357056,
+            -0.009099133312702179,
+            -0.28200000524520874
+          ],
+          "max": [
+            0.4038233458995819,
+            0.5769813060760498,
+            0.28200000524520874
+          ]
+        },
+        "quantized_bounds": false
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "C",
+        "geometry_source": "James Ray Cock (Poly Haven); glTF generator Khronos glTF Blender I/O v5.1.20",
+        "dimensional_evidence": "metres, +Y up (glTF 2.0); the .gltf bundle is authored at real-world scale and documented_dimensions_m is the source-stated dimensions divided by 1000",
+        "known_dimensions": {
+          "x": 0.8183,
+          "y": 0.564,
+          "z": 0.5769
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.41451746225357056,
+            -0.009099133312702179,
+            -0.28200000524520874
+          ],
+          "max": [
+            0.4038233458995819,
+            0.5769813060760498,
+            0.28200000524520874
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "26419 triangles, 24408 vertices, 4 meshes, 4 nodes",
+        "texture_quality": "7 textures, 5 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-POLYHAVEN-PORTABLE-WELDING-CART",
+      "name": "Portable Welding Cart",
+      "category": "Workshop_Equipment",
+      "subcategory": "workshop_equipment_misc",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Portable_Welding_Cart_PolyHaven/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Portable_Welding_Cart_PolyHaven/portable_welding_cart_1k.glb",
+      "asset_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/portable_welding_cart/portable_welding_cart_1k.gltf",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "polyhaven-workshop-equipment",
+      "creator": "Georgii Gorbunov (Poly Haven)",
+      "original_filename": "portable_welding_cart_1k.glb",
+      "sha256": "4c74364703823befe7f417c5f1de34c0d0e6c1c9faa6ee1a8c4ce1b3ef4ad477",
+      "file_size_bytes": 2798852,
+      "polygon_count": 29418,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Portable_Welding_Cart_PolyHaven/preview.png",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": {
+          "x": 0.8383,
+          "y": 0.6549,
+          "z": 1.5632
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.4227015972137451,
+            -0.0018960833549499512,
+            -0.3872338831424713
+          ],
+          "max": [
+            0.41558659076690674,
+            1.5612741708755493,
+            0.26767003536224365
+          ]
+        },
+        "quantized_bounds": false
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "C",
+        "geometry_source": "Georgii Gorbunov (Poly Haven); glTF generator Khronos glTF Blender I/O v5.1.20",
+        "dimensional_evidence": "metres, +Y up (glTF 2.0); the .gltf bundle is authored at real-world scale and documented_dimensions_m is the source-stated dimensions divided by 1000",
+        "known_dimensions": {
+          "x": 0.8383,
+          "y": 0.6549,
+          "z": 1.5632
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.4227015972137451,
+            -0.0018960833549499512,
+            -0.3872338831424713
+          ],
+          "max": [
+            0.41558659076690674,
+            1.5612741708755493,
+            0.26767003536224365
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "29418 triangles, 21495 vertices, 1 meshes, 1 nodes",
+        "texture_quality": "6 textures, 4 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-POLYHAVEN-RETRO-MULTIMETER",
+      "name": "Retro Multimeter",
+      "category": "Workshop_Equipment",
+      "subcategory": "multimeters",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Retro_Multimeter_PolyHaven/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Retro_Multimeter_PolyHaven/retro_multimeter_1k.glb",
+      "asset_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/retro_multimeter/retro_multimeter_1k.gltf",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "polyhaven-workshop-equipment",
+      "creator": "elli moeller (Poly Haven)",
+      "original_filename": "retro_multimeter_1k.glb",
+      "sha256": "63487b66f850289efb5dd635d159ac5aff636f46197d3afd4e65bf0f69f9b454",
+      "file_size_bytes": 1387696,
+      "polygon_count": 8948,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Workshop_Equipment/Retro_Multimeter_PolyHaven/preview.png",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": {
+          "x": 0.216,
+          "y": 0.2026,
+          "z": 0.2786
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.13543172180652618,
+            -0.009828329086303711,
+            -0.030660424381494522
+          ],
+          "max": [
+            0.08054248988628387,
+            0.220078244805336,
+            0.19918346405029297
+          ]
+        },
+        "quantized_bounds": false
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "C",
+        "geometry_source": "elli moeller (Poly Haven); glTF generator Khronos glTF Blender I/O v5.1.20",
+        "dimensional_evidence": "metres, +Y up (glTF 2.0); the .gltf bundle is authored at real-world scale and documented_dimensions_m is the source-stated dimensions divided by 1000",
+        "known_dimensions": {
+          "x": 0.216,
+          "y": 0.2026,
+          "z": 0.2786
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.13543172180652618,
+            -0.009828329086303711,
+            -0.030660424381494522
+          ],
+          "max": [
+            0.08054248988628387,
+            0.220078244805336,
+            0.19918346405029297
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "8948 triangles, 6865 vertices, 7 meshes, 7 nodes",
+        "texture_quality": "6 textures, 4 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    }
+  ]
 }

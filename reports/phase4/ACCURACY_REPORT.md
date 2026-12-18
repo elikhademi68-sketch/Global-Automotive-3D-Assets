@@ -6,7 +6,7 @@ the asset's `units_and_dimensions` note and its source (see the builder's `scale
 | Accuracy class | Assets |
 | --- | --- |
 | B | 329 |
-| C | 15 |
+| C | 26 |
 | D | 1091 |
 
 | Scale confidence | Components |
@@ -14,7 +14,7 @@ the asset's `units_and_dimensions` note and its source (see the builder's `scale
 | measured | 329 |
 | normalised | 42 |
 | source_documented | 12 |
-| unknown | 343 |
+| unknown | 354 |
 
 - Components whose GLB declares `KHR_mesh_quantization` (accessor bounds are quantization-space, not metres): **329**
 - Known physical dimensions are recorded only where the source states them (SimReady: measured at real scale;
@@ -37,6 +37,7 @@ the asset's `units_and_dimensions` note and its source (see the builder's `scale
 | nvidia-simready-car-parts | 257 | CC-BY-4.0 | 434078172 | repository |
 | nvidia-simready-hvac | 6 | CC-BY-4.0 | 2046692 | repository |
 | nvidia-simready-service-parts | 50 | CC-BY-4.0 | 22652660 | repository |
+| polyhaven-workshop-equipment | 11 | CC0-1.0 | 32928884 | repository |
 | vinish-car-parts | 12 | CC-BY-4.0 | 2220764 | repository |
 
 ## Class definitions

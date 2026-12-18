@@ -6,7 +6,7 @@ every asset's metadata.json.
 | Licence | Assets | Commercial use permitted | Attribution required |
 | --- | --- | --- | --- |
 | CC-BY-4.0 | 343 | 343 | 343 |
-| CC0-1.0 | 1092 | 1092 | 0 |
+| CC0-1.0 | 1103 | 1103 | 0 |
 
 ## Per source
 
@@ -23,6 +23,7 @@ every asset's metadata.json.
 | nvidia-simready-car-parts | 257 | CC-BY-4.0: 257 | yes | NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl |
 | nvidia-simready-hvac | 6 | CC-BY-4.0: 6 | yes | NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl |
 | nvidia-simready-service-parts | 50 | CC-BY-4.0: 50 | yes | NVIDIA (NVIDIA SimReady); GLB conversion by CodePawl |
+| polyhaven-workshop-equipment | 11 | CC0-1.0: 11 | no | Poly Haven (polyhaven.com) |
 | vinish-car-parts | 12 | CC-BY-4.0: 12 | yes | vinish.dev |
 
 ## Rejected and external-only sources

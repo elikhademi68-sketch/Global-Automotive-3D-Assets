@@ -15,9 +15,9 @@ Source: `data/exploded/assemblies.json` and `data/exploded/index.json`.
 | Chassis | Chassis_Components | 21 | 0 | 94 | no_evidence_backed_mechanical_assembly |
 | Braking system | Braking_Components | 38 | 0 | 94 | no_evidence_backed_mechanical_assembly |
 | Cooling | Cooling_System | 24 | 0 | 94 | no_evidence_backed_mechanical_assembly |
-| Electrical system | Electrical_Components, Sensors_And_Electronics | 33 | 0 | 94 | no_evidence_backed_mechanical_assembly |
+| Electrical system | Electrical_Components, Sensors_And_Electronics | 35 | 0 | 94 | no_evidence_backed_mechanical_assembly |
 | Body | Exterior_Components, Interior_Components, Wheels_And_Tires | 294 | 0 | 94 | no_evidence_backed_mechanical_assembly |
-| HVAC | HVAC_System | 8 | 0 | 94 | no_evidence_backed_mechanical_assembly |
+| HVAC | HVAC_System | 10 | 0 | 94 | no_evidence_backed_mechanical_assembly |
 
 ## The rule for an assembly claim
 
