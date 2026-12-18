@@ -424,6 +424,8 @@ function clearEnvironmentTextures() {
   }
   appliedTextures = [];
   state.texturedRoles = [];
+  // Back to the configuration's own palette on every room role.
+  if (state.design) applyRoomFinish(state.design);
 }
 
 async function applyEnvironmentTextures() {
@@ -456,6 +458,12 @@ async function applyEnvironmentTextures() {
         for (const material of roomRoleMaterials.get(role) || []) {
           material.map = map;
           if (normalMap) material.normalMap = normalMap;
+          // The real texture is shown as authored: the design colour would
+          // multiply it and darken it, so the colour goes back to white while a
+          // real map is applied (the design palette still drives every role that
+          // has no real material).
+          if (material.color) material.color.set('#ffffff');
+          if (material.metalness !== undefined) material.metalness = 0.02;
           material.needsUpdate = true;
           materials.push(material);
         }
