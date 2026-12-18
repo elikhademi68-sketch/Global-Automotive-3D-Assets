@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-PH-TEX-LAMINATE_FLOOR_02",
+  "name": "Laminate Floor 02",
+  "category": "garage_environment_material",
+  "subcategory": "floor",
+  "source_type": "acquired",
+  "source_url": "https://polyhaven.com/a/laminate_floor_02",
+  "creator": "Charlotte Baglioni, Dario Barresi",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "license_evidence_url": "https://polyhaven.com/license",
+  "attribution_required": false,
+  "attribution_text": "CC0 1.0 public domain dedication. Source: Poly Haven (https://polyhaven.com/a/laminate_floor_02). Poly Haven publishes all of its assets under CC0 (https://polyhaven.com/license); credit is not required.",
+  "dimensions_m": null,
+  "dimensions_note": "A tileable PBR texture set: it has no object size. The app sets the tile size in metres when it maps the texture onto the room.",
+  "triangle_count": 0,
+  "maps": {
+    "Diffuse": {
+      "path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-LAMINATE_FLOOR_02/diffuse_1k.jpg",
+      "sha256": "c112a8fb107d8600a2974af2f9fa9b595c491a33a59982e22706e9650990bf8f",
+      "bytes": 721641
+    },
+    "nor_gl": {
+      "path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-LAMINATE_FLOOR_02/nor_gl_1k.jpg",
+      "sha256": "ec501e1c76269cabc1648ab0e3f38db1b062ffef7ff4ce037fdc369383afd005",
+      "bytes": 515725
+    },
+    "arm": {
+      "path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-LAMINATE_FLOOR_02/arm_1k.jpg",
+      "sha256": "92b006e3cb98766cb904b5b373d1264290e1cd10fe4ab7a85425db33f0313a75",
+      "bytes": 595827
+    }
+  },
+  "resolution": "1k",
+  "sha256": "c112a8fb107d8600a2974af2f9fa9b595c491a33a59982e22706e9650990bf8f",
+  "file_size_bytes": 1833193,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-LAMINATE_FLOOR_02/diffuse_1k.jpg",
+  "preview_path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-LAMINATE_FLOOR_02/diffuse_1k.jpg",
+  "metadata_path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-LAMINATE_FLOOR_02/metadata.json",
+  "accuracy_class": "C",
+  "accuracy_notes": "Poly Haven CC0 PBR texture set (1k maps: colour, OpenGL normal, AO/roughness/metal). A real scanned or authored material, not a measured building surface.",
+  "acquisition": {
+    "source_api": "https://api.polyhaven.com (public API)",
+    "polyhaven_asset_id": "laminate_floor_02",
+    "polyhaven_categories": [
+      "floor",
+      "man made",
+      "indoor",
+      "clean",
+      "wood"
+    ],
+    "matched_keyword": "floor",
+    "maps_requested": [
+      "Diffuse",
+      "nor_gl",
+      "arm"
+    ],
+    "maps_stored": [
+      "Diffuse",
+      "arm",
+      "nor_gl"
+    ]
+  }
+}

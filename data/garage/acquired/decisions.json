@@ -1,0 +1,5306 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Garage/acquire_garage_assets.py",
+  "note": "Every candidate the run looked at, with its decision and the reason. A candidate is only accepted when its licence, files and validation all passed.",
+  "dry_run": false,
+  "counts": {
+    "accepted": 15,
+    "rejected": 580,
+    "skipped": 3
+  },
+  "decisions": [
+    {
+      "candidate_id": "wine_barrel_01",
+      "slot": "oil_service",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "drum",
+      "download_count": 27662
+    },
+    {
+      "candidate_id": "barrel_03",
+      "slot": "oil_service",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "drum",
+      "download_count": 23455
+    },
+    {
+      "candidate_id": "wooden_barrels_01",
+      "slot": "oil_service",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "drum",
+      "download_count": 14668
+    },
+    {
+      "candidate_id": "small_oil_can_01",
+      "slot": "oil_service",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "oil can",
+      "download_count": 10495
+    },
+    {
+      "candidate_id": "lubricant_spray",
+      "slot": "oil_service",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "oil",
+      "download_count": 10170
+    },
+    {
+      "candidate_id": "compost_bag_02",
+      "slot": "oil_service",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "oil",
+      "download_count": 7119
+    },
+    {
+      "candidate_id": "small_lpg_tank",
+      "slot": "oil_service",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "jerrycan",
+      "download_count": 5089
+    },
+    {
+      "candidate_id": "metal_jerrycan",
+      "slot": "oil_service",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "jerrycan",
+      "download_count": 4247
+    },
+    {
+      "candidate_id": "cleaner_tin_01",
+      "slot": "oil_service",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "oil",
+      "download_count": 4149
+    },
+    {
+      "candidate_id": "drain_cleaner",
+      "slot": "oil_service",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "oil",
+      "download_count": 3606
+    },
+    {
+      "candidate_id": "propane_tank",
+      "slot": "oil_service",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "jerrycan",
+      "download_count": 3227
+    },
+    {
+      "candidate_id": "plunger",
+      "slot": "oil_service",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "oil",
+      "download_count": 3127
+    },
+    {
+      "candidate_id": "oil_tin",
+      "slot": "oil_service",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "fuel can",
+      "download_count": 3125
+    },
+    {
+      "candidate_id": "metal_jerrycan_green",
+      "slot": "oil_service",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "jerrycan",
+      "download_count": 1953
+    },
+    {
+      "candidate_id": "plastic_jerrycan",
+      "slot": "oil_service",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "jerrycan",
+      "download_count": 1804
+    },
+    {
+      "candidate_id": "pipe_wrench",
+      "slot": "tool_storage",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "toolbox",
+      "download_count": 7389
+    },
+    {
+      "candidate_id": "tool_cart",
+      "slot": "tool_storage",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "tool cart",
+      "download_count": 4251
+    },
+    {
+      "candidate_id": "metal_toolbox",
+      "slot": "tool_storage",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "tool chest",
+      "download_count": 2360
+    },
+    {
+      "candidate_id": "bench_vice_01",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "bench vice",
+      "download_count": 7517
+    },
+    {
+      "candidate_id": "pipe_wrench",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "pipe wrench",
+      "download_count": 7389
+    },
+    {
+      "candidate_id": "flathead_screwdriver",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "lathe",
+      "download_count": 6921
+    },
+    {
+      "candidate_id": "spinning_wheel_01",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "vice",
+      "download_count": 6609
+    },
+    {
+      "candidate_id": "sledgehammer_01",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "hammer",
+      "download_count": 6082
+    },
+    {
+      "candidate_id": "ratchet_wrench",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "ratchet",
+      "download_count": 5399
+    },
+    {
+      "candidate_id": "cross_pein_hammer",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "hammer",
+      "download_count": 2385
+    },
+    {
+      "candidate_id": "combination_wrench",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "wrench",
+      "download_count": 2024
+    },
+    {
+      "candidate_id": "portable_welding_cart",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "welding",
+      "download_count": 1666
+    },
+    {
+      "candidate_id": "pliers",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "pliers",
+      "download_count": 1558
+    },
+    {
+      "candidate_id": "brass_blowtorch",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "blowtorch",
+      "download_count": 1456
+    },
+    {
+      "candidate_id": "adjustable_wrench",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "pipe wrench",
+      "download_count": 1374
+    },
+    {
+      "candidate_id": "screwdrivers_02",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "lathe",
+      "download_count": 1246
+    },
+    {
+      "candidate_id": "screwdriver",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "lathe",
+      "download_count": 1146
+    },
+    {
+      "candidate_id": "drill_press_01",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "drill press",
+      "download_count": 779
+    },
+    {
+      "candidate_id": "rusted_hacksaw",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "hacksaw",
+      "download_count": 750
+    },
+    {
+      "candidate_id": "old_drill_press",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "bench",
+      "download_count": 623
+    },
+    {
+      "candidate_id": "tongue_groove_pliers",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "pliers",
+      "download_count": 623
+    },
+    {
+      "candidate_id": "propane_torch",
+      "slot": "workbenches_and_tools",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "welding",
+      "download_count": 584
+    },
+    {
+      "candidate_id": "wooden_axe_03",
+      "slot": "tyre_service",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "jack",
+      "download_count": 4839
+    },
+    {
+      "candidate_id": "tire_pump",
+      "slot": "tyre_service",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "tire",
+      "download_count": 2769
+    },
+    {
+      "candidate_id": "lightbulb_01",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "lamp",
+      "download_count": 24878
+    },
+    {
+      "candidate_id": "desk_lamp_arm_01",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "lamp",
+      "download_count": 22731
+    },
+    {
+      "candidate_id": "wooden_lantern_01",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "lantern",
+      "download_count": 18232
+    },
+    {
+      "candidate_id": "brass_diya_lantern",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "lamp",
+      "download_count": 14244
+    },
+    {
+      "candidate_id": "industrial_wall_lamp",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "lamp",
+      "download_count": 11653
+    },
+    {
+      "candidate_id": "bench_vice_01",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "lamp",
+      "download_count": 7517
+    },
+    {
+      "candidate_id": "spinning_wheel_01",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "lamp",
+      "download_count": 6609
+    },
+    {
+      "candidate_id": "vintage_oil_lamp",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "lamp",
+      "download_count": 6523
+    },
+    {
+      "candidate_id": "industrial_pipe_lamp",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "lamp",
+      "download_count": 5532
+    },
+    {
+      "candidate_id": "small_plastic_torch",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "flashlight",
+      "download_count": 4784
+    },
+    {
+      "candidate_id": "hanging_industrial_lamp",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "hanging lamp",
+      "download_count": 4671
+    },
+    {
+      "candidate_id": "security_light",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "flood light",
+      "download_count": 3522
+    },
+    {
+      "candidate_id": "pull_chain_light_socket",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "lamp",
+      "download_count": 2997
+    },
+    {
+      "candidate_id": "industrial_caged_sconce",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "lamp",
+      "download_count": 2731
+    },
+    {
+      "candidate_id": "portable_searchlight",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "flashlight",
+      "download_count": 2243
+    },
+    {
+      "candidate_id": "portable_welding_cart",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "torch",
+      "download_count": 1666
+    },
+    {
+      "candidate_id": "brass_blowtorch",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "torch",
+      "download_count": 1456
+    },
+    {
+      "candidate_id": "flood_lights",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "work light",
+      "download_count": 1321
+    },
+    {
+      "candidate_id": "pastic_torch_6v",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "flashlight",
+      "download_count": 942
+    },
+    {
+      "candidate_id": "propane_torch_02",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "torch",
+      "download_count": 629
+    },
+    {
+      "candidate_id": "vintage_flashlight",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "flashlight",
+      "download_count": 601
+    },
+    {
+      "candidate_id": "signal_flashlight",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "flashlight",
+      "download_count": 590
+    },
+    {
+      "candidate_id": "propane_torch",
+      "slot": "lighting",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "torch",
+      "download_count": 584
+    },
+    {
+      "candidate_id": "modern_arm_chair_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "chair",
+      "download_count": 54885
+    },
+    {
+      "candidate_id": "book_encyclopedia_set_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelf",
+      "download_count": 49675
+    },
+    {
+      "candidate_id": "round_wooden_table_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 47645
+    },
+    {
+      "candidate_id": "GothicCabinet_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelves",
+      "download_count": 46102
+    },
+    {
+      "candidate_id": "CoffeeCart_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelf",
+      "download_count": 45555
+    },
+    {
+      "candidate_id": "outdoor_table_chair_set_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "chair",
+      "download_count": 44412
+    },
+    {
+      "candidate_id": "GreenChair_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "chair",
+      "download_count": 42952
+    },
+    {
+      "candidate_id": "ClassicConsole_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 40422
+    },
+    {
+      "candidate_id": "GothicCommode_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelves",
+      "download_count": 39808
+    },
+    {
+      "candidate_id": "WoodenTable_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 35451
+    },
+    {
+      "candidate_id": "Ottoman_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "stool",
+      "download_count": 35446
+    },
+    {
+      "candidate_id": "plastic_monobloc_chair_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "chair",
+      "download_count": 34782
+    },
+    {
+      "candidate_id": "ArmChair_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "chair",
+      "download_count": 33980
+    },
+    {
+      "candidate_id": "steel_frame_shelves_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelves",
+      "download_count": 33881
+    },
+    {
+      "candidate_id": "wooden_picnic_table",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 32901
+    },
+    {
+      "candidate_id": "Rockingchair_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "chair",
+      "download_count": 32335
+    },
+    {
+      "candidate_id": "SchoolChair_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "chair",
+      "download_count": 29614
+    },
+    {
+      "candidate_id": "coffee_table_round_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 28992
+    },
+    {
+      "candidate_id": "vintage_wooden_drawer_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelves",
+      "download_count": 28893
+    },
+    {
+      "candidate_id": "metal_trash_can",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "bin",
+      "download_count": 28881
+    },
+    {
+      "candidate_id": "mid_century_lounge_chair",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "chair",
+      "download_count": 24989
+    },
+    {
+      "candidate_id": "WoodenTable_02",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 24943
+    },
+    {
+      "candidate_id": "wooden_display_shelves_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelves",
+      "download_count": 24262
+    },
+    {
+      "candidate_id": "CoffeeTable_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 22732
+    },
+    {
+      "candidate_id": "side_table_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelf",
+      "download_count": 22269
+    },
+    {
+      "candidate_id": "WoodenTable_03",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelf",
+      "download_count": 21691
+    },
+    {
+      "candidate_id": "vintage_cabinet_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelves",
+      "download_count": 21467
+    },
+    {
+      "candidate_id": "ClassicNightstand_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 21352
+    },
+    {
+      "candidate_id": "BarberShopChair_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "chair",
+      "download_count": 20826
+    },
+    {
+      "candidate_id": "Shelf_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelves",
+      "download_count": 20372
+    },
+    {
+      "candidate_id": "WoodenChair_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "chair",
+      "download_count": 19975
+    },
+    {
+      "candidate_id": "painted_wooden_chair_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "chair",
+      "download_count": 19626
+    },
+    {
+      "candidate_id": "wooden_stool_02",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "stool",
+      "download_count": 19203
+    },
+    {
+      "candidate_id": "painted_wooden_cabinet",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelves",
+      "download_count": 19105
+    },
+    {
+      "candidate_id": "gallinera_table",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 18939
+    },
+    {
+      "candidate_id": "modern_coffee_table_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 18592
+    },
+    {
+      "candidate_id": "steel_frame_shelves_02",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelves",
+      "download_count": 18425
+    },
+    {
+      "candidate_id": "modern_wooden_cabinet",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "cabinet",
+      "download_count": 18328
+    },
+    {
+      "candidate_id": "dining_chair_02",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "chair",
+      "download_count": 17677
+    },
+    {
+      "candidate_id": "SchoolDesk_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelf",
+      "download_count": 17414
+    },
+    {
+      "candidate_id": "wicker_basket_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 17381
+    },
+    {
+      "candidate_id": "drawer_cabinet",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelf",
+      "download_count": 16998
+    },
+    {
+      "candidate_id": "chinese_tea_table",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 16012
+    },
+    {
+      "candidate_id": "side_table_tall_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 15291
+    },
+    {
+      "candidate_id": "metal_office_desk",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 15225
+    },
+    {
+      "candidate_id": "small_wooden_table_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 15037
+    },
+    {
+      "candidate_id": "painted_wooden_chair_02",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "chair",
+      "download_count": 14619
+    },
+    {
+      "candidate_id": "painted_wooden_stool",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "stool",
+      "download_count": 13522
+    },
+    {
+      "candidate_id": "wooden_stool_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "stool",
+      "download_count": 13303
+    },
+    {
+      "candidate_id": "folding_wooden_stool",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "stool",
+      "download_count": 13100
+    },
+    {
+      "candidate_id": "steel_frame_shelves_03",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelves",
+      "download_count": 12933
+    },
+    {
+      "candidate_id": "modular_pipes",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "bin",
+      "download_count": 12104
+    },
+    {
+      "candidate_id": "gothic_coffee_table",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 11788
+    },
+    {
+      "candidate_id": "wooden_bookshelf_worn",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelves",
+      "download_count": 11541
+    },
+    {
+      "candidate_id": "round_wooden_table_02",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 10602
+    },
+    {
+      "candidate_id": "modern_coffee_table_02",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 9994
+    },
+    {
+      "candidate_id": "water_manhole_cover",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "bin",
+      "download_count": 9892
+    },
+    {
+      "candidate_id": "bar_chair_round_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "stool",
+      "download_count": 9810
+    },
+    {
+      "candidate_id": "painted_wooden_table",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 9262
+    },
+    {
+      "candidate_id": "painted_wooden_nightstand",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 9031
+    },
+    {
+      "candidate_id": "chinese_armchair",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "chair",
+      "download_count": 8867
+    },
+    {
+      "candidate_id": "modular_street_seating",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "chair",
+      "download_count": 8168
+    },
+    {
+      "candidate_id": "ladder_sectioned_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "ladder",
+      "download_count": 7871
+    },
+    {
+      "candidate_id": "bench_vice_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "bench",
+      "download_count": 7517
+    },
+    {
+      "candidate_id": "portable_generator",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 7478
+    },
+    {
+      "candidate_id": "pipe_wrench",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 7389
+    },
+    {
+      "candidate_id": "chinese_cabinet",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelves",
+      "download_count": 6962
+    },
+    {
+      "candidate_id": "chinese_commode",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelves",
+      "download_count": 6444
+    },
+    {
+      "candidate_id": "industrial_coffee_table",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 6241
+    },
+    {
+      "candidate_id": "plastic_bottle_gallon",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "cart",
+      "download_count": 6027
+    },
+    {
+      "candidate_id": "binder_notebook",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "bin",
+      "download_count": 5841
+    },
+    {
+      "candidate_id": "chinese_console_table",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 5539
+    },
+    {
+      "candidate_id": "painted_wooden_cabinet_02",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelves",
+      "download_count": 5150
+    },
+    {
+      "candidate_id": "chinese_stool",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "stool",
+      "download_count": 5083
+    },
+    {
+      "candidate_id": "worn_metal_rack",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelves",
+      "download_count": 4898
+    },
+    {
+      "candidate_id": "gallinera_chair",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "chair",
+      "download_count": 4616
+    },
+    {
+      "candidate_id": "dining_table",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 4395
+    },
+    {
+      "candidate_id": "painted_wooden_bench",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "stool",
+      "download_count": 4285
+    },
+    {
+      "candidate_id": "plastic_crate_02",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "bin",
+      "download_count": 4278
+    },
+    {
+      "candidate_id": "tool_cart",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "workbench",
+      "download_count": 4251
+    },
+    {
+      "candidate_id": "trashbag",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "bin",
+      "download_count": 4243
+    },
+    {
+      "candidate_id": "drain_cleaner",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "bin",
+      "download_count": 3606
+    },
+    {
+      "candidate_id": "plunger",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "bin",
+      "download_count": 3127
+    },
+    {
+      "candidate_id": "painted_wooden_shelves",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "shelves",
+      "download_count": 3039
+    },
+    {
+      "candidate_id": "wooden_ladder",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "ladder",
+      "download_count": 2820
+    },
+    {
+      "candidate_id": "plastic_crate_03",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "bin",
+      "download_count": 2715
+    },
+    {
+      "candidate_id": "industrial_storage_cart",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "workbench",
+      "download_count": 2656
+    },
+    {
+      "candidate_id": "plastic_container",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "bin",
+      "download_count": 2434
+    },
+    {
+      "candidate_id": "hand_truck",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 2299
+    },
+    {
+      "candidate_id": "metal_stool_02",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "stool",
+      "download_count": 2084
+    },
+    {
+      "candidate_id": "combination_wrench",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "bin",
+      "download_count": 2024
+    },
+    {
+      "candidate_id": "metal_stool_01",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "stool",
+      "download_count": 1981
+    },
+    {
+      "candidate_id": "ammo_box",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "cart",
+      "download_count": 1888
+    },
+    {
+      "candidate_id": "old_military_compressor",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "cart",
+      "download_count": 1799
+    },
+    {
+      "candidate_id": "wooden_ladder_02",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "ladder",
+      "download_count": 1756
+    },
+    {
+      "candidate_id": "portable_welding_cart",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 1666
+    },
+    {
+      "candidate_id": "pliers",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "bin",
+      "download_count": 1558
+    },
+    {
+      "candidate_id": "adjustable_wrench",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 1374
+    },
+    {
+      "candidate_id": "metal_stool_03",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "stool",
+      "download_count": 1212
+    },
+    {
+      "candidate_id": "industrial_pastic_container",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "bin",
+      "download_count": 928
+    },
+    {
+      "candidate_id": "old_drill_press",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "bench",
+      "download_count": 623
+    },
+    {
+      "candidate_id": "tongue_groove_pliers",
+      "slot": "furniture",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "table",
+      "download_count": 623
+    },
+    {
+      "candidate_id": "exterior_aircon_unit",
+      "slot": "ventilation",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "vent",
+      "download_count": 27283
+    },
+    {
+      "candidate_id": "modular_airduct_rectangular_01",
+      "slot": "ventilation",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "airduct",
+      "download_count": 21830
+    },
+    {
+      "candidate_id": "modular_pipes",
+      "slot": "ventilation",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "duct",
+      "download_count": 12104
+    },
+    {
+      "candidate_id": "modular_metal_gutter",
+      "slot": "ventilation",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "duct",
+      "download_count": 8604
+    },
+    {
+      "candidate_id": "modular_airduct_circular_01",
+      "slot": "ventilation",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "airduct",
+      "download_count": 8505
+    },
+    {
+      "candidate_id": "modular_pipes_plastic_01",
+      "slot": "ventilation",
+      "decision": "rejected",
+      "reason": "over the per-slot cap",
+      "match": "duct",
+      "download_count": 8222
+    },
+    {
+      "candidate_id": "overhead_crane",
+      "slot": "lifts_and_hoists",
+      "name": "Overhead Crane",
+      "match": "overhead crane",
+      "download_count": 786,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/overhead_crane/overhead_crane_1k.gltf",
+      "source_url": "https://polyhaven.com/a/overhead_crane",
+      "asset_id": "G3D-PH-OVERHEAD_CRANE",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
+      "triangle_count": 89964,
+      "sha256": "ffd457a581d8d6be8a8348b4ef70314580f859561b0a663f25287de933619c4a"
+    },
+    {
+      "candidate_id": "Barrel_01",
+      "slot": "oil_service",
+      "name": "Barrel_01",
+      "match": "oil barrel",
+      "download_count": 62066,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Barrel_01/Barrel_01_1k.gltf",
+      "source_url": "https://polyhaven.com/a/Barrel_01",
+      "asset_id": "G3D-PH-BARREL_01",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
+      "triangle_count": 2682,
+      "sha256": "86c74e00b22de2ce1da5507b98f9179814d3f76631fa064980a3b09108af4d89"
+    },
+    {
+      "candidate_id": "Barrel_02",
+      "slot": "oil_service",
+      "name": "Barrel 02",
+      "match": "drum",
+      "download_count": 27917,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Barrel_02/Barrel_02_1k.gltf",
+      "source_url": "https://polyhaven.com/a/Barrel_02",
+      "asset_id": "G3D-PH-BARREL_02",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
+      "triangle_count": 2688,
+      "sha256": "55a9d26bb16a50268974369363c3dfd14ee9fc4531ac55ea8ada693b2c5337cd"
+    },
+    {
+      "candidate_id": "modular_electric_cables",
+      "slot": "electrical_diagnostics",
+      "name": "Modular Electric Cables",
+      "match": "power supply",
+      "download_count": 7225,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_electric_cables/modular_electric_cables_1k.gltf",
+      "source_url": "https://polyhaven.com/a/modular_electric_cables",
+      "decision": "rejected",
+      "reason": "duplicate SHA-256 of an asset already stored"
+    },
+    {
+      "candidate_id": "retro_multimeter",
+      "slot": "electrical_diagnostics",
+      "name": "Retro Multimeter",
+      "match": "multimeter",
+      "download_count": 905,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/retro_multimeter/retro_multimeter_1k.gltf",
+      "source_url": "https://polyhaven.com/a/retro_multimeter",
+      "decision": "rejected",
+      "reason": "duplicate SHA-256 of an asset already stored"
+    },
+    {
+      "candidate_id": "tire_pump",
+      "slot": "air_and_pneumatics",
+      "name": "Tire Pump",
+      "match": "tire pump",
+      "download_count": 2769,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/tire_pump/tire_pump_1k.gltf",
+      "source_url": "https://polyhaven.com/a/tire_pump",
+      "asset_id": "G3D-PH-TIRE_PUMP",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
+      "triangle_count": 6572,
+      "sha256": "94c3a7ba88a383434ac043f292f0099c316c4a4fb726587932132abff68f821d"
+    },
+    {
+      "candidate_id": "old_military_compressor",
+      "slot": "air_and_pneumatics",
+      "name": "Old Military Compressor",
+      "match": "compressor",
+      "download_count": 1799,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/old_military_compressor/old_military_compressor_1k.gltf",
+      "source_url": "https://polyhaven.com/a/old_military_compressor",
+      "decision": "rejected",
+      "reason": "duplicate SHA-256 of an asset already stored"
+    },
+    {
+      "candidate_id": "metal_tool_chest",
+      "slot": "tool_storage",
+      "name": "Metal Tool Chest",
+      "match": "tool chest",
+      "download_count": 17609,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_tool_chest/metal_tool_chest_1k.gltf",
+      "source_url": "https://polyhaven.com/a/metal_tool_chest",
+      "decision": "rejected",
+      "reason": "duplicate SHA-256 of an asset already stored"
+    },
+    {
+      "candidate_id": "measuring_tape_01",
+      "slot": "tool_storage",
+      "name": "Measuring Tape 01",
+      "match": "toolbox",
+      "download_count": 7914,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/measuring_tape_01/measuring_tape_01_1k.gltf",
+      "source_url": "https://polyhaven.com/a/measuring_tape_01",
+      "asset_id": "G3D-PH-MEASURING_TAPE_01",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
+      "triangle_count": 2868,
+      "sha256": "5f749bc436aaa8f81649bf62d941036dbe45bee98988be159aa64408b30cad49"
+    },
+    {
+      "candidate_id": "wooden_hammer_01",
+      "slot": "workbenches_and_tools",
+      "name": "Wooden Hammer 01",
+      "match": "hammer",
+      "download_count": 15624,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_hammer_01/wooden_hammer_01_1k.gltf",
+      "source_url": "https://polyhaven.com/a/wooden_hammer_01",
+      "asset_id": "G3D-PH-WOODEN_HAMMER_01",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
+      "triangle_count": 3617,
+      "sha256": "89cdee2201d36db1c66bfe23bd41031007a55c76675a44497495843bafd388ea"
+    },
+    {
+      "candidate_id": "crowbar_01",
+      "slot": "workbenches_and_tools",
+      "name": "Crowbar 01",
+      "match": "crowbar",
+      "download_count": 9080,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/crowbar_01/crowbar_01_1k.gltf",
+      "source_url": "https://polyhaven.com/a/crowbar_01",
+      "asset_id": "G3D-PH-CROWBAR_01",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
+      "triangle_count": 2300,
+      "sha256": "35c16aa8fbfcd6d9149fc5968d50537d84424374cb7e92e52c2d7f638dbe029c"
+    },
+    {
+      "candidate_id": "Lantern_01",
+      "slot": "lighting",
+      "name": "Lantern 01",
+      "match": "lamp",
+      "download_count": 67919,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Lantern_01/Lantern_01_1k.gltf",
+      "source_url": "https://polyhaven.com/a/Lantern_01",
+      "asset_id": "G3D-PH-LANTERN_01",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
+      "triangle_count": 33902,
+      "sha256": "ab729c83274eff73be93cce64dcb9338919ce450c11b4a33b29f1b985e07a15c"
+    },
+    {
+      "candidate_id": "*skipped_unmapped",
+      "slot": "*",
+      "decision": "skipped",
+      "reason": "skipped_unmapped: 503"
+    },
+    {
+      "candidate_id": "*skipped_budget",
+      "slot": "*",
+      "decision": "skipped",
+      "reason": "skipped_budget: 6"
+    },
+    {
+      "candidate_id": "*skipped_missing_catalogue",
+      "slot": "*",
+      "decision": "skipped",
+      "reason": "skipped_missing_catalogue: 1"
+    },
+    {
+      "candidate_id": "laminate_floor_02",
+      "slot": "floor",
+      "name": "Laminate Floor 02",
+      "match": "floor",
+      "download_count": 512001,
+      "asset_id": "G3D-PH-TEX-LAMINATE_FLOOR_02",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, maps valid, within the size limits",
+      "maps": [
+        "Diffuse",
+        "arm",
+        "nor_gl"
+      ]
+    },
+    {
+      "candidate_id": "concrete_floor_worn_001",
+      "slot": "floor",
+      "name": "Concrete Floor Worn 001",
+      "match": "concrete",
+      "download_count": 457822,
+      "asset_id": "G3D-PH-TEX-CONCRETE_FLOOR_WORN_001",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, maps valid, within the size limits",
+      "maps": [
+        "Diffuse",
+        "arm",
+        "nor_gl"
+      ]
+    },
+    {
+      "candidate_id": "asphalt_02",
+      "slot": "floor",
+      "name": "Asphalt 02",
+      "match": "asphalt",
+      "download_count": 414223,
+      "asset_id": "G3D-PH-TEX-ASPHALT_02",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, maps valid, within the size limits",
+      "maps": [
+        "Diffuse",
+        "arm",
+        "nor_gl"
+      ]
+    },
+    {
+      "candidate_id": "marble_01",
+      "slot": "floor",
+      "name": "Marble 01",
+      "match": "tiles",
+      "download_count": 318551,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "metal_plate",
+      "slot": "floor",
+      "name": "Metal Plate",
+      "match": "industrial",
+      "download_count": 316889,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "wood_floor",
+      "slot": "floor",
+      "name": "Wood Floor",
+      "match": "floor",
+      "download_count": 300538,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_floor_02",
+      "slot": "floor",
+      "name": "Concrete Floor 02",
+      "match": "concrete",
+      "download_count": 196821,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "floor_tiles_06",
+      "slot": "floor",
+      "name": "Floor Tiles 06",
+      "match": "floor",
+      "download_count": 176683,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "granite_tile",
+      "slot": "floor",
+      "name": "Granite Tile",
+      "match": "floor",
+      "download_count": 160964,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "aerial_asphalt_01",
+      "slot": "floor",
+      "name": "Aerial Asphalt 01",
+      "match": "asphalt",
+      "download_count": 150902,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "wood_floor_deck",
+      "slot": "floor",
+      "name": "Wood Floor Deck",
+      "match": "floor",
+      "download_count": 150101,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "laminate_floor_03",
+      "slot": "floor",
+      "name": "Laminate Floor 03",
+      "match": "floor",
+      "download_count": 142379,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_layers_02",
+      "slot": "floor",
+      "name": "Concrete Layers 02",
+      "match": "concrete",
+      "download_count": 140243,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "wood_planks",
+      "slot": "floor",
+      "name": "Wood Planks",
+      "match": "floor",
+      "download_count": 139712,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stone_tiles_02",
+      "slot": "floor",
+      "name": "Stone Tiles 02",
+      "match": "floor",
+      "download_count": 136867,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "large_floor_tiles_02",
+      "slot": "floor",
+      "name": "Large Floor Tiles 02",
+      "match": "floor",
+      "download_count": 130250,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "floor_tiles_02",
+      "slot": "floor",
+      "name": "Floor Tiles 02",
+      "match": "floor",
+      "download_count": 124554,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rubber_tiles",
+      "slot": "floor",
+      "name": "Rubber Tiles",
+      "match": "floor",
+      "download_count": 123443,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "wood_floor_worn",
+      "slot": "floor",
+      "name": "Wood Floor Worn",
+      "match": "floor",
+      "download_count": 120537,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "large_square_pattern_01",
+      "slot": "floor",
+      "name": "Large Square Pattern 01",
+      "match": "concrete",
+      "download_count": 119034,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "large_grey_tiles",
+      "slot": "floor",
+      "name": "Large Grey Tiles",
+      "match": "tiles",
+      "download_count": 117222,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "tiled_floor_001",
+      "slot": "floor",
+      "name": "Tiled Floor 001",
+      "match": "floor",
+      "download_count": 116716,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "laminate_floor",
+      "slot": "floor",
+      "name": "Laminate Floor",
+      "match": "floor",
+      "download_count": 114325,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "gravel_embedded_concrete",
+      "slot": "floor",
+      "name": "Gravel Embedded Concrete",
+      "match": "concrete",
+      "download_count": 111278,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "blue_metal_plate",
+      "slot": "floor",
+      "name": "Blue Metal Plate",
+      "match": "industrial",
+      "download_count": 106267,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "gravel_concrete_03",
+      "slot": "floor",
+      "name": "Gravel Concrete 03",
+      "match": "concrete",
+      "download_count": 105154,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_floor_01",
+      "slot": "floor",
+      "name": "Concrete Floor 01",
+      "match": "concrete",
+      "download_count": 102127,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "square_floor",
+      "slot": "floor",
+      "name": "Square Floor",
+      "match": "floor",
+      "download_count": 99003,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "floor_tiles_08",
+      "slot": "floor",
+      "name": "Floor Tiles 08",
+      "match": "floor",
+      "download_count": 95686,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "dark_wooden_planks",
+      "slot": "floor",
+      "name": "Dark Wooden Planks",
+      "match": "floor",
+      "download_count": 94861,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete",
+      "slot": "floor",
+      "name": "Concrete",
+      "match": "concrete",
+      "download_count": 92644,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "dirty_carpet",
+      "slot": "floor",
+      "name": "Dirty Carpet",
+      "match": "floor",
+      "download_count": 89856,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "granular_concrete",
+      "slot": "floor",
+      "name": "Granular Concrete",
+      "match": "concrete",
+      "download_count": 89674,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "herringbone_parquet",
+      "slot": "floor",
+      "name": "Herringbone Parquet",
+      "match": "floor",
+      "download_count": 88316,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_floor_painted",
+      "slot": "floor",
+      "name": "Concrete Floor Painted",
+      "match": "concrete",
+      "download_count": 88186,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "gravel_concrete",
+      "slot": "floor",
+      "name": "Gravel Concrete",
+      "match": "concrete",
+      "download_count": 81756,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "painted_concrete",
+      "slot": "floor",
+      "name": "Painted Concrete",
+      "match": "concrete",
+      "download_count": 78466,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "plank_flooring_04",
+      "slot": "floor",
+      "name": "Plank Flooring 04",
+      "match": "floor",
+      "download_count": 78129,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brushed_concrete",
+      "slot": "floor",
+      "name": "Brushed Concrete ",
+      "match": "concrete",
+      "download_count": 76863,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "asphalt_01",
+      "slot": "floor",
+      "name": "Asphalt 01",
+      "match": "asphalt",
+      "download_count": 74448,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "asphalt_pit_lane",
+      "slot": "floor",
+      "name": "Asphalt Pit Lane",
+      "match": "asphalt",
+      "download_count": 71842,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "cobblestone_floor_04",
+      "slot": "floor",
+      "name": "Cobblestone Floor 04",
+      "match": "floor",
+      "download_count": 69162,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "interior_tiles",
+      "slot": "floor",
+      "name": "Interior Tiles",
+      "match": "floor",
+      "download_count": 67778,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "dirty_concrete",
+      "slot": "floor",
+      "name": "Dirty Concrete",
+      "match": "concrete",
+      "download_count": 67343,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "floor_tiles_04",
+      "slot": "floor",
+      "name": "Floor Tiles 04",
+      "match": "floor",
+      "download_count": 66344,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rough_concrete",
+      "slot": "floor",
+      "name": "Rough Concrete",
+      "match": "concrete",
+      "download_count": 65753,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "painted_concrete_02",
+      "slot": "floor",
+      "name": "Painted Concrete 02",
+      "match": "concrete",
+      "download_count": 65413,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "pavement_02",
+      "slot": "floor",
+      "name": "Pavement 02",
+      "match": "floor",
+      "download_count": 63465,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "asphalt_track",
+      "slot": "floor",
+      "name": "Asphalt Track",
+      "match": "asphalt",
+      "download_count": 61407,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "slab_tiles",
+      "slot": "floor",
+      "name": "Slab Tiles",
+      "match": "floor",
+      "download_count": 60293,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "garage_floor",
+      "slot": "floor",
+      "name": "Garage Floor",
+      "match": "concrete",
+      "download_count": 60288,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stone_tiles",
+      "slot": "floor",
+      "name": "Stone Tiles",
+      "match": "floor",
+      "download_count": 60118,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "hexagonal_concrete_paving",
+      "slot": "floor",
+      "name": "Hexagonal Concrete Paving",
+      "match": "concrete",
+      "download_count": 58691,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "patterned_brick_floor",
+      "slot": "floor",
+      "name": "Patterned Brick Floor",
+      "match": "concrete",
+      "download_count": 58498,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "monastery_stone_floor",
+      "slot": "floor",
+      "name": "Monastery Stone Floor",
+      "match": "floor",
+      "download_count": 57706,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "t_brick_floor_002",
+      "slot": "floor",
+      "name": "Brick Floor 002",
+      "match": "concrete",
+      "download_count": 57315,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "floor_bricks_02",
+      "slot": "floor",
+      "name": "Floor Bricks 02",
+      "match": "floor",
+      "download_count": 57122,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "long_white_tiles",
+      "slot": "floor",
+      "name": "Long White Tiles",
+      "match": "tiles",
+      "download_count": 57093,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_pavement",
+      "slot": "floor",
+      "name": "Concrete Pavement",
+      "match": "concrete",
+      "download_count": 56014,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brick_floor",
+      "slot": "floor",
+      "name": "Brick Floor",
+      "match": "floor",
+      "download_count": 55794,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "diagonal_parquet",
+      "slot": "floor",
+      "name": "Diagonal Parquet",
+      "match": "floor",
+      "download_count": 54823,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "blue_floor_tiles_01",
+      "slot": "floor",
+      "name": "Blue Floor Tiles 01",
+      "match": "floor",
+      "download_count": 54084,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "cobblestone_floor_08",
+      "slot": "floor",
+      "name": "Cobblestone Floor 08",
+      "match": "floor",
+      "download_count": 52577,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brick_pavement_02",
+      "slot": "floor",
+      "name": "Brick Pavement 02",
+      "match": "floor",
+      "download_count": 51423,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "clay_floor_001",
+      "slot": "floor",
+      "name": "Clay Floor 001",
+      "match": "floor",
+      "download_count": 50974,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "floor_pavement",
+      "slot": "floor",
+      "name": "Floor Pavement",
+      "match": "floor",
+      "download_count": 50660,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "patio_tiles",
+      "slot": "floor",
+      "name": "Patio Tiles",
+      "match": "floor",
+      "download_count": 50085,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "scuffed_cement",
+      "slot": "floor",
+      "name": "Scuffed Cement",
+      "match": "concrete",
+      "download_count": 47711,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "hangar_concrete_floor",
+      "slot": "floor",
+      "name": "Hangar Concrete Floor",
+      "match": "concrete",
+      "download_count": 47615,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brick_floor_003",
+      "slot": "floor",
+      "name": "Brick Floor 003",
+      "match": "floor",
+      "download_count": 46761,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "floor_pattern_02",
+      "slot": "floor",
+      "name": "Floor Pattern 02",
+      "match": "floor",
+      "download_count": 45924,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "pavement_04",
+      "slot": "floor",
+      "name": "Pavement 04",
+      "match": "floor",
+      "download_count": 45646,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "plank_flooring",
+      "slot": "floor",
+      "name": "Plank Flooring",
+      "match": "floor",
+      "download_count": 42724,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "cracked_concrete",
+      "slot": "floor",
+      "name": "Cracked Concrete",
+      "match": "concrete",
+      "download_count": 42699,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "asphalt_06",
+      "slot": "floor",
+      "name": "Asphalt 06",
+      "match": "asphalt",
+      "download_count": 40813,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "square_floor_patern_01",
+      "slot": "floor",
+      "name": "Square Floor Patern 01",
+      "match": "floor",
+      "download_count": 40542,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "floor_tiles_09",
+      "slot": "floor",
+      "name": "Floor Tiles 09",
+      "match": "concrete",
+      "download_count": 40540,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "old_wood_floor",
+      "slot": "floor",
+      "name": "Old Wood Floor",
+      "match": "floor",
+      "download_count": 38809,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "clean_asphalt",
+      "slot": "floor",
+      "name": "Clean Asphalt",
+      "match": "asphalt",
+      "download_count": 37222,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brushed_concrete_03",
+      "slot": "floor",
+      "name": "Brushed Concrete 03",
+      "match": "concrete",
+      "download_count": 36882,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "floor_pattern_01",
+      "slot": "floor",
+      "name": "Floor Pattern 01",
+      "match": "floor",
+      "download_count": 36396,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "pavement_01",
+      "slot": "floor",
+      "name": "Pavement 01",
+      "match": "tiles",
+      "download_count": 36092,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_floor_damaged_01",
+      "slot": "floor",
+      "name": "Concrete Floor Damaged 01",
+      "match": "concrete",
+      "download_count": 35682,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "pebble_cemented_floor",
+      "slot": "floor",
+      "name": "Pebble Cemented Floor",
+      "match": "floor",
+      "download_count": 34831,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "mossy_cobblestone",
+      "slot": "floor",
+      "name": "Mossy Cobblestone",
+      "match": "floor",
+      "download_count": 34091,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "asphalt_floor",
+      "slot": "floor",
+      "name": "Asphalt Floor",
+      "match": "floor",
+      "download_count": 33677,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "plank_flooring_03",
+      "slot": "floor",
+      "name": "Plank Flooring 03",
+      "match": "floor",
+      "download_count": 31859,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "gravel_floor_02",
+      "slot": "floor",
+      "name": "Gravel Floor 02",
+      "match": "floor",
+      "download_count": 31689,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "floor_klinkers_04",
+      "slot": "floor",
+      "name": "Floor Klinkers 04",
+      "match": "floor",
+      "download_count": 31478,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "cobblestone_floor_07",
+      "slot": "floor",
+      "name": "Cobblestone Floor 07",
+      "match": "floor",
+      "download_count": 30831,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brushed_concrete_2",
+      "slot": "floor",
+      "name": "Brushed Concrete 2",
+      "match": "concrete",
+      "download_count": 30377,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rebar_reinforced_concrete",
+      "slot": "floor",
+      "name": "Rebar Reinforced Concrete",
+      "match": "concrete",
+      "download_count": 29752,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "worn_tile_floor",
+      "slot": "floor",
+      "name": "Worn Tile Floor",
+      "match": "floor",
+      "download_count": 29272,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_floor",
+      "slot": "floor",
+      "name": "Concrete Floor",
+      "match": "concrete",
+      "download_count": 29098,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "cobblestone_floor_001",
+      "slot": "floor",
+      "name": "Cobblestone Floor 001",
+      "match": "floor",
+      "download_count": 28636,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "checkered_pavement_tiles",
+      "slot": "floor",
+      "name": "Checkered Pavement Tiles",
+      "match": "concrete",
+      "download_count": 28112,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "patterned_brick_floor_02",
+      "slot": "floor",
+      "name": "Patterned Brick Floor 02",
+      "match": "floor",
+      "download_count": 27982,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stone_embedded_tiles",
+      "slot": "floor",
+      "name": "Stone Embedded Tiles",
+      "match": "tiles",
+      "download_count": 27436,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stone_tiles_03",
+      "slot": "floor",
+      "name": "Stone Tiles 03",
+      "match": "floor",
+      "download_count": 25479,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "floor_klinkers_01",
+      "slot": "floor",
+      "name": "Floor Klinkers 01",
+      "match": "floor",
+      "download_count": 25344,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "cobblestone_floor_03",
+      "slot": "floor",
+      "name": "Cobblestone Floor 03",
+      "match": "floor",
+      "download_count": 25119,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "cobblestone_floor_13",
+      "slot": "floor",
+      "name": "Cobblestone Floor 13",
+      "match": "floor",
+      "download_count": 25050,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "granite_tile_04",
+      "slot": "floor",
+      "name": "Granite Tile 04",
+      "match": "tiles",
+      "download_count": 24578,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "cobblestone_floor_02",
+      "slot": "floor",
+      "name": "Cobblestone Floor 02",
+      "match": "floor",
+      "download_count": 24284,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_floor_worn_02",
+      "slot": "floor",
+      "name": "Concrete Floor Worn 02",
+      "match": "concrete",
+      "download_count": 24121,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_tile_facade",
+      "slot": "floor",
+      "name": "Concrete Tile Facade",
+      "match": "concrete",
+      "download_count": 23549,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rubberized_track",
+      "slot": "floor",
+      "name": "Rubberized Track",
+      "match": "floor",
+      "download_count": 23091,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_tiles_02",
+      "slot": "floor",
+      "name": "Concrete Tiles 02",
+      "match": "concrete",
+      "download_count": 22199,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_pavers",
+      "slot": "floor",
+      "name": "Concrete Pavers",
+      "match": "concrete",
+      "download_count": 21988,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "cobblestone_floor_05",
+      "slot": "floor",
+      "name": "Cobblestone Floor 05",
+      "match": "floor",
+      "download_count": 21658,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "cobblestone_03",
+      "slot": "floor",
+      "name": "Cobblestone 03",
+      "match": "concrete",
+      "download_count": 21384,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rectangular_parquet",
+      "slot": "floor",
+      "name": "Rectangular Parquet",
+      "match": "floor",
+      "download_count": 20458,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brown_floor_tiles",
+      "slot": "floor",
+      "name": "Brown Floor Tilles",
+      "match": "floor",
+      "download_count": 20339,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "cracked_red_ground",
+      "slot": "floor",
+      "name": "Cracked Red Ground",
+      "match": "floor",
+      "download_count": 19979,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_moss",
+      "slot": "floor",
+      "name": "Concrete Moss",
+      "match": "concrete",
+      "download_count": 19779,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "pavement_05",
+      "slot": "floor",
+      "name": "Pavement 05",
+      "match": "floor",
+      "download_count": 19404,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "cobblestone_floor_01",
+      "slot": "floor",
+      "name": "Cobblestone Floor 01",
+      "match": "floor",
+      "download_count": 19263,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "grey_cartago_02",
+      "slot": "floor",
+      "name": "Grey Cartago 02",
+      "match": "floor",
+      "download_count": 18871,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "plank_flooring_02",
+      "slot": "floor",
+      "name": "Plank Flooring 02",
+      "match": "floor",
+      "download_count": 18751,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "square_tiles_03",
+      "slot": "floor",
+      "name": "Square Tiles 03",
+      "match": "floor",
+      "download_count": 18708,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "short_bricks_floor",
+      "slot": "floor",
+      "name": "Short Bricks Floor",
+      "match": "floor",
+      "download_count": 18553,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "slate_driveway",
+      "slot": "floor",
+      "name": "Slate Driveway",
+      "match": "concrete",
+      "download_count": 18153,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "running_track",
+      "slot": "floor",
+      "name": "Running Track",
+      "match": "floor",
+      "download_count": 18090,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "square_tiles",
+      "slot": "floor",
+      "name": "Square Tiles",
+      "match": "tiles",
+      "download_count": 17899,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "slate_floor",
+      "slot": "floor",
+      "name": "Slate Floor",
+      "match": "floor",
+      "download_count": 17369,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_debris",
+      "slot": "floor",
+      "name": "Concrete Debris",
+      "match": "concrete",
+      "download_count": 17099,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "worn_brick_floor",
+      "slot": "floor",
+      "name": "Worn Brick Floor",
+      "match": "floor",
+      "download_count": 16944,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stenciled_brick_floor",
+      "slot": "floor",
+      "name": "Stenciled Brick Floor",
+      "match": "concrete",
+      "download_count": 16854,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "old_linoleum_flooring_01",
+      "slot": "floor",
+      "name": "Old Linoleum Flooring 01",
+      "match": "floor",
+      "download_count": 16292,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "square_cobblestone",
+      "slot": "floor",
+      "name": "Square Cobblestone",
+      "match": "concrete",
+      "download_count": 16192,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "slate_floor_02",
+      "slot": "floor",
+      "name": "Slate Floor 02",
+      "match": "floor",
+      "download_count": 16102,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "marble_tiles",
+      "slot": "floor",
+      "name": "Marble Tiles",
+      "match": "floor",
+      "download_count": 16068,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "asphalt_03",
+      "slot": "floor",
+      "name": "Asphalt 03",
+      "match": "floor",
+      "download_count": 15581,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "square_concrete_pavers",
+      "slot": "floor",
+      "name": "Square Concrete Pavers",
+      "match": "concrete",
+      "download_count": 15396,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "old_wooden_floor_03",
+      "slot": "floor",
+      "name": "Old Wooden Floor 03",
+      "match": "floor",
+      "download_count": 14818,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "pavement_06",
+      "slot": "floor",
+      "name": "Pavement 06",
+      "match": "floor",
+      "download_count": 14422,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "gravel_concrete_02",
+      "slot": "floor",
+      "name": "Gravel Concrete 02",
+      "match": "concrete",
+      "download_count": 13591,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "patterned_concrete_pavers",
+      "slot": "floor",
+      "name": "Patterned Concrete Pavers",
+      "match": "concrete",
+      "download_count": 13461,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "linoleum_brown",
+      "slot": "floor",
+      "name": "Linoleum Brown",
+      "match": "floor",
+      "download_count": 12829,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "cobblestone_floor_06",
+      "slot": "floor",
+      "name": "Cobblestone Floor 06",
+      "match": "floor",
+      "download_count": 12628,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_floor_03",
+      "slot": "floor",
+      "name": "Concrete Floor 03",
+      "match": "concrete",
+      "download_count": 12343,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "marble_mosaic_tiles",
+      "slot": "floor",
+      "name": "Marble Mosaic Tiles",
+      "match": "floor",
+      "download_count": 11714,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "cobblestone_floor_09",
+      "slot": "floor",
+      "name": "Cobblestone Floor 09",
+      "match": "floor",
+      "download_count": 11339,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "damaged_concrete_floor",
+      "slot": "floor",
+      "name": "Damaged Concrete Floor",
+      "match": "concrete",
+      "download_count": 11327,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "raw_wooden_floor_01",
+      "slot": "floor",
+      "name": "Raw Wooden Floor 01",
+      "match": "floor",
+      "download_count": 11223,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "square_tiles_02",
+      "slot": "floor",
+      "name": "Square Tiles 02",
+      "match": "tiles",
+      "download_count": 11146,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "grey_cartago_03",
+      "slot": "floor",
+      "name": "Grey Cartago 03",
+      "match": "floor",
+      "download_count": 11037,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "wooden_floor_01",
+      "slot": "floor",
+      "name": "Wooden Floor 01",
+      "match": "floor",
+      "download_count": 10919,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brushed_concrete_04",
+      "slot": "floor",
+      "name": "Brushed Concrete 04",
+      "match": "concrete",
+      "download_count": 10909,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rubble",
+      "slot": "floor",
+      "name": "Rubble",
+      "match": "concrete",
+      "download_count": 10651,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stone_floor",
+      "slot": "floor",
+      "name": "Stone Floor",
+      "match": "floor",
+      "download_count": 10440,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "terrazzo_tiles",
+      "slot": "floor",
+      "name": "Terrazzo Tiles",
+      "match": "floor",
+      "download_count": 10264,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_pavement_03",
+      "slot": "floor",
+      "name": "Concrete Pavement 03",
+      "match": "concrete",
+      "download_count": 10125,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "herringbone_brick_02",
+      "slot": "floor",
+      "name": "Herringbone Brick 02",
+      "match": "floor",
+      "download_count": 10107,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "smooth_concrete_floor",
+      "slot": "floor",
+      "name": "Smooth Concrete Floor",
+      "match": "concrete",
+      "download_count": 9786,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "mossy_brick_floor",
+      "slot": "floor",
+      "name": "Mossy Brick Floor",
+      "match": "floor",
+      "download_count": 9481,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "cobblestone_embedded_asphalt",
+      "slot": "floor",
+      "name": "Cobblestone Embedded Asphalt",
+      "match": "asphalt",
+      "download_count": 9477,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "granite_tile_02",
+      "slot": "floor",
+      "name": "Granite Tile 02",
+      "match": "floor",
+      "download_count": 9382,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "patterned_paving_02",
+      "slot": "floor",
+      "name": "Patterned Paving 02",
+      "match": "floor",
+      "download_count": 9121,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "damaged_concrete_floor_02",
+      "slot": "floor",
+      "name": "Damaged Concrete Floor 02",
+      "match": "concrete",
+      "download_count": 8891,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "precast_stone_paving",
+      "slot": "floor",
+      "name": "Precast Stone Paving",
+      "match": "concrete",
+      "download_count": 8606,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rectangular_paving",
+      "slot": "floor",
+      "name": "Rectangular Paving",
+      "match": "floor",
+      "download_count": 8582,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "cracked_concrete_02",
+      "slot": "floor",
+      "name": "Cracked Concrete 02",
+      "match": "concrete",
+      "download_count": 8532,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "gravel_floor_04",
+      "slot": "floor",
+      "name": "Gravel Floor 04",
+      "match": "floor",
+      "download_count": 8311,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "grey_cartago_01",
+      "slot": "floor",
+      "name": "Grey Cartago 01",
+      "match": "floor",
+      "download_count": 8162,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_pavers_02",
+      "slot": "floor",
+      "name": "Concrete Pavers 02",
+      "match": "concrete",
+      "download_count": 8133,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "gravel_concrete_04",
+      "slot": "floor",
+      "name": "Gravel Concrete 04",
+      "match": "concrete",
+      "download_count": 8047,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_tiles",
+      "slot": "floor",
+      "name": "Concrete Tiles",
+      "match": "concrete",
+      "download_count": 7800,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "grey_tiles",
+      "slot": "floor",
+      "name": "Grey Tiles",
+      "match": "concrete",
+      "download_count": 7785,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "pebble_embedded_concrete_02",
+      "slot": "floor",
+      "name": "Pebble Embedded Concrete 02",
+      "match": "concrete",
+      "download_count": 7660,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "damaged_concrete_floor_03",
+      "slot": "floor",
+      "name": "Damaged Concrete Floor 03",
+      "match": "concrete",
+      "download_count": 7531,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "worn_patterned_pavers",
+      "slot": "floor",
+      "name": "Worn Patterned Pavers",
+      "match": "concrete",
+      "download_count": 7485,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "raked_dirt",
+      "slot": "floor",
+      "name": "Raked Dirt",
+      "match": "floor",
+      "download_count": 7385,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "worn_asphalt",
+      "slot": "floor",
+      "name": "Worn Asphalt",
+      "match": "asphalt",
+      "download_count": 7346,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "worn_concrete_floor",
+      "slot": "floor",
+      "name": "Worn Concrete Floor",
+      "match": "concrete",
+      "download_count": 7335,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "asphalt_05",
+      "slot": "floor",
+      "name": "Asphalt 05",
+      "match": "floor",
+      "download_count": 7245,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "patterned_concrete_pavers_02",
+      "slot": "floor",
+      "name": "Patterned Concrete Pavers 02",
+      "match": "concrete",
+      "download_count": 6900,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "mixed_stone_tiles",
+      "slot": "floor",
+      "name": "Mixed Stone Tiles",
+      "match": "floor",
+      "download_count": 6849,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "patterned_brick_floor_03",
+      "slot": "floor",
+      "name": "Patterned Brick Floor 03",
+      "match": "floor",
+      "download_count": 6699,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "herringbone_concrete_tile",
+      "slot": "floor",
+      "name": "Herringbone Concrete Tile",
+      "match": "concrete",
+      "download_count": 6677,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "tatami_mat",
+      "slot": "floor",
+      "name": "Tatami Mat",
+      "match": "floor",
+      "download_count": 6675,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "recycled_brick_floor",
+      "slot": "floor",
+      "name": "Recycled Brick Floor",
+      "match": "floor",
+      "download_count": 6475,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rectangular_facade_tiles",
+      "slot": "floor",
+      "name": "Rectangular Facade Tiles",
+      "match": "concrete",
+      "download_count": 6447,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "terracotta_floor_tiles",
+      "slot": "floor",
+      "name": "Terracotta Floor Tiles",
+      "match": "floor",
+      "download_count": 6337,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "dirty_tiles",
+      "slot": "floor",
+      "name": "Dirty Tiles",
+      "match": "floor",
+      "download_count": 6276,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "patterned_slate_tiles",
+      "slot": "floor",
+      "name": "Patterned Slate Tiles",
+      "match": "tiles",
+      "download_count": 6216,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "wooden_floor_02",
+      "slot": "floor",
+      "name": "Wooden Floor 02",
+      "match": "floor",
+      "download_count": 6173,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brick_floor_02",
+      "slot": "floor",
+      "name": "Brick Floor 02",
+      "match": "floor",
+      "download_count": 5913,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "tarred_gravel",
+      "slot": "floor",
+      "name": "Tarred Gravel",
+      "match": "floor",
+      "download_count": 5848,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "interlocking_concrete_pavers",
+      "slot": "floor",
+      "name": "Interlocking Concrete Pavers",
+      "match": "concrete",
+      "download_count": 5181,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "multicolored_pebble_floor",
+      "slot": "floor",
+      "name": "Multicolored Pebble Floor",
+      "match": "floor",
+      "download_count": 5158,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "gravel_floor_03",
+      "slot": "floor",
+      "name": "Gravel Floor 03",
+      "match": "floor",
+      "download_count": 4976,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "anti_slip_concrete",
+      "slot": "floor",
+      "name": "Anti Slip Concrete",
+      "match": "concrete",
+      "download_count": 4860,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "pebble_embedded_pavement",
+      "slot": "floor",
+      "name": "Pebble Embedded Pavement",
+      "match": "concrete",
+      "download_count": 4771,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "patterned_terracotta_tiling",
+      "slot": "floor",
+      "name": "Patterned Terracotta Tiling",
+      "match": "floor",
+      "download_count": 4756,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "asphalt_07",
+      "slot": "floor",
+      "name": "Asphalt 07",
+      "match": "asphalt",
+      "download_count": 4689,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stone_pavers",
+      "slot": "floor",
+      "name": "Stone Pavers",
+      "match": "concrete",
+      "download_count": 4435,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "gravel_embedded_concrete_02",
+      "slot": "floor",
+      "name": "Gravel Embedded Concrete 02",
+      "match": "concrete",
+      "download_count": 4358,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brick_villa_floor",
+      "slot": "floor",
+      "name": "Brick Villa Floor",
+      "match": "floor",
+      "download_count": 4266,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "overgrown_concrete_pavers",
+      "slot": "floor",
+      "name": "Overgrown Concrete Pavers",
+      "match": "concrete",
+      "download_count": 4099,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "anti_skid_tiles",
+      "slot": "floor",
+      "name": "Anti Skid Tiles",
+      "match": "tiles",
+      "download_count": 4018,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "slate_floor_03",
+      "slot": "floor",
+      "name": "Slate Floor 03",
+      "match": "floor",
+      "download_count": 4005,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "wood_textured_concrete",
+      "slot": "floor",
+      "name": "Wood Textured Concrete",
+      "match": "concrete",
+      "download_count": 3776,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "road_damaged_2",
+      "slot": "floor",
+      "name": "Road Damaged 2",
+      "match": "asphalt",
+      "download_count": 3602,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "road_damaged",
+      "slot": "floor",
+      "name": "Road Damaged",
+      "match": "asphalt",
+      "download_count": 3541,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "flower_scattered_asphalt",
+      "slot": "floor",
+      "name": "Flower Scattered Asphalt",
+      "match": "asphalt",
+      "download_count": 3466,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "patterned_concrete_pavers_03",
+      "slot": "floor",
+      "name": "Patterned Concrete Pavers 03",
+      "match": "concrete",
+      "download_count": 2971,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "pebble_embedded_concrete",
+      "slot": "floor",
+      "name": "Pebble Embedded Concrete",
+      "match": "concrete",
+      "download_count": 2763,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "grooved_concrete_driveway",
+      "slot": "floor",
+      "name": "Grooved Concrete Driveway",
+      "match": "concrete",
+      "download_count": 2671,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "herringbone_concrete_tile_02",
+      "slot": "floor",
+      "name": "Herringbone Concrete Tile 02",
+      "match": "concrete",
+      "download_count": 2618,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "embedded_plank_flooring",
+      "slot": "floor",
+      "name": "Embedded Plank Flooring",
+      "match": "floor",
+      "download_count": 2493,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_pavers_03",
+      "slot": "floor",
+      "name": "Concrete Pavers 03",
+      "match": "concrete",
+      "download_count": 2129,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "old_mosaic_floor",
+      "slot": "floor",
+      "name": "Old Mosaic Floor",
+      "match": "floor",
+      "download_count": 2051,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "chipped_concrete",
+      "slot": "floor",
+      "name": "Chipped Concrete",
+      "match": "concrete",
+      "download_count": 2046,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "cobblestone_04",
+      "slot": "floor",
+      "name": "Cobblestone 04",
+      "match": "concrete",
+      "download_count": 1805,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "road_damaged_clean",
+      "slot": "floor",
+      "name": "Road Damaged Clean",
+      "match": "asphalt",
+      "download_count": 1419,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "square_pavers",
+      "slot": "floor",
+      "name": "Square Pavers",
+      "match": "floor",
+      "download_count": 1297,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "worn_brick_path",
+      "slot": "floor",
+      "name": "Worn Brick Path",
+      "match": "floor",
+      "download_count": 1239,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rectangular_facade_tiles_02",
+      "slot": "floor",
+      "name": "Rectangular Facade Tiles 02",
+      "match": "concrete",
+      "download_count": 1052,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "tatami_mat_borderless",
+      "slot": "floor",
+      "name": "Tatami Mat Borderless",
+      "match": "floor",
+      "download_count": 834,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "dashed_anti_skid_tiles",
+      "slot": "floor",
+      "name": "Dashed Anti Skid Tiles",
+      "match": "floor",
+      "download_count": 745,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stadium_limestone_gravel_floor",
+      "slot": "floor",
+      "name": "Stadium Limestone Gravel Floor",
+      "match": "floor",
+      "download_count": 434,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "beige_wall_001",
+      "slot": "wall",
+      "name": "Beige Wall 001",
+      "match": "wall",
+      "download_count": 436432,
+      "asset_id": "G3D-PH-TEX-BEIGE_WALL_001",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, maps valid, within the size limits",
+      "maps": [
+        "Diffuse",
+        "arm",
+        "nor_gl"
+      ]
+    },
+    {
+      "candidate_id": "painted_plaster_wall",
+      "slot": "wall",
+      "name": "Painted Plaster Wall",
+      "match": "plaster",
+      "download_count": 320314,
+      "asset_id": "G3D-PH-TEX-PAINTED_PLASTER_WALL",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, maps valid, within the size limits",
+      "maps": [
+        "Diffuse",
+        "arm",
+        "nor_gl"
+      ]
+    },
+    {
+      "candidate_id": "wood_cabinet_worn_long",
+      "slot": "wall",
+      "name": "Wood Cabinet Worn Long",
+      "match": "wall",
+      "download_count": 281731,
+      "asset_id": "G3D-PH-TEX-WOOD_CABINET_WORN_LONG",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, maps valid, within the size limits",
+      "maps": [
+        "Diffuse",
+        "arm",
+        "nor_gl"
+      ]
+    },
+    {
+      "candidate_id": "white_plaster_02",
+      "slot": "wall",
+      "name": "White Plaster 02",
+      "match": "plaster",
+      "download_count": 230778,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "red_brick",
+      "slot": "wall",
+      "name": "Red Brick",
+      "match": "wall",
+      "download_count": 191681,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "synthetic_wood",
+      "slot": "wall",
+      "name": "Synthetic Wood",
+      "match": "wall",
+      "download_count": 154847,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "weathered_planks",
+      "slot": "wall",
+      "name": "Weathered Planks",
+      "match": "wall",
+      "download_count": 143935,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "cracked_concrete_wall",
+      "slot": "wall",
+      "name": "Cracked Concrete Wall",
+      "match": "plaster",
+      "download_count": 139113,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rustic_stone_wall_02",
+      "slot": "wall",
+      "name": "Rustic Stone Wall 02",
+      "match": "wall",
+      "download_count": 135624,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "grey_plaster",
+      "slot": "wall",
+      "name": "Grey Plaster",
+      "match": "plaster",
+      "download_count": 127195,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "floor_tiles_02",
+      "slot": "wall",
+      "name": "Floor Tiles 02",
+      "match": "wall",
+      "download_count": 124554,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "plaster_grey_04",
+      "slot": "wall",
+      "name": "Plaster Grey 04",
+      "match": "plaster",
+      "download_count": 121557,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "sandstone_cracks",
+      "slot": "wall",
+      "name": "Sandstone Cracks",
+      "match": "plaster",
+      "download_count": 120740,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brick_wall_001",
+      "slot": "wall",
+      "name": "Brick Wall 001",
+      "match": "wall",
+      "download_count": 117075,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stone_brick_wall_001",
+      "slot": "wall",
+      "name": "Stone Brick Wall 001",
+      "match": "wall",
+      "download_count": 114838,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stone_wall",
+      "slot": "wall",
+      "name": "Stone Wall",
+      "match": "wall",
+      "download_count": 114009,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_wall_003",
+      "slot": "wall",
+      "name": "Concrete Wall 003",
+      "match": "concrete wall",
+      "download_count": 110411,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "factory_wall",
+      "slot": "wall",
+      "name": "Factory Wall",
+      "match": "wall",
+      "download_count": 108996,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "wood_peeling_paint_weathered",
+      "slot": "wall",
+      "name": "Wood Peeling Paint Weathered",
+      "match": "wall",
+      "download_count": 106425,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "corrugated_iron",
+      "slot": "wall",
+      "name": "Corrugated Iron",
+      "match": "corrugated",
+      "download_count": 105049,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "castle_wall_slates",
+      "slot": "wall",
+      "name": "Castle Wall Slates",
+      "match": "wall",
+      "download_count": 101120,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "plastered_wall",
+      "slot": "wall",
+      "name": "Plastered Wall",
+      "match": "plaster",
+      "download_count": 94034,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "broken_wall",
+      "slot": "wall",
+      "name": "Broken Wall",
+      "match": "wall",
+      "download_count": 93471,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "corrugated_iron_02",
+      "slot": "wall",
+      "name": "Corrugated Iron 02",
+      "match": "corrugated",
+      "download_count": 89468,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brick_wall_006",
+      "slot": "wall",
+      "name": "Brick Wall 006",
+      "match": "wall",
+      "download_count": 89376,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_wall_007",
+      "slot": "wall",
+      "name": "Concrete Wall 007",
+      "match": "plaster",
+      "download_count": 87599,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rough_block_wall",
+      "slot": "wall",
+      "name": "Rough Block Wall",
+      "match": "wall",
+      "download_count": 86745,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "white_rough_plaster",
+      "slot": "wall",
+      "name": "White Rough Plaster",
+      "match": "plaster",
+      "download_count": 85535,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "beige_wall_002",
+      "slot": "wall",
+      "name": "Beige Wall 002",
+      "match": "wall",
+      "download_count": 85253,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "raw_plank_wall",
+      "slot": "wall",
+      "name": "Raw Plank Wall",
+      "match": "wall",
+      "download_count": 84792,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "plastered_wall_04",
+      "slot": "wall",
+      "name": "Plastered Wall 04",
+      "match": "plaster",
+      "download_count": 83756,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "plastered_stone_wall",
+      "slot": "wall",
+      "name": "Plastered Stone Wall",
+      "match": "plaster",
+      "download_count": 83237,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_wall_008",
+      "slot": "wall",
+      "name": "Concrete Wall 008",
+      "match": "plaster",
+      "download_count": 82004,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "grey_plaster_02",
+      "slot": "wall",
+      "name": "Grey Plaster 02",
+      "match": "plaster",
+      "download_count": 79536,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "medieval_red_brick",
+      "slot": "wall",
+      "name": "Medieval Red Brick",
+      "match": "wall",
+      "download_count": 72423,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rough_plasterbrick_05",
+      "slot": "wall",
+      "name": "Rough Plasterbrick 05",
+      "match": "plaster",
+      "download_count": 71883,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "plastered_wall_03",
+      "slot": "wall",
+      "name": "Plastered Wall 03",
+      "match": "plaster",
+      "download_count": 69558,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_wall_001",
+      "slot": "wall",
+      "name": "Concrete Wall 001",
+      "match": "plaster",
+      "download_count": 66877,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "plastered_wall_05",
+      "slot": "wall",
+      "name": "Plastered Wall 05",
+      "match": "plaster",
+      "download_count": 66618,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "red_plaster_weathered",
+      "slot": "wall",
+      "name": "Red Plaster Weathered",
+      "match": "plaster",
+      "download_count": 62641,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "medieval_wall_01",
+      "slot": "wall",
+      "name": "Medieval Wall 01",
+      "match": "plaster",
+      "download_count": 61728,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "plaster_brick_pattern",
+      "slot": "wall",
+      "name": "Plaster Brick Pattern",
+      "match": "plaster",
+      "download_count": 60168,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stone_tiles",
+      "slot": "wall",
+      "name": "Stone Tiles",
+      "match": "wall",
+      "download_count": 60118,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brick_wall_005",
+      "slot": "wall",
+      "name": "Brick Wall 005",
+      "match": "wall",
+      "download_count": 58780,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "damaged_plaster",
+      "slot": "wall",
+      "name": "Damaged Plaster",
+      "match": "plaster",
+      "download_count": 58369,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_brick_wall_001",
+      "slot": "wall",
+      "name": "Concrete Brick Wall 001",
+      "match": "wall",
+      "download_count": 57613,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_wall_004",
+      "slot": "wall",
+      "name": "Concrete Wall 004",
+      "match": "concrete wall",
+      "download_count": 56766,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "white_plaster_rough_02",
+      "slot": "wall",
+      "name": "White Plaster Rough 02",
+      "match": "plaster",
+      "download_count": 55285,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "box_profile_metal_sheet",
+      "slot": "wall",
+      "name": "Box Profile Metal Sheet",
+      "match": "corrugated",
+      "download_count": 54764,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "broken_brick_wall",
+      "slot": "wall",
+      "name": "Broken Brick Wall",
+      "match": "wall",
+      "download_count": 52923,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brick_wall_02",
+      "slot": "wall",
+      "name": "Brick Wall 02",
+      "match": "wall",
+      "download_count": 52598,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "wall_bricks_plaster",
+      "slot": "wall",
+      "name": "Wall Bricks Plaster",
+      "match": "plaster",
+      "download_count": 51944,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "large_sandstone_blocks_01",
+      "slot": "wall",
+      "name": "Large Sandstone Blocks 01",
+      "match": "wall",
+      "download_count": 51757,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_layers",
+      "slot": "wall",
+      "name": "Concrete Layers",
+      "match": "wall",
+      "download_count": 49306,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "plastered_wall_02",
+      "slot": "wall",
+      "name": "Plastered Wall 02",
+      "match": "plaster",
+      "download_count": 47953,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brick_wall_09",
+      "slot": "wall",
+      "name": "Brick Wall 09",
+      "match": "wall",
+      "download_count": 47480,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brick_wall_003",
+      "slot": "wall",
+      "name": "Brick Wall 003",
+      "match": "wall",
+      "download_count": 47414,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "castle_wall_varriation",
+      "slot": "wall",
+      "name": "Castle Wall Variation",
+      "match": "wall",
+      "download_count": 46643,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_wall_006",
+      "slot": "wall",
+      "name": "Concrete Wall 006",
+      "match": "plaster",
+      "download_count": 46098,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "plaster_brick_01",
+      "slot": "wall",
+      "name": "Plaster Brick 01",
+      "match": "plaster",
+      "download_count": 45101,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "dark_brick_wall",
+      "slot": "wall",
+      "name": "Dark Brick Wall",
+      "match": "wall",
+      "download_count": 43953,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rough_plaster_broken",
+      "slot": "wall",
+      "name": "Rough Plaster Broken",
+      "match": "plaster",
+      "download_count": 43857,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stone_wall_04",
+      "slot": "wall",
+      "name": "Stone Wall 04",
+      "match": "wall",
+      "download_count": 43821,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rough_plaster_03",
+      "slot": "wall",
+      "name": "Rough Plaster 03",
+      "match": "plaster",
+      "download_count": 43034,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "white_stucco",
+      "slot": "wall",
+      "name": "White Stucco",
+      "match": "plaster",
+      "download_count": 42475,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "grey_plaster_03",
+      "slot": "wall",
+      "name": "Grey Plaster 03",
+      "match": "plaster",
+      "download_count": 41697,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "yellow_plaster",
+      "slot": "wall",
+      "name": "Yellow Plaster",
+      "match": "plaster",
+      "download_count": 40064,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "coral_fort_wall_01",
+      "slot": "wall",
+      "name": "Coral Fort Wall 01",
+      "match": "wall",
+      "download_count": 39721,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "coral_fort_wall_02",
+      "slot": "wall",
+      "name": "Coral Fort Wall 02",
+      "match": "wall",
+      "download_count": 39413,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "red_brick_plaster_patch_02",
+      "slot": "wall",
+      "name": "Red Brick Plaster Patch 02",
+      "match": "plaster",
+      "download_count": 38099,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stone_tile_wall",
+      "slot": "wall",
+      "name": "Stone Tile Wall",
+      "match": "wall",
+      "download_count": 37980,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brick_wall_04",
+      "slot": "wall",
+      "name": "Brick Wall 04",
+      "match": "plaster",
+      "download_count": 37701,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "yellow_bricks",
+      "slot": "wall",
+      "name": "Yellow Bricks",
+      "match": "wall",
+      "download_count": 35755,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "white_plaster_rough_01",
+      "slot": "wall",
+      "name": "White Plaster Rough 01",
+      "match": "plaster",
+      "download_count": 35363,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "mixed_brick_wall",
+      "slot": "wall",
+      "name": "Mixed Brick Wall",
+      "match": "wall",
+      "download_count": 35132,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rough_plaster_brick",
+      "slot": "wall",
+      "name": "Rough Plaster Brick",
+      "match": "plaster",
+      "download_count": 34943,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "beam_wall_01",
+      "slot": "wall",
+      "name": "Beam Wall 01",
+      "match": "wall",
+      "download_count": 34544,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rustic_stone_wall",
+      "slot": "wall",
+      "name": "Rustic Stone Wall",
+      "match": "wall",
+      "download_count": 34168,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rough_plaster_brick_04",
+      "slot": "wall",
+      "name": "Rough Plaster Brick 04",
+      "match": "plaster",
+      "download_count": 34003,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "white_sandstone_bricks",
+      "slot": "wall",
+      "name": "White Sandstone Bricks",
+      "match": "plaster",
+      "download_count": 32512,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "seaworn_stone_tiles",
+      "slot": "wall",
+      "name": "Seaworn Stone Tiles",
+      "match": "wall",
+      "download_count": 31215,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "medieval_blocks_06",
+      "slot": "wall",
+      "name": "Medieval Blocks 06",
+      "match": "wall",
+      "download_count": 31072,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rough_plaster_brick_02",
+      "slot": "wall",
+      "name": "Rough Plaster Brick 02",
+      "match": "plaster",
+      "download_count": 30109,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "patterned_brick_wall",
+      "slot": "wall",
+      "name": "Patterned Brick Wall",
+      "match": "wall",
+      "download_count": 29909,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "t_concrete_wall_002",
+      "slot": "wall",
+      "name": "Concrete Wall 002",
+      "match": "concrete wall",
+      "download_count": 26772,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_wall_005",
+      "slot": "wall",
+      "name": "Concrete Wall 005",
+      "match": "concrete wall",
+      "download_count": 25660,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "patterned_clay_plaster",
+      "slot": "wall",
+      "name": "Patterned Clay Plaster",
+      "match": "plaster",
+      "download_count": 25063,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "wood_plank_wall",
+      "slot": "wall",
+      "name": "Wood Plank Wall",
+      "match": "wall",
+      "download_count": 24987,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "red_bricks_02",
+      "slot": "wall",
+      "name": "Red Bricks 02",
+      "match": "plaster",
+      "download_count": 24688,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_wall_009",
+      "slot": "wall",
+      "name": "Concrete Wall 009",
+      "match": "plaster",
+      "download_count": 24528,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "wood_trunk_wall",
+      "slot": "wall",
+      "name": "Wood Trunk Wall",
+      "match": "wall",
+      "download_count": 24379,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brick_wall_08",
+      "slot": "wall",
+      "name": "Brick Wall 08",
+      "match": "wall",
+      "download_count": 23996,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_tile_facade",
+      "slot": "wall",
+      "name": "Concrete Tile Facade",
+      "match": "concrete wall",
+      "download_count": 23549,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "worn_mossy_plasterwall",
+      "slot": "wall",
+      "name": "Worn Mossy Plasterwall",
+      "match": "plaster",
+      "download_count": 23528,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stone_wall_02",
+      "slot": "wall",
+      "name": "Stone Wall 02",
+      "match": "wall",
+      "download_count": 22685,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "large_sandstone_blocks",
+      "slot": "wall",
+      "name": "Large Sandstone Blocks",
+      "match": "wall",
+      "download_count": 21877,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "coral_stone_wall",
+      "slot": "wall",
+      "name": "Coral Stone Wall",
+      "match": "wall",
+      "download_count": 21821,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "sandstone_brick_wall_01",
+      "slot": "wall",
+      "name": "Sandstone Brick Wall 01",
+      "match": "wall",
+      "download_count": 21576,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "clay_plaster",
+      "slot": "wall",
+      "name": "Clay Plaster",
+      "match": "plaster",
+      "download_count": 21405,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brick_wall_10",
+      "slot": "wall",
+      "name": "Brick Wall 10",
+      "match": "wall",
+      "download_count": 20259,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "defense_wall",
+      "slot": "wall",
+      "name": "Defense Wall",
+      "match": "wall",
+      "download_count": 19702,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brick_wall_07",
+      "slot": "wall",
+      "name": "Brick Wall 07",
+      "match": "wall",
+      "download_count": 17418,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "defense_wall_02",
+      "slot": "wall",
+      "name": "Defense Wall 02",
+      "match": "wall",
+      "download_count": 16647,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "patterned_brick_wall_03",
+      "slot": "wall",
+      "name": "Patterned Brick Wall 03",
+      "match": "wall",
+      "download_count": 16564,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stacked_brick_wall",
+      "slot": "wall",
+      "name": "Stacked Brick Wall",
+      "match": "wall",
+      "download_count": 15196,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "old_stone_wall",
+      "slot": "wall",
+      "name": "Old Stone Wall",
+      "match": "wall",
+      "download_count": 14668,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "coral_fort_wall_03",
+      "slot": "wall",
+      "name": "Coral Fort Wall 03",
+      "match": "wall",
+      "download_count": 14591,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "patterned_concrete_wall",
+      "slot": "wall",
+      "name": "Patterned Concrete Wall",
+      "match": "plaster",
+      "download_count": 14068,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "corrugated_iron_03",
+      "slot": "wall",
+      "name": "Corrugated Iron 03",
+      "match": "corrugated",
+      "download_count": 13903,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "peeling_painted_wall",
+      "slot": "wall",
+      "name": "Peeling Painted Wall",
+      "match": "wall",
+      "download_count": 13839,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brick_wall_13",
+      "slot": "wall",
+      "name": "Brick Wall 13",
+      "match": "wall",
+      "download_count": 13557,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "excavated_soil_wall",
+      "slot": "wall",
+      "name": "Excavated Soil Wall",
+      "match": "wall",
+      "download_count": 13345,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "painted_brick",
+      "slot": "wall",
+      "name": "Painted Brick",
+      "match": "plaster",
+      "download_count": 12716,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "medieval_wall_02",
+      "slot": "wall",
+      "name": "Medieval Wall 02",
+      "match": "wall",
+      "download_count": 12355,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "preconcrete_wall_001",
+      "slot": "wall",
+      "name": "Preconcrete Wall 001",
+      "match": "concrete wall",
+      "download_count": 12052,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "mossy_sandstone",
+      "slot": "wall",
+      "name": "Mossy Sandstone",
+      "match": "wall",
+      "download_count": 12049,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "yellow_plaster_02",
+      "slot": "wall",
+      "name": "Yellow Plaster 02",
+      "match": "plaster",
+      "download_count": 12010,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "decrepit_wallpaper",
+      "slot": "wall",
+      "name": "Decrepit Wallpaper",
+      "match": "wall",
+      "download_count": 11518,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "patterned_brick_wall_02",
+      "slot": "wall",
+      "name": "Patterned Brick Wall 02",
+      "match": "plaster",
+      "download_count": 11235,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "old_sandstone_02",
+      "slot": "wall",
+      "name": "Old Sandstone 02",
+      "match": "wall",
+      "download_count": 10173,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "red_sandstone_wall",
+      "slot": "wall",
+      "name": "Red Sandstone Wall",
+      "match": "wall",
+      "download_count": 9726,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "exterior_wall_cladding_02",
+      "slot": "wall",
+      "name": "Exterior Wall Cladding 02",
+      "match": "wall",
+      "download_count": 9722,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stacked_stone_wall",
+      "slot": "wall",
+      "name": "Stacked Stone Wall",
+      "match": "wall",
+      "download_count": 9335,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stone_wall_05",
+      "slot": "wall",
+      "name": "Stone Wall 05",
+      "match": "wall",
+      "download_count": 9095,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "blue_plaster_wall",
+      "slot": "wall",
+      "name": "Blue Plaster Wall",
+      "match": "plaster",
+      "download_count": 8997,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "blue_plaster_weathered",
+      "slot": "wall",
+      "name": "Blue Plaster Weathered",
+      "match": "plaster",
+      "download_count": 8996,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "worn_plaster_wall",
+      "slot": "wall",
+      "name": "Worn Plaster Wall",
+      "match": "plaster",
+      "download_count": 8975,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "worn_brick_wall",
+      "slot": "wall",
+      "name": "Worn Brick Wall",
+      "match": "wall",
+      "download_count": 8822,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "mossy_stone_wall",
+      "slot": "wall",
+      "name": "Mossy Stone Wall",
+      "match": "wall",
+      "download_count": 8516,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "exterior_wall_cladding_03",
+      "slot": "wall",
+      "name": "Exterior Wall Cladding 03",
+      "match": "plaster",
+      "download_count": 7817,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "granite_tile_03",
+      "slot": "wall",
+      "name": "Granite Tile 03",
+      "match": "wall",
+      "download_count": 7796,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "precast_concrete_wall",
+      "slot": "wall",
+      "name": "Precast Concrete Wall",
+      "match": "concrete wall",
+      "download_count": 7583,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_panels",
+      "slot": "wall",
+      "name": "Concrete Panels",
+      "match": "wall",
+      "download_count": 7321,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_block_wall",
+      "slot": "wall",
+      "name": "Concrete Block Wall",
+      "match": "wall",
+      "download_count": 7297,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "slumped_mortar_brick",
+      "slot": "wall",
+      "name": "Slumped Mortar Brick",
+      "match": "plaster",
+      "download_count": 7060,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brick_wall_11",
+      "slot": "wall",
+      "name": "Brick Wall 11",
+      "match": "wall",
+      "download_count": 7020,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stone_embedded_concrete",
+      "slot": "wall",
+      "name": "Stone Embedded Concrete",
+      "match": "wall",
+      "download_count": 7003,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "white_planks_clean",
+      "slot": "wall",
+      "name": "White Planks Clean",
+      "match": "wall",
+      "download_count": 6967,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_slab_wall_02",
+      "slot": "wall",
+      "name": "Concrete Slab Wall 02",
+      "match": "plaster",
+      "download_count": 6903,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "quarry_wall_02",
+      "slot": "wall",
+      "name": "Quarry Wall 02",
+      "match": "wall",
+      "download_count": 6791,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "preconcrete_wall_001_long",
+      "slot": "wall",
+      "name": "Preconcrete Wall 001 Long",
+      "match": "concrete wall",
+      "download_count": 6777,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rounded_square_tiled_wall",
+      "slot": "wall",
+      "name": "Rounded Square Tiled Wall",
+      "match": "wall",
+      "download_count": 6720,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rectangular_facade_tiles",
+      "slot": "wall",
+      "name": "Rectangular Facade Tiles",
+      "match": "wall",
+      "download_count": 6447,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "patterned_clay_wall",
+      "slot": "wall",
+      "name": "Patterned Clay Wall",
+      "match": "wall",
+      "download_count": 5620,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "wood_inlaid_stone_wall",
+      "slot": "wall",
+      "name": "Wood Inlaid Stone Wall",
+      "match": "wall",
+      "download_count": 5610,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "bamboo_wall",
+      "slot": "wall",
+      "name": "Bamboo Wall",
+      "match": "wall",
+      "download_count": 4360,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "climbing_wall_02",
+      "slot": "wall",
+      "name": "Climbing Wall 02",
+      "match": "wall",
+      "download_count": 4291,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "ribbed_concrete_wall",
+      "slot": "wall",
+      "name": "Ribbed Concrete Wall",
+      "match": "concrete wall",
+      "download_count": 4007,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_slab_wall",
+      "slot": "wall",
+      "name": "Concrete Slab Wall",
+      "match": "wall",
+      "download_count": 3912,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "old_stone_wall_02",
+      "slot": "wall",
+      "name": "Old Stone Wall 02",
+      "match": "wall",
+      "download_count": 3803,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "wood_textured_concrete",
+      "slot": "wall",
+      "name": "Wood Textured Concrete",
+      "match": "plaster",
+      "download_count": 3776,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "concrete_block_wall_02",
+      "slot": "wall",
+      "name": "Concrete Block Wall 02",
+      "match": "wall",
+      "download_count": 3338,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "stone_block_wall",
+      "slot": "wall",
+      "name": "Stone Block Wall",
+      "match": "wall",
+      "download_count": 3206,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "square_tiled_wall",
+      "slot": "wall",
+      "name": "Square Tiled Wall",
+      "match": "wall",
+      "download_count": 2933,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "herringbone_concrete_tile_02",
+      "slot": "wall",
+      "name": "Herringbone Concrete Tile 02",
+      "match": "wall",
+      "download_count": 2618,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "brick_wall_12",
+      "slot": "wall",
+      "name": "Brick Wall 12",
+      "match": "wall",
+      "download_count": 2537,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "patterned_plaster_wall",
+      "slot": "wall",
+      "name": "Patterned Plaster Wall",
+      "match": "plaster",
+      "download_count": 2535,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "climbing_wall_base",
+      "slot": "wall",
+      "name": "Climbing Wall Base",
+      "match": "wall",
+      "download_count": 2526,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "wood_inlaid_concrete_wall",
+      "slot": "wall",
+      "name": "Wood Inlaid Concrete Wall",
+      "match": "concrete wall",
+      "download_count": 2431,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "clay_block_wall",
+      "slot": "wall",
+      "name": "Clay Block Wall",
+      "match": "wall",
+      "download_count": 2352,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "granite_wall",
+      "slot": "wall",
+      "name": "Granite Wall",
+      "match": "wall",
+      "download_count": 1651,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "plaster_stone_wall_01",
+      "slot": "wall",
+      "name": "Plaster Stone Wall 01",
+      "match": "plaster",
+      "download_count": 1624,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "asbestos_sheet",
+      "slot": "wall",
+      "name": "Asbestos Sheet",
+      "match": "corrugated",
+      "download_count": 1550,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "worn_cracked_plaster",
+      "slot": "wall",
+      "name": "Worn Cracked Plaster",
+      "match": "plaster",
+      "download_count": 1513,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "hacked_concrete",
+      "slot": "wall",
+      "name": "Hacked Concrete",
+      "match": "plaster",
+      "download_count": 1440,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "asbestos_sheet_02",
+      "slot": "wall",
+      "name": "Asbestos Sheet 02",
+      "match": "corrugated",
+      "download_count": 1421,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "climbing_wall",
+      "slot": "wall",
+      "name": "Climbing Wall",
+      "match": "wall",
+      "download_count": 1329,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "ribbed_block_wall",
+      "slot": "wall",
+      "name": "Ribbed Block Wall",
+      "match": "wall",
+      "download_count": 1112,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "rectangular_facade_tiles_02",
+      "slot": "wall",
+      "name": "Rectangular Facade Tiles 02",
+      "match": "wall",
+      "download_count": 1052,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "japanese_wooden_wall",
+      "slot": "wall",
+      "name": "Japanese Wooden Wall",
+      "match": "wall",
+      "download_count": 33,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
+      "candidate_id": "metal_plate",
+      "slot": "ceiling",
+      "name": "Metal Plate",
+      "match": "metal plate",
+      "download_count": 316889,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "factory_wall",
+      "slot": "ceiling",
+      "name": "Factory Wall",
+      "match": "corrugated",
+      "download_count": 108996,
+      "asset_id": "G3D-PH-TEX-FACTORY_WALL",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, maps valid, within the size limits",
+      "maps": [
+        "Diffuse",
+        "arm",
+        "nor_gl"
+      ]
+    },
+    {
+      "candidate_id": "blue_metal_plate",
+      "slot": "ceiling",
+      "name": "Blue Metal Plate",
+      "match": "metal plate",
+      "download_count": 106267,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "corrugated_iron",
+      "slot": "ceiling",
+      "name": "Corrugated Iron",
+      "match": "corrugated",
+      "download_count": 105049,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "roof_09",
+      "slot": "ceiling",
+      "name": "Roof 09",
+      "match": "roofing",
+      "download_count": 93021,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "corrugated_iron_02",
+      "slot": "ceiling",
+      "name": "Corrugated Iron 02",
+      "match": "corrugated",
+      "download_count": 89468,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "roof_slates_03",
+      "slot": "ceiling",
+      "name": "Roof Slates 03",
+      "match": "roofing",
+      "download_count": 83357,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "metal_plate_02",
+      "slot": "ceiling",
+      "name": "Metal Plate 02",
+      "match": "metal plate",
+      "download_count": 82923,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "grey_roof_01",
+      "slot": "ceiling",
+      "name": "Grey Roof 01",
+      "match": "roofing",
+      "download_count": 73651,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "painted_metal_shutter",
+      "slot": "ceiling",
+      "name": "Painted Metal Shutter",
+      "match": "corrugated",
+      "download_count": 57169,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "box_profile_metal_sheet",
+      "slot": "ceiling",
+      "name": "Box Profile Metal Sheet",
+      "match": "corrugated",
+      "download_count": 54764,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "roof_slates_02",
+      "slot": "ceiling",
+      "name": "Roof Slates 02",
+      "match": "roofing",
+      "download_count": 51549,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "roof_07",
+      "slot": "ceiling",
+      "name": "Roof 07",
+      "match": "roofing",
+      "download_count": 38130,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "worn_corrugated_iron",
+      "slot": "ceiling",
+      "name": "Worn Corrugated Iron",
+      "match": "corrugated",
+      "download_count": 34478,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "container_side",
+      "slot": "ceiling",
+      "name": "Container Side",
+      "match": "corrugated",
+      "download_count": 20943,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "worn_shutter",
+      "slot": "ceiling",
+      "name": "Worn Shutter",
+      "match": "corrugated",
+      "download_count": 18148,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "bitumen",
+      "slot": "ceiling",
+      "name": "Bitumen",
+      "match": "roofing",
+      "download_count": 15719,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "corrugated_iron_03",
+      "slot": "ceiling",
+      "name": "Corrugated Iron 03",
+      "match": "corrugated",
+      "download_count": 13903,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "rusty_painted_metal",
+      "slot": "ceiling",
+      "name": "Rusty Painted Metal",
+      "match": "corrugated",
+      "download_count": 11800,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "rusty_corrugated_iron",
+      "slot": "ceiling",
+      "name": "Rusty Corrugated Iron",
+      "match": "corrugated",
+      "download_count": 5219,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    },
+    {
+      "candidate_id": "rusty_metal_shutter",
+      "slot": "ceiling",
+      "name": "Rusty Metal Shutter",
+      "match": "corrugated",
+      "download_count": 3607,
+      "decision": "rejected",
+      "reason": "run byte budget spent"
+    }
+  ]
+}

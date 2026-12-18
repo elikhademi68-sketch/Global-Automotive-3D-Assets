@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-PH-BARREL_01",
+  "name": "Barrel_01",
+  "category": "garage_equipment_acquired",
+  "subcategory": "oil_service",
+  "source_type": "acquired",
+  "source_url": "https://polyhaven.com/a/Barrel_01",
+  "creator": "Jorge Camacho (Poly Haven)",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "license_evidence_url": "https://polyhaven.com/license",
+  "attribution_required": false,
+  "attribution_text": "CC0 1.0 public domain dedication. Source: Poly Haven (https://polyhaven.com/a/Barrel_01). Poly Haven publishes all of its assets under CC0 (https://polyhaven.com/license); credit is not required.",
+  "dimensions_m": {
+    "x": 0.563,
+    "y": 0.563,
+    "z": 0.88
+  },
+  "dimensions_note": "The source-stated overall size, divided by 1000 (the API reports millimetres). The GLB bounds are recorded below.",
+  "glb_bounds_min_m": [
+    -0.2815,
+    -0.0066,
+    -0.2815
+  ],
+  "glb_bounds_max_m": [
+    0.2815,
+    0.8734,
+    0.2815
+  ],
+  "triangle_count": 2682,
+  "mesh_count": 1,
+  "material_count": 1,
+  "texture_count": 3,
+  "sha256": "86c74e00b22de2ce1da5507b98f9179814d3f76631fa064980a3b09108af4d89",
+  "file_size_bytes": 691964,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/acquired/equipment/oil_service/G3D-PH-BARREL_01/G3D-PH-BARREL_01.glb",
+  "preview_path": "data/garage_environments/acquired/equipment/oil_service/G3D-PH-BARREL_01/preview.png",
+  "metadata_path": "data/garage_environments/acquired/equipment/oil_service/G3D-PH-BARREL_01/metadata.json",
+  "accuracy_class": "C",
+  "accuracy_notes": "Poly Haven model: a realistic PBR model authored by Poly Haven, stored as the 1k texture variant packed into one self-contained GLB from the source's glTF bundle. A real workshop or electrical item, not a vehicle part: no OEM part number, no vehicle fitment and no manufacturing tolerances.",
+  "compatibility": {
+    "gltf_version": "2.0",
+    "container": "GLB",
+    "extensions_used": [],
+    "extensions_required": [],
+    "notes": "Core glTF 2.0 with the textures embedded by the repository's glTF-to-GLB packer; loads in Three.js, Babylon.js, model-viewer, Unity, Unreal, Godot and Blender."
+  },
+  "acquisition": {
+    "source_api": "https://api.polyhaven.com (public API)",
+    "polyhaven_asset_id": "Barrel_01",
+    "polyhaven_category": "Containers & Storage/Barrels & Drums/Metal Drums",
+    "polyhaven_tags": [
+      "barrel",
+      "oil",
+      "explosive",
+      "radioactive",
+      "metal",
+      "red barrel",
+      "oil barrel",
+      "drums"
+    ],
+    "polyhaven_polycount_reported": 2682,
+    "source_file": "Barrel_01_1k.gltf",
+    "source_bundle_files": [
+      "Barrel_01.bin",
+      "textures/Barrel_01_explosive_arm_1k.jpg",
+      "textures/Barrel_01_explosive_diff_1k.jpg",
+      "textures/Barrel_01_explosive_nor_gl_1k.jpg"
+    ],
+    "matched_keyword": "oil barrel",
+    "packed_by": "07_TOOLS_AND_CONVERSION/Acquisition/gltf_to_glb.py",
+    "license_page_copy": "06_METADATA/Licensing/sources/polyhaven-license-page.txt"
+  },
+  "real_vs_placeholder": {
+    "real_asset": true,
+    "is_generated_placeholder": false,
+    "stand_in_for_slots": [
+      "oil_dispensing_station",
+      "oil_storage_tank",
+      "oil_filter_rack"
+    ],
+    "note": "A real Poly Haven model of a real workshop object. It is not the generated placeholder of the same role and it is not claimed to be that product."
+  }
+}

@@ -1,0 +1,4834 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Garage/build_fitment.py",
+  "note": "The vehicle fitment system: per-vehicle local coordinate systems, attachment points computed from the GLB's own mesh boxes, and geometric fitment verdicts for every stored customization part. A confirmed fitment is never claimed without documented evidence.",
+  "seat_tolerance_m": 0.08,
+  "proportion_tolerance": 0.35,
+  "documented_compatibility_entries": 0,
+  "confirmed_fitment_claimed": false,
+  "count": 97,
+  "vehicles": [
+    {
+      "asset_id": "G3D-KHRONOS-CARCONCEPT-001",
+      "name": "Complete vehicle: body, interior, wheels, lights (material variants)",
+      "attachment_count": 15,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "mirror_pair",
+        "headlight_pair",
+        "taillight_pair"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.363,
+          -0.159,
+          -1.94
+        ],
+        "vehicle_bounds_max_m": [
+          1.353,
+          1.149,
+          2.417
+        ],
+        "ground_y_m": -0.159,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 2 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KHRONOS-CARCONCEPT-001.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-ATOLEIRO",
+      "name": "Rally - convertible atoleiro",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.32,
+          0.0,
+          -2.406
+        ],
+        "vehicle_bounds_max_m": [
+          1.32,
+          1.727,
+          2.574
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-ATOLEIRO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-CANJICA",
+      "name": "Rally - convertible canjica",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.13,
+          0.0,
+          -2.105
+        ],
+        "vehicle_bounds_max_m": [
+          1.13,
+          1.472,
+          2.105
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-CANJICA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-FORNALHA",
+      "name": "Rally - convertible fornalha",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.18,
+          0.0,
+          -2.385
+        ],
+        "vehicle_bounds_max_m": [
+          1.18,
+          1.418,
+          2.385
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-FORNALHA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-PIRILAMPO",
+      "name": "Rally - convertible pirilampo",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.22,
+          0.0,
+          -2.3
+        ],
+        "vehicle_bounds_max_m": [
+          1.22,
+          1.398,
+          2.3
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-PIRILAMPO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-PROCELA",
+      "name": "Rally - convertible procela",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.28,
+          0.0,
+          -2.385
+        ],
+        "vehicle_bounds_max_m": [
+          1.28,
+          1.438,
+          2.385
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-PROCELA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-RAJADA",
+      "name": "Rally - convertible rajada",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.21,
+          0.0,
+          -2.465
+        ],
+        "vehicle_bounds_max_m": [
+          1.21,
+          1.452,
+          2.465
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-RAJADA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-BASALTO",
+      "name": "Rally - coupe basalto",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.19,
+          0.0,
+          -2.377
+        ],
+        "vehicle_bounds_max_m": [
+          1.19,
+          1.285,
+          2.313
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-COUPE-BASALTO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-BRASA",
+      "name": "Rally - coupe brasa",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.18,
+          0.0,
+          -2.49
+        ],
+        "vehicle_bounds_max_m": [
+          1.18,
+          1.325,
+          2.36
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-COUPE-BRASA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-BRASEIRO",
+      "name": "Rally - coupe braseiro",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.18,
+          0.0,
+          -2.373
+        ],
+        "vehicle_bounds_max_m": [
+          1.18,
+          1.285,
+          2.477
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-COUPE-BRASEIRO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-CHISPA",
+      "name": "Rally - coupe chispa",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.22,
+          0.0,
+          -2.434
+        ],
+        "vehicle_bounds_max_m": [
+          1.22,
+          1.315,
+          2.366
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-COUPE-CHISPA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-FOGAREIRO",
+      "name": "Rally - coupe fogareiro",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.18,
+          0.0,
+          -2.432
+        ],
+        "vehicle_bounds_max_m": [
+          1.18,
+          1.325,
+          2.538
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-COUPE-FOGAREIRO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-LAMPIAO",
+      "name": "Rally - coupe lampiao",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.18,
+          0.0,
+          -2.373
+        ],
+        "vehicle_bounds_max_m": [
+          1.18,
+          1.325,
+          2.477
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-COUPE-LAMPIAO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-REDEMOINHO",
+      "name": "Rally - coupe redemoinho",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.26,
+          0.0,
+          -2.502
+        ],
+        "vehicle_bounds_max_m": [
+          1.26,
+          1.265,
+          2.428
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-COUPE-REDEMOINHO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-SERROTE",
+      "name": "Rally - coupe serrote",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.32,
+          0.0,
+          -2.625
+        ],
+        "vehicle_bounds_max_m": [
+          1.32,
+          1.725,
+          2.625
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-COUPE-SERROTE.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-TEMPORAL",
+      "name": "Rally - coupe temporal",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.21,
+          0.0,
+          -2.727
+        ],
+        "vehicle_bounds_max_m": [
+          1.21,
+          1.454,
+          2.643
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-COUPE-TEMPORAL.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-AGATA",
+      "name": "Rally - hatchback agata",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.19,
+          0.0,
+          -2.156
+        ],
+        "vehicle_bounds_max_m": [
+          1.19,
+          1.385,
+          2.234
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-AGATA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-AMETISTA",
+      "name": "Rally - hatchback ametista",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.19,
+          0.0,
+          -2.263
+        ],
+        "vehicle_bounds_max_m": [
+          1.19,
+          1.454,
+          2.347
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-AMETISTA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-BAIXIO",
+      "name": "Rally - hatchback baixio",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.32,
+          0.0,
+          -2.349
+        ],
+        "vehicle_bounds_max_m": [
+          1.32,
+          1.915,
+          2.511
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-BAIXIO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CALDEIRA",
+      "name": "Rally - hatchback caldeira",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.18,
+          0.0,
+          -2.166
+        ],
+        "vehicle_bounds_max_m": [
+          1.18,
+          1.325,
+          2.314
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CALDEIRA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CENTELHA",
+      "name": "Rally - hatchback centelha",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.22,
+          0.0,
+          -2.296
+        ],
+        "vehicle_bounds_max_m": [
+          1.22,
+          1.454,
+          2.384
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CENTELHA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CHUCHU",
+      "name": "Rally - hatchback chuchu",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.13,
+          0.0,
+          -2.122
+        ],
+        "vehicle_bounds_max_m": [
+          1.13,
+          1.545,
+          2.198
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CHUCHU.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CORISCO",
+      "name": "Rally - hatchback corisco",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.21,
+          0.0,
+          -2.412
+        ],
+        "vehicle_bounds_max_m": [
+          1.21,
+          1.515,
+          2.518
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CORISCO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-FAGULHA",
+      "name": "Rally - hatchback fagulha",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.22,
+          0.0,
+          -2.218
+        ],
+        "vehicle_bounds_max_m": [
+          1.22,
+          1.385,
+          2.302
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-FAGULHA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-FAISCA",
+      "name": "Rally - hatchback faisca",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.22,
+          0.0,
+          -2.2
+        ],
+        "vehicle_bounds_max_m": [
+          1.22,
+          1.454,
+          2.3
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-FAISCA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-GURI",
+      "name": "Rally - hatchback guri",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.13,
+          0.0,
+          -2.122
+        ],
+        "vehicle_bounds_max_m": [
+          1.13,
+          1.505,
+          2.198
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-GURI.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-LABAREDA",
+      "name": "Rally - hatchback labareda",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.22,
+          0.0,
+          -2.316
+        ],
+        "vehicle_bounds_max_m": [
+          1.22,
+          1.494,
+          2.404
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-LABAREDA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-LUFADA",
+      "name": "Rally - hatchback lufada",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.26,
+          0.0,
+          -2.22
+        ],
+        "vehicle_bounds_max_m": [
+          1.26,
+          1.355,
+          2.31
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-LUFADA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-MIUDO",
+      "name": "Rally - hatchback miudo",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.14,
+          0.0,
+          -2.11
+        ],
+        "vehicle_bounds_max_m": [
+          1.14,
+          1.445,
+          2.21
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-MIUDO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-QUARTZO",
+      "name": "Rally - hatchback quartzo",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.19,
+          0.0,
+          -2.21
+        ],
+        "vehicle_bounds_max_m": [
+          1.19,
+          1.454,
+          2.29
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-QUARTZO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-REBOJO",
+      "name": "Rally - hatchback rebojo",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.26,
+          0.0,
+          -2.279
+        ],
+        "vehicle_bounds_max_m": [
+          1.26,
+          1.355,
+          2.371
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-REBOJO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-ROJAO",
+      "name": "Rally - hatchback rojao",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.22,
+          0.0,
+          -2.335
+        ],
+        "vehicle_bounds_max_m": [
+          1.22,
+          1.484,
+          2.425
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-ROJAO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TERRAL",
+      "name": "Rally - hatchback terral",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.26,
+          0.0,
+          -2.357
+        ],
+        "vehicle_bounds_max_m": [
+          1.26,
+          1.424,
+          2.453
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TERRAL.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TURMALINA",
+      "name": "Rally - hatchback turmalina",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.205,
+          0.0,
+          -2.21
+        ],
+        "vehicle_bounds_max_m": [
+          1.205,
+          1.454,
+          2.29
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TURMALINA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-VENDAVAL",
+      "name": "Rally - hatchback vendaval",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.26,
+          0.0,
+          -2.32
+        ],
+        "vehicle_bounds_max_m": [
+          1.26,
+          1.424,
+          2.33
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-VENDAVAL.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-VENTANIA",
+      "name": "Rally - hatchback ventania",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.26,
+          0.0,
+          -2.279
+        ],
+        "vehicle_bounds_max_m": [
+          1.26,
+          1.424,
+          2.371
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-VENTANIA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-XODO",
+      "name": "Rally - hatchback xodo",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.115,
+          0.0,
+          -2.068
+        ],
+        "vehicle_bounds_max_m": [
+          1.115,
+          1.445,
+          2.142
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-XODO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-AGUACEIRO",
+      "name": "Rally - minivan aguaceiro",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.21,
+          0.0,
+          -2.63
+        ],
+        "vehicle_bounds_max_m": [
+          1.21,
+          1.805,
+          2.97
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-MINIVAN-AGUACEIRO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-MALAQUITA",
+      "name": "Rally - minivan malaquita",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.19,
+          0.0,
+          -2.314
+        ],
+        "vehicle_bounds_max_m": [
+          1.19,
+          1.754,
+          2.566
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-MINIVAN-MALAQUITA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-PACOCA",
+      "name": "Rally - minivan pacoca",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.13,
+          0.0,
+          -2.176
+        ],
+        "vehicle_bounds_max_m": [
+          1.13,
+          1.575,
+          2.254
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-MINIVAN-PACOCA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-RABANADA",
+      "name": "Rally - minivan rabanada",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.26,
+          0.0,
+          -2.38
+        ],
+        "vehicle_bounds_max_m": [
+          1.26,
+          1.714,
+          2.67
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-MINIVAN-RABANADA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-TOCHA",
+      "name": "Rally - minivan tocha",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.22,
+          0.0,
+          -2.299
+        ],
+        "vehicle_bounds_max_m": [
+          1.22,
+          1.685,
+          2.561
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-MINIVAN-TOCHA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-VEREDA",
+      "name": "Rally - minivan vereda",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.32,
+          0.0,
+          -2.624
+        ],
+        "vehicle_bounds_max_m": [
+          1.32,
+          1.985,
+          2.926
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-MINIVAN-VEREDA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-CUSCUZ",
+      "name": "Rally - pickup cuscuz",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.13,
+          0.0,
+          -2.577
+        ],
+        "vehicle_bounds_max_m": [
+          1.13,
+          1.584,
+          2.383
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-PICKUP-CUSCUZ.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-GRANIZO",
+      "name": "Rally - pickup granizo",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.21,
+          0.0,
+          -3.102
+        ],
+        "vehicle_bounds_max_m": [
+          1.21,
+          1.665,
+          2.868
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-PICKUP-GRANIZO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-GROTA",
+      "name": "Rally - pickup grota",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.32,
+          0.0,
+          -2.862
+        ],
+        "vehicle_bounds_max_m": [
+          1.32,
+          2.065,
+          2.988
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-PICKUP-GROTA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-ISQUEIRO",
+      "name": "Rally - pickup isqueiro",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.22,
+          0.0,
+          -2.729
+        ],
+        "vehicle_bounds_max_m": [
+          1.22,
+          1.524,
+          2.511
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-PICKUP-ISQUEIRO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-JARARACA",
+      "name": "Rally - pickup jararaca",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.31,
+          0.0,
+          -2.905
+        ],
+        "vehicle_bounds_max_m": [
+          1.31,
+          2.025,
+          2.745
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-PICKUP-JARARACA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-OBSIDIANA",
+      "name": "Rally - pickup obsidiana",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.19,
+          0.0,
+          -2.689
+        ],
+        "vehicle_bounds_max_m": [
+          1.19,
+          1.525,
+          2.481
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-PICKUP-OBSIDIANA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-TABULEIRO",
+      "name": "Rally - pickup tabuleiro",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.32,
+          0.0,
+          -2.887
+        ],
+        "vehicle_bounds_max_m": [
+          1.32,
+          2.085,
+          3.013
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-PICKUP-TABULEIRO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-TICAO",
+      "name": "Rally - pickup ticao",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.18,
+          0.0,
+          -3.105
+        ],
+        "vehicle_bounds_max_m": [
+          1.18,
+          1.515,
+          2.825
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-PICKUP-TICAO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-CANDEIA",
+      "name": "Rally - sedan candeia",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.18,
+          0.0,
+          -2.412
+        ],
+        "vehicle_bounds_max_m": [
+          1.18,
+          1.355,
+          2.518
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-SEDAN-CANDEIA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-GRANITO",
+      "name": "Rally - sedan granito",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.19,
+          0.0,
+          -2.602
+        ],
+        "vehicle_bounds_max_m": [
+          1.19,
+          1.424,
+          2.398
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-SEDAN-GRANITO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-MINUANO",
+      "name": "Rally - sedan minuano",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.26,
+          0.0,
+          -2.653
+        ],
+        "vehicle_bounds_max_m": [
+          1.26,
+          1.394,
+          2.427
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-SEDAN-MINUANO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-PAVIO",
+      "name": "Rally - sedan pavio",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.22,
+          0.0,
+          -2.553
+        ],
+        "vehicle_bounds_max_m": [
+          1.22,
+          1.355,
+          2.347
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-SEDAN-PAVIO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-QUINDIM",
+      "name": "Rally - sedan quindim",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.13,
+          0.0,
+          -2.537
+        ],
+        "vehicle_bounds_max_m": [
+          1.13,
+          1.385,
+          2.343
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-SEDAN-QUINDIM.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-RELAMPAGO",
+      "name": "Rally - sedan relampago",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.21,
+          0.0,
+          -2.52
+        ],
+        "vehicle_bounds_max_m": [
+          1.21,
+          1.485,
+          2.63
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-SEDAN-RELAMPAGO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-TROVAO",
+      "name": "Rally - sedan trovao",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.21,
+          0.0,
+          -2.63
+        ],
+        "vehicle_bounds_max_m": [
+          1.21,
+          1.554,
+          2.52
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-SEDAN-TROVAO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-ARACATI",
+      "name": "Rally - suv aracati",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.26,
+          0.0,
+          -2.445
+        ],
+        "vehicle_bounds_max_m": [
+          1.26,
+          1.575,
+          2.445
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-SUV-ARACATI.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-BOQUEIRAO",
+      "name": "Rally - suv boqueirao",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.32,
+          0.0,
+          -2.692
+        ],
+        "vehicle_bounds_max_m": [
+          1.32,
+          2.025,
+          2.808
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-SUV-BOQUEIRAO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-BORRASCA",
+      "name": "Rally - suv borrasca",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.21,
+          0.0,
+          -2.71
+        ],
+        "vehicle_bounds_max_m": [
+          1.21,
+          1.835,
+          2.71
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-SUV-BORRASCA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-CAATINGA",
+      "name": "Rally - suv caatinga",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.32,
+          0.0,
+          -2.717
+        ],
+        "vehicle_bounds_max_m": [
+          1.32,
+          2.025,
+          2.833
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-SUV-CAATINGA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-CITRINO",
+      "name": "Rally - suv citrino",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.19,
+          0.0,
+          -2.365
+        ],
+        "vehicle_bounds_max_m": [
+          1.19,
+          1.674,
+          2.365
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-SUV-CITRINO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-PAMONHA",
+      "name": "Rally - suv pamonha",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.13,
+          0.0,
+          -2.27
+        ],
+        "vehicle_bounds_max_m": [
+          1.13,
+          1.755,
+          2.27
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-SUV-PAMONHA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-RESCALDO",
+      "name": "Rally - suv rescaldo",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.18,
+          0.0,
+          -2.55
+        ],
+        "vehicle_bounds_max_m": [
+          1.18,
+          1.535,
+          2.55
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-SUV-RESCALDO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-BORRALHO",
+      "name": "Rally - van borralho",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.18,
+          0.0,
+          -2.735
+        ],
+        "vehicle_bounds_max_m": [
+          1.18,
+          1.765,
+          2.735
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-VAN-BORRALHO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-CAFUNE",
+      "name": "Rally - van cafune",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.13,
+          0.0,
+          -2.43
+        ],
+        "vehicle_bounds_max_m": [
+          1.13,
+          1.925,
+          2.43
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-VAN-CAFUNE.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-CHUVARADA",
+      "name": "Rally - van chuvarada",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.21,
+          0.0,
+          -2.83
+        ],
+        "vehicle_bounds_max_m": [
+          1.21,
+          1.985,
+          2.83
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-VAN-CHUVARADA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-LAJEDO",
+      "name": "Rally - van lajedo",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.32,
+          0.0,
+          -2.82
+        ],
+        "vehicle_bounds_max_m": [
+          1.32,
+          2.215,
+          2.82
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-VAN-LAJEDO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-LESTADA",
+      "name": "Rally - van lestada",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.26,
+          0.0,
+          -2.555
+        ],
+        "vehicle_bounds_max_m": [
+          1.26,
+          1.805,
+          2.555
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-VAN-LESTADA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-CHAPADA",
+      "name": "Rally - wagon chapada",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.32,
+          0.0,
+          -2.993
+        ],
+        "vehicle_bounds_max_m": [
+          1.32,
+          1.965,
+          2.907
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-WAGON-CHAPADA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-ESTOPIM",
+      "name": "Rally - wagon estopim",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.22,
+          0.0,
+          -2.607
+        ],
+        "vehicle_bounds_max_m": [
+          1.22,
+          1.475,
+          2.463
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-WAGON-ESTOPIM.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-FORJA",
+      "name": "Rally - wagon forja",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.18,
+          0.0,
+          -2.832
+        ],
+        "vehicle_bounds_max_m": [
+          1.18,
+          1.355,
+          2.658
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-WAGON-FORJA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-JASPE",
+      "name": "Rally - wagon jaspe",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.19,
+          0.0,
+          -2.547
+        ],
+        "vehicle_bounds_max_m": [
+          1.19,
+          1.524,
+          2.413
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-WAGON-JASPE.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-PIPOCA",
+      "name": "Rally - wagon pipoca",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.13,
+          0.0,
+          -2.485
+        ],
+        "vehicle_bounds_max_m": [
+          1.13,
+          1.545,
+          2.355
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-WAGON-PIPOCA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-TORMENTA",
+      "name": "Rally - wagon tormenta",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.21,
+          0.0,
+          -2.584
+        ],
+        "vehicle_bounds_max_m": [
+          1.21,
+          1.525,
+          2.696
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-WAGON-TORMENTA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-TROVOADA",
+      "name": "Rally - wagon trovoada",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.21,
+          0.0,
+          -2.52
+        ],
+        "vehicle_bounds_max_m": [
+          1.21,
+          1.515,
+          2.63
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-WAGON-TROVOADA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-COUPE-DENGO",
+      "name": "Street - coupe dengo",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.13,
+          0.0,
+          -2.44
+        ],
+        "vehicle_bounds_max_m": [
+          1.13,
+          1.355,
+          2.39
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-STREET-COUPE-DENGO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-BOMBOM",
+      "name": "Street - hatchback bombom",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.105,
+          0.0,
+          -2.15
+        ],
+        "vehicle_bounds_max_m": [
+          1.105,
+          1.385,
+          2.19
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 50,
+        "scale_unknown": 37,
+        "proportion_mismatch": 1,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-STREET-HATCHBACK-BOMBOM.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-BRIGADEIRO",
+      "name": "Street - hatchback brigadeiro",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.18,
+          0.0,
+          -2.35
+        ],
+        "vehicle_bounds_max_m": [
+          1.18,
+          1.475,
+          2.52
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-STREET-HATCHBACK-BRIGADEIRO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-COCADA",
+      "name": "Street - hatchback cocada",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.105,
+          0.0,
+          -2.12
+        ],
+        "vehicle_bounds_max_m": [
+          1.105,
+          1.455,
+          2.23
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-STREET-HATCHBACK-COCADA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-FOSFORO",
+      "name": "Street - hatchback fosforo",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.16,
+          0.0,
+          -2.34
+        ],
+        "vehicle_bounds_max_m": [
+          1.16,
+          1.395,
+          2.41
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-STREET-HATCHBACK-FOSFORO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-JUJUBA",
+      "name": "Street - hatchback jujuba",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.15,
+          0.0,
+          -2.105
+        ],
+        "vehicle_bounds_max_m": [
+          1.15,
+          1.411,
+          2.215
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-STREET-HATCHBACK-JUJUBA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-LAMPEJO",
+      "name": "Street - hatchback lampejo",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.18,
+          0.0,
+          -2.31
+        ],
+        "vehicle_bounds_max_m": [
+          1.18,
+          1.435,
+          2.41
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-STREET-HATCHBACK-LAMPEJO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-PIRULITO",
+      "name": "Street - hatchback pirulito",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.145,
+          0.0,
+          -2.2
+        ],
+        "vehicle_bounds_max_m": [
+          1.145,
+          1.408,
+          2.33
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-STREET-HATCHBACK-PIRULITO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-POLVORA",
+      "name": "Street - hatchback polvora",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.198,
+          0.0,
+          -2.38
+        ],
+        "vehicle_bounds_max_m": [
+          1.198,
+          1.446,
+          2.47
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-STREET-HATCHBACK-POLVORA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-RASTILHO",
+      "name": "Street - hatchback rastilho",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.17,
+          0.0,
+          -2.3
+        ],
+        "vehicle_bounds_max_m": [
+          1.17,
+          1.425,
+          2.39
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-STREET-HATCHBACK-RASTILHO.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-MINIVAN-PUDIM",
+      "name": "Street - minivan pudim",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.19,
+          0.0,
+          -2.1
+        ],
+        "vehicle_bounds_max_m": [
+          1.19,
+          1.58,
+          2.18
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-STREET-MINIVAN-PUDIM.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-WAGON-RAPADURA",
+      "name": "Street - wagon rapadura",
+      "attachment_count": 14,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "headlight",
+        "taillight"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "+Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.13,
+          0.0,
+          -2.51
+        ],
+        "vehicle_bounds_max_m": [
+          1.13,
+          1.495,
+          2.39
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": -1,
+        "rear_basis": "rear taken from the 1 tail-light mesh(es) in the GLB"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-STREET-WAGON-RAPADURA.json"
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TURQUESA",
+      "name": "Rally - hatchback turquesa",
+      "attachment_count": 13,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor",
+        "mirror"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "-Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.15,
+          0.0,
+          -2.2
+        ],
+        "vehicle_bounds_max_m": [
+          1.15,
+          1.413,
+          2.25
+        ],
+        "ground_y_m": 0.0,
+        "rear_sign": 1,
+        "rear_basis": "no tail-light mesh names in the GLB: the rear is taken as +Z"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 51,
+        "scale_unknown": 37,
+        "interference": 29,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TURQUESA.json"
+    },
+    {
+      "asset_id": "G3D-MINT-GEN-HATCH-LOWPOLY-001",
+      "name": "Complete vehicle: low-poly hatchback body and wheels",
+      "attachment_count": 12,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "-Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -0.65,
+          -0.0,
+          -1.45
+        ],
+        "vehicle_bounds_max_m": [
+          0.65,
+          1.1,
+          1.4
+        ],
+        "ground_y_m": -0.0,
+        "rear_sign": 1,
+        "rear_basis": "no tail-light mesh names in the GLB: the rear is taken as +Z"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 54,
+        "proportion_mismatch": 1,
+        "scale_unknown": 37,
+        "interference": 25,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-MINT-GEN-HATCH-LOWPOLY-001.json"
+    },
+    {
+      "asset_id": "G3D-MINT-GEN-SUV-LOWPOLY-001",
+      "name": "Complete vehicle: low-poly SUV body and wheels",
+      "attachment_count": 12,
+      "attachment_ids": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "-Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -0.75,
+          -0.0,
+          -1.4
+        ],
+        "vehicle_bounds_max_m": [
+          0.75,
+          1.3,
+          1.45
+        ],
+        "ground_y_m": -0.0,
+        "rear_sign": 1,
+        "rear_basis": "no tail-light mesh names in the GLB: the rear is taken as +Z"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 52,
+        "proportion_mismatch": 1,
+        "scale_unknown": 37,
+        "interference": 27,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-MINT-GEN-SUV-LOWPOLY-001.json"
+    },
+    {
+      "asset_id": "G3D-KHRONOS-MILKTRUCK-001",
+      "name": "Complete vehicle: truck body and wheels with wheel-spin animation",
+      "attachment_count": 10,
+      "attachment_ids": [
+        "wheel_FR",
+        "wheel_RL",
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "-Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -1.396,
+          -0.069,
+          -2.431
+        ],
+        "vehicle_bounds_max_m": [
+          1.396,
+          2.584,
+          2.438
+        ],
+        "ground_y_m": -0.069,
+        "rear_sign": 1,
+        "rear_basis": "no tail-light mesh names in the GLB: the rear is taken as +Z"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "geometric_match": 45,
+        "scale_unknown": 37,
+        "interference": 29,
+        "proportion_mismatch": 6,
+        "no_attachment": 20
+      },
+      "detail_path": "data/garage/fitment/G3D-KHRONOS-MILKTRUCK-001.json"
+    },
+    {
+      "asset_id": "G3D-KHRONOS-TOYCAR-001",
+      "name": "Complete vehicle: body, wheels, interior accents (toy car)",
+      "attachment_count": 8,
+      "attachment_ids": [
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "-Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -0.035,
+          -0.016,
+          -0.037
+        ],
+        "vehicle_bounds_max_m": [
+          0.038,
+          0.013,
+          0.037
+        ],
+        "ground_y_m": -0.016,
+        "rear_sign": 1,
+        "rear_basis": "no tail-light mesh names in the GLB: the rear is taken as +Z"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "no_attachment": 68,
+        "geometric_match": 40,
+        "scale_unknown": 28,
+        "proportion_mismatch": 1
+      },
+      "detail_path": "data/garage/fitment/G3D-KHRONOS-TOYCAR-001.json"
+    },
+    {
+      "asset_id": "G3D-MINT-GEN-EV-AI-001",
+      "name": "Complete vehicle exterior: electric car body, glass, wheels",
+      "attachment_count": 8,
+      "attachment_ids": [
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "-Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -0.405,
+          -0.285,
+          -0.947
+        ],
+        "vehicle_bounds_max_m": [
+          0.404,
+          0.288,
+          0.945
+        ],
+        "ground_y_m": -0.285,
+        "rear_sign": 1,
+        "rear_basis": "no tail-light mesh names in the GLB: the rear is taken as +Z"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "no_attachment": 68,
+        "geometric_match": 24,
+        "interference": 17,
+        "scale_unknown": 28
+      },
+      "detail_path": "data/garage/fitment/G3D-MINT-GEN-EV-AI-001.json"
+    },
+    {
+      "asset_id": "G3D-MINT-GEN-SEDAN-AI-001",
+      "name": "Complete vehicle exterior: sedan body, glass, wheels",
+      "attachment_count": 8,
+      "attachment_ids": [
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "-Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -0.449,
+          -0.319,
+          -0.951
+        ],
+        "vehicle_bounds_max_m": [
+          0.447,
+          0.322,
+          0.953
+        ],
+        "ground_y_m": -0.319,
+        "rear_sign": 1,
+        "rear_basis": "no tail-light mesh names in the GLB: the rear is taken as +Z"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "no_attachment": 68,
+        "interference": 19,
+        "geometric_match": 22,
+        "scale_unknown": 28
+      },
+      "detail_path": "data/garage/fitment/G3D-MINT-GEN-SEDAN-AI-001.json"
+    },
+    {
+      "asset_id": "G3D-MINT-GEN-SUV-AI-001",
+      "name": "Complete vehicle exterior: SUV body, glass, wheels",
+      "attachment_count": 8,
+      "attachment_ids": [
+        "bumper_front",
+        "bumper_rear",
+        "spoiler_rear_top",
+        "exhaust_rear",
+        "side_skirt_L",
+        "side_skirt_R",
+        "roof",
+        "interior_anchor"
+      ],
+      "coordinate_system": {
+        "units": "metres",
+        "up_axis": "+Y",
+        "forward_axis": "-Z",
+        "right_axis": "+X",
+        "handedness": "right-handed (glTF 2.0)",
+        "origin": "the vehicle's own origin as stored in its GLB",
+        "vehicle_bounds_min_m": [
+          -0.449,
+          -0.38,
+          -0.949
+        ],
+        "vehicle_bounds_max_m": [
+          0.452,
+          0.382,
+          0.954
+        ],
+        "ground_y_m": -0.38,
+        "rear_sign": 1,
+        "rear_basis": "no tail-light mesh names in the GLB: the rear is taken as +Z"
+      },
+      "fitment_count": 137,
+      "verdict_counts": {
+        "no_attachment": 68,
+        "interference": 19,
+        "geometric_match": 22,
+        "scale_unknown": 28
+      },
+      "detail_path": "data/garage/fitment/G3D-MINT-GEN-SUV-AI-001.json"
+    }
+  ]
+}

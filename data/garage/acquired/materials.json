@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Garage/acquire_garage_assets.py",
+  "note": "REAL PBR material sets (Poly Haven, CC0) for the garage surfaces: colour, OpenGL normal and AO/roughness/metal maps at 1k, with the source, creator, licence and SHA-256 of every map.",
+  "count": 7,
+  "materials": [
+    {
+      "asset_id": "G3D-PH-TEX-FACTORY_WALL",
+      "name": "Factory Wall",
+      "slot": "ceiling",
+      "maps": {
+        "Diffuse": {
+          "path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-FACTORY_WALL/diffuse_1k.jpg",
+          "sha256": "6a8d2d4decc7754e56b5c4a3371d98ac5c521ebc732f255ddaa3b1bdd2f1a564",
+          "bytes": 308894
+        },
+        "nor_gl": {
+          "path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-FACTORY_WALL/nor_gl_1k.jpg",
+          "sha256": "0500e643299efb2e716673ded425d27d8a71c04047e3143a0aee84aa067cabe3",
+          "bytes": 239999
+        },
+        "arm": {
+          "path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-FACTORY_WALL/arm_1k.jpg",
+          "sha256": "889d90f362b266f7bc61a96cfeae5cd3fb0b065419bdf0fbea69b41c0cb3e4c8",
+          "bytes": 162417
+        }
+      },
+      "metadata_path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-FACTORY_WALL/metadata.json",
+      "source_url": "https://polyhaven.com/a/factory_wall",
+      "creator": "Rob Tuytel",
+      "license": "CC0-1.0",
+      "sha256": "6a8d2d4decc7754e56b5c4a3371d98ac5c521ebc732f255ddaa3b1bdd2f1a564",
+      "file_size_bytes": 711310,
+      "validation_status": "valid"
+    },
+    {
+      "asset_id": "G3D-PH-TEX-ASPHALT_02",
+      "name": "Asphalt 02",
+      "slot": "floor",
+      "maps": {
+        "Diffuse": {
+          "path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-ASPHALT_02/diffuse_1k.jpg",
+          "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+          "bytes": 731707
+        },
+        "nor_gl": {
+          "path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-ASPHALT_02/nor_gl_1k.jpg",
+          "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3",
+          "bytes": 1240122
+        },
+        "arm": {
+          "path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-ASPHALT_02/arm_1k.jpg",
+          "sha256": "56bd8e591a3db579846fcb5185f60b0651e0bd4ea85c3529c339e6746243c9cf",
+          "bytes": 296770
+        }
+      },
+      "metadata_path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-ASPHALT_02/metadata.json",
+      "source_url": "https://polyhaven.com/a/asphalt_02",
+      "creator": "Rob Tuytel",
+      "license": "CC0-1.0",
+      "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+      "file_size_bytes": 2268599,
+      "validation_status": "valid"
+    },
+    {
+      "asset_id": "G3D-PH-TEX-CONCRETE_FLOOR_WORN_001",
+      "name": "Concrete Floor Worn 001",
+      "slot": "floor",
+      "maps": {
+        "Diffuse": {
+          "path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-CONCRETE_FLOOR_WORN_001/diffuse_1k.jpg",
+          "sha256": "6e40c0fc908f4d66431836f5abe203f3a4eb064e88824378a91a46a26e2f464c",
+          "bytes": 118806
+        },
+        "nor_gl": {
+          "path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-CONCRETE_FLOOR_WORN_001/nor_gl_1k.jpg",
+          "sha256": "523bd94a1be5dd2f11c2ae2b7d7c77445cf5bd9e41604db515a7c8364dcba067",
+          "bytes": 110906
+        },
+        "arm": {
+          "path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-CONCRETE_FLOOR_WORN_001/arm_1k.jpg",
+          "sha256": "b21e63637d04b969894bd40a45df185d77671ed74b8955cd6e403c34ed465043",
+          "bytes": 152919
+        }
+      },
+      "metadata_path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-CONCRETE_FLOOR_WORN_001/metadata.json",
+      "source_url": "https://polyhaven.com/a/concrete_floor_worn_001",
+      "creator": "Dimitrios Savva, Rico Cilliers",
+      "license": "CC0-1.0",
+      "sha256": "6e40c0fc908f4d66431836f5abe203f3a4eb064e88824378a91a46a26e2f464c",
+      "file_size_bytes": 382631,
+      "validation_status": "valid"
+    },
+    {
+      "asset_id": "G3D-PH-TEX-LAMINATE_FLOOR_02",
+      "name": "Laminate Floor 02",
+      "slot": "floor",
+      "maps": {
+        "Diffuse": {
+          "path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-LAMINATE_FLOOR_02/diffuse_1k.jpg",
+          "sha256": "c112a8fb107d8600a2974af2f9fa9b595c491a33a59982e22706e9650990bf8f",
+          "bytes": 721641
+        },
+        "nor_gl": {
+          "path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-LAMINATE_FLOOR_02/nor_gl_1k.jpg",
+          "sha256": "ec501e1c76269cabc1648ab0e3f38db1b062ffef7ff4ce037fdc369383afd005",
+          "bytes": 515725
+        },
+        "arm": {
+          "path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-LAMINATE_FLOOR_02/arm_1k.jpg",
+          "sha256": "92b006e3cb98766cb904b5b373d1264290e1cd10fe4ab7a85425db33f0313a75",
+          "bytes": 595827
+        }
+      },
+      "metadata_path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-LAMINATE_FLOOR_02/metadata.json",
+      "source_url": "https://polyhaven.com/a/laminate_floor_02",
+      "creator": "Charlotte Baglioni, Dario Barresi",
+      "license": "CC0-1.0",
+      "sha256": "c112a8fb107d8600a2974af2f9fa9b595c491a33a59982e22706e9650990bf8f",
+      "file_size_bytes": 1833193,
+      "validation_status": "valid"
+    },
+    {
+      "asset_id": "G3D-PH-TEX-BEIGE_WALL_001",
+      "name": "Beige Wall 001",
+      "slot": "wall",
+      "maps": {
+        "Diffuse": {
+          "path": "data/garage_environments/acquired/environments/materials/wall/G3D-PH-TEX-BEIGE_WALL_001/diffuse_1k.jpg",
+          "sha256": "72104704d0b9bd3713c5f6238971252b63eccf6e61263059c674caa8f3d0fa6d",
+          "bytes": 33074
+        },
+        "nor_gl": {
+          "path": "data/garage_environments/acquired/environments/materials/wall/G3D-PH-TEX-BEIGE_WALL_001/nor_gl_1k.jpg",
+          "sha256": "cec747be50f91da0693986080b6f59ef868d53cb2ab7d577982165ece63ed75e",
+          "bytes": 153434
+        },
+        "arm": {
+          "path": "data/garage_environments/acquired/environments/materials/wall/G3D-PH-TEX-BEIGE_WALL_001/arm_1k.jpg",
+          "sha256": "2382c7cccde8baedb61830a3c61264c5567aca4fbf825425fcc0544d40323f3d",
+          "bytes": 87358
+        }
+      },
+      "metadata_path": "data/garage_environments/acquired/environments/materials/wall/G3D-PH-TEX-BEIGE_WALL_001/metadata.json",
+      "source_url": "https://polyhaven.com/a/beige_wall_001",
+      "creator": "Dimitrios Savva, Rico Cilliers",
+      "license": "CC0-1.0",
+      "sha256": "72104704d0b9bd3713c5f6238971252b63eccf6e61263059c674caa8f3d0fa6d",
+      "file_size_bytes": 273866,
+      "validation_status": "valid"
+    },
+    {
+      "asset_id": "G3D-PH-TEX-PAINTED_PLASTER_WALL",
+      "name": "Painted Plaster Wall",
+      "slot": "wall",
+      "maps": {
+        "Diffuse": {
+          "path": "data/garage_environments/acquired/environments/materials/wall/G3D-PH-TEX-PAINTED_PLASTER_WALL/diffuse_1k.jpg",
+          "sha256": "440310f05af089f2c93353167573403cbc3f805948203237b5d26431eeb9e19c",
+          "bytes": 686726
+        },
+        "nor_gl": {
+          "path": "data/garage_environments/acquired/environments/materials/wall/G3D-PH-TEX-PAINTED_PLASTER_WALL/nor_gl_1k.jpg",
+          "sha256": "8eb01647d126eb5341e2c325821ad48c8ca11349dbef53447c95422c5d91cc9d",
+          "bytes": 900461
+        },
+        "arm": {
+          "path": "data/garage_environments/acquired/environments/materials/wall/G3D-PH-TEX-PAINTED_PLASTER_WALL/arm_1k.jpg",
+          "sha256": "2f13ed444e3e8f13087bca0890969d30795ed074bcfb11737d1ad6f5f0b53992",
+          "bytes": 511105
+        }
+      },
+      "metadata_path": "data/garage_environments/acquired/environments/materials/wall/G3D-PH-TEX-PAINTED_PLASTER_WALL/metadata.json",
+      "source_url": "https://polyhaven.com/a/painted_plaster_wall",
+      "creator": "Amal Kumar",
+      "license": "CC0-1.0",
+      "sha256": "440310f05af089f2c93353167573403cbc3f805948203237b5d26431eeb9e19c",
+      "file_size_bytes": 2098292,
+      "validation_status": "valid"
+    },
+    {
+      "asset_id": "G3D-PH-TEX-WOOD_CABINET_WORN_LONG",
+      "name": "Wood Cabinet Worn Long",
+      "slot": "wall",
+      "maps": {
+        "Diffuse": {
+          "path": "data/garage_environments/acquired/environments/materials/wall/G3D-PH-TEX-WOOD_CABINET_WORN_LONG/diffuse_1k.jpg",
+          "sha256": "97edb74098efc27ca9891cb9dbab6d74b91f635d9fad5eba4f317b1e8e408a55",
+          "bytes": 420840
+        },
+        "nor_gl": {
+          "path": "data/garage_environments/acquired/environments/materials/wall/G3D-PH-TEX-WOOD_CABINET_WORN_LONG/nor_gl_1k.jpg",
+          "sha256": "3e77e82f34f5d527f63299c8154905a7e3e9a87644b2054ab6194ac776adc7db",
+          "bytes": 443331
+        },
+        "arm": {
+          "path": "data/garage_environments/acquired/environments/materials/wall/G3D-PH-TEX-WOOD_CABINET_WORN_LONG/arm_1k.jpg",
+          "sha256": "00b4b9181f697f17de6cb16a6fd98c1ab829154b7d828662110e1b8b2f90db6b",
+          "bytes": 370628
+        }
+      },
+      "metadata_path": "data/garage_environments/acquired/environments/materials/wall/G3D-PH-TEX-WOOD_CABINET_WORN_LONG/metadata.json",
+      "source_url": "https://polyhaven.com/a/wood_cabinet_worn_long",
+      "creator": "Dimitrios Savva, Rico Cilliers",
+      "license": "CC0-1.0",
+      "sha256": "97edb74098efc27ca9891cb9dbab6d74b91f635d9fad5eba4f317b1e8e408a55",
+      "file_size_bytes": 1234799,
+      "validation_status": "valid"
+    }
+  ]
+}

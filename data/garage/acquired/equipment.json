@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Garage/acquire_garage_assets.py",
+  "note": "REAL garage equipment acquired from an approved source: a stored GLB, its creator, licence, source URL, dimensions, triangle count, SHA-256, preview and validation status. These are not the generated class-D placeholders.",
+  "count": 8,
+  "slot_to_placeholders": {
+    "lifts_and_hoists": [
+      "engine_hoist",
+      "two_post_lift",
+      "low_rise_scissor_lift"
+    ],
+    "oil_service": [
+      "oil_dispensing_station",
+      "oil_storage_tank",
+      "oil_filter_rack"
+    ],
+    "electrical_diagnostics": [
+      "diagnostic_scanner",
+      "oscilloscope",
+      "battery_tester"
+    ],
+    "battery_service": [
+      "battery_charger"
+    ],
+    "air_and_pneumatics": [
+      "oil_dispensing_station"
+    ],
+    "tool_storage": [
+      "tool_cabinet",
+      "storage_cabinet",
+      "parts_rack"
+    ],
+    "workbenches_and_tools": [
+      "workbench",
+      "oil_filter_rack",
+      "engine_stand",
+      "customization_bench"
+    ],
+    "tyre_service": [
+      "tyre_changer",
+      "wheel_balancer",
+      "tyre_stack"
+    ],
+    "dyno_and_tuning": [
+      "dyno_console",
+      "ecu_tuning_station"
+    ],
+    "lighting": [
+      "led_ceiling_light",
+      "inspection_lamp"
+    ],
+    "furniture": [
+      "stool",
+      "office_chair",
+      "tyre_stack",
+      "wall_clock"
+    ],
+    "ventilation": []
+  },
+  "equipment": [
+    {
+      "asset_id": "G3D-PH-TIRE_PUMP",
+      "name": "Tire Pump",
+      "slot": "air_and_pneumatics",
+      "glb": "data/garage_environments/acquired/equipment/air_and_pneumatics/G3D-PH-TIRE_PUMP/G3D-PH-TIRE_PUMP.glb",
+      "preview_path": "data/garage_environments/acquired/equipment/air_and_pneumatics/G3D-PH-TIRE_PUMP/preview.png",
+      "metadata_path": "data/garage_environments/acquired/equipment/air_and_pneumatics/G3D-PH-TIRE_PUMP/metadata.json",
+      "source_url": "https://polyhaven.com/a/tire_pump",
+      "creator": "Garrison Gager (Poly Haven)",
+      "license": "CC0-1.0",
+      "dimensions_m": {
+        "x": 0.2549,
+        "y": 0.101,
+        "z": 0.5795
+      },
+      "triangle_count": 6572,
+      "sha256": "94c3a7ba88a383434ac043f292f0099c316c4a4fb726587932132abff68f821d",
+      "file_size_bytes": 1665080,
+      "validation_status": "valid",
+      "accuracy_class": "C"
+    },
+    {
+      "asset_id": "G3D-PH-OVERHEAD_CRANE",
+      "name": "Overhead Crane",
+      "slot": "lifts_and_hoists",
+      "glb": "data/garage_environments/acquired/equipment/lifts_and_hoists/G3D-PH-OVERHEAD_CRANE/G3D-PH-OVERHEAD_CRANE.glb",
+      "preview_path": "data/garage_environments/acquired/equipment/lifts_and_hoists/G3D-PH-OVERHEAD_CRANE/preview.png",
+      "metadata_path": "data/garage_environments/acquired/equipment/lifts_and_hoists/G3D-PH-OVERHEAD_CRANE/metadata.json",
+      "source_url": "https://polyhaven.com/a/overhead_crane",
+      "creator": "Timothy3D (Poly Haven)",
+      "license": "CC0-1.0",
+      "dimensions_m": {
+        "x": 12.4917,
+        "y": 4.0,
+        "z": 5.1326
+      },
+      "triangle_count": 89964,
+      "sha256": "ffd457a581d8d6be8a8348b4ef70314580f859561b0a663f25287de933619c4a",
+      "file_size_bytes": 7328244,
+      "validation_status": "valid",
+      "accuracy_class": "C"
+    },
+    {
+      "asset_id": "G3D-PH-LANTERN_01",
+      "name": "Lantern 01",
+      "slot": "lighting",
+      "glb": "data/garage_environments/acquired/equipment/lighting/G3D-PH-LANTERN_01/G3D-PH-LANTERN_01.glb",
+      "preview_path": "data/garage_environments/acquired/equipment/lighting/G3D-PH-LANTERN_01/preview.png",
+      "metadata_path": "data/garage_environments/acquired/equipment/lighting/G3D-PH-LANTERN_01/metadata.json",
+      "source_url": "https://polyhaven.com/a/Lantern_01",
+      "creator": "Rajil Jose Macatangay (Poly Haven)",
+      "license": "CC0-1.0",
+      "dimensions_m": {
+        "x": 0.1221,
+        "y": 0.0972,
+        "z": 0.2942
+      },
+      "triangle_count": 33902,
+      "sha256": "ab729c83274eff73be93cce64dcb9338919ce450c11b4a33b29f1b985e07a15c",
+      "file_size_bytes": 1418540,
+      "validation_status": "valid",
+      "accuracy_class": "C"
+    },
+    {
+      "asset_id": "G3D-PH-BARREL_01",
+      "name": "Barrel_01",
+      "slot": "oil_service",
+      "glb": "data/garage_environments/acquired/equipment/oil_service/G3D-PH-BARREL_01/G3D-PH-BARREL_01.glb",
+      "preview_path": "data/garage_environments/acquired/equipment/oil_service/G3D-PH-BARREL_01/preview.png",
+      "metadata_path": "data/garage_environments/acquired/equipment/oil_service/G3D-PH-BARREL_01/metadata.json",
+      "source_url": "https://polyhaven.com/a/Barrel_01",
+      "creator": "Jorge Camacho (Poly Haven)",
+      "license": "CC0-1.0",
+      "dimensions_m": {
+        "x": 0.563,
+        "y": 0.563,
+        "z": 0.88
+      },
+      "triangle_count": 2682,
+      "sha256": "86c74e00b22de2ce1da5507b98f9179814d3f76631fa064980a3b09108af4d89",
+      "file_size_bytes": 691964,
+      "validation_status": "valid",
+      "accuracy_class": "C"
+    },
+    {
+      "asset_id": "G3D-PH-BARREL_02",
+      "name": "Barrel 02",
+      "slot": "oil_service",
+      "glb": "data/garage_environments/acquired/equipment/oil_service/G3D-PH-BARREL_02/G3D-PH-BARREL_02.glb",
+      "preview_path": "data/garage_environments/acquired/equipment/oil_service/G3D-PH-BARREL_02/preview.png",
+      "metadata_path": "data/garage_environments/acquired/equipment/oil_service/G3D-PH-BARREL_02/metadata.json",
+      "source_url": "https://polyhaven.com/a/Barrel_02",
+      "creator": "Jorge Camacho (Poly Haven)",
+      "license": "CC0-1.0",
+      "dimensions_m": {
+        "x": 0.4882,
+        "y": 0.4846,
+        "z": 0.88
+      },
+      "triangle_count": 2688,
+      "sha256": "55a9d26bb16a50268974369363c3dfd14ee9fc4531ac55ea8ada693b2c5337cd",
+      "file_size_bytes": 420564,
+      "validation_status": "valid",
+      "accuracy_class": "C"
+    },
+    {
+      "asset_id": "G3D-PH-MEASURING_TAPE_01",
+      "name": "Measuring Tape 01",
+      "slot": "tool_storage",
+      "glb": "data/garage_environments/acquired/equipment/tool_storage/G3D-PH-MEASURING_TAPE_01/G3D-PH-MEASURING_TAPE_01.glb",
+      "preview_path": "data/garage_environments/acquired/equipment/tool_storage/G3D-PH-MEASURING_TAPE_01/preview.png",
+      "metadata_path": "data/garage_environments/acquired/equipment/tool_storage/G3D-PH-MEASURING_TAPE_01/metadata.json",
+      "source_url": "https://polyhaven.com/a/measuring_tape_01",
+      "creator": "Kuutti Siitonen (Poly Haven)",
+      "license": "CC0-1.0",
+      "dimensions_m": {
+        "x": 0.0406,
+        "y": 0.1694,
+        "z": 0.0734
+      },
+      "triangle_count": 2868,
+      "sha256": "5f749bc436aaa8f81649bf62d941036dbe45bee98988be159aa64408b30cad49",
+      "file_size_bytes": 445000,
+      "validation_status": "valid",
+      "accuracy_class": "C"
+    },
+    {
+      "asset_id": "G3D-PH-CROWBAR_01",
+      "name": "Crowbar 01",
+      "slot": "workbenches_and_tools",
+      "glb": "data/garage_environments/acquired/equipment/workbenches_and_tools/G3D-PH-CROWBAR_01/G3D-PH-CROWBAR_01.glb",
+      "preview_path": "data/garage_environments/acquired/equipment/workbenches_and_tools/G3D-PH-CROWBAR_01/preview.png",
+      "metadata_path": "data/garage_environments/acquired/equipment/workbenches_and_tools/G3D-PH-CROWBAR_01/metadata.json",
+      "source_url": "https://polyhaven.com/a/crowbar_01",
+      "creator": "Alexander Otterbeck (Poly Haven)",
+      "license": "CC0-1.0",
+      "dimensions_m": {
+        "x": 0.0404,
+        "y": 0.1276,
+        "z": 0.5554
+      },
+      "triangle_count": 2300,
+      "sha256": "35c16aa8fbfcd6d9149fc5968d50537d84424374cb7e92e52c2d7f638dbe029c",
+      "file_size_bytes": 1587336,
+      "validation_status": "valid",
+      "accuracy_class": "C"
+    },
+    {
+      "asset_id": "G3D-PH-WOODEN_HAMMER_01",
+      "name": "Wooden Hammer 01",
+      "slot": "workbenches_and_tools",
+      "glb": "data/garage_environments/acquired/equipment/workbenches_and_tools/G3D-PH-WOODEN_HAMMER_01/G3D-PH-WOODEN_HAMMER_01.glb",
+      "preview_path": "data/garage_environments/acquired/equipment/workbenches_and_tools/G3D-PH-WOODEN_HAMMER_01/preview.png",
+      "metadata_path": "data/garage_environments/acquired/equipment/workbenches_and_tools/G3D-PH-WOODEN_HAMMER_01/metadata.json",
+      "source_url": "https://polyhaven.com/a/wooden_hammer_01",
+      "creator": "James Ray Cock (Poly Haven)",
+      "license": "CC0-1.0",
+      "dimensions_m": {
+        "x": 0.1118,
+        "y": 0.0234,
+        "z": 0.2792
+      },
+      "triangle_count": 3617,
+      "sha256": "89cdee2201d36db1c66bfe23bd41031007a55c76675a44497495843bafd388ea",
+      "file_size_bytes": 1885324,
+      "validation_status": "valid",
+      "accuracy_class": "C"
+    }
+  ]
+}

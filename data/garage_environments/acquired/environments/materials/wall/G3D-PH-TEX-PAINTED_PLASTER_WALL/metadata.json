@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-PH-TEX-PAINTED_PLASTER_WALL",
+  "name": "Painted Plaster Wall",
+  "category": "garage_environment_material",
+  "subcategory": "wall",
+  "source_type": "acquired",
+  "source_url": "https://polyhaven.com/a/painted_plaster_wall",
+  "creator": "Amal Kumar",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "license_evidence_url": "https://polyhaven.com/license",
+  "attribution_required": false,
+  "attribution_text": "CC0 1.0 public domain dedication. Source: Poly Haven (https://polyhaven.com/a/painted_plaster_wall). Poly Haven publishes all of its assets under CC0 (https://polyhaven.com/license); credit is not required.",
+  "dimensions_m": null,
+  "dimensions_note": "A tileable PBR texture set: it has no object size. The app sets the tile size in metres when it maps the texture onto the room.",
+  "triangle_count": 0,
+  "maps": {
+    "Diffuse": {
+      "path": "data/garage_environments/acquired/environments/materials/wall/G3D-PH-TEX-PAINTED_PLASTER_WALL/diffuse_1k.jpg",
+      "sha256": "440310f05af089f2c93353167573403cbc3f805948203237b5d26431eeb9e19c",
+      "bytes": 686726
+    },
+    "nor_gl": {
+      "path": "data/garage_environments/acquired/environments/materials/wall/G3D-PH-TEX-PAINTED_PLASTER_WALL/nor_gl_1k.jpg",
+      "sha256": "8eb01647d126eb5341e2c325821ad48c8ca11349dbef53447c95422c5d91cc9d",
+      "bytes": 900461
+    },
+    "arm": {
+      "path": "data/garage_environments/acquired/environments/materials/wall/G3D-PH-TEX-PAINTED_PLASTER_WALL/arm_1k.jpg",
+      "sha256": "2f13ed444e3e8f13087bca0890969d30795ed074bcfb11737d1ad6f5f0b53992",
+      "bytes": 511105
+    }
+  },
+  "resolution": "1k",
+  "sha256": "440310f05af089f2c93353167573403cbc3f805948203237b5d26431eeb9e19c",
+  "file_size_bytes": 2098292,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/acquired/environments/materials/wall/G3D-PH-TEX-PAINTED_PLASTER_WALL/diffuse_1k.jpg",
+  "preview_path": "data/garage_environments/acquired/environments/materials/wall/G3D-PH-TEX-PAINTED_PLASTER_WALL/diffuse_1k.jpg",
+  "metadata_path": "data/garage_environments/acquired/environments/materials/wall/G3D-PH-TEX-PAINTED_PLASTER_WALL/metadata.json",
+  "accuracy_class": "C",
+  "accuracy_notes": "Poly Haven CC0 PBR texture set (1k maps: colour, OpenGL normal, AO/roughness/metal). A real scanned or authored material, not a measured building surface.",
+  "acquisition": {
+    "source_api": "https://api.polyhaven.com (public API)",
+    "polyhaven_asset_id": "painted_plaster_wall",
+    "polyhaven_categories": [
+      "wall",
+      "plaster-concrete",
+      "outdoor"
+    ],
+    "matched_keyword": "plaster",
+    "maps_requested": [
+      "Diffuse",
+      "nor_gl",
+      "arm"
+    ],
+    "maps_stored": [
+      "Diffuse",
+      "arm",
+      "nor_gl"
+    ]
+  }
+}
