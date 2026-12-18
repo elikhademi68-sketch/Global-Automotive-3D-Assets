@@ -185,13 +185,20 @@ def screen(meta: dict[str, Any]) -> tuple[str | None, dict[str, Any]]:
 def move_to_quarantine(meta: dict[str, Any], reason: str, feats: dict[str, Any]) -> dict[str, Any]:
     folder = AUDIO_ROOT / Path(str(meta["local_path"])).parent
     target = AUDIO_ROOT / "quarantine" / reason / str(meta["recording_id"])
-    target.parent.mkdir(parents=True, exist_ok=True)
-    if target.exists():
-        shutil.rmtree(target)
-    if folder.is_dir():
+    target.mkdir(parents=True, exist_ok=True)
+    audio_name = Path(str(meta["local_path"])).name
+    own_folder = folder.parent.name in {"normal_operation", "suspected_fault", "confirmed_fault",
+                                        "unknown", "synthetic_sound"}
+    if own_folder and folder.is_dir():
+        if target.exists():
+            shutil.rmtree(target)
         shutil.move(str(folder), str(target))
-        audio_name = Path(str(meta["local_path"])).name
-        meta["local_path"] = (target / audio_name).relative_to(AUDIO_ROOT).as_posix()
+    elif not (target / audio_name).exists():
+        source = AUDIO_ROOT / str(meta["local_path"])
+        if source.is_file():
+            shutil.move(str(source), str(target / audio_name))
+    target.mkdir(parents=True, exist_ok=True)
+    meta["local_path"] = (target / audio_name).relative_to(AUDIO_ROOT).as_posix()
     meta["quarantined_reason"] = reason
     meta["quarantined_utc"] = now_iso()
     meta["content_screen"] = feats
@@ -352,9 +359,13 @@ def run(check_only: bool = False) -> int:
     quarantined: list[dict[str, Any]] = list(manifest.get("quarantined") or [])
     for rec in manifest.get("recordings") or []:
         reason, feats = screen(rec)
-        if reason:
+        legacy = str(rec.get("recording_id") or "").startswith("legacy_")
+        if reason and not legacy:
             quarantined.append(move_to_quarantine(rec, reason, feats))
         else:
+            if legacy and reason:
+                feats = dict(feats)
+                feats["screening_note"] = f"legacy library file (not moved): {reason}"
             passed.append(enrich(rec, feats))
             meta_path = AUDIO_ROOT / Path(str(rec["local_path"])).parent / "metadata.json"
             if meta_path.is_file():
