@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "note": "Phase 6.1 approved sources and selection rules for REAL garage equipment and REAL workshop environment materials. An entry here is a rule, not an asset: acquire_garage_assets.py queries the source's own API, keeps the source's evidence (creator, licence, dimensions, polycount, file hashes), downloads the files, validates them and records an explicit accept or reject decision for every candidate. Nothing is stored without a licence and a passing file check, and nothing here claims a fitment to any vehicle.",
+  "sources": [
+    {
+      "source_id": "polyhaven-models",
+      "name": "Poly Haven (models)",
+      "kind": "polyhaven_model",
+      "catalogue_api": "https://api.polyhaven.com/assets?t=models",
+      "files_api": "https://api.polyhaven.com/files/{id}",
+      "page_url": "https://polyhaven.com/a/{id}",
+      "thumb_url": "https://cdn.polyhaven.com/asset_img/thumbs/{id}.png?width=512&height=512",
+      "licence": "CC0-1.0",
+      "licence_evidence": "https://polyhaven.com/license",
+      "licence_page_copy": "06_METADATA/Licensing/sources/polyhaven-license-page.txt",
+      "resolution": "1k",
+      "attribution_required": false,
+      "attribution_text": "CC0 1.0 public domain dedication. Source: Poly Haven ({source_url}). Poly Haven publishes all of its assets under CC0 (https://polyhaven.com/license); credit is not required.",
+      "accuracy_class": "C",
+      "accuracy_notes": "Poly Haven model: a realistic PBR model authored by Poly Haven, stored as the 1k texture variant packed into one self-contained GLB from the source's glTF bundle. A real workshop or electrical item, not a vehicle part: no OEM part number, no vehicle fitment and no manufacturing tolerances.",
+      "max_file_bytes": 8000000,
+      "max_total_bytes": 30000000,
+      "max_assets": 24,
+      "max_triangles": 110000,
+      "min_triangles": 200
+    },
+    {
+      "source_id": "polyhaven-textures",
+      "name": "Poly Haven (textures)",
+      "kind": "polyhaven_texture",
+      "catalogue_api": "https://api.polyhaven.com/assets?t=textures",
+      "files_api": "https://api.polyhaven.com/files/{id}",
+      "page_url": "https://polyhaven.com/a/{id}",
+      "thumb_url": "https://cdn.polyhaven.com/asset_img/thumbs/{id}.png?width=512&height=512",
+      "licence": "CC0-1.0",
+      "licence_evidence": "https://polyhaven.com/license",
+      "resolution": "1k",
+      "attribution_required": false,
+      "attribution_text": "CC0 1.0 public domain dedication. Source: Poly Haven ({source_url}). Poly Haven publishes all of its assets under CC0 (https://polyhaven.com/license); credit is not required.",
+      "max_map_bytes": 2500000,
+      "max_total_bytes": 9000000,
+      "max_assets": 9,
+      "maps": ["Diffuse", "nor_gl", "arm"]
+    }
+  ],
+  "model_slots": [
+    {
+      "slot": "lifts_and_hoists",
+      "name": "Vehicle lifts and hoists",
+      "purpose": "A lift, hoist or crane that raises a vehicle or an engine in the bay.",
+      "keywords": ["overhead crane", "gantry", "chain hoist", "engine crane", "garage jack", "car jack", "trolley jack", "axle stand", "jack stand", "vehicle lift", "lift"],
+      "category_contains": ["Workshop Equipment", "Industrial & Infrastructure", "Tools & Equipment"],
+      "exclude": ["egypt", "elevator", "ski"]
+    },
+    {
+      "slot": "oil_service",
+      "name": "Oil and fluid service equipment",
+      "purpose": "Handling oil, fuel and other workshop fluids.",
+      "keywords": ["oil can", "oilcan", "oil drum", "oil barrel", "jerrycan", "jerry can", "fuel can", "drum", "barrel", "funnel", "oil", "lubricant", "funnel"],
+      "category_contains": ["Oil & Fuel", "Workshop Equipment", "Containers & Storage", "Tools & Equipment"],
+      "exclude": ["olive", "cooking", "paint can"]
+    },
+    {
+      "slot": "electrical_diagnostics",
+      "name": "Electrical diagnostic equipment",
+      "purpose": "Measuring electricity at the bench.",
+      "keywords": ["multimeter", "oscilloscope", "voltmeter", "ammeter", "clamp meter", "power supply", "bench supply", "analogue meter", "analog meter", "meter"],
+      "category_contains": ["Devices & Instruments", "Lab Equipment", "Tools & Equipment", "Electrical"],
+      "exclude": ["parking meter", "water meter", "gas meter", "thermometer"]
+    },
+    {
+      "slot": "battery_service",
+      "name": "Battery service and charging",
+      "purpose": "Charging, testing and starting a battery.",
+      "keywords": ["battery charger", "car battery", "battery", "jump starter", "booster pack", "charger"],
+      "category_contains": ["Electrical", "Workshop Equipment", "Tools & Equipment", "Power"],
+      "exclude": ["battery pack toy"]
+    },
+    {
+      "slot": "air_and_pneumatics",
+      "name": "Air compressors and pneumatic tools",
+      "purpose": "Compressed air for tools, tyre inflation and blowing down.",
+      "keywords": ["compressor", "tire pump", "tyre pump", "air pump", "pneumatic", "air hose", "blow gun", "impact wrench"],
+      "category_contains": ["Workshop Equipment", "Pumps", "Power Tools", "Tools & Equipment"],
+      "exclude": ["refrigerator", "air conditioner", "hvac"]
+    },
+    {
+      "slot": "tool_storage",
+      "name": "Tool cabinets, chests and boxes",
+      "purpose": "Storing hand tools in the workshop.",
+      "keywords": ["tool chest", "toolbox", "tool box", "tool cabinet", "tool trolley", "roller cabinet", "tool cart", "tool bag"],
+      "category_contains": ["Workshop Equipment", "Tool Chests", "Storage", "Tools & Equipment"],
+      "exclude": ["toy"]
+    },
+    {
+      "slot": "workbenches_and_tools",
+      "name": "Workbenches, vices and hand tools",
+      "purpose": "The bench and the hand tools used in the bay.",
+      "keywords": ["bench vice", "vice", "workbench", "bench", "vice", "clamp", "drill press", "bench grinder", "vice", "lathe", "hacksaw", "crowbar", "pipe wrench", "ratchet", "screwdriver", "pliers", "wrench", "hammer", "blowtorch", "welding"],
+      "category_contains": ["Workshop Equipment", "Hand Tools", "Power Tools", "Tools & Equipment"],
+      "exclude": ["weapon", "sword", "gun", "axe", "hatchet", "kitchen", "garden", "camping", "toy"]
+    },
+    {
+      "slot": "tyre_service",
+      "name": "Tyre service equipment",
+      "purpose": "Inflating, changing and balancing tyres and wheels.",
+      "keywords": ["tyre", "tire", "wheel balancer", "tyre changer", "tire changer", "wheel chock", "jack"],
+      "category_contains": ["Workshop Equipment", "Automotive", "Tools & Equipment", "Wheels"],
+      "exclude": ["toy", "bicycle"]
+    },
+    {
+      "slot": "dyno_and_tuning",
+      "name": "Dyno and tuning equipment",
+      "purpose": "Tuning and performance measurement.",
+      "keywords": ["dyno", "rolling road", "dynamometer", "timing light", "tuning", "tacho", "tachometer", "diagnostic"],
+      "category_contains": ["Workshop Equipment", "Devices & Instruments", "Tools & Equipment", "Automotive"],
+      "exclude": []
+    },
+    {
+      "slot": "lighting",
+      "name": "Workshop lighting",
+      "purpose": "Lighting the bay and the bench.",
+      "keywords": ["work light", "worklight", "inspection lamp", "floodlight", "flood light", "ceiling light", "batten", "shop light", "hanging lamp", "lamp", "flashlight", "torch", "searchlight", "lantern"],
+      "category_contains": ["Lighting", "Lighting/", "Industrial & Infrastructure", "Workshop"],
+      "exclude": ["candle", "chandelier", "pumpkin", "street lamp", "parking"]
+    },
+    {
+      "slot": "furniture",
+      "name": "Industrial furniture",
+      "purpose": "Benches, shelves, stools and cabinets in the bay.",
+      "keywords": ["workbench", "work bench", "stool", "chair", "shelves", "shelf", "cabinet", "locker", "drawer", "table", "bench", "rack", "cart", "trolley", "bin", "ladder"],
+      "category_contains": ["Furniture", "Shelving", "Storage", "Seating", "Office", "Workshop Equipment", "Tools & Equipment", "Industrial & Infrastructure"],
+      "exclude": ["toy", "kitchen", "garden", "bed", "sofa"]
+    },
+    {
+      "slot": "ventilation",
+      "name": "Ventilation and extraction",
+      "purpose": "Moving air in the bay (fans, ducts).",
+      "keywords": ["airduct", "air duct", "duct", "extractor", "exhaust fan", "ventilation fan", "fan", "vent"],
+      "category_contains": ["HVAC", "Industrial & Infrastructure", "Workshop Equipment", "Appliances"],
+      "exclude": ["hand fan", "ceiling fan", "toy"]
+    }
+  ],
+  "texture_slots": [
+    {
+      "slot": "floor",
+      "name": "Workshop floor finish",
+      "purpose": "The floor of the bay: concrete, epoxy-look or tiled.",
+      "keywords": ["concrete", "floor", "garage", "epoxy", "asphalt", "tiles", "industrial"],
+      "categories": ["concrete", "floor", "tiles", "asphalt", "industrial"],
+      "exclude": ["outdoor", "snow", "sand", "grass", "rock", "bark", "wall"]
+    },
+    {
+      "slot": "wall",
+      "name": "Workshop wall finish",
+      "purpose": "The walls of the bay: painted plaster, concrete blocks or metal cladding.",
+      "keywords": ["plaster", "concrete wall", "painted plaster", "wall", "metal plate", "corrugated"],
+      "categories": ["wall", "plaster", "plaster-concrete", "metal", "concrete"],
+      "exclude": ["brick wall old", "outdoor", "rock", "brick large"],
+      "require_categories": ["wall"]
+    },
+    {
+      "slot": "ceiling",
+      "name": "Workshop ceiling finish",
+      "purpose": "The ceiling of the bay: corrugated or panelled metal.",
+      "keywords": ["corrugated", "roofing", "ceiling", "metal plate", "paneling", "cladding"],
+      "categories": ["metal", "roofing", "industrial"],
+      "exclude": ["roof tiles", "thatch", "straw", "outdoor"]
+    }
+  ]
+}

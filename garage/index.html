@@ -111,6 +111,7 @@
         <button class="btn" type="button" id="vehicleView">Vehicle view</button>
         <button class="btn" type="button" id="doorToggle">Close the shutter</button>
         <button class="btn" type="button" id="liftVehicle">Lift the vehicle</button>
+        <button class="btn" type="button" id="realToggle">Real assets: off</button>
         <span class="badge" id="roomBadge">no room</span>
         <span class="badge" id="vehicleBadge">no vehicle</span>
       </div>
@@ -130,6 +131,7 @@
     <div id="customizeHint" class="muted">Pick a vehicle first. Each control is enabled only when the
       vehicle's own GLB has the part it needs.</div>
     <div id="customizePanel"></div>
+    <div id="fitmentNote" class="muted"></div>
     <h2>Active customizations</h2>
     <div id="activeCustomizations" class="muted">Nothing changed yet.</div>
   </section>
@@ -185,6 +187,10 @@ const state = window.__garageState = {
   vehicleDetail: null, customizations: {}, activeCustomizations: 0,
   savedBuilds: 0, shutterClosed: true, frame: 0,
   selectedEquipment: null, vehicleLift: 0, liftHeight: 0,
+  // Phase 6.1: real acquired assets, PBR environment materials and fitment.
+  realAssets: false, acquiredEquipmentCount: 0, acquiredMaterialsCount: 0,
+  realPlacements: 0, realByPlaceholder: new Map(), acquiredEquipment: [], acquiredMaterials: [],
+  fitment: null, texturedRoles: [], usedAttachments: [], fitmentVerdicts: {},
   dataFiles: { index: false, equipment: false, customization: false, vehicles: false, presets: false },
 };
 
@@ -397,6 +403,85 @@ function applyRoomFinish(config) {
   }
 }
 
+// -------------------------------------------------------- real assets (6.1)
+// Real acquired assets live apart from the generated placeholders: the toggle
+// only swaps a placeholder for a real Poly Haven model of the same garage role
+// when one was acquired, and it never claims the real model is the same product.
+const textureLoader = new THREE.TextureLoader();
+let appliedTextures = [];
+
+function realAlternativesFor(placeholderId) {
+  return (state.realByPlaceholder.get(placeholderId) || []);
+}
+
+function clearEnvironmentTextures() {
+  for (const entry of appliedTextures) {
+    for (const material of entry.materials) {
+      if (material.map) material.map = null;
+      if (material.normalMap) material.normalMap = null;
+      material.needsUpdate = true;
+    }
+  }
+  appliedTextures = [];
+  state.texturedRoles = [];
+}
+
+async function applyEnvironmentTextures() {
+  clearEnvironmentTextures();
+  if (!state.realAssets) return;
+  const rolesForSlot = { floor: ['floor'], wall: ['wall_lower', 'wall_upper'], ceiling: ['ceiling'] };
+  const tileForSlot = { floor: 4, wall: 3, ceiling: 4 };
+  for (const [slot, roles] of Object.entries(rolesForSlot)) {
+    const row = (state.acquiredMaterials || []).find((item) => item.slot === slot);
+    if (!row || !row.maps) continue;
+    const diffuse = row.maps.Diffuse && row.maps.Diffuse.path;
+    const normal = row.maps.nor_gl && row.maps.nor_gl.path;
+    if (!diffuse) continue;
+    try {
+      const repeat = 1 / tileForSlot[slot];
+      const map = await textureLoader.loadAsync(assetUrl(diffuse));
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.wrapS = THREE.RepeatWrapping;
+      map.wrapT = THREE.RepeatWrapping;
+      map.repeat.set(repeat, repeat);
+      map.anisotropy = 4;
+      const normalMap = normal ? await textureLoader.loadAsync(assetUrl(normal)) : null;
+      if (normalMap) {
+        normalMap.wrapS = THREE.RepeatWrapping;
+        normalMap.wrapT = THREE.RepeatWrapping;
+        normalMap.repeat.set(repeat, repeat);
+      }
+      const materials = [];
+      for (const role of roles) {
+        for (const material of roomRoleMaterials.get(role) || []) {
+          material.map = map;
+          if (normalMap) material.normalMap = normalMap;
+          material.needsUpdate = true;
+          materials.push(material);
+        }
+      }
+      if (materials.length) {
+        appliedTextures.push({ materials });
+        state.texturedRoles.push(slot);
+      }
+    } catch (error) {
+      state.error = `material ${slot}: ${error && error.message ? error.message : error}`;
+    }
+  }
+}
+
+async function toggleRealAssets() {
+  state.realAssets = !state.realAssets;
+  console$('realToggle').textContent = state.realAssets ? 'Real assets: on' : 'Real assets: off';
+  if (state.realAssets && !state.acquiredEquipmentCount && !state.acquiredMaterialsCount) {
+    setStatus('no real asset has been acquired yet: the generated placeholders stay on screen');
+  }
+  if (state.design) await loadPlacements(state.design);
+  await applyEnvironmentTextures();
+  updateInfo();
+  return state.realAssets;
+}
+
 // ------------------------------------------------------------ equipment & lift
 // Picking a piece of equipment in the room reads its record: the app never
 // invents an item that is not placed by the active configuration.
@@ -431,6 +516,12 @@ function selectEquipment(equipmentId) {
     ['equipment', row.name],
     ['id', row.equipment_id],
     ['library', row.subcategory],
+    ['stored as', (() => {
+      const real = realAlternativesFor(equipmentId)[0];
+      if (!real) return 'generated placeholder (class D)';
+      if (state.realAssets) return `real acquired asset ${real.asset_id} (${real.creator}, ${real.license})`;
+      return `generated placeholder (class D); real ${real.asset_id} is acquired and shown with Real assets on`;
+    })()],
     ['size', `${row.dimensions_m.x} × ${row.dimensions_m.y} × ${row.dimensions_m.z} m`],
     ['triangles', String(row.triangle_count)],
     ['placed', `${placement.wall}${placement.slot === null ? '' : ` slot ${placement.slot}`} at `
@@ -511,11 +602,14 @@ async function loadPlacements(config) {
   disposeGroup(placementGroup);
   equipmentRoleMaterials = new Map();
   state.equipmentLoaded = 0;
+  state.realPlacements = 0;
   if (!config || !config.placements) return;
   const results = await Promise.all(config.placements.map(async (placement) => {
+    const real = state.realAssets ? realAlternativesFor(placement.equipment_id)[0] : null;
+    const glb = real ? real.glb : placement.glb;
     try {
-      const gltf = await loadGlb(glbUrl(placement));
-      return { placement, gltf };
+      const gltf = await loadGlb(glbUrl({ local_path: glb }));
+      return { placement, gltf, real };
     } catch (error) {
       state.error = `placement ${placement.equipment_id}: ${error && error.message ? error.message : error}`;
       return null;
@@ -525,12 +619,16 @@ async function loadPlacements(config) {
     if (!result) continue;
     const object = result.gltf.scene.clone(true);
     const position = result.placement.position_m || [0, 0, 0];
-    object.position.set(position[0], position[1], position[2]);
+    // A real acquired model keeps its own real size and stands on the floor at the
+    // placeholder's slot; the generated placeholder keeps its authored placement.
+    object.position.set(position[0], result.real ? 0 : position[1], position[2]);
     object.rotation.y = THREE.MathUtils.degToRad(Number(result.placement.rotation_y_deg || 0));
     object.userData.equipmentId = result.placement.equipment_id;
     object.userData.kind = result.placement.kind;
+    object.userData.realAsset = result.real ? result.real.asset_id : null;
     placementGroup.add(object);
     state.equipmentLoaded += 1;
+    if (result.real) state.realPlacements += 1;
   }
   const roles = roleMaterialsOf(placementGroup);
   for (const [role, set] of roles) {
@@ -668,6 +766,32 @@ function vehicleBounds() {
   return new THREE.Box3().setFromObject(vehicleAnchor);
 }
 
+// Phase 6.1 fitment: an attachment point and a scale the builder computed from
+// the vehicle's own mesh boxes. Without a fitment record the app falls back to
+// the Phase 6.0 bounds heuristic, and it always says which one it used.
+function attachmentFor(id) {
+  const list = (state.fitment && state.fitment.attachment_points) || [];
+  return list.find((row) => row.id === id) || null;
+}
+
+function fitmentFor(feature, assetId) {
+  const rows = (state.fitment && state.fitment.fitment) || [];
+  return rows.filter((row) => row.feature === feature && row.part_asset_id === assetId);
+}
+
+function fitmentPlacement(feature, assetId, preferredId) {
+  const rows = fitmentFor(feature, assetId);
+  const row = rows.find((item) => !preferredId || item.attachment === preferredId) || rows[0] || null;
+  if (!row) return null;
+  const point = attachmentFor(row.attachment);
+  if (!point) return null;
+  state.fitmentVerdicts[`${feature}:${assetId}`] = {
+    verdict: row.verdict, reason: row.reason, scale: row.scale,
+    interference_m: row.interference_m, attachment: row.attachment,
+  };
+  return { row, point };
+}
+
 function rearSign() {
   const taillights = meshesOfRole('taillight');
   if (!taillights.length) return { sign: 1, evidence: 'no taillight mesh: rear assumed at +Z' };
@@ -734,6 +858,26 @@ async function buildComponents() {
       if (changes.wheel_replacement) continue;
       targets = meshesOfRole('wheel');
     }
+    // With a fitment record the part is placed at the computed wheel hubs with the
+    // scale the builder worked out; without one, it is scaled to the mesh box.
+    const fit = fitmentPlacement(swap.feature, assetId, null);
+    const hubs = ((state.fitment && state.fitment.attachment_points) || [])
+      .filter((point) => point.kind === 'wheel_hub');
+    if (fit && fit.row.scale && hubs.length) {
+      for (const hub of hubs) {
+        const replacement = gltf.scene.clone(true);
+        replacement.scale.setScalar(Number(fit.row.scale));
+        centreComponent(replacement);
+        replacement.position.set(hub.point_m[0], hub.point_m[1], hub.point_m[2]);
+        replacement.userData.component = assetId;
+        replacement.userData.feature = swap.feature;
+        replacement.userData.attachment = hub.id;
+        modsGroup.add(replacement);
+        state.usedAttachments.push(`${swap.feature}:${hub.id}`);
+      }
+      for (const mesh of targets) mesh.visible = false;
+      continue;
+    }
     for (const mesh of targets) {
       const meshBox = new THREE.Box3().setFromObject(mesh);
       const meshSize = meshBox.getSize(new THREE.Vector3());
@@ -751,11 +895,16 @@ async function buildComponents() {
   }
 
   const adds = [
-    { feature: 'spoiler_installation', at: 'rear-top', fraction: 0.62, heightFactor: 0.98 },
-    { feature: 'bumper_front', at: 'front-mid', fraction: 0.92, heightFactor: 0.42 },
-    { feature: 'bumper_rear', at: 'rear-mid', fraction: 0.92, heightFactor: 0.42 },
-    { feature: 'body_kit_installation', at: 'side-skirts', fraction: 0.55, heightFactor: 0.2 },
-    { feature: 'exhaust_customization', at: 'rear-low', fraction: 0.2, heightFactor: 0.16 },
+    { feature: 'spoiler_installation', at: 'rear-top', fraction: 0.62, heightFactor: 0.98,
+      attachment: 'spoiler_rear_top' },
+    { feature: 'bumper_front', at: 'front-mid', fraction: 0.92, heightFactor: 0.42,
+      attachment: 'bumper_front' },
+    { feature: 'bumper_rear', at: 'rear-mid', fraction: 0.92, heightFactor: 0.42,
+      attachment: 'bumper_rear' },
+    { feature: 'body_kit_installation', at: 'side-skirts', fraction: 0.55, heightFactor: 0.2,
+      attachment: 'side_skirt_L' },
+    { feature: 'exhaust_customization', at: 'rear-low', fraction: 0.2, heightFactor: 0.16,
+      attachment: 'exhaust_rear' },
   ];
   for (const add of adds) {
     const assetId = changes[add.feature];
@@ -776,21 +925,35 @@ async function buildComponents() {
     } else {
       parts.push({ side: 0 });
     }
+    const fitmentFeature = add.feature.startsWith('bumper') ? 'bumper_replacement' : add.feature;
     for (const part of parts) {
+      const preferred = add.at === 'side-skirts'
+        ? (part.side < 0 ? 'side_skirt_L' : 'side_skirt_R')
+        : add.attachment;
+      const fit = fitmentPlacement(fitmentFeature, assetId, preferred);
       const object = gltf.scene.clone(true);
-      fitComponent(object, Math.max(size.x, size.y, size.z) * add.fraction);
-      centreComponent(object);
-      const y = box.min.y + size.y * add.heightFactor;
-      if (add.at === 'rear-top') {
-        object.position.set(centre.x, y, centre.z + rear.sign * size.z * 0.42);
-      } else if (add.at === 'front-mid') {
-        object.position.set(centre.x, y, centre.z - rear.sign * size.z * 0.46);
-      } else if (add.at === 'rear-mid') {
-        object.position.set(centre.x, y, centre.z + rear.sign * size.z * 0.46);
-      } else if (add.at === 'side-skirts') {
-        object.position.set(centre.x + part.side * size.x * 0.46, y, centre.z);
+      if (fit && fit.point) {
+        if (fit.row.scale) object.scale.setScalar(Number(fit.row.scale));
+        else fitComponent(object, Math.max(size.x, size.y, size.z) * add.fraction);
+        centreComponent(object);
+        object.position.set(fit.point.point_m[0], fit.point.point_m[1], fit.point.point_m[2]);
+        object.userData.attachment = fit.point.id;
+        state.usedAttachments.push(`${fitmentFeature}:${fit.point.id}`);
       } else {
-        object.position.set(centre.x, y, centre.z + rear.sign * size.z * 0.44);
+        fitComponent(object, Math.max(size.x, size.y, size.z) * add.fraction);
+        centreComponent(object);
+        const y = box.min.y + size.y * add.heightFactor;
+        if (add.at === 'rear-top') {
+          object.position.set(centre.x, y, centre.z + rear.sign * size.z * 0.42);
+        } else if (add.at === 'front-mid') {
+          object.position.set(centre.x, y, centre.z - rear.sign * size.z * 0.46);
+        } else if (add.at === 'rear-mid') {
+          object.position.set(centre.x, y, centre.z + rear.sign * size.z * 0.46);
+        } else if (add.at === 'side-skirts') {
+          object.position.set(centre.x + part.side * size.x * 0.46, y, centre.z);
+        } else {
+          object.position.set(centre.x, y, centre.z + rear.sign * size.z * 0.44);
+        }
       }
       object.userData.component = assetId;
       object.userData.feature = add.feature;
@@ -993,7 +1156,43 @@ function setCustomization(key, rawValue) {
   }
   applyCustomization();
   renderActiveCustomizations();
+  updateFitmentNote(key);
   updateInfo();
+}
+
+// The fitment note states what the builder computed for the chosen part: a
+// geometric check on boxes, never a confirmed fitment.
+function updateFitmentNote(key) {
+  const note = console$('fitmentNote');
+  const spec = CONTROL_SPEC[key];
+  if (!spec || !state.vehicleDetail) {
+    note.textContent = '';
+    return;
+  }
+  const value = state.customizations[key];
+  if (!value || typeof value !== 'string' || !optionByAssetId(value)) {
+    note.textContent = '';
+    return;
+  }
+  const fitmentFeature = spec.feature;
+  const attachment = (state.fitment && state.fitment.attachment_points) || [];
+  const rows = fitmentFor(fitmentFeature, value);
+  if (!state.fitment) {
+    note.textContent = 'fitment: no fitment record for this vehicle yet (placed from its bounds)';
+    return;
+  }
+  if (!rows.length) {
+    note.textContent = `fitment: ${attachment.length} attachment points, no verdict for this part`;
+    return;
+  }
+  const row = rows[0];
+  const parts = [row.attachment || 'no attachment', row.verdict];
+  if (row.scale !== null && row.scale !== undefined) parts.push(`scale ${row.scale}`);
+  if (row.interference_m !== null && row.interference_m !== undefined) {
+    parts.push(`interference ${row.interference_m} m`);
+  }
+  note.textContent = `fitment: ${parts.join(' · ')} — ${row.reason} `
+    + '(a geometric check, not a confirmed fitment)';
 }
 
 function renderRoomInfo(config) {
@@ -1170,6 +1369,17 @@ async function selectVehicle(assetId) {
     state.vehicleDetail = detail;
     state.vehicleLoaded = assetId;
     state.customizations = {};
+    state.fitment = null;
+    state.fitmentVerdicts = {};
+    state.usedAttachments = [];
+    try {
+      // Phase 6.1 fitment: attachment points and fit verdicts computed from the
+      // vehicle's own mesh boxes. Optional: without it the Phase 6.0 bounds
+      // heuristic is used and the scene summary reports "bounds".
+      state.fitment = await fetchJson(dataUrl(`data/garage/fitment/${assetId}.json`));
+    } catch (error) {
+      state.fitment = null;
+    }
     applyVehicleLift();
     console$('vehicleBadge').textContent = `${detail.name} · ${detail.supported_feature_count} features`;
     renderVehicleInfo();
@@ -1347,6 +1557,7 @@ for (const button of document.querySelectorAll('#nav .btn')) {
 console$('resetCamera').addEventListener('click', () => frameRoom(state.design));
 console$('vehicleView').addEventListener('click', frameVehicle);
 console$('liftVehicle').addEventListener('click', toggleVehicleLift);
+console$('realToggle').addEventListener('click', () => { toggleRealAssets(); });
 canvas.addEventListener('pointerdown', (event) => { pickEquipmentAt(event); });
 console$('doorToggle').addEventListener('click', () => {
   state.shutterClosed = !state.shutterClosed;
@@ -1368,6 +1579,13 @@ window.__garageApi = {
   selectEquipment,
   liftForDesign,
   toggleVehicleLift,
+  toggleRealAssets,
+  realAlternativesFor,
+  fitmentFor,
+  attachmentFor,
+  fitmentVerdicts: () => state.fitmentVerdicts,
+  usedAttachments: () => state.usedAttachments,
+  texturedRoles: () => state.texturedRoles,
   room: () => state.room,
   vehicleBounds: () => vehicleBounds().getSize(new THREE.Vector3()),
   rearSign,
@@ -1386,18 +1604,27 @@ window.__garageApi = {
     selectedEquipment: state.selectedEquipment,
     vehicleLift: state.vehicleLift,
     vehicleAnchorY: vehicleAnchor.position.y,
+    realAssets: state.realAssets,
+    realPlacements: state.realPlacements,
+    texturedRoles: state.texturedRoles,
+    usedAttachments: state.usedAttachments,
+    fitmentLoaded: !!state.fitment,
+    fitmentAttachments: state.fitment ? (state.fitment.attachment_points || []).length : 0,
   }),
 };
 
 async function boot() {
   try {
-    const [index, equipmentDoc, customizationDoc, vehicleIndex, presets] = await Promise.all([
+    const [index, equipmentDoc, customizationDoc, vehicleIndex, presets, acquiredEquipmentDoc,
+           acquiredMaterialsDoc] = await Promise.all([
       fetchJson('../data/garage/index.json'),
       fetchJson('../data/garage/equipment.json').catch(() => null),
       fetchJson('../data/garage/customization.json').catch(() => null),
       fetchJson('../data/garage/vehicles/index.json').catch(() => null),
       fetchJson('../data/garage_environments/vehicle_customization/material_presets/presets.json')
         .catch(() => null),
+      fetchJson('../data/garage/acquired/equipment.json').catch(() => null),
+      fetchJson('../data/garage/acquired/materials.json').catch(() => null),
     ]);
     state.index = index;
     state.room = index.room;
@@ -1406,6 +1633,21 @@ async function boot() {
     state.vehicles = (vehicleIndex && vehicleIndex.vehicles) || [];
     state.presets = presets || { paint_colours: [], paint_finishes: [], window_tints: [] };
     state.vehicleIndex = vehicleIndex;
+    // Phase 6.1: real acquired assets, kept apart from the generated placeholders.
+    state.acquiredEquipment = (acquiredEquipmentDoc && acquiredEquipmentDoc.equipment) || [];
+    state.acquiredMaterials = (acquiredMaterialsDoc && acquiredMaterialsDoc.materials) || [];
+    state.acquiredEquipmentCount = state.acquiredEquipment.length;
+    state.acquiredMaterialsCount = state.acquiredMaterials.length;
+    state.realByPlaceholder = new Map();
+    const slotToPlaceholders = (acquiredEquipmentDoc && acquiredEquipmentDoc.slot_to_placeholders) || {};
+    for (const [slot, placeholders] of Object.entries(slotToPlaceholders)) {
+      const realRows = state.acquiredEquipment.filter((row) => row.slot === slot);
+      for (const placeholderId of placeholders) {
+        if (realRows.length) state.realByPlaceholder.set(placeholderId, realRows);
+      }
+    }
+    state.dataFiles.acquired = !!acquiredEquipmentDoc;
+    state.dataFiles.materials = !!acquiredMaterialsDoc;
     state.dataFiles.index = true;
     state.dataFiles.equipment = !!equipmentDoc;
     state.dataFiles.customization = !!customizationDoc;

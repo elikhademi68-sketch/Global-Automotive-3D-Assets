@@ -52,8 +52,13 @@ SUBCATEGORY_FOLDER = {
 
 
 # ------------------------------------------------------------------ primitives
-def box_geometry(size: list[float]) -> tuple[list[list[float]], list[list[float]], list[int]]:
-    """A box centred on its own origin: 24 vertices with face normals, 12 triangles."""
+def box_geometry(size: list[float]) -> tuple[list[list[float]], list[list[float]], list[int],
+                                           list[list[float]]]:
+    """A box centred on its own origin: 24 vertices, face normals, 12 triangles, UVs.
+
+    The UVs are in metres (the two world axes of the face), so an acquired PBR
+    texture tiles at a real size when the material's repeat is 1 / tile metres.
+    """
     hx, hy, hz = size[0] / 2.0, size[1] / 2.0, size[2] / 2.0
     faces = [
         ((1.0, 0.0, 0.0), [(hx, -hy, hz), (hx, -hy, -hz), (hx, hy, -hz), (hx, hy, hz)]),
@@ -65,14 +70,22 @@ def box_geometry(size: list[float]) -> tuple[list[list[float]], list[list[float]
     ]
     positions: list[list[float]] = []
     normals: list[list[float]] = []
+    uvs: list[list[float]] = []
     indices: list[int] = []
     for normal, corners in faces:
         base = len(positions)
         for corner in corners:
             positions.append([round(corner[0], 6), round(corner[1], 6), round(corner[2], 6)])
             normals.append([normal[0], normal[1], normal[2]])
+            # The two axes that lie in the face plane, in metres.
+            if abs(normal[0]) > 0.5:
+                uvs.append([round(corner[2], 6), round(corner[1], 6)])
+            elif abs(normal[1]) > 0.5:
+                uvs.append([round(corner[0], 6), round(corner[2], 6)])
+            else:
+                uvs.append([round(corner[0], 6), round(corner[1], 6)])
         indices.extend([base, base + 1, base + 2, base, base + 2, base + 3])
-    return positions, normals, indices
+    return positions, normals, indices, uvs
 
 
 def _rotate_to_axis(positions: list[list[float]], normals: list[list[float]],
@@ -89,14 +102,16 @@ def _rotate_to_axis(positions: list[list[float]], normals: list[list[float]],
 
 
 def cylinder_geometry(radius: float, height: float, segments: int,
-                      axis: str = "y") -> tuple[list[list[float]], list[list[float]], list[int]]:
-    """A capped cylinder centred on its own origin, aligned to ``axis``."""
+                      axis: str = "y") -> tuple[list[list[float]], list[list[float]], list[int],
+                                               list[list[float]]]:
+    """A capped cylinder centred on its own origin, aligned to ``axis``, with UVs."""
     import math
 
     segments = max(int(segments), 6)
     half = height / 2.0
     positions: list[list[float]] = []
     normals: list[list[float]] = []
+    uvs: list[list[float]] = []
     indices: list[int] = []
     step = 2.0 * math.pi / segments
     ring: list[tuple[float, float]] = []
@@ -112,6 +127,10 @@ def cylinder_geometry(radius: float, height: float, segments: int,
         positions.extend([[radius * c0, -half, radius * s0], [radius * c0, half, radius * s0],
                           [radius * c1, half, radius * s1], [radius * c1, -half, radius * s1]])
         normals.extend([[c0, 0.0, s0], [c0, 0.0, s0], [c1, 0.0, s1], [c1, 0.0, s1]])
+        # u is the arc length, v the height, both in metres.
+        u0 = radius * step * index
+        u1 = radius * step * (index + 1)
+        uvs.extend([[u0, -half], [u0, half], [u1, half], [u1, -half]])
         indices.extend([base, base + 1, base + 2, base, base + 2, base + 3])
 
     # Top cap (normal +Y) and bottom cap (normal -Y).
@@ -119,11 +138,13 @@ def cylinder_geometry(radius: float, height: float, segments: int,
         centre = len(positions)
         positions.append([0.0, sign * half, 0.0])
         normals.append([0.0, sign, 0.0])
+        uvs.append([0.0, 0.0])
         ring_base = len(positions)
         for index in range(segments + 1):
             c, s = ring[index]
             positions.append([radius * c, sign * half, radius * s])
             normals.append([0.0, sign, 0.0])
+            uvs.append([round(radius * c, 6), round(radius * s, 6)])
         for index in range(segments):
             a = ring_base + index
             b = ring_base + index + 1
@@ -137,10 +158,11 @@ def cylinder_geometry(radius: float, height: float, segments: int,
         normal[0], normal[1], normal[2] = round(normal[0], 6), round(normal[1], 6), round(normal[2], 6)
     if axis in ("x", "z"):
         _rotate_to_axis(positions, normals, axis)
-    return positions, normals, indices
+    return positions, normals, indices, uvs
 
 
-def part_geometry(part: dict) -> tuple[list[list[float]], list[list[float]], list[int]]:
+def part_geometry(part: dict) -> tuple[list[list[float]], list[list[float]], list[int],
+                                       list[list[float]]]:
     if part["shape"] == "box":
         return box_geometry(part["size"])
     return cylinder_geometry(part["radius"], part["height"], part.get("segments", 20),
@@ -202,7 +224,7 @@ def build_glb(scene_name: str, parts: list[dict]) -> bytes:
         return len(accessors) - 1
 
     for part in parts:
-        positions, normals, indices = part_geometry(part)
+        positions, normals, indices, uvs = part_geometry(part)
         if not positions or not indices:
             continue
         # Every part is stored in its assembled position, so the GLB bounds are the
@@ -213,6 +235,7 @@ def build_glb(scene_name: str, parts: list[dict]) -> bytes:
                       round(point[2] + offset[2], 6)] for point in positions]
         flat_positions = [value for point in positions for value in point]
         flat_normals = [value for normal in normals for value in normal]
+        flat_uvs = [value for uv in uvs for value in uv]
         low = [min(point[axis] for point in positions) for axis in range(3)]
         high = [max(point[axis] for point in positions) for axis in range(3)]
 
@@ -220,12 +243,14 @@ def build_glb(scene_name: str, parts: list[dict]) -> bytes:
                                  TARGET_ARRAY_BUFFER)
         normal_view = add_view(struct.pack(f"<{len(flat_normals)}f", *flat_normals),
                                TARGET_ARRAY_BUFFER)
+        uv_view = add_view(struct.pack(f"<{len(flat_uvs)}f", *flat_uvs), TARGET_ARRAY_BUFFER)
         index_view = add_view(struct.pack(f"<{len(indices)}I", *indices),
                               TARGET_ELEMENT_ARRAY_BUFFER)
 
         position_accessor = add_accessor(position_view, COMPONENT_FLOAT, len(positions), "VEC3",
                                          low, high)
         normal_accessor = add_accessor(normal_view, COMPONENT_FLOAT, len(normals), "VEC3")
+        uv_accessor = add_accessor(uv_view, COMPONENT_FLOAT, len(uvs), "VEC2")
         index_accessor = add_accessor(index_view, COMPONENT_UNSIGNED_INT, len(indices), "SCALAR")
 
         role = part["mat"]
@@ -237,7 +262,8 @@ def build_glb(scene_name: str, parts: list[dict]) -> bytes:
         meshes.append({
             "name": part["name"],
             "primitives": [{
-                "attributes": {"POSITION": position_accessor, "NORMAL": normal_accessor},
+                "attributes": {"POSITION": position_accessor, "NORMAL": normal_accessor,
+                               "TEXCOORD_0": uv_accessor},
                 "indices": index_accessor,
                 "material": material_index[role],
                 "mode": 4,

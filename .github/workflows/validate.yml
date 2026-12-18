@@ -53,7 +53,15 @@ jobs:
       - name: Build the garage configurations, customization data and vehicle records (Phase 6.0)
         run: python 07_TOOLS_AND_CONVERSION/Garage/build_garage.py
 
-      - name: Validate the garage module (shared room, 16 configurations, stored GLBs, customization)
+      - name: Build the garage fitment and attachment-point records (Phase 6.1)
+        run: python 07_TOOLS_AND_CONVERSION/Garage/build_fitment.py
+
+      - name: Acquire real garage equipment and environment materials (Phase 6.1)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python 07_TOOLS_AND_CONVERSION/Garage/acquire_garage_assets.py
+
+      - name: Validate the garage module (shared room, 16 configurations, stored GLBs, customization, fitment, acquired assets)
         run: python 07_TOOLS_AND_CONVERSION/Validation/validate_garage.py
 
       - name: Record the garage validation output even when it fails

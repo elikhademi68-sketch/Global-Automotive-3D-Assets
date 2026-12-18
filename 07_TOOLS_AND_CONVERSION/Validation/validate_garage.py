@@ -39,6 +39,7 @@ from glb_parser import parse_glb  # noqa: E402
 GENERATED_BY = "07_TOOLS_AND_CONVERSION/Validation/validate_garage.py"
 ENVIRONMENT_ROOT = ROOT / spec.GARAGE_ENVIRONMENT_ROOT
 GARAGE_DATA = ROOT / "data" / "garage"
+ACQUIRED_DATA = GARAGE_DATA / "acquired"
 OUT_PATH = GARAGE_DATA / "validation.json"
 REPORT_PATH = ROOT / "reports" / "phase6" / "GARAGE_VALIDATION.md"
 TOLERANCE_M = 0.011
@@ -589,6 +590,154 @@ def check_vehicles(report: Report) -> dict[str, Any]:
     return {"vehicles": checked, "best_customizable": best}
 
 
+def check_fitment(report: Report) -> dict[str, Any]:
+    """Phase 6.1: the attachment-point and fitment records must be honest."""
+    fitment_dir = GARAGE_DATA / "fitment"
+    index = load_json(fitment_dir / "index.json")
+    if not isinstance(index, dict):
+        report.error("data/garage/fitment/index.json is missing (run build_fitment.py)")
+        return {"vehicles": 0, "attachment_points": 0, "verdicts": {}}
+    vehicles = index.get("vehicles") or []
+    if index.get("count") != len(vehicles):
+        report.error("data/garage/fitment/index.json count does not match its list")
+    parts_doc = load_json(fitment_dir / "parts.json") or {}
+    asset_index = load_json(ROOT / "ASSET_INDEX.json") or {}
+    known_assets = {str(a.get("asset_id")) for a in asset_index.get("assets") or []}
+    for part in parts_doc.get("parts") or []:
+        if part.get("asset_id") not in known_assets:
+            report.error(f"fitment part {part.get('asset_id')!r} is not in ASSET_INDEX.json")
+        if part.get("scale_known") and not part.get("size_m"):
+            report.error(f"fitment part {part.get('asset_id')} claims a known scale with no size")
+
+    attachments = 0
+    verdicts: dict[str, int] = {}
+    for summary in vehicles:
+        asset_id = str(summary.get("asset_id") or "")
+        detail_path = summary.get("detail_path")
+        document = load_json(ROOT / str(detail_path)) if detail_path else None
+        if not isinstance(document, dict):
+            report.error(f"fitment {asset_id}: cannot read its record")
+            continue
+        coordinate = document.get("coordinate_system") or {}
+        for key in ("units", "up_axis", "forward_axis", "origin"):
+            if not coordinate.get(key):
+                report.error(f"fitment {asset_id}: the coordinate system does not state {key}")
+        points = document.get("attachment_points") or []
+        if not points:
+            report.error(f"fitment {asset_id}: no attachment point was computed")
+        bounds_low = coordinate.get("vehicle_bounds_min_m") or [0, 0, 0]
+        bounds_high = coordinate.get("vehicle_bounds_max_m") or [0, 0, 0]
+        for point in points:
+            attachments += 1
+            position = point.get("point_m") or []
+            if len(position) != 3:
+                report.error(f"fitment {asset_id}: attachment {point.get('id')} has no 3-axis point")
+                continue
+            for axis in range(3):
+                if (position[axis] < bounds_low[axis] - 0.05
+                        or position[axis] > bounds_high[axis] + 0.05):
+                    report.error(f"fitment {asset_id}: attachment {point.get('id')} lies outside "
+                                 "the vehicle's own bounds")
+            if point.get("confidence") != "computed":
+                report.error(f"fitment {asset_id}: attachment {point.get('id')} claims confidence "
+                             f"{point.get('confidence')!r}; computed is the only honest value")
+            envelope = point.get("envelope_m") or {}
+            for key in ("x", "y", "z"):
+                if float(envelope.get(key) or 0.0) <= 0.0:
+                    report.error(f"fitment {asset_id}: attachment {point.get('id')} has a zero "
+                                 f"{key} envelope")
+        counts: dict[str, int] = {}
+        for row in document.get("fitment") or []:
+            verdict = str(row.get("verdict") or "")
+            verdicts[verdict] = verdicts.get(verdict, 0) + 1
+            counts[verdict] = counts.get(verdict, 0) + 1
+            if verdict not in ("geometric_match", "interference", "proportion_mismatch",
+                               "scale_unknown", "not_evaluated", "no_attachment"):
+                report.error(f"fitment {asset_id}: unknown verdict {verdict!r}")
+            # A confirmed fitment is only allowed where a documented entry exists.
+            if row.get("confirmed_fitment") and not document.get("documented_compatibility_entries"):
+                report.error(f"fitment {asset_id}: {row.get('part_asset_id')} claims a confirmed "
+                             "fitment with no documented compatibility entry")
+            if row.get("documented_compatibility") != "none_recorded" and not \
+                    document.get("documented_compatibility_entries"):
+                report.error(f"fitment {asset_id}: {row.get('part_asset_id')} claims documented "
+                             f"compatibility {row.get('documented_compatibility')!r} with no entry")
+        if counts != (document.get("verdict_counts") or {}):
+            report.error(f"fitment {asset_id}: verdict_counts does not match its fitment rows")
+    return {"vehicles": len(vehicles), "attachment_points": attachments, "verdicts": verdicts}
+
+
+def check_acquired(report: Report) -> dict[str, Any]:
+    """Phase 6.1: acquired real assets must carry their own evidence."""
+    equipment_path = ACQUIRED_DATA / "equipment.json"
+    materials_path = ACQUIRED_DATA / "materials.json"
+    equipment_doc = load_json(equipment_path) or {}
+    materials_doc = load_json(materials_path) or {}
+    equipment = equipment_doc.get("equipment") or []
+    materials = materials_doc.get("materials") or []
+    required = ["asset_id", "name", "source_url", "creator", "license", "triangle_count",
+                "sha256", "validation_status", "local_path", "metadata_path"]
+    seen_hashes: set[str] = set()
+    for row in equipment:
+        asset_id = str(row.get("asset_id") or "")
+        meta = load_json(ROOT / str(row.get("metadata_path") or ""))
+        if not isinstance(meta, dict):
+            report.error(f"acquired equipment {asset_id}: metadata.json is missing")
+            continue
+        for field in required:
+            if not str(meta.get(field) or "").strip() and meta.get(field) != 0:
+                report.error(f"acquired equipment {asset_id}: metadata.json has no '{field}'")
+        if meta.get("source_type") != "acquired":
+            report.error(f"acquired equipment {asset_id}: source_type is {meta.get('source_type')!r}, "
+                         "expected 'acquired' (it must not be mixed with the placeholders)")
+        if meta.get("accuracy_class") == "D" and meta.get("source_type") == "generated":
+            report.error(f"acquired equipment {asset_id}: a generated placeholder is listed as real")
+        if not meta.get("preview_path") or not (ROOT / str(meta["preview_path"])).is_file():
+            report.error(f"acquired equipment {asset_id}: no preview image is stored")
+        glb_rel = str(meta.get("local_path") or "")
+        glb = ROOT / glb_rel
+        if not glb_rel or not glb.is_file():
+            report.error(f"acquired equipment {asset_id}: its GLB is not stored")
+            continue
+        if glb_rel.startswith("data/garage_environments/garage_equipment/"):
+            report.error(f"acquired equipment {asset_id}: stored among the generated placeholders")
+        parsed = parse_glb(glb)
+        if not parsed.valid:
+            report.error(f"acquired equipment {asset_id}: GLB errors: {'; '.join(parsed.errors[:3])}")
+        if meta.get("sha256") != parsed.sha256:
+            report.error(f"acquired equipment {asset_id}: sha256 does not match its GLB")
+        if int(meta.get("triangle_count") or 0) != parsed.triangles:
+            report.error(f"acquired equipment {asset_id}: triangle count does not match its GLB")
+        digest = str(meta.get("sha256") or "")
+        if digest in seen_hashes:
+            report.error(f"acquired equipment {asset_id}: duplicate SHA-256")
+        seen_hashes.add(digest)
+        licence = str(meta.get("license") or "")
+        if licence and licence not in ("CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0"):
+            report.error(f"acquired equipment {asset_id}: licence {licence!r} is not a "
+                         "redistribution-permitted licence")
+    for row in materials:
+        asset_id = str(row.get("asset_id") or "")
+        meta = load_json(ROOT / str(row.get("metadata_path") or ""))
+        if not isinstance(meta, dict):
+            report.error(f"acquired material {asset_id}: metadata.json is missing")
+            continue
+        if meta.get("source_type") != "acquired":
+            report.error(f"acquired material {asset_id}: source_type is not 'acquired'")
+        maps = meta.get("maps") or {}
+        if "Diffuse" not in maps:
+            report.error(f"acquired material {asset_id}: no colour map is stored")
+        for name, entry in maps.items():
+            path = ROOT / str(entry.get("path") or "")
+            if not path.is_file():
+                report.error(f"acquired material {asset_id}: the {name} map is not stored")
+                continue
+            data = path.read_bytes()
+            if not (data.startswith(b"\xff\xd8\xff") or data.startswith(b"\x89PNG")):
+                report.error(f"acquired material {asset_id}: the {name} map is not a JPEG or PNG")
+    return {"equipment": len(equipment), "materials": len(materials)}
+
+
 def write_outputs(report: Report, counts: dict[str, Any]) -> None:
     document = {
         "schema_version": "1.0",
@@ -637,6 +786,8 @@ def main() -> int:
     design_result = check_designs(report, index, equipment_by_id)
     customization_result = check_customization(report, index)
     vehicle_result = check_vehicles(report)
+    fitment_result = check_fitment(report)
+    acquired_result = check_acquired(report)
 
     counts = {
         "room_architectures": 1,
@@ -650,11 +801,19 @@ def main() -> int:
         "customization_options": customization_result["by_category"],
         "vehicles": vehicle_result["vehicles"],
         "best_customizable": vehicle_result["best_customizable"],
+        "fitment_vehicles": fitment_result["vehicles"],
+        "attachment_points": fitment_result["attachment_points"],
+        "fitment_verdicts": fitment_result["verdicts"],
+        "acquired_equipment": acquired_result["equipment"],
+        "acquired_materials": acquired_result["materials"],
     }
     write_outputs(report, counts)
     print(f"garage validation: {len(report.errors)} error(s), {len(report.warnings)} warning(s); "
           f"{counts['designs']} configurations on {counts['room_definitions']} room definition(s), "
-          f"{counts['equipment_assets']} equipment assets, {counts['vehicles']} vehicles")
+          f"{counts['equipment_assets']} equipment assets, {counts['vehicles']} vehicles, "
+          f"{counts['attachment_points']} attachment points, "
+          f"{counts['acquired_equipment']} acquired equipment, "
+          f"{counts['acquired_materials']} acquired material sets")
     for item in report.errors[:20]:
         print(f"  error: {item}", file=sys.stderr)
     return 1 if report.errors else 0
