@@ -1428,8 +1428,9 @@ def catalog_match(catalog: dict[str, Any], *, name_text: str,
         # A specific generation code (F30, W205, E210 ...) must be in the source too, so a
         # generic model name never picks one generation of several. When the brand and the
         # model phrase identify exactly one catalog vehicle (a single generation in the
-        # catalog) and the model is a word (not a number), the generation is determined by
-        # that single catalog entry and the match is recorded with that evidence.
+        # catalog) and the model is a word (not a number) that the source itself carries
+        # (its model phrase or every model token), the generation is determined by that
+        # single catalog entry and the match is recorded with that evidence.
         unique_generation = False
         if generation_tokens and not generation_ok:
             shared: list[dict[str, Any]] = []
@@ -1437,7 +1438,8 @@ def catalog_match(catalog: dict[str, Any], *, name_text: str,
             for token in brand_hits:
                 shared.extend(index.get((token, tuple(model_phrase)), []))
             if (len(shared) == 1 and any(t.isalpha() and len(t) >= 4 for t in model_distinct)
-                    and not any(t.isdigit() for t in model_distinct)):
+                    and not any(t.isdigit() for t in model_distinct)
+                    and (phrase_ok or tokens_ok)):
                 unique_generation = True
             else:
                 continue
