@@ -6,7 +6,7 @@
   "asset_count": 53,
   "verified_hash_count": 53,
   "pending_hash_count": 0,
-  "updated_at": "2026-12-18T12:19:12Z",
+  "updated_at": "2026-12-18T12:30:22Z",
   "assets": [
     {
       "asset_id": "aud_fs_115199",
@@ -1891,14 +1891,16 @@
       "sha256": "55c53b131a062fc18bad71ea75e610326fa7bc76fa418a81ffd13a51baf4010a",
       "confidence_level": "low",
       "validation_status": "hash_verified",
-      "label_evidence": "Phase 1 evidence: the source text describes normal operation of a vehicle or a component. Imported from OBD_AUTOMOTIVE_AUDIO/recordings metadata; street/brake context only, no fault claim.",
+      "label_evidence": "Phase 1 evidence: the source text describes normal operation of a vehicle or a component. Imported from OBD_AUTOMOTIVE_AUDIO/recordings metadata; street/brake context only, no fault claim. [relocated to quarantine/automotive_relevance_unverified/ia_aporee-71363-83256/amburbnstreetintersectionpassersbyneartrafficbrakesquealeven.mp3; imported from Phase 1 metadata]",
       "original_filename": "AMBUrbnStreetIntersectionPassersbyNearTrafficBrakeSquealEvening.mp3",
-      "file_path": "OBD_AUTOMOTIVE_AUDIO/recordings/brake_operation/normal_operation/ia_aporee-71363-83256/amburbnstreetintersectionpassersbyneartrafficbrakesquealeven.mp3",
+      "file_path": "OBD_AUTOMOTIVE_AUDIO/quarantine/automotive_relevance_unverified/ia_aporee-71363-83256/amburbnstreetintersectionpassersbyneartrafficbrakesquealeven.mp3",
       "acquired_at": "2026-12-18T00:00:00Z",
       "preview_waveform": "OBD_AUTOMOTIVE_AUDIO/18_WAVEFORMS/aud_p1_ia_aporee_71363_83256.png",
       "preview_spectrogram": "OBD_AUTOMOTIVE_AUDIO/19_SPECTROGRAMS/aud_p1_ia_aporee_71363_83256.png",
       "normalized_copy": "OBD_AUTOMOTIVE_AUDIO/17_PROCESSED_AUDIO/aud_p1_ia_aporee_71363_83256_normalized.flac",
-      "mono_copy": "OBD_AUTOMOTIVE_AUDIO/17_PROCESSED_AUDIO/aud_p1_ia_aporee_71363_83256_mono16k.wav"
+      "mono_copy": "OBD_AUTOMOTIVE_AUDIO/17_PROCESSED_AUDIO/aud_p1_ia_aporee_71363_83256_mono16k.wav",
+      "quarantined": true,
+      "quarantine_reason": "automotive_relevance_unverified"
     },
     {
       "asset_id": "aud_p1_ia_aporee_71365_83258",
@@ -1935,14 +1937,16 @@
       "sha256": "5d5fa3304a14a08b2b518d0aaec1cc1dd50d25ccd4042a44dc39dd9fadd42993",
       "confidence_level": "low",
       "validation_status": "hash_verified",
-      "label_evidence": "Phase 1 evidence: the source text describes normal operation of a vehicle or a component. Imported from OBD_AUTOMOTIVE_AUDIO/recordings metadata; street/brake context only, no fault claim.",
+      "label_evidence": "Phase 1 evidence: the source text describes normal operation of a vehicle or a component. Imported from OBD_AUTOMOTIVE_AUDIO/recordings metadata; street/brake context only, no fault claim. [relocated to quarantine/automotive_relevance_unverified/ia_aporee-71365-83258/amburbncitysquarerailwaytrainsbrakesquealpassersbyluggagewhe.mp3; imported from Phase 1 metadata]",
       "original_filename": "AMBUrbnCitySquareRailwayTrainsBrakeSquealPassersbyLuggageWheelsEvening.mp3",
-      "file_path": "OBD_AUTOMOTIVE_AUDIO/recordings/brake_operation/normal_operation/ia_aporee-71365-83258/amburbncitysquarerailwaytrainsbrakesquealpassersbyluggagewhe.mp3",
+      "file_path": "OBD_AUTOMOTIVE_AUDIO/quarantine/automotive_relevance_unverified/ia_aporee-71365-83258/amburbncitysquarerailwaytrainsbrakesquealpassersbyluggagewhe.mp3",
       "acquired_at": "2026-12-18T00:00:00Z",
       "preview_waveform": "OBD_AUTOMOTIVE_AUDIO/18_WAVEFORMS/aud_p1_ia_aporee_71365_83258.png",
       "preview_spectrogram": "OBD_AUTOMOTIVE_AUDIO/19_SPECTROGRAMS/aud_p1_ia_aporee_71365_83258.png",
       "normalized_copy": "OBD_AUTOMOTIVE_AUDIO/17_PROCESSED_AUDIO/aud_p1_ia_aporee_71365_83258_normalized.flac",
-      "mono_copy": "OBD_AUTOMOTIVE_AUDIO/17_PROCESSED_AUDIO/aud_p1_ia_aporee_71365_83258_mono16k.wav"
+      "mono_copy": "OBD_AUTOMOTIVE_AUDIO/17_PROCESSED_AUDIO/aud_p1_ia_aporee_71365_83258_mono16k.wav",
+      "quarantined": true,
+      "quarantine_reason": "automotive_relevance_unverified"
     },
     {
       "asset_id": "aud_p1_ia_gold_tape_13_13_1_cars",
@@ -2097,7 +2101,7 @@
       "sample_rate": 48000,
       "bit_depth": 16,
       "channels": 1,
-      "bitrate_kbps": 768,
+      "bitrate_kbps": 768.0,
       "duration": 1.427,
       "file_size": 137068,
       "source_name": "wikimedia_commons",
@@ -2111,14 +2115,16 @@
       "sha256": "0c2479f3bf3aa7d66bf53e4b6fb79dbd2cf59e7272516d77d29281b0cc375c53",
       "confidence_level": "low",
       "validation_status": "hash_verified",
-      "label_evidence": "Phase 1 evidence: source text describes normal operation. The LL-Q7976 title pattern is a Lingua Libre pronunciation recording of the term; it is not confirmed as an operational fuel-injector recording, so classification stays unknown.",
+      "label_evidence": "Phase 1 evidence: source text describes normal operation. The LL-Q7976 title pattern is a Lingua Libre pronunciation recording of the term; it is not confirmed as an operational fuel-injector recording, so classification stays unknown. [relocated to quarantine/lingua_libre_pronunciation/wm_file-ll-q7976-mis-wu-xielong-fuel-injector-wav/ll-q7976-28mis-29-wu-xielong-fuel-injector-wav-utm-source-co.wav; imported from Phase 1 metadata]",
       "original_filename": "LL-Q7976_%28mis%29-Wu_Xielong-Fuel-injector.wav",
-      "file_path": "OBD_AUTOMOTIVE_AUDIO/recordings/fuel_injector/normal_operation/wm_file-ll-q7976-mis-wu-xielong-fuel-injector-wav/ll-q7976-28mis-29-wu-xielong-fuel-injector-wav-utm-source-co.wav",
+      "file_path": "OBD_AUTOMOTIVE_AUDIO/quarantine/lingua_libre_pronunciation/wm_file-ll-q7976-mis-wu-xielong-fuel-injector-wav/ll-q7976-28mis-29-wu-xielong-fuel-injector-wav-utm-source-co.wav",
       "acquired_at": "2026-12-18T00:00:00Z",
       "preview_waveform": "OBD_AUTOMOTIVE_AUDIO/18_WAVEFORMS/aud_p1_wm_fuel_injector.png",
       "preview_spectrogram": "OBD_AUTOMOTIVE_AUDIO/19_SPECTROGRAMS/aud_p1_wm_fuel_injector.png",
       "normalized_copy": "OBD_AUTOMOTIVE_AUDIO/17_PROCESSED_AUDIO/aud_p1_wm_fuel_injector_normalized.flac",
-      "mono_copy": "OBD_AUTOMOTIVE_AUDIO/17_PROCESSED_AUDIO/aud_p1_wm_fuel_injector_mono16k.wav"
+      "mono_copy": "OBD_AUTOMOTIVE_AUDIO/17_PROCESSED_AUDIO/aud_p1_wm_fuel_injector_mono16k.wav",
+      "quarantined": true,
+      "quarantine_reason": "lingua_libre_pronunciation"
     },
     {
       "asset_id": "aud_p1_wm_kia_stinger_exhaust",
@@ -2199,14 +2205,16 @@
       "sha256": "c215dbd07c8768cec830c385b37e82139f444efa07428a587b1ab179849f59c2",
       "confidence_level": "low",
       "validation_status": "hash_verified",
-      "label_evidence": "Phase 1 evidence: the source text describes normal operation of a vehicle or a component; title names Lamborghini Countach and an engine/exhaust sound. Imported from OBD_AUTOMOTIVE_AUDIO/recordings metadata.",
+      "label_evidence": "Phase 1 evidence: the source text describes normal operation of a vehicle or a component; title names Lamborghini Countach and an engine/exhaust sound. Imported from OBD_AUTOMOTIVE_AUDIO/recordings metadata. [relocated to quarantine/low_level_or_silent/wm_file-lamborghini-countach-engine-and-exhaust-sound-youtube-uyv1l31kgkc-opus/lamborghini-countach-engine-and-exhaust-sound-28youtube-uyv1.ogg; imported from Phase 1 metadata]",
       "original_filename": "Lamborghini_Countach_-_engine_and_exhaust_sound_%28YouTube_uYv1l31kgKc%29.opus",
-      "file_path": "OBD_AUTOMOTIVE_AUDIO/recordings/exhaust_sound/normal_operation/wm_file-lamborghini-countach-engine-and-exhaust-sound-youtube-uyv1l31kgkc-opus/lamborghini-countach-engine-and-exhaust-sound-28youtube-uyv1.ogg",
+      "file_path": "OBD_AUTOMOTIVE_AUDIO/quarantine/low_level_or_silent/wm_file-lamborghini-countach-engine-and-exhaust-sound-youtube-uyv1l31kgkc-opus/lamborghini-countach-engine-and-exhaust-sound-28youtube-uyv1.ogg",
       "acquired_at": "2026-12-18T00:00:00Z",
       "preview_waveform": "OBD_AUTOMOTIVE_AUDIO/18_WAVEFORMS/aud_p1_wm_lamborghini_countach_exhaust.png",
       "preview_spectrogram": "OBD_AUTOMOTIVE_AUDIO/19_SPECTROGRAMS/aud_p1_wm_lamborghini_countach_exhaust.png",
       "normalized_copy": "OBD_AUTOMOTIVE_AUDIO/17_PROCESSED_AUDIO/aud_p1_wm_lamborghini_countach_exhaust_normalized.flac",
-      "mono_copy": "OBD_AUTOMOTIVE_AUDIO/17_PROCESSED_AUDIO/aud_p1_wm_lamborghini_countach_exhaust_mono16k.wav"
+      "mono_copy": "OBD_AUTOMOTIVE_AUDIO/17_PROCESSED_AUDIO/aud_p1_wm_lamborghini_countach_exhaust_mono16k.wav",
+      "quarantined": true,
+      "quarantine_reason": "low_level_or_silent"
     },
     {
       "asset_id": "aud_p1_wm_maserati_levante_exhaust",
@@ -2317,7 +2325,7 @@
       "sample_rate": 48000,
       "bit_depth": 16,
       "channels": 1,
-      "bitrate_kbps": 768,
+      "bitrate_kbps": 768.0,
       "duration": 1.251,
       "file_size": 120108,
       "source_name": "wikimedia_commons",
@@ -2331,14 +2339,16 @@
       "sha256": "9bbe8c1d0cf680523887c95948be9242471430650d6df702f7f00d30383dcce7",
       "confidence_level": "low",
       "validation_status": "hash_verified",
-      "label_evidence": "Phase 1 evidence: the source text names the symptom; no diagnostic confirmation is stated. The LL-Q7976 title pattern is a Lingua Libre pronunciation recording of the term; it is not confirmed as a recorded wheel-bearing fault, so classification stays unknown and fault_type is null.",
+      "label_evidence": "Phase 1 evidence: the source text names the symptom; no diagnostic confirmation is stated. The LL-Q7976 title pattern is a Lingua Libre pronunciation recording of the term; it is not confirmed as a recorded wheel-bearing fault, so classification stays unknown and fault_type is null. [relocated to quarantine/lingua_libre_pronunciation/wm_file-ll-q7976-mis-wu-xielong-wheel-bearing-wav/ll-q7976-28mis-29-wu-xielong-wheel-bearing-wav-utm-source-co.wav; imported from Phase 1 metadata]",
       "original_filename": "LL-Q7976_%28mis%29-Wu_Xielong-Wheel-bearing.wav",
-      "file_path": "OBD_AUTOMOTIVE_AUDIO/recordings/bearing_noise/suspected_fault/wm_file-ll-q7976-mis-wu-xielong-wheel-bearing-wav/ll-q7976-28mis-29-wu-xielong-wheel-bearing-wav-utm-source-co.wav",
+      "file_path": "OBD_AUTOMOTIVE_AUDIO/quarantine/lingua_libre_pronunciation/wm_file-ll-q7976-mis-wu-xielong-wheel-bearing-wav/ll-q7976-28mis-29-wu-xielong-wheel-bearing-wav-utm-source-co.wav",
       "acquired_at": "2026-12-18T00:00:00Z",
       "preview_waveform": "OBD_AUTOMOTIVE_AUDIO/18_WAVEFORMS/aud_p1_wm_wheel_bearing.png",
       "preview_spectrogram": "OBD_AUTOMOTIVE_AUDIO/19_SPECTROGRAMS/aud_p1_wm_wheel_bearing.png",
       "normalized_copy": "OBD_AUTOMOTIVE_AUDIO/17_PROCESSED_AUDIO/aud_p1_wm_wheel_bearing_normalized.flac",
-      "mono_copy": "OBD_AUTOMOTIVE_AUDIO/17_PROCESSED_AUDIO/aud_p1_wm_wheel_bearing_mono16k.wav"
+      "mono_copy": "OBD_AUTOMOTIVE_AUDIO/17_PROCESSED_AUDIO/aud_p1_wm_wheel_bearing_mono16k.wav",
+      "quarantined": true,
+      "quarantine_reason": "lingua_libre_pronunciation"
     }
   ]
 }

@@ -1,7 +1,7 @@
 # AIGAMERIA OBD Automotive Audio Library — Final Report
 
-Generated: 2026-12-18T12:19:12Z
-Repository commit SHA at report generation: `b5fb5fc3d38e729b3d5a49c76aad107237024121` (uncommitted changes present when generated)
+Generated: 2026-12-18T12:30:22Z
+Repository commit SHA at report generation: `ca4be82dbc4fdf96fcdc42b74d3da3d2b67782ba` (uncommitted changes present when generated)
 
 ## Verified counts
 
@@ -10,6 +10,8 @@ Repository commit SHA at report generation: `b5fb5fc3d38e729b3d5a49c76aad1072370
 | Stored recordings | 53 |
 | SHA-256 verified | 53 |
 | SHA-256 pending verification | 0 |
+| Quarantined recordings (Phase 1.1 screen) | 5 |
+| Retained recordings (not quarantined) | 48 |
 | Stored originals size | 36511843 bytes (34.82 MB) |
 | Categories populated | 11 / 16 |
 | Taxonomy sounds covered | 21 / 175 |
@@ -33,6 +35,24 @@ Repository commit SHA at report generation: `b5fb5fc3d38e729b3d5a49c76aad1072370
 | unknown | 10 |
 
 No recording is promoted to `confirmed_fault` from a filename. Confirmed faults come only from `data/audio/confirmations.json`, which the discovery and acquisition steps never write.
+
+## Quarantined recordings
+
+| Quarantine reason | Recordings |
+| --- | --- |
+| automotive_relevance_unverified | 2 |
+| lingua_libre_pronunciation | 2 |
+| low_level_or_silent | 1 |
+
+| Asset | Title | Quarantine reason | SHA-256 verified |
+| --- | --- | --- | --- |
+| aud_p1_ia_aporee_71363_83256 | Khitrovskaya Square, Moscow, Russia - Small urban square | automotive_relevance_unverified | yes |
+| aud_p1_ia_aporee_71365_83258 | Sokolinaya Gora district, Moscow, Russia - Near railway station | automotive_relevance_unverified | yes |
+| aud_p1_wm_fuel_injector | LL-Q7976 (mis)-Wu Xielong-Fuel-injector.wav | lingua_libre_pronunciation | yes |
+| aud_p1_wm_lamborghini_countach_exhaust | Lamborghini Countach - engine and exhaust sound (YouTube uYv1l31kgKc).opus | low_level_or_silent | yes |
+| aud_p1_wm_wheel_bearing | LL-Q7976 (mis)-Wu Xielong-Wheel-bearing.wav | lingua_libre_pronunciation | yes |
+
+A quarantined recording keeps its original bytes and verified SHA-256 but is not training-ready until a human review clears it.
 
 ## Repository location and verification
 
