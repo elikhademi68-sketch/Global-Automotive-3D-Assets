@@ -1832,7 +1832,13 @@ function renderVehicleList() {
   });
   state.vehicleFilteredCount = filtered.length;
   const limit = state.vehicleListLimit || 100;
-  $('vehicleCountNote').textContent = `${filtered.length} of ${all.length} vehicle(s) — photographs ${collectionDoc.counts.images}, complete GLB ${collectionDoc.counts.glb_models}`;
+  const countDoc = collectionDoc.counts || {};
+  const realPhotos = countDoc.real_photographs ?? countDoc.images ?? 0;
+  const previewPhotos = countDoc.preview_images ?? Math.max(0, (countDoc.images || 0) - realPhotos);
+  const catalogNote = countDoc.catalog_vehicles
+    ? ` · catalog: ${countDoc.catalog_vehicles_with_photographs ?? 0} of ${countDoc.catalog_vehicles} with photographs, ${countDoc.catalog_vehicles_with_glb ?? 0} with a GLB`
+    : '';
+  $('vehicleCountNote').textContent = `${filtered.length} of ${all.length} vehicle(s) — real photographs ${realPhotos}, model preview images ${previewPhotos}, complete GLB ${countDoc.glb_models ?? 0}${catalogNote}`;
   const label = { images_and_glb: 'images + GLB', images_only: 'images only', glb_only: 'GLB only', neither: 'neither' };
   for (const v of filtered.slice(0, limit)) {
     const button = document.createElement('button');

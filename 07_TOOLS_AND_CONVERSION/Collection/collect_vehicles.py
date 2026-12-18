@@ -67,6 +67,7 @@ ASSETS = ROOT / "assets" / "vehicles"
 DATA = ROOT / "data" / "collection"
 REPORTS = ROOT / "reports" / "phase5_3"
 ENGINE_REPORTS = ROOT / "reports" / "phase5_4"
+P55_REPORTS = ROOT / "reports" / "phase5_5"
 LEDGER_PATH = DATA / "ledger.json"
 INDEX_PATH = DATA / "index.json"
 DISCOVERY_PATH = DATA / "discovery.json"
@@ -632,14 +633,14 @@ def empty_ledger() -> dict[str, Any]:
             "mint_free_3d_models": {"considered": 0, "downloaded": 0, "failed": 0,
                                     "rejected_incomplete_model": 0, "bytes": 0},
             "github_discovered_vehicles": {"search_queries": 0, "repositories": 0, "considered": 0,
-                                           "downloaded": 0, "converted_from_gltf": 0, "rejected_part": 0,
-                                           "rejected_irrelevant": 0, "rejected_licence": 0,
+                                           "downloaded": 0, "partial_vehicles": 0, "converted_from_gltf": 0,
+                                           "rejected_part": 0, "rejected_irrelevant": 0, "rejected_licence": 0,
                                            "rejected_incomplete_model": 0, "skipped_existing": 0,
                                            "skipped_duplicate": 0, "skipped_too_large": 0,
                                            "skipped_cached": 0, "failed": 0, "bytes": 0},
             "huggingface_datasets": {"search_queries": 0, "datasets": 0, "considered": 0,
-                                     "downloaded": 0, "converted_from_gltf": 0, "rejected_part": 0,
-                                     "rejected_irrelevant": 0, "rejected_licence": 0,
+                                     "downloaded": 0, "partial_vehicles": 0, "converted_from_gltf": 0,
+                                     "rejected_part": 0, "rejected_irrelevant": 0, "rejected_licence": 0,
                                      "rejected_incomplete_model": 0, "skipped_existing": 0,
                                      "skipped_duplicate": 0, "skipped_too_large": 0, "skipped_cached": 0,
                                      "skipped_gated": 0, "failed": 0, "bytes": 0},
@@ -650,6 +651,7 @@ def empty_ledger() -> dict[str, Any]:
         },
         "runs": [],
         "vehicles": {},
+        "partial_models": [],
     }
 
 
@@ -665,6 +667,7 @@ def load_ledger() -> dict[str, Any]:
         merged["sources"].setdefault(name, values)
     merged["vehicles"] = ledger.get("vehicles") or {}
     merged["runs"] = ledger.get("runs") or []
+    merged["partial_models"] = ledger.get("partial_models") or []
     return merged
 
 
@@ -1216,24 +1219,33 @@ def classify_glb_asset(data: bytes, name_hint: str = "") -> dict[str, Any]:
     mesh_tokens: set[str] = set()
     for part in report.parts or []:
         mesh_tokens |= path_tokens(part)
-    tokens = mesh_tokens or path_tokens(name_hint)
+    hint_tokens = path_tokens(name_hint)
+    tokens = mesh_tokens or hint_tokens
     evidence["mesh_tokens"] = sorted(tokens)
     interior_words = sorted(tokens & INTERIOR_TOKENS)
     other_parts = sorted((tokens & PART_TOKENS) - INTERIOR_TOKENS - {"steering"})
+    hint_parts = sorted((hint_tokens & PART_TOKENS) - INTERIOR_TOKENS - {"steering"})
+    hint_vehicles = sorted(hint_tokens & VEHICLE_KEYWORDS)
     if interior_words and not other_parts:
         return {"classification": "interior_only",
                 "reason": "the meshes name interior parts only: " + ", ".join(interior_words),
                 "evidence": evidence}
-    if other_parts and not (tokens & VEHICLE_KEYWORDS):
-        return {"classification": "individual_component",
-                "reason": "the meshes name vehicle parts only: " + ", ".join(other_parts),
-                "evidence": evidence}
     if report.triangles >= MIN_TRIANGLES:
+        if hint_parts and not hint_vehicles:
+            return {"classification": "individual_component",
+                    "reason": "a part-named model: " + ", ".join(hint_parts), "evidence": evidence}
         return {"classification": "complete_vehicle", "reason": None, "evidence": evidence}
-    if tokens & VEHICLE_KEYWORDS:
+    if hint_parts and not hint_vehicles:
+        return {"classification": "individual_component",
+                "reason": "a part-named model: " + ", ".join(hint_parts), "evidence": evidence}
+    if (tokens | hint_tokens) & VEHICLE_KEYWORDS:
         return {"classification": "partial_vehicle",
                 "reason": f"vehicle-like GLB with {report.meshes} mesh(es) and {report.triangles} triangles "
                           f"(under {MIN_TRIANGLES})",
+                "evidence": evidence}
+    if other_parts:
+        return {"classification": "individual_component",
+                "reason": "the meshes name vehicle parts only: " + ", ".join(other_parts),
                 "evidence": evidence}
     return {"classification": "unverified",
             "reason": f"GLB with {report.triangles} triangles under {MIN_TRIANGLES} with no vehicle evidence",
@@ -1264,18 +1276,23 @@ def catalog_match(catalog: dict[str, Any], *, name_text: str,
             continue
         model_tokens = [t for t in path_tokens(str(vehicle.get("model") or ""))
                         if t and t not in GENERIC_MODEL_TOKENS and t not in {"khodro"}]
-        if not model_tokens or not all(t in tokens for t in model_tokens):
-            continue
+        model_present = bool(model_tokens) and all(t in tokens for t in model_tokens)
         generation_tokens = [t for t in path_tokens(str(vehicle.get("generation") or ""))
                              if t and t not in GENERIC_MODEL_TOKENS]
-        generation_ok = bool(generation_tokens) and all(t in tokens for t in generation_tokens)
+        generation_ok = (bool(generation_tokens) and all(t in tokens for t in generation_tokens)
+                         and any(len(t) >= 2 for t in generation_tokens))
+        if not model_present and not generation_ok:
+            continue
         strong = (len(model_tokens) >= 2 or any(len(t) >= 4 for t in model_tokens)
-                  or any(t.isdigit() and len(t) >= 2 for t in model_tokens) or generation_ok)
-        if not strong:
+                  or any(t.isdigit() and len(t) >= 2 for t in model_tokens))
+        if model_present and not (strong or generation_ok):
             continue
         evidence = ["brand tokens in source: " + ", ".join(brand_hits),
-                    "model tokens in source: " + ", ".join(model_tokens),
                     "source name: " + str(name_text)]
+        if model_present:
+            evidence.append("model tokens in source: " + ", ".join(model_tokens))
+        else:
+            evidence.append("model tokens not in source: " + ", ".join(model_tokens or ["(none)"]))
         if generation_ok:
             evidence.append("generation tokens in source: " + ", ".join(generation_tokens))
         if path_text:
@@ -1332,31 +1349,43 @@ def store_partial_glb(ledger: dict[str, Any], *, source: str, source_key: str, p
 
 
 def acquire_partial_from_rejections(catalog: dict[str, Any], ledger: dict[str, Any], discovery: dict[str, Any], *,
-                                    limit: int, max_file_bytes: int, run_id: str, date: str) -> tuple[int, int]:
-    """Download the rejected vehicle-like candidates again and store them as partial models."""
-    stats = ledger["sources"]["github_discovered_vehicles"]
-    partial = ledger.setdefault("partial_models", [])
-    have = {str(p.get("asset_id")) for p in partial}
-    stored = 0
+                                    limit: int, max_bytes: int, max_file_bytes: int, run_id: str,
+                                    date: str) -> tuple[int, int, int]:
+    """Re-check the rejected candidates with the current classifier (bounded).
+
+    Each rejection of a discovery source is downloaded once more and classified again:
+    a vehicle-like GLB under the complete-vehicle rule is stored as a partial model in
+    assets/vehicles_partial/; a GLB that is a complete vehicle is recorded as a duplicate
+    of a stored complete vehicle (same SHA-256) or stored as a new complete vehicle; any
+    other result stays a rejection with the re-classification recorded.
+    Returns (partial models stored, complete vehicles recovered, bytes written).
+    """
+    shas = known_shas(ledger)
+    makers, _ = catalog_maps(catalog)
+    makers = source_makers(makers)
+    partial_stored = 0
+    complete_stored = 0
     bytes_used = 0
+    checked = 0
     for rejection in list(ledger.get("rejections") or []):
-        if stored >= limit:
+        if checked >= limit or bytes_used >= max_bytes:
             break
+        if rejection.get("reclassified") or rejection.get("resolved"):
+            continue
         source = str(rejection.get("source") or "")
         asset_id = str(rejection.get("asset_id") or "")
-        if source not in {"github_discovered_vehicles", "huggingface_datasets"} or asset_id in have:
-            continue
-        if not ("not a complete vehicle" in str(rejection.get("reason") or "")):
+        if source not in {"github_discovered_vehicles", "huggingface_datasets"}:
             continue
         url = ""
+        owner = ""
         source_key = ""
         path_in_source = ""
         source_page = ""
         licence = ""
         licence_basis = ""
         if source == "github_discovered_vehicles" and asset_id.startswith("github:"):
-            rest = asset_id[len("github:"):]
-            full_name, _, path_in_source = rest.partition(":")
+            full_name, _, path_in_source = asset_id[len("github:"):].partition(":")
+            owner = full_name.partition("/")[0]
             entry = (discovery.get("github_repositories") or {}).get(full_name) or {}
             branch = str(entry.get("branch") or "main")
             licence = str(entry.get("licence") or "")
@@ -1370,8 +1399,7 @@ def acquire_partial_from_rejections(catalog: dict[str, Any], ledger: dict[str, A
                            f"{urllib.parse.quote(path_in_source)}")
             source_key = full_name.partition("/")[2] or full_name
         elif source == "huggingface_datasets" and asset_id.startswith("huggingface:"):
-            rest = asset_id[len("huggingface:"):]
-            dataset_id, _, path_in_source = rest.partition(":")
+            dataset_id, _, path_in_source = asset_id[len("huggingface:"):].partition(":")
             entry = (discovery.get("huggingface_datasets") or {}).get(dataset_id) or {}
             licence = str(entry.get("licence") or "")
             licence_tag = str(entry.get("licence_tag") or "")
@@ -1387,7 +1415,7 @@ def acquire_partial_from_rejections(catalog: dict[str, Any], ledger: dict[str, A
         try:
             data = fetch_bytes(url)
         except Exception as exc:  # noqa: BLE001
-            ledger.setdefault("errors", []).append({"stage": "partial_download", "asset_id": asset_id,
+            ledger.setdefault("errors", []).append({"stage": "rejection_download", "asset_id": asset_id,
                                                     "error": str(exc)})
             continue
         if not data or len(data) > max_file_bytes:
@@ -1397,22 +1425,70 @@ def acquire_partial_from_rejections(catalog: dict[str, Any], ledger: dict[str, A
                 base = url.rsplit("/", 1)[0] + "/"
                 data = gltf_to_glb(data, base, lambda uri, b=base: fetch_bytes(urllib.parse.urljoin(b, uri)))
             except Exception as exc:  # noqa: BLE001
-                ledger.setdefault("errors", []).append({"stage": "partial_convert", "asset_id": asset_id,
+                ledger.setdefault("errors", []).append({"stage": "rejection_convert", "asset_id": asset_id,
                                                         "error": str(exc)})
                 continue
-        verdict = classify_glb_asset(data)
-        if verdict.get("classification") != "partial_vehicle":
+        checked += 1
+        stem = path_in_source.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+        model_name = discovered_model_name(stem)
+        verdict = classify_glb_asset(data, f"{path_in_source} {model_name}")
+        cls = verdict.get("classification")
+        rejection["reclassified"] = {"classification": cls, "reason": verdict.get("reason"),
+                                     "checked_on": date}
+        source_stats = ledger["sources"].setdefault(source, {})
+        if cls == "partial_vehicle":
+            size = store_partial_glb(ledger, source=source, source_key=source_key,
+                                     path_in_source=path_in_source, data=data, verdict=verdict,
+                                     licence=licence, licence_basis=licence_basis, source_url=url,
+                                     source_page=source_page, run_id=run_id, date=date)
+            if size:
+                partial_stored += 1
+                bytes_used += size
+                source_stats["partial_vehicles"] = int(source_stats.get("partial_vehicles") or 0) + 1
+                source_stats["bytes"] = int(source_stats.get("bytes") or 0) + size
+                rejection["resolved"] = "stored_as_partial_model"
             continue
-        size = store_partial_glb(ledger, source=source, source_key=source_key, path_in_source=path_in_source,
-                                 data=data, verdict=verdict, licence=licence, licence_basis=licence_basis,
-                                 source_url=url, source_page=source_page, run_id=run_id, date=date)
-        if not size:
+        if cls != "complete_vehicle":
             continue
-        stored += 1
-        bytes_used += size
-        stats["partial_vehicles"] = int(stats.get("partial_vehicles") or 0) + 1
-        stats["bytes"] = int(stats.get("bytes") or 0) + size
-    return stored, bytes_used
+        sha = sha256_of_bytes(data)
+        if sha in shas:
+            owner_vid = next((vid for vid, rec in ledger["vehicles"].items()
+                              if isinstance(rec.get("glb"), dict) and rec["glb"].get("sha256") == sha), None)
+            rejection["resolved"] = "duplicate_of_stored_complete_vehicle"
+            rejection["stored_as"] = owner_vid
+            continue
+        catalog_vehicle, match_evidence = catalog_match(
+            catalog, name_text=f"{model_name} {stem}", path_text=f"{source_key} {path_in_source}")
+        match_info = None
+        if catalog_vehicle is not None:
+            identity = identity_from_catalog(catalog_vehicle, makers, catalog)
+            match_info = {"basis": "source_name_brand_and_model_tokens", "confidence": "medium",
+                          "evidence": match_evidence}
+        else:
+            identity = discovered_identity(
+                catalog, "gh" if source == "github_discovered_vehicles" else "hf", makers,
+                maker_id=(maker_for_source(owner, source_key, makers)
+                          if source == "github_discovered_vehicles" else "unbranded"),
+                source_key=source_key, path=path_in_source, model_name=model_name,
+                source_url=url, source_page=source_page)
+        status, stored = store_discovered_glb(
+            ledger, identity=identity, data=data, info=verdict["evidence"], licence=licence,
+            licence_basis=licence_basis, source=source, asset_id=asset_id, source_url=url,
+            source_page=source_page, run_id=run_id, date=date, shas=shas)
+        if status == "stored":
+            complete_stored += 1
+            bytes_used += stored
+            shas.add(sha)
+            source_stats["downloaded"] = int(source_stats.get("downloaded") or 0) + 1
+            source_stats["bytes"] = int(source_stats.get("bytes") or 0) + stored
+            source_stats["reclassified_complete"] = int(source_stats.get("reclassified_complete") or 0) + 1
+            if match_info:
+                ledger["vehicles"][identity["vehicle_id"]]["glb"]["match"] = match_info
+            rejection["resolved"] = "stored_as_complete_vehicle"
+            rejection["stored_as"] = identity["vehicle_id"]
+        elif status == "duplicate":
+            rejection["resolved"] = "duplicate_of_stored_complete_vehicle"
+    return partial_stored, complete_stored, bytes_used
 
 
 def build_mapping(catalog: dict[str, Any], ledger: dict[str, Any]) -> dict[str, Any]:
@@ -1588,7 +1664,7 @@ def acquire_github_discovered(catalog: dict[str, Any], ledger: dict[str, Any], d
             stats["failed"] += 1
             ledger.setdefault("errors", []).append({"stage": "github_search", "query": query, "error": str(exc)})
             continue
-        time.sleep(1.0)
+        time.sleep(1.5)
         items = doc.get("items") if isinstance(doc, dict) else None
         for item in (items or [])[:per_query]:
             if (downloaded >= limit or bytes_used >= max_bytes
@@ -2222,9 +2298,28 @@ def build_index(catalog: dict[str, Any], ledger: dict[str, Any]) -> dict[str, An
         "vehicles_with_both": sum(1 for v in vehicles_out if v["availability"] == "images_and_glb"),
         "vehicles_with_neither": sum(1 for v in vehicles_out if v["availability"] == "neither"),
         "complete_vehicles_verified": sum(1 for v in vehicles_out if v["glb"]),
-        "rejected_incomplete_models": len(ledger.get("rejections") or []),
+        "rejected_incomplete_models": sum(1 for r in (ledger.get("rejections") or [])
+                                          if not r.get("resolved")),
+        "resolved_rejections": sum(1 for r in (ledger.get("rejections") or []) if r.get("resolved")),
         "image_bytes": sum(int(i.get("bytes") or 0) for i in images),
         "glb_bytes": sum(int(g.get("bytes") or 0) for g in glbs),
+        "real_photographs": sum(1 for i in images if i.get("source") == "wikimedia_commons"),
+        "preview_images": sum(1 for i in images if i.get("source") != "wikimedia_commons"),
+        "vehicles_with_real_photographs": sum(
+            1 for v in vehicles_out
+            if any(i.get("source") == "wikimedia_commons" for i in v.get("images") or [])),
+        "catalog_vehicles_with_photographs": sum(
+            1 for v in vehicles_out
+            if v.get("catalog_vehicle")
+            and any(i.get("source") == "wikimedia_commons" for i in v.get("images") or [])),
+        "catalog_vehicles_with_glb": sum(1 for v in vehicles_out if v.get("catalog_vehicle") and v.get("glb")),
+        "catalog_vehicles_with_both": sum(
+            1 for v in vehicles_out
+            if v.get("catalog_vehicle") and v.get("glb")
+            and any(i.get("source") == "wikimedia_commons" for i in v.get("images") or [])),
+        "catalog_vehicles_without_assets": sum(
+            1 for v in vehicles_out if v.get("catalog_vehicle") and not v.get("images") and not v.get("glb")),
+        "partial_models": len(ledger.get("partial_models") or []),
     }
     ledger["counts"] = counts
     index_doc = {
@@ -2280,15 +2375,16 @@ def _source_rows(sources: dict[str, Any]) -> list[list[Any]]:
          f"part rejected {github.get('rejected_part', 0)}, not a vehicle "
          f"{github.get('rejected_irrelevant', 0)}, licence rejected {github.get('rejected_licence', 0)}, "
          f"too large {github.get('skipped_too_large', 0)}, duplicate {github.get('skipped_duplicate', 0)}, "
-         f"rejected incomplete {github.get('rejected_incomplete_model', 0)}, cached "
-         f"{github.get('skipped_cached', 0)}, converted from glTF {github.get('converted_from_gltf', 0)}, "
+         f"rejected incomplete {github.get('rejected_incomplete_model', 0)}, partial {github.get('partial_vehicles', 0)}, "
+         f"cached {github.get('skipped_cached', 0)}, converted from glTF {github.get('converted_from_gltf', 0)}, "
          f"failed {github.get('failed', 0)}"],
         ["Hugging Face datasets (GLB)", f"{hf.get('search_queries', 0)} queries, {hf.get('datasets', 0)} datasets",
          hf.get("downloaded", 0), hf.get("bytes", 0),
          f"licence rejected {hf.get('rejected_licence', 0)}, gated {hf.get('skipped_gated', 0)}, part rejected "
          f"{hf.get('rejected_part', 0)}, not a vehicle {hf.get('rejected_irrelevant', 0)}, duplicate "
          f"{hf.get('skipped_duplicate', 0)}, rejected incomplete {hf.get('rejected_incomplete_model', 0)}, "
-         f"converted from glTF {hf.get('converted_from_gltf', 0)}, failed {hf.get('failed', 0)}"],
+         f"partial {hf.get('partial_vehicles', 0)}, converted from glTF {hf.get('converted_from_gltf', 0)}, "
+         f"failed {hf.get('failed', 0)}"],
         ["Sketchfab public API (records only)", f"{sketchfab.get('search_queries', 0)} queries, "
          f"{sketchfab.get('models_recorded', 0)} models recorded",
          sketchfab.get("downloaded", 0), sketchfab.get("bytes", 0),
@@ -2307,15 +2403,16 @@ def _run_rows(runs: list[dict[str, Any]]) -> list[list[Any]]:
 
 def write_reports(catalog: dict[str, Any], ledger: dict[str, Any], index_doc: dict[str, Any],
                   discovery: dict[str, Any] | None = None,
-                  run: dict[str, Any] | None = None) -> None:
+                  run: dict[str, Any] | None = None,
+                  mapping: dict[str, Any] | None = None) -> None:
     counts = ledger["counts"]
     sources = ledger["sources"]
     lines = [
-        "# Vehicle acquisition engine report (Phase 5.4, generated)",
+        "# Vehicle acquisition engine report (Phase 5.5, generated)",
         "",
         "Generated by `07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py` from",
-        "`data/collection/index.json`, `data/collection/ledger.json` and",
-        "`data/collection/discovery.json`.",
+        "`data/collection/index.json`, `data/collection/ledger.json`,",
+        "`data/collection/mapping.json` and `data/collection/discovery.json`.",
         "",
         "## The collection",
         "",
@@ -2334,8 +2431,17 @@ def write_reports(catalog: dict[str, Any], ledger: dict[str, Any], index_doc: di
         ["Vehicles with both", counts["vehicles_with_both"]],
         ["Vehicles with neither", counts["vehicles_with_neither"]],
         ["Rejected incomplete models", counts["rejected_incomplete_models"]],
+        ["Rejections resolved by re-classification", counts.get("resolved_rejections", 0)],
         ["Image bytes", f"{counts['image_bytes']:,}"],
         ["GLB bytes", f"{counts['glb_bytes']:,}"],
+        ["Real photographs (Wikimedia Commons)", counts.get("real_photographs", 0)],
+        ["Model preview images", counts.get("preview_images", 0)],
+        ["Vehicles with real photographs", counts.get("vehicles_with_real_photographs", 0)],
+        ["Catalog vehicles with photographs", counts.get("catalog_vehicles_with_photographs", 0)],
+        ["Catalog vehicles with a complete GLB", counts.get("catalog_vehicles_with_glb", 0)],
+        ["Catalog vehicles with both", counts.get("catalog_vehicles_with_both", 0)],
+        ["Catalog vehicles with neither", counts.get("catalog_vehicles_without_assets", 0)],
+        ["Partial vehicle models (outside the collection)", counts.get("partial_models", 0)],
     ])
     lines += ["", "## Source by source", ""]
     lines += md_table(["Source", "What was tried", "Acquired", "Bytes", "Notes"], _source_rows(sources))
@@ -2401,14 +2507,50 @@ def write_reports(catalog: dict[str, Any], ledger: dict[str, Any], index_doc: di
             ["GitHub discovered GLBs", run.get("github_glbs", 0)],
             ["Hugging Face GLBs", run.get("huggingface_glbs", 0)],
             ["Sketchfab GLBs", run.get("sketchfab_glbs", 0)],
+            ["Partial GLBs", run.get("partial_glbs", 0)],
+            ["Recovered GLBs (re-classified rejections)", run.get("recovered_glbs", 0)],
             ["Converted from glTF", run.get("converted_from_gltf", 0)], ["Bytes", run.get("bytes")],
         ])
+    lines += ["", "## Partial vehicle models", ""]
+    partial_models = ledger.get("partial_models") or []
+    if partial_models:
+        lines += md_table(["Partial id", "Triangles", "Licence", "Source", "SHA-256"], [
+            [p.get("partial_id"), p.get("triangles"), p.get("licence"), p.get("source"), p.get("sha256")]
+            for p in partial_models[:80]])
+    else:
+        lines += ["No partial vehicle model is stored."]
+    lines += ["", "## Asset mapping", ""]
+    if isinstance(mapping, dict):
+        mc = mapping.get("counts") or {}
+        lines += md_table(["Mapping measure", "Value"], [
+            ["Complete GLBs mapped", mc.get("glb_records", 0)],
+            ["GLBs mapped to a catalog vehicle", mc.get("catalog_glb_records", 0)],
+            ["Complete GLBs with no catalog entry", mc.get("unmatched_catalog_glbs", 0)],
+            ["Catalog vehicles", mc.get("catalog_vehicles", 0)],
+            ["Catalog vehicles with a complete GLB", mc.get("catalog_vehicles_with_glb", 0)],
+            ["Catalog vehicles without a complete GLB", mc.get("catalog_vehicles_without_glb", 0)],
+            ["Partial (non-collection) models", mc.get("partial_models", 0)],
+            ["Possible duplicate models", mc.get("possible_duplicate_models", 0)],
+        ])
+        unmatched = mapping.get("unmatched_catalog_glbs") or []
+        if unmatched:
+            lines += ["", "### Complete GLBs with no catalog entry", ""]
+            lines += md_table(["Vehicle", "Brand", "Model", "Match basis", "Source"], [
+                [e.get("vehicle_id"), e.get("brand"), e.get("model"), (e.get("match") or {}).get("basis"),
+                 (e.get("glb") or {}).get("source")] for e in unmatched[:120]])
+        duplicates = mapping.get("possible_duplicate_models") or []
+        if duplicates:
+            lines += ["", "### Possible duplicate models", ""]
+            lines += md_table(["Model tokens", "Vehicles"], [
+                [d.get("model_tokens"), ", ".join(d.get("vehicles") or [])] for d in duplicates[:40]])
+    else:
+        lines += ["No mapping audit is available."]
     lines += ["", "## Rejected candidates", ""]
     rejections = ledger.get("rejections") or []
     if rejections:
-        lines += md_table(["Asset", "Vehicle", "Source", "Reason"],
-                          [[r.get("asset_id"), r.get("vehicle_id"), r.get("source"), r.get("reason")]
-                           for r in rejections[-80:]])
+        lines += md_table(["Asset", "Vehicle", "Source", "Resolved as", "Reason"],
+                          [[r.get("asset_id"), r.get("vehicle_id") or r.get("stored_as"), r.get("source"),
+                            r.get("resolved") or "", r.get("reason")] for r in rejections[-120:]])
     else:
         lines += ["No candidate GLB was rejected."]
     lines += ["", "## Errors", ""]
@@ -2423,6 +2565,7 @@ def write_reports(catalog: dict[str, Any], ledger: dict[str, Any], index_doc: di
     text = "\n".join(lines)
     write_text(REPORTS / "COLLECTION_REPORT.md", text)
     write_text(ENGINE_REPORTS / "ACQUISITION_ENGINE_REPORT.md", text)
+    write_text(P55_REPORTS / "ACQUISITION_ENGINE_REPORT.md", text)
 
 
 # --------------------------------------------------------------------------- cli
@@ -2453,7 +2596,8 @@ def main(argv: list[str] | None = None) -> int:
     ledger = load_ledger()
     discovery = load_discovery()
     run = {"run_id": args.run_id, "date": args.date, "images": 0, "repository_glbs": 0, "release_glbs": 0,
-           "github_glbs": 0, "huggingface_glbs": 0, "sketchfab_glbs": 0, "converted_from_gltf": 0, "bytes": 0}
+           "github_glbs": 0, "huggingface_glbs": 0, "sketchfab_glbs": 0, "partial_glbs": 0,
+           "recovered_glbs": 0, "converted_from_gltf": 0, "bytes": 0}
 
     if args.mode in ("images", "all"):
         images, image_bytes = acquire_images(catalog, ledger, limit=args.image_limit, max_bytes=args.image_bytes,
@@ -2495,20 +2639,28 @@ def main(argv: list[str] | None = None) -> int:
                            + ledger["sources"]["huggingface_datasets"].get("converted_from_gltf", 0)
                            + ledger["sources"]["sketchfab_discovered"].get("converted_from_gltf", 0))
         run["converted_from_gltf"] += max(0, converted_after - converted_before)
+        partial_glbs, recovered_glbs, partial_bytes = acquire_partial_from_rejections(
+            catalog, ledger, discovery, limit=24, max_bytes=20 * 1024 * 1024,
+            max_file_bytes=DISCOVER_MAX_FILE, run_id=args.run_id, date=args.date)
+        run["partial_glbs"] = partial_glbs
+        run["recovered_glbs"] = recovered_glbs
+        run["bytes"] += partial_bytes
 
     index_doc = build_index(catalog, ledger)
+    mapping = build_mapping(catalog, ledger)
     if any(run[k] for k in ("images", "repository_glbs", "release_glbs", "github_glbs", "huggingface_glbs",
-                            "sketchfab_glbs")):
+                            "sketchfab_glbs", "partial_glbs", "recovered_glbs")):
         ledger["runs"].append(run)
     write_json(LEDGER_PATH, ledger)
     write_json(DISCOVERY_PATH, discovery)
-    write_reports(catalog, ledger, index_doc, discovery=discovery, run=run)
+    write_reports(catalog, ledger, index_doc, discovery=discovery, run=run, mapping=mapping)
     counts = index_doc["counts"]
     print(f"collection: {counts['vehicles']} vehicles, {counts['images']} photographs, "
-          f"{counts['glb_models']} complete GLBs, {counts['rejected_incomplete_models']} rejected; "
+          f"{counts['glb_models']} complete GLBs, {counts.get('partial_models', 0)} partial, "
+          f"{counts['rejected_incomplete_models']} rejected; "
           f"run added images {run['images']}, repo GLBs {run['repository_glbs']}, release GLBs "
           f"{run['release_glbs']}, GitHub GLBs {run['github_glbs']}, Hugging Face GLBs {run['huggingface_glbs']}, "
-          f"Sketchfab GLBs {run['sketchfab_glbs']}, bytes {run['bytes']}")
+          f"Sketchfab GLBs {run['sketchfab_glbs']}, partial {run['partial_glbs']}, bytes {run['bytes']}")
     return 0
 
 

@@ -1,9 +1,10 @@
-"""Acquisition engine tests (Phase 5.4): the discovery sources, the name and licence
-rules, the glTF to GLB conversion and the discovery cache must agree with the committed
-collection."""
+"""Acquisition engine tests (Phase 5.4 / 5.5): the discovery sources, the name and
+licence rules, the glTF to GLB conversion, the discovery cache, the asset mapping
+audit and the partial-model rule must agree with the committed collection."""
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import struct
 import sys
@@ -35,6 +36,49 @@ def load(path: Path):
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return None
+
+
+def sha256_of(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def build_glb(mesh_name: str, triangles: int = 1) -> bytes:
+    """Build a small valid GLB with one mesh of the given name and triangle count."""
+    positions: list[float] = []
+    indices: list[int] = []
+    for _ in range(triangles):
+        base = len(positions) // 3
+        positions.extend([0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0])
+        indices.extend([base, base + 1, base + 2])
+    pos = struct.pack("<%df" % len(positions), *positions)
+    idx = struct.pack("<%dH" % len(indices), *indices)
+    if len(idx) % 4:
+        idx += b"\x00" * (4 - len(idx) % 4)
+    binary = pos + idx
+    gltf = {
+        "asset": {"version": "2.0"},
+        "scene": 0,
+        "scenes": [{"nodes": [0]}],
+        "nodes": [{"mesh": 0}],
+        "meshes": [{"name": mesh_name, "primitives": [
+            {"attributes": {"POSITION": 0}, "indices": 1, "mode": 4}]}],
+        "accessors": [
+            {"bufferView": 0, "componentType": 5126, "count": triangles * 3, "type": "VEC3",
+             "min": [0.0, 0.0, 0.0], "max": [1.0, 1.0, 0.0]},
+            {"bufferView": 1, "componentType": 5123, "count": len(indices), "type": "SCALAR"},
+        ],
+        "bufferViews": [
+            {"buffer": 0, "byteOffset": 0, "byteLength": len(pos)},
+            {"buffer": 0, "byteOffset": len(pos), "byteLength": len(idx)},
+        ],
+        "buffers": [{"uri": "data:application/octet-stream;base64,"
+                            + base64.b64encode(binary).decode("ascii"), "byteLength": len(binary)}],
+    }
+    return engine.gltf_to_glb(json.dumps(gltf).encode("utf-8"), "https://example.org/", lambda uri: b"")
 
 
 class AcquisitionEngineTest(unittest.TestCase):
@@ -277,6 +321,114 @@ class AcquisitionEngineTest(unittest.TestCase):
             self.assertLess(accessor["bufferView"], len(payload["bufferViews"]))
         self.assertEqual(payload["images"][0]["bufferView"], len(payload["bufferViews"]) - 1)
         self.assertNotIn("uri", payload["images"][0])
+
+
+    def test_the_mapping_audit_matches_the_ledger(self) -> None:
+        mapping = load(DATA / "mapping.json") or {}
+        self.assertEqual(mapping.get("schema_version"), "1.0")
+        counts = mapping.get("counts") or {}
+        self.assertIsInstance(counts, dict)
+        entries = {str(e.get("vehicle_id")): e for e in mapping.get("entries") or []}
+        glb_vehicles = {v["vehicle_id"]: v for v in self.vehicles if v.get("glb")}
+        if counts.get("glb_records"):
+            self.assertEqual(set(entries), set(glb_vehicles))
+        for vid, entry in entries.items():
+            vehicle = glb_vehicles.get(vid)
+            self.assertIsNotNone(vehicle, f"{vid}: mapped but no GLB in the index")
+            self.assertEqual(entry["glb"]["sha256"], vehicle["glb"]["sha256"], vid)
+            match = entry.get("match") or {}
+            self.assertIn(match.get("basis"),
+                          {"catalog_identity", "source_name_brand_and_model_tokens",
+                           "source_asset_identity"}, vid)
+            self.assertTrue(match.get("evidence"), f"{vid}: the mapping has no evidence")
+            self.assertEqual(bool(entry.get("catalog_vehicle")), bool(vehicle.get("catalog_vehicle")), vid)
+        unmatched = {str(e.get("vehicle_id")) for e in mapping.get("unmatched_catalog_glbs") or []}
+        self.assertEqual(unmatched, {vid for vid, e in entries.items()
+                                     if not e.get("catalog_vehicle")})
+        self.assertEqual(counts.get("glb_records", 0), len(entries))
+        self.assertEqual(counts.get("catalog_glb_records", 0),
+                         sum(1 for e in entries.values() if e.get("catalog_vehicle")))
+        self.assertEqual(counts.get("unmatched_catalog_glbs", 0), len(unmatched))
+
+    def test_partial_models_are_valid_and_outside_the_collection(self) -> None:
+        ledger = load(DATA / "ledger.json") or {}
+        partials = ledger.get("partial_models") or []
+        index_counts = (self.index.get("counts") or {})
+        if "partial_models" in index_counts:
+            self.assertEqual(index_counts.get("partial_models"), len(partials))
+        for entry in partials:
+            path = ROOT / str(entry.get("file") or "")
+            self.assertTrue(path.is_file(), f"{entry.get('partial_id')}: file is missing")
+            self.assertEqual(entry.get("classification"), "partial_vehicle")
+            self.assertEqual(sha256_of(path), entry.get("sha256"))
+            self.assertEqual(path.stat().st_size, int(entry.get("bytes") or 0))
+            self.assertIn(str(entry.get("licence")), ALLOWED_LICENCES)
+            self.assertTrue(str(entry.get("source_page") or "").startswith("https://"))
+            report = parse_glb_bytes(path.read_bytes(), label=str(path))
+            self.assertTrue(report.valid, report.errors)
+            self.assertGreaterEqual(report.meshes, 1)
+            self.assertLess(report.triangles, 1000, f"{entry.get('partial_id')}: not a partial model")
+            self.assertTrue((path.parent / "metadata.json").is_file())
+            self.assertTrue(str(entry.get("file")).startswith("assets/vehicles_partial/"))
+
+    def test_the_iranian_market_vehicles_are_covered(self) -> None:
+        makers = {str(m["id"]): m for m in self.catalog.get("manufacturers") or []}
+        vehicles = {str(v["vehicle_id"]): v for v in self.catalog.get("vehicles") or []}
+        self.assertGreaterEqual(len(vehicles), 95)
+        for vid in ("iran-khodro-tara", "iran-khodro-rana", "iran-khodro-soren", "iran-khodro-peugeot-207",
+                    "saipa-tiba", "saipa-saina", "saipa-quick", "pars-khodro-tondar-90"):
+            self.assertIn(vid, vehicles, f"the catalog has no {vid}")
+            vehicle = vehicles[vid]
+            self.assertIn(str(vehicle["manufacturer_id"]), makers)
+            self.assertTrue(vehicle.get("commons_query"))
+            self.assertIn(vehicle.get("category"), self.catalog.get("categories"))
+            self.assertIn(vehicle.get("fuel"), self.catalog.get("fuels"))
+        for maker_id in ("iran_khodro", "saipa", "pars_khodro"):
+            self.assertIn(maker_id, makers)
+
+    def test_the_catalog_match_needs_a_brand_and_a_strong_model(self) -> None:
+        catalog = self.catalog
+        vehicle, evidence = engine.catalog_match(catalog, name_text="Toyota Corolla E210",
+                                                 path_text="models/corolla.glb")
+        self.assertIsNotNone(vehicle)
+        self.assertEqual(vehicle["vehicle_id"], "toyota-corolla-e210")
+        self.assertTrue(evidence)
+        vehicle, _ = engine.catalog_match(catalog, name_text="Ford Mustang S550", path_text="")
+        self.assertEqual(vehicle["vehicle_id"], "ford-mustang-s550")
+        vehicle, _ = engine.catalog_match(catalog, name_text="Porsche 911 992", path_text="")
+        self.assertEqual(vehicle["vehicle_id"], "porsche-911-992")
+        vehicle, _ = engine.catalog_match(catalog, name_text="BMW F30", path_text="")
+        self.assertEqual(vehicle["vehicle_id"], "bmw-3-series-f30")
+        vehicle, _ = engine.catalog_match(catalog, name_text="IKCO Tara", path_text="")
+        self.assertEqual(vehicle["vehicle_id"], "iran-khodro-tara")
+        vehicle, _ = engine.catalog_match(catalog, name_text="Fiat 500", path_text="")
+        self.assertEqual(vehicle["vehicle_id"], "fiat-500-third")
+        # one weak word never matches
+        vehicle, evidence = engine.catalog_match(catalog, name_text="Tesla Model 3", path_text="")
+        self.assertIsNone(vehicle, "Tesla Model 3 matched on the word 'model' alone")
+        self.assertEqual(evidence, [])
+        vehicle, _ = engine.catalog_match(catalog, name_text="Random Car GLB", path_text="vehicles/car.glb")
+        self.assertIsNone(vehicle)
+        vehicle, _ = engine.catalog_match(catalog, name_text="Corolla", path_text="")
+        self.assertIsNone(vehicle, "Corolla matched without its brand")
+
+    def test_the_glb_classification_separates_complete_partial_and_parts(self) -> None:
+        complete = engine.classify_glb_asset(build_glb("car body", 1000), "model.glb")
+        self.assertEqual(complete["classification"], "complete_vehicle")
+        self.assertGreaterEqual(complete["evidence"]["triangles"], 1000)
+        partial = engine.classify_glb_asset(build_glb("car body", 300), "model.glb")
+        self.assertEqual(partial["classification"], "partial_vehicle")
+        interior = engine.classify_glb_asset(build_glb("dashboard seat", 40), "interior.glb")
+        self.assertEqual(interior["classification"], "interior_only")
+        component = engine.classify_glb_asset(build_glb("turbo", 1200), "turbo.glb")
+        self.assertEqual(component["classification"], "individual_component")
+        unverified = engine.classify_glb_asset(b"not a glb file", "broken.glb")
+        self.assertEqual(unverified["classification"], "unverified")
+        stored = [v for v in self.vehicles if v.get("glb")]
+        if stored:
+            path = ROOT / str(stored[0]["glb"]["file"])
+            verdict = engine.classify_glb_asset(path.read_bytes(), str(stored[0]["model"]))
+            self.assertEqual(verdict["classification"], "complete_vehicle")
 
 
 if __name__ == "__main__":
