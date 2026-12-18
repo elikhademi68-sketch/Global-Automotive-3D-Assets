@@ -856,10 +856,17 @@ def _finish(floor: str, floor_roughness: float, floor_metalness: float,
 
 def _lighting(key_kelvin: int, fill_kelvin: int, key_intensity: float, fill_intensity: float,
               ambient_intensity: float, led_colour: str, batten_count: int) -> dict[str, Any]:
+    """Lighting levels for one design.
+
+    The authored numbers are relative levels (a bright bay is 1.2, a dark studio
+    0.85). Three.js lights use physical units, so each level carries a gain:
+    without it a workshop interior renders almost black. The ratio between the
+    designs is unchanged.
+    """
     return {
-        "key": {"kelvin": key_kelvin, "intensity": key_intensity},
-        "fill": {"kelvin": fill_kelvin, "intensity": fill_intensity},
-        "ambient": {"intensity": ambient_intensity},
+        "key": {"kelvin": key_kelvin, "intensity": round(key_intensity * 1.8, 3)},
+        "fill": {"kelvin": fill_kelvin, "intensity": round(fill_intensity * 1.5, 3)},
+        "ambient": {"intensity": round(ambient_intensity * 2.4, 3)},
         "ceiling_battens": [ceiling_light(i) for i in range(batten_count)],
         "led_colour": led_colour,
     }

@@ -1246,6 +1246,17 @@ window.__garageApi = {
   rearSign,
   frameRoom,
   frameVehicle,
+  // What the scene really holds: the swapped or added component GLBs, the
+  // vehicle meshes kept apart, and the placed room equipment.
+  sceneSummary: () => ({
+    mods: modsGroup.children.length,
+    modRoots: modsGroup.children.map((child) => child.userData.feature || null),
+    vehicleMeshes: vehicleMeshes.length,
+    hiddenVehicleMeshes: vehicleMeshes.filter((mesh) => !mesh.visible).length,
+    placedEquipment: placementGroup.children.length,
+    roomMeshes: roomGroup.children.length,
+    wheels: meshesOfRole('wheel').map((mesh) => mesh.visible),
+  }),
 };
 
 async function boot() {
