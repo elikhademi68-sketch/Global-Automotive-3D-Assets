@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "recording_id": "ia_gold-tape-13-13-1-cars",
   "title": "GOLD TAPE: 13 13.1 Cars",
-  "category": "other_automotive_sound",
+  "category": "other_automotive",
   "label": "unknown",
   "label_evidence": "the source text names no condition",
   "query_category": "normal_engine_idle",
@@ -32,5 +32,19 @@
     "item_title": "GOLD TAPE: 13 13.1 Cars",
     "file_format": "VBR MP3"
   },
-  "date_added": "2026-12-18"
+  "date_added": "2026-12-18",
+  "sound_event": "other automotive sound",
+  "label_evidence_source": "source metadata text only (no acoustic classifier claims a fault)",
+  "verification_status": "audio_content_screened",
+  "confidence": "low",
+  "human_review_required": true,
+  "content_screen": {
+    "frames": 1841,
+    "duration_s": 36.823,
+    "rms": 0.02464,
+    "zcr": 0.2403,
+    "voiced_ratio": 0.447,
+    "syllable_rate_hz": 1.52,
+    "screened": true
+  }
 }
