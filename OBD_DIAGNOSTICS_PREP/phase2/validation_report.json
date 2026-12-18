@@ -5,12 +5,12 @@
   "generated_by": "OBD_DIAGNOSTICS_PREP/tools/phase2_validate.py",
   "generated_on": "2026-12-18",
   "evidence_date": "2026-12-18",
-  "status": "failed",
+  "status": "passed",
   "summary": {
     "json_files_checked": 12,
     "schemas_checked": 12,
-    "schema_failures": 1,
-    "errors": 10,
+    "schema_failures": 0,
+    "errors": 0,
     "warnings": 1,
     "checks": 10,
     "checks_failed": 0
@@ -90,19 +90,8 @@
       "file": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json",
       "schema": "OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json",
       "phase": "meta",
-      "status": "failed",
-      "errors": [
-        "sources/2: 'licence_note' is a required property",
-        "sources/3: 'licence_note' is a required property",
-        "sources/9: 'licence_note' is a required property",
-        "sources/10: 'licence_note' is a required property",
-        "sources/21: 'licence_note' is a required property",
-        "sources/22: 'licence_note' is a required property",
-        "sources/23: 'licence_note' is a required property",
-        "sources/24: 'licence_note' is a required property",
-        "sources/25: 'licence_note' is a required property",
-        "sources/26: 'licence_note' is a required property"
-      ]
+      "status": "passed",
+      "errors": []
     },
     {
       "file": "OBD_DIAGNOSTICS_PREP/data/workstream_b/verification_model.json",
@@ -174,48 +163,7 @@
       "detail": ""
     }
   ],
-  "errors": [
-    {
-      "check": "schemas",
-      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/2] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
-    },
-    {
-      "check": "schemas",
-      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/3] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
-    },
-    {
-      "check": "schemas",
-      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/9] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
-    },
-    {
-      "check": "schemas",
-      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/10] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
-    },
-    {
-      "check": "schemas",
-      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/21] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
-    },
-    {
-      "check": "schemas",
-      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/22] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
-    },
-    {
-      "check": "schemas",
-      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/23] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
-    },
-    {
-      "check": "schemas",
-      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/24] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
-    },
-    {
-      "check": "schemas",
-      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/25] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
-    },
-    {
-      "check": "schemas",
-      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/26] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
-    }
-  ],
+  "errors": [],
   "warnings": [
     {
       "check": "manifest",
