@@ -240,13 +240,12 @@ Live verification of the viewer at commit
 | `b201b6c` | bot: second bounded collection batch (with the `bytes` fix) |
 | `b79f6e6` | run a bounded collection batch daily (schedule) as well as on catalog or script changes |
 | `7d26a44` | bot: third bounded collection batch — verified data state of this report |
-| (this report) | Phase 5.3 master report |
+| `32ea324` | Phase 5.3 master report (added this file) |
 
 - **Exact verified data commit:** `7d26a44d0379308455b18da596e3b6eb8fdb4879`
-- The report commit is the commit that adds this file; `git log -1 --
-  reports/phase5_3/PHASE5_3_MASTER_REPORT.md` names it. A follow-up commit records
-  that SHA in this file; the repository head is the `docs:` commit that last
-  touched this report.
+- **Master report commit:** `32ea32411cdc3142622392d12a90ff2567f0ce47`
+  (`git log -1 -- reports/phase5_3/PHASE5_3_MASTER_REPORT.md` names the head commit
+  that last touched this file; the commit that added it is the report commit above).
 
 ## 10. Scope notes
 
