@@ -92,7 +92,8 @@ class WorldBoundsTransformTest(unittest.TestCase):
         s = math.sin(math.pi / 4)
         c = math.cos(math.pi / 4)
         doc = document([node(0, rotation=(0, s, 0, c))], [([0, 0, 0], [2, 1, 1])])
-        self.assertBounds(self.bounds(doc), [-1, 0, 0], [0, 1, 2])
+        # A right-handed +90 deg turn about Y maps (x, y, z) to (z, y, -x).
+        self.assertBounds(self.bounds(doc), [0, 0, -2], [1, 1, 0])
 
     def test_rotated_bounding_box_corners(self) -> None:
         s = math.sin(math.pi / 4)
