@@ -2069,6 +2069,12 @@ def acquire_github_discovered(catalog: dict[str, Any], ledger: dict[str, Any], d
                     and cached_recently(cache_entry.get("checked"), date)):
                 stats["skipped_cached"] += 1
                 continue
+            # Write the minimal cache row first, so a repository whose tree fetch fails
+            # still has a well-formed entry with its checked date (it is rescanned later).
+            cache_entry["full_name"] = full_name
+            cache_entry["checked"] = date
+            cache_entry["pushed_at"] = pushed_at
+            cache_entry["status"] = "partial"
             repos_scanned += 1
             branch = str(item.get("default_branch") or "main")
             try:
