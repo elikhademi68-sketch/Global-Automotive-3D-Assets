@@ -4,20 +4,20 @@ Every figure is computed from the stored files by `tools/audio_probe.py` (contai
 
 | Measure | Value |
 | --- | ---: |
-| verified valid | 12 |
-| with duration | 7 |
-| with sample rate | 12 |
-| mono | 0 |
-| stereo | 12 |
+| verified valid | 11 |
+| with duration | 5 |
+| with sample rate | 11 |
+| mono | 2 |
+| stereo | 9 |
 | multi channel | 0 |
-| with waveform | 0 |
-| with spectrogram | 0 |
-| under 10s | 1 |
+| with waveform | 11 |
+| with spectrogram | 11 |
+| under 10s | 2 |
 | over 600s | 0 |
 
 - Duplicate SHA-256 groups: **0**
-- Total duration: **650.4 s**
-- Total bytes: **19383159**
+- Total duration: **290.9 s**
+- Total bytes: **13096206**
 
 ## Quality limitations
 
