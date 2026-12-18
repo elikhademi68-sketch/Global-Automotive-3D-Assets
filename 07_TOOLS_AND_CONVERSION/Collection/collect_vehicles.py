@@ -683,7 +683,7 @@ def build_index(catalog: dict[str, Any], ledger: dict[str, Any]) -> dict[str, An
             "catalog_vehicle": in_catalog,
             "availability": availability_of(record),
             "images": [{k: image.get(k) for k in ("file", "view", "licence", "licence_url", "author",
-                                                  "source", "source_page", "sha256", "mime")}
+                                                  "source", "source_page", "sha256", "mime", "bytes")}
                        for image in record.get("images") or []],
             "glb": ({k: record["glb"].get(k) for k in ("file", "licence", "sha256", "bytes", "nodes", "meshes",
                                                         "triangles", "source", "source_url", "asset_id")}
