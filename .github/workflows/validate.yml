@@ -93,6 +93,9 @@ jobs:
           done
           exit 1
 
+      - name: Refresh the collection index, metadata and counts from the stored assets
+        run: python 07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py --mode index
+
       - name: Write the Phase 5.7 master report
         run: python 07_TOOLS_AND_CONVERSION/Intelligence/build_master_report.py
 
@@ -113,7 +116,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ASSET_INDEX.json VEHICLE_CATALOG.csv LICENSE-ATTRIBUTION.txt 01_FOREIGN_VEHICLES 02_IRAN_MARKET_VEHICLES 03_GENERIC_AUTOMOTIVE_COMPONENTS 04_CAD_ASSETS 05_GLB_ASSETS 06_METADATA 08_DOCUMENTATION README.md data schemas reports tests
+          git add ASSET_INDEX.json VEHICLE_CATALOG.csv LICENSE-ATTRIBUTION.txt 01_FOREIGN_VEHICLES 02_IRAN_MARKET_VEHICLES 03_GENERIC_AUTOMOTIVE_COMPONENTS 04_CAD_ASSETS 05_GLB_ASSETS 06_METADATA 08_DOCUMENTATION README.md assets/vehicles data schemas reports tests
           if git diff --cached --quiet; then
             echo "No generated changes to commit."
             exit 0
@@ -133,7 +136,11 @@ jobs:
               reports/phase5_2/ACQUISITION_REPORT.md reports/phase5_2/REMAINING_DOWNLOADS.md \
               reports/phase5_3/COLLECTION_REPORT.md reports/phase5_4/ACQUISITION_ENGINE_REPORT.md \
               reports/phase5_5/ACQUISITION_ENGINE_REPORT.md reports/phase5_7/ACQUISITION_ENGINE_REPORT.md
-            git add ASSET_INDEX.json VEHICLE_CATALOG.csv LICENSE-ATTRIBUTION.txt 01_FOREIGN_VEHICLES 02_IRAN_MARKET_VEHICLES 03_GENERIC_AUTOMOTIVE_COMPONENTS 04_CAD_ASSETS 05_GLB_ASSETS 06_METADATA 08_DOCUMENTATION README.md data schemas reports tests
+            # Rebuild the collection index from the tree that was just kept, so
+            # the index, counts and per-vehicle metadata match origin/main's
+            # stored files and ledger (this step is idempotent).
+            python 07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py --mode index
+            git add ASSET_INDEX.json VEHICLE_CATALOG.csv LICENSE-ATTRIBUTION.txt 01_FOREIGN_VEHICLES 02_IRAN_MARKET_VEHICLES 03_GENERIC_AUTOMOTIVE_COMPONENTS 04_CAD_ASSETS 05_GLB_ASSETS 06_METADATA 08_DOCUMENTATION README.md assets/vehicles data schemas reports tests
             if git diff --cached --quiet; then
               echo "origin/main already carries these regenerated files"
               exit 0
