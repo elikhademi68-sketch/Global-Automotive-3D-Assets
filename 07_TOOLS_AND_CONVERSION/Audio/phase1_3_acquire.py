@@ -790,7 +790,7 @@ def main() -> int:
         f"- Manifest entries total: {acq_manifest['counts']['manifest_entries_total']}; retained: {acq_manifest['counts']['retained_recordings_total']}; categories populated: {acq_manifest['counts']['categories_populated']}/16.",
     ])
     replace_report("FAULT_TAXONOMY_COVERAGE.md", [
-        f"- Retained new fault recordings: " + ", ".join(f"{r['candidate_id']} ({r['taxonomy_sound_id']})" for r in new_records if r.get('classification') == 'suspected_fault') or "none",
+        f"- Retained new fault recordings: " + ", ".join(f"{r.get('phase_candidate_id')} ({r.get('taxonomy_sound_id')})" for r in new_records if r.get('classification') == 'suspected_fault') or "none",
         "- `confirmed_fault` remains 0; every new fault label is `suspected_fault`.",
         f"- Taxonomy sound ids with a retained recording: {acq_manifest['counts']['taxonomy_sound_ids_with_recording']}.",
     ])
