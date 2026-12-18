@@ -255,5 +255,7 @@ By fuel: unknown 689, petrol 60, electric 45, hybrid 8, diesel 7.
 | (this report) | Phase 5.4 master report |
 
 - **Exact verified data commit:** `7258fff80d4c3a9dd44c3a9058fdaca5b2ebbe0f`
-- The report commit is the commit that adds this file; a follow-up `docs:` commit
-  records its SHA here and is the head when this report is read.
+- **Master report commit:** `931379223f15ec3b18206a311bf9b2e84aa863dc` (the commit
+  that added this file). A follow-up `docs:` commit records that SHA here and is
+  the repository head; `git log -1 -- reports/phase5_4/PHASE5_4_MASTER_REPORT.md`
+  names the head commit that last touched this file.
