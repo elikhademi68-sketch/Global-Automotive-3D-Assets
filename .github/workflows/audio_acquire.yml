@@ -5,15 +5,24 @@ name: Acquire audio dataset
 # manifest, ledger and reports, then commits the audio tree only. It is in its own
 # concurrency group so it never cancels the graphics workflows.
 on:
+  schedule:
+    - cron: "40 5 * * 1"
   workflow_dispatch:
     inputs:
       max_files:
         description: "Recordings to acquire in this run"
         required: false
         default: "40"
+      max_queries:
+        description: "Taxonomy queries for the expanded discovery pass"
+        required: false
+        default: "18"
   push:
     paths:
       - "OBD_AUTOMOTIVE_AUDIO/tools/**"
+      - "OBD_AUTOMOTIVE_AUDIO/manifests/taxonomy.json"
+      - "OBD_AUTOMOTIVE_AUDIO/manifests/phase1_recordings.json"
+      - "07_TOOLS_AND_CONVERSION/Audio/**"
       - ".github/workflows/audio_acquire.yml"
 
 permissions:
@@ -27,7 +36,7 @@ concurrency:
 jobs:
   audio:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -43,7 +52,9 @@ jobs:
           ffmpeg -version | head -n 1 || true
 
       - name: Install ffmpeg for the waveform and spectrogram previews
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python -m pip install --disable-pip-version-check numpy Pillow
 
       - name: Discover, download, verify and index automotive audio recordings
         env:
@@ -56,11 +67,66 @@ jobs:
       - name: Validate every recording in the manifest
         run: python OBD_AUTOMOTIVE_AUDIO/tools/audio_acquire.py --check
 
+      - name: Restore the expanded library cache
+        uses: actions/cache@v4
+        with:
+          path: data/audio
+          key: audio-expanded-${{ github.run_id }}
+          restore-keys: |
+            audio-expanded-
+
+      - name: Verify existing originals, backfill SHA-256 and render previews (expanded library)
+        run: python 07_TOOLS_AND_CONVERSION/Audio/acquire_sounds.py --verify-existing --max-downloads 0
+
+      - name: Discover candidates from the rotating taxonomy queue
+        continue-on-error: true
+        env:
+          OPENVERSE_ACCESS_TOKEN: ${{ secrets.OPENVERSE_ACCESS_TOKEN }}
+          FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python 07_TOOLS_AND_CONVERSION/Audio/discover_sounds.py \
+            --out data/audio/candidates.json \
+            --max-queries ${{ github.event.inputs.max_queries || 18 }} \
+            --per-query 8 --verify-remote
+
+      - name: Acquire eligible recordings (originals are never overwritten)
+        env:
+          FREESOUND_ACCESS_TOKEN: ${{ secrets.FREESOUND_ACCESS_TOKEN }}
+          FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
+        run: |
+          python 07_TOOLS_AND_CONVERSION/Audio/acquire_sounds.py \
+            --candidates data/audio/candidates.json --max-downloads 8 --max-run-bytes 120000000 \
+            --verify-existing --prefer-lossless
+
+      - name: Build the expanded audio reports and validate
+        run: |
+          python 07_TOOLS_AND_CONVERSION/Audio/build_audio_reports.py
+          python 07_TOOLS_AND_CONVERSION/Audio/validate_audio_repo.py --require-reports
+
+      - name: Screen audio content, quarantine questionable recordings and refresh the QA reports (Phase 1.1)
+        run: |
+          python OBD_AUTOMOTIVE_AUDIO/tools/audio_qa.py
+          python -m unittest tests.test_audio_dataset -v
+          python OBD_AUTOMOTIVE_AUDIO/tools/audio_acquire.py --check
+
+      - name: Upload expanded candidates and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: automotive-audio-expanded-${{ github.run_id }}
+          path: |
+            data/audio
+            OBD_AUTOMOTIVE_AUDIO/reports
+            OBD_AUTOMOTIVE_AUDIO/manifests
+          if-no-files-found: warn
+
       - name: Commit the audio dataset, manifest, ledger and reports
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add OBD_AUTOMOTIVE_AUDIO
+          git add OBD_AUTOMOTIVE_AUDIO data/audio tests/test_audio_dataset.py
           if git diff --cached --quiet; then
             echo "No audio changes to commit."
             exit 0
@@ -71,7 +137,7 @@ jobs:
             git fetch origin main
             if git merge-base --is-ancestor origin/main HEAD; then continue; fi
             git reset --mixed origin/main
-            git add OBD_AUTOMOTIVE_AUDIO
+            git add OBD_AUTOMOTIVE_AUDIO tests/test_audio_dataset.py data/audio
             if git diff --cached --quiet; then
               echo "origin/main already carries the audio tree"
               exit 0
