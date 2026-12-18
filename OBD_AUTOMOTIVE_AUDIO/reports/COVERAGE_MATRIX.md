@@ -1,6 +1,6 @@
 # Fault-Category Coverage Matrix
 
-Generated: 2026-12-18T11:56:15Z
+Generated: 2026-12-18T14:30:06Z
 
 | Category | Taxonomy sound | Title | Kind | Fault type | Recordings | Status |
 | --- | --- | --- | --- | --- | --- | --- |
