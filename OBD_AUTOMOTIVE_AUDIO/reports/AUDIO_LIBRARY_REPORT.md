@@ -1,23 +1,23 @@
 # AIGAMERIA OBD Automotive Audio Library — Final Report
 
-Generated: 2026-12-18T14:30:06Z
-Repository commit SHA at report generation: `70a5f3030e5b4a8f944b18473e8dd1e2988cedb0` (uncommitted changes present when generated)
+Generated: 2026-12-18T15:07:14Z
+Repository commit SHA at report generation: `bc936720d79dc2baf862fcface64eefbc318af4f` (uncommitted changes present when generated)
 
 ## Verified counts
 
 | Metric | Value |
 | --- | --- |
-| Stored recordings | 53 |
-| SHA-256 verified | 53 |
+| Stored recordings | 64 |
+| SHA-256 verified | 64 |
 | SHA-256 pending verification | 0 |
-| Stored originals size | 36511843 bytes (34.82 MB) |
-| Categories populated | 11 / 16 |
-| Taxonomy sounds covered | 21 / 175 |
-| Fault taxonomy sounds covered | 3 / 84 |
-| Waveform previews | 53 |
-| Spectrogram previews | 53 |
-| Normalized listening copies | 53 |
-| Mono analysis copies | 53 |
+| Stored originals size | 45039089 bytes (42.95 MB) |
+| Categories populated | 15 / 16 |
+| Taxonomy sounds covered | 30 / 178 |
+| Fault taxonomy sounds covered | 5 / 84 |
+| Waveform previews | 64 |
+| Spectrogram previews | 64 |
+| Normalized listening copies | 64 |
+| Mono analysis copies | 64 |
 | Duplicate records | 0 |
 | Candidates discovered | 0 |
 | Candidates eligible for acquisition | 0 |
@@ -27,8 +27,8 @@ Repository commit SHA at report generation: `70a5f3030e5b4a8f944b18473e8dd1e2988
 | Classification | Recordings |
 | --- | --- |
 | confirmed_fault | 0 |
-| suspected_fault | 2 |
-| normal_operation | 41 |
+| suspected_fault | 4 |
+| normal_operation | 50 |
 | synthetic | 0 |
 | unknown | 10 |
 
@@ -51,18 +51,18 @@ The workflow `.github/workflows/audio_acquire.yml` runs `acquire_sounds.py --ver
 | 01_ENGINE_NORMAL | 23 |
 | 02_ENGINE_FAILURES | 1 |
 | 03_ENGINE_COMPONENTS | 1 |
-| 04_TRANSMISSION | 3 |
+| 04_TRANSMISSION | 4 |
 | 05_DRIVETRAIN | 0 |
 | 06_BRAKES | 3 |
-| 07_SUSPENSION_STEERING | 0 |
+| 07_SUSPENSION_STEERING | 2 |
 | 08_ELECTRICAL | 1 |
 | 09_EXHAUST | 8 |
-| 10_TURBO_INTAKE | 0 |
-| 11_COOLING_HVAC | 0 |
+| 10_TURBO_INTAKE | 3 |
+| 11_COOLING_HVAC | 3 |
 | 12_TIRES_WHEELS | 3 |
 | 13_BODY_INTERIOR | 5 |
 | 14_WARNING_ALERTS | 4 |
-| 15_HYBRID_EV | 0 |
+| 15_HYBRID_EV | 2 |
 | 16_ENVIRONMENTAL | 1 |
 
 See the other reports in `OBD_AUTOMOTIVE_AUDIO/reports/` for the discovery audit, licence audit, quality report, coverage matrix, missing sounds and dataset readiness.

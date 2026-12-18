@@ -2,286 +2,2222 @@
   "version": "1.0",
   "description": "Taxonomy for the AIGAMERIA real-world automotive sound library. Every category folder and every searchable sound is defined here; discovery and acquisition read this file and never invent a label outside it.",
   "license_policy": {
-    "acquisition_allowed": ["CC0-1.0", "CC-BY-3.0", "CC-BY-4.0", "CC-BY-SA-3.0", "CC-BY-SA-4.0", "CC-BY-2.0", "CC-BY-SA-2.0", "PDM-1.0", "Public-Domain"],
-    "discovery_only": ["CC-BY-NC-3.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0", "CC-BY-ND-4.0", "Licence-RemArc-BBC"],
-    "preferred_formats": ["wav", "flac", "ogg", "mp3"],
+    "acquisition_allowed": [
+      "CC0-1.0",
+      "CC-BY-3.0",
+      "CC-BY-4.0",
+      "CC-BY-SA-3.0",
+      "CC-BY-SA-4.0",
+      "CC-BY-2.0",
+      "CC-BY-SA-2.0",
+      "PDM-1.0",
+      "Public-Domain"
+    ],
+    "discovery_only": [
+      "CC-BY-NC-3.0",
+      "CC-BY-NC-4.0",
+      "CC-BY-NC-SA-4.0",
+      "CC-BY-ND-4.0",
+      "Licence-RemArc-BBC"
+    ],
+    "preferred_formats": [
+      "wav",
+      "flac",
+      "ogg",
+      "mp3"
+    ],
     "max_file_bytes": 26214400
   },
   "conditions": [
-    "Cold_Start", "Warm_Start", "Engine_Start", "Stationary_Idle", "High_RPM_Idle", "Rough_Idle",
-    "Acceleration", "Deceleration", "Revving", "Under_Load", "Engine_Shutdown", "Shifting",
-    "Braking", "Suspected_Fault", "Normal_Operation", "Condition_Unspecified"
+    "Cold_Start",
+    "Warm_Start",
+    "Engine_Start",
+    "Stationary_Idle",
+    "High_RPM_Idle",
+    "Rough_Idle",
+    "Acceleration",
+    "Deceleration",
+    "Revving",
+    "Under_Load",
+    "Engine_Shutdown",
+    "Shifting",
+    "Braking",
+    "Suspected_Fault",
+    "Normal_Operation",
+    "Condition_Unspecified"
   ],
   "categories": [
     {
-      "id": "01", "folder": "01_ENGINE_NORMAL", "title": "Engine — normal operation",
+      "id": "01",
+      "folder": "01_ENGINE_NORMAL",
+      "title": "Engine — normal operation",
       "description": "Authentic recordings of engines starting, idling, revving, accelerating, working under load and shutting down. Petrol, diesel, hybrid and other powertrains.",
       "sounds": [
-        {"id": "engine_operation_generic", "title": "Engine running (condition not stated)", "component": "Engine_Operation", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["car engine running", "car engine sound"]},
-        {"id": "cold_engine_start", "title": "Cold engine start", "component": "Engine_Start", "condition": "Cold_Start", "kind": "normal", "queries": ["cold engine start", "cold start car engine"]},
-        {"id": "warm_engine_start", "title": "Warm engine start", "component": "Engine_Start", "condition": "Warm_Start", "kind": "normal", "queries": ["warm engine start", "warm start car engine"]},
-        {"id": "engine_start_generic", "title": "Engine start (cold/warm not stated)", "component": "Engine_Start", "condition": "Engine_Start", "kind": "normal", "queries": ["car engine start", "car engine starting"]},
-        {"id": "normal_idle", "title": "Normal idle", "component": "Engine_Idle", "condition": "Stationary_Idle", "kind": "normal", "queries": ["car engine idle", "car idling"]},
-        {"id": "high_rpm_idle", "title": "High RPM idle", "component": "Engine_Idle", "condition": "High_RPM_Idle", "kind": "normal", "queries": ["high rpm idle", "fast idle car engine"]},
-        {"id": "engine_revving", "title": "Engine revving", "component": "Engine_Revving", "condition": "Revving", "kind": "normal", "queries": ["car engine revving", "car engine rev"]},
-        {"id": "engine_acceleration", "title": "Engine acceleration", "component": "Engine_Revving", "condition": "Acceleration", "kind": "normal", "queries": ["car engine acceleration", "car accelerating engine"]},
-        {"id": "engine_deceleration", "title": "Engine deceleration", "component": "Engine_Revving", "condition": "Deceleration", "kind": "normal", "queries": ["engine deceleration", "car engine slowing down"]},
-        {"id": "engine_under_load", "title": "Engine under load", "component": "Engine_Revving", "condition": "Under_Load", "kind": "normal", "queries": ["engine under load", "car engine load"]},
-        {"id": "engine_shutdown", "title": "Engine shutdown", "component": "Engine_Revving", "condition": "Engine_Shutdown", "kind": "normal", "queries": ["car engine shut down", "engine turning off"]},
-        {"id": "engine_vibration", "title": "Engine vibration and resonance", "component": "Engine_Vibration", "condition": "Condition_Unspecified", "kind": "fault", "fault_type": "engine_vibration", "queries": ["engine vibration", "car engine resonance"]}
+        {
+          "id": "engine_operation_generic",
+          "title": "Engine running (condition not stated)",
+          "component": "Engine_Operation",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "car engine running",
+            "car engine sound"
+          ]
+        },
+        {
+          "id": "cold_engine_start",
+          "title": "Cold engine start",
+          "component": "Engine_Start",
+          "condition": "Cold_Start",
+          "kind": "normal",
+          "queries": [
+            "cold engine start",
+            "cold start car engine"
+          ]
+        },
+        {
+          "id": "warm_engine_start",
+          "title": "Warm engine start",
+          "component": "Engine_Start",
+          "condition": "Warm_Start",
+          "kind": "normal",
+          "queries": [
+            "warm engine start",
+            "warm start car engine"
+          ]
+        },
+        {
+          "id": "engine_start_generic",
+          "title": "Engine start (cold/warm not stated)",
+          "component": "Engine_Start",
+          "condition": "Engine_Start",
+          "kind": "normal",
+          "queries": [
+            "car engine start",
+            "car engine starting"
+          ]
+        },
+        {
+          "id": "normal_idle",
+          "title": "Normal idle",
+          "component": "Engine_Idle",
+          "condition": "Stationary_Idle",
+          "kind": "normal",
+          "queries": [
+            "car engine idle",
+            "car idling"
+          ]
+        },
+        {
+          "id": "high_rpm_idle",
+          "title": "High RPM idle",
+          "component": "Engine_Idle",
+          "condition": "High_RPM_Idle",
+          "kind": "normal",
+          "queries": [
+            "high rpm idle",
+            "fast idle car engine"
+          ]
+        },
+        {
+          "id": "engine_revving",
+          "title": "Engine revving",
+          "component": "Engine_Revving",
+          "condition": "Revving",
+          "kind": "normal",
+          "queries": [
+            "car engine revving",
+            "car engine rev"
+          ]
+        },
+        {
+          "id": "engine_acceleration",
+          "title": "Engine acceleration",
+          "component": "Engine_Revving",
+          "condition": "Acceleration",
+          "kind": "normal",
+          "queries": [
+            "car engine acceleration",
+            "car accelerating engine"
+          ]
+        },
+        {
+          "id": "engine_deceleration",
+          "title": "Engine deceleration",
+          "component": "Engine_Revving",
+          "condition": "Deceleration",
+          "kind": "normal",
+          "queries": [
+            "engine deceleration",
+            "car engine slowing down"
+          ]
+        },
+        {
+          "id": "engine_under_load",
+          "title": "Engine under load",
+          "component": "Engine_Revving",
+          "condition": "Under_Load",
+          "kind": "normal",
+          "queries": [
+            "engine under load",
+            "car engine load"
+          ]
+        },
+        {
+          "id": "engine_shutdown",
+          "title": "Engine shutdown",
+          "component": "Engine_Revving",
+          "condition": "Engine_Shutdown",
+          "kind": "normal",
+          "queries": [
+            "car engine shut down",
+            "engine turning off"
+          ]
+        },
+        {
+          "id": "engine_vibration",
+          "title": "Engine vibration and resonance",
+          "component": "Engine_Vibration",
+          "condition": "Condition_Unspecified",
+          "kind": "fault",
+          "fault_type": "engine_vibration",
+          "queries": [
+            "engine vibration",
+            "car engine resonance"
+          ]
+        }
       ]
     },
     {
-      "id": "02", "folder": "02_ENGINE_FAILURES", "title": "Engine failure and mechanical fault sounds",
+      "id": "02",
+      "folder": "02_ENGINE_FAILURES",
+      "title": "Engine failure and mechanical fault sounds",
       "description": "Recordings made in the presence of a mechanical or running fault. An automatic acquisition is a suspected fault recording until corroborated; confirmed faults require a documented source statement recorded in data/audio/confirmations.json.",
       "sounds": [
-        {"id": "rough_idle", "title": "Rough idle", "component": "Engine_Idle_Fault", "condition": "Rough_Idle", "kind": "fault", "fault_type": "rough_idle", "queries": ["rough idle engine", "engine rough idle"]},
-        {"id": "engine_start_failure", "title": "Failed / false engine start attempt", "component": "Engine_Start_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "engine_start_failure", "queries": ["car engine false start", "engine fails to start"]},
-        {"id": "engine_misfire", "title": "Misfiring engine", "component": "Misfire_Detonation", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "misfire", "queries": ["engine misfire", "car misfiring"]},
-        {"id": "engine_knocking", "title": "Engine knocking", "component": "Misfire_Detonation", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "engine_knock", "queries": ["engine knocking", "engine knock sound"]},
-        {"id": "pinging_detonation", "title": "Pinging / detonation", "component": "Misfire_Detonation", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "pinging_detonation", "queries": ["engine pinging", "engine detonation"]},
-        {"id": "rod_knock", "title": "Rod knock", "component": "Bearing_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "rod_knock", "queries": ["rod knock", "connecting rod knock"]},
-        {"id": "crankshaft_bearing_noise", "title": "Crankshaft bearing noise", "component": "Bearing_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "crankshaft_bearing_noise", "queries": ["crankshaft bearing noise", "main bearing knock"]},
-        {"id": "engine_bearing_failure", "title": "Engine bearing failure", "component": "Bearing_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "engine_bearing_failure", "queries": ["engine bearing failure", "engine bearing noise"]},
-        {"id": "lifter_noise", "title": "Lifter noise", "component": "Valvetrain_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "lifter_noise", "queries": ["lifter noise", "hydraulic lifter tick"]},
-        {"id": "valve_train_fault", "title": "Valve train faults", "component": "Valvetrain_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "valve_train_fault", "queries": ["valve train noise", "valve train fault"]},
-        {"id": "timing_chain_rattle", "title": "Timing chain rattle", "component": "Timing_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "timing_chain_rattle", "queries": ["timing chain rattle", "timing chain noise"]},
-        {"id": "timing_chain_problem", "title": "Timing chain problems", "component": "Timing_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "timing_chain_problem", "queries": ["timing chain problem", "timing chain failure"]},
-        {"id": "timing_belt_damage", "title": "Timing belt damage / noise", "component": "Timing_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "timing_belt_damage", "queries": ["timing belt noise", "timing belt damage"]},
-        {"id": "piston_slap", "title": "Piston slap", "component": "Cylinder_Compression_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "piston_slap", "queries": ["piston slap", "piston slap sound"]},
-        {"id": "worn_piston_rings", "title": "Worn piston rings", "component": "Cylinder_Compression_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "worn_piston_rings", "queries": ["worn piston rings", "piston ring noise"]},
-        {"id": "worn_cylinder_components", "title": "Worn cylinder components", "component": "Cylinder_Compression_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "worn_cylinder_components", "queries": ["cylinder wear noise", "worn cylinder engine"]},
-        {"id": "compression_problem", "title": "Engine compression problems", "component": "Cylinder_Compression_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "compression_problem", "queries": ["engine compression problem", "low compression engine"]},
-        {"id": "injector_ticking", "title": "Injector ticking / malfunction", "component": "Fuel_Intake_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "injector_ticking", "queries": ["injector ticking", "fuel injector noise"]},
-        {"id": "fuel_pump_noise", "title": "Fuel pump noise", "component": "Fuel_Intake_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "fuel_pump_noise", "queries": ["fuel pump noise", "fuel pump whining"]},
-        {"id": "vacuum_leak", "title": "Vacuum leak", "component": "Fuel_Intake_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "vacuum_leak", "queries": ["vacuum leak", "vacuum leak sound"]},
-        {"id": "intake_leak", "title": "Intake leak", "component": "Fuel_Intake_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "intake_leak", "queries": ["intake leak", "intake manifold leak"]},
-        {"id": "low_oil_pressure", "title": "Low oil pressure engine noise", "component": "Overheat_Oil_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "low_oil_pressure", "queries": ["low oil pressure engine noise", "low oil pressure sound"]},
-        {"id": "engine_overheating", "title": "Overheating-related engine sound", "component": "Overheat_Oil_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "engine_overheating", "queries": ["engine overheating sound", "overheating engine noise"]},
-        {"id": "abnormal_engine_vibration", "title": "Abnormal engine vibration", "component": "Overheat_Oil_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "abnormal_engine_vibration", "queries": ["abnormal engine vibration", "engine vibration noise"]},
-        {"id": "turbocharger_whine", "title": "Turbocharger whining", "component": "Forced_Induction_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "turbocharger_whine", "queries": ["turbocharger whine", "turbo whining"]},
-        {"id": "turbo_bearing_failure", "title": "Turbocharger bearing failure", "component": "Forced_Induction_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "turbo_bearing_failure", "queries": ["turbo bearing failure", "turbo bearing noise"]},
-        {"id": "supercharger_noise", "title": "Supercharger noise", "component": "Forced_Induction_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "supercharger_noise", "queries": ["supercharger noise", "supercharger rattle"]}
+        {
+          "id": "rough_idle",
+          "title": "Rough idle",
+          "component": "Engine_Idle_Fault",
+          "condition": "Rough_Idle",
+          "kind": "fault",
+          "fault_type": "rough_idle",
+          "queries": [
+            "rough idle engine",
+            "engine rough idle"
+          ]
+        },
+        {
+          "id": "engine_start_failure",
+          "title": "Failed / false engine start attempt",
+          "component": "Engine_Start_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "engine_start_failure",
+          "queries": [
+            "car engine false start",
+            "engine fails to start"
+          ]
+        },
+        {
+          "id": "engine_misfire",
+          "title": "Misfiring engine",
+          "component": "Misfire_Detonation",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "misfire",
+          "queries": [
+            "engine misfire",
+            "car misfiring"
+          ]
+        },
+        {
+          "id": "engine_knocking",
+          "title": "Engine knocking",
+          "component": "Misfire_Detonation",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "engine_knock",
+          "queries": [
+            "engine knocking",
+            "engine knock sound"
+          ]
+        },
+        {
+          "id": "pinging_detonation",
+          "title": "Pinging / detonation",
+          "component": "Misfire_Detonation",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "pinging_detonation",
+          "queries": [
+            "engine pinging",
+            "engine detonation"
+          ]
+        },
+        {
+          "id": "rod_knock",
+          "title": "Rod knock",
+          "component": "Bearing_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "rod_knock",
+          "queries": [
+            "rod knock",
+            "connecting rod knock"
+          ]
+        },
+        {
+          "id": "crankshaft_bearing_noise",
+          "title": "Crankshaft bearing noise",
+          "component": "Bearing_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "crankshaft_bearing_noise",
+          "queries": [
+            "crankshaft bearing noise",
+            "main bearing knock"
+          ]
+        },
+        {
+          "id": "engine_bearing_failure",
+          "title": "Engine bearing failure",
+          "component": "Bearing_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "engine_bearing_failure",
+          "queries": [
+            "engine bearing failure",
+            "engine bearing noise"
+          ]
+        },
+        {
+          "id": "lifter_noise",
+          "title": "Lifter noise",
+          "component": "Valvetrain_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "lifter_noise",
+          "queries": [
+            "lifter noise",
+            "hydraulic lifter tick"
+          ]
+        },
+        {
+          "id": "valve_train_fault",
+          "title": "Valve train faults",
+          "component": "Valvetrain_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "valve_train_fault",
+          "queries": [
+            "valve train noise",
+            "valve train fault"
+          ]
+        },
+        {
+          "id": "timing_chain_rattle",
+          "title": "Timing chain rattle",
+          "component": "Timing_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "timing_chain_rattle",
+          "queries": [
+            "timing chain rattle",
+            "timing chain noise"
+          ]
+        },
+        {
+          "id": "timing_chain_problem",
+          "title": "Timing chain problems",
+          "component": "Timing_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "timing_chain_problem",
+          "queries": [
+            "timing chain problem",
+            "timing chain failure"
+          ]
+        },
+        {
+          "id": "timing_belt_damage",
+          "title": "Timing belt damage / noise",
+          "component": "Timing_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "timing_belt_damage",
+          "queries": [
+            "timing belt noise",
+            "timing belt damage"
+          ]
+        },
+        {
+          "id": "piston_slap",
+          "title": "Piston slap",
+          "component": "Cylinder_Compression_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "piston_slap",
+          "queries": [
+            "piston slap",
+            "piston slap sound"
+          ]
+        },
+        {
+          "id": "worn_piston_rings",
+          "title": "Worn piston rings",
+          "component": "Cylinder_Compression_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "worn_piston_rings",
+          "queries": [
+            "worn piston rings",
+            "piston ring noise"
+          ]
+        },
+        {
+          "id": "worn_cylinder_components",
+          "title": "Worn cylinder components",
+          "component": "Cylinder_Compression_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "worn_cylinder_components",
+          "queries": [
+            "cylinder wear noise",
+            "worn cylinder engine"
+          ]
+        },
+        {
+          "id": "compression_problem",
+          "title": "Engine compression problems",
+          "component": "Cylinder_Compression_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "compression_problem",
+          "queries": [
+            "engine compression problem",
+            "low compression engine"
+          ]
+        },
+        {
+          "id": "injector_ticking",
+          "title": "Injector ticking / malfunction",
+          "component": "Fuel_Intake_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "injector_ticking",
+          "queries": [
+            "injector ticking",
+            "fuel injector noise"
+          ]
+        },
+        {
+          "id": "fuel_pump_noise",
+          "title": "Fuel pump noise",
+          "component": "Fuel_Intake_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "fuel_pump_noise",
+          "queries": [
+            "fuel pump noise",
+            "fuel pump whining"
+          ]
+        },
+        {
+          "id": "vacuum_leak",
+          "title": "Vacuum leak",
+          "component": "Fuel_Intake_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "vacuum_leak",
+          "queries": [
+            "vacuum leak",
+            "vacuum leak sound"
+          ]
+        },
+        {
+          "id": "intake_leak",
+          "title": "Intake leak",
+          "component": "Fuel_Intake_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "intake_leak",
+          "queries": [
+            "intake leak",
+            "intake manifold leak"
+          ]
+        },
+        {
+          "id": "low_oil_pressure",
+          "title": "Low oil pressure engine noise",
+          "component": "Overheat_Oil_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "low_oil_pressure",
+          "queries": [
+            "low oil pressure engine noise",
+            "low oil pressure sound"
+          ]
+        },
+        {
+          "id": "engine_overheating",
+          "title": "Overheating-related engine sound",
+          "component": "Overheat_Oil_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "engine_overheating",
+          "queries": [
+            "engine overheating sound",
+            "overheating engine noise"
+          ]
+        },
+        {
+          "id": "abnormal_engine_vibration",
+          "title": "Abnormal engine vibration",
+          "component": "Overheat_Oil_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "abnormal_engine_vibration",
+          "queries": [
+            "abnormal engine vibration",
+            "engine vibration noise"
+          ]
+        },
+        {
+          "id": "turbocharger_whine",
+          "title": "Turbocharger whining",
+          "component": "Forced_Induction_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "turbocharger_whine",
+          "queries": [
+            "turbocharger whine",
+            "turbo whining"
+          ]
+        },
+        {
+          "id": "turbo_bearing_failure",
+          "title": "Turbocharger bearing failure",
+          "component": "Forced_Induction_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "turbo_bearing_failure",
+          "queries": [
+            "turbo bearing failure",
+            "turbo bearing noise"
+          ]
+        },
+        {
+          "id": "supercharger_noise",
+          "title": "Supercharger noise",
+          "component": "Forced_Induction_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "supercharger_noise",
+          "queries": [
+            "supercharger noise",
+            "supercharger rattle"
+          ]
+        }
       ]
     },
     {
-      "id": "03", "folder": "03_ENGINE_COMPONENTS", "title": "Engine components",
+      "id": "03",
+      "folder": "03_ENGINE_COMPONENTS",
+      "title": "Engine components",
       "description": "Component-level engine sounds whose fault status is not stated: valvetrain, timing components, fuel system, engine mounts and accessory drive.",
       "sounds": [
-        {"id": "valve_ticking", "title": "Ticking valves", "component": "Valvetrain", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["valve ticking", "valve tick engine"]},
-        {"id": "timing_chain_normal", "title": "Timing chain (fault status not stated)", "component": "Timing_Components", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["timing chain sound", "timing chain engine"]},
-        {"id": "timing_belt_normal", "title": "Timing belt (fault status not stated)", "component": "Timing_Components", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["timing belt sound", "timing belt engine"]},
-        {"id": "camshaft_noise", "title": "Camshaft noise", "component": "Timing_Components", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["camshaft noise", "camshaft sound"]},
-        {"id": "fuel_pump_running", "title": "Fuel pump running (normal)", "component": "Fuel_System", "condition": "Normal_Operation", "kind": "normal", "queries": ["fuel pump running", "fuel pump sound"]},
-        {"id": "fuel_injector_operation", "title": "Fuel injector operation", "component": "Fuel_System", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["fuel injector sound", "injector ticking normal"]},
-        {"id": "engine_mount_noise", "title": "Engine mount noise", "component": "Engine_Mounts", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["engine mount noise", "engine mount knock"]},
-        {"id": "serpentine_belt_noise", "title": "Serpentine / accessory belt noise", "component": "Accessory_Drive", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["serpentine belt noise", "accessory belt squeal"]}
+        {
+          "id": "valve_ticking",
+          "title": "Ticking valves",
+          "component": "Valvetrain",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "valve ticking",
+            "valve tick engine"
+          ]
+        },
+        {
+          "id": "timing_chain_normal",
+          "title": "Timing chain (fault status not stated)",
+          "component": "Timing_Components",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "timing chain sound",
+            "timing chain engine"
+          ]
+        },
+        {
+          "id": "timing_belt_normal",
+          "title": "Timing belt (fault status not stated)",
+          "component": "Timing_Components",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "timing belt sound",
+            "timing belt engine"
+          ]
+        },
+        {
+          "id": "camshaft_noise",
+          "title": "Camshaft noise",
+          "component": "Timing_Components",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "camshaft noise",
+            "camshaft sound"
+          ]
+        },
+        {
+          "id": "fuel_pump_running",
+          "title": "Fuel pump running (normal)",
+          "component": "Fuel_System",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "fuel pump running",
+            "fuel pump sound"
+          ]
+        },
+        {
+          "id": "fuel_injector_operation",
+          "title": "Fuel injector operation",
+          "component": "Fuel_System",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "fuel injector sound",
+            "injector ticking normal"
+          ]
+        },
+        {
+          "id": "engine_mount_noise",
+          "title": "Engine mount noise",
+          "component": "Engine_Mounts",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "engine mount noise",
+            "engine mount knock"
+          ]
+        },
+        {
+          "id": "serpentine_belt_noise",
+          "title": "Serpentine / accessory belt noise",
+          "component": "Accessory_Drive",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "serpentine belt noise",
+            "accessory belt squeal"
+          ]
+        }
       ]
     },
     {
-      "id": "04", "folder": "04_TRANSMISSION", "title": "Transmission",
+      "id": "04",
+      "folder": "04_TRANSMISSION",
+      "title": "Transmission",
       "description": "Manual, automatic, CVT and dual-clutch transmission sounds, gear selection, and transmission fault noises.",
       "sounds": [
-        {"id": "manual_transmission_shifting", "title": "Manual transmission shifting", "component": "Manual_Transmission", "condition": "Shifting", "kind": "normal", "queries": ["manual transmission shifting", "manual gear shift car"]},
-        {"id": "automatic_transmission_shifting", "title": "Automatic transmission shifting", "component": "Automatic_Transmission", "condition": "Shifting", "kind": "normal", "queries": ["automatic transmission shifting", "automatic gear shift sound"]},
-        {"id": "cvt_transmission", "title": "CVT transmission sounds", "component": "Automatic_Transmission", "condition": "Condition_Unspecified", "kind": "normal", "queries": ["CVT transmission sound", "CVT whine car"]},
-        {"id": "dual_clutch_transmission", "title": "Dual-clutch transmission sounds", "component": "Automatic_Transmission", "condition": "Condition_Unspecified", "kind": "normal", "queries": ["dual clutch transmission sound", "DSG gear sound"]},
-        {"id": "gear_selection", "title": "Gear selection / selector movement", "component": "Gear_Selection", "condition": "Shifting", "kind": "normal", "queries": ["gear shift car", "gear selector sound"]},
-        {"id": "gear_grinding", "title": "Gear grinding", "component": "Manual_Transmission", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "gear_grinding", "queries": ["gear grinding", "car gear grind"]},
-        {"id": "gearbox_whining", "title": "Gearbox whining", "component": "Transmission_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "gearbox_whine", "queries": ["gearbox whining", "transmission whine"]},
-        {"id": "transmission_bearing_noise", "title": "Transmission bearing noise", "component": "Transmission_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "transmission_bearing_noise", "queries": ["transmission bearing noise", "gearbox bearing noise"]},
-        {"id": "clutch_slipping", "title": "Clutch slipping", "component": "Clutch_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "clutch_slipping", "queries": ["clutch slipping", "slipping clutch sound"]},
-        {"id": "clutch_release_bearing_noise", "title": "Clutch release bearing noise", "component": "Clutch_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "clutch_release_bearing_noise", "queries": ["clutch release bearing noise", "clutch bearing noise"]},
-        {"id": "flywheel_rattling", "title": "Flywheel rattling", "component": "Clutch_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "flywheel_rattling", "queries": ["flywheel rattle", "flywheel noise"]}
+        {
+          "id": "manual_transmission_shifting",
+          "title": "Manual transmission shifting",
+          "component": "Manual_Transmission",
+          "condition": "Shifting",
+          "kind": "normal",
+          "queries": [
+            "manual transmission shifting",
+            "manual gear shift car"
+          ]
+        },
+        {
+          "id": "automatic_transmission_shifting",
+          "title": "Automatic transmission shifting",
+          "component": "Automatic_Transmission",
+          "condition": "Shifting",
+          "kind": "normal",
+          "queries": [
+            "automatic transmission shifting",
+            "automatic gear shift sound"
+          ]
+        },
+        {
+          "id": "cvt_transmission",
+          "title": "CVT transmission sounds",
+          "component": "Automatic_Transmission",
+          "condition": "Condition_Unspecified",
+          "kind": "normal",
+          "queries": [
+            "CVT transmission sound",
+            "CVT whine car"
+          ]
+        },
+        {
+          "id": "dual_clutch_transmission",
+          "title": "Dual-clutch transmission sounds",
+          "component": "Automatic_Transmission",
+          "condition": "Condition_Unspecified",
+          "kind": "normal",
+          "queries": [
+            "dual clutch transmission sound",
+            "DSG gear sound"
+          ]
+        },
+        {
+          "id": "gear_selection",
+          "title": "Gear selection / selector movement",
+          "component": "Gear_Selection",
+          "condition": "Shifting",
+          "kind": "normal",
+          "queries": [
+            "gear shift car",
+            "gear selector sound"
+          ]
+        },
+        {
+          "id": "gear_grinding",
+          "title": "Gear grinding",
+          "component": "Manual_Transmission",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "gear_grinding",
+          "queries": [
+            "gear grinding",
+            "car gear grind"
+          ]
+        },
+        {
+          "id": "gearbox_whining",
+          "title": "Gearbox whining",
+          "component": "Transmission_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "gearbox_whine",
+          "queries": [
+            "gearbox whining",
+            "transmission whine"
+          ]
+        },
+        {
+          "id": "transmission_bearing_noise",
+          "title": "Transmission bearing noise",
+          "component": "Transmission_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "transmission_bearing_noise",
+          "queries": [
+            "transmission bearing noise",
+            "gearbox bearing noise"
+          ]
+        },
+        {
+          "id": "clutch_slipping",
+          "title": "Clutch slipping",
+          "component": "Clutch_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "clutch_slipping",
+          "queries": [
+            "clutch slipping",
+            "slipping clutch sound"
+          ]
+        },
+        {
+          "id": "clutch_release_bearing_noise",
+          "title": "Clutch release bearing noise",
+          "component": "Clutch_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "clutch_release_bearing_noise",
+          "queries": [
+            "clutch release bearing noise",
+            "clutch bearing noise"
+          ]
+        },
+        {
+          "id": "flywheel_rattling",
+          "title": "Flywheel rattling",
+          "component": "Clutch_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "flywheel_rattling",
+          "queries": [
+            "flywheel rattle",
+            "flywheel noise"
+          ]
+        }
       ]
     },
     {
-      "id": "05", "folder": "05_DRIVETRAIN", "title": "Drivetrain",
+      "id": "05",
+      "folder": "05_DRIVETRAIN",
+      "title": "Drivetrain",
       "description": "Differential, CV joint, driveshaft, transfer case and axle sounds.",
       "sounds": [
-        {"id": "differential_whining", "title": "Differential whining", "component": "Differential", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "differential_whine", "queries": ["differential whine", "rear differential noise"]},
-        {"id": "cv_joint_clicking", "title": "CV joint clicking", "component": "CV_Joints", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "cv_joint_clicking", "queries": ["CV joint clicking", "CV joint noise"]},
-        {"id": "driveshaft_vibration", "title": "Driveshaft vibration", "component": "Driveshaft", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "driveshaft_vibration", "queries": ["driveshaft vibration", "driveshaft noise"]},
-        {"id": "transfer_case_noise", "title": "Transfer case noise", "component": "Transfer_Case", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "transfer_case_noise", "queries": ["transfer case noise", "transfer case whine"]},
-        {"id": "axle_noise", "title": "Axle noise", "component": "Axles", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["axle noise", "axle whine"]}
+        {
+          "id": "differential_whining",
+          "title": "Differential whining",
+          "component": "Differential",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "differential_whine",
+          "queries": [
+            "differential whine",
+            "rear differential noise"
+          ]
+        },
+        {
+          "id": "cv_joint_clicking",
+          "title": "CV joint clicking",
+          "component": "CV_Joints",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "cv_joint_clicking",
+          "queries": [
+            "CV joint clicking",
+            "CV joint noise"
+          ]
+        },
+        {
+          "id": "driveshaft_vibration",
+          "title": "Driveshaft vibration",
+          "component": "Driveshaft",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "driveshaft_vibration",
+          "queries": [
+            "driveshaft vibration",
+            "driveshaft noise"
+          ]
+        },
+        {
+          "id": "transfer_case_noise",
+          "title": "Transfer case noise",
+          "component": "Transfer_Case",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "transfer_case_noise",
+          "queries": [
+            "transfer case noise",
+            "transfer case whine"
+          ]
+        },
+        {
+          "id": "axle_noise",
+          "title": "Axle noise",
+          "component": "Axles",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "axle noise",
+            "axle whine"
+          ]
+        }
       ]
     },
     {
-      "id": "06", "folder": "06_BRAKES", "title": "Braking system",
+      "id": "06",
+      "folder": "06_BRAKES",
+      "title": "Braking system",
       "description": "Normal braking, brake squeal, grinding, rotor, ABS, parking brake, hydraulic and booster sounds.",
       "sounds": [
-        {"id": "normal_braking", "title": "Normal braking", "component": "Brake_Operation", "condition": "Braking", "kind": "normal", "queries": ["car braking", "normal brake sound"]},
-        {"id": "brake_squealing", "title": "Brake squealing", "component": "Brake_Pad_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "brake_squeal", "queries": ["brake squeal", "squeaky brakes"]},
-        {"id": "brake_grinding", "title": "Brake grinding", "component": "Brake_Pad_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "brake_grinding", "queries": ["brake grinding", "grinding brakes"]},
-        {"id": "worn_brake_pads", "title": "Worn brake pads", "component": "Brake_Pad_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "worn_brake_pads", "queries": ["worn brake pads sound", "brake pad wear noise"]},
-        {"id": "rotor_noise", "title": "Rotor noise", "component": "Brake_Pad_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "rotor_noise", "queries": ["brake rotor noise", "rotor scraping"]},
-        {"id": "brake_vibration", "title": "Brake vibration", "component": "Brake_Pad_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "brake_vibration", "queries": ["brake vibration", "braking vibration car"]},
-        {"id": "hydraulic_brake_noise", "title": "Hydraulic brake system noise", "component": "Hydraulic_Fault", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["hydraulic brake noise", "brake system noise"]},
-        {"id": "brake_booster_noise", "title": "Brake booster noise", "component": "Hydraulic_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "brake_booster_noise", "queries": ["brake booster noise", "brake booster hiss"]},
-        {"id": "abs_activation", "title": "ABS activation", "component": "ABS", "condition": "Braking", "kind": "normal", "queries": ["ABS activation", "ABS braking sound"]},
-        {"id": "parking_brake", "title": "Parking brake sounds", "component": "Parking_Brake", "condition": "Condition_Unspecified", "kind": "normal", "queries": ["parking brake sound", "handbrake sound"]}
+        {
+          "id": "normal_braking",
+          "title": "Normal braking",
+          "component": "Brake_Operation",
+          "condition": "Braking",
+          "kind": "normal",
+          "queries": [
+            "car braking",
+            "normal brake sound"
+          ]
+        },
+        {
+          "id": "brake_squealing",
+          "title": "Brake squealing",
+          "component": "Brake_Pad_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "brake_squeal",
+          "queries": [
+            "brake squeal",
+            "squeaky brakes"
+          ]
+        },
+        {
+          "id": "brake_grinding",
+          "title": "Brake grinding",
+          "component": "Brake_Pad_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "brake_grinding",
+          "queries": [
+            "brake grinding",
+            "grinding brakes"
+          ]
+        },
+        {
+          "id": "worn_brake_pads",
+          "title": "Worn brake pads",
+          "component": "Brake_Pad_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "worn_brake_pads",
+          "queries": [
+            "worn brake pads sound",
+            "brake pad wear noise"
+          ]
+        },
+        {
+          "id": "rotor_noise",
+          "title": "Rotor noise",
+          "component": "Brake_Pad_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "rotor_noise",
+          "queries": [
+            "brake rotor noise",
+            "rotor scraping"
+          ]
+        },
+        {
+          "id": "brake_vibration",
+          "title": "Brake vibration",
+          "component": "Brake_Pad_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "brake_vibration",
+          "queries": [
+            "brake vibration",
+            "braking vibration car"
+          ]
+        },
+        {
+          "id": "hydraulic_brake_noise",
+          "title": "Hydraulic brake system noise",
+          "component": "Hydraulic_Fault",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "hydraulic brake noise",
+            "brake system noise"
+          ]
+        },
+        {
+          "id": "brake_booster_noise",
+          "title": "Brake booster noise",
+          "component": "Hydraulic_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "brake_booster_noise",
+          "queries": [
+            "brake booster noise",
+            "brake booster hiss"
+          ]
+        },
+        {
+          "id": "abs_activation",
+          "title": "ABS activation",
+          "component": "ABS",
+          "condition": "Braking",
+          "kind": "normal",
+          "queries": [
+            "ABS activation",
+            "ABS braking sound"
+          ]
+        },
+        {
+          "id": "parking_brake",
+          "title": "Parking brake sounds",
+          "component": "Parking_Brake",
+          "condition": "Condition_Unspecified",
+          "kind": "normal",
+          "queries": [
+            "parking brake sound",
+            "handbrake sound"
+          ]
+        }
       ]
     },
     {
-      "id": "07", "folder": "07_SUSPENSION_STEERING", "title": "Suspension and steering",
+      "id": "07",
+      "folder": "07_SUSPENSION_STEERING",
+      "title": "Suspension and steering",
       "description": "Shock absorbers, struts, bushings, joints, steering rack, power steering and suspension creaks.",
       "sounds": [
-        {"id": "shock_absorber_noise", "title": "Shock absorber noise", "component": "Shock_Absorber", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "shock_absorber_noise", "queries": ["shock absorber noise", "shock absorber sound"]},
-        {"id": "strut_noise", "title": "Strut noise", "component": "Struts", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "strut_noise", "queries": ["strut noise", "car strut sound"]},
-        {"id": "suspension_knocking", "title": "Suspension knocking", "component": "Suspension_General", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "suspension_knocking", "queries": ["suspension knocking", "car suspension noise"]},
-        {"id": "ball_joint_noise", "title": "Ball joint noise", "component": "Ball_Joints", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "ball_joint_noise", "queries": ["ball joint noise", "ball joint clunk"]},
-        {"id": "control_arm_bushing_noise", "title": "Control arm bushing noise", "component": "Control_Arms", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "control_arm_bushing_noise", "queries": ["control arm bushing noise", "bushing creak car"]},
-        {"id": "stabilizer_link_noise", "title": "Stabilizer link noise", "component": "Stabilizer_Links", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "stabilizer_link_noise", "queries": ["stabilizer link noise", "sway bar link rattle"]},
-        {"id": "steering_rack_noise", "title": "Steering rack noise", "component": "Steering_Rack", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "steering_rack_noise", "queries": ["steering rack noise", "steering rack knock"]},
-        {"id": "power_steering_pump_whine", "title": "Power steering pump whining", "component": "Power_Steering", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "power_steering_pump_whine", "queries": ["power steering pump whine", "power steering whining"]},
-        {"id": "electric_power_steering_noise", "title": "Electric power steering noise", "component": "Power_Steering", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["electric power steering noise", "EPS steering sound"]},
-        {"id": "steering_column_vibration", "title": "Steering column vibration", "component": "Steering_Column", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "steering_column_vibration", "queries": ["steering column vibration", "steering column noise"]},
-        {"id": "suspension_creaking", "title": "Suspension creaking", "component": "Suspension_General", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "suspension_creaking", "queries": ["suspension creaking", "car creaking suspension"]},
-        {"id": "spring_noise", "title": "Spring noise", "component": "Springs", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "spring_noise", "queries": ["spring noise car", "coil spring creak"]}
+        {
+          "id": "shock_absorber_noise",
+          "title": "Shock absorber noise",
+          "component": "Shock_Absorber",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "shock_absorber_noise",
+          "queries": [
+            "shock absorber noise",
+            "shock absorber sound"
+          ]
+        },
+        {
+          "id": "strut_noise",
+          "title": "Strut noise",
+          "component": "Struts",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "strut_noise",
+          "queries": [
+            "strut noise",
+            "car strut sound"
+          ]
+        },
+        {
+          "id": "suspension_knocking",
+          "title": "Suspension knocking",
+          "component": "Suspension_General",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "suspension_knocking",
+          "queries": [
+            "suspension knocking",
+            "car suspension noise"
+          ]
+        },
+        {
+          "id": "ball_joint_noise",
+          "title": "Ball joint noise",
+          "component": "Ball_Joints",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "ball_joint_noise",
+          "queries": [
+            "ball joint noise",
+            "ball joint clunk"
+          ]
+        },
+        {
+          "id": "control_arm_bushing_noise",
+          "title": "Control arm bushing noise",
+          "component": "Control_Arms",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "control_arm_bushing_noise",
+          "queries": [
+            "control arm bushing noise",
+            "bushing creak car"
+          ]
+        },
+        {
+          "id": "stabilizer_link_noise",
+          "title": "Stabilizer link noise",
+          "component": "Stabilizer_Links",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "stabilizer_link_noise",
+          "queries": [
+            "stabilizer link noise",
+            "sway bar link rattle"
+          ]
+        },
+        {
+          "id": "steering_rack_noise",
+          "title": "Steering rack noise",
+          "component": "Steering_Rack",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "steering_rack_noise",
+          "queries": [
+            "steering rack noise",
+            "steering rack knock"
+          ]
+        },
+        {
+          "id": "power_steering_pump_whine",
+          "title": "Power steering pump whining",
+          "component": "Power_Steering",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "power_steering_pump_whine",
+          "queries": [
+            "power steering pump whine",
+            "power steering whining"
+          ]
+        },
+        {
+          "id": "electric_power_steering_noise",
+          "title": "Electric power steering noise",
+          "component": "Power_Steering",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "electric power steering noise",
+            "EPS steering sound"
+          ]
+        },
+        {
+          "id": "steering_column_vibration",
+          "title": "Steering column vibration",
+          "component": "Steering_Column",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "steering_column_vibration",
+          "queries": [
+            "steering column vibration",
+            "steering column noise"
+          ]
+        },
+        {
+          "id": "suspension_creaking",
+          "title": "Suspension creaking",
+          "component": "Suspension_General",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "suspension_creaking",
+          "queries": [
+            "suspension creaking",
+            "car creaking suspension"
+          ]
+        },
+        {
+          "id": "spring_noise",
+          "title": "Spring noise",
+          "component": "Springs",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "spring_noise",
+          "queries": [
+            "spring noise car",
+            "coil spring creak"
+          ]
+        },
+        {
+          "id": "suspension_height_adjustment",
+          "title": "Active suspension height adjustment",
+          "component": "Active_Suspension",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "fault_type": null,
+          "queries": [
+            "suspension height adjustment",
+            "hydropneumatic suspension sound"
+          ]
+        }
       ]
     },
     {
-      "id": "08", "folder": "08_ELECTRICAL", "title": "Electrical system",
+      "id": "08",
+      "folder": "08_ELECTRICAL",
+      "title": "Electrical system",
       "description": "Starter motors, batteries, alternators, window and wiper motors, relays and ECU alerts.",
       "sounds": [
-        {"id": "starter_motor_operation", "title": "Starter motor operation", "component": "Starting_System", "condition": "Engine_Start", "kind": "normal", "queries": ["starter motor sound", "starter cranking"]},
-        {"id": "starter_motor_failure", "title": "Starter motor failure", "component": "Starting_System", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "starter_failure", "queries": ["starter motor failure", "starter clicking"]},
-        {"id": "weak_battery_starting", "title": "Weak battery starting", "component": "Starting_System", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "weak_battery", "queries": ["weak battery starting", "battery slow crank"]},
-        {"id": "battery_relay_clicking", "title": "Battery relay clicking", "component": "Starting_System", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["battery relay clicking", "relay click car"]},
-        {"id": "alternator_bearing_noise", "title": "Alternator bearing noise", "component": "Alternator", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "alternator_bearing_noise", "queries": ["alternator bearing noise", "alternator whine"]},
-        {"id": "alternator_belt_noise", "title": "Alternator belt noise", "component": "Alternator", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "alternator_belt_noise", "queries": ["alternator belt noise", "alternator belt squeal"]},
-        {"id": "electric_window_motor", "title": "Electric window motor", "component": "Electric_Motors", "condition": "Normal_Operation", "kind": "normal", "queries": ["electric window motor", "power window motor sound"]},
-        {"id": "wiper_motor", "title": "Wiper motor", "component": "Electric_Motors", "condition": "Normal_Operation", "kind": "normal", "queries": ["wiper motor sound", "windshield wiper motor"]},
-        {"id": "fuel_pump_priming", "title": "Fuel pump priming", "component": "Relays_Electronics", "condition": "Normal_Operation", "kind": "normal", "queries": ["fuel pump priming", "fuel pump prime sound"]},
-        {"id": "relay_switching", "title": "Relay switching", "component": "Relays_Electronics", "condition": "Normal_Operation", "kind": "normal", "queries": ["relay switching", "relay click sound"]},
-        {"id": "electrical_buzzing", "title": "Electrical buzzing", "component": "Relays_Electronics", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "electrical_buzzing", "queries": ["electrical buzzing", "electrical buzz car"]},
-        {"id": "ecu_alerts", "title": "ECU-related audible alerts", "component": "Relays_Electronics", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["ECU audible alert", "ECU beep"]}
+        {
+          "id": "starter_motor_operation",
+          "title": "Starter motor operation",
+          "component": "Starting_System",
+          "condition": "Engine_Start",
+          "kind": "normal",
+          "queries": [
+            "starter motor sound",
+            "starter cranking"
+          ]
+        },
+        {
+          "id": "starter_motor_failure",
+          "title": "Starter motor failure",
+          "component": "Starting_System",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "starter_failure",
+          "queries": [
+            "starter motor failure",
+            "starter clicking"
+          ]
+        },
+        {
+          "id": "weak_battery_starting",
+          "title": "Weak battery starting",
+          "component": "Starting_System",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "weak_battery",
+          "queries": [
+            "weak battery starting",
+            "battery slow crank"
+          ]
+        },
+        {
+          "id": "battery_relay_clicking",
+          "title": "Battery relay clicking",
+          "component": "Starting_System",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "battery relay clicking",
+            "relay click car"
+          ]
+        },
+        {
+          "id": "alternator_bearing_noise",
+          "title": "Alternator bearing noise",
+          "component": "Alternator",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "alternator_bearing_noise",
+          "queries": [
+            "alternator bearing noise",
+            "alternator whine"
+          ]
+        },
+        {
+          "id": "alternator_belt_noise",
+          "title": "Alternator belt noise",
+          "component": "Alternator",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "alternator_belt_noise",
+          "queries": [
+            "alternator belt noise",
+            "alternator belt squeal"
+          ]
+        },
+        {
+          "id": "electric_window_motor",
+          "title": "Electric window motor",
+          "component": "Electric_Motors",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "electric window motor",
+            "power window motor sound"
+          ]
+        },
+        {
+          "id": "wiper_motor",
+          "title": "Wiper motor",
+          "component": "Electric_Motors",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "wiper motor sound",
+            "windshield wiper motor"
+          ]
+        },
+        {
+          "id": "fuel_pump_priming",
+          "title": "Fuel pump priming",
+          "component": "Relays_Electronics",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "fuel pump priming",
+            "fuel pump prime sound"
+          ]
+        },
+        {
+          "id": "relay_switching",
+          "title": "Relay switching",
+          "component": "Relays_Electronics",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "relay switching",
+            "relay click sound"
+          ]
+        },
+        {
+          "id": "electrical_buzzing",
+          "title": "Electrical buzzing",
+          "component": "Relays_Electronics",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "electrical_buzzing",
+          "queries": [
+            "electrical buzzing",
+            "electrical buzz car"
+          ]
+        },
+        {
+          "id": "ecu_alerts",
+          "title": "ECU-related audible alerts",
+          "component": "Relays_Electronics",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "ECU audible alert",
+            "ECU beep"
+          ]
+        }
       ]
     },
     {
-      "id": "09", "folder": "09_EXHAUST", "title": "Exhaust and emission system",
+      "id": "09",
+      "folder": "09_EXHAUST",
+      "title": "Exhaust and emission system",
       "description": "Normal exhaust, leaks, manifold, catalytic converter, muffler, resonator and DPF regeneration.",
       "sounds": [
-        {"id": "exhaust_start", "title": "Exhaust at engine start", "component": "Exhaust_Operation", "condition": "Engine_Start", "kind": "normal", "queries": ["exhaust start", "car exhaust startup"]},
-        {"id": "exhaust_revving", "title": "Exhaust revving", "component": "Exhaust_Operation", "condition": "Revving", "kind": "normal", "queries": ["exhaust revving", "exhaust rev sound"]},
-        {"id": "normal_exhaust_idle", "title": "Normal exhaust idle", "component": "Exhaust_Operation", "condition": "Stationary_Idle", "kind": "normal", "queries": ["exhaust idle", "car exhaust idle"]},
-        {"id": "exhaust_acceleration", "title": "Exhaust acceleration", "component": "Exhaust_Operation", "condition": "Acceleration", "kind": "normal", "queries": ["exhaust acceleration", "car exhaust rev"]},
-        {"id": "exhaust_deceleration", "title": "Exhaust deceleration", "component": "Exhaust_Operation", "condition": "Deceleration", "kind": "normal", "queries": ["exhaust deceleration", "engine braking exhaust"]},
-        {"id": "exhaust_vibration", "title": "Exhaust vibration", "component": "Exhaust_Operation", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "exhaust_vibration", "queries": ["exhaust vibration", "exhaust rattle"]},
-        {"id": "exhaust_leak", "title": "Exhaust leak", "component": "Exhaust_Leak", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "exhaust_leak", "queries": ["exhaust leak", "exhaust leak sound"]},
-        {"id": "exhaust_manifold_leak", "title": "Exhaust manifold leak", "component": "Exhaust_Leak", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "exhaust_manifold_leak", "queries": ["exhaust manifold leak", "manifold tick"]},
-        {"id": "catalytic_converter_rattle", "title": "Catalytic converter rattle", "component": "Exhaust_Components", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "catalytic_converter_rattle", "queries": ["catalytic converter rattle", "catalytic converter noise"]},
-        {"id": "damaged_muffler", "title": "Damaged muffler", "component": "Exhaust_Components", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "damaged_muffler", "queries": ["damaged muffler", "blown muffler sound"]},
-        {"id": "resonator_noise", "title": "Resonator noise", "component": "Exhaust_Components", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "resonator_noise", "queries": ["resonator noise", "exhaust resonator drone"]},
-        {"id": "dpf_regeneration", "title": "Diesel particulate filter regeneration", "component": "Emission_Control", "condition": "Normal_Operation", "kind": "normal", "queries": ["DPF regeneration", "diesel particulate filter regeneration"]}
+        {
+          "id": "exhaust_start",
+          "title": "Exhaust at engine start",
+          "component": "Exhaust_Operation",
+          "condition": "Engine_Start",
+          "kind": "normal",
+          "queries": [
+            "exhaust start",
+            "car exhaust startup"
+          ]
+        },
+        {
+          "id": "exhaust_revving",
+          "title": "Exhaust revving",
+          "component": "Exhaust_Operation",
+          "condition": "Revving",
+          "kind": "normal",
+          "queries": [
+            "exhaust revving",
+            "exhaust rev sound"
+          ]
+        },
+        {
+          "id": "normal_exhaust_idle",
+          "title": "Normal exhaust idle",
+          "component": "Exhaust_Operation",
+          "condition": "Stationary_Idle",
+          "kind": "normal",
+          "queries": [
+            "exhaust idle",
+            "car exhaust idle"
+          ]
+        },
+        {
+          "id": "exhaust_acceleration",
+          "title": "Exhaust acceleration",
+          "component": "Exhaust_Operation",
+          "condition": "Acceleration",
+          "kind": "normal",
+          "queries": [
+            "exhaust acceleration",
+            "car exhaust rev"
+          ]
+        },
+        {
+          "id": "exhaust_deceleration",
+          "title": "Exhaust deceleration",
+          "component": "Exhaust_Operation",
+          "condition": "Deceleration",
+          "kind": "normal",
+          "queries": [
+            "exhaust deceleration",
+            "engine braking exhaust"
+          ]
+        },
+        {
+          "id": "exhaust_vibration",
+          "title": "Exhaust vibration",
+          "component": "Exhaust_Operation",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "exhaust_vibration",
+          "queries": [
+            "exhaust vibration",
+            "exhaust rattle"
+          ]
+        },
+        {
+          "id": "exhaust_leak",
+          "title": "Exhaust leak",
+          "component": "Exhaust_Leak",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "exhaust_leak",
+          "queries": [
+            "exhaust leak",
+            "exhaust leak sound"
+          ]
+        },
+        {
+          "id": "exhaust_manifold_leak",
+          "title": "Exhaust manifold leak",
+          "component": "Exhaust_Leak",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "exhaust_manifold_leak",
+          "queries": [
+            "exhaust manifold leak",
+            "manifold tick"
+          ]
+        },
+        {
+          "id": "catalytic_converter_rattle",
+          "title": "Catalytic converter rattle",
+          "component": "Exhaust_Components",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "catalytic_converter_rattle",
+          "queries": [
+            "catalytic converter rattle",
+            "catalytic converter noise"
+          ]
+        },
+        {
+          "id": "damaged_muffler",
+          "title": "Damaged muffler",
+          "component": "Exhaust_Components",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "damaged_muffler",
+          "queries": [
+            "damaged muffler",
+            "blown muffler sound"
+          ]
+        },
+        {
+          "id": "resonator_noise",
+          "title": "Resonator noise",
+          "component": "Exhaust_Components",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "resonator_noise",
+          "queries": [
+            "resonator noise",
+            "exhaust resonator drone"
+          ]
+        },
+        {
+          "id": "dpf_regeneration",
+          "title": "Diesel particulate filter regeneration",
+          "component": "Emission_Control",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "DPF regeneration",
+            "diesel particulate filter regeneration"
+          ]
+        }
       ]
     },
     {
-      "id": "10", "folder": "10_TURBO_INTAKE", "title": "Turbocharger and intake",
+      "id": "10",
+      "folder": "10_TURBO_INTAKE",
+      "title": "Turbocharger and intake",
       "description": "Turbo spool, whistle, surge, compressor, boost leak, intake restriction, intercooler leak, wastegate and blow-off valve.",
       "sounds": [
-        {"id": "turbo_spool", "title": "Normal turbo spool", "component": "Turbo_Normal", "condition": "Acceleration", "kind": "normal", "queries": ["turbo spool", "turbo spooling sound"]},
-        {"id": "turbo_whistle", "title": "Turbo whistle", "component": "Turbo_Normal", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["turbo whistle", "turbo whistle sound"]},
-        {"id": "turbo_surge", "title": "Turbo surge", "component": "Turbo_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "turbo_surge", "queries": ["turbo surge", "compressor surge"]},
-        {"id": "compressor_noise", "title": "Turbo compressor noise", "component": "Turbo_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "compressor_noise", "queries": ["turbo compressor noise", "compressor noise turbo"]},
-        {"id": "boost_leak", "title": "Boost leak", "component": "Turbo_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "boost_leak", "queries": ["boost leak", "boost leak sound"]},
-        {"id": "wastegate_rattle", "title": "Wastegate rattle", "component": "Turbo_Fault", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "wastegate_rattle", "queries": ["wastegate rattle", "wastegate noise"]},
-        {"id": "blow_off_valve", "title": "Blow-off valve sounds", "component": "Turbo_Normal", "condition": "Normal_Operation", "kind": "normal", "queries": ["blow off valve sound", "BOV turbo sound"]},
-        {"id": "intake_restriction", "title": "Intake restriction", "component": "Intake", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["intake restriction", "intake noise restricted"]},
-        {"id": "air_filter_restriction", "title": "Air filter restriction", "component": "Intake", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["air filter restriction", "air filter noise"]},
-        {"id": "intercooler_leak", "title": "Intercooler leak", "component": "Intake", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "intercooler_leak", "queries": ["intercooler leak", "intercooler hiss"]}
+        {
+          "id": "turbo_spool",
+          "title": "Normal turbo spool",
+          "component": "Turbo_Normal",
+          "condition": "Acceleration",
+          "kind": "normal",
+          "queries": [
+            "turbo spool",
+            "turbo spooling sound"
+          ]
+        },
+        {
+          "id": "turbo_whistle",
+          "title": "Turbo whistle",
+          "component": "Turbo_Normal",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "turbo whistle",
+            "turbo whistle sound"
+          ]
+        },
+        {
+          "id": "turbo_surge",
+          "title": "Turbo surge",
+          "component": "Turbo_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "turbo_surge",
+          "queries": [
+            "turbo surge",
+            "compressor surge"
+          ]
+        },
+        {
+          "id": "compressor_noise",
+          "title": "Turbo compressor noise",
+          "component": "Turbo_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "compressor_noise",
+          "queries": [
+            "turbo compressor noise",
+            "compressor noise turbo"
+          ]
+        },
+        {
+          "id": "boost_leak",
+          "title": "Boost leak",
+          "component": "Turbo_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "boost_leak",
+          "queries": [
+            "boost leak",
+            "boost leak sound"
+          ]
+        },
+        {
+          "id": "wastegate_rattle",
+          "title": "Wastegate rattle",
+          "component": "Turbo_Fault",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "wastegate_rattle",
+          "queries": [
+            "wastegate rattle",
+            "wastegate noise"
+          ]
+        },
+        {
+          "id": "blow_off_valve",
+          "title": "Blow-off valve sounds",
+          "component": "Turbo_Normal",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "blow off valve sound",
+            "BOV turbo sound"
+          ]
+        },
+        {
+          "id": "intake_restriction",
+          "title": "Intake restriction",
+          "component": "Intake",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "intake restriction",
+            "intake noise restricted"
+          ]
+        },
+        {
+          "id": "air_filter_restriction",
+          "title": "Air filter restriction",
+          "component": "Intake",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "air filter restriction",
+            "air filter noise"
+          ]
+        },
+        {
+          "id": "intercooler_leak",
+          "title": "Intercooler leak",
+          "component": "Intake",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "intercooler_leak",
+          "queries": [
+            "intercooler leak",
+            "intercooler hiss"
+          ]
+        },
+        {
+          "id": "turbocharged_engine_operation",
+          "title": "Turbocharged engine operation",
+          "component": "Turbo_Normal",
+          "condition": "Acceleration",
+          "kind": "normal",
+          "fault_type": null,
+          "queries": [
+            "turbocharged engine sound",
+            "turbo car acceleration"
+          ]
+        }
       ]
     },
     {
-      "id": "11", "folder": "11_COOLING_HVAC", "title": "Cooling and HVAC",
+      "id": "11",
+      "folder": "11_COOLING_HVAC",
+      "title": "Cooling and HVAC",
       "description": "Radiator fan, water pump, coolant circulation, thermostat, AC compressor, clutch, blower and cabin ventilation.",
       "sounds": [
-        {"id": "radiator_fan", "title": "Radiator fan", "component": "Cooling_Fan", "condition": "Normal_Operation", "kind": "normal", "queries": ["radiator fan sound", "cooling fan car"]},
-        {"id": "radiator_fan_failure", "title": "Radiator fan failure", "component": "Cooling_Fan", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "radiator_fan_failure", "queries": ["radiator fan failure", "cooling fan noise"]},
-        {"id": "water_pump", "title": "Water pump", "component": "Coolant_System", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["water pump sound", "water pump noise car"]},
-        {"id": "coolant_circulation", "title": "Coolant circulation", "component": "Coolant_System", "condition": "Normal_Operation", "kind": "normal", "queries": ["coolant circulation", "coolant flowing sound"]},
-        {"id": "thermostat_abnormal", "title": "Thermostat-related abnormal sound", "component": "Coolant_System", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "thermostat_abnormal", "queries": ["thermostat noise", "thermostat abnormal sound"]},
-        {"id": "hvac_compressor", "title": "HVAC compressor", "component": "HVAC", "condition": "Normal_Operation", "kind": "normal", "queries": ["AC compressor sound", "HVAC compressor"]},
-        {"id": "ac_clutch_engagement", "title": "AC clutch engagement", "component": "HVAC", "condition": "Normal_Operation", "kind": "normal", "queries": ["AC clutch engagement", "AC clutch click"]},
-        {"id": "ac_blower", "title": "AC blower", "component": "HVAC", "condition": "Normal_Operation", "kind": "normal", "queries": ["AC blower sound", "HVAC blower noise"]},
-        {"id": "cabin_ventilation", "title": "Cabin ventilation", "component": "HVAC", "condition": "Normal_Operation", "kind": "normal", "queries": ["cabin ventilation", "car vent airflow"]},
-        {"id": "heater_fan_bearing_noise", "title": "Heater fan bearing noise", "component": "HVAC", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "heater_fan_bearing_noise", "queries": ["heater fan bearing noise", "heater blower whine"]}
+        {
+          "id": "radiator_fan",
+          "title": "Radiator fan",
+          "component": "Cooling_Fan",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "radiator fan sound",
+            "cooling fan car"
+          ]
+        },
+        {
+          "id": "radiator_fan_failure",
+          "title": "Radiator fan failure",
+          "component": "Cooling_Fan",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "radiator_fan_failure",
+          "queries": [
+            "radiator fan failure",
+            "cooling fan noise"
+          ]
+        },
+        {
+          "id": "water_pump",
+          "title": "Water pump",
+          "component": "Coolant_System",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "water pump sound",
+            "water pump noise car"
+          ]
+        },
+        {
+          "id": "coolant_circulation",
+          "title": "Coolant circulation",
+          "component": "Coolant_System",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "coolant circulation",
+            "coolant flowing sound"
+          ]
+        },
+        {
+          "id": "thermostat_abnormal",
+          "title": "Thermostat-related abnormal sound",
+          "component": "Coolant_System",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "thermostat_abnormal",
+          "queries": [
+            "thermostat noise",
+            "thermostat abnormal sound"
+          ]
+        },
+        {
+          "id": "hvac_compressor",
+          "title": "HVAC compressor",
+          "component": "HVAC",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "AC compressor sound",
+            "HVAC compressor"
+          ]
+        },
+        {
+          "id": "ac_clutch_engagement",
+          "title": "AC clutch engagement",
+          "component": "HVAC",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "AC clutch engagement",
+            "AC clutch click"
+          ]
+        },
+        {
+          "id": "ac_blower",
+          "title": "AC blower",
+          "component": "HVAC",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "AC blower sound",
+            "HVAC blower noise"
+          ]
+        },
+        {
+          "id": "cabin_ventilation",
+          "title": "Cabin ventilation",
+          "component": "HVAC",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "cabin ventilation",
+            "car vent airflow"
+          ]
+        },
+        {
+          "id": "heater_fan_bearing_noise",
+          "title": "Heater fan bearing noise",
+          "component": "HVAC",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "heater_fan_bearing_noise",
+          "queries": [
+            "heater fan bearing noise",
+            "heater blower whine"
+          ]
+        }
       ]
     },
     {
-      "id": "12", "folder": "12_TIRES_WHEELS", "title": "Tires and wheels",
+      "id": "12",
+      "folder": "12_TIRES_WHEELS",
+      "title": "Tires and wheels",
       "description": "Tire road noise, uneven wear, imbalance, wheel bearing, tire squeal and wheel spin.",
       "sounds": [
-        {"id": "tire_road_noise", "title": "Tire road noise", "component": "Tire_Road_Noise", "condition": "Condition_Unspecified", "kind": "normal", "queries": ["tire road noise", "car tire noise"]},
-        {"id": "uneven_tire_wear_noise", "title": "Uneven tire wear noise", "component": "Tire_Road_Noise", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "uneven_tire_wear_noise", "queries": ["uneven tire wear noise", "tire wear noise"]},
-        {"id": "wheel_imbalance_vibration", "title": "Wheel imbalance vibration", "component": "Wheel_Balance", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "wheel_imbalance_vibration", "queries": ["wheel imbalance vibration", "wheel vibration car"]},
-        {"id": "wheel_bearing_noise", "title": "Wheel bearing noise / failure", "component": "Wheel_Bearing", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "wheel_bearing_failure", "queries": ["wheel bearing noise", "wheel bearing failure"]},
-        {"id": "tire_squeal", "title": "Tire squeal / skid", "component": "Tire_Squeal", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["tire squeal", "screeching tires"]},
-        {"id": "wheel_spin", "title": "Wheel spin", "component": "Tire_Squeal", "condition": "Acceleration", "kind": "normal", "queries": ["wheel spin", "tire spin gravel"]}
+        {
+          "id": "tire_road_noise",
+          "title": "Tire road noise",
+          "component": "Tire_Road_Noise",
+          "condition": "Condition_Unspecified",
+          "kind": "normal",
+          "queries": [
+            "tire road noise",
+            "car tire noise"
+          ]
+        },
+        {
+          "id": "uneven_tire_wear_noise",
+          "title": "Uneven tire wear noise",
+          "component": "Tire_Road_Noise",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "uneven_tire_wear_noise",
+          "queries": [
+            "uneven tire wear noise",
+            "tire wear noise"
+          ]
+        },
+        {
+          "id": "wheel_imbalance_vibration",
+          "title": "Wheel imbalance vibration",
+          "component": "Wheel_Balance",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "wheel_imbalance_vibration",
+          "queries": [
+            "wheel imbalance vibration",
+            "wheel vibration car"
+          ]
+        },
+        {
+          "id": "wheel_bearing_noise",
+          "title": "Wheel bearing noise / failure",
+          "component": "Wheel_Bearing",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "wheel_bearing_failure",
+          "queries": [
+            "wheel bearing noise",
+            "wheel bearing failure"
+          ]
+        },
+        {
+          "id": "tire_squeal",
+          "title": "Tire squeal / skid",
+          "component": "Tire_Squeal",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "tire squeal",
+            "screeching tires"
+          ]
+        },
+        {
+          "id": "wheel_spin",
+          "title": "Wheel spin",
+          "component": "Tire_Squeal",
+          "condition": "Acceleration",
+          "kind": "normal",
+          "queries": [
+            "wheel spin",
+            "tire spin gravel"
+          ]
+        }
       ]
     },
     {
-      "id": "13", "folder": "13_BODY_INTERIOR", "title": "Body and interior",
+      "id": "13",
+      "folder": "13_BODY_INTERIOR",
+      "title": "Body and interior",
       "description": "Wind noise, door seal leaks, panel and dashboard rattles, trim vibration, sunroof, window regulator, door close, cabin squeaks.",
       "sounds": [
-        {"id": "wind_noise", "title": "Wind noise", "component": "Wind_Noise", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["car wind noise", "wind noise car window"]},
-        {"id": "door_seal_leak", "title": "Door seal leaks", "component": "Wind_Noise", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "door_seal_leak", "queries": ["door seal leak", "door seal wind noise"]},
-        {"id": "body_panel_rattling", "title": "Body panel rattling", "component": "Body_Rattle", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "body_panel_rattling", "queries": ["body panel rattle", "panel rattling car"]},
-        {"id": "dashboard_rattling", "title": "Dashboard rattling", "component": "Body_Rattle", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "dashboard_rattling", "queries": ["dashboard rattle", "dash rattle car"]},
-        {"id": "interior_trim_vibration", "title": "Interior trim vibration", "component": "Body_Rattle", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "interior_trim_vibration", "queries": ["interior trim vibration", "trim rattle car"]},
-        {"id": "cabin_squeaks_rattles", "title": "Cabin squeaks and rattles", "component": "Body_Rattle", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "cabin_squeaks_rattles", "queries": ["cabin squeak", "car interior rattle"]},
-        {"id": "sunroof_noise", "title": "Sunroof noise", "component": "Sunroof", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "sunroof_noise", "queries": ["sunroof noise", "sunroof rattle"]},
-        {"id": "window_regulator_noise", "title": "Window regulator noise", "component": "Window_Regulator", "condition": "Suspected_Fault", "kind": "fault", "fault_type": "window_regulator_noise", "queries": ["window regulator noise", "power window noise"]},
-        {"id": "door_close", "title": "Door close / slam", "component": "Doors", "condition": "Condition_Unspecified", "kind": "normal", "queries": ["car door close", "car door slam"]}
+        {
+          "id": "wind_noise",
+          "title": "Wind noise",
+          "component": "Wind_Noise",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "car wind noise",
+            "wind noise car window"
+          ]
+        },
+        {
+          "id": "door_seal_leak",
+          "title": "Door seal leaks",
+          "component": "Wind_Noise",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "door_seal_leak",
+          "queries": [
+            "door seal leak",
+            "door seal wind noise"
+          ]
+        },
+        {
+          "id": "body_panel_rattling",
+          "title": "Body panel rattling",
+          "component": "Body_Rattle",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "body_panel_rattling",
+          "queries": [
+            "body panel rattle",
+            "panel rattling car"
+          ]
+        },
+        {
+          "id": "dashboard_rattling",
+          "title": "Dashboard rattling",
+          "component": "Body_Rattle",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "dashboard_rattling",
+          "queries": [
+            "dashboard rattle",
+            "dash rattle car"
+          ]
+        },
+        {
+          "id": "interior_trim_vibration",
+          "title": "Interior trim vibration",
+          "component": "Body_Rattle",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "interior_trim_vibration",
+          "queries": [
+            "interior trim vibration",
+            "trim rattle car"
+          ]
+        },
+        {
+          "id": "cabin_squeaks_rattles",
+          "title": "Cabin squeaks and rattles",
+          "component": "Body_Rattle",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "cabin_squeaks_rattles",
+          "queries": [
+            "cabin squeak",
+            "car interior rattle"
+          ]
+        },
+        {
+          "id": "sunroof_noise",
+          "title": "Sunroof noise",
+          "component": "Sunroof",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "sunroof_noise",
+          "queries": [
+            "sunroof noise",
+            "sunroof rattle"
+          ]
+        },
+        {
+          "id": "window_regulator_noise",
+          "title": "Window regulator noise",
+          "component": "Window_Regulator",
+          "condition": "Suspected_Fault",
+          "kind": "fault",
+          "fault_type": "window_regulator_noise",
+          "queries": [
+            "window regulator noise",
+            "power window noise"
+          ]
+        },
+        {
+          "id": "door_close",
+          "title": "Door close / slam",
+          "component": "Doors",
+          "condition": "Condition_Unspecified",
+          "kind": "normal",
+          "queries": [
+            "car door close",
+            "car door slam"
+          ]
+        }
       ]
     },
     {
-      "id": "14", "folder": "14_WARNING_ALERTS", "title": "Warning and interface sounds",
+      "id": "14",
+      "folder": "14_WARNING_ALERTS",
+      "title": "Warning and interface sounds",
       "description": "Manufacturer warning chimes, driver alerts and interface sounds. Original manufacturer attribution and licensing are preserved.",
       "sounds": [
-        {"id": "check_engine_alert", "title": "Check engine alert", "component": "Chimes", "condition": "Normal_Operation", "kind": "normal", "queries": ["check engine alert", "check engine chime"]},
-        {"id": "seat_belt_warning", "title": "Seat belt warning", "component": "Seat_Belt_Warning", "condition": "Normal_Operation", "kind": "normal", "queries": ["seat belt warning", "seatbelt chime"]},
-        {"id": "parking_sensors", "title": "Parking sensors", "component": "Parking_Sensors", "condition": "Normal_Operation", "kind": "normal", "queries": ["parking sensor beep", "parking sensor sound"]},
-        {"id": "reverse_warning", "title": "Reverse warning", "component": "Reverse_Warning", "condition": "Normal_Operation", "kind": "normal", "queries": ["reverse warning beep", "reverse sensor sound"]},
-        {"id": "collision_warning", "title": "Collision warnings", "component": "Driver_Assist_Alerts", "condition": "Normal_Operation", "kind": "normal", "queries": ["collision warning sound", "forward collision alert"]},
-        {"id": "lane_departure", "title": "Lane departure alerts", "component": "Driver_Assist_Alerts", "condition": "Normal_Operation", "kind": "normal", "queries": ["lane departure warning", "lane assist beep"]},
-        {"id": "abs_warning_alert", "title": "ABS warning", "component": "Chimes", "condition": "Normal_Operation", "kind": "normal", "queries": ["ABS warning sound", "ABS alert beep"]},
-        {"id": "low_fuel_alert", "title": "Low fuel alerts", "component": "Chimes", "condition": "Normal_Operation", "kind": "normal", "queries": ["low fuel alert", "low fuel chime"]},
-        {"id": "door_open_warning", "title": "Door open warnings", "component": "Chimes", "condition": "Normal_Operation", "kind": "normal", "queries": ["door open warning", "door ajar chime"]},
-        {"id": "key_detection_alert", "title": "Key detection alerts", "component": "Chimes", "condition": "Normal_Operation", "kind": "normal", "queries": ["key detection alert", "key in ignition chime"]},
-        {"id": "hybrid_ev_warning", "title": "Hybrid and EV warning sounds", "component": "Hybrid_EV_Warning", "condition": "Normal_Operation", "kind": "normal", "queries": ["hybrid warning sound", "EV warning chime"]},
-        {"id": "instrument_cluster_startup", "title": "Instrument cluster startup sounds", "component": "Chimes", "condition": "Normal_Operation", "kind": "normal", "queries": ["instrument cluster startup", "car startup chime"]},
-        {"id": "turn_signal_indicator", "title": "Turn signal indicator", "component": "Turn_Signal", "condition": "Normal_Operation", "kind": "normal", "queries": ["car turn signal", "turn signal blinker"]},
-        {"id": "horn", "title": "Horn", "component": "Horn", "condition": "Normal_Operation", "kind": "normal", "queries": ["car horn", "truck horn"]}
+        {
+          "id": "check_engine_alert",
+          "title": "Check engine alert",
+          "component": "Chimes",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "check engine alert",
+            "check engine chime"
+          ]
+        },
+        {
+          "id": "seat_belt_warning",
+          "title": "Seat belt warning",
+          "component": "Seat_Belt_Warning",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "seat belt warning",
+            "seatbelt chime"
+          ]
+        },
+        {
+          "id": "parking_sensors",
+          "title": "Parking sensors",
+          "component": "Parking_Sensors",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "parking sensor beep",
+            "parking sensor sound"
+          ]
+        },
+        {
+          "id": "reverse_warning",
+          "title": "Reverse warning",
+          "component": "Reverse_Warning",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "reverse warning beep",
+            "reverse sensor sound"
+          ]
+        },
+        {
+          "id": "collision_warning",
+          "title": "Collision warnings",
+          "component": "Driver_Assist_Alerts",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "collision warning sound",
+            "forward collision alert"
+          ]
+        },
+        {
+          "id": "lane_departure",
+          "title": "Lane departure alerts",
+          "component": "Driver_Assist_Alerts",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "lane departure warning",
+            "lane assist beep"
+          ]
+        },
+        {
+          "id": "abs_warning_alert",
+          "title": "ABS warning",
+          "component": "Chimes",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "ABS warning sound",
+            "ABS alert beep"
+          ]
+        },
+        {
+          "id": "low_fuel_alert",
+          "title": "Low fuel alerts",
+          "component": "Chimes",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "low fuel alert",
+            "low fuel chime"
+          ]
+        },
+        {
+          "id": "door_open_warning",
+          "title": "Door open warnings",
+          "component": "Chimes",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "door open warning",
+            "door ajar chime"
+          ]
+        },
+        {
+          "id": "key_detection_alert",
+          "title": "Key detection alerts",
+          "component": "Chimes",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "key detection alert",
+            "key in ignition chime"
+          ]
+        },
+        {
+          "id": "hybrid_ev_warning",
+          "title": "Hybrid and EV warning sounds",
+          "component": "Hybrid_EV_Warning",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "hybrid warning sound",
+            "EV warning chime"
+          ]
+        },
+        {
+          "id": "instrument_cluster_startup",
+          "title": "Instrument cluster startup sounds",
+          "component": "Chimes",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "instrument cluster startup",
+            "car startup chime"
+          ]
+        },
+        {
+          "id": "turn_signal_indicator",
+          "title": "Turn signal indicator",
+          "component": "Turn_Signal",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "car turn signal",
+            "turn signal blinker"
+          ]
+        },
+        {
+          "id": "horn",
+          "title": "Horn",
+          "component": "Horn",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "car horn",
+            "truck horn"
+          ]
+        }
       ]
     },
     {
-      "id": "15", "folder": "15_HYBRID_EV", "title": "Hybrid and electric vehicles",
+      "id": "15",
+      "folder": "15_HYBRID_EV",
+      "title": "Hybrid and electric vehicles",
       "description": "Electric motor, inverter, regenerative braking, high-voltage cooling, pedestrian warning and charging sounds.",
       "sounds": [
-        {"id": "electric_motor_startup", "title": "Electric motor startup", "component": "Electric_Motor", "condition": "Engine_Start", "kind": "normal", "queries": ["electric car startup", "EV startup sound"]},
-        {"id": "electric_motor_acceleration", "title": "Electric motor acceleration", "component": "Electric_Motor", "condition": "Acceleration", "kind": "normal", "queries": ["electric car acceleration", "EV motor whine"]},
-        {"id": "regenerative_braking_sound", "title": "Regenerative braking", "component": "Electric_Motor", "condition": "Deceleration", "kind": "normal", "queries": ["regenerative braking sound", "EV regen braking"]},
-        {"id": "inverter_whine", "title": "Inverter whine", "component": "Inverter", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["inverter whine", "EV inverter noise"]},
-        {"id": "high_voltage_cooling_pump", "title": "High-voltage cooling pump", "component": "EV_Cooling", "condition": "Normal_Operation", "kind": "normal", "queries": ["high voltage cooling pump", "EV coolant pump"]},
-        {"id": "battery_cooling_fan", "title": "Battery cooling fan", "component": "EV_Cooling", "condition": "Normal_Operation", "kind": "normal", "queries": ["battery cooling fan", "EV battery fan"]},
-        {"id": "ev_drivetrain_vibration", "title": "Electric drivetrain vibration", "component": "EV_Drivetrain", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["EV drivetrain vibration", "electric drivetrain noise"]},
-        {"id": "ev_pedestrian_warning", "title": "EV pedestrian warning sounds", "component": "Pedestrian_Warning", "condition": "Normal_Operation", "kind": "normal", "queries": ["EV pedestrian warning", "electric car pedestrian alert"]},
-        {"id": "charging_system_sound", "title": "Charging system sounds", "component": "Charging", "condition": "Normal_Operation", "kind": "normal", "queries": ["EV charging sound", "electric car charging"]},
-        {"id": "charging_connector_alert", "title": "Charging connector alerts", "component": "Charging", "condition": "Normal_Operation", "kind": "normal", "queries": ["charging connector alert", "EV plug alert"]}
+        {
+          "id": "electric_motor_startup",
+          "title": "Electric motor startup",
+          "component": "Electric_Motor",
+          "condition": "Engine_Start",
+          "kind": "normal",
+          "queries": [
+            "electric car startup",
+            "EV startup sound"
+          ]
+        },
+        {
+          "id": "electric_motor_acceleration",
+          "title": "Electric motor acceleration",
+          "component": "Electric_Motor",
+          "condition": "Acceleration",
+          "kind": "normal",
+          "queries": [
+            "electric car acceleration",
+            "EV motor whine"
+          ]
+        },
+        {
+          "id": "regenerative_braking_sound",
+          "title": "Regenerative braking",
+          "component": "Electric_Motor",
+          "condition": "Deceleration",
+          "kind": "normal",
+          "queries": [
+            "regenerative braking sound",
+            "EV regen braking"
+          ]
+        },
+        {
+          "id": "inverter_whine",
+          "title": "Inverter whine",
+          "component": "Inverter",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "inverter whine",
+            "EV inverter noise"
+          ]
+        },
+        {
+          "id": "high_voltage_cooling_pump",
+          "title": "High-voltage cooling pump",
+          "component": "EV_Cooling",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "high voltage cooling pump",
+            "EV coolant pump"
+          ]
+        },
+        {
+          "id": "battery_cooling_fan",
+          "title": "Battery cooling fan",
+          "component": "EV_Cooling",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "battery cooling fan",
+            "EV battery fan"
+          ]
+        },
+        {
+          "id": "ev_drivetrain_vibration",
+          "title": "Electric drivetrain vibration",
+          "component": "EV_Drivetrain",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "EV drivetrain vibration",
+            "electric drivetrain noise"
+          ]
+        },
+        {
+          "id": "ev_pedestrian_warning",
+          "title": "EV pedestrian warning sounds",
+          "component": "Pedestrian_Warning",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "EV pedestrian warning",
+            "electric car pedestrian alert"
+          ]
+        },
+        {
+          "id": "charging_system_sound",
+          "title": "Charging system sounds",
+          "component": "Charging",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "EV charging sound",
+            "electric car charging"
+          ]
+        },
+        {
+          "id": "charging_connector_alert",
+          "title": "Charging connector alerts",
+          "component": "Charging",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "queries": [
+            "charging connector alert",
+            "EV plug alert"
+          ]
+        },
+        {
+          "id": "hybrid_engine_exhaust",
+          "title": "Hybrid vehicle engine and exhaust",
+          "component": "Hybrid_Powertrain",
+          "condition": "Normal_Operation",
+          "kind": "normal",
+          "fault_type": null,
+          "queries": [
+            "hybrid car engine sound",
+            "hybrid exhaust sound"
+          ]
+        }
       ]
     },
     {
-      "id": "16", "folder": "16_ENVIRONMENTAL", "title": "Environmental and context recordings",
+      "id": "16",
+      "folder": "16_ENVIRONMENTAL",
+      "title": "Environmental and context recordings",
       "description": "Traffic ambience, vehicle pass-by, highway, parking lot, idling traffic, street horn and wet-road context. Real recorded context only.",
       "sounds": [
-        {"id": "traffic_ambience", "title": "Road and urban traffic ambience", "component": "Traffic_Ambience", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["road traffic ambience", "urban traffic sound"]},
-        {"id": "vehicle_pass_by", "title": "Vehicle pass-by", "component": "Traffic_Ambience", "condition": "Condition_Unspecified", "kind": "normal", "queries": ["car pass by", "car drive by sound"]},
-        {"id": "highway_traffic", "title": "Highway traffic", "component": "Traffic_Ambience", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["highway traffic sound", "freeway traffic"]},
-        {"id": "parking_lot_ambience", "title": "Parking lot ambience", "component": "Parking_Lot", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["parking lot ambience", "parking garage ambience"]},
-        {"id": "idling_traffic", "title": "Idling in traffic", "component": "Traffic_Ambience", "condition": "Stationary_Idle", "kind": "unknown", "queries": ["idling in traffic", "traffic jam idling"]},
-        {"id": "car_horn_traffic", "title": "Horn in traffic", "component": "Traffic_Ambience", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["traffic horn", "street car horn"]},
-        {"id": "wet_road_tire_noise", "title": "Wet road tire noise", "component": "Wet_Road", "condition": "Condition_Unspecified", "kind": "unknown", "queries": ["wet road tires", "rain road vehicle"]}
+        {
+          "id": "traffic_ambience",
+          "title": "Road and urban traffic ambience",
+          "component": "Traffic_Ambience",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "road traffic ambience",
+            "urban traffic sound"
+          ]
+        },
+        {
+          "id": "vehicle_pass_by",
+          "title": "Vehicle pass-by",
+          "component": "Traffic_Ambience",
+          "condition": "Condition_Unspecified",
+          "kind": "normal",
+          "queries": [
+            "car pass by",
+            "car drive by sound"
+          ]
+        },
+        {
+          "id": "highway_traffic",
+          "title": "Highway traffic",
+          "component": "Traffic_Ambience",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "highway traffic sound",
+            "freeway traffic"
+          ]
+        },
+        {
+          "id": "parking_lot_ambience",
+          "title": "Parking lot ambience",
+          "component": "Parking_Lot",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "parking lot ambience",
+            "parking garage ambience"
+          ]
+        },
+        {
+          "id": "idling_traffic",
+          "title": "Idling in traffic",
+          "component": "Traffic_Ambience",
+          "condition": "Stationary_Idle",
+          "kind": "unknown",
+          "queries": [
+            "idling in traffic",
+            "traffic jam idling"
+          ]
+        },
+        {
+          "id": "car_horn_traffic",
+          "title": "Horn in traffic",
+          "component": "Traffic_Ambience",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "traffic horn",
+            "street car horn"
+          ]
+        },
+        {
+          "id": "wet_road_tire_noise",
+          "title": "Wet road tire noise",
+          "component": "Wet_Road",
+          "condition": "Condition_Unspecified",
+          "kind": "unknown",
+          "queries": [
+            "wet road tires",
+            "rain road vehicle"
+          ]
+        }
       ]
     }
   ]

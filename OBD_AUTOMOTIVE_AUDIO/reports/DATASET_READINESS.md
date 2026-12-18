@@ -1,6 +1,6 @@
 # Dataset Readiness Report
 
-Generated: 2026-12-18T14:30:06Z
+Generated: 2026-12-18T15:07:14Z
 
 No model has been trained; this report only measures whether the collected audio is suitable for future sound classification, anomaly detection, engine/component fault recognition and audio similarity search.
 
@@ -8,18 +8,18 @@ No model has been trained; this report only measures whether the collected audio
 
 | Class | Recordings | Share |
 | --- | --- | --- |
-| normal_operation | 41 | 77.4% |
-| suspected_fault | 2 | 3.8% |
+| normal_operation | 50 | 78.1% |
+| suspected_fault | 4 | 6.2% |
 | confirmed_fault | 0 | 0.0% |
-| unknown | 10 | 18.9% |
+| unknown | 10 | 15.6% |
 | synthetic | 0 | 0.0% |
 
 ## Normal vs abnormal
 
 | Group | Recordings |
 | --- | --- |
-| Normal operating recordings | 41 |
-| Suspected / confirmed abnormal recordings | 2 |
+| Normal operating recordings | 50 |
+| Suspected / confirmed abnormal recordings | 4 |
 | Unknown / unlabelled | 10 |
 | Synthetic / recreated | 0 |
 
@@ -55,7 +55,7 @@ No model has been trained; this report only measures whether the collected audio
 | Turbocharger whining | turbocharger_whine | 0 | missing |
 | Turbocharger bearing failure | turbo_bearing_failure | 0 | missing |
 | Supercharger noise | supercharger_noise | 0 | missing |
-| Gear grinding | gear_grinding | 0 | missing |
+| Gear grinding | gear_grinding | 1 | suspected_fault |
 | Gearbox whining | gearbox_whine | 0 | missing |
 | Transmission bearing noise | transmission_bearing_noise | 0 | missing |
 | Clutch slipping | clutch_slipping | 0 | missing |
@@ -80,7 +80,7 @@ No model has been trained; this report only measures whether the collected audio
 | Steering rack noise | steering_rack_noise | 0 | missing |
 | Power steering pump whining | power_steering_pump_whine | 0 | missing |
 | Steering column vibration | steering_column_vibration | 0 | missing |
-| Suspension creaking | suspension_creaking | 0 | missing |
+| Suspension creaking | suspension_creaking | 1 | suspected_fault |
 | Spring noise | spring_noise | 0 | missing |
 | Starter motor failure | starter_failure | 0 | missing |
 | Weak battery starting | weak_battery | 0 | missing |
@@ -116,7 +116,7 @@ No model has been trained; this report only measures whether the collected audio
 
 | Engine type | Recordings |
 | --- | --- |
-| not stated | 44 |
+| not stated | 55 |
 | diesel (tag) | 3 |
 | diesel (title and tag) | 2 |
 | electric (title and tag) | 1 |
@@ -132,10 +132,10 @@ No model has been trained; this report only measures whether the collected audio
 | Metric | Value |
 | --- | --- |
 | Lossless originals | 2 |
-| Lossy originals | 51 |
-| Recordings with waveform preview | 53 |
-| Recordings with spectrogram preview | 53 |
-| Recordings with SHA-256 verified | 53 |
+| Lossy originals | 62 |
+| Recordings with waveform preview | 64 |
+| Recordings with spectrogram preview | 64 |
+| Recordings with SHA-256 verified | 64 |
 
 ## Metadata completeness
 
@@ -146,7 +146,7 @@ No model has been trained; this report only measures whether the collected audio
 ## Duplicate and licence reports
 
 - Duplicate records: 0 (see `DUPLICATES_REPORT.md`).
-- Licences present: CC0-1.0 (29), CC-BY-4.0 (11), CC-BY-3.0 (9), Public-Domain (2), CC-BY-SA-4.0 (2).
+- Licences present: CC0-1.0 (34), CC-BY-3.0 (15), CC-BY-4.0 (11), Public-Domain (2), CC-BY-SA-4.0 (2).
 - Stored recordings on non-commercial licences: 0.
 
 ## Missing categories
@@ -159,13 +159,13 @@ No model has been trained; this report only measures whether the collected audio
 | 04_TRANSMISSION | populated |
 | 05_DRIVETRAIN | missing |
 | 06_BRAKES | populated |
-| 07_SUSPENSION_STEERING | missing |
+| 07_SUSPENSION_STEERING | populated |
 | 08_ELECTRICAL | populated |
 | 09_EXHAUST | populated |
-| 10_TURBO_INTAKE | missing |
-| 11_COOLING_HVAC | missing |
+| 10_TURBO_INTAKE | populated |
+| 11_COOLING_HVAC | populated |
 | 12_TIRES_WHEELS | populated |
 | 13_BODY_INTERIOR | populated |
 | 14_WARNING_ALERTS | populated |
-| 15_HYBRID_EV | missing |
+| 15_HYBRID_EV | populated |
 | 16_ENVIRONMENTAL | populated |
