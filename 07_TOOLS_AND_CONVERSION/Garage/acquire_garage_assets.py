@@ -183,33 +183,48 @@ def stored_hashes() -> set[str]:
 # --------------------------------------------------------------------- models
 def select_models(catalogue: dict[str, Any], rules: dict[str, Any],
                   taken: set[str]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Pick at most `per_slot` models for every slot and record the decisions."""
+    """Pick at most one model per professional category and record the decisions.
+
+    Phase 6.2 selects against ``professional_categories`` (the 16 professional
+    workshop equipment categories); the older ``model_slots`` are used when that
+    list is absent, so a Phase 6.1 rule file still works.
+    """
     decisions: list[dict[str, Any]] = []
     chosen: list[dict[str, Any]] = []
-    per_slot = 2
-    for rule in rules.get("model_slots") or []:
-        slot = str(rule["slot"])
+    per_category = 1
+    categories = rules.get("professional_categories") or rules.get("model_slots") or []
+    for rule in categories:
+        slot = str(rule.get("slot") or rule["slot"])
+        category_id = str(rule.get("category_id") or slot)
         ranked: list[tuple[int, str, str]] = []
         for ident, entry in catalogue.items():
             if not isinstance(entry, dict):
                 continue
             if ident in taken:
-                decisions.append({"candidate_id": ident, "slot": slot, "decision": "skipped",
-                                  "reason": "already stored"})
+                decisions.append({"candidate_id": ident, "slot": slot,
+                                  "professional_category": category_id,
+                                  "decision": "skipped", "reason": "already stored"})
                 continue
             keyword = slot_match(entry, rule)
             if keyword is None:
                 continue
             ranked.append((-int(entry.get("download_count") or 0), str(ident), keyword))
         ranked.sort()
+        if not ranked:
+            decisions.append({"candidate_id": f"*none-for-{category_id}", "slot": slot,
+                              "professional_category": category_id, "decision": "skipped",
+                              "reason": "no model in the catalogue matches this category's "
+                                        "keywords and category filter"})
         taken_here = 0
         for negative_downloads, ident, keyword in ranked:
-            if taken_here >= per_slot:
-                decisions.append({"candidate_id": ident, "slot": slot, "decision": "rejected",
-                                  "reason": "over the per-slot cap", "match": keyword,
+            if taken_here >= per_category:
+                decisions.append({"candidate_id": ident, "slot": slot,
+                                  "professional_category": category_id, "decision": "rejected",
+                                  "reason": "over the per-category cap", "match": keyword,
                                   "download_count": -negative_downloads})
                 continue
             chosen.append({"id": ident, "slot": slot, "match": keyword,
+                           "professional_category": category_id,
                            "download_count": -negative_downloads})
             taken_here += 1
     return chosen, decisions
@@ -328,6 +343,7 @@ def acquire_models(rules: dict[str, Any], limits: dict[str, Any],
             "asset_id": asset_id,
             "name": meta["name"],
             "slot": slot,
+            "professional_category": meta.get("professional_category"),
             "glb": rel(glb_path),
             "preview_path": rel(preview_path) if preview_path else None,
             "metadata_path": rel(folder / "metadata.json"),
@@ -360,6 +376,12 @@ def model_metadata(source: dict[str, Any], candidate: dict[str, Any], selection:
     dimensions = candidate.get("documented_dimensions_m")
     bounds_min = [round(v, 4) for v in (report.bounds_min or [])] if report.bounds_min else None
     bounds_max = [round(v, 4) for v in (report.bounds_max or [])] if report.bounds_max else None
+    raw = glb_path.read_bytes() if glb_path.is_file() else b""
+    has_uv = b"TEXCOORD_0" in raw
+    textures = int(report.textures or 0)
+    materials = int(report.materials or 0)
+    self_contained = len(report.external_image_uris) == 0
+    quality_verdict = "good" if (has_uv and textures and materials and self_contained) else "usable_with_notes"
     return {
         "schema_version": "1.0",
         "asset_id": f"G3D-PH-{extra.get('polyhaven_asset_id', '')}".upper(),
@@ -369,6 +391,27 @@ def model_metadata(source: dict[str, Any], candidate: dict[str, Any], selection:
         "source_type": "acquired",
         "source_url": candidate.get("source_url"),
         "creator": candidate.get("author"),
+        "download_status": "downloaded",
+        "conversion_history": [{
+            "step": "pack_gltf_bundle",
+            "tool": "07_TOOLS_AND_CONVERSION/Acquisition/gltf_to_glb.py",
+            "from": "GLTF (1k bundle: .gltf, .bin and textures)",
+            "to": "GLB",
+            "note": "packed into one self-contained GLB with the textures embedded; the original "
+                    "bundle files are not stored separately",
+        }],
+        "professional_category": selection.get("professional_category") or selection.get("slot"),
+        "asset_quality": {
+            "has_uv": has_uv,
+            "textures": textures,
+            "materials": materials,
+            "pbr": bool(textures and materials),
+            "self_contained": self_contained,
+            "triangle_count": int(report.triangles or 0),
+            "verdict": quality_verdict,
+            "note": "Read from the packed GLB: UV attribute present, embedded textures, materials "
+                    "and no external image URI.",
+        },
         "license": source["licence"],
         "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
         "license_evidence_url": source["licence_evidence"],
@@ -587,6 +630,91 @@ def acquire_textures(rules: dict[str, Any]) -> tuple[list[dict[str, Any]], list[
 
 
 # ----------------------------------------------------------------------- main
+def refresh_stored_metadata(rules: dict[str, Any]) -> int:
+    """Complete records stored before Phase 6.2, without downloading anything.
+
+    Each stored GLB is re-read, its professional category is matched offline
+    against the stored name, tags and source category, and the download status,
+    conversion history and quality block are filled in when they are missing.
+    Running it twice changes nothing.
+    """
+    categories = rules.get("professional_categories") or rules.get("model_slots") or []
+    refreshed = 0
+    for meta_path in sorted(ENVIRONMENT_ROOT.glob("equipment/*/*/metadata.json")):
+        meta = load_json(meta_path)
+        if not isinstance(meta, dict) or meta.get("source_type") != "acquired":
+            continue
+        changed = False
+        slot = str(meta.get("subcategory"))
+        if not meta.get("professional_category"):
+            entry = {
+                "name": meta.get("name"),
+                "tags": (meta.get("acquisition") or {}).get("polyhaven_tags") or [],
+                "category": (meta.get("acquisition") or {}).get("polyhaven_category") or "",
+            }
+            matched = None
+            for rule in categories:
+                if str(rule.get("slot")) != slot:
+                    continue
+                if slot_match(entry, rule) is not None:
+                    matched = str(rule.get("category_id") or rule.get("slot"))
+                    break
+            meta["professional_category"] = matched or "unclassified"
+            changed = True
+        if meta.get("download_status") != "downloaded":
+            meta["download_status"] = "downloaded"
+            changed = True
+        if not meta.get("conversion_history"):
+            meta["conversion_history"] = [{
+                "step": "pack_gltf_bundle",
+                "tool": "07_TOOLS_AND_CONVERSION/Acquisition/gltf_to_glb.py",
+                "from": "GLTF (1k bundle: .gltf, .bin and textures)",
+                "to": "GLB",
+                "note": "packed into one self-contained GLB with the textures embedded",
+            }]
+            changed = True
+        if not meta.get("asset_quality"):
+            glb_path = ROOT / str(meta.get("local_path") or "")
+            if glb_path.is_file():
+                parsed = parse_glb(glb_path)
+                textures = int(parsed.textures or 0)
+                materials = int(parsed.materials or 0)
+                has_uv = b"TEXCOORD_0" in glb_path.read_bytes()
+                meta["asset_quality"] = {
+                    "has_uv": has_uv,
+                    "textures": textures,
+                    "materials": materials,
+                    "pbr": bool(textures and materials),
+                    "self_contained": not parsed.external_image_uris,
+                    "triangle_count": int(parsed.triangles or 0),
+                    "verdict": ("good" if (has_uv and textures and materials
+                                           and not parsed.external_image_uris)
+                                else "usable_with_notes"),
+                    "note": "Read from the packed GLB: UV attribute present, embedded textures, "
+                            "materials and no external image URI.",
+                }
+                changed = True
+        if changed:
+            write_json(meta_path, meta)
+            refreshed += 1
+    equipment_file = ACQUIRED_DATA / "equipment.json"
+    document = load_json(equipment_file)
+    if isinstance(document, dict) and document.get("equipment"):
+        rows = []
+        for row in document.get("equipment") or []:
+            meta = load_json(ROOT / str(row.get("metadata_path") or ""))
+            row = dict(row)
+            if isinstance(meta, dict):
+                row["professional_category"] = meta.get("professional_category")
+                row["download_status"] = meta.get("download_status") or "downloaded"
+                row["conversion_history"] = bool(meta.get("conversion_history"))
+                row["asset_quality"] = meta.get("asset_quality")
+            rows.append(row)
+        document["equipment"] = rows
+        write_json(equipment_file, document)
+    return refreshed
+
+
 def write_report(equipment: list[dict[str, Any]], materials: list[dict[str, Any]],
                  decisions: list[dict[str, Any]], dry_run: bool) -> None:
     accepted = [d for d in decisions if d.get("decision") == "accepted"]
@@ -651,6 +779,12 @@ def main(argv: list[str] | None = None) -> int:
         print("cannot read garage_real_sources.json", file=sys.stderr)
         return 1
     limits = {"max_file_bytes": 8000000, "max_preview_bytes": 3_000_000}
+
+    if not args.dry_run:
+        refreshed = refresh_stored_metadata(rules)
+        if refreshed:
+            print(f"garage acquisition: completed {refreshed} stored record(s) with the Phase 6.2 "
+                  "fields (no download)")
 
     equipment_file = ACQUIRED_DATA / "equipment.json"
     materials_file = ACQUIRED_DATA / "materials.json"

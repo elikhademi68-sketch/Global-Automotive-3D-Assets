@@ -716,6 +716,11 @@ def check_acquired(report: Report) -> dict[str, Any]:
         if licence and licence not in ("CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0"):
             report.error(f"acquired equipment {asset_id}: licence {licence!r} is not a "
                          "redistribution-permitted licence")
+        for key in ("professional_category", "download_status", "conversion_history",
+                    "asset_quality"):
+            if not meta.get(key):
+                report.warn(f"acquired equipment {asset_id}: metadata.json has no '{key}' yet "
+                            "(the acquisition step completes it without downloading)")
     for row in materials:
         asset_id = str(row.get("asset_id") or "")
         meta = load_json(ROOT / str(row.get("metadata_path") or ""))
@@ -736,6 +741,89 @@ def check_acquired(report: Report) -> dict[str, Any]:
             if not (data.startswith(b"\xff\xd8\xff") or data.startswith(b"\x89PNG")):
                 report.error(f"acquired material {asset_id}: the {name} map is not a JPEG or PNG")
     return {"equipment": len(equipment), "materials": len(materials)}
+
+
+def check_phase6_2(report: Report) -> dict[str, Any]:
+    """Phase 6.2: functional equipment specs and the evidence-based fitment fields."""
+    functions = load_json(GARAGE_DATA / "equipment_functions.json")
+    if not isinstance(functions, dict):
+        report.error("data/garage/equipment_functions.json is missing "
+                     "(run build_equipment_functions.py)")
+    else:
+        entries = functions.get("entries") or []
+        placeholders = (load_json(GARAGE_DATA / "equipment.json") or {}).get("equipment") or []
+        acquired = (load_json(ACQUIRED_DATA / "equipment.json") or {}).get("equipment") or []
+        if len(entries) != len(placeholders) + len(acquired):
+            report.error(f"equipment_functions lists {len(entries)} entries, expected "
+                         f"{len(placeholders) + len(acquired)}")
+        categories = functions.get("professional_categories") or []
+        if len(categories) != 16:
+            report.error(f"equipment_functions lists {len(categories)} professional categories, "
+                         "expected 16")
+        for row in categories:
+            if not row.get("slot") or not row.get("status"):
+                report.error(f"professional category {row.get('category_id')} is incomplete")
+        for entry in entries:
+            if not entry.get("function") or not entry.get("capability"):
+                report.error(f"{entry.get('asset_id')}: no function is declared")
+            if not str(entry.get("operational_claim") or "").startswith("Declared behaviour"):
+                report.error(f"{entry.get('asset_id')}: its operational claim is not a declared "
+                             "behaviour")
+            if not entry.get("not_simulated"):
+                report.error(f"{entry.get('asset_id')}: it does not state what is not simulated")
+            if entry.get("function") == "diagnostic" and not (entry.get("obd_interface") or {}).get(
+                    "port"):
+                report.error(f"{entry.get('asset_id')}: a diagnostic item has no OBD interface "
+                             "point")
+            if entry.get("function") == "dyno" and not entry.get("vehicle_positioning"):
+                report.error(f"{entry.get('asset_id')}: a dyno item has no vehicle positioning "
+                             "specification")
+            if entry.get("support_height_m") is not None and float(entry["support_height_m"]) <= 0:
+                report.error(f"{entry.get('asset_id')}: support height is not positive")
+
+    specs = load_json(GARAGE_DATA / "fitment" / "specifications.json")
+    documented_fields = 0
+    flagged = 0
+    if not isinstance(specs, dict):
+        report.error("data/garage/fitment/specifications.json is missing")
+    else:
+        evidence = load_json(GARAGE_DATA / "fitment" / "evidence" / "index.json") or {}
+        entries = evidence.get("entries") or []
+        if int(specs.get("evidence_entries") or 0) != len(entries):
+            report.error("specifications.json evidence count does not match the evidence drop")
+        for entry in entries:
+            for key in ("value", "source_url", "source_type", "applicable_range",
+                        "verification_status"):
+                if not str(entry.get(key) or "").strip():
+                    report.error(f"evidence entry {entry.get('vehicle_asset_id')} has no {key}")
+        for row in specs.get("vehicles") or []:
+            asset_id = row.get("asset_id")
+            fields = row.get("fields") or {}
+            for name, field in fields.items():
+                status = field.get("status")
+                if status == "documented":
+                    documented_fields += 1
+                    for key in ("source_url", "source_type", "applicable_range",
+                                "verification_status"):
+                        if not str(field.get(key) or "").strip():
+                            report.error(f"{asset_id}: field {name} is documented with no {key}")
+                    if not entries:
+                        report.error(f"{asset_id}: field {name} is documented while the evidence "
+                                     "drop is empty")
+                elif status == "unknown":
+                    if field.get("value") not in (None, "", [], {}):
+                        flagged += 1
+                        report.error(f"{asset_id}: field {name} is unknown but carries a value")
+                elif status == "recorded_in_repository":
+                    if not field.get("source_url") and not field.get("source_type"):
+                        report.error(f"{asset_id}: field {name} is recorded with no source")
+            counted = sum(1 for field in fields.values() if field.get("status") == "documented")
+            if counted != row.get("documented_field_count"):
+                report.error(f"{asset_id}: documented_field_count does not match its fields")
+        if specs.get("confirmed_fitment_claimed") and not entries:
+            report.error("specifications.json claims a confirmed fitment with no evidence entry")
+    return {"function_entries": len((functions or {}).get("entries") or []),
+            "documented_fields": documented_fields, "flagged_unknown": flagged}
 
 
 def write_outputs(report: Report, counts: dict[str, Any]) -> None:
@@ -788,6 +876,7 @@ def main() -> int:
     vehicle_result = check_vehicles(report)
     fitment_result = check_fitment(report)
     acquired_result = check_acquired(report)
+    phase62_result = check_phase6_2(report)
 
     counts = {
         "room_architectures": 1,
@@ -806,6 +895,8 @@ def main() -> int:
         "fitment_verdicts": fitment_result["verdicts"],
         "acquired_equipment": acquired_result["equipment"],
         "acquired_materials": acquired_result["materials"],
+        "function_entries": phase62_result["function_entries"],
+        "documented_fitment_fields": phase62_result["documented_fields"],
     }
     write_outputs(report, counts)
     print(f"garage validation: {len(report.errors)} error(s), {len(report.warnings)} warning(s); "

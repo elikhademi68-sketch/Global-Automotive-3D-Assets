@@ -65,8 +65,15 @@ jobs:
         if: always()
         run: python 07_TOOLS_AND_CONVERSION/Garage/report_missing_assets.py
 
-      - name: Validate the garage module (shared room, 16 configurations, stored GLBs, customization, fitment, acquired assets)
+      - name: Build the equipment function specs and the evidence-based fitment fields (Phase 6.2)
+        run: python 07_TOOLS_AND_CONVERSION/Garage/build_equipment_functions.py
+
+      - name: Validate the garage module (shared room, 16 configurations, stored GLBs, customization, fitment, acquired assets, function specs, fitment evidence)
         run: python 07_TOOLS_AND_CONVERSION/Validation/validate_garage.py
+
+      - name: Write the Phase 6.2 evidence reports from the validated data
+        if: always()
+        run: python 07_TOOLS_AND_CONVERSION/Garage/report_phase6_2.py
 
       - name: Record the garage validation output even when it fails
         if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'

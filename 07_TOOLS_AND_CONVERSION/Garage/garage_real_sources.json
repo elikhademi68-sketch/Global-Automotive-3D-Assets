@@ -141,6 +141,152 @@
       "exclude": ["hand fan", "ceiling fan", "toy"]
     }
   ],
+  "professional_categories": [
+    {
+      "category_id": "two_post_lift",
+      "name": "Two-post hydraulic vehicle lift",
+      "slot": "lifts_and_hoists",
+      "purpose": "Raises a vehicle on four swing arms between two posts.",
+      "keywords": ["two post", "two-post", "2 post", "post lift", "vehicle lift", "car lift", "auto lift"],
+      "category_contains": ["Workshop Equipment", "Lifts", "Industrial & Infrastructure", "Tools & Equipment", "Automotive"],
+      "exclude": ["elevator", "ski", "wheelchair"]
+    },
+    {
+      "category_id": "four_post_lift",
+      "name": "Four-post vehicle lift",
+      "slot": "lifts_and_hoists",
+      "purpose": "A drive-on platform lift on four posts.",
+      "keywords": ["four post", "four-post", "4 post", "parking lift", "vehicle lift", "drive on lift"],
+      "category_contains": ["Workshop Equipment", "Lifts", "Industrial & Infrastructure", "Automotive"],
+      "exclude": ["elevator", "ski"]
+    },
+    {
+      "category_id": "scissor_lift",
+      "name": "Scissor lift",
+      "slot": "lifts_and_hoists",
+      "purpose": "A low-rise or platform scissor lift.",
+      "keywords": ["scissor lift", "scissor table", "lifting table", "work platform", "low rise lift"],
+      "category_contains": ["Workshop Equipment", "Lifts", "Industrial & Infrastructure", "Tools & Equipment"],
+      "exclude": ["scissors", "paper"]
+    },
+    {
+      "category_id": "motorcycle_lift",
+      "name": "Motorcycle lift",
+      "slot": "lifts_and_hoists",
+      "purpose": "A narrow lift table for a motorcycle.",
+      "keywords": ["motorcycle lift", "bike lift", "motorbike stand", "motorcycle stand", "paddock stand"],
+      "category_contains": ["Workshop Equipment", "Lifts", "Automotive", "Tools & Equipment"],
+      "exclude": []
+    },
+    {
+      "category_id": "tyre_changer",
+      "name": "Tyre changing machine",
+      "slot": "tyre_service",
+      "purpose": "Breaks the bead, demounts and mounts a tyre on a rim.",
+      "keywords": ["tyre changer", "tire changer", "tyre machine", "tire machine", "wheel changer", "bead breaker"],
+      "category_contains": ["Workshop Equipment", "Automotive", "Tools & Equipment", "Tyre", "Tire", "Wheels"],
+      "exclude": ["toy", "bicycle"]
+    },
+    {
+      "category_id": "wheel_balancer",
+      "name": "Wheel balancing machine",
+      "slot": "tyre_service",
+      "purpose": "Balances a wheel and tyre on a spindle.",
+      "keywords": ["wheel balancer", "balancing machine", "wheel balance", "tyre balancer", "tire balancer"],
+      "category_contains": ["Workshop Equipment", "Automotive", "Tools & Equipment", "Wheels"],
+      "exclude": []
+    },
+    {
+      "category_id": "obd_scanner",
+      "name": "Professional OBD-II diagnostic scanner",
+      "slot": "electrical_diagnostics",
+      "purpose": "Reads fault codes and live data through the OBD-II port.",
+      "keywords": ["obd", "scan tool", "scanner", "diagnostic tool", "diagnostic scanner", "fault code reader"],
+      "category_contains": ["Devices & Instruments", "Workshop Equipment", "Automotive", "Electronics", "Tools & Equipment"],
+      "exclude": ["barcode", "ct scanner", "printer", "3d scanner", "fingerprint"]
+    },
+    {
+      "category_id": "oscilloscope",
+      "name": "Automotive oscilloscope and multimeter",
+      "slot": "electrical_diagnostics",
+      "purpose": "Measures voltage, current and waveform at the bench.",
+      "keywords": ["oscilloscope", "multimeter", "voltmeter", "ammeter", "clamp meter", "analog meter", "analogue meter"],
+      "category_contains": ["Devices & Instruments", "Lab Equipment", "Electronics", "Tools & Equipment", "Electrical"],
+      "exclude": ["parking meter", "water meter", "gas meter", "thermometer", "barometer"]
+    },
+    {
+      "category_id": "battery_charger",
+      "name": "Battery analyzer and charger",
+      "slot": "battery_service",
+      "purpose": "Charges, tests and conditions a 12 V battery.",
+      "keywords": ["battery charger", "battery tester", "battery analyzer", "battery analyser", "car battery", "jump starter", "charger"],
+      "category_contains": ["Electrical", "Workshop Equipment", "Automotive", "Power", "Tools & Equipment"],
+      "exclude": ["battery pack toy"]
+    },
+    {
+      "category_id": "engine_crane",
+      "name": "Engine crane (shop hoist)",
+      "slot": "lifts_and_hoists",
+      "purpose": "Lifts an engine out of the bay on a jib and chain.",
+      "keywords": ["engine crane", "shop crane", "engine hoist", "overhead crane", "gantry", "chain hoist", "winch"],
+      "category_contains": ["Workshop Equipment", "Industrial & Infrastructure", "Tools & Equipment", "Automotive"],
+      "exclude": ["tyre", "toy"]
+    },
+    {
+      "category_id": "engine_stand",
+      "name": "Engine stand",
+      "slot": "workbenches_and_tools",
+      "purpose": "Holds an engine block on a rotating mounting plate.",
+      "keywords": ["engine stand", "engine stand", "engine mounting stand", "engine dolly", "engine trolley"],
+      "category_contains": ["Workshop Equipment", "Automotive", "Tools & Equipment"],
+      "exclude": []
+    },
+    {
+      "category_id": "dyno",
+      "name": "Rolling road / chassis dynamometer",
+      "slot": "dyno_and_tuning",
+      "purpose": "Measures power with the driven wheels on rollers.",
+      "keywords": ["dyno", "rolling road", "dynamometer", "roller test bench", "chassis dyno"],
+      "category_contains": ["Workshop Equipment", "Automotive", "Industrial & Infrastructure"],
+      "exclude": ["dynamo"]
+    },
+    {
+      "category_id": "wheel_alignment",
+      "name": "Wheel alignment equipment",
+      "slot": "tyre_service",
+      "purpose": "Measures camber, caster and toe at the wheels.",
+      "keywords": ["wheel alignment", "alignment machine", "alignment gauge", "alignment target", "camber gauge", "toe gauge"],
+      "category_contains": ["Workshop Equipment", "Automotive", "Tools & Equipment", "Measuring Tools"],
+      "exclude": []
+    },
+    {
+      "category_id": "brake_service",
+      "name": "Brake service equipment",
+      "slot": "workbenches_and_tools",
+      "purpose": "Lathe, bleeder or press used on brakes.",
+      "keywords": ["brake lathe", "brake bleeder", "brake press", "disc brake", "brake disc", "brake pad", "caliper"],
+      "category_contains": ["Workshop Equipment", "Automotive", "Tools & Equipment", "Braking"],
+      "exclude": ["bicycle"]
+    },
+    {
+      "category_id": "ac_service",
+      "name": "Automotive AC recovery and charging station",
+      "slot": "ventilation",
+      "purpose": "Recovers, evacuates and recharges the air-conditioning system.",
+      "keywords": ["ac recovery", "ac machine", "air condition", "recovery machine", "refrigerant", "charging station", "manifold gauge"],
+      "category_contains": ["Workshop Equipment", "HVAC", "Automotive", "Tools & Equipment", "Industrial & Infrastructure"],
+      "exclude": ["electric vehicle charging", "phone charger", "wall charger", "ev charger"]
+    },
+    {
+      "category_id": "tool_cabinet",
+      "name": "Professional tool cabinet and workshop bench",
+      "slot": "tool_storage",
+      "purpose": "Stores tools and gives a working surface.",
+      "keywords": ["tool chest", "toolbox", "tool box", "tool cabinet", "roller cabinet", "tool trolley", "tool cart", "workbench", "work bench", "bench vice", "bench vise", "vice", "vise", "steel shelves", "metal shelves", "shelving"],
+      "category_contains": ["Workshop Equipment", "Tool Chests", "Storage", "Shelving", "Tools & Equipment", "Industrial & Infrastructure"],
+      "exclude": ["toy", "kitchen", "bed"]
+    }
+  ],
   "texture_slots": [
     {
       "slot": "floor",
