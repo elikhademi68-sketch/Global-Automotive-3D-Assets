@@ -1,18 +1,21 @@
 name: Collect vehicles
 
-# Autonomous collection of complete-vehicle photographs (Wikimedia Commons, licence
-# checked per file) and complete-vehicle GLB models (the repository's own complete
-# vehicles, and Mint CC0 complete vehicles from this repository's Release assets).
-# Every run is bounded by a file limit and a byte budget, is incremental (a vehicle
-# that already holds its photographs or its GLB is skipped), deduplicates by SHA-256
-# and commits the acquired files with the ledger and the index.
+# Autonomous acquisition engine (Phase 5.4): complete-vehicle photographs (Wikimedia
+# Commons, licence checked per file, logos and drawings rejected, view classified) and
+# complete-vehicle GLB models (the repository's own complete vehicles, Mint CC0 complete
+# vehicles from this repository's Release assets, and the public discovery sources:
+# GitHub repository search, Hugging Face datasets and the Sketchfab public API).
+# Every run is bounded by a file limit and a byte budget, is incremental (a vehicle that
+# already holds its photographs or its GLB is skipped), deduplicates by SHA-256, caches
+# the sources it searched in data/collection/discovery.json and commits the acquired
+# files with the ledger and the index.
 on:
   workflow_dispatch:
     inputs:
       images:
         description: "Photographs to acquire in this run"
         required: false
-        default: "40"
+        default: "120"
       repo_files:
         description: "Repository complete-vehicle GLBs to copy in this run"
         required: false
@@ -20,7 +23,11 @@ on:
       release_files:
         description: "Release-asset GLBs to fetch in this run"
         required: false
-        default: "3"
+        default: "12"
+      discover_files:
+        description: "Complete-vehicle GLBs to acquire per discovery source in this run"
+        required: false
+        default: "30"
   push:
     paths:
       - "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py"
@@ -55,13 +62,17 @@ jobs:
           RUN_IMAGES: ${{ github.event.inputs.images }}
           RUN_REPO_FILES: ${{ github.event.inputs.repo_files }}
           RUN_RELEASE_FILES: ${{ github.event.inputs.release_files }}
+          RUN_DISCOVER_FILES: ${{ github.event.inputs.discover_files }}
           COLLECT_DATE: ${{ github.run_started_at }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SKETCHFAB_TOKEN: ${{ secrets.SKETCHFAB_TOKEN }}
         run: |
           python 07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py \
             --mode all \
-            --image-limit "${RUN_IMAGES:-40}" \
+            --image-limit "${RUN_IMAGES:-120}" \
             --repo-files "${RUN_REPO_FILES:-40}" \
-            --release-limit "${RUN_RELEASE_FILES:-3}" \
+            --release-limit "${RUN_RELEASE_FILES:-12}" \
+            --discover-files "${RUN_DISCOVER_FILES:-30}" \
             --date "$(date -u +%Y-%m-%d)"
 
       - name: Run the repository test suite
@@ -71,7 +82,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets data/collection reports/phase5_3
+          git add assets data/collection reports/phase5_3 reports/phase5_4
           if git diff --cached --quiet; then
             echo "No collection change to commit."
             exit 0
@@ -82,7 +93,7 @@ jobs:
             git fetch origin main
             if git merge-base --is-ancestor origin/main HEAD; then continue; fi
             git reset --mixed origin/main
-            git add assets data/collection reports/phase5_3
+            git add assets data/collection reports/phase5_3 reports/phase5_4
             if git diff --cached --quiet; then
               echo "origin/main already carries these files"
               exit 0

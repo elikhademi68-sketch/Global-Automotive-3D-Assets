@@ -19,7 +19,7 @@ from glb_parser import parse_glb  # noqa: E402
 MIN_TRIANGLES = 1000
 ALLOWED_LICENCES = {"CC0", "CC0-1.0", "CC-BY-4.0", "CC BY 2.0", "CC BY 3.0", "CC BY 4.0",
                     "CC BY-SA 2.0", "CC BY-SA 3.0", "CC BY-SA 4.0", "Public domain", "CC-BY-SA-4.0"}
-VIEWS = {"front", "rear", "side", "interior", "unclassified"}
+VIEWS = {"front", "rear", "side", "three_quarter", "interior", "unclassified"}
 AVAILABILITY = {"images_and_glb", "images_only", "glb_only", "neither"}
 
 
