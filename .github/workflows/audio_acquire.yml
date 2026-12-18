@@ -1,0 +1,79 @@
+name: Acquire audio dataset
+
+# OBD Automotive Audio — Phase 1 acquisition pipeline. Runs the audio tools from
+# OBD_AUTOMOTIVE_AUDIO/tools, stores the verified recordings and regenerates the
+# manifest, ledger and reports, then commits the audio tree only. It is in its own
+# concurrency group so it never cancels the graphics workflows.
+on:
+  workflow_dispatch:
+    inputs:
+      max_files:
+        description: "Recordings to acquire in this run"
+        required: false
+        default: "40"
+  push:
+    paths:
+      - "OBD_AUTOMOTIVE_AUDIO/tools/**"
+      - ".github/workflows/audio_acquire.yml"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: audio-writer
+  cancel-in-progress: false
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the audio tools import and the probe runs
+        run: |
+          python -c "import sys; sys.path.insert(0, 'OBD_AUTOMOTIVE_AUDIO/tools'); import audio_probe, audio_acquire; print('audio tools import ok')"
+          ffmpeg -version | head -n 1 || true
+
+      - name: Discover, download, verify and index automotive audio recordings
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
+          RUN_MAX_FILES: ${{ github.event.inputs.max_files }}
+        run: |
+          python OBD_AUTOMOTIVE_AUDIO/tools/audio_acquire.py --max-files "${RUN_MAX_FILES:-40}"
+
+      - name: Validate every recording in the manifest
+        run: python OBD_AUTOMOTIVE_AUDIO/tools/audio_acquire.py --check
+
+      - name: Commit the audio dataset, manifest, ledger and reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add OBD_AUTOMOTIVE_AUDIO
+          if git diff --cached --quiet; then
+            echo "No audio changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: acquire automotive audio recordings and refresh the audio manifest"
+          for attempt in 1 2 3 4; do
+            if git push; then exit 0; fi
+            git fetch origin main
+            if git merge-base --is-ancestor origin/main HEAD; then continue; fi
+            git reset --mixed origin/main
+            git add OBD_AUTOMOTIVE_AUDIO
+            if git diff --cached --quiet; then
+              echo "origin/main already carries the audio tree"
+              exit 0
+            fi
+            git commit -m "chore: acquire automotive audio recordings and refresh the audio manifest"
+          done
+          echo "could not push the audio dataset after 4 attempts"
+          exit 1
