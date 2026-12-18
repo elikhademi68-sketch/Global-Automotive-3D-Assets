@@ -1,0 +1,512 @@
+#!/usr/bin/env python3
+"""Validate the Phase 6.0 garage module and write its validation report.
+
+Checks, using only the standard library and the repository's own GLB parser:
+
+  * the one room architecture: all 16 configurations use the same room id, the
+    same GLB and the same width, length, height, entrance and coordinate system;
+  * 4 categories x 4 designs, each design naming only equipment that exists in
+    the library, and every placement standing inside the room;
+  * a wall placement is flush with its wall and no two wall placements overlap,
+    and a vehicle-bay placement is inside the bay and marked bay_allowed;
+  * every generated GLB parses, its SHA-256 and triangle count match its
+    metadata, and its bounds match the dimensions the metadata records;
+  * every metadata.json carries the fields the garage directory defines;
+  * every customization option points at a stored asset in ASSET_INDEX.json
+    with the same SHA-256 and a licence;
+  * every vehicle record agrees with its own roles: a feature is supported only
+    when a mesh of that role exists, and the compatibility score is the sum of
+    its breakdown.
+
+Exit code 1 when any check fails. Writes data/garage/validation.json and
+reports/phase6/GARAGE_VALIDATION.md.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "07_TOOLS_AND_CONVERSION" / "Garage"))
+sys.path.insert(0, str(ROOT / "07_TOOLS_AND_CONVERSION" / "GLB_Optimization"))
+
+import garage_spec as spec  # noqa: E402
+from glb_parser import parse_glb  # noqa: E402
+
+GENERATED_BY = "07_TOOLS_AND_CONVERSION/Validation/validate_garage.py"
+ENVIRONMENT_ROOT = ROOT / spec.GARAGE_ENVIRONMENT_ROOT
+GARAGE_DATA = ROOT / "data" / "garage"
+OUT_PATH = GARAGE_DATA / "validation.json"
+REPORT_PATH = ROOT / "reports" / "phase6" / "GARAGE_VALIDATION.md"
+TOLERANCE_M = 0.011
+
+REQUIRED_ASSET_FIELDS = ["asset_id", "name", "category", "source_url", "license",
+                         "dimensions_m", "triangle_count", "sha256", "validation_status"]
+REQUIRED_ROOM_KEYS = ["width_m", "length_m", "height_m", "vehicle_entrance", "main_entrance",
+                      "coordinate_system", "camera", "vehicle_position"]
+
+
+class Report:
+    def __init__(self) -> None:
+        self.errors: list[str] = []
+        self.warnings: list[str] = []
+
+    def error(self, message: str) -> None:
+        self.errors.append(message)
+
+    def warn(self, message: str) -> None:
+        self.warnings.append(message)
+
+
+def load_json(path: Path) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def rel(path: Path) -> str:
+    return path.relative_to(ROOT).as_posix()
+
+
+def world_aabb(low: list[float], high: list[float], rotation_deg: float,
+               position: list[float]) -> tuple[list[float], list[float]]:
+    """World-space AABB of a part-bounds box rotated about Y and then translated."""
+    angle = rotation_deg % 360.0
+    if abs(angle - 180.0) < 1e-6:
+        xs = [position[0] - high[0], position[0] - low[0]]
+        zs = [position[2] - high[2], position[2] - low[2]]
+    elif abs(angle - 90.0) < 1e-6:
+        xs = [position[0] + low[2], position[0] + high[2]]
+        zs = [position[2] - high[0], position[2] - low[0]]
+    elif abs(angle - 270.0) < 1e-6:
+        xs = [position[0] - high[2], position[0] - low[2]]
+        zs = [position[2] + low[0], position[2] + high[0]]
+    else:
+        xs = [position[0] + low[0], position[0] + high[0]]
+        zs = [position[2] + low[2], position[2] + high[2]]
+    ys = [position[1] + low[1], position[1] + high[1]]
+    return [min(xs), min(ys), min(zs)], [max(xs), max(ys), max(zs)]
+
+
+def boxes_overlap(a: tuple[list[float], list[float]], b: tuple[list[float], list[float]]) -> bool:
+    for axis in (0, 2):
+        if a[1][axis] <= b[0][axis] + TOLERANCE_M or b[1][axis] <= a[0][axis] + TOLERANCE_M:
+            return False
+    return True
+
+
+def check_asset_metadata(path: Path, report: Report, label: str) -> dict[str, Any] | None:
+    meta = load_json(path)
+    if not isinstance(meta, dict):
+        report.error(f"{label}: cannot read {rel(path)}")
+        return None
+    for field in REQUIRED_ASSET_FIELDS:
+        if field not in meta:
+            report.error(f"{label}: metadata.json is missing '{field}'")
+    if meta.get("validation_status") not in ("valid", "valid_with_warnings"):
+        report.error(f"{label}: validation_status is {meta.get('validation_status')!r}")
+    if not str(meta.get("license") or "").strip():
+        report.error(f"{label}: metadata.json records no licence")
+    return meta
+
+
+def check_glb(glb_path: Path, meta: dict[str, Any], report: Report,
+              label: str) -> dict[str, Any] | None:
+    if not glb_path.is_file():
+        report.error(f"{label}: GLB is missing at {rel(glb_path)}")
+        return None
+    parsed = parse_glb(glb_path)
+    if not parsed.valid:
+        report.error(f"{label}: GLB parse errors: {'; '.join(parsed.errors)}")
+        return None
+    if meta.get("sha256") != parsed.sha256:
+        report.error(f"{label}: metadata sha256 does not match the GLB")
+    if meta.get("triangle_count") != parsed.triangles:
+        report.error(f"{label}: metadata triangle_count {meta.get('triangle_count')} "
+                     f"!= GLB triangles {parsed.triangles}")
+    if meta.get("file_size_bytes") not in (None, parsed.size_bytes):
+        report.error(f"{label}: metadata file_size_bytes does not match the GLB")
+    return {"triangles": parsed.triangles, "sha256": parsed.sha256, "size_bytes": parsed.size_bytes,
+            "nodes": parsed.nodes, "meshes": parsed.meshes, "materials": parsed.materials}
+
+
+def check_room(report: Report, index: dict[str, Any]) -> dict[str, Any]:
+    room = index.get("room") or {}
+    for key in REQUIRED_ROOM_KEYS:
+        if key not in room:
+            report.error(f"data/garage/index.json: room is missing '{key}'")
+    expected = spec.ROOM
+    for key in ("width_m", "length_m", "height_m", "room_id"):
+        if room.get(key) != expected.get(key):
+            report.error(f"room {key} is {room.get(key)!r}, expected {expected.get(key)!r}")
+    entrance = room.get("vehicle_entrance") or {}
+    if entrance.get("clearance_m") != spec.VEHICLE_DOOR_HEIGHT_M:
+        report.error("the vehicle entrance clearance does not match the room spec")
+    if (entrance.get("width_m") or 0) < 2.5:
+        report.error("the vehicle entrance is narrower than 2.5 m")
+
+    room_meta_path = room.get("metadata_path")
+    if not room_meta_path:
+        report.error("the room has no metadata path")
+        return {"room": room, "meta": None}
+    meta = check_asset_metadata(ROOT / room_meta_path, report, room.get("asset_id") or "room")
+    if meta is None:
+        return {"room": room, "meta": None}
+    glb_rel = room.get("glb")
+    if not glb_rel:
+        report.error("the room has no GLB path")
+        return {"room": room, "meta": meta}
+    glb = check_glb(ROOT / glb_rel, meta, report, room.get("asset_id") or "room")
+    if glb is None:
+        return {"room": room, "meta": meta}
+
+    # The GLB bounds must match the interior size the spec states.
+    parsed = parse_glb(ROOT / glb_rel)
+    if parsed.bounds_min and parsed.bounds_max:
+        size = [parsed.bounds_max[i] - parsed.bounds_min[i] for i in range(3)]
+        if abs(size[0] - (spec.ROOM_WIDTH_M + 2 * spec.WALL_THICKNESS_M)) > 0.05:
+            report.error(f"room shell width is {size[0]:.3f} m, expected "
+                         f"{spec.ROOM_WIDTH_M + 2 * spec.WALL_THICKNESS_M:.3f} m")
+        if abs(size[2] - (spec.ROOM_LENGTH_M + 2 * spec.WALL_THICKNESS_M)) > 0.05:
+            report.error(f"room shell length is {size[2]:.3f} m, expected "
+                         f"{spec.ROOM_LENGTH_M + 2 * spec.WALL_THICKNESS_M:.3f} m")
+        if abs(parsed.bounds_max[1] - (spec.ROOM_HEIGHT_M + spec.CEILING_THICKNESS_M)) > 0.05:
+            report.error("room shell ceiling height does not match the spec")
+    return {"room": room, "meta": meta, "glb": glb}
+
+
+def check_equipment(report: Report, equipment_doc: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    records = equipment_doc.get("equipment") or []
+    if len(records) != len(spec.EQUIPMENT):
+        report.error(f"equipment library has {len(records)} entries, "
+                     f"the spec defines {len(spec.EQUIPMENT)}")
+    by_id: dict[str, dict[str, Any]] = {}
+    for record in records:
+        equipment_id = str(record.get("equipment_id") or "")
+        by_id[equipment_id] = record
+        if equipment_id not in spec.EQUIPMENT:
+            report.error(f"equipment '{equipment_id}' is not defined in garage_spec.py")
+            continue
+        meta_path = record.get("metadata_path")
+        if not meta_path:
+            report.error(f"{equipment_id}: no metadata_path")
+            continue
+        meta = check_asset_metadata(ROOT / meta_path, report, equipment_id)
+        if meta is None:
+            continue
+        glb_rel = record.get("glb")
+        if not glb_rel:
+            report.error(f"{equipment_id}: no GLB recorded")
+            continue
+        glb = check_glb(ROOT / glb_rel, meta, report, equipment_id)
+        if glb is None:
+            continue
+
+        # The metadata dimensions must agree with the spec's own part bounds.
+        expected = spec.EQUIPMENT[equipment_id]["dimensions_m"]
+        recorded = meta.get("dimensions_m") or {}
+        for axis, key in enumerate(("x", "y", "z")):
+            if abs(float(recorded.get(key) or 0.0) - float(expected[key])) > 0.01:
+                report.error(f"{equipment_id}: metadata dimension {key} does not match the spec")
+        # ... and the GLB must actually carry that geometry.
+        parsed = parse_glb(ROOT / glb_rel)
+        if parsed.bounds_min and parsed.bounds_max:
+            size = [parsed.bounds_max[i] - parsed.bounds_min[i] for i in range(3)]
+            for axis, key in enumerate(("x", "y", "z")):
+                if abs(size[axis] - float(expected[key])) > 0.02:
+                    report.error(f"{equipment_id}: GLB {key} extent {size[axis]:.3f} m does not "
+                                 f"match the spec {expected[key]:.3f} m")
+        if parsed.meshes != len(spec.EQUIPMENT[equipment_id]["parts"]):
+            report.error(f"{equipment_id}: GLB has {parsed.meshes} meshes, "
+                         f"expected {len(spec.EQUIPMENT[equipment_id]['parts'])}")
+        if parsed.triangles <= 0:
+            report.error(f"{equipment_id}: GLB has no triangles")
+    for equipment_id in spec.EQUIPMENT:
+        if equipment_id not in by_id:
+            report.error(f"equipment '{equipment_id}' is defined in the spec but not in the library")
+    return by_id
+
+
+def check_designs(report: Report, index: dict[str, Any],
+                  equipment_by_id: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    designs = index.get("designs") or []
+    if len(designs) != 16:
+        report.error(f"expected 16 garage configurations, found {len(designs)}")
+    per_category: dict[str, int] = {}
+    room_signature: set[str] = set()
+    bounds_low = spec.ROOM["interior_bounds_m"]["min"]
+    bounds_high = spec.ROOM["interior_bounds_m"]["max"]
+    bay_low = spec.ROOM["vehicle_bay"]["min"]
+    bay_high = spec.ROOM["vehicle_bay"]["max"]
+    placements_checked = 0
+    room_ids: set[str] = set()
+    for design in designs:
+        config_id = str(design.get("config_id") or "")
+        category = str(design.get("category") or "")
+        per_category[category] = per_category.get(category, 0) + 1
+        config_path = design.get("config_path")
+        if not config_path:
+            report.error(f"{config_id}: no config_path")
+            continue
+        config = load_json(ROOT / config_path)
+        if not isinstance(config, dict):
+            report.error(f"{config_id}: cannot read {config_path}")
+            continue
+        meta_path = design.get("metadata_path")
+        if meta_path:
+            check_asset_metadata(ROOT / meta_path, report, config_id)
+
+        room = config.get("room") or {}
+        room_signature.add(json.dumps({
+            "room_id": room.get("room_id"), "glb": room.get("glb"),
+            "dimensions": [room.get("width_m"), room.get("length_m"), room.get("height_m")],
+        }, sort_keys=True))
+        room_ids.add(str(room.get("room_id")))
+        if room.get("glb") != index.get("room", {}).get("glb"):
+            report.error(f"{config_id}: uses a different room GLB than the shared base room")
+        for key in ("width_m", "length_m", "height_m"):
+            if room.get(key) != spec.ROOM[key]:
+                report.error(f"{config_id}: room {key} differs from the shared room")
+
+        placements = config.get("placements") or []
+        if not placements:
+            report.error(f"{config_id}: has no equipment placements")
+        boxes: list[tuple[str, tuple[list[float], list[float]], bool]] = []
+        for placement in placements:
+            equipment_id = str(placement.get("equipment_id") or "")
+            record = equipment_by_id.get(equipment_id)
+            if record is None:
+                report.error(f"{config_id}: places unknown equipment '{equipment_id}'")
+                continue
+            if not placement.get("glb"):
+                report.error(f"{config_id}: placement of '{equipment_id}' has no GLB")
+            entry = spec.EQUIPMENT[equipment_id]
+            low, high = spec.parts_bounds(entry["parts"])
+            position = [float(v) for v in (placement.get("position_m") or [0.0, 0.0, 0.0])]
+            rotation = float(placement.get("rotation_y_deg") or 0.0)
+            aabb = world_aabb(low, high, rotation, position)
+            placements_checked += 1
+            wall = str(placement.get("wall") or "")
+            for axis, key in ((0, "x"), (2, "z")):
+                if aabb[0][axis] < bounds_low[axis] - TOLERANCE_M:
+                    report.error(f"{config_id}: '{equipment_id}' leaves the room on {key}- "
+                                 f"({aabb[0][axis]:.2f} m)")
+                if aabb[1][axis] > bounds_high[axis] + TOLERANCE_M:
+                    report.error(f"{config_id}: '{equipment_id}' leaves the room on {key}+ "
+                                 f"({aabb[1][axis]:.2f} m)")
+            if wall == "vehicle_bay":
+                if not entry["bay_allowed"]:
+                    report.error(f"{config_id}: '{equipment_id}' stands in the vehicle bay but is "
+                                 "not marked bay_allowed")
+                if aabb[0][0] < bay_low[0] - TOLERANCE_M or aabb[1][0] > bay_high[0] + TOLERANCE_M:
+                    report.error(f"{config_id}: bay item '{equipment_id}' extends outside the bay in x")
+                if aabb[0][2] < bay_low[2] - TOLERANCE_M or aabb[1][2] > bay_high[2] + TOLERANCE_M:
+                    report.error(f"{config_id}: bay item '{equipment_id}' extends outside the bay in z")
+            elif wall in ("back", "left", "right", "front"):
+                plane = {"back": bounds_high[2], "front": bounds_low[2],
+                         "left": bounds_low[0], "right": bounds_high[0]}[wall]
+                axis = 2 if wall in ("back", "front") else 0
+                edge = aabb[1][axis] if wall in ("back", "right") else aabb[0][axis]
+                if abs(edge - plane) > 0.05:
+                    report.error(f"{config_id}: '{equipment_id}' is not flush with the {wall} wall "
+                                 f"(edge {edge:.3f} m, wall {plane:.3f} m)")
+            elif wall == "ceiling":
+                if abs(aabb[1][1] - spec.ROOM["height_m"]) > 0.05:
+                    report.error(f"{config_id}: ceiling light '{equipment_id}' is not hung from the "
+                                 "ceiling")
+            boxes.append((equipment_id, aabb, wall == "vehicle_bay"))
+
+        for first in range(len(boxes)):
+            for second in range(first + 1, len(boxes)):
+                name_a, box_a, bay_a = boxes[first]
+                name_b, box_b, bay_b = boxes[second]
+                if bay_a and bay_b:
+                    continue  # two bay items may share the bay (a lift and a drain unit)
+                if boxes_overlap(box_a, box_b):
+                    report.error(f"{config_id}: '{name_a}' and '{name_b}' overlap")
+
+    if len(room_signature) > 1:
+        report.error(f"the 16 configurations use {len(room_signature)} different room definitions")
+    if len(room_ids) > 1:
+        report.error(f"the configurations name {len(room_ids)} different room ids")
+    for category in spec.CATEGORY_META:
+        if per_category.get(category, 0) != 4:
+            report.error(f"category '{category}' has {per_category.get(category, 0)} designs, expected 4")
+    for category in per_category:
+        if category not in spec.CATEGORY_META:
+            report.error(f"unknown garage category '{category}'")
+    return {"designs": len(designs), "per_category": per_category,
+            "placements_checked": placements_checked,
+            "room_definitions": len(room_signature)}
+
+
+def check_customization(report: Report, index: dict[str, Any]) -> dict[str, Any]:
+    asset_index = load_json(ROOT / "ASSET_INDEX.json") or {}
+    assets = {str(a["asset_id"]): a for a in asset_index.get("assets") or []}
+    customization = load_json(GARAGE_DATA / "customization.json") or {}
+    features = customization.get("features") or []
+    if len(features) != len(spec.CUSTOMIZATION_FEATURES):
+        report.error(f"customization.json lists {len(features)} features, "
+                     f"the spec defines {len(spec.CUSTOMIZATION_FEATURES)}")
+    feature_ids = {str(f.get("feature_id")) for f in features}
+    for feature in spec.CUSTOMIZATION_FEATURES:
+        if feature["feature_id"] not in feature_ids:
+            report.error(f"feature '{feature['feature_id']}' is missing from customization.json")
+    option_count = 0
+    by_category: dict[str, int] = {}
+    for library in customization.get("libraries") or []:
+        category = str(library.get("category") or "")
+        options = library.get("options") or []
+        by_category[category] = len(options)
+        if library.get("feature") not in feature_ids:
+            report.error(f"library '{category}' points at unknown feature {library.get('feature')!r}")
+        for option in options:
+            option_count += 1
+            asset_id = str(option.get("asset_id") or "")
+            asset = assets.get(asset_id)
+            if asset is None:
+                report.error(f"customization option '{asset_id}' is not in ASSET_INDEX.json")
+                continue
+            if option.get("glb") != asset.get("local_path"):
+                report.error(f"customization option '{asset_id}' points at a different GLB path")
+            if option.get("triangle_count") != asset.get("polygon_count"):
+                report.error(f"customization option '{asset_id}' triangle count differs from the index")
+            if not str(asset.get("license_type") or "").strip():
+                report.error(f"customization option '{asset_id}' has no licence in the index")
+            record_path = ENVIRONMENT_ROOT / "customization" / category / asset_id / "metadata.json"
+            record = load_json(record_path)
+            if not isinstance(record, dict):
+                report.error(f"customization option '{asset_id}' has no metadata.json at {rel(record_path)}")
+                continue
+            for field in REQUIRED_ASSET_FIELDS:
+                if field not in record:
+                    report.error(f"{asset_id}: customization metadata is missing '{field}'")
+            if record.get("sha256") != asset.get("sha256"):
+                report.error(f"{asset_id}: customization metadata sha256 differs from the index")
+    if not option_count:
+        report.error("no customization option is available")
+    return {"features": len(features), "options": option_count, "by_category": by_category}
+
+
+def check_vehicles(report: Report) -> dict[str, Any]:
+    vehicle_index = load_json(GARAGE_DATA / "vehicles" / "index.json") or {}
+    summaries = vehicle_index.get("vehicles") or []
+    if vehicle_index.get("count") != len(summaries):
+        report.error("data/garage/vehicles/index.json count does not match its list")
+    checked = 0
+    best = {"asset_id": None, "score": -1}
+    for summary in summaries:
+        asset_id = str(summary.get("asset_id") or "")
+        detail_path = summary.get("detail_path")
+        document = load_json(ROOT / str(detail_path)) if detail_path else None
+        if not isinstance(document, dict):
+            report.error(f"{asset_id}: cannot read its vehicle detail file")
+            continue
+        glb_path = document.get("local_path")
+        if not glb_path or not (ROOT / str(glb_path)).is_file():
+            report.error(f"{asset_id}: its GLB is not in the git tree at {glb_path!r}")
+        roles = document.get("roles") or {}
+        features = document.get("features") or {}
+        for feature_id, feature in features.items():
+            targets = feature.get("targets") or []
+            supported = bool(feature.get("supported"))
+            if supported != bool(targets):
+                report.error(f"{asset_id}: feature '{feature_id}' support disagrees with its targets")
+            if supported and not roles.get(feature.get("role")):
+                report.error(f"{asset_id}: feature '{feature_id}' claims a role the vehicle lacks")
+        supported_count = sum(1 for f in features.values() if f.get("supported"))
+        if document.get("supported_feature_count") != supported_count:
+            report.error(f"{asset_id}: supported_feature_count does not match its features")
+        score = document.get("compatibility_score") or {}
+        breakdown = score.get("breakdown") or {}
+        if sum(int(v) for v in breakdown.values()) != score.get("score"):
+            report.error(f"{asset_id}: compatibility score is not the sum of its breakdown")
+        if not (0 <= int(score.get("score") or 0) <= 100):
+            report.error(f"{asset_id}: compatibility score is outside 0-100")
+        if int(summary.get("compatibility_score") or -1) != score.get("score"):
+            report.error(f"{asset_id}: the vehicle index score differs from its detail file")
+        if score.get("score", 0) > best["score"]:
+            best = {"asset_id": asset_id, "score": score.get("score")}
+        checked += 1
+    if not checked:
+        report.error("no vehicle can be loaded by the garage")
+    return {"vehicles": checked, "best_customizable": best}
+
+
+def write_outputs(report: Report, counts: dict[str, Any]) -> None:
+    document = {
+        "schema_version": "1.0",
+        "generated_by": GENERATED_BY,
+        "note": "Result of validating the Phase 6.0 garage module: the shared room, the 16 "
+                "configurations, the generated equipment library, the customization options and the "
+                "vehicles. A clean result means every check above ran on the stored files.",
+        "valid": not report.errors,
+        "errors": report.errors,
+        "warnings": report.warnings,
+        "counts": counts,
+    }
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUT_PATH.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    lines = ["# Garage module validation (Phase 6.0)", "",
+             "Generated by `07_TOOLS_AND_CONVERSION/Validation/validate_garage.py`.", "",
+             f"- Valid: **{document['valid']}**",
+             f"- Errors: **{len(report.errors)}**",
+             f"- Warnings: **{len(report.warnings)}**",
+             f"- Garage configurations: **{counts.get('designs', 0)}** on "
+             f"**{counts.get('room_architectures', 0)}** room architecture",
+             f"- Equipment library: **{counts.get('equipment_assets', 0)}** generated GLBs",
+             f"- Customization: **{counts.get('customization_features', 0)}** features, "
+             f"**{counts.get('customization_options_total', 0)}** library options",
+             f"- Vehicles the garage can load: **{counts.get('vehicles', 0)}**",
+             f"- Placements checked: **{counts.get('placements_checked', 0)}**", ""]
+    if report.errors:
+        lines += ["## Errors", ""] + [f"- {item}" for item in report.errors] + [""]
+    if report.warnings:
+        lines += ["## Warnings", ""] + [f"- {item}" for item in report.warnings] + [""]
+    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    REPORT_PATH.write_text("\n".join(lines), encoding="utf-8")
+
+
+def main() -> int:
+    report = Report()
+    index = load_json(GARAGE_DATA / "index.json")
+    if not isinstance(index, dict):
+        print("cannot read data/garage/index.json; run build_garage.py first", file=sys.stderr)
+        return 1
+    equipment_doc = load_json(GARAGE_DATA / "equipment.json") or {}
+
+    room_result = check_room(report, index)
+    equipment_by_id = check_equipment(report, equipment_doc)
+    design_result = check_designs(report, index, equipment_by_id)
+    customization_result = check_customization(report, index)
+    vehicle_result = check_vehicles(report)
+
+    counts = {
+        "room_architectures": 1,
+        "designs": design_result["designs"],
+        "designs_per_category": design_result["per_category"],
+        "placements_checked": design_result["placements_checked"],
+        "room_definitions": design_result["room_definitions"],
+        "equipment_assets": len(equipment_by_id),
+        "customization_features": customization_result["features"],
+        "customization_options_total": customization_result["options"],
+        "customization_options": customization_result["by_category"],
+        "vehicles": vehicle_result["vehicles"],
+        "best_customizable": vehicle_result["best_customizable"],
+    }
+    write_outputs(report, counts)
+    print(f"garage validation: {len(report.errors)} error(s), {len(report.warnings)} warning(s); "
+          f"{counts['designs']} configurations on {counts['room_definitions']} room definition(s), "
+          f"{counts['equipment_assets']} equipment assets, {counts['vehicles']} vehicles")
+    for item in report.errors[:20]:
+        print(f"  error: {item}", file=sys.stderr)
+    return 1 if report.errors else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
