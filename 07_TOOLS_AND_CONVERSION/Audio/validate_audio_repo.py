@@ -56,7 +56,7 @@ def main() -> int:
     if not isinstance(manifest, dict):
         errors.append(f"manifest missing or invalid JSON: {MANIFEST_PATH}")
         manifest = {}
-    assets = manifest.get("assets", [])
+    assets = manifest_assets()
     if manifest.get("asset_count") not in (None, len(assets)):
         errors.append(f"manifest asset_count {manifest.get('asset_count')} != {len(assets)}")
 
