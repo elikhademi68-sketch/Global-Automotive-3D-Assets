@@ -4,26 +4,106 @@
   "note": "Every candidate the run looked at, with its decision and the reason. A candidate is only accepted when its licence, files and validation all passed.",
   "dry_run": false,
   "counts": {
-    "accepted": 15,
-    "rejected": 580,
-    "skipped": 3
+    "accepted": 9,
+    "rejected": 573,
+    "skipped": 106
   },
   "decisions": [
     {
-      "candidate_id": "wine_barrel_01",
-      "slot": "oil_service",
-      "decision": "rejected",
-      "reason": "over the per-slot cap",
-      "match": "drum",
-      "download_count": 27662
+      "candidate_id": "Barrel_01",
+      "slot": "lifts_and_hoists",
+      "decision": "skipped",
+      "reason": "already stored"
     },
     {
-      "candidate_id": "barrel_03",
+      "candidate_id": "Barrel_02",
+      "slot": "lifts_and_hoists",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Lantern_01",
+      "slot": "lifts_and_hoists",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "crowbar_01",
+      "slot": "lifts_and_hoists",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "measuring_tape_01",
+      "slot": "lifts_and_hoists",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "overhead_crane",
+      "slot": "lifts_and_hoists",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "tire_pump",
+      "slot": "lifts_and_hoists",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "wooden_hammer_01",
+      "slot": "lifts_and_hoists",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Barrel_01",
       "slot": "oil_service",
-      "decision": "rejected",
-      "reason": "over the per-slot cap",
-      "match": "drum",
-      "download_count": 23455
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Barrel_02",
+      "slot": "oil_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Lantern_01",
+      "slot": "oil_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "crowbar_01",
+      "slot": "oil_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "measuring_tape_01",
+      "slot": "oil_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "overhead_crane",
+      "slot": "oil_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "tire_pump",
+      "slot": "oil_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "wooden_hammer_01",
+      "slot": "oil_service",
+      "decision": "skipped",
+      "reason": "already stored"
     },
     {
       "candidate_id": "wooden_barrels_01",
@@ -31,7 +111,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "drum",
-      "download_count": 14668
+      "download_count": 14669
     },
     {
       "candidate_id": "small_oil_can_01",
@@ -55,7 +135,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "oil",
-      "download_count": 7119
+      "download_count": 7121
     },
     {
       "candidate_id": "small_lpg_tank",
@@ -71,7 +151,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "jerrycan",
-      "download_count": 4247
+      "download_count": 4250
     },
     {
       "candidate_id": "cleaner_tin_01",
@@ -130,12 +210,196 @@
       "download_count": 1804
     },
     {
-      "candidate_id": "pipe_wrench",
+      "candidate_id": "Barrel_01",
+      "slot": "electrical_diagnostics",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Barrel_02",
+      "slot": "electrical_diagnostics",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Lantern_01",
+      "slot": "electrical_diagnostics",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "crowbar_01",
+      "slot": "electrical_diagnostics",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "measuring_tape_01",
+      "slot": "electrical_diagnostics",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "overhead_crane",
+      "slot": "electrical_diagnostics",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "tire_pump",
+      "slot": "electrical_diagnostics",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "wooden_hammer_01",
+      "slot": "electrical_diagnostics",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Barrel_01",
+      "slot": "battery_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Barrel_02",
+      "slot": "battery_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Lantern_01",
+      "slot": "battery_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "crowbar_01",
+      "slot": "battery_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "measuring_tape_01",
+      "slot": "battery_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "overhead_crane",
+      "slot": "battery_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "tire_pump",
+      "slot": "battery_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "wooden_hammer_01",
+      "slot": "battery_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Barrel_01",
+      "slot": "air_and_pneumatics",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Barrel_02",
+      "slot": "air_and_pneumatics",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Lantern_01",
+      "slot": "air_and_pneumatics",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "crowbar_01",
+      "slot": "air_and_pneumatics",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "measuring_tape_01",
+      "slot": "air_and_pneumatics",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "overhead_crane",
+      "slot": "air_and_pneumatics",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "tire_pump",
+      "slot": "air_and_pneumatics",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "wooden_hammer_01",
+      "slot": "air_and_pneumatics",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Barrel_01",
       "slot": "tool_storage",
-      "decision": "rejected",
-      "reason": "over the per-slot cap",
-      "match": "toolbox",
-      "download_count": 7389
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Barrel_02",
+      "slot": "tool_storage",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Lantern_01",
+      "slot": "tool_storage",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "crowbar_01",
+      "slot": "tool_storage",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "measuring_tape_01",
+      "slot": "tool_storage",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "overhead_crane",
+      "slot": "tool_storage",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "tire_pump",
+      "slot": "tool_storage",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "wooden_hammer_01",
+      "slot": "tool_storage",
+      "decision": "skipped",
+      "reason": "already stored"
     },
     {
       "candidate_id": "tool_cart",
@@ -151,23 +415,55 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "tool chest",
-      "download_count": 2360
+      "download_count": 2361
     },
     {
-      "candidate_id": "bench_vice_01",
+      "candidate_id": "Barrel_01",
       "slot": "workbenches_and_tools",
-      "decision": "rejected",
-      "reason": "over the per-slot cap",
-      "match": "bench vice",
-      "download_count": 7517
+      "decision": "skipped",
+      "reason": "already stored"
     },
     {
-      "candidate_id": "pipe_wrench",
+      "candidate_id": "Barrel_02",
       "slot": "workbenches_and_tools",
-      "decision": "rejected",
-      "reason": "over the per-slot cap",
-      "match": "pipe wrench",
-      "download_count": 7389
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Lantern_01",
+      "slot": "workbenches_and_tools",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "crowbar_01",
+      "slot": "workbenches_and_tools",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "measuring_tape_01",
+      "slot": "workbenches_and_tools",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "overhead_crane",
+      "slot": "workbenches_and_tools",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "tire_pump",
+      "slot": "workbenches_and_tools",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "wooden_hammer_01",
+      "slot": "workbenches_and_tools",
+      "decision": "skipped",
+      "reason": "already stored"
     },
     {
       "candidate_id": "flathead_screwdriver",
@@ -207,7 +503,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "hammer",
-      "download_count": 2385
+      "download_count": 2386
     },
     {
       "candidate_id": "combination_wrench",
@@ -271,7 +567,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "drill press",
-      "download_count": 779
+      "download_count": 780
     },
     {
       "candidate_id": "rusted_hacksaw",
@@ -306,28 +602,156 @@
       "download_count": 584
     },
     {
+      "candidate_id": "Barrel_01",
+      "slot": "tyre_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Barrel_02",
+      "slot": "tyre_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Lantern_01",
+      "slot": "tyre_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "crowbar_01",
+      "slot": "tyre_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "measuring_tape_01",
+      "slot": "tyre_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "overhead_crane",
+      "slot": "tyre_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "tire_pump",
+      "slot": "tyre_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "wooden_hammer_01",
+      "slot": "tyre_service",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
       "candidate_id": "wooden_axe_03",
       "slot": "tyre_service",
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "jack",
-      "download_count": 4839
+      "download_count": 4840
+    },
+    {
+      "candidate_id": "Barrel_01",
+      "slot": "dyno_and_tuning",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Barrel_02",
+      "slot": "dyno_and_tuning",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Lantern_01",
+      "slot": "dyno_and_tuning",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "crowbar_01",
+      "slot": "dyno_and_tuning",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "measuring_tape_01",
+      "slot": "dyno_and_tuning",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "overhead_crane",
+      "slot": "dyno_and_tuning",
+      "decision": "skipped",
+      "reason": "already stored"
     },
     {
       "candidate_id": "tire_pump",
-      "slot": "tyre_service",
-      "decision": "rejected",
-      "reason": "over the per-slot cap",
-      "match": "tire",
-      "download_count": 2769
+      "slot": "dyno_and_tuning",
+      "decision": "skipped",
+      "reason": "already stored"
     },
     {
-      "candidate_id": "lightbulb_01",
+      "candidate_id": "wooden_hammer_01",
+      "slot": "dyno_and_tuning",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Barrel_01",
       "slot": "lighting",
-      "decision": "rejected",
-      "reason": "over the per-slot cap",
-      "match": "lamp",
-      "download_count": 24878
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Barrel_02",
+      "slot": "lighting",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Lantern_01",
+      "slot": "lighting",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "crowbar_01",
+      "slot": "lighting",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "measuring_tape_01",
+      "slot": "lighting",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "overhead_crane",
+      "slot": "lighting",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "tire_pump",
+      "slot": "lighting",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "wooden_hammer_01",
+      "slot": "lighting",
+      "decision": "skipped",
+      "reason": "already stored"
     },
     {
       "candidate_id": "desk_lamp_arm_01",
@@ -335,7 +759,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "lamp",
-      "download_count": 22731
+      "download_count": 22732
     },
     {
       "candidate_id": "wooden_lantern_01",
@@ -343,7 +767,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "lantern",
-      "download_count": 18232
+      "download_count": 18233
     },
     {
       "candidate_id": "brass_diya_lantern",
@@ -351,7 +775,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "lamp",
-      "download_count": 14244
+      "download_count": 14246
     },
     {
       "candidate_id": "industrial_wall_lamp",
@@ -367,7 +791,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "lamp",
-      "download_count": 7517
+      "download_count": 7519
     },
     {
       "candidate_id": "spinning_wheel_01",
@@ -391,7 +815,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "lamp",
-      "download_count": 5532
+      "download_count": 5533
     },
     {
       "candidate_id": "small_plastic_torch",
@@ -399,7 +823,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "flashlight",
-      "download_count": 4784
+      "download_count": 4786
     },
     {
       "candidate_id": "hanging_industrial_lamp",
@@ -415,7 +839,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "flood light",
-      "download_count": 3522
+      "download_count": 3523
     },
     {
       "candidate_id": "pull_chain_light_socket",
@@ -439,7 +863,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "flashlight",
-      "download_count": 2243
+      "download_count": 2244
     },
     {
       "candidate_id": "portable_welding_cart",
@@ -463,7 +887,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "work light",
-      "download_count": 1321
+      "download_count": 1322
     },
     {
       "candidate_id": "pastic_torch_6v",
@@ -506,12 +930,60 @@
       "download_count": 584
     },
     {
+      "candidate_id": "Barrel_01",
+      "slot": "furniture",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Barrel_02",
+      "slot": "furniture",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Lantern_01",
+      "slot": "furniture",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "crowbar_01",
+      "slot": "furniture",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "measuring_tape_01",
+      "slot": "furniture",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "overhead_crane",
+      "slot": "furniture",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "tire_pump",
+      "slot": "furniture",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "wooden_hammer_01",
+      "slot": "furniture",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
       "candidate_id": "modern_arm_chair_01",
       "slot": "furniture",
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "chair",
-      "download_count": 54885
+      "download_count": 54886
     },
     {
       "candidate_id": "book_encyclopedia_set_01",
@@ -543,7 +1015,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "shelf",
-      "download_count": 45555
+      "download_count": 45556
     },
     {
       "candidate_id": "outdoor_table_chair_set_01",
@@ -551,7 +1023,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "chair",
-      "download_count": 44412
+      "download_count": 44415
     },
     {
       "candidate_id": "GreenChair_01",
@@ -559,7 +1031,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "chair",
-      "download_count": 42952
+      "download_count": 42955
     },
     {
       "candidate_id": "ClassicConsole_01",
@@ -567,7 +1039,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "table",
-      "download_count": 40422
+      "download_count": 40426
     },
     {
       "candidate_id": "GothicCommode_01",
@@ -575,7 +1047,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "shelves",
-      "download_count": 39808
+      "download_count": 39813
     },
     {
       "candidate_id": "WoodenTable_01",
@@ -583,7 +1055,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "table",
-      "download_count": 35451
+      "download_count": 35452
     },
     {
       "candidate_id": "Ottoman_01",
@@ -591,7 +1063,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "stool",
-      "download_count": 35446
+      "download_count": 35447
     },
     {
       "candidate_id": "plastic_monobloc_chair_01",
@@ -599,7 +1071,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "chair",
-      "download_count": 34782
+      "download_count": 34783
     },
     {
       "candidate_id": "ArmChair_01",
@@ -615,7 +1087,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "shelves",
-      "download_count": 33881
+      "download_count": 33882
     },
     {
       "candidate_id": "wooden_picnic_table",
@@ -655,7 +1127,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "shelves",
-      "download_count": 28893
+      "download_count": 28894
     },
     {
       "candidate_id": "metal_trash_can",
@@ -663,7 +1135,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "bin",
-      "download_count": 28881
+      "download_count": 28883
     },
     {
       "candidate_id": "mid_century_lounge_chair",
@@ -671,7 +1143,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "chair",
-      "download_count": 24989
+      "download_count": 24996
     },
     {
       "candidate_id": "WoodenTable_02",
@@ -783,7 +1255,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "table",
-      "download_count": 18939
+      "download_count": 18941
     },
     {
       "candidate_id": "modern_coffee_table_01",
@@ -807,7 +1279,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "cabinet",
-      "download_count": 18328
+      "download_count": 18330
     },
     {
       "candidate_id": "dining_chair_02",
@@ -831,7 +1303,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "table",
-      "download_count": 17381
+      "download_count": 17382
     },
     {
       "candidate_id": "drawer_cabinet",
@@ -847,7 +1319,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "table",
-      "download_count": 16012
+      "download_count": 16014
     },
     {
       "candidate_id": "side_table_tall_01",
@@ -863,7 +1335,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "table",
-      "download_count": 15225
+      "download_count": 15229
     },
     {
       "candidate_id": "small_wooden_table_01",
@@ -887,7 +1359,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "stool",
-      "download_count": 13522
+      "download_count": 13523
     },
     {
       "candidate_id": "wooden_stool_01",
@@ -895,7 +1367,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "stool",
-      "download_count": 13303
+      "download_count": 13304
     },
     {
       "candidate_id": "folding_wooden_stool",
@@ -919,7 +1391,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "bin",
-      "download_count": 12104
+      "download_count": 12105
     },
     {
       "candidate_id": "gothic_coffee_table",
@@ -927,7 +1399,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "table",
-      "download_count": 11788
+      "download_count": 11792
     },
     {
       "candidate_id": "wooden_bookshelf_worn",
@@ -951,7 +1423,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "table",
-      "download_count": 9994
+      "download_count": 9996
     },
     {
       "candidate_id": "water_manhole_cover",
@@ -959,7 +1431,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "bin",
-      "download_count": 9892
+      "download_count": 9894
     },
     {
       "candidate_id": "bar_chair_round_01",
@@ -975,7 +1447,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "table",
-      "download_count": 9262
+      "download_count": 9263
     },
     {
       "candidate_id": "painted_wooden_nightstand",
@@ -983,7 +1455,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "table",
-      "download_count": 9031
+      "download_count": 9032
     },
     {
       "candidate_id": "chinese_armchair",
@@ -1015,7 +1487,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "bench",
-      "download_count": 7517
+      "download_count": 7519
     },
     {
       "candidate_id": "portable_generator",
@@ -1023,7 +1495,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "table",
-      "download_count": 7478
+      "download_count": 7480
     },
     {
       "candidate_id": "pipe_wrench",
@@ -1095,7 +1567,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "stool",
-      "download_count": 5083
+      "download_count": 5086
     },
     {
       "candidate_id": "worn_metal_rack",
@@ -1103,7 +1575,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "shelves",
-      "download_count": 4898
+      "download_count": 4899
     },
     {
       "candidate_id": "gallinera_chair",
@@ -1119,7 +1591,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "table",
-      "download_count": 4395
+      "download_count": 4397
     },
     {
       "candidate_id": "painted_wooden_bench",
@@ -1135,7 +1607,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "bin",
-      "download_count": 4278
+      "download_count": 4282
     },
     {
       "candidate_id": "tool_cart",
@@ -1151,7 +1623,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "bin",
-      "download_count": 4243
+      "download_count": 4244
     },
     {
       "candidate_id": "drain_cleaner",
@@ -1183,7 +1655,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "ladder",
-      "download_count": 2820
+      "download_count": 2821
     },
     {
       "candidate_id": "plastic_crate_03",
@@ -1191,7 +1663,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "bin",
-      "download_count": 2715
+      "download_count": 2716
     },
     {
       "candidate_id": "industrial_storage_cart",
@@ -1207,7 +1679,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "bin",
-      "download_count": 2434
+      "download_count": 2435
     },
     {
       "candidate_id": "hand_truck",
@@ -1247,7 +1719,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "cart",
-      "download_count": 1888
+      "download_count": 1889
     },
     {
       "candidate_id": "old_military_compressor",
@@ -1322,12 +1794,60 @@
       "download_count": 623
     },
     {
+      "candidate_id": "Barrel_01",
+      "slot": "ventilation",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Barrel_02",
+      "slot": "ventilation",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "Lantern_01",
+      "slot": "ventilation",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "crowbar_01",
+      "slot": "ventilation",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "measuring_tape_01",
+      "slot": "ventilation",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "overhead_crane",
+      "slot": "ventilation",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "tire_pump",
+      "slot": "ventilation",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
+      "candidate_id": "wooden_hammer_01",
+      "slot": "ventilation",
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
       "candidate_id": "exterior_aircon_unit",
       "slot": "ventilation",
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "vent",
-      "download_count": 27283
+      "download_count": 27284
     },
     {
       "candidate_id": "modular_airduct_rectangular_01",
@@ -1335,7 +1855,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "airduct",
-      "download_count": 21830
+      "download_count": 21831
     },
     {
       "candidate_id": "modular_pipes",
@@ -1343,7 +1863,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "duct",
-      "download_count": 12104
+      "download_count": 12105
     },
     {
       "candidate_id": "modular_metal_gutter",
@@ -1359,7 +1879,7 @@
       "decision": "rejected",
       "reason": "over the per-slot cap",
       "match": "airduct",
-      "download_count": 8505
+      "download_count": 8506
     },
     {
       "candidate_id": "modular_pipes_plastic_01",
@@ -1370,46 +1890,32 @@
       "download_count": 8222
     },
     {
-      "candidate_id": "overhead_crane",
-      "slot": "lifts_and_hoists",
-      "name": "Overhead Crane",
-      "match": "overhead crane",
-      "download_count": 786,
-      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/overhead_crane/overhead_crane_1k.gltf",
-      "source_url": "https://polyhaven.com/a/overhead_crane",
-      "asset_id": "G3D-PH-OVERHEAD_CRANE",
-      "decision": "accepted",
-      "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
-      "triangle_count": 89964,
-      "sha256": "ffd457a581d8d6be8a8348b4ef70314580f859561b0a663f25287de933619c4a"
-    },
-    {
-      "candidate_id": "Barrel_01",
+      "candidate_id": "wine_barrel_01",
       "slot": "oil_service",
-      "name": "Barrel_01",
-      "match": "oil barrel",
-      "download_count": 62066,
-      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Barrel_01/Barrel_01_1k.gltf",
-      "source_url": "https://polyhaven.com/a/Barrel_01",
-      "asset_id": "G3D-PH-BARREL_01",
-      "decision": "accepted",
-      "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
-      "triangle_count": 2682,
-      "sha256": "86c74e00b22de2ce1da5507b98f9179814d3f76631fa064980a3b09108af4d89"
-    },
-    {
-      "candidate_id": "Barrel_02",
-      "slot": "oil_service",
-      "name": "Barrel 02",
+      "name": "Wine Barrel 01",
       "match": "drum",
-      "download_count": 27917,
-      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Barrel_02/Barrel_02_1k.gltf",
-      "source_url": "https://polyhaven.com/a/Barrel_02",
-      "asset_id": "G3D-PH-BARREL_02",
+      "download_count": 27662,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wine_barrel_01/wine_barrel_01_1k.gltf",
+      "source_url": "https://polyhaven.com/a/wine_barrel_01",
+      "asset_id": "G3D-PH-WINE_BARREL_01",
       "decision": "accepted",
       "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
-      "triangle_count": 2688,
-      "sha256": "55a9d26bb16a50268974369363c3dfd14ee9fc4531ac55ea8ada693b2c5337cd"
+      "triangle_count": 10820,
+      "sha256": "2d2ba98fcca03651922ea7e75736d668dd7612788b297f87d72d58ea912fff5e"
+    },
+    {
+      "candidate_id": "barrel_03",
+      "slot": "oil_service",
+      "name": "Barrel 03",
+      "match": "drum",
+      "download_count": 23458,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/barrel_03/barrel_03_1k.gltf",
+      "source_url": "https://polyhaven.com/a/barrel_03",
+      "asset_id": "G3D-PH-BARREL_03",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
+      "triangle_count": 1473,
+      "sha256": "7db3b6cd60cb66889394516eeed860f2d886982913dfd930989bf97983d45d43"
     },
     {
       "candidate_id": "modular_electric_cables",
@@ -1434,20 +1940,6 @@
       "reason": "duplicate SHA-256 of an asset already stored"
     },
     {
-      "candidate_id": "tire_pump",
-      "slot": "air_and_pneumatics",
-      "name": "Tire Pump",
-      "match": "tire pump",
-      "download_count": 2769,
-      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/tire_pump/tire_pump_1k.gltf",
-      "source_url": "https://polyhaven.com/a/tire_pump",
-      "asset_id": "G3D-PH-TIRE_PUMP",
-      "decision": "accepted",
-      "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
-      "triangle_count": 6572,
-      "sha256": "94c3a7ba88a383434ac043f292f0099c316c4a4fb726587932132abff68f821d"
-    },
-    {
       "candidate_id": "old_military_compressor",
       "slot": "air_and_pneumatics",
       "name": "Old Military Compressor",
@@ -1463,79 +1955,109 @@
       "slot": "tool_storage",
       "name": "Metal Tool Chest",
       "match": "tool chest",
-      "download_count": 17609,
+      "download_count": 17611,
       "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_tool_chest/metal_tool_chest_1k.gltf",
       "source_url": "https://polyhaven.com/a/metal_tool_chest",
       "decision": "rejected",
       "reason": "duplicate SHA-256 of an asset already stored"
     },
     {
-      "candidate_id": "measuring_tape_01",
-      "slot": "tool_storage",
-      "name": "Measuring Tape 01",
-      "match": "toolbox",
-      "download_count": 7914,
-      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/measuring_tape_01/measuring_tape_01_1k.gltf",
-      "source_url": "https://polyhaven.com/a/measuring_tape_01",
-      "asset_id": "G3D-PH-MEASURING_TAPE_01",
-      "decision": "accepted",
-      "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
-      "triangle_count": 2868,
-      "sha256": "5f749bc436aaa8f81649bf62d941036dbe45bee98988be159aa64408b30cad49"
-    },
-    {
-      "candidate_id": "wooden_hammer_01",
+      "candidate_id": "pipe_wrench",
       "slot": "workbenches_and_tools",
-      "name": "Wooden Hammer 01",
-      "match": "hammer",
-      "download_count": 15624,
-      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_hammer_01/wooden_hammer_01_1k.gltf",
-      "source_url": "https://polyhaven.com/a/wooden_hammer_01",
-      "asset_id": "G3D-PH-WOODEN_HAMMER_01",
+      "name": "Pipe Wrench",
+      "match": "pipe wrench",
+      "download_count": 7389,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/pipe_wrench/pipe_wrench_1k.gltf",
+      "source_url": "https://polyhaven.com/a/pipe_wrench",
+      "asset_id": "G3D-PH-PIPE_WRENCH",
       "decision": "accepted",
       "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
-      "triangle_count": 3617,
-      "sha256": "89cdee2201d36db1c66bfe23bd41031007a55c76675a44497495843bafd388ea"
+      "triangle_count": 10746,
+      "sha256": "fd0c2316f85cfb5426584a03ee1f3433392047889b33f944e485aa4575f484d5"
     },
     {
-      "candidate_id": "crowbar_01",
+      "candidate_id": "bench_vice_01",
       "slot": "workbenches_and_tools",
-      "name": "Crowbar 01",
-      "match": "crowbar",
-      "download_count": 9080,
-      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/crowbar_01/crowbar_01_1k.gltf",
-      "source_url": "https://polyhaven.com/a/crowbar_01",
-      "asset_id": "G3D-PH-CROWBAR_01",
-      "decision": "accepted",
-      "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
-      "triangle_count": 2300,
-      "sha256": "35c16aa8fbfcd6d9149fc5968d50537d84424374cb7e92e52c2d7f638dbe029c"
+      "name": "Bench Vice 01",
+      "match": "bench vice",
+      "download_count": 7519,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/bench_vice_01/bench_vice_01_1k.gltf",
+      "source_url": "https://polyhaven.com/a/bench_vice_01",
+      "decision": "rejected",
+      "reason": "duplicate SHA-256 of an asset already stored"
     },
     {
-      "candidate_id": "Lantern_01",
+      "candidate_id": "pipe_wrench",
+      "slot": "workbenches_and_tools",
+      "name": "Pipe Wrench",
+      "match": "pipe wrench",
+      "download_count": 7389,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/pipe_wrench/pipe_wrench_1k.gltf",
+      "source_url": "https://polyhaven.com/a/pipe_wrench",
+      "decision": "rejected",
+      "reason": "duplicate SHA-256 of an asset already stored"
+    },
+    {
+      "candidate_id": "old_tyre",
+      "slot": "tyre_service",
+      "name": "Old Tyre",
+      "match": "tyre",
+      "download_count": 25360,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/old_tyre/old_tyre_1k.gltf",
+      "source_url": "https://polyhaven.com/a/old_tyre",
+      "asset_id": "G3D-PH-OLD_TYRE",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
+      "triangle_count": 2880,
+      "sha256": "1c8761858fa991bc0a3019633179f0230fbfe85b9eed24579fa8e511ea0f4831"
+    },
+    {
+      "candidate_id": "wooden_axe",
+      "slot": "tyre_service",
+      "name": "Wooden Axe",
+      "match": "jack",
+      "download_count": 6514,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_axe/wooden_axe_1k.gltf",
+      "source_url": "https://polyhaven.com/a/wooden_axe",
+      "asset_id": "G3D-PH-WOODEN_AXE",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
+      "triangle_count": 3348,
+      "sha256": "973bb8f483bcc37305d6598e1471baa617514301532b1dbc4afc4e531292dd44"
+    },
+    {
+      "candidate_id": "modern_ceiling_lamp_01",
       "slot": "lighting",
-      "name": "Lantern 01",
-      "match": "lamp",
-      "download_count": 67919,
-      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Lantern_01/Lantern_01_1k.gltf",
-      "source_url": "https://polyhaven.com/a/Lantern_01",
-      "asset_id": "G3D-PH-LANTERN_01",
+      "name": "Modern Ceiling Lamp 01",
+      "match": "hanging lamp",
+      "download_count": 31101,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf",
+      "source_url": "https://polyhaven.com/a/modern_ceiling_lamp_01",
+      "asset_id": "G3D-PH-MODERN_CEILING_LAMP_01",
       "decision": "accepted",
       "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
-      "triangle_count": 33902,
-      "sha256": "ab729c83274eff73be93cce64dcb9338919ce450c11b4a33b29f1b985e07a15c"
+      "triangle_count": 5602,
+      "sha256": "4e384c8d58881c942783d7f6b0bca0b32ab05e2a519e56b1f87bc4401fc297d6"
+    },
+    {
+      "candidate_id": "lightbulb_01",
+      "slot": "lighting",
+      "name": "Lightbulb 01",
+      "match": "lamp",
+      "download_count": 24878,
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/lightbulb_01/lightbulb_01_1k.gltf",
+      "source_url": "https://polyhaven.com/a/lightbulb_01",
+      "asset_id": "G3D-PH-LIGHTBULB_01",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, GLB validated, within the size and triangle limits",
+      "triangle_count": 4372,
+      "sha256": "65ed40a7fcde19b79230745ab6d82ccd11fd12ddbbd466e37232e32f5abf1ab2"
     },
     {
       "candidate_id": "*skipped_unmapped",
       "slot": "*",
       "decision": "skipped",
-      "reason": "skipped_unmapped: 503"
-    },
-    {
-      "candidate_id": "*skipped_budget",
-      "slot": "*",
-      "decision": "skipped",
-      "reason": "skipped_budget: 6"
+      "reason": "skipped_unmapped: 506"
     },
     {
       "candidate_id": "*skipped_missing_catalogue",
@@ -1544,56 +2066,44 @@
       "reason": "skipped_missing_catalogue: 1"
     },
     {
+      "candidate_id": "*skipped_budget",
+      "slot": "*",
+      "decision": "skipped",
+      "reason": "skipped_budget: 3"
+    },
+    {
       "candidate_id": "laminate_floor_02",
       "slot": "floor",
       "name": "Laminate Floor 02",
       "match": "floor",
-      "download_count": 512001,
-      "asset_id": "G3D-PH-TEX-LAMINATE_FLOOR_02",
-      "decision": "accepted",
-      "reason": "licence CC0-1.0 read from the source, maps valid, within the size limits",
-      "maps": [
-        "Diffuse",
-        "arm",
-        "nor_gl"
-      ]
+      "download_count": 512007,
+      "decision": "skipped",
+      "reason": "already stored"
     },
     {
       "candidate_id": "concrete_floor_worn_001",
       "slot": "floor",
       "name": "Concrete Floor Worn 001",
       "match": "concrete",
-      "download_count": 457822,
-      "asset_id": "G3D-PH-TEX-CONCRETE_FLOOR_WORN_001",
-      "decision": "accepted",
-      "reason": "licence CC0-1.0 read from the source, maps valid, within the size limits",
-      "maps": [
-        "Diffuse",
-        "arm",
-        "nor_gl"
-      ]
+      "download_count": 457830,
+      "decision": "skipped",
+      "reason": "already stored"
     },
     {
       "candidate_id": "asphalt_02",
       "slot": "floor",
       "name": "Asphalt 02",
       "match": "asphalt",
-      "download_count": 414223,
-      "asset_id": "G3D-PH-TEX-ASPHALT_02",
-      "decision": "accepted",
-      "reason": "licence CC0-1.0 read from the source, maps valid, within the size limits",
-      "maps": [
-        "Diffuse",
-        "arm",
-        "nor_gl"
-      ]
+      "download_count": 414239,
+      "decision": "skipped",
+      "reason": "already stored"
     },
     {
       "candidate_id": "marble_01",
       "slot": "floor",
       "name": "Marble 01",
       "match": "tiles",
-      "download_count": 318551,
+      "download_count": 318552,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1602,7 +2112,7 @@
       "slot": "floor",
       "name": "Metal Plate",
       "match": "industrial",
-      "download_count": 316889,
+      "download_count": 316894,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1611,7 +2121,7 @@
       "slot": "floor",
       "name": "Wood Floor",
       "match": "floor",
-      "download_count": 300538,
+      "download_count": 300544,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1638,7 +2148,7 @@
       "slot": "floor",
       "name": "Granite Tile",
       "match": "floor",
-      "download_count": 160964,
+      "download_count": 160970,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1665,7 +2175,7 @@
       "slot": "floor",
       "name": "Laminate Floor 03",
       "match": "floor",
-      "download_count": 142379,
+      "download_count": 142380,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1674,7 +2184,7 @@
       "slot": "floor",
       "name": "Concrete Layers 02",
       "match": "concrete",
-      "download_count": 140243,
+      "download_count": 140244,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1683,7 +2193,7 @@
       "slot": "floor",
       "name": "Wood Planks",
       "match": "floor",
-      "download_count": 139712,
+      "download_count": 139715,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1692,7 +2202,7 @@
       "slot": "floor",
       "name": "Stone Tiles 02",
       "match": "floor",
-      "download_count": 136867,
+      "download_count": 136870,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1710,7 +2220,7 @@
       "slot": "floor",
       "name": "Floor Tiles 02",
       "match": "floor",
-      "download_count": 124554,
+      "download_count": 124558,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1719,7 +2229,7 @@
       "slot": "floor",
       "name": "Rubber Tiles",
       "match": "floor",
-      "download_count": 123443,
+      "download_count": 123446,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1728,7 +2238,7 @@
       "slot": "floor",
       "name": "Wood Floor Worn",
       "match": "floor",
-      "download_count": 120537,
+      "download_count": 120540,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1755,7 +2265,7 @@
       "slot": "floor",
       "name": "Tiled Floor 001",
       "match": "floor",
-      "download_count": 116716,
+      "download_count": 116722,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1773,7 +2283,7 @@
       "slot": "floor",
       "name": "Gravel Embedded Concrete",
       "match": "concrete",
-      "download_count": 111278,
+      "download_count": 111280,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1782,7 +2292,7 @@
       "slot": "floor",
       "name": "Blue Metal Plate",
       "match": "industrial",
-      "download_count": 106267,
+      "download_count": 106274,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1791,7 +2301,7 @@
       "slot": "floor",
       "name": "Gravel Concrete 03",
       "match": "concrete",
-      "download_count": 105154,
+      "download_count": 105160,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1800,7 +2310,7 @@
       "slot": "floor",
       "name": "Concrete Floor 01",
       "match": "concrete",
-      "download_count": 102127,
+      "download_count": 102128,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1809,7 +2319,7 @@
       "slot": "floor",
       "name": "Square Floor",
       "match": "floor",
-      "download_count": 99003,
+      "download_count": 99006,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1818,7 +2328,7 @@
       "slot": "floor",
       "name": "Floor Tiles 08",
       "match": "floor",
-      "download_count": 95686,
+      "download_count": 95690,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1827,7 +2337,7 @@
       "slot": "floor",
       "name": "Dark Wooden Planks",
       "match": "floor",
-      "download_count": 94861,
+      "download_count": 94862,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1836,7 +2346,7 @@
       "slot": "floor",
       "name": "Concrete",
       "match": "concrete",
-      "download_count": 92644,
+      "download_count": 92648,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1845,7 +2355,7 @@
       "slot": "floor",
       "name": "Dirty Carpet",
       "match": "floor",
-      "download_count": 89856,
+      "download_count": 89861,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1854,7 +2364,7 @@
       "slot": "floor",
       "name": "Granular Concrete",
       "match": "concrete",
-      "download_count": 89674,
+      "download_count": 89676,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1863,7 +2373,7 @@
       "slot": "floor",
       "name": "Herringbone Parquet",
       "match": "floor",
-      "download_count": 88316,
+      "download_count": 88321,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1872,7 +2382,7 @@
       "slot": "floor",
       "name": "Concrete Floor Painted",
       "match": "concrete",
-      "download_count": 88186,
+      "download_count": 88187,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1899,7 +2409,7 @@
       "slot": "floor",
       "name": "Plank Flooring 04",
       "match": "floor",
-      "download_count": 78129,
+      "download_count": 78131,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1917,7 +2427,7 @@
       "slot": "floor",
       "name": "Asphalt 01",
       "match": "asphalt",
-      "download_count": 74448,
+      "download_count": 74454,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1926,7 +2436,7 @@
       "slot": "floor",
       "name": "Asphalt Pit Lane",
       "match": "asphalt",
-      "download_count": 71842,
+      "download_count": 71846,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1935,7 +2445,7 @@
       "slot": "floor",
       "name": "Cobblestone Floor 04",
       "match": "floor",
-      "download_count": 69162,
+      "download_count": 69163,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1944,7 +2454,7 @@
       "slot": "floor",
       "name": "Interior Tiles",
       "match": "floor",
-      "download_count": 67778,
+      "download_count": 67782,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1962,7 +2472,7 @@
       "slot": "floor",
       "name": "Floor Tiles 04",
       "match": "floor",
-      "download_count": 66344,
+      "download_count": 66346,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1971,7 +2481,7 @@
       "slot": "floor",
       "name": "Rough Concrete",
       "match": "concrete",
-      "download_count": 65753,
+      "download_count": 65756,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1980,7 +2490,7 @@
       "slot": "floor",
       "name": "Painted Concrete 02",
       "match": "concrete",
-      "download_count": 65413,
+      "download_count": 65415,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -1998,7 +2508,7 @@
       "slot": "floor",
       "name": "Asphalt Track",
       "match": "asphalt",
-      "download_count": 61407,
+      "download_count": 61411,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2016,7 +2526,7 @@
       "slot": "floor",
       "name": "Garage Floor",
       "match": "concrete",
-      "download_count": 60288,
+      "download_count": 60289,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2025,7 +2535,7 @@
       "slot": "floor",
       "name": "Stone Tiles",
       "match": "floor",
-      "download_count": 60118,
+      "download_count": 60120,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2034,7 +2544,7 @@
       "slot": "floor",
       "name": "Hexagonal Concrete Paving",
       "match": "concrete",
-      "download_count": 58691,
+      "download_count": 58692,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2052,7 +2562,7 @@
       "slot": "floor",
       "name": "Monastery Stone Floor",
       "match": "floor",
-      "download_count": 57706,
+      "download_count": 57707,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2061,7 +2571,7 @@
       "slot": "floor",
       "name": "Brick Floor 002",
       "match": "concrete",
-      "download_count": 57315,
+      "download_count": 57316,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2079,7 +2589,7 @@
       "slot": "floor",
       "name": "Long White Tiles",
       "match": "tiles",
-      "download_count": 57093,
+      "download_count": 57095,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2088,7 +2598,7 @@
       "slot": "floor",
       "name": "Concrete Pavement",
       "match": "concrete",
-      "download_count": 56014,
+      "download_count": 56017,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2124,7 +2634,7 @@
       "slot": "floor",
       "name": "Cobblestone Floor 08",
       "match": "floor",
-      "download_count": 52577,
+      "download_count": 52579,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2160,7 +2670,7 @@
       "slot": "floor",
       "name": "Patio Tiles",
       "match": "floor",
-      "download_count": 50085,
+      "download_count": 50086,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2178,7 +2688,7 @@
       "slot": "floor",
       "name": "Hangar Concrete Floor",
       "match": "concrete",
-      "download_count": 47615,
+      "download_count": 47617,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2196,7 +2706,7 @@
       "slot": "floor",
       "name": "Floor Pattern 02",
       "match": "floor",
-      "download_count": 45924,
+      "download_count": 45925,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2214,7 +2724,7 @@
       "slot": "floor",
       "name": "Plank Flooring",
       "match": "floor",
-      "download_count": 42724,
+      "download_count": 42725,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2223,7 +2733,7 @@
       "slot": "floor",
       "name": "Cracked Concrete",
       "match": "concrete",
-      "download_count": 42699,
+      "download_count": 42706,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2232,7 +2742,7 @@
       "slot": "floor",
       "name": "Asphalt 06",
       "match": "asphalt",
-      "download_count": 40813,
+      "download_count": 40816,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2259,7 +2769,7 @@
       "slot": "floor",
       "name": "Old Wood Floor",
       "match": "floor",
-      "download_count": 38809,
+      "download_count": 38810,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2268,7 +2778,7 @@
       "slot": "floor",
       "name": "Clean Asphalt",
       "match": "asphalt",
-      "download_count": 37222,
+      "download_count": 37232,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2277,7 +2787,7 @@
       "slot": "floor",
       "name": "Brushed Concrete 03",
       "match": "concrete",
-      "download_count": 36882,
+      "download_count": 36883,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2304,7 +2814,7 @@
       "slot": "floor",
       "name": "Concrete Floor Damaged 01",
       "match": "concrete",
-      "download_count": 35682,
+      "download_count": 35684,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2313,7 +2823,7 @@
       "slot": "floor",
       "name": "Pebble Cemented Floor",
       "match": "floor",
-      "download_count": 34831,
+      "download_count": 34832,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2322,7 +2832,7 @@
       "slot": "floor",
       "name": "Mossy Cobblestone",
       "match": "floor",
-      "download_count": 34091,
+      "download_count": 34093,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2340,7 +2850,7 @@
       "slot": "floor",
       "name": "Plank Flooring 03",
       "match": "floor",
-      "download_count": 31859,
+      "download_count": 31861,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2349,7 +2859,7 @@
       "slot": "floor",
       "name": "Gravel Floor 02",
       "match": "floor",
-      "download_count": 31689,
+      "download_count": 31690,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2394,7 +2904,7 @@
       "slot": "floor",
       "name": "Worn Tile Floor",
       "match": "floor",
-      "download_count": 29272,
+      "download_count": 29274,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2403,7 +2913,7 @@
       "slot": "floor",
       "name": "Concrete Floor",
       "match": "concrete",
-      "download_count": 29098,
+      "download_count": 29102,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2439,7 +2949,7 @@
       "slot": "floor",
       "name": "Stone Embedded Tiles",
       "match": "tiles",
-      "download_count": 27436,
+      "download_count": 27437,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2448,7 +2958,7 @@
       "slot": "floor",
       "name": "Stone Tiles 03",
       "match": "floor",
-      "download_count": 25479,
+      "download_count": 25480,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2511,7 +3021,7 @@
       "slot": "floor",
       "name": "Concrete Tile Facade",
       "match": "concrete",
-      "download_count": 23549,
+      "download_count": 23550,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2520,7 +3030,7 @@
       "slot": "floor",
       "name": "Rubberized Track",
       "match": "floor",
-      "download_count": 23091,
+      "download_count": 23093,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2538,7 +3048,7 @@
       "slot": "floor",
       "name": "Concrete Pavers",
       "match": "concrete",
-      "download_count": 21988,
+      "download_count": 21989,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2574,7 +3084,7 @@
       "slot": "floor",
       "name": "Brown Floor Tilles",
       "match": "floor",
-      "download_count": 20339,
+      "download_count": 20342,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2583,7 +3093,7 @@
       "slot": "floor",
       "name": "Cracked Red Ground",
       "match": "floor",
-      "download_count": 19979,
+      "download_count": 19985,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2592,7 +3102,7 @@
       "slot": "floor",
       "name": "Concrete Moss",
       "match": "concrete",
-      "download_count": 19779,
+      "download_count": 19780,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2601,7 +3111,7 @@
       "slot": "floor",
       "name": "Pavement 05",
       "match": "floor",
-      "download_count": 19404,
+      "download_count": 19408,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2628,7 +3138,7 @@
       "slot": "floor",
       "name": "Plank Flooring 02",
       "match": "floor",
-      "download_count": 18751,
+      "download_count": 18752,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2664,7 +3174,7 @@
       "slot": "floor",
       "name": "Running Track",
       "match": "floor",
-      "download_count": 18090,
+      "download_count": 18091,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2673,7 +3183,7 @@
       "slot": "floor",
       "name": "Square Tiles",
       "match": "tiles",
-      "download_count": 17899,
+      "download_count": 17900,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2736,7 +3246,7 @@
       "slot": "floor",
       "name": "Slate Floor 02",
       "match": "floor",
-      "download_count": 16102,
+      "download_count": 16103,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2763,7 +3273,7 @@
       "slot": "floor",
       "name": "Square Concrete Pavers",
       "match": "concrete",
-      "download_count": 15396,
+      "download_count": 15397,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2772,7 +3282,7 @@
       "slot": "floor",
       "name": "Old Wooden Floor 03",
       "match": "floor",
-      "download_count": 14818,
+      "download_count": 14824,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2808,7 +3318,7 @@
       "slot": "floor",
       "name": "Linoleum Brown",
       "match": "floor",
-      "download_count": 12829,
+      "download_count": 12852,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2817,7 +3327,7 @@
       "slot": "floor",
       "name": "Cobblestone Floor 06",
       "match": "floor",
-      "download_count": 12628,
+      "download_count": 12629,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2826,7 +3336,7 @@
       "slot": "floor",
       "name": "Concrete Floor 03",
       "match": "concrete",
-      "download_count": 12343,
+      "download_count": 12344,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2835,7 +3345,7 @@
       "slot": "floor",
       "name": "Marble Mosaic Tiles",
       "match": "floor",
-      "download_count": 11714,
+      "download_count": 11717,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2853,7 +3363,7 @@
       "slot": "floor",
       "name": "Damaged Concrete Floor",
       "match": "concrete",
-      "download_count": 11327,
+      "download_count": 11330,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2862,7 +3372,7 @@
       "slot": "floor",
       "name": "Raw Wooden Floor 01",
       "match": "floor",
-      "download_count": 11223,
+      "download_count": 11229,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2880,7 +3390,7 @@
       "slot": "floor",
       "name": "Grey Cartago 03",
       "match": "floor",
-      "download_count": 11037,
+      "download_count": 11040,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2889,7 +3399,7 @@
       "slot": "floor",
       "name": "Wooden Floor 01",
       "match": "floor",
-      "download_count": 10919,
+      "download_count": 10923,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2898,7 +3408,7 @@
       "slot": "floor",
       "name": "Brushed Concrete 04",
       "match": "concrete",
-      "download_count": 10909,
+      "download_count": 10917,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2961,7 +3471,7 @@
       "slot": "floor",
       "name": "Mossy Brick Floor",
       "match": "floor",
-      "download_count": 9481,
+      "download_count": 9482,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2970,7 +3480,7 @@
       "slot": "floor",
       "name": "Cobblestone Embedded Asphalt",
       "match": "asphalt",
-      "download_count": 9477,
+      "download_count": 9478,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -2979,7 +3489,7 @@
       "slot": "floor",
       "name": "Granite Tile 02",
       "match": "floor",
-      "download_count": 9382,
+      "download_count": 9385,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3024,7 +3534,7 @@
       "slot": "floor",
       "name": "Cracked Concrete 02",
       "match": "concrete",
-      "download_count": 8532,
+      "download_count": 8535,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3033,7 +3543,7 @@
       "slot": "floor",
       "name": "Gravel Floor 04",
       "match": "floor",
-      "download_count": 8311,
+      "download_count": 8313,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3051,7 +3561,7 @@
       "slot": "floor",
       "name": "Concrete Pavers 02",
       "match": "concrete",
-      "download_count": 8133,
+      "download_count": 8134,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3060,7 +3570,7 @@
       "slot": "floor",
       "name": "Gravel Concrete 04",
       "match": "concrete",
-      "download_count": 8047,
+      "download_count": 8048,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3114,7 +3624,7 @@
       "slot": "floor",
       "name": "Raked Dirt",
       "match": "floor",
-      "download_count": 7385,
+      "download_count": 7387,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3123,7 +3633,7 @@
       "slot": "floor",
       "name": "Worn Asphalt",
       "match": "asphalt",
-      "download_count": 7346,
+      "download_count": 7349,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3173,20 +3683,20 @@
       "reason": "over the per-slot cap"
     },
     {
+      "candidate_id": "tatami_mat",
+      "slot": "floor",
+      "name": "Tatami Mat",
+      "match": "floor",
+      "download_count": 6678,
+      "decision": "rejected",
+      "reason": "over the per-slot cap"
+    },
+    {
       "candidate_id": "herringbone_concrete_tile",
       "slot": "floor",
       "name": "Herringbone Concrete Tile",
       "match": "concrete",
       "download_count": 6677,
-      "decision": "rejected",
-      "reason": "over the per-slot cap"
-    },
-    {
-      "candidate_id": "tatami_mat",
-      "slot": "floor",
-      "name": "Tatami Mat",
-      "match": "floor",
-      "download_count": 6675,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3213,7 +3723,7 @@
       "slot": "floor",
       "name": "Terracotta Floor Tiles",
       "match": "floor",
-      "download_count": 6337,
+      "download_count": 6339,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3222,7 +3732,7 @@
       "slot": "floor",
       "name": "Dirty Tiles",
       "match": "floor",
-      "download_count": 6276,
+      "download_count": 6278,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3240,7 +3750,7 @@
       "slot": "floor",
       "name": "Wooden Floor 02",
       "match": "floor",
-      "download_count": 6173,
+      "download_count": 6175,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3276,7 +3786,7 @@
       "slot": "floor",
       "name": "Multicolored Pebble Floor",
       "match": "floor",
-      "download_count": 5158,
+      "download_count": 5159,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3312,7 +3822,7 @@
       "slot": "floor",
       "name": "Patterned Terracotta Tiling",
       "match": "floor",
-      "download_count": 4756,
+      "download_count": 4758,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3321,7 +3831,7 @@
       "slot": "floor",
       "name": "Asphalt 07",
       "match": "asphalt",
-      "download_count": 4689,
+      "download_count": 4690,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3339,7 +3849,7 @@
       "slot": "floor",
       "name": "Gravel Embedded Concrete 02",
       "match": "concrete",
-      "download_count": 4358,
+      "download_count": 4365,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3366,7 +3876,7 @@
       "slot": "floor",
       "name": "Anti Skid Tiles",
       "match": "tiles",
-      "download_count": 4018,
+      "download_count": 4019,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3393,7 +3903,7 @@
       "slot": "floor",
       "name": "Road Damaged 2",
       "match": "asphalt",
-      "download_count": 3602,
+      "download_count": 3603,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3456,7 +3966,7 @@
       "slot": "floor",
       "name": "Embedded Plank Flooring",
       "match": "floor",
-      "download_count": 2493,
+      "download_count": 2494,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3465,7 +3975,7 @@
       "slot": "floor",
       "name": "Concrete Pavers 03",
       "match": "concrete",
-      "download_count": 2129,
+      "download_count": 2130,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3474,7 +3984,7 @@
       "slot": "floor",
       "name": "Old Mosaic Floor",
       "match": "floor",
-      "download_count": 2051,
+      "download_count": 2052,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3492,7 +4002,7 @@
       "slot": "floor",
       "name": "Cobblestone 04",
       "match": "concrete",
-      "download_count": 1805,
+      "download_count": 1806,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3501,7 +4011,7 @@
       "slot": "floor",
       "name": "Road Damaged Clean",
       "match": "asphalt",
-      "download_count": 1419,
+      "download_count": 1424,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3510,7 +4020,7 @@
       "slot": "floor",
       "name": "Square Pavers",
       "match": "floor",
-      "download_count": 1297,
+      "download_count": 1298,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3519,7 +4029,7 @@
       "slot": "floor",
       "name": "Worn Brick Path",
       "match": "floor",
-      "download_count": 1239,
+      "download_count": 1240,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3555,7 +4065,7 @@
       "slot": "floor",
       "name": "Stadium Limestone Gravel Floor",
       "match": "floor",
-      "download_count": 434,
+      "download_count": 436,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3564,30 +4074,18 @@
       "slot": "wall",
       "name": "Beige Wall 001",
       "match": "wall",
-      "download_count": 436432,
-      "asset_id": "G3D-PH-TEX-BEIGE_WALL_001",
-      "decision": "accepted",
-      "reason": "licence CC0-1.0 read from the source, maps valid, within the size limits",
-      "maps": [
-        "Diffuse",
-        "arm",
-        "nor_gl"
-      ]
+      "download_count": 436438,
+      "decision": "skipped",
+      "reason": "already stored"
     },
     {
       "candidate_id": "painted_plaster_wall",
       "slot": "wall",
       "name": "Painted Plaster Wall",
       "match": "plaster",
-      "download_count": 320314,
-      "asset_id": "G3D-PH-TEX-PAINTED_PLASTER_WALL",
-      "decision": "accepted",
-      "reason": "licence CC0-1.0 read from the source, maps valid, within the size limits",
-      "maps": [
-        "Diffuse",
-        "arm",
-        "nor_gl"
-      ]
+      "download_count": 320324,
+      "decision": "skipped",
+      "reason": "already stored"
     },
     {
       "candidate_id": "wood_cabinet_worn_long",
@@ -3595,21 +4093,15 @@
       "name": "Wood Cabinet Worn Long",
       "match": "wall",
       "download_count": 281731,
-      "asset_id": "G3D-PH-TEX-WOOD_CABINET_WORN_LONG",
-      "decision": "accepted",
-      "reason": "licence CC0-1.0 read from the source, maps valid, within the size limits",
-      "maps": [
-        "Diffuse",
-        "arm",
-        "nor_gl"
-      ]
+      "decision": "skipped",
+      "reason": "already stored"
     },
     {
       "candidate_id": "white_plaster_02",
       "slot": "wall",
       "name": "White Plaster 02",
       "match": "plaster",
-      "download_count": 230778,
+      "download_count": 230779,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3618,7 +4110,7 @@
       "slot": "wall",
       "name": "Red Brick",
       "match": "wall",
-      "download_count": 191681,
+      "download_count": 191687,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3627,7 +4119,7 @@
       "slot": "wall",
       "name": "Synthetic Wood",
       "match": "wall",
-      "download_count": 154847,
+      "download_count": 154851,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3636,7 +4128,7 @@
       "slot": "wall",
       "name": "Weathered Planks",
       "match": "wall",
-      "download_count": 143935,
+      "download_count": 143938,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3645,7 +4137,7 @@
       "slot": "wall",
       "name": "Cracked Concrete Wall",
       "match": "plaster",
-      "download_count": 139113,
+      "download_count": 139117,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3654,7 +4146,7 @@
       "slot": "wall",
       "name": "Rustic Stone Wall 02",
       "match": "wall",
-      "download_count": 135624,
+      "download_count": 135626,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3672,7 +4164,7 @@
       "slot": "wall",
       "name": "Floor Tiles 02",
       "match": "wall",
-      "download_count": 124554,
+      "download_count": 124558,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3681,7 +4173,7 @@
       "slot": "wall",
       "name": "Plaster Grey 04",
       "match": "plaster",
-      "download_count": 121557,
+      "download_count": 121558,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3690,7 +4182,7 @@
       "slot": "wall",
       "name": "Sandstone Cracks",
       "match": "plaster",
-      "download_count": 120740,
+      "download_count": 120741,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3699,7 +4191,7 @@
       "slot": "wall",
       "name": "Brick Wall 001",
       "match": "wall",
-      "download_count": 117075,
+      "download_count": 117076,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3717,7 +4209,7 @@
       "slot": "wall",
       "name": "Stone Wall",
       "match": "wall",
-      "download_count": 114009,
+      "download_count": 114018,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3744,7 +4236,7 @@
       "slot": "wall",
       "name": "Wood Peeling Paint Weathered",
       "match": "wall",
-      "download_count": 106425,
+      "download_count": 106427,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3753,7 +4245,7 @@
       "slot": "wall",
       "name": "Corrugated Iron",
       "match": "corrugated",
-      "download_count": 105049,
+      "download_count": 105052,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3762,7 +4254,7 @@
       "slot": "wall",
       "name": "Castle Wall Slates",
       "match": "wall",
-      "download_count": 101120,
+      "download_count": 101122,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3771,7 +4263,7 @@
       "slot": "wall",
       "name": "Plastered Wall",
       "match": "plaster",
-      "download_count": 94034,
+      "download_count": 94038,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3780,7 +4272,7 @@
       "slot": "wall",
       "name": "Broken Wall",
       "match": "wall",
-      "download_count": 93471,
+      "download_count": 93472,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3789,7 +4281,7 @@
       "slot": "wall",
       "name": "Corrugated Iron 02",
       "match": "corrugated",
-      "download_count": 89468,
+      "download_count": 89473,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3798,7 +4290,7 @@
       "slot": "wall",
       "name": "Brick Wall 006",
       "match": "wall",
-      "download_count": 89376,
+      "download_count": 89378,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3807,7 +4299,7 @@
       "slot": "wall",
       "name": "Concrete Wall 007",
       "match": "plaster",
-      "download_count": 87599,
+      "download_count": 87606,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3834,7 +4326,7 @@
       "slot": "wall",
       "name": "Beige Wall 002",
       "match": "wall",
-      "download_count": 85253,
+      "download_count": 85256,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3852,7 +4344,7 @@
       "slot": "wall",
       "name": "Plastered Wall 04",
       "match": "plaster",
-      "download_count": 83756,
+      "download_count": 83758,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3870,7 +4362,7 @@
       "slot": "wall",
       "name": "Concrete Wall 008",
       "match": "plaster",
-      "download_count": 82004,
+      "download_count": 82010,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3879,7 +4371,7 @@
       "slot": "wall",
       "name": "Grey Plaster 02",
       "match": "plaster",
-      "download_count": 79536,
+      "download_count": 79537,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3888,7 +4380,7 @@
       "slot": "wall",
       "name": "Medieval Red Brick",
       "match": "wall",
-      "download_count": 72423,
+      "download_count": 72429,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3897,7 +4389,7 @@
       "slot": "wall",
       "name": "Rough Plasterbrick 05",
       "match": "plaster",
-      "download_count": 71883,
+      "download_count": 71884,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3906,7 +4398,7 @@
       "slot": "wall",
       "name": "Plastered Wall 03",
       "match": "plaster",
-      "download_count": 69558,
+      "download_count": 69562,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3924,7 +4416,7 @@
       "slot": "wall",
       "name": "Plastered Wall 05",
       "match": "plaster",
-      "download_count": 66618,
+      "download_count": 66621,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3933,7 +4425,7 @@
       "slot": "wall",
       "name": "Red Plaster Weathered",
       "match": "plaster",
-      "download_count": 62641,
+      "download_count": 62644,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3942,7 +4434,7 @@
       "slot": "wall",
       "name": "Medieval Wall 01",
       "match": "plaster",
-      "download_count": 61728,
+      "download_count": 61729,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3951,7 +4443,7 @@
       "slot": "wall",
       "name": "Plaster Brick Pattern",
       "match": "plaster",
-      "download_count": 60168,
+      "download_count": 60169,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3960,7 +4452,7 @@
       "slot": "wall",
       "name": "Stone Tiles",
       "match": "wall",
-      "download_count": 60118,
+      "download_count": 60120,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3969,7 +4461,7 @@
       "slot": "wall",
       "name": "Brick Wall 005",
       "match": "wall",
-      "download_count": 58780,
+      "download_count": 58782,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3978,7 +4470,7 @@
       "slot": "wall",
       "name": "Damaged Plaster",
       "match": "plaster",
-      "download_count": 58369,
+      "download_count": 58378,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -3996,7 +4488,7 @@
       "slot": "wall",
       "name": "Concrete Wall 004",
       "match": "concrete wall",
-      "download_count": 56766,
+      "download_count": 56769,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4014,7 +4506,7 @@
       "slot": "wall",
       "name": "Box Profile Metal Sheet",
       "match": "corrugated",
-      "download_count": 54764,
+      "download_count": 54777,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4023,7 +4515,7 @@
       "slot": "wall",
       "name": "Broken Brick Wall",
       "match": "wall",
-      "download_count": 52923,
+      "download_count": 52925,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4059,7 +4551,7 @@
       "slot": "wall",
       "name": "Concrete Layers",
       "match": "wall",
-      "download_count": 49306,
+      "download_count": 49307,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4068,7 +4560,7 @@
       "slot": "wall",
       "name": "Plastered Wall 02",
       "match": "plaster",
-      "download_count": 47953,
+      "download_count": 47956,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4077,7 +4569,7 @@
       "slot": "wall",
       "name": "Brick Wall 09",
       "match": "wall",
-      "download_count": 47480,
+      "download_count": 47481,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4086,7 +4578,7 @@
       "slot": "wall",
       "name": "Brick Wall 003",
       "match": "wall",
-      "download_count": 47414,
+      "download_count": 47415,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4104,7 +4596,7 @@
       "slot": "wall",
       "name": "Concrete Wall 006",
       "match": "plaster",
-      "download_count": 46098,
+      "download_count": 46099,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4113,7 +4605,7 @@
       "slot": "wall",
       "name": "Plaster Brick 01",
       "match": "plaster",
-      "download_count": 45101,
+      "download_count": 45102,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4122,7 +4614,7 @@
       "slot": "wall",
       "name": "Dark Brick Wall",
       "match": "wall",
-      "download_count": 43953,
+      "download_count": 43954,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4131,7 +4623,7 @@
       "slot": "wall",
       "name": "Rough Plaster Broken",
       "match": "plaster",
-      "download_count": 43857,
+      "download_count": 43865,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4149,7 +4641,7 @@
       "slot": "wall",
       "name": "Rough Plaster 03",
       "match": "plaster",
-      "download_count": 43034,
+      "download_count": 43036,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4158,7 +4650,7 @@
       "slot": "wall",
       "name": "White Stucco",
       "match": "plaster",
-      "download_count": 42475,
+      "download_count": 42499,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4167,7 +4659,7 @@
       "slot": "wall",
       "name": "Grey Plaster 03",
       "match": "plaster",
-      "download_count": 41697,
+      "download_count": 41698,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4212,7 +4704,7 @@
       "slot": "wall",
       "name": "Stone Tile Wall",
       "match": "wall",
-      "download_count": 37980,
+      "download_count": 37982,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4248,7 +4740,7 @@
       "slot": "wall",
       "name": "Mixed Brick Wall",
       "match": "wall",
-      "download_count": 35132,
+      "download_count": 35134,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4275,7 +4767,7 @@
       "slot": "wall",
       "name": "Rustic Stone Wall",
       "match": "wall",
-      "download_count": 34168,
+      "download_count": 34170,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4284,7 +4776,7 @@
       "slot": "wall",
       "name": "Rough Plaster Brick 04",
       "match": "plaster",
-      "download_count": 34003,
+      "download_count": 34010,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4311,7 +4803,7 @@
       "slot": "wall",
       "name": "Medieval Blocks 06",
       "match": "wall",
-      "download_count": 31072,
+      "download_count": 31073,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4365,7 +4857,7 @@
       "slot": "wall",
       "name": "Wood Plank Wall",
       "match": "wall",
-      "download_count": 24987,
+      "download_count": 24988,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4374,7 +4866,7 @@
       "slot": "wall",
       "name": "Red Bricks 02",
       "match": "plaster",
-      "download_count": 24688,
+      "download_count": 24689,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4383,7 +4875,7 @@
       "slot": "wall",
       "name": "Concrete Wall 009",
       "match": "plaster",
-      "download_count": 24528,
+      "download_count": 24536,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4392,7 +4884,7 @@
       "slot": "wall",
       "name": "Wood Trunk Wall",
       "match": "wall",
-      "download_count": 24379,
+      "download_count": 24380,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4401,7 +4893,7 @@
       "slot": "wall",
       "name": "Brick Wall 08",
       "match": "wall",
-      "download_count": 23996,
+      "download_count": 23997,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4410,7 +4902,7 @@
       "slot": "wall",
       "name": "Concrete Tile Facade",
       "match": "concrete wall",
-      "download_count": 23549,
+      "download_count": 23550,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4419,7 +4911,7 @@
       "slot": "wall",
       "name": "Worn Mossy Plasterwall",
       "match": "plaster",
-      "download_count": 23528,
+      "download_count": 23534,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4437,7 +4929,7 @@
       "slot": "wall",
       "name": "Large Sandstone Blocks",
       "match": "wall",
-      "download_count": 21877,
+      "download_count": 21878,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4446,7 +4938,7 @@
       "slot": "wall",
       "name": "Coral Stone Wall",
       "match": "wall",
-      "download_count": 21821,
+      "download_count": 21823,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4473,7 +4965,7 @@
       "slot": "wall",
       "name": "Brick Wall 10",
       "match": "wall",
-      "download_count": 20259,
+      "download_count": 20260,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4509,7 +5001,7 @@
       "slot": "wall",
       "name": "Patterned Brick Wall 03",
       "match": "wall",
-      "download_count": 16564,
+      "download_count": 16565,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4527,7 +5019,7 @@
       "slot": "wall",
       "name": "Old Stone Wall",
       "match": "wall",
-      "download_count": 14668,
+      "download_count": 14669,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4554,7 +5046,7 @@
       "slot": "wall",
       "name": "Corrugated Iron 03",
       "match": "corrugated",
-      "download_count": 13903,
+      "download_count": 13904,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4563,7 +5055,7 @@
       "slot": "wall",
       "name": "Peeling Painted Wall",
       "match": "wall",
-      "download_count": 13839,
+      "download_count": 13842,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4599,7 +5091,7 @@
       "slot": "wall",
       "name": "Medieval Wall 02",
       "match": "wall",
-      "download_count": 12355,
+      "download_count": 12356,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4635,7 +5127,7 @@
       "slot": "wall",
       "name": "Decrepit Wallpaper",
       "match": "wall",
-      "download_count": 11518,
+      "download_count": 11519,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4653,7 +5145,7 @@
       "slot": "wall",
       "name": "Old Sandstone 02",
       "match": "wall",
-      "download_count": 10173,
+      "download_count": 10174,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4743,7 +5235,7 @@
       "slot": "wall",
       "name": "Exterior Wall Cladding 03",
       "match": "plaster",
-      "download_count": 7817,
+      "download_count": 7818,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4752,7 +5244,7 @@
       "slot": "wall",
       "name": "Granite Tile 03",
       "match": "wall",
-      "download_count": 7796,
+      "download_count": 7798,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4815,7 +5307,7 @@
       "slot": "wall",
       "name": "White Planks Clean",
       "match": "wall",
-      "download_count": 6967,
+      "download_count": 6968,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4833,7 +5325,7 @@
       "slot": "wall",
       "name": "Quarry Wall 02",
       "match": "wall",
-      "download_count": 6791,
+      "download_count": 6792,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4851,7 +5343,7 @@
       "slot": "wall",
       "name": "Rounded Square Tiled Wall",
       "match": "wall",
-      "download_count": 6720,
+      "download_count": 6721,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4887,7 +5379,7 @@
       "slot": "wall",
       "name": "Bamboo Wall",
       "match": "wall",
-      "download_count": 4360,
+      "download_count": 4363,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -4923,7 +5415,7 @@
       "slot": "wall",
       "name": "Old Stone Wall 02",
       "match": "wall",
-      "download_count": 3803,
+      "download_count": 3804,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -5103,7 +5595,7 @@
       "slot": "wall",
       "name": "Japanese Wooden Wall",
       "match": "wall",
-      "download_count": 33,
+      "download_count": 37,
       "decision": "rejected",
       "reason": "over the per-slot cap"
     },
@@ -5112,17 +5604,8 @@
       "slot": "ceiling",
       "name": "Metal Plate",
       "match": "metal plate",
-      "download_count": 316889,
-      "decision": "rejected",
-      "reason": "run byte budget spent"
-    },
-    {
-      "candidate_id": "factory_wall",
-      "slot": "ceiling",
-      "name": "Factory Wall",
-      "match": "corrugated",
-      "download_count": 108996,
-      "asset_id": "G3D-PH-TEX-FACTORY_WALL",
+      "download_count": 316894,
+      "asset_id": "G3D-PH-TEX-METAL_PLATE",
       "decision": "accepted",
       "reason": "licence CC0-1.0 read from the source, maps valid, within the size limits",
       "maps": [
@@ -5132,40 +5615,55 @@
       ]
     },
     {
+      "candidate_id": "factory_wall",
+      "slot": "ceiling",
+      "name": "Factory Wall",
+      "match": "corrugated",
+      "download_count": 108996,
+      "decision": "skipped",
+      "reason": "already stored"
+    },
+    {
       "candidate_id": "blue_metal_plate",
       "slot": "ceiling",
       "name": "Blue Metal Plate",
       "match": "metal plate",
-      "download_count": 106267,
-      "decision": "rejected",
-      "reason": "run byte budget spent"
+      "download_count": 106274,
+      "asset_id": "G3D-PH-TEX-BLUE_METAL_PLATE",
+      "decision": "accepted",
+      "reason": "licence CC0-1.0 read from the source, maps valid, within the size limits",
+      "maps": [
+        "Diffuse",
+        "arm",
+        "nor_gl"
+      ]
     },
     {
       "candidate_id": "corrugated_iron",
       "slot": "ceiling",
       "name": "Corrugated Iron",
       "match": "corrugated",
-      "download_count": 105049,
+      "download_count": 105052,
       "decision": "rejected",
-      "reason": "run byte budget spent"
+      "reason": "over the per-slot cap"
     },
     {
       "candidate_id": "roof_09",
       "slot": "ceiling",
       "name": "Roof 09",
       "match": "roofing",
-      "download_count": 93021,
+      "download_count": 93022,
       "decision": "rejected",
-      "reason": "run byte budget spent"
+      "reason": "over the per-slot cap"
     },
     {
       "candidate_id": "corrugated_iron_02",
       "slot": "ceiling",
       "name": "Corrugated Iron 02",
       "match": "corrugated",
-      "download_count": 89468,
+      "download_count": 89473,
       "decision": "rejected",
-      "reason": "run byte budget spent"
+      "reason": "over the per-slot cap"
     },
     {
       "candidate_id": "roof_slates_03",
@@ -5174,25 +5672,25 @@
       "match": "roofing",
       "download_count": 83357,
       "decision": "rejected",
-      "reason": "run byte budget spent"
+      "reason": "over the per-slot cap"
     },
     {
       "candidate_id": "metal_plate_02",
       "slot": "ceiling",
       "name": "Metal Plate 02",
       "match": "metal plate",
-      "download_count": 82923,
+      "download_count": 82928,
       "decision": "rejected",
-      "reason": "run byte budget spent"
+      "reason": "over the per-slot cap"
     },
     {
       "candidate_id": "grey_roof_01",
       "slot": "ceiling",
       "name": "Grey Roof 01",
       "match": "roofing",
-      "download_count": 73651,
+      "download_count": 73653,
       "decision": "rejected",
-      "reason": "run byte budget spent"
+      "reason": "over the per-slot cap"
     },
     {
       "candidate_id": "painted_metal_shutter",
@@ -5201,43 +5699,43 @@
       "match": "corrugated",
       "download_count": 57169,
       "decision": "rejected",
-      "reason": "run byte budget spent"
+      "reason": "over the per-slot cap"
     },
     {
       "candidate_id": "box_profile_metal_sheet",
       "slot": "ceiling",
       "name": "Box Profile Metal Sheet",
       "match": "corrugated",
-      "download_count": 54764,
+      "download_count": 54777,
       "decision": "rejected",
-      "reason": "run byte budget spent"
+      "reason": "over the per-slot cap"
     },
     {
       "candidate_id": "roof_slates_02",
       "slot": "ceiling",
       "name": "Roof Slates 02",
       "match": "roofing",
-      "download_count": 51549,
+      "download_count": 51551,
       "decision": "rejected",
-      "reason": "run byte budget spent"
+      "reason": "over the per-slot cap"
     },
     {
       "candidate_id": "roof_07",
       "slot": "ceiling",
       "name": "Roof 07",
       "match": "roofing",
-      "download_count": 38130,
+      "download_count": 38133,
       "decision": "rejected",
-      "reason": "run byte budget spent"
+      "reason": "over the per-slot cap"
     },
     {
       "candidate_id": "worn_corrugated_iron",
       "slot": "ceiling",
       "name": "Worn Corrugated Iron",
       "match": "corrugated",
-      "download_count": 34478,
+      "download_count": 34479,
       "decision": "rejected",
-      "reason": "run byte budget spent"
+      "reason": "over the per-slot cap"
     },
     {
       "candidate_id": "container_side",
@@ -5246,7 +5744,7 @@
       "match": "corrugated",
       "download_count": 20943,
       "decision": "rejected",
-      "reason": "run byte budget spent"
+      "reason": "over the per-slot cap"
     },
     {
       "candidate_id": "worn_shutter",
@@ -5255,34 +5753,34 @@
       "match": "corrugated",
       "download_count": 18148,
       "decision": "rejected",
-      "reason": "run byte budget spent"
+      "reason": "over the per-slot cap"
     },
     {
       "candidate_id": "bitumen",
       "slot": "ceiling",
       "name": "Bitumen",
       "match": "roofing",
-      "download_count": 15719,
+      "download_count": 15721,
       "decision": "rejected",
-      "reason": "run byte budget spent"
+      "reason": "over the per-slot cap"
     },
     {
       "candidate_id": "corrugated_iron_03",
       "slot": "ceiling",
       "name": "Corrugated Iron 03",
       "match": "corrugated",
-      "download_count": 13903,
+      "download_count": 13904,
       "decision": "rejected",
-      "reason": "run byte budget spent"
+      "reason": "over the per-slot cap"
     },
     {
       "candidate_id": "rusty_painted_metal",
       "slot": "ceiling",
       "name": "Rusty Painted Metal",
       "match": "corrugated",
-      "download_count": 11800,
+      "download_count": 11801,
       "decision": "rejected",
-      "reason": "run byte budget spent"
+      "reason": "over the per-slot cap"
     },
     {
       "candidate_id": "rusty_corrugated_iron",
@@ -5291,7 +5789,7 @@
       "match": "corrugated",
       "download_count": 5219,
       "decision": "rejected",
-      "reason": "run byte budget spent"
+      "reason": "over the per-slot cap"
     },
     {
       "candidate_id": "rusty_metal_shutter",
@@ -5300,7 +5798,7 @@
       "match": "corrugated",
       "download_count": 3607,
       "decision": "rejected",
-      "reason": "run byte budget spent"
+      "reason": "over the per-slot cap"
     }
   ]
 }

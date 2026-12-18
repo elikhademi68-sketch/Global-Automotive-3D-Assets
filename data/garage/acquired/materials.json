@@ -2,8 +2,37 @@
   "schema_version": "1.0",
   "generated_by": "07_TOOLS_AND_CONVERSION/Garage/acquire_garage_assets.py",
   "note": "REAL PBR material sets (Poly Haven, CC0) for the garage surfaces: colour, OpenGL normal and AO/roughness/metal maps at 1k, with the source, creator, licence and SHA-256 of every map.",
-  "count": 7,
+  "count": 9,
   "materials": [
+    {
+      "asset_id": "G3D-PH-TEX-BLUE_METAL_PLATE",
+      "name": "Blue Metal Plate",
+      "slot": "ceiling",
+      "maps": {
+        "Diffuse": {
+          "path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-BLUE_METAL_PLATE/diffuse_1k.jpg",
+          "sha256": "a0162bffce47d4a35613a12af22571b28c18412dc5805cbb69eac343554ef750",
+          "bytes": 395923
+        },
+        "nor_gl": {
+          "path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-BLUE_METAL_PLATE/nor_gl_1k.jpg",
+          "sha256": "970f0273c9e2e3b4fc8338bfd58a28c413b70ac4d1734d9dc8a136724bde56e6",
+          "bytes": 238025
+        },
+        "arm": {
+          "path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-BLUE_METAL_PLATE/arm_1k.jpg",
+          "sha256": "9321b539fe9cf0136ea04c3405b95ae82383f31c258b9c0e37ff8a1e577b637f",
+          "bytes": 419910
+        }
+      },
+      "metadata_path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-BLUE_METAL_PLATE/metadata.json",
+      "source_url": "https://polyhaven.com/a/blue_metal_plate",
+      "creator": "Rob Tuytel",
+      "license": "CC0-1.0",
+      "sha256": "a0162bffce47d4a35613a12af22571b28c18412dc5805cbb69eac343554ef750",
+      "file_size_bytes": 1053858,
+      "validation_status": "valid"
+    },
     {
       "asset_id": "G3D-PH-TEX-FACTORY_WALL",
       "name": "Factory Wall",
@@ -31,6 +60,35 @@
       "license": "CC0-1.0",
       "sha256": "6a8d2d4decc7754e56b5c4a3371d98ac5c521ebc732f255ddaa3b1bdd2f1a564",
       "file_size_bytes": 711310,
+      "validation_status": "valid"
+    },
+    {
+      "asset_id": "G3D-PH-TEX-METAL_PLATE",
+      "name": "Metal Plate",
+      "slot": "ceiling",
+      "maps": {
+        "Diffuse": {
+          "path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-METAL_PLATE/diffuse_1k.jpg",
+          "sha256": "c6b6739eac2c75ccc898e753d7833df24eafbdb9aa92fb6eabfb92abd1a680a5",
+          "bytes": 692234
+        },
+        "nor_gl": {
+          "path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-METAL_PLATE/nor_gl_1k.jpg",
+          "sha256": "994f851a84d52b51e97906021a1b7070ee6eac9a789fef041132268de47d8e6b",
+          "bytes": 770307
+        },
+        "arm": {
+          "path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-METAL_PLATE/arm_1k.jpg",
+          "sha256": "fc4708b6700a2cc387654b693091dd0ac0cd1797ae803d75c894e62554fbef07",
+          "bytes": 1004043
+        }
+      },
+      "metadata_path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-METAL_PLATE/metadata.json",
+      "source_url": "https://polyhaven.com/a/metal_plate",
+      "creator": "Rob Tuytel",
+      "license": "CC0-1.0",
+      "sha256": "c6b6739eac2c75ccc898e753d7833df24eafbdb9aa92fb6eabfb92abd1a680a5",
+      "file_size_bytes": 2466584,
       "validation_status": "valid"
     },
     {

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-PH-TEX-BLUE_METAL_PLATE",
+  "name": "Blue Metal Plate",
+  "category": "garage_environment_material",
+  "subcategory": "ceiling",
+  "source_type": "acquired",
+  "source_url": "https://polyhaven.com/a/blue_metal_plate",
+  "creator": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "license_evidence_url": "https://polyhaven.com/license",
+  "attribution_required": false,
+  "attribution_text": "CC0 1.0 public domain dedication. Source: Poly Haven (https://polyhaven.com/a/blue_metal_plate). Poly Haven publishes all of its assets under CC0 (https://polyhaven.com/license); credit is not required.",
+  "dimensions_m": null,
+  "dimensions_note": "A tileable PBR texture set: it has no object size. The app sets the tile size in metres when it maps the texture onto the room.",
+  "triangle_count": 0,
+  "maps": {
+    "Diffuse": {
+      "path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-BLUE_METAL_PLATE/diffuse_1k.jpg",
+      "sha256": "a0162bffce47d4a35613a12af22571b28c18412dc5805cbb69eac343554ef750",
+      "bytes": 395923
+    },
+    "nor_gl": {
+      "path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-BLUE_METAL_PLATE/nor_gl_1k.jpg",
+      "sha256": "970f0273c9e2e3b4fc8338bfd58a28c413b70ac4d1734d9dc8a136724bde56e6",
+      "bytes": 238025
+    },
+    "arm": {
+      "path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-BLUE_METAL_PLATE/arm_1k.jpg",
+      "sha256": "9321b539fe9cf0136ea04c3405b95ae82383f31c258b9c0e37ff8a1e577b637f",
+      "bytes": 419910
+    }
+  },
+  "resolution": "1k",
+  "sha256": "a0162bffce47d4a35613a12af22571b28c18412dc5805cbb69eac343554ef750",
+  "file_size_bytes": 1053858,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-BLUE_METAL_PLATE/diffuse_1k.jpg",
+  "preview_path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-BLUE_METAL_PLATE/diffuse_1k.jpg",
+  "metadata_path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-BLUE_METAL_PLATE/metadata.json",
+  "accuracy_class": "C",
+  "accuracy_notes": "Poly Haven CC0 PBR texture set (1k maps: colour, OpenGL normal, AO/roughness/metal). A real scanned or authored material, not a measured building surface.",
+  "acquisition": {
+    "source_api": "https://api.polyhaven.com (public API)",
+    "polyhaven_asset_id": "blue_metal_plate",
+    "polyhaven_categories": [
+      "metal",
+      "industrial"
+    ],
+    "matched_keyword": "metal plate",
+    "maps_requested": [
+      "Diffuse",
+      "nor_gl",
+      "arm"
+    ],
+    "maps_stored": [
+      "Diffuse",
+      "arm",
+      "nor_gl"
+    ]
+  }
+}
