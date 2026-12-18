@@ -73,7 +73,40 @@
       "run_id": "50189975414"
     }
   ],
-  "glb_model": null,
-  "availability": "images_only",
+  "glb_model": {
+    "file": "assets/vehicles/Europe/Lamborghini/Aventador/LP-700-4/3d/lamborghini-aventador-lp700-4.glb",
+    "sha256": "3613676b7d75edbd4b5fcaab740487d534bc50e38f1b4d8577f7989431ccce4d",
+    "bytes": 6473644,
+    "nodes": 164,
+    "meshes": 101,
+    "triangles": 1037826,
+    "materials": 35,
+    "textures": 0,
+    "images": 0,
+    "vertices": null,
+    "licence": "CC-BY-4.0",
+    "licence_basis": "README.md licence statement: - 3D model: [“( FREE ) Lamborghini Aventador LP 700-4”](https://sketchfab.com/3d-models/free-lamborghini-aventador-lp-700-4-df69d51ba10146f79c8c765810ca2132) by SDC PERFORMANCE™️, licensed under [CC BY 4.0](https://creativecommons.org/licen",
+    "attribution_required": true,
+    "source": "github_discovered_vehicles",
+    "asset_id": "github:gilddelgado/aurelion:assets/models/aventador-lp700-4.glb",
+    "source_url": "https://raw.githubusercontent.com/gilddelgado/aurelion/main/assets/models/aventador-lp700-4.glb",
+    "source_page": "https://github.com/gilddelgado/aurelion/blob/main/assets/models/aventador-lp700-4.glb",
+    "match_kind": "production_vehicle",
+    "acquired_on": "2026-12-18",
+    "run_id": "50283811727",
+    "match": {
+      "basis": "source_name_brand_and_model_tokens",
+      "confidence": "verified",
+      "evidence": [
+        "brand tokens in source: lamborghini",
+        "source name: Aventador Lp700 4 aventador-lp700-4 AURELION is a Lamborghini Aventador LP 700-4 configurator featuring engineering details, specs, and cockpit views. Customize paint, wheels, brakes, and interior, explore multiple angles and lighting, preview car features, and rotate the 3D model. Save, copy, or share your build, with factory options and support for future models.",
+        "model phrase in source: aventador",
+        "generation tokens in source: 700, 4, lp",
+        "source path: gilddelgado/aurelion assets/models/aventador-lp700-4.glb AURELION is a Lamborghini Aventador LP 700-4 configurator featuring engineering details, specs, and cockpit views. Customize paint, wheels, brakes, and interior, explore multiple angles and lighting, preview car features, and rotate the 3D model. Save, copy, or share your build, with factory options and support for future models.",
+        "licence: CC-BY-4.0 (README.md licence statement: - 3D model: [“( FREE ) Lamborghini Aventador LP 700-4”](https://sketchfab.com/3d-models/free-lamborghini-aventador-lp-700-4-df69d51ba10146f79c8c765810ca2132) by SDC PERFORMANCE™️, licensed under [CC BY 4.0](https://creativecommons.org/licen)"
+      ]
+    }
+  },
+  "availability": "images_and_glb",
   "note": "Identity is curated (07_TOOLS_AND_CONVERSION/Collection/vehicle_catalog.json) or read from the source asset's own metadata; a field that no source states stays null. Images and GLBs are recorded only with their licence and SHA-256."
 }

@@ -3,14 +3,14 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py",
   "note": "Verified asset-to-vehicle mapping of the complete GLB collection. Every complete GLB is listed once with the vehicle it belongs to and the basis of that match: 'catalog_identity' or 'source_name_brand_and_model_tokens' (a catalog vehicle matched on its brand and model tokens in the source's own name), or 'source_asset_identity' (a vehicle whose identity comes from the source asset itself, not from the curated catalog). A catalog match is a production vehicle; every other complete GLB is a generic vehicle. No GLB is assigned on one weak word.",
   "counts": {
-    "glb_records": 171,
-    "catalog_glb_records": 2,
-    "production_vehicle_glbs": 2,
-    "generic_vehicle_glbs": 169,
-    "unmatched_catalog_glbs": 169,
+    "glb_records": 185,
+    "catalog_glb_records": 4,
+    "production_vehicle_glbs": 4,
+    "generic_vehicle_glbs": 181,
+    "unmatched_catalog_glbs": 181,
     "catalog_vehicles": 96,
-    "catalog_vehicles_with_glb": 2,
-    "catalog_vehicles_without_glb": 94,
+    "catalog_vehicles_with_glb": 4,
+    "catalog_vehicles_without_glb": 92,
     "partial_models": 9,
     "possible_duplicate_models": 0
   },
@@ -2840,6 +2840,40 @@
       }
     },
     {
+      "vehicle_id": "lamborghini-aventador-lp700-4",
+      "catalog_vehicle": true,
+      "asset_class": "production_vehicle",
+      "brand": "Lamborghini",
+      "model": "Aventador",
+      "generation": "LP 700-4",
+      "model_years": "2011-2022",
+      "glb": {
+        "file": "assets/vehicles/Europe/Lamborghini/Aventador/LP-700-4/3d/lamborghini-aventador-lp700-4.glb",
+        "sha256": "3613676b7d75edbd4b5fcaab740487d534bc50e38f1b4d8577f7989431ccce4d",
+        "bytes": 6473644,
+        "triangles": 1037826,
+        "meshes": 101,
+        "licence": "CC-BY-4.0",
+        "source": "github_discovered_vehicles",
+        "source_url": "https://raw.githubusercontent.com/gilddelgado/aurelion/main/assets/models/aventador-lp700-4.glb",
+        "asset_id": "github:gilddelgado/aurelion:assets/models/aventador-lp700-4.glb"
+      },
+      "match": {
+        "basis": "source_name_brand_and_model_tokens",
+        "confidence": "verified",
+        "evidence": [
+          "brand tokens in source: lamborghini",
+          "source name: Aventador Lp700 4 aventador-lp700-4 AURELION is a Lamborghini Aventador LP 700-4 configurator featuring engineering details, specs, and cockpit views. Customize paint, wheels, brakes, and interior, explore multiple angles and lighting, preview car features, and rotate the 3D model. Save, copy, or share your build, with factory options and support for future models.",
+          "model phrase in source: aventador",
+          "generation tokens in source: 700, 4, lp",
+          "source path: gilddelgado/aurelion assets/models/aventador-lp700-4.glb AURELION is a Lamborghini Aventador LP 700-4 configurator featuring engineering details, specs, and cockpit views. Customize paint, wheels, brakes, and interior, explore multiple angles and lighting, preview car features, and rotate the 3D model. Save, copy, or share your build, with factory options and support for future models.",
+          "licence: CC-BY-4.0 (README.md licence statement: - 3D model: [“( FREE ) Lamborghini Aventador LP 700-4”](https://sketchfab.com/3d-models/free-lamborghini-aventador-lp-700-4-df69d51ba10146f79c8c765810ca2132) by SDC PERFORMANCE™️, licensed under [CC BY 4.0](https://creativecommons.org/licen)",
+          "source: github_discovered_vehicles",
+          "asset: github:gilddelgado/aurelion:assets/models/aventador-lp700-4.glb"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-1920s-Boattail-Speedster",
       "catalog_vehicle": false,
       "asset_class": "generic_vehicle",
@@ -4610,6 +4644,366 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-Beige-Vintage-Pickup-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Beige Vintage Pickup Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Vintage-Pickup-Truck/unspecified/3d/mint-originals-Beige-Vintage-Pickup-Truck.glb",
+        "sha256": "d85543573d79cc2e63e2c6d62d20c0f66e710d5f36dc50af03299d39c619bfef",
+        "bytes": 2111640,
+        "triangles": 19850,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/beige-vintage-pickup-truck",
+        "asset_id": "G3D-MINT-VEH-BEIGE-VINTAGE-PICKUP-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/beige-vintage-pickup-truck",
+          "asset: G3D-MINT-VEH-BEIGE-VINTAGE-PICKUP-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Beige Vintage Pickup Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Beverage-Delivery-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Beverage Delivery Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beverage-Delivery-Truck/unspecified/3d/mint-originals-Beverage-Delivery-Truck.glb",
+        "sha256": "bafaeecfb43e13fd8e8d6be04140081507042826211d5cceb3c8012e3ca9f2ca",
+        "bytes": 2168072,
+        "triangles": 19824,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/beverage-delivery-truck",
+        "asset_id": "G3D-MINT-VEH-BEVERAGE-DELIVERY-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/beverage-delivery-truck",
+          "asset: G3D-MINT-VEH-BEVERAGE-DELIVERY-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Beverage Delivery Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Car/unspecified/3d/mint-originals-Black-Car.glb",
+        "sha256": "5f0a7fccf08cdfa35b48d1b51a0a6f57fe38ad8f80576364ba95efca139f35cc",
+        "bytes": 1669836,
+        "triangles": 19940,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-car",
+        "asset_id": "G3D-MINT-VEH-BLACK-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-car",
+          "asset: G3D-MINT-VEH-BLACK-CAR",
+          "identity: Mint originals (AI-generated vehicles) Black Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-City-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black City Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-City-Car/unspecified/3d/mint-originals-Black-City-Car.glb",
+        "sha256": "5101a6994ff503a5055d7fc60fb3b7b5bd414ed0907f471ca6adb0f62a7bf601",
+        "bytes": 1244896,
+        "triangles": 19018,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-city-car",
+        "asset_id": "G3D-MINT-VEH-BLACK-CITY-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-city-car",
+          "asset: G3D-MINT-VEH-BLACK-CITY-CAR",
+          "identity: Mint originals (AI-generated vehicles) Black City Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-City-Taxi",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black City Taxi",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-City-Taxi/unspecified/3d/mint-originals-Black-City-Taxi.glb",
+        "sha256": "a1a2961b792a423e90b851d6f19f3ae57431cc8d0e048d2212f4bbfdce123088",
+        "bytes": 1993832,
+        "triangles": 19958,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-city-taxi",
+        "asset_id": "G3D-MINT-VEH-BLACK-CITY-TAXI"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-city-taxi",
+          "asset: G3D-MINT-VEH-BLACK-CITY-TAXI",
+          "identity: Mint originals (AI-generated vehicles) Black City Taxi (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Coupe-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Coupe SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Coupe-SUV/unspecified/3d/mint-originals-Black-Coupe-SUV.glb",
+        "sha256": "080ec876b29bf62bc6b97f94a00085548ae6d821997d045e4d3909fcf55c64da",
+        "bytes": 1805916,
+        "triangles": 19318,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-coupe-suv",
+        "asset_id": "G3D-MINT-VEH-BLACK-COUPE-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-coupe-suv",
+          "asset: G3D-MINT-VEH-BLACK-COUPE-SUV",
+          "identity: Mint originals (AI-generated vehicles) Black Coupe SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Crossover-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Crossover SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Crossover-SUV/unspecified/3d/mint-originals-Black-Crossover-SUV.glb",
+        "sha256": "0738b8d73252fa7707531322337ddcf054263a43eb402c033fd51b0647f7fa0a",
+        "bytes": 1714920,
+        "triangles": 19134,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-crossover-suv",
+        "asset_id": "G3D-MINT-VEH-BLACK-CROSSOVER-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-crossover-suv",
+          "asset: G3D-MINT-VEH-BLACK-CROSSOVER-SUV",
+          "identity: Mint originals (AI-generated vehicles) Black Crossover SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Cruiser-Motorcycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Cruiser Motorcycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Cruiser-Motorcycle/unspecified/3d/mint-originals-Black-Cruiser-Motorcycle.glb",
+        "sha256": "778cfc88929154e8f7845c88c10705322b68df4dad5f62894f08c7e4092a7cff",
+        "bytes": 2513108,
+        "triangles": 19024,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-cruiser-motorcycle",
+        "asset_id": "G3D-MINT-VEH-BLACK-CRUISER-MOTORCYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-cruiser-motorcycle",
+          "asset: G3D-MINT-VEH-BLACK-CRUISER-MOTORCYCLE",
+          "identity: Mint originals (AI-generated vehicles) Black Cruiser Motorcycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Electric-Pickup-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Electric Pickup Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Electric-Pickup-Truck/unspecified/3d/mint-originals-Black-Electric-Pickup-Truck.glb",
+        "sha256": "51bcab64b48315bbd36560784a93b4190f79e7130ac4bc233df5ae611f1a7bf8",
+        "bytes": 1646772,
+        "triangles": 19788,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-electric-pickup-truck",
+        "asset_id": "G3D-MINT-VEH-BLACK-ELECTRIC-PICKUP-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-electric-pickup-truck",
+          "asset: G3D-MINT-VEH-BLACK-ELECTRIC-PICKUP-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Black Electric Pickup Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Electric-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Electric SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Electric-SUV/unspecified/3d/mint-originals-Black-Electric-SUV.glb",
+        "sha256": "953f017f4b47a8daaedcf423ea514d2bde2404e6f42a67f1787ce88cd0c6f014",
+        "bytes": 1402032,
+        "triangles": 19152,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-electric-suv",
+        "asset_id": "G3D-MINT-VEH-BLACK-ELECTRIC-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-electric-suv",
+          "asset: G3D-MINT-VEH-BLACK-ELECTRIC-SUV",
+          "identity: Mint originals (AI-generated vehicles) Black Electric SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Hearse",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Hearse",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Hearse/unspecified/3d/mint-originals-Black-Hearse.glb",
+        "sha256": "4da66aa4d10dc802de304a31514f29819a5fa7769af6659a7b3f711d75a59475",
+        "bytes": 1938320,
+        "triangles": 19408,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-hearse",
+        "asset_id": "G3D-MINT-VEH-BLACK-HEARSE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-hearse",
+          "asset: G3D-MINT-VEH-BLACK-HEARSE",
+          "identity: Mint originals (AI-generated vehicles) Black Hearse (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-and-White-Police-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black and White Police Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-and-White-Police-Car/unspecified/3d/mint-originals-Black-and-White-Police-Car.glb",
+        "sha256": "b9d921a9300f9b438a162316a1c68b251447e0993f55035fd258341b742dea99",
+        "bytes": 1727360,
+        "triangles": 19778,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-and-white-police-car",
+        "asset_id": "G3D-MINT-VEH-BLACK-AND-WHITE-POLICE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-and-white-police-car",
+          "asset: G3D-MINT-VEH-BLACK-AND-WHITE-POLICE-CAR",
+          "identity: Mint originals (AI-generated vehicles) Black and White Police Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-Complete-vehicle-exterior-SUV-body-glass-wheels",
       "catalog_vehicle": false,
       "asset_class": "generic_vehicle",
@@ -4820,6 +5214,40 @@
           "licence: CC-BY-4.0 (README.md licence statement: | Tesla Model 3 (2018) | 162 | 684k | Ameer Studio (uchiha.321abc) | CC BY 4.0 |)",
           "source: github_discovered_vehicles",
           "asset: github:ahnuchen/auto-atlas:public/models/tesla_2018_model_3.glb"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "volkswagen-passat-b8",
+      "catalog_vehicle": true,
+      "asset_class": "production_vehicle",
+      "brand": "Volkswagen",
+      "model": "Passat",
+      "generation": "B8",
+      "model_years": "2014-2023",
+      "glb": {
+        "file": "assets/vehicles/Europe/Volkswagen/Passat/B8/3d/volkswagen-passat-b8.glb",
+        "sha256": "7109ae0e7c7e999d211c317a301964c7cd462e5e182128e1c2ef3fc9915c5728",
+        "bytes": 229832,
+        "triangles": 3344,
+        "meshes": 2,
+        "licence": "CC-BY-4.0",
+        "source": "github_discovered_vehicles",
+        "source_url": "https://raw.githubusercontent.com/alebarzal/mi-passat/main/tools/passat-model/assets/mudkip.glb",
+        "asset_id": "github:alebarzal/mi-passat:tools/passat-model/assets/mudkip.glb"
+      },
+      "match": {
+        "basis": "source_name_brand_and_model_tokens",
+        "confidence": "verified",
+        "evidence": [
+          "brand tokens in source: volkswagen",
+          "source name: Mudkip mudkip App Android personal para mi Volkswagen Passat B8 (Kotlin + Compose + Filament)",
+          "model phrase in source: passat",
+          "generation tokens in source: b8",
+          "source path: alebarzal/mi-passat tools/passat-model/assets/mudkip.glb App Android personal para mi Volkswagen Passat B8 (Kotlin + Compose + Filament)",
+          "licence: CC-BY-4.0 (README.md licence statement: Easter egg: en el maletero hay un peluche de [Mudkip](https://sketchfab.com/3d-models/mudkip-c42ac43343da4bb78bde122675228c83) de nguyenlouis32 (CC BY 4.0, crédito en Ajustes). El original está en `tools/passat-model/assets/mudkip.glb`; `ea)",
+          "source: github_discovered_vehicles",
+          "asset: github:alebarzal/mi-passat:tools/passat-model/assets/mudkip.glb"
         ]
       }
     },
@@ -5190,6 +5618,40 @@
       }
     },
     {
+      "vehicle_id": "lamborghini-aventador-lp700-4",
+      "catalog_vehicle": true,
+      "asset_class": "production_vehicle",
+      "brand": "Lamborghini",
+      "model": "Aventador",
+      "generation": "LP 700-4",
+      "model_years": "2011-2022",
+      "glb": {
+        "file": "assets/vehicles/Europe/Lamborghini/Aventador/LP-700-4/3d/lamborghini-aventador-lp700-4.glb",
+        "sha256": "3613676b7d75edbd4b5fcaab740487d534bc50e38f1b4d8577f7989431ccce4d",
+        "bytes": 6473644,
+        "triangles": 1037826,
+        "meshes": 101,
+        "licence": "CC-BY-4.0",
+        "source": "github_discovered_vehicles",
+        "source_url": "https://raw.githubusercontent.com/gilddelgado/aurelion/main/assets/models/aventador-lp700-4.glb",
+        "asset_id": "github:gilddelgado/aurelion:assets/models/aventador-lp700-4.glb"
+      },
+      "match": {
+        "basis": "source_name_brand_and_model_tokens",
+        "confidence": "verified",
+        "evidence": [
+          "brand tokens in source: lamborghini",
+          "source name: Aventador Lp700 4 aventador-lp700-4 AURELION is a Lamborghini Aventador LP 700-4 configurator featuring engineering details, specs, and cockpit views. Customize paint, wheels, brakes, and interior, explore multiple angles and lighting, preview car features, and rotate the 3D model. Save, copy, or share your build, with factory options and support for future models.",
+          "model phrase in source: aventador",
+          "generation tokens in source: 700, 4, lp",
+          "source path: gilddelgado/aurelion assets/models/aventador-lp700-4.glb AURELION is a Lamborghini Aventador LP 700-4 configurator featuring engineering details, specs, and cockpit views. Customize paint, wheels, brakes, and interior, explore multiple angles and lighting, preview car features, and rotate the 3D model. Save, copy, or share your build, with factory options and support for future models.",
+          "licence: CC-BY-4.0 (README.md licence statement: - 3D model: [“( FREE ) Lamborghini Aventador LP 700-4”](https://sketchfab.com/3d-models/free-lamborghini-aventador-lp-700-4-df69d51ba10146f79c8c765810ca2132) by SDC PERFORMANCE™️, licensed under [CC BY 4.0](https://creativecommons.org/licen)",
+          "source: github_discovered_vehicles",
+          "asset: github:gilddelgado/aurelion:assets/models/aventador-lp700-4.glb"
+        ]
+      }
+    },
+    {
       "vehicle_id": "tesla-model-3",
       "catalog_vehicle": true,
       "asset_class": "production_vehicle",
@@ -5220,6 +5682,40 @@
           "licence: CC-BY-4.0 (README.md licence statement: | Tesla Model 3 (2018) | 162 | 684k | Ameer Studio (uchiha.321abc) | CC BY 4.0 |)",
           "source: github_discovered_vehicles",
           "asset: github:ahnuchen/auto-atlas:public/models/tesla_2018_model_3.glb"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "volkswagen-passat-b8",
+      "catalog_vehicle": true,
+      "asset_class": "production_vehicle",
+      "brand": "Volkswagen",
+      "model": "Passat",
+      "generation": "B8",
+      "model_years": "2014-2023",
+      "glb": {
+        "file": "assets/vehicles/Europe/Volkswagen/Passat/B8/3d/volkswagen-passat-b8.glb",
+        "sha256": "7109ae0e7c7e999d211c317a301964c7cd462e5e182128e1c2ef3fc9915c5728",
+        "bytes": 229832,
+        "triangles": 3344,
+        "meshes": 2,
+        "licence": "CC-BY-4.0",
+        "source": "github_discovered_vehicles",
+        "source_url": "https://raw.githubusercontent.com/alebarzal/mi-passat/main/tools/passat-model/assets/mudkip.glb",
+        "asset_id": "github:alebarzal/mi-passat:tools/passat-model/assets/mudkip.glb"
+      },
+      "match": {
+        "basis": "source_name_brand_and_model_tokens",
+        "confidence": "verified",
+        "evidence": [
+          "brand tokens in source: volkswagen",
+          "source name: Mudkip mudkip App Android personal para mi Volkswagen Passat B8 (Kotlin + Compose + Filament)",
+          "model phrase in source: passat",
+          "generation tokens in source: b8",
+          "source path: alebarzal/mi-passat tools/passat-model/assets/mudkip.glb App Android personal para mi Volkswagen Passat B8 (Kotlin + Compose + Filament)",
+          "licence: CC-BY-4.0 (README.md licence statement: Easter egg: en el maletero hay un peluche de [Mudkip](https://sketchfab.com/3d-models/mudkip-c42ac43343da4bb78bde122675228c83) de nguyenlouis32 (CC BY 4.0, crédito en Ajustes). El original está en `tools/passat-model/assets/mudkip.glb`; `ea)",
+          "source: github_discovered_vehicles",
+          "asset: github:alebarzal/mi-passat:tools/passat-model/assets/mudkip.glb"
         ]
       }
     }
@@ -9786,6 +10282,366 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-Beige-Vintage-Pickup-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Beige Vintage Pickup Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Vintage-Pickup-Truck/unspecified/3d/mint-originals-Beige-Vintage-Pickup-Truck.glb",
+        "sha256": "d85543573d79cc2e63e2c6d62d20c0f66e710d5f36dc50af03299d39c619bfef",
+        "bytes": 2111640,
+        "triangles": 19850,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/beige-vintage-pickup-truck",
+        "asset_id": "G3D-MINT-VEH-BEIGE-VINTAGE-PICKUP-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/beige-vintage-pickup-truck",
+          "asset: G3D-MINT-VEH-BEIGE-VINTAGE-PICKUP-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Beige Vintage Pickup Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Beverage-Delivery-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Beverage Delivery Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beverage-Delivery-Truck/unspecified/3d/mint-originals-Beverage-Delivery-Truck.glb",
+        "sha256": "bafaeecfb43e13fd8e8d6be04140081507042826211d5cceb3c8012e3ca9f2ca",
+        "bytes": 2168072,
+        "triangles": 19824,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/beverage-delivery-truck",
+        "asset_id": "G3D-MINT-VEH-BEVERAGE-DELIVERY-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/beverage-delivery-truck",
+          "asset: G3D-MINT-VEH-BEVERAGE-DELIVERY-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Beverage Delivery Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Car/unspecified/3d/mint-originals-Black-Car.glb",
+        "sha256": "5f0a7fccf08cdfa35b48d1b51a0a6f57fe38ad8f80576364ba95efca139f35cc",
+        "bytes": 1669836,
+        "triangles": 19940,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-car",
+        "asset_id": "G3D-MINT-VEH-BLACK-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-car",
+          "asset: G3D-MINT-VEH-BLACK-CAR",
+          "identity: Mint originals (AI-generated vehicles) Black Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-City-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black City Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-City-Car/unspecified/3d/mint-originals-Black-City-Car.glb",
+        "sha256": "5101a6994ff503a5055d7fc60fb3b7b5bd414ed0907f471ca6adb0f62a7bf601",
+        "bytes": 1244896,
+        "triangles": 19018,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-city-car",
+        "asset_id": "G3D-MINT-VEH-BLACK-CITY-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-city-car",
+          "asset: G3D-MINT-VEH-BLACK-CITY-CAR",
+          "identity: Mint originals (AI-generated vehicles) Black City Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-City-Taxi",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black City Taxi",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-City-Taxi/unspecified/3d/mint-originals-Black-City-Taxi.glb",
+        "sha256": "a1a2961b792a423e90b851d6f19f3ae57431cc8d0e048d2212f4bbfdce123088",
+        "bytes": 1993832,
+        "triangles": 19958,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-city-taxi",
+        "asset_id": "G3D-MINT-VEH-BLACK-CITY-TAXI"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-city-taxi",
+          "asset: G3D-MINT-VEH-BLACK-CITY-TAXI",
+          "identity: Mint originals (AI-generated vehicles) Black City Taxi (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Coupe-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Coupe SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Coupe-SUV/unspecified/3d/mint-originals-Black-Coupe-SUV.glb",
+        "sha256": "080ec876b29bf62bc6b97f94a00085548ae6d821997d045e4d3909fcf55c64da",
+        "bytes": 1805916,
+        "triangles": 19318,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-coupe-suv",
+        "asset_id": "G3D-MINT-VEH-BLACK-COUPE-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-coupe-suv",
+          "asset: G3D-MINT-VEH-BLACK-COUPE-SUV",
+          "identity: Mint originals (AI-generated vehicles) Black Coupe SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Crossover-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Crossover SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Crossover-SUV/unspecified/3d/mint-originals-Black-Crossover-SUV.glb",
+        "sha256": "0738b8d73252fa7707531322337ddcf054263a43eb402c033fd51b0647f7fa0a",
+        "bytes": 1714920,
+        "triangles": 19134,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-crossover-suv",
+        "asset_id": "G3D-MINT-VEH-BLACK-CROSSOVER-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-crossover-suv",
+          "asset: G3D-MINT-VEH-BLACK-CROSSOVER-SUV",
+          "identity: Mint originals (AI-generated vehicles) Black Crossover SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Cruiser-Motorcycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Cruiser Motorcycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Cruiser-Motorcycle/unspecified/3d/mint-originals-Black-Cruiser-Motorcycle.glb",
+        "sha256": "778cfc88929154e8f7845c88c10705322b68df4dad5f62894f08c7e4092a7cff",
+        "bytes": 2513108,
+        "triangles": 19024,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-cruiser-motorcycle",
+        "asset_id": "G3D-MINT-VEH-BLACK-CRUISER-MOTORCYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-cruiser-motorcycle",
+          "asset: G3D-MINT-VEH-BLACK-CRUISER-MOTORCYCLE",
+          "identity: Mint originals (AI-generated vehicles) Black Cruiser Motorcycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Electric-Pickup-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Electric Pickup Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Electric-Pickup-Truck/unspecified/3d/mint-originals-Black-Electric-Pickup-Truck.glb",
+        "sha256": "51bcab64b48315bbd36560784a93b4190f79e7130ac4bc233df5ae611f1a7bf8",
+        "bytes": 1646772,
+        "triangles": 19788,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-electric-pickup-truck",
+        "asset_id": "G3D-MINT-VEH-BLACK-ELECTRIC-PICKUP-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-electric-pickup-truck",
+          "asset: G3D-MINT-VEH-BLACK-ELECTRIC-PICKUP-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Black Electric Pickup Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Electric-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Electric SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Electric-SUV/unspecified/3d/mint-originals-Black-Electric-SUV.glb",
+        "sha256": "953f017f4b47a8daaedcf423ea514d2bde2404e6f42a67f1787ce88cd0c6f014",
+        "bytes": 1402032,
+        "triangles": 19152,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-electric-suv",
+        "asset_id": "G3D-MINT-VEH-BLACK-ELECTRIC-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-electric-suv",
+          "asset: G3D-MINT-VEH-BLACK-ELECTRIC-SUV",
+          "identity: Mint originals (AI-generated vehicles) Black Electric SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Hearse",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Hearse",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Hearse/unspecified/3d/mint-originals-Black-Hearse.glb",
+        "sha256": "4da66aa4d10dc802de304a31514f29819a5fa7769af6659a7b3f711d75a59475",
+        "bytes": 1938320,
+        "triangles": 19408,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-hearse",
+        "asset_id": "G3D-MINT-VEH-BLACK-HEARSE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-hearse",
+          "asset: G3D-MINT-VEH-BLACK-HEARSE",
+          "identity: Mint originals (AI-generated vehicles) Black Hearse (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-and-White-Police-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black and White Police Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-and-White-Police-Car/unspecified/3d/mint-originals-Black-and-White-Police-Car.glb",
+        "sha256": "b9d921a9300f9b438a162316a1c68b251447e0993f55035fd258341b742dea99",
+        "bytes": 1727360,
+        "triangles": 19778,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-and-white-police-car",
+        "asset_id": "G3D-MINT-VEH-BLACK-AND-WHITE-POLICE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-and-white-police-car",
+          "asset: G3D-MINT-VEH-BLACK-AND-WHITE-POLICE-CAR",
+          "identity: Mint originals (AI-generated vehicles) Black and White Police Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-Complete-vehicle-exterior-SUV-body-glass-wheels",
       "catalog_vehicle": false,
       "asset_class": "generic_vehicle",
@@ -10339,7 +11195,6 @@
     "kia-sportage-nq5",
     "koenigsegg-agerar",
     "lada-niva-legend",
-    "lamborghini-aventador-lp700-4",
     "lamborghini-huracan",
     "land-rover-defender-l663",
     "lexus-rx-al20",
@@ -10389,7 +11244,6 @@
     "vinfast-vf8",
     "volkswagen-golf-mk7",
     "volkswagen-id3",
-    "volkswagen-passat-b8",
     "volvo-xc90-spa",
     "zeekr-001-first"
   ]
