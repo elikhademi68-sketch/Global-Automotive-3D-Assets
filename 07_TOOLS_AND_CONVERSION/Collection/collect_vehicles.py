@@ -41,6 +41,11 @@ Rules:
   * no source that requires a login or a payment is used: GitHub is read with the
     workflow token (or unauthenticated), Hugging Face with its public API, Sketchfab
     with its public API (downloads are recorded, not fetched, without a token);
+  * a discovered GLB is matched to a catalog vehicle only on its own file stem and
+    the source's own name / description (brand, model phrase as consecutive tokens,
+    specific generation code, or a single catalog generation when the brand and
+    model phrase identify exactly one catalog vehicle); a file named after
+    something else inside a matching project stays a generic vehicle (Phase 5.8);
   * nothing is fabricated: an unknown field stays null.
 """
 from __future__ import annotations
