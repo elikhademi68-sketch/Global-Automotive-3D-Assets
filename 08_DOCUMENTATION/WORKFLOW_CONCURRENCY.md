@@ -30,3 +30,27 @@ supersedes the regenerated files).
 `07_TOOLS_AND_CONVERSION/Intelligence/workflow_reliability.py` checks the
 concurrency group and the push retry loop in every workflow and runs the
 builders twice to confirm their output is idempotent.
+
+
+## Safe development isolation
+
+With the shared `repo-writer` group, workflows queue, but two agents editing the
+same working tree can still absorb each other's files, because a commit without
+explicit paths stages the whole tree. The rules are:
+
+1. One working tree per agent: give each independent agent its own
+   `git worktree add ../<agent> -b <agent>` checkout, never two agents in the
+   same folder. Without a worktree, commit with explicit paths only
+   (`git_commit paths=[...]` / `git add <paths>`), never `git add -A`.
+2. Before a merge, review `git diff origin/main...HEAD --stat` and confirm every
+   changed path belongs to the work being merged.
+3. Merge only against the current `origin/main`: fetch first, and never force-push
+   or reset over a newer commit (the committers keep the other workflow's tree
+   and re-apply only their own paths).
+4. Never revert legitimate work from another agent: if `origin/main` moved,
+   re-apply your own paths on top of it.
+5. The validator runs against the final committed HEAD; a workflow that records
+   its output (the garage validation output, the phase reports) does so even when
+   the validation fails, so a failure cannot hide its own errors.
+6. Run `workflow_reliability.py` (builders twice, hashes compared) to confirm
+   that a re-run changes nothing.
