@@ -10,29 +10,29 @@
     "generations": 819,
     "vehicles": 819,
     "catalog_vehicles": 96,
-    "images": 357,
-    "glb_models": 171,
-    "vehicles_with_images": 169,
-    "vehicles_with_glb": 171,
-    "vehicles_with_both": 77,
-    "vehicles_with_neither": 556,
-    "complete_vehicles_verified": 171,
-    "rejected_incomplete_models": 0,
+    "images": 369,
+    "glb_models": 185,
+    "vehicles_with_images": 181,
+    "vehicles_with_glb": 185,
+    "vehicles_with_both": 91,
+    "vehicles_with_neither": 544,
+    "complete_vehicles_verified": 185,
+    "rejected_incomplete_models": 1,
     "resolved_rejections": 17,
-    "image_bytes": 83624334,
-    "glb_bytes": 156995072,
+    "image_bytes": 83750654,
+    "glb_bytes": 185635252,
     "real_photographs": 282,
-    "preview_images": 75,
+    "preview_images": 87,
     "vehicles_with_real_photographs": 94,
     "catalog_vehicles_with_photographs": 94,
-    "catalog_vehicles_with_glb": 2,
-    "catalog_vehicles_with_both": 2,
+    "catalog_vehicles_with_glb": 4,
+    "catalog_vehicles_with_both": 4,
     "catalog_vehicles_without_assets": 2,
     "partial_models": 9
   },
   "sources": {
     "wikimedia_commons": {
-      "searched": 198,
+      "searched": 201,
       "candidates": 304,
       "acquired": 282,
       "rejected_licence": 19,
@@ -43,64 +43,64 @@
       "bytes": 81942152
     },
     "repository_complete_vehicles": {
-      "considered": 4354,
+      "considered": 5063,
       "copied": 95,
-      "skipped_existing": 710,
-      "skipped_too_large": 12,
+      "skipped_existing": 865,
+      "skipped_too_large": 14,
       "rejected_incomplete_model": 0,
       "bytes": 23660408
     },
     "mint_free_3d_models": {
-      "considered": 326,
-      "downloaded": 60,
+      "considered": 397,
+      "downloaded": 72,
       "failed": 0,
       "rejected_incomplete_model": 0,
-      "bytes": 119776664
+      "bytes": 141713368
     },
     "github_discovered_vehicles": {
-      "search_queries": 76,
-      "repositories": 47,
-      "considered": 58,
-      "downloaded": 16,
+      "search_queries": 116,
+      "repositories": 107,
+      "considered": 64,
+      "downloaded": 18,
       "partial_vehicles": 9,
       "converted_from_gltf": 0,
       "rejected_part": 546,
       "rejected_irrelevant": 12,
-      "rejected_licence": 5,
-      "rejected_incomplete_model": 17,
-      "skipped_existing": 0,
+      "rejected_licence": 7,
+      "rejected_incomplete_model": 18,
+      "skipped_existing": 1,
       "skipped_duplicate": 24,
       "skipped_too_large": 0,
       "skipped_cached": 15,
-      "failed": 0,
-      "bytes": 13999992
+      "failed": 3,
+      "bytes": 20703468
     },
     "huggingface_datasets": {
-      "search_queries": 28,
-      "datasets": 34,
+      "search_queries": 67,
+      "datasets": 45,
       "considered": 0,
       "downloaded": 0,
       "partial_vehicles": 0,
       "converted_from_gltf": 0,
       "rejected_part": 0,
       "rejected_irrelevant": 0,
-      "rejected_licence": 27,
+      "rejected_licence": 30,
       "rejected_incomplete_model": 0,
       "skipped_existing": 0,
       "skipped_duplicate": 0,
       "skipped_too_large": 0,
       "skipped_cached": 0,
-      "skipped_gated": 5,
+      "skipped_gated": 10,
       "failed": 0,
       "bytes": 0
     },
     "sketchfab_discovered": {
-      "search_queries": 12,
-      "models_recorded": 20,
-      "compatible_licence_models": 15,
+      "search_queries": 111,
+      "models_recorded": 421,
+      "compatible_licence_models": 240,
       "downloaded": 0,
       "converted_from_gltf": 0,
-      "not_downloaded": 15,
+      "not_downloaded": 240,
       "rejected_incomplete_model": 0,
       "failed": 0,
       "bytes": 0
@@ -190,6 +190,20 @@
       "recovered_glbs": 0,
       "converted_from_gltf": 0,
       "bytes": 34207268
+    },
+    {
+      "run_id": "50283811727",
+      "date": "2026-12-18",
+      "images": 0,
+      "repository_glbs": 0,
+      "release_glbs": 12,
+      "github_glbs": 2,
+      "huggingface_glbs": 0,
+      "sketchfab_glbs": 0,
+      "partial_glbs": 0,
+      "recovered_glbs": 0,
+      "converted_from_gltf": 0,
+      "bytes": 28640180
     }
   ],
   "vehicles": {
@@ -757,7 +771,40 @@
           "run_id": "50188914392"
         }
       ],
-      "glb": null,
+      "glb": {
+        "file": "assets/vehicles/Europe/Volkswagen/Passat/B8/3d/volkswagen-passat-b8.glb",
+        "sha256": "7109ae0e7c7e999d211c317a301964c7cd462e5e182128e1c2ef3fc9915c5728",
+        "bytes": 229832,
+        "nodes": 45,
+        "meshes": 2,
+        "triangles": 3344,
+        "materials": 2,
+        "textures": 2,
+        "images": 2,
+        "vertices": null,
+        "licence": "CC-BY-4.0",
+        "licence_basis": "README.md licence statement: Easter egg: en el maletero hay un peluche de [Mudkip](https://sketchfab.com/3d-models/mudkip-c42ac43343da4bb78bde122675228c83) de nguyenlouis32 (CC BY 4.0, crédito en Ajustes). El original está en `tools/passat-model/assets/mudkip.glb`; `ea",
+        "attribution_required": true,
+        "source": "github_discovered_vehicles",
+        "asset_id": "github:alebarzal/mi-passat:tools/passat-model/assets/mudkip.glb",
+        "source_url": "https://raw.githubusercontent.com/alebarzal/mi-passat/main/tools/passat-model/assets/mudkip.glb",
+        "source_page": "https://github.com/alebarzal/mi-passat/blob/main/tools/passat-model/assets/mudkip.glb",
+        "match_kind": "production_vehicle",
+        "acquired_on": "2026-12-18",
+        "run_id": "50283811727",
+        "match": {
+          "basis": "source_name_brand_and_model_tokens",
+          "confidence": "verified",
+          "evidence": [
+            "brand tokens in source: volkswagen",
+            "source name: Mudkip mudkip App Android personal para mi Volkswagen Passat B8 (Kotlin + Compose + Filament)",
+            "model phrase in source: passat",
+            "generation tokens in source: b8",
+            "source path: alebarzal/mi-passat tools/passat-model/assets/mudkip.glb App Android personal para mi Volkswagen Passat B8 (Kotlin + Compose + Filament)",
+            "licence: CC-BY-4.0 (README.md licence statement: Easter egg: en el maletero hay un peluche de [Mudkip](https://sketchfab.com/3d-models/mudkip-c42ac43343da4bb78bde122675228c83) de nguyenlouis32 (CC BY 4.0, crédito en Ajustes). El original está en `tools/passat-model/assets/mudkip.glb`; `ea)"
+          ]
+        }
+      },
       "metadata_path": "assets/vehicles/Europe/Volkswagen/Passat/B8/metadata.json"
     },
     "volkswagen-id3": {
@@ -1243,7 +1290,40 @@
           "run_id": "50189975414"
         }
       ],
-      "glb": null,
+      "glb": {
+        "file": "assets/vehicles/Europe/Lamborghini/Aventador/LP-700-4/3d/lamborghini-aventador-lp700-4.glb",
+        "sha256": "3613676b7d75edbd4b5fcaab740487d534bc50e38f1b4d8577f7989431ccce4d",
+        "bytes": 6473644,
+        "nodes": 164,
+        "meshes": 101,
+        "triangles": 1037826,
+        "materials": 35,
+        "textures": 0,
+        "images": 0,
+        "vertices": null,
+        "licence": "CC-BY-4.0",
+        "licence_basis": "README.md licence statement: - 3D model: [“( FREE ) Lamborghini Aventador LP 700-4”](https://sketchfab.com/3d-models/free-lamborghini-aventador-lp-700-4-df69d51ba10146f79c8c765810ca2132) by SDC PERFORMANCE™️, licensed under [CC BY 4.0](https://creativecommons.org/licen",
+        "attribution_required": true,
+        "source": "github_discovered_vehicles",
+        "asset_id": "github:gilddelgado/aurelion:assets/models/aventador-lp700-4.glb",
+        "source_url": "https://raw.githubusercontent.com/gilddelgado/aurelion/main/assets/models/aventador-lp700-4.glb",
+        "source_page": "https://github.com/gilddelgado/aurelion/blob/main/assets/models/aventador-lp700-4.glb",
+        "match_kind": "production_vehicle",
+        "acquired_on": "2026-12-18",
+        "run_id": "50283811727",
+        "match": {
+          "basis": "source_name_brand_and_model_tokens",
+          "confidence": "verified",
+          "evidence": [
+            "brand tokens in source: lamborghini",
+            "source name: Aventador Lp700 4 aventador-lp700-4 AURELION is a Lamborghini Aventador LP 700-4 configurator featuring engineering details, specs, and cockpit views. Customize paint, wheels, brakes, and interior, explore multiple angles and lighting, preview car features, and rotate the 3D model. Save, copy, or share your build, with factory options and support for future models.",
+            "model phrase in source: aventador",
+            "generation tokens in source: 700, 4, lp",
+            "source path: gilddelgado/aurelion assets/models/aventador-lp700-4.glb AURELION is a Lamborghini Aventador LP 700-4 configurator featuring engineering details, specs, and cockpit views. Customize paint, wheels, brakes, and interior, explore multiple angles and lighting, preview car features, and rotate the 3D model. Save, copy, or share your build, with factory options and support for future models.",
+            "licence: CC-BY-4.0 (README.md licence statement: - 3D model: [“( FREE ) Lamborghini Aventador LP 700-4”](https://sketchfab.com/3d-models/free-lamborghini-aventador-lp-700-4-df69d51ba10146f79c8c765810ca2132) by SDC PERFORMANCE™️, licensed under [CC BY 4.0](https://creativecommons.org/licen)"
+          ]
+        }
+      },
       "metadata_path": "assets/vehicles/Europe/Lamborghini/Aventador/LP-700-4/metadata.json"
     },
     "lamborghini-huracan": {
@@ -12842,8 +12922,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Vintage-Pickup-Truck/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Vintage-Pickup-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "148d673441de96c719bd9f80309cf098c496a935bcbe679819d4ab53530381b1",
+          "bytes": 13770,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/beige-vintage-pickup-truck",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/beige-vintage-pickup-truck.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50283811727"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Vintage-Pickup-Truck/unspecified/3d/mint-originals-Beige-Vintage-Pickup-Truck.glb",
+        "sha256": "d85543573d79cc2e63e2c6d62d20c0f66e710d5f36dc50af03299d39c619bfef",
+        "bytes": 2111640,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19850,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BEIGE-VINTAGE-PICKUP-TRUCK",
+        "source_url": "https://mint.gg/free-3d-models/beige-vintage-pickup-truck",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/beige-vintage-pickup-truck.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Beige_Vintage_Pickup_Truck_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50283811727"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Vintage-Pickup-Truck/unspecified/metadata.json"
     },
     "mint-originals-Beverage-Delivery-Truck": {
@@ -12862,8 +12974,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beverage-Delivery-Truck/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beverage-Delivery-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "4348c27468e73a828648e9bf57d621466b4358ea25e3e5aa499d387ef39a88f6",
+          "bytes": 14438,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/beverage-delivery-truck",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/beverage-delivery-truck.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50283811727"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beverage-Delivery-Truck/unspecified/3d/mint-originals-Beverage-Delivery-Truck.glb",
+        "sha256": "bafaeecfb43e13fd8e8d6be04140081507042826211d5cceb3c8012e3ca9f2ca",
+        "bytes": 2168072,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19824,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BEVERAGE-DELIVERY-TRUCK",
+        "source_url": "https://mint.gg/free-3d-models/beverage-delivery-truck",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/beverage-delivery-truck.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Beverage_Delivery_Truck_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50283811727"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beverage-Delivery-Truck/unspecified/metadata.json"
     },
     "mint-originals-Black-and-White-Police-Car": {
@@ -12882,8 +13026,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-and-White-Police-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-and-White-Police-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "a6fd8f3686aa68252e5fb1f25b8f1085a6c48e8dc46727eab7b72254fe6d42b4",
+          "bytes": 18426,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/black-and-white-police-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-and-white-police-car.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50283811727"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-and-White-Police-Car/unspecified/3d/mint-originals-Black-and-White-Police-Car.glb",
+        "sha256": "b9d921a9300f9b438a162316a1c68b251447e0993f55035fd258341b742dea99",
+        "bytes": 1727360,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19778,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLACK-AND-WHITE-POLICE-CAR",
+        "source_url": "https://mint.gg/free-3d-models/black-and-white-police-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-and-white-police-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Black_And_White_Police_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50283811727"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-and-White-Police-Car/unspecified/metadata.json"
     },
     "mint-originals-Black-Car": {
@@ -12902,8 +13078,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "50f35c667fd006044ff4651a247e6fd29f0b76334d22cba77a815e5d8a75d584",
+          "bytes": 8000,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/black-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-car.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50283811727"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Car/unspecified/3d/mint-originals-Black-Car.glb",
+        "sha256": "5f0a7fccf08cdfa35b48d1b51a0a6f57fe38ad8f80576364ba95efca139f35cc",
+        "bytes": 1669836,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19940,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLACK-CAR",
+        "source_url": "https://mint.gg/free-3d-models/black-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Black_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50283811727"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Car/unspecified/metadata.json"
     },
     "mint-originals-Black-City-Car": {
@@ -12922,8 +13130,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-City-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-City-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "61125b6e5ea471464b60fe1b0417790bf14a631ffa99c49f4dcbd96f22946d4b",
+          "bytes": 6972,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/black-city-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-city-car.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50283811727"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-City-Car/unspecified/3d/mint-originals-Black-City-Car.glb",
+        "sha256": "5101a6994ff503a5055d7fc60fb3b7b5bd414ed0907f471ca6adb0f62a7bf601",
+        "bytes": 1244896,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19018,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLACK-CITY-CAR",
+        "source_url": "https://mint.gg/free-3d-models/black-city-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-city-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Black_City_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50283811727"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-City-Car/unspecified/metadata.json"
     },
     "mint-originals-Black-City-Taxi": {
@@ -12942,8 +13182,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-City-Taxi/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-City-Taxi/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "0f560377557748c16f45c2fea80a9328b2bd9e686115a690d6a35a12bddac595",
+          "bytes": 11230,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/black-city-taxi",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-city-taxi.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50283811727"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-City-Taxi/unspecified/3d/mint-originals-Black-City-Taxi.glb",
+        "sha256": "a1a2961b792a423e90b851d6f19f3ae57431cc8d0e048d2212f4bbfdce123088",
+        "bytes": 1993832,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19958,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLACK-CITY-TAXI",
+        "source_url": "https://mint.gg/free-3d-models/black-city-taxi",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-city-taxi.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Black_City_Taxi_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50283811727"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-City-Taxi/unspecified/metadata.json"
     },
     "mint-originals-Black-Coupe-SUV": {
@@ -12962,8 +13234,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Coupe-SUV/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Coupe-SUV/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "70e02af1c7d1dc048dd69040c1c50579d52360b52f4a59185fa837e709f12281",
+          "bytes": 8956,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/black-coupe-suv",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-coupe-suv.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50283811727"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Coupe-SUV/unspecified/3d/mint-originals-Black-Coupe-SUV.glb",
+        "sha256": "080ec876b29bf62bc6b97f94a00085548ae6d821997d045e4d3909fcf55c64da",
+        "bytes": 1805916,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19318,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLACK-COUPE-SUV",
+        "source_url": "https://mint.gg/free-3d-models/black-coupe-suv",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-coupe-suv.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Black_Coupe_SUV_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50283811727"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Coupe-SUV/unspecified/metadata.json"
     },
     "mint-originals-Black-Crossover-SUV": {
@@ -12982,8 +13286,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Crossover-SUV/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Crossover-SUV/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "08e58bcc02a9997f553a0ecae83c75c75e730a1efb7dc7e4c87b54030d5735b9",
+          "bytes": 7992,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/black-crossover-suv",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-crossover-suv.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50283811727"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Crossover-SUV/unspecified/3d/mint-originals-Black-Crossover-SUV.glb",
+        "sha256": "0738b8d73252fa7707531322337ddcf054263a43eb402c033fd51b0647f7fa0a",
+        "bytes": 1714920,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19134,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLACK-CROSSOVER-SUV",
+        "source_url": "https://mint.gg/free-3d-models/black-crossover-suv",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-crossover-suv.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Black_Crossover_SUV_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50283811727"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Crossover-SUV/unspecified/metadata.json"
     },
     "mint-originals-Black-Cruiser-Motorcycle": {
@@ -13002,8 +13338,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Cruiser-Motorcycle/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Cruiser-Motorcycle/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "21c8e82abed5413750ae5a7d1c2e50e7a1f1bbebbf3ca8f2024c611c8a904bd5",
+          "bytes": 9898,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/black-cruiser-motorcycle",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-cruiser-motorcycle.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50283811727"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Cruiser-Motorcycle/unspecified/3d/mint-originals-Black-Cruiser-Motorcycle.glb",
+        "sha256": "778cfc88929154e8f7845c88c10705322b68df4dad5f62894f08c7e4092a7cff",
+        "bytes": 2513108,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19024,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLACK-CRUISER-MOTORCYCLE",
+        "source_url": "https://mint.gg/free-3d-models/black-cruiser-motorcycle",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-cruiser-motorcycle.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Black_Cruiser_Motorcycle_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50283811727"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Cruiser-Motorcycle/unspecified/metadata.json"
     },
     "mint-originals-Black-Electric-Pickup-Truck": {
@@ -13022,8 +13390,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Electric-Pickup-Truck/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Electric-Pickup-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "5263c5677b585603917ebcac118d0effd11d20db97756d6cf95f2d2c22c92d49",
+          "bytes": 7928,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/black-electric-pickup-truck",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-electric-pickup-truck.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50283811727"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Electric-Pickup-Truck/unspecified/3d/mint-originals-Black-Electric-Pickup-Truck.glb",
+        "sha256": "51bcab64b48315bbd36560784a93b4190f79e7130ac4bc233df5ae611f1a7bf8",
+        "bytes": 1646772,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19788,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLACK-ELECTRIC-PICKUP-TRUCK",
+        "source_url": "https://mint.gg/free-3d-models/black-electric-pickup-truck",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-electric-pickup-truck.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Black_Electric_Pickup_Truck_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50283811727"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Electric-Pickup-Truck/unspecified/metadata.json"
     },
     "mint-originals-Black-Electric-SUV": {
@@ -13042,8 +13442,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Electric-SUV/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Electric-SUV/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "a04810ab6b5eef71ca401ccf62234d73bb58e19c16179daec324f81bb528e43f",
+          "bytes": 10008,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/black-electric-suv",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-electric-suv.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50283811727"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Electric-SUV/unspecified/3d/mint-originals-Black-Electric-SUV.glb",
+        "sha256": "953f017f4b47a8daaedcf423ea514d2bde2404e6f42a67f1787ce88cd0c6f014",
+        "bytes": 1402032,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19152,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLACK-ELECTRIC-SUV",
+        "source_url": "https://mint.gg/free-3d-models/black-electric-suv",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-electric-suv.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Black_Electric_SUV_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50283811727"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Electric-SUV/unspecified/metadata.json"
     },
     "mint-originals-Black-Hearse": {
@@ -13062,8 +13494,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Hearse/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Hearse/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "984110ba25c278cde719fa5c94fef229e3d48d16fc46f39598ec1f024da34b48",
+          "bytes": 8702,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/black-hearse",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-hearse.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50283811727"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Hearse/unspecified/3d/mint-originals-Black-Hearse.glb",
+        "sha256": "4da66aa4d10dc802de304a31514f29819a5fa7769af6659a7b3f711d75a59475",
+        "bytes": 1938320,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19408,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLACK-HEARSE",
+        "source_url": "https://mint.gg/free-3d-models/black-hearse",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-hearse.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Black_Hearse_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50283811727"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Hearse/unspecified/metadata.json"
     },
     "mint-originals-Black-Luxury-Car": {
@@ -26596,6 +27060,34 @@
       },
       "resolved": "duplicate_of_stored_complete_vehicle",
       "stored_as": "kayquer-Rally-hatchback-miudo"
+    },
+    {
+      "asset_id": "github:alebarzal/mi-passat:app/src/main/assets/models/passat_b8.glb",
+      "source": "github_discovered_vehicles",
+      "classification": "interior_only",
+      "reason": "the meshes name interior parts only: interior",
+      "reclassified": {
+        "classification": "interior_only",
+        "reason": "the meshes name interior parts only: interior",
+        "checked_on": "2026-12-18"
+      }
+    }
+  ],
+  "errors": [
+    {
+      "stage": "github_tree",
+      "repository": "PIETROCHAVES9B/ferrari-488-gtb",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "Seirgueil/f488",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "alexisi7973/fiche-technique-de-Lamborghini-Hurac-n.com",
+      "error": "HTTPError: HTTP Error 409: Conflict"
     }
   ]
 }
