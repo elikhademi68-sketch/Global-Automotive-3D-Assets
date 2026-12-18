@@ -115,6 +115,9 @@ def main() -> int:
     attribution_required = [a for a in assets if license_requires_attribution(a.get("license"))]
     attribution_missing = [a for a in attribution_required if not a.get("attribution")]
     non_commercial_assets = [a for a in assets if not license_is_commercial(a.get("license"))]
+    quarantined_assets = [a for a in assets if a.get("quarantined") or a.get("quarantine_reason")]
+    quarantined_reasons = Counter(str(a.get("quarantine_reason") or "unspecified") for a in quarantined_assets)
+    retained_assets = [a for a in assets if a not in quarantined_assets]
     source_counts = Counter(a.get("source_name") or "unknown" for a in assets)
     vehicle_makes = sorted({a.get("vehicle_make") for a in assets if a.get("vehicle_make")})
     vehicle_models = sorted({f"{a.get('vehicle_make')} {a.get('vehicle_model')}".strip()
@@ -130,6 +133,9 @@ def main() -> int:
         "asset_count": len(assets),
         "verified_hash_count": verified_hash,
         "pending_hash_count": pending_hash,
+        "quarantined_count": len(quarantined_assets),
+        "quarantined_by_reason": dict(quarantined_reasons),
+        "retained_count": len(retained_assets),
         "total_bytes": total_bytes,
         "category_count": len(category_folders),
         "categories_populated": len(populated_categories),
@@ -184,6 +190,8 @@ def main() -> int:
             ["Stored recordings", len(assets)],
             ["SHA-256 verified", verified_hash],
             ["SHA-256 pending verification", pending_hash],
+            ["Quarantined recordings (Phase 1.1 screen)", len(quarantined_assets)],
+            ["Retained recordings (not quarantined)", len(retained_assets)],
             ["Stored originals size", f"{total_bytes} bytes ({total_bytes / (1024 * 1024):.2f} MB)"],
             ["Categories populated", f"{len(populated_categories)} / {len(category_folders)}"],
             ["Taxonomy sounds covered", f"{len(covered_sounds)} / {len(taxonomy)}"],
@@ -208,6 +216,20 @@ def main() -> int:
         ]),
         "",
         "No recording is promoted to `confirmed_fault` from a filename. Confirmed faults come only from `data/audio/confirmations.json`, which the discovery and acquisition steps never write.",
+        "",
+        "## Quarantined recordings",
+        "",
+        table(["Quarantine reason", "Recordings"], [
+            [reason, count] for reason, count in quarantined_reasons.most_common()
+        ]),
+        "",
+        table(["Asset", "Title", "Quarantine reason", "SHA-256 verified"], [
+            [a.get("asset_id"), a.get("title"), a.get("quarantine_reason"),
+             "yes" if a.get("sha256") else "pending"]
+            for a in sorted(quarantined_assets, key=lambda x: x.get("asset_id") or "")
+        ]),
+        "",
+        "A quarantined recording keeps its original bytes and verified SHA-256 but is not training-ready until a human review clears it.",
         "",
         "## Repository location and verification",
         "",

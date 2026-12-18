@@ -217,6 +217,9 @@ def import_phase1_recordings(assets: list[dict[str, Any]]) -> int:
                 if "relocated" not in str(existing.get("label_evidence") or ""):
                     existing["label_evidence"] = (str(existing.get("label_evidence") or "")
                                                   + f" [relocated to {local_path}; imported from Phase 1 metadata]")
+                quarantine_reason = rec.get("quarantined_reason")
+                existing["quarantined"] = bool(quarantine_reason)
+                existing["quarantine_reason"] = quarantine_reason
                 known_paths.add(full_rel)
                 added += 1
                 continue
@@ -299,6 +302,8 @@ def import_phase1_recordings(assets: list[dict[str, Any]]) -> int:
                 normalized_copy=None,
                 mono_copy=None,
             )
+            record["quarantined"] = bool(rec.get("quarantined_reason"))
+            record["quarantine_reason"] = rec.get("quarantined_reason")
             assets.append(record)
             known_paths.add(full_rel)
             added += 1
