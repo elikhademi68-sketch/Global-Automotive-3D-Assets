@@ -131,12 +131,11 @@
       "implementation_roadmap": "OBD_DIAGNOSTICS_PREP/phase2/IMPLEMENTATION_ROADMAP.md"
     },
     "validation": {
-      "status": "passed_before_manifest_update_rerun_pending",
+      "status": "passed",
       "json_files_checked": 12,
       "schema_failures": 0,
       "errors": 0,
-      "warnings_at_last_run": 1,
-      "warning_note": "The only warning was the missing phase2 section in this manifest; this section is now added and the dedicated workflow re-runs validation.",
+      "warnings_at_last_run": 0,
       "workflow": ".github/workflows/obd_diagnostics_prep.yml",
       "custom_checks_passed": 10
     },
@@ -181,8 +180,8 @@
     "browser_verification": {
       "screens_rendered": 7,
       "viewports": ["phone", "desktop"],
-      "issues_found": 2,
-      "issues_fixed_in_wireframes": 2,
+      "issues_found": 3,
+      "issues_fixed_in_wireframes": 3,
       "report": "OBD_DIAGNOSTICS_PREP/phase2/BROWSER_VERIFICATION_REPORT.md"
     }
   },
@@ -190,7 +189,7 @@
     "command": "python3 OBD_DIAGNOSTICS_PREP/tools/phase2_validate.py",
     "executed": true,
     "execution": "GitHub Actions workflow .github/workflows/obd_diagnostics_prep.yml",
-    "result": "Last executed run passed with 12/12 schema checks and 0 errors; its only warning was the missing phase2 section in this manifest, which this update adds before the re-run.",
+    "result": "GitHub Actions workflow .github/workflows/obd_diagnostics_prep.yml ran phase2_validate.py: 12/12 schema checks passed, 0 errors, 0 warnings, 10/10 custom checks passed.",
     "phase1_validator_command": "python3 OBD_DIAGNOSTICS_PREP/tools/validate_workstream.py",
     "phase1_validator_executed": true,
     "builder_command": "python3 OBD_DIAGNOSTICS_PREP/tools/build_workstream_a_index.py",
@@ -203,7 +202,7 @@
     "DTC definitions are generic: the base 36 are secondary, while the expanded 418 are OBDex-reviewed community entries with cited sources (not official SAE J2012 text and not re-fetched). No DTC is confirmed for any vehicle.",
     "Iran compatibility evidence: 11 of 37 vehicles have any evidence, all low applicability; 0 compatibility claims. Peugeot 206/207/407 protocol rows are a global community table, Samand/MVM/Pride evidence includes AI-overview/search-snippet leads, and no vehicle-specific ECU/protocol observation was made.",
     "Asset audit: 1,054 diagnostic assets, 345 useful for visual illustration (95 primary, 250 supporting) and 709 context-only; 0 carry an OEM part number or documented compatible vehicles; 16 expected diagnostic components (all dedicated sensors plus ignition coil, TCM, ABS module, IAC, EVAP purge valve) have no stored asset.",
-    "HTML wireframes rendered via raw.githack at phone and desktop: two mobile usability issues (hidden horizontal tabs and sticky phone frame) were fixed; the fix was re-checked and is recorded in the browser verification report.",
+    "HTML wireframes rendered via raw.githack at phone and desktop: three mobile usability issues (hidden horizontal tabs, sticky phone frame, non-interactive bottom tabs) were fixed; the fix was re-checked and is recorded in the browser verification report.",
     "Dedicated OBD preparation workflow .github/workflows/obd_diagnostics_prep.yml was added; existing production workflows and Garage/Audio paths were not modified. The full asset index builder output is not committed (written to /tmp in CI).",
     "Existing Complete_Vehicles.json asset_count (0) disagrees with README/Complete_Vehicles tree (709); the count uses README and metadata tree."
   ]

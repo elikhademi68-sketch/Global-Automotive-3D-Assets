@@ -24,7 +24,7 @@ from vehicle or engine names; unsupported is not zero; clearing is not a repair.
 
 | Task | Result | Evidence / artifact |
 | --- | --- | --- |
-| 1 — Execute validation | PASSED: 12 JSON files against 12 schemas, 10 custom checks, 0 errors. The only warning in the first run was the missing `phase2` section in the manifest; it was added and the workflow re-ran. | [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md), [`validation_report.json`](validation_report.json), workflow `.github/workflows/obd_diagnostics_prep.yml` |
+| 1 — Execute validation | PASSED: 12 JSON files against 12 schemas, 10 custom checks, 0 errors, 0 warnings. The first run's only warning (missing `phase2` section in the manifest) was fixed by adding the section; the dedicated workflow re-ran and generated the final 0-warning report. | [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md), [`validation_report.json`](validation_report.json), workflow `.github/workflows/obd_diagnostics_prep.yml` |
 | 1 — Builder/validator execution | Phase 1 builder wrote the full index to `/tmp` in CI (not committed); Phase 1 structural validator ran; Phase 2 validator ran. | CI logs in the dedicated workflow |
 | 2 — Asset intelligence | All 1,054 diagnostic assets audited: 345 useful for diagnostic illustration (95 primary, 250 supporting), 709 context-only; 0 OEM part numbers / compatible vehicle lists; 8 discovered candidates (1 verified licence, 7 unverified references); 16 expected components missing, 9 present. | [`ASSET_INTELLIGENCE_AUDIT.md`](ASSET_INTELLIGENCE_AUDIT.md), `data/phase2/asset_intelligence_audit.json` |
 | 3 — DTC knowledge | Base 36 preserved; expanded to 454 records (+418 OBDex-reviewed generic codes), 10 generic procedures and 454 DTC relationships. Coverage vs 9,533 OBDex reviewed codes: P 390/7,355 (5.30%), B 20/323 (6.19%), C 22/626 (3.51%), U 22/1,229 (1.79%). Every cause `confirmed: false`; every `confirmed_fault: null`. | [`DTC_COVERAGE_REPORT.md`](DTC_COVERAGE_REPORT.md), `data/workstream_b/dtc_knowledge_base_phase2.json`, `data/phase2/dtc_relationships.json`, `data/phase2/dtc_coverage_report.json` |
@@ -46,9 +46,9 @@ from vehicle or engine names; unsupported is not zero; clearing is not a repair.
   454 KB codes, 1,054 audited assets, compatibility claims 0, coverage counts.
 - Earlier errors fixed as genuine defects: builder `/tmp` path relative-print
   error; 10 source entries missing `licence_note`. No evidence was invented.
-- Earlier warning: the manifest had no `phase2` section; this report's manifest
-  update adds it and the dedicated workflow re-runs validation. The generated
-  `VALIDATION_REPORT.md` is the authoritative run record.
+- Earlier warning: the manifest had no `phase2` section; the section was added and
+  the dedicated workflow re-ran validation. The generated `VALIDATION_REPORT.md`
+  (0 errors, 0 warnings) is the authoritative run record.
 
 ### Asset intelligence (Task 2)
 

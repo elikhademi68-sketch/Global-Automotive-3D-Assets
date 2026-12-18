@@ -127,9 +127,10 @@ python3 OBD_DIAGNOSTICS_PREP/tools/phase2_build_compatibility_matrix.py
 python3 OBD_DIAGNOSTICS_PREP/tools/phase2_validate.py
 ```
 
-The Phase 2 validation run passed with 12/12 schema checks and 0 errors (the
-only warning was the missing `phase2` section in the manifest, now added and
-re-run). The existing repository validator (`validate_repo.py`) was not
+The Phase 2 validation run passed with 12/12 schema checks, 0 errors and 0 warnings
+(the first run's only warning was the missing `phase2` section in the manifest;
+it was added and the workflow re-ran). The existing repository validator
+(`validate_repo.py`) was not
 modified or rerun. The workflow commits only generated files under
 `OBD_DIAGNOSTICS_PREP/phase2`, `OBD_DIAGNOSTICS_PREP/data/phase2` and the
 expanded KB, with `[skip ci]` in its commit message.
