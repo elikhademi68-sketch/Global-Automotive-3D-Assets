@@ -1,0 +1,90 @@
+name: Collect vehicles
+
+# Autonomous collection of complete-vehicle photographs (Wikimedia Commons, licence
+# checked per file) and complete-vehicle GLB models (the repository's own complete
+# vehicles, and Mint CC0 complete vehicles from this repository's Release assets).
+# Every run is bounded by a file limit and a byte budget, is incremental (a vehicle
+# that already holds its photographs or its GLB is skipped), deduplicates by SHA-256
+# and commits the acquired files with the ledger and the index.
+on:
+  workflow_dispatch:
+    inputs:
+      images:
+        description: "Photographs to acquire in this run"
+        required: false
+        default: "24"
+      repo_files:
+        description: "Repository complete-vehicle GLBs to copy in this run"
+        required: false
+        default: "30"
+      release_files:
+        description: "Release-asset GLBs to fetch in this run"
+        required: false
+        default: "3"
+  push:
+    paths:
+      - "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py"
+      - "07_TOOLS_AND_CONVERSION/Collection/vehicle_catalog.json"
+      - ".github/workflows/collect_vehicles.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-vehicles
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collect bounded photographs and complete-vehicle GLBs, then rebuild the index
+        env:
+          RUN_IMAGES: ${{ github.event.inputs.images }}
+          RUN_REPO_FILES: ${{ github.event.inputs.repo_files }}
+          RUN_RELEASE_FILES: ${{ github.event.inputs.release_files }}
+          COLLECT_DATE: ${{ github.run_started_at }}
+        run: |
+          python 07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py \
+            --mode all \
+            --image-limit "${RUN_IMAGES:-24}" \
+            --repo-files "${RUN_REPO_FILES:-30}" \
+            --release-limit "${RUN_RELEASE_FILES:-3}" \
+            --date "$(date -u +%Y-%m-%d)"
+
+      - name: Run the repository test suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Commit the collected vehicles, the ledger and the index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets data/collection reports/phase5_3
+          if git diff --cached --quiet; then
+            echo "No collection change to commit."
+            exit 0
+          fi
+          git commit -m "chore: collect complete vehicles, photographs and GLBs"
+          for attempt in 1 2 3 4; do
+            if git push; then exit 0; fi
+            git fetch origin main
+            if git merge-base --is-ancestor origin/main HEAD; then continue; fi
+            git reset --mixed origin/main
+            git add assets data/collection reports/phase5_3
+            if git diff --cached --quiet; then
+              echo "origin/main already carries these files"
+              exit 0
+            fi
+            git commit -m "chore: collect complete vehicles, photographs and GLBs"
+          done
+          echo "could not push the collected vehicles after 4 attempts"
+          exit 1

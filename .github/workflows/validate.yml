@@ -73,8 +73,9 @@ jobs:
             # workflow, so they are taken from origin/main rather than re-written
             # from this (older) checkout.
             git reset --mixed origin/main
-            git checkout origin/main -- data/acquisition \
-              reports/phase5_2/ACQUISITION_REPORT.md reports/phase5_2/REMAINING_DOWNLOADS.md
+            git checkout origin/main -- data/acquisition data/collection assets \
+              reports/phase5_2/ACQUISITION_REPORT.md reports/phase5_2/REMAINING_DOWNLOADS.md \
+              reports/phase5_3/COLLECTION_REPORT.md
             git add ASSET_INDEX.json VEHICLE_CATALOG.csv LICENSE-ATTRIBUTION.txt 01_FOREIGN_VEHICLES 02_IRAN_MARKET_VEHICLES 03_GENERIC_AUTOMOTIVE_COMPONENTS 04_CAD_ASSETS 05_GLB_ASSETS 06_METADATA 08_DOCUMENTATION README.md data schemas reports tests
             if git diff --cached --quiet; then
               echo "origin/main already carries these regenerated files"
