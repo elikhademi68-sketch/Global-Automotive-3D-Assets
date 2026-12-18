@@ -189,6 +189,7 @@ def equipment_metadata(equipment_id: str, report: dict[str, Any] | None) -> dict
                            for part in entry["parts"]],
         "material_roles": sorted({part["mat"] for part in entry["parts"]}),
         "bay_allowed": entry["bay_allowed"],
+        "vehicle_support_height_m": entry.get("vehicle_support_height_m"),
         "pivot": {"basis": "every part is stored in its assembled position, so the GLB bounds are "
                            "the bounds of the whole item",
                   "part_centres_m": "each part's own centre is recorded in part_centres_m and in its "
@@ -225,6 +226,7 @@ def build_equipment_records() -> tuple[list[dict[str, Any]], dict[str, dict[str,
             "sha256": meta["sha256"],
             "validation_status": meta["validation_status"],
             "bay_allowed": entry["bay_allowed"],
+            "vehicle_support_height_m": entry.get("vehicle_support_height_m"),
             "material_roles": meta["material_roles"],
             "part_names": meta["part_names"],
             "note": entry["note"],

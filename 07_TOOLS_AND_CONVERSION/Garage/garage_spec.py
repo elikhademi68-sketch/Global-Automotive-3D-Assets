@@ -299,7 +299,8 @@ def room_shell_parts() -> list[dict[str, Any]]:
 
 
 def _equipment(asset_id: str, name: str, category: str, parts: list[dict[str, Any]],
-               bay_allowed: bool = False, note: str = "") -> dict[str, Any]:
+               bay_allowed: bool = False, note: str = "",
+               vehicle_support_height_m: float | None = None) -> dict[str, Any]:
     low, high = parts_bounds(parts)
     dimensions = [round(high[i] - low[i], 4) for i in range(3)]
     return {
@@ -314,6 +315,7 @@ def _equipment(asset_id: str, name: str, category: str, parts: list[dict[str, An
         "bounds_min_m": low,
         "bounds_max_m": high,
         "note": note,
+        "vehicle_support_height_m": vehicle_support_height_m,
         "parts": parts,
     }
 
@@ -353,7 +355,8 @@ _add(_equipment("low_rise_scissor_lift", "Low-rise scissor lift", "oil_service",
     box("Control_Post", "panel", (0.18, 1.05, 0.18), (1.10, 0.52, 1.10)),
     box("Control_Panel", "screen", (0.22, 0.16, 0.06), (1.10, 1.02, 1.02)),
 ], bay_allowed=True,
-    note="Raises a vehicle about 0.5 m for an oil change; the platform sits inside the vehicle bay."))
+    note="Raises a vehicle about 0.5 m for an oil change; the platform sits inside the vehicle bay.",
+    vehicle_support_height_m=0.48))
 
 _add(_equipment("oil_storage_tank", "Oil storage tank on a spill bund", "oil_service", [
     box("Bund_Base", "panel", (0.90, 0.14, 0.90), (0.0, 0.07, 0.0)),
@@ -486,7 +489,8 @@ _add(_equipment("two_post_lift", "Two-post vehicle lift", "mechanical", [
     box("Arm_RR", "steel", (0.18, 0.14, 1.10), (1.05, 1.02, -0.30)),
     box("Crossbar", "trim", (2.90, 0.24, 0.24), (0.0, 3.64, 0.0)),
 ], bay_allowed=True,
-    note="Two-post lift with four swing arms; the posts stand either side of the vehicle bay."))
+    note="Two-post lift with four swing arms; the posts stand either side of the vehicle bay.",
+    vehicle_support_height_m=1.09))
 
 _add(_equipment("engine_hoist", "Engine hoist (crane)", "mechanical", [
     box("Leg_Left", "steel", (0.10, 0.10, 1.60), (-0.50, 0.14, 0.0)),
@@ -576,7 +580,8 @@ _add(_equipment("rolling_road", "Rolling road (dyno) rollers", "tuning", [
     box("Tie_Down_Right", "accent", (0.10, 0.16, 0.30), (1.28, 0.28, 1.20)),
     box("Sensor_Arm", "steel", (0.10, 0.90, 0.10), (1.44, 0.60, 1.30)),
 ], bay_allowed=True,
-    note="Rolling road under the vehicle bay: four rollers and a tie-down point either side."))
+    note="Rolling road under the vehicle bay: four rollers and a tie-down point either side.",
+    vehicle_support_height_m=0.33))
 
 _add(_equipment("dyno_console", "Performance diagnostic console", "tuning", [
     box("Console_Body", "panel", (1.10, 1.00, 0.50), (0.0, 0.62, 0.0)),
