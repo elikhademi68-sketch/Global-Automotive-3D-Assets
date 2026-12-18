@@ -25,6 +25,7 @@ DATA_PATHS = [
     "../data/oem/index.json",
     "../data/mechanical/validation.json",
     "../data/compatibility/engine.json",
+    "../data/collection/index.json",
 ]
 DATA_PREFIXES = [
     "../data/components/",

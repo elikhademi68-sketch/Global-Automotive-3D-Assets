@@ -12,11 +12,11 @@ on:
       images:
         description: "Photographs to acquire in this run"
         required: false
-        default: "24"
+        default: "40"
       repo_files:
         description: "Repository complete-vehicle GLBs to copy in this run"
         required: false
-        default: "30"
+        default: "40"
       release_files:
         description: "Release-asset GLBs to fetch in this run"
         required: false
@@ -56,8 +56,8 @@ jobs:
         run: |
           python 07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py \
             --mode all \
-            --image-limit "${RUN_IMAGES:-24}" \
-            --repo-files "${RUN_REPO_FILES:-30}" \
+            --image-limit "${RUN_IMAGES:-40}" \
+            --repo-files "${RUN_REPO_FILES:-40}" \
             --release-limit "${RUN_RELEASE_FILES:-3}" \
             --date "$(date -u +%Y-%m-%d)"
 

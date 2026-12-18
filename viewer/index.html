@@ -29,7 +29,7 @@
   .btn { padding: 6px 8px; border-radius: 5px; border: 1px solid #24303c; background: #131b24; color: #e6ecf3; cursor: pointer; }
   .btn:hover { border-color: #3b82f6; }
   .btn.primary { border-color: #2c5fa8; background: #12233a; }
-  .tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin-bottom: 8px; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 4px; margin-bottom: 8px; }
   .tabs .btn[aria-selected="true"] { border-color: #3b82f6; background: #132338; }
   .panel[hidden] { display: none; }
   #list { display: grid; gap: 3px; }
@@ -66,6 +66,11 @@
   .kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; }
   .kv dt { color: #8da2b8; }
   .kv dd { margin: 0; overflow-wrap: anywhere; }
+  #vehicleImage { display: none; width: 100%; border-radius: 5px; border: 1px solid #1a232e; margin-top: 6px; }
+  #vehicleImage.shown { display: block; }
+  #vehicleGallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 6px; }
+  #vehicleGallery .thumb { width: 100%; height: 62px; object-fit: cover; cursor: pointer; }
+  #vehicleList .item small { color: #8da2b8; }
 </style>
 </head>
 <body>
@@ -77,6 +82,7 @@
       <button class="btn" type="button" data-mode="explorer" aria-selected="true">Explorer</button>
       <button class="btn" type="button" data-mode="compare" aria-selected="false">Compare</button>
       <button class="btn" type="button" data-mode="assemblies" aria-selected="false">Assemblies</button>
+      <button class="btn" type="button" data-mode="vehicles" aria-selected="false">Vehicles</button>
     </div>
 
     <section class="panel" id="explorerPanel">
@@ -112,6 +118,26 @@
 
       <h2>Components</h2>
       <div id="list"></div>
+    </section>
+
+    <section class="panel" id="vehiclesPanel" hidden>
+      <div class="muted">Complete-vehicle collection: real photographs and complete GLB models, each with its licence and
+        source. A vehicle is only listed with an image or a GLB it actually has.</div>
+      <input id="vehicleSearch" placeholder="Search manufacturer, brand, model, generation or year">
+      <div class="row">
+        <select id="vBrand"><option value="">All brands</option></select>
+        <select id="vCountry"><option value="">All countries</option></select>
+      </div>
+      <div class="row">
+        <select id="vCategory"><option value="">All vehicle categories</option></select>
+        <select id="vFuel"><option value="">All fuels</option></select>
+      </div>
+      <div class="row">
+        <select id="vYear"><option value="">Any model year</option></select>
+        <select id="vAvail"><option value="">Any availability</option><option value="images_and_glb">Images + GLB</option><option value="images_only">Images only</option><option value="glb_only">GLB only</option><option value="neither">Neither</option></select>
+      </div>
+      <div class="muted" id="vehicleCountNote"></div>
+      <div id="vehicleList"></div>
     </section>
 
     <section class="panel" id="comparePanel" hidden>
@@ -179,6 +205,15 @@
     <div id="componentPanel" class="muted">Pick a component in the model or the tree.</div>
     <h2>Selection</h2>
     <div id="selection" class="muted">Pick a component in the model or the list.</div>
+    <h2>Vehicle</h2>
+    <div id="vehicleDetail" class="muted">Pick a vehicle from the Vehicles tab.</div>
+    <div id="vehicleGallery"></div>
+    <img id="vehicleImage" alt="">
+    <div id="vehicleAttribution" class="muted"></div>
+    <div class="tree-actions">
+      <button class="btn" type="button" id="vehicleShow3d">Show 3D model</button>
+      <button class="btn" type="button" id="vehicleFullscreen">Fullscreen</button>
+    </div>
   </section>
 </div>
 <script type="importmap">
@@ -221,8 +256,11 @@ const state = window.__viewerState = {
   oem: null, engineAssessment: null, mechanical: null,
   componentTree: { nodes: 0, depth: 0, selected: null },
   hiddenMeshes: 0, isolated: null, transformResets: 0,
+  // Phase 5.3: the complete-vehicle collection (data/collection/index.json).
+  collection: null, collectionCounts: null, vehicleSelected: null, vehicleDetail: null,
+  vehicleGlbLoaded: null, vehicleListLimit: 100,
   dataFiles: { vehicles: false, manufacturers: false, compatibility: false, exploded: false, hierarchy: false,
-               iranian: false, systems: false, oem: false, mechanical: false, engine: false }
+               iranian: false, systems: false, oem: false, mechanical: false, engine: false, collection: false }
 };
 
 const canvas = document.getElementById('c');
@@ -278,6 +316,8 @@ let engineDoc = null;
 // The glTF parser of the loaded asset: its associations map gives each mesh its
 // real node index, which is a reliable reference into the exploded record.
 let currentParser = null;
+let collectionDoc = null;
+const vehicleFilters = { q: '', brand: '', country: '', category: '', fuel: '', year: '', availability: '' };
 // Every mesh's own transform at load, so an exploded offset or a reset never
 // accumulates: the original position / rotation / scale is restored exactly.
 const originalTransforms = new Map();
@@ -1616,7 +1656,9 @@ function setMode(next) {
   $('explorerPanel').hidden = next !== 'explorer';
   $('comparePanel').hidden = next !== 'compare';
   $('assembliesPanel').hidden = next !== 'assemblies';
-  $('modeBadge').textContent = next === 'compare' ? 'comparison' : next === 'assemblies' ? 'assemblies' : (state.loaded ? 'single asset' : 'single asset');
+  $('vehiclesPanel').hidden = next !== 'vehicles';
+  $('modeBadge').textContent = next === 'compare' ? 'comparison' : next === 'assemblies' ? 'assemblies'
+    : next === 'vehicles' ? 'vehicles' : (state.loaded ? 'single asset' : 'single asset');
   syncUrl();
 }
 for (const button of $('modeTabs').querySelectorAll('button')) {
@@ -1712,10 +1754,195 @@ async function showIranRecord(vehicleId) {
   }
 }
 
+// ------------------------------------------------------------------ vehicle collection (Phase 5.3)
+function renderVehicleList() {
+  const host = $('vehicleList');
+  host.replaceChildren();
+  if (!collectionDoc) {
+    host.textContent = 'Vehicle collection data unavailable (data/collection/index.json).';
+    return;
+  }
+  const all = collectionDoc.vehicles || [];
+  const q = vehicleFilters.q.toLowerCase();
+  const filtered = all.filter((v) => {
+    if (vehicleFilters.brand && v.brand !== vehicleFilters.brand) return false;
+    if (vehicleFilters.country && v.country !== vehicleFilters.country) return false;
+    if (vehicleFilters.category && v.category !== vehicleFilters.category) return false;
+    if (vehicleFilters.fuel && v.fuel !== vehicleFilters.fuel) return false;
+    if (vehicleFilters.availability && v.availability !== vehicleFilters.availability) return false;
+    if (vehicleFilters.year) {
+      const years = String(v.model_years || '');
+      const start = (years.match(/(\d{4})/) || [])[1];
+      const endMatch = years.match(/-(\d{4})/);
+      const end = endMatch ? endMatch[1] : start;
+      if (!start) return false;
+      if (vehicleFilters.year < start || (end && vehicleFilters.year > end)) return false;
+    }
+    if (!q) return true;
+    const parts = [v.vehicle_id, v.manufacturer, v.brand, v.model, v.generation, v.model_years,
+      v.country, v.region, v.category, v.fuel];
+    return parts.some((x) => (x || '').toLowerCase().includes(q));
+  });
+  state.vehicleFilteredCount = filtered.length;
+  const limit = state.vehicleListLimit || 100;
+  $('vehicleCountNote').textContent = `${filtered.length} of ${all.length} vehicle(s) — photographs ${collectionDoc.counts.images}, complete GLB ${collectionDoc.counts.glb_models}`;
+  const label = { images_and_glb: 'images + GLB', images_only: 'images only', glb_only: 'GLB only', neither: 'neither' };
+  for (const v of filtered.slice(0, limit)) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'item';
+    button.innerHTML = `${String(v.brand || 'Unbranded').replace(/</g, '&lt;')} ${String(v.model || '').replace(/</g, '&lt;')} ${String(v.generation || '').replace(/</g, '&lt;')}<small>${v.category || ''} · ${v.fuel || ''} · ${v.country || ''} · ${label[v.availability] || v.availability} · ${(v.images || []).length} image(s)${v.glb ? ' · GLB' : ''}</small>`;
+    button.addEventListener('click', () => selectVehicleRecord(v.vehicle_id));
+    host.appendChild(button);
+  }
+  if (filtered.length > limit) {
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'btn';
+    more.textContent = `Show more (${filtered.length - limit} remaining)`;
+    more.addEventListener('click', () => { state.vehicleListLimit = limit + 100; renderVehicleList(); });
+    host.appendChild(more);
+  }
+  if (!filtered.length) {
+    const none = document.createElement('div');
+    none.className = 'muted';
+    none.textContent = 'No vehicle matches these filters.';
+    host.appendChild(none);
+  }
+}
+
+function readVehicleFilters() {
+  vehicleFilters.q = $('vehicleSearch').value.trim();
+  vehicleFilters.brand = $('vBrand').value;
+  vehicleFilters.country = $('vCountry').value;
+  vehicleFilters.category = $('vCategory').value;
+  vehicleFilters.fuel = $('vFuel').value;
+  vehicleFilters.year = $('vYear').value;
+  vehicleFilters.availability = $('vAvail').value;
+}
+
+function vehicleRecordByCanonical(id) {
+  return collectionDoc ? (collectionDoc.vehicles || []).find((v) => v.vehicle_id === id) || null : null;
+}
+
+function selectVehicleRecord(id) {
+  const v = vehicleRecordByCanonical(id);
+  const host = $('vehicleDetail');
+  const gallery = $('vehicleGallery');
+  const big = $('vehicleImage');
+  host.replaceChildren();
+  gallery.replaceChildren();
+  big.classList.remove('shown');
+  big.removeAttribute('src');
+  $('vehicleAttribution').textContent = '';
+  if (!v) { host.textContent = 'No vehicle in the collection has this id.'; return; }
+  state.vehicleSelected = v.vehicle_id;
+  const label = { images_and_glb: 'images + complete GLB', images_only: 'images only',
+    glb_only: 'complete GLB only', neither: 'no image and no GLB yet' };
+  const badge = document.createElement('span');
+  badge.className = 'badge' + (v.availability === 'images_and_glb' ? ' ok' : v.availability === 'neither' ? ' warn' : '');
+  badge.textContent = label[v.availability] || v.availability;
+  host.appendChild(badge);
+  host.appendChild(kv([
+    ['Canonical vehicle id', v.vehicle_id],
+    ['Manufacturer', v.manufacturer],
+    ['Brand', v.brand],
+    ['Model', v.model],
+    ['Generation', v.generation],
+    ['Model years', v.model_years],
+    ['Body style', v.body_style],
+    ['Vehicle category', v.category],
+    ['Fuel', v.fuel],
+    ['Country', v.country],
+    ['Region', v.region],
+    ['Photographs', (v.images || []).length],
+    ['Complete GLB', v.glb ? `${v.glb.file} · ${v.glb.triangles} triangles · ${v.glb.licence}` : null],
+    ['Metadata', v.metadata_path],
+  ]));
+  for (const image of v.images || []) {
+    const img = document.createElement('img');
+    img.className = 'thumb';
+    img.loading = 'lazy';
+    img.alt = `${v.brand} ${v.model} ${image.view || ''}`;
+    img.src = RAW_BASE + image.file.split('/').map(encodeURIComponent).join('/');
+    img.addEventListener('click', () => {
+      big.src = img.src;
+      big.classList.add('shown');
+      $('vehicleAttribution').textContent = `${image.licence || 'licence not stated'}${image.author ? ' · ' + image.author : ''}${image.source_page ? ' · ' + image.source_page : ''}`;
+    });
+    gallery.appendChild(img);
+  }
+  const attrib = document.createElement('div');
+  attrib.className = 'muted';
+  attrib.textContent = (v.images || []).length
+    ? 'Tap a photograph to open it. Each image carries its own licence and source page.'
+    : (v.glb ? 'No photograph yet; the complete GLB model is available.' : 'No photograph and no complete GLB yet for this vehicle.');
+  gallery.appendChild(attrib);
+  state.vehicleDetail = { vehicle_id: v.vehicle_id, availability: v.availability,
+    images: (v.images || []).length, glb: v.glb ? v.glb.file : null };
+}
+
+async function loadVehicleGlb(vehicleId) {
+  const v = vehicleRecordByCanonical(vehicleId);
+  if (!v || !v.glb) return false;
+  $('status').textContent = `loading ${v.glb.file}…`;
+  try {
+    const gltf = await loader.loadAsync(RAW_BASE + v.glb.file.split('/').map(encodeURIComponent).join('/'));
+    if (compareGroup) { scene.remove(compareGroup); disposeObject(compareGroup); compareGroup = null; }
+    if (current) { scene.remove(current); disposeObject(current); }
+    originalTransforms.clear();
+    componentMeshes.clear();
+    explodeBases.clear();
+    current = gltf.scene;
+    currentParser = gltf.parser || null;
+    scene.add(current);
+    applyXray(Number($('xray').value));
+    frameObject(current);
+    current.traverse((o) => {
+      if (!o.isMesh) return;
+      originalTransforms.set(o, { position: o.position.clone(), quaternion: o.quaternion.clone(), scale: o.scale.clone() });
+    });
+    state.vehicleGlbLoaded = v.vehicle_id;
+    state.loaded = v.glb.file;
+    state.status = 'ready';
+    $('title').textContent = `${v.brand} ${v.model} ${v.generation || ''}`.trim();
+    $('entityBadge').textContent = 'complete vehicle';
+    $('info').textContent = [
+      `vehicle: ${v.vehicle_id} · ${v.brand} ${v.model} ${v.generation || ''}`,
+      `model: ${v.glb.file} · ${v.glb.triangles} triangles · ${v.glb.meshes} meshes · ${v.glb.licence}`,
+      `source: ${v.glb.source_url || ''}`,
+      'Drag to rotate; pinch to zoom; Reset camera re-frames the model.'
+    ].join('\\n');
+    $('status').textContent = `loaded ${v.glb.file} (meshopt decoder active)`;
+    syncUrl();
+    return true;
+  } catch (err) {
+    state.status = 'error';
+    state.error = String((err && err.message) || err);
+    $('status').textContent = `error loading ${v.glb.file}: ${state.error}`;
+    return false;
+  }
+}
+
+function fullscreenCanvas() {
+  if (document.fullscreenElement) { document.exitFullscreen(); return; }
+  if (canvas.requestFullscreen) canvas.requestFullscreen().catch(() => {});
+}
+
+$('vehicleSearch').addEventListener('input', () => { readVehicleFilters(); renderVehicleList(); });
+for (const elementId of ['vBrand', 'vCountry', 'vCategory', 'vFuel', 'vYear', 'vAvail']) {
+  $(elementId).addEventListener('change', () => { readVehicleFilters(); renderVehicleList(); });
+}
+$('vehicleShow3d').addEventListener('click', () => {
+  if (state.vehicleSelected) loadVehicleGlb(state.vehicleSelected);
+  else $('vehicleDetail').textContent = 'Pick a vehicle from the Vehicles tab first.';
+});
+$('vehicleFullscreen').addEventListener('click', fullscreenCanvas);
+
 // ------------------------------------------------------------------ boot
 try {
   const [index, vehicleIndex, makerIndex, compatIndex, exploded, hierarchy, assemblies, iranIndex,
-    systems, oem, mechanical, engine] = await Promise.all([
+    systems, oem, mechanical, engine, collection] = await Promise.all([
     fetchJson('../ASSET_INDEX.json'),
     fetchJson('../data/vehicles/index.json').catch(() => null),
     fetchJson('../data/manufacturers/index.json').catch(() => null),
@@ -1727,7 +1954,8 @@ try {
     fetchJson('../data/systems/index.json').catch(() => null),
     fetchJson('../data/oem/index.json').catch(() => null),
     fetchJson('../data/mechanical/validation.json').catch(() => null),
-    fetchJson('../data/compatibility/engine.json').catch(() => null)
+    fetchJson('../data/compatibility/engine.json').catch(() => null),
+    fetchJson('../data/collection/index.json').catch(() => null)
   ]);
   assets = index.assets || [];
   state.assetCount = assets.length;
@@ -1750,6 +1978,10 @@ try {
   state.mechanicalCounts = mechanical ? (mechanical.counts || null) : null;
   state.oemCounts = oem ? (oem.counts || null) : null;
   state.engineCounts = engine ? (engine.counts || null) : null;
+  collectionDoc = collection;
+  state.dataFiles.collection = !!collection;
+  state.collectionCounts = collection ? (collection.counts || null) : null;
+  state.collectionCount = collection ? (collection.vehicles || []).length : 0;
   iranVehicles = (iranIndex && iranIndex.vehicles) || [];
   state.iranVehicleCount = iranVehicles.length;
   state.compatCounts = compatIndex ? compatIndex.counts : null;
@@ -1836,6 +2068,24 @@ try {
     }
   }
   fillVehicleSelect('');
+  if (collection) {
+    const fill = (elementId, field, heading) => {
+      const sel = $(elementId);
+      sel.options[0].textContent = `${heading} (${Object.keys(collection[field] || {}).length})`;
+      for (const [value, count] of Object.entries(collection[field] || {})) {
+        const opt = document.createElement('option');
+        opt.value = value;
+        opt.textContent = `${value} (${count})`;
+        sel.appendChild(opt);
+      }
+    };
+    fill('vBrand', 'by_brand', 'All brands');
+    fill('vCountry', 'by_country', 'All countries');
+    fill('vCategory', 'by_category', 'All vehicle categories');
+    fill('vFuel', 'by_fuel', 'All fuels');
+    fill('vYear', 'by_model_year_start', 'Any model year');
+  }
+  renderVehicleList();
   buildTree();
   renderAssemblies();
   renderIran();
@@ -1851,7 +2101,7 @@ try {
   filters.compat = params.get('compatibility') || params.get('compat') || '';
   filters.q = params.get('part') || params.get('q') || '';
   writeFiltersToDom();
-  if (params.get('tab') === 'compare' || params.get('tab') === 'assemblies') setMode(params.get('tab'));
+  if (params.get('tab') === 'compare' || params.get('tab') === 'assemblies' || params.get('tab') === 'vehicles') setMode(params.get('tab'));
   renderAll();
   const wanted = params.get('asset');
   $('status').textContent = `${assets.length} assets · ${vehicles.length} vehicle records · ${manufacturers.length} manufacturers — pick one`;
@@ -1903,6 +2153,12 @@ try {
     hideAllComponents,
     resetTransforms,
     resetView,
+    selectVehicleRecord: (id) => {
+      selectVehicleRecord(id);
+      return state.vehicleDetail || null;
+    },
+    loadVehicleGlb: async (id) => loadVehicleGlb(id),
+    getCollection: () => (collectionDoc ? collectionDoc.counts : null),
     getState: () => JSON.parse(JSON.stringify(state))
   };
 
