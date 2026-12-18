@@ -2738,6 +2738,25 @@ def availability_of(record: dict[str, Any]) -> str:
     return "neither"
 
 
+# Reviewed records kept beside the generated metadata: the provenance of a
+# rejected GLB, a missing-3d-asset status. They are written by hand in the
+# committed metadata.json, so regenerating the metadata must carry them over
+# instead of discarding them.
+CURATED_METADATA_KEYS = ("rejected_glb_model", "missing_3d_asset", "glb_rejection")
+
+
+def metadata_for_write(identity: dict[str, Any], record: dict[str, Any],
+                       metadata_path: Path) -> dict[str, Any]:
+    """The generated metadata with any reviewed curated record preserved."""
+    document = vehicle_metadata(identity, record)
+    existing = load_json(metadata_path)
+    if isinstance(existing, dict):
+        for key in CURATED_METADATA_KEYS:
+            if key in existing and key not in document:
+                document[key] = existing[key]
+    return document
+
+
 def build_index(catalog: dict[str, Any], ledger: dict[str, Any]) -> dict[str, Any]:
     makers, _ = catalog_maps(catalog)
     # remove directories of vehicles that no longer exist in the ledger (never deletes files)
@@ -2747,7 +2766,8 @@ def build_index(catalog: dict[str, Any], ledger: dict[str, Any]) -> dict[str, An
         record["directory"] = rel(directory)
         record["metadata_path"] = rel(directory / "metadata.json")
         directory.mkdir(parents=True, exist_ok=True)
-        write_json(directory / "metadata.json", vehicle_metadata(identity, record))
+        write_json(directory / "metadata.json",
+                   metadata_for_write(identity, record, directory / "metadata.json"))
 
     catalog_records = []
     for vehicle in catalog.get("vehicles") or []:
@@ -2757,7 +2777,8 @@ def build_index(catalog: dict[str, Any], ledger: dict[str, Any]) -> dict[str, An
         record["directory"] = rel(directory)
         record["metadata_path"] = rel(directory / "metadata.json")
         directory.mkdir(parents=True, exist_ok=True)
-        write_json(directory / "metadata.json", vehicle_metadata(identity, record))
+        write_json(directory / "metadata.json",
+                   metadata_for_write(identity, record, directory / "metadata.json"))
         catalog_records.append(identity["vehicle_id"])
 
     vehicles_out = []
