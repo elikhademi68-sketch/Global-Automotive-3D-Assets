@@ -78,31 +78,45 @@ QUERIES: list[tuple[str, str]] = [
 ]
 
 FAULT_PATTERNS: list[tuple[str, list[str]]] = [
-    ("wheel_bearing", ["wheel bearing"]),
+    ("wheel_bearing", ["wheel bearing", "wheel hub bearing"]),
     ("engine_knocking", ["knock", "knocking", "rod knock"]),
     ("engine_misfire", ["misfire", "misfiring"]),
-    ("valvetrain_noise", ["valve train", "valvetrain", "tappet", "lifter", "valve noise"]),
+    ("valvetrain_noise", ["valve train", "valvetrain", "tappet", "lifter", "valve noise", "ticking valve"]),
     ("timing_chain_noise", ["timing chain", "timing belt"]),
-    ("bearing_noise", ["bearing"]),
-    ("brake_squeal", ["brake squeal", "squeaky brake", "squealing brake", "brake"]),
-    ("exhaust_leak", ["exhaust leak", "exhaust"]),
-    ("transmission_noise", ["transmission", "gearbox", "gearboxes", "gear shift", "gear"]),
-    ("suspension_knock", ["suspension"]),
-    ("starter_motor", ["starter"]),
-    ("alternator", ["alternator"]),
-    ("fuel_pump", ["fuel pump"]),
-    ("fuel_injector", ["injector"]),
-    ("turbocharger", ["turbo"]),
+    ("bearing_noise", ["bearing noise", "noisy bearing", "bearing whine", "bearing"]),
+    ("brake_squeal", ["brake squeal", "squeaky brake", "squealing brake", "squealing brakes", "brake squeak"]),
+    ("exhaust_leak", ["exhaust leak", "leaking exhaust", "exhaust blowing"]),
+    ("transmission_noise", ["transmission noise", "gearbox noise", "transmission whine", "gearbox whine"]),
+    ("suspension_knock", ["suspension knock", "suspension rattle"]),
 ]
 FAULT_CATEGORIES = {name for name, _ in FAULT_PATTERNS}
-NORMAL_PATTERNS: list[tuple[str, list[str]]] = [
+COMPONENT_PATTERNS: list[tuple[str, list[str]]] = [
+    ("starter_motor", ["starter motor", "starter"]),
+    ("alternator", ["alternator"]),
+    ("fuel_pump", ["fuel pump"]),
+    ("fuel_injector", ["fuel injector", "injector"]),
+    ("turbocharger", ["turbocharger", "turbo"]),
+    ("transmission_operation", ["transmission", "gearbox", "gear shift", "gear"]),
+    ("exhaust_sound", ["exhaust"]),
+    ("brake_operation", ["brake"]),
     ("normal_engine_idle", ["idle", "idling", "tickover", "stationary"]),
     ("engine_start", ["start", "startup", "ignition"]),
     ("engine_revving", ["rev", "revving", "accelerat", "throttle", "launch"]),
-    ("normal_engine_operation", ["engine running", "engine", "car", "vehicle", "motor", "driving"]),
 ]
 HYBRID_PATTERNS = ["electric car", "electric vehicle", "hybrid", "electric motor", " ev", "ev ", "tesla"]
-NORMAL_CATEGORIES = {name for name, _ in NORMAL_PATTERNS} | {"hybrid_ev_motor"}
+NORMAL_CATEGORIES = {name for name, _ in COMPONENT_PATTERNS} | {"hybrid_ev_motor"}
+AUTOMOTIVE_RE = re.compile(
+    r"car|cars|vehicle|engine|truck|bus|van|motorcycle|motorbike|diesel|petrol|gasoline|brake|tyre|tire|"
+    r"transmission|gearbox|exhaust|clutch|gear|turbo|injector|alternator|starter|suspension|bearing|axle|"
+    r"drivetrain|automobile|suv|pickup|hybrid|motoring|road|traffic|skid|ambulance",
+    re.I,
+)
+SYMPTOM_RE = re.compile(r"noise|rattle|whine|grind|fail|fault|broken|leak|bad ", re.I)
+
+
+def is_automotive(text: str) -> bool:
+    """A recording is automotive only when the source's own text says so."""
+    return bool(AUTOMOTIVE_RE.search(text or ""))
 
 LICENCE_MAP = [
     (re.compile(r"publicdomain/zero|creativecommons\.org/zero|\bcc0\b|cc-zero", re.I), "CC0-1.0"),
@@ -188,7 +202,7 @@ def classify(text: str) -> tuple[str, str, str]:
     if category is None and any(word in low for word in HYBRID_PATTERNS):
         category = "hybrid_ev_motor"
     if category is None:
-        for name, words in NORMAL_PATTERNS:
+        for name, words in COMPONENT_PATTERNS:
             if any(word in low for word in words):
                 category = name
                 break
@@ -197,8 +211,10 @@ def classify(text: str) -> tuple[str, str, str]:
         return category, "confirmed_fault", "the source text states the fault was confirmed/diagnosed"
     if category in FAULT_CATEGORIES:
         return category, "suspected_fault", "the source text names the symptom; no diagnostic confirmation is stated"
-    if category in NORMAL_CATEGORIES or category.endswith("_sound"):
-        return category, "normal_operation", "the source text describes normal operation, a component or body sound"
+    if SYMPTOM_RE.search(low):
+        return category, "suspected_fault", "the source text names a noise/fault symptom for this component"
+    if category in NORMAL_CATEGORIES:
+        return category, "normal_operation", "the source text describes normal operation of a vehicle or a component"
     return category, "unknown", "the source text names no condition"
 
 
@@ -589,6 +605,9 @@ def unique_recording_id(item: dict, used: set[str]) -> str:
 def download_and_store(item: dict, used_ids: set[str], seen_shas: dict[str, str], total: list[int]) -> dict[str, Any]:
     rec_id = unique_recording_id(item, used_ids)
     outcome: dict[str, Any] = {"candidate": item, "recording_id": rec_id, "status": "failed", "reason": None}
+    if not is_automotive(item["text"]):
+        outcome.update(status="rejected", reason="the source text names no automotive subject")
+        return outcome
     budget = MAX_FILE_BYTES
     status, _, data = fetch(item["download_url"], max_bytes=budget + 1)
     if status != 200 or not data:
@@ -753,7 +772,8 @@ def legacy_entries() -> list[dict[str, Any]]:
 
 
 # ----------------------------------------------------------------------------- reports
-def build_reports(recordings: list[dict[str, Any]], ledger: dict[str, Any]) -> dict[str, Any]:
+def build_reports(recordings: list[dict[str, Any]], ledger: dict[str, Any],
+                  pruned: list[str] | None = None) -> dict[str, Any]:
     by_category: dict[str, dict[str, int]] = {}
     by_source: dict[str, int] = {}
     by_label: dict[str, int] = {}
@@ -826,6 +846,7 @@ def build_reports(recordings: list[dict[str, Any]], ledger: dict[str, Any]) -> d
         "by_source": by_source,
         "by_licence": by_licence,
         "duplicates": duplicates,
+        "pruned_in_last_run": pruned or [],
         "recordings": sorted(recordings, key=lambda r: str(r.get("recording_id"))),
     }
     (AUDIO_ROOT / "MANIFEST.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -978,11 +999,35 @@ def main(argv: list[str] | None = None) -> int:
     ledger["bbc_sound_effects"] = probe_bbc()
 
     existing = index_existing()
-    used_ids = {str(r["recording_id"]) for r in existing}
-    seen_shas = {str(r["sha256"]): str(r["recording_id"]) for r in existing if r.get("sha256")}
+    pruned: list[str] = []
+    kept: list[dict[str, Any]] = []
+    for meta in existing:
+        text = str(meta.get("title") or "")
+        if not is_automotive(text):
+            shutil.rmtree(AUDIO_ROOT / Path(str(meta.get("local_path") or "")).parent, ignore_errors=True)
+            pruned.append(str(meta.get("recording_id")))
+            continue
+        category, label, evidence = classify(text)
+        if category != meta.get("category") or label != meta.get("label"):
+            old_folder = AUDIO_ROOT / Path(str(meta["local_path"])).parent
+            new_folder = AUDIO_ROOT / "recordings" / category / label / str(meta["recording_id"])
+            new_folder.parent.mkdir(parents=True, exist_ok=True)
+            if old_folder != new_folder and old_folder.is_dir():
+                if new_folder.exists():
+                    shutil.rmtree(new_folder, ignore_errors=True)
+                shutil.move(str(old_folder), str(new_folder))
+                meta["local_path"] = (new_folder / Path(str(meta["local_path"])).name).relative_to(AUDIO_ROOT).as_posix()
+            meta["category"] = category
+            meta["label"] = label
+            meta["label_evidence"] = evidence
+            (new_folder / "metadata.json").write_text(
+                json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        kept.append(meta)
+    print(f"existing recordings: {len(kept)} kept, {len(pruned)} pruned as not automotive")
+    used_ids = {str(r["recording_id"]) for r in kept}
+    seen_shas = {str(r["sha256"]): str(r["recording_id"]) for r in kept if r.get("sha256")}
     total = [0]
     acquired = duplicate = rejected = failed = 0
-    new_meta: list[dict[str, Any]] = []
     for item in candidates:
         if acquired >= args.max_files:
             break
@@ -991,7 +1036,6 @@ def main(argv: list[str] | None = None) -> int:
         if status == "acquired":
             acquired += 1
             used_ids.add(outcome["recording_id"])
-            new_meta.append(outcome["metadata"])
         elif status == "duplicate":
             duplicate += 1
         elif status == "failed":
@@ -1001,18 +1045,20 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  {status}: {outcome['recording_id']}" + (f" ({outcome['reason']})" if outcome.get("reason") else ""))
 
     if not args.no_preview:
-        previews = 0
-        for meta in new_meta:
-            if previews >= PREVIEW_LIMIT:
+        rendered = 0
+        for meta in index_existing():
+            if rendered >= PREVIEW_LIMIT:
                 break
+            if meta.get("preview_waveform_png") and meta.get("preview_spectrogram_png"):
+                continue
             make_previews(meta)
-            previews += 1
+            rendered += 1
             meta_path = AUDIO_ROOT / Path(str(meta["local_path"])).parent / "metadata.json"
             if meta_path.is_file():
                 meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     recordings = index_existing() + legacy_entries()
-    manifest = build_reports(recordings, ledger)
+    manifest = build_reports(recordings, ledger, pruned)
     print(f"recording run: acquired {acquired}, duplicates {duplicate}, rejected {rejected}, failed {failed}; "
           f"recordings in manifest {manifest['counts']['recordings_listed']}")
     return 0 if failed == 0 else 1
