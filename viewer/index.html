@@ -867,9 +867,12 @@ function kv(rows) {
   return dl;
 }
 
+let inspectionClasses = { assets: {} };
 function renderTechnical(entry, record, loadedStats, meta) {
   const host = $('technical');
   host.replaceChildren();
+  const ic = (inspectionClasses.assets || {})[entry.asset_id] || null;
+  state.inspectionRecord = ic;
   const ta = record ? record.technical_accuracy : null;
   host.appendChild(kv([
     ['Asset id', entry.asset_id],
@@ -892,7 +895,15 @@ function renderTechnical(entry, record, loadedStats, meta) {
     ['Creator', meta ? meta.author : null],
     ['Source', entry.source_url],
     ['Storage', entry.storage || (entry.asset_url ? 'github_release' : 'repository')],
-    ['Validation', entry.validation_status]
+    ['Validation', entry.validation_status],
+    ['Classification (deep inspection)', ic ? ic.classification : null],
+    ['Classification confidence', ic ? ic.confidence : null],
+    ['Inspection source', ic ? ic.inspected : null],
+    ['Inspection triangles / meshes / roots', ic ? `${ic.triangles ?? 'n/a'} / ${ic.meshes ?? 'n/a'} / ${ic.scene_roots ?? 'n/a'}` : null],
+    ['Near-duplicate assets', ic && (ic.near_duplicates || []).length ? ic.near_duplicates.join(', ') : null],
+    ['Duplicate of', ic && (ic.duplicate_of || []).length ? ic.duplicate_of.join(', ') : null],
+    ['Missing information', ic && (ic.missing || []).length ? ic.missing.join(', ') : null],
+    ['Quality indicators', ic ? Object.entries(ic.quality || {}).map(([k, v]) => `${k}:${v ? 'yes' : 'no'}`).join(', ') : null]
   ]));
 }
 
@@ -1995,7 +2006,7 @@ $('vehicleFullscreen').addEventListener('click', fullscreenCanvas);
 // ------------------------------------------------------------------ boot
 try {
   const [index, vehicleIndex, makerIndex, compatIndex, exploded, hierarchy, assemblies, iranIndex,
-    systems, oem, mechanical, engine, collection] = await Promise.all([
+    systems, oem, mechanical, engine, collection, inspection] = await Promise.all([
     fetchJson('../ASSET_INDEX.json'),
     fetchJson('../data/vehicles/index.json').catch(() => null),
     fetchJson('../data/manufacturers/index.json').catch(() => null),
@@ -2008,8 +2019,11 @@ try {
     fetchJson('../data/oem/index.json').catch(() => null),
     fetchJson('../data/mechanical/validation.json').catch(() => null),
     fetchJson('../data/compatibility/engine.json').catch(() => null),
-    fetchJson('../data/collection/index.json').catch(() => null)
+    fetchJson('../data/collection/index.json').catch(() => null),
+    fetchJson('../data/inspection/classes.json').catch(() => null)
   ]);
+  inspectionClasses = inspection || { assets: {} };
+  state.dataFiles.inspection = !!inspection;
   assets = index.assets || [];
   state.assetCount = assets.length;
   state.dataFiles.vehicles = !!vehicleIndex;

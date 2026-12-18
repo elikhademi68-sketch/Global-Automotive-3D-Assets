@@ -50,3 +50,8 @@ jobs:
             git commit -m "chore: record NHTSA vPIC vehicle reference evidence"
           done
           exit 1
+
+
+concurrency:
+  group: repo-writer
+  cancel-in-progress: false

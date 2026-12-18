@@ -68,6 +68,7 @@ DATA = ROOT / "data" / "collection"
 REPORTS = ROOT / "reports" / "phase5_3"
 ENGINE_REPORTS = ROOT / "reports" / "phase5_4"
 P55_REPORTS = ROOT / "reports" / "phase5_5"
+P57_REPORTS = ROOT / "reports" / "phase5_7"
 LEDGER_PATH = DATA / "ledger.json"
 INDEX_PATH = DATA / "index.json"
 DISCOVERY_PATH = DATA / "discovery.json"
@@ -118,26 +119,45 @@ GITHUB_SEARCH_QUERIES = [
     "nvidia vehicle glb license:cc0-1.0",
 ]
 # Queries aimed at production cars named by the catalog, and at NVIDIA's open sources.
-# They are searched without assuming a licence: a repository whose licence is not in
-# the allowed set is recorded as rejected_licence, never stored.
+# They are searched without assuming a licence: a repository licence or a per-file
+# README licence statement is required before a candidate is stored, and a repository
+# whose licence is not in the allowed set is recorded as rejected_licence otherwise.
 CATALOG_GLB_QUERIES = [
-    "toyota corolla glb car model",
-    "honda civic glb car model",
-    "volkswagen golf glb car model",
-    "porsche 911 glb car model",
-    "bmw 3 series glb car model",
-    "ford mustang glb car model",
-    "tesla model 3 glb car model",
-    "nissan gt-r glb car model",
-    "ferrari glb car model",
-    "lamborghini glb car model",
-    "peugeot 206 glb car model",
-    "mercedes benz glb car model",
+    "real production car glb models",
+    "car exploded view glb model",
+    "production car 3d model glb",
+    "car glb models collection",
+    "bmw m3 glb",
+    "tesla model 3 glb",
+    "toyota corolla glb",
+    "porsche 911 glb",
+    "honda civic glb",
+    "volkswagen golf glb",
+    "ford mustang glb",
+    "mercedes glb",
+    "nissan gt-r glb",
+    "ferrari glb",
+    "peugeot 206 glb",
     "nvidia simready vehicle",
-    "omniverse vehicle glb",
 ]
-GITHUB_MAX_REPO_SCANS = 25
+GITHUB_MAX_REPO_SCANS = 30
 GITHUB_CATALOG_REPO_LIMIT = 3
+GITHUB_RULES_VERSION = 2
+# Words that rule out a production-vehicle catalog match
+NON_PRODUCTION_TOKENS = {
+    "toy", "stylized", "stylised", "cartoon", "concept", "fantasy", "kart", "rally", "drift",
+    "kit", "parts", "part", "formula", "racing", "race",
+}
+# Licence statements a README.md may carry for one model file (longest markers first)
+README_LICENCE_MARKERS = [
+    ("cc by-sa 4.0", "CC-BY-SA-4.0"), ("cc-by-sa-4.0", "CC-BY-SA-4.0"),
+    ("cc by-sa 3.0", "CC BY-SA 3.0"), ("cc by-sa 2.0", "CC BY-SA 2.0"),
+    ("cc by 4.0", "CC-BY-4.0"), ("cc-by-4.0", "CC-BY-4.0"),
+    ("cc by 3.0", "CC BY 3.0"), ("cc by 2.0", "CC BY 2.0"),
+    ("cc0 1.0", "CC0-1.0"), ("cc0-1.0", "CC0-1.0"), ("cc0", "CC0-1.0"),
+    ("public domain", "Public domain"),
+]
+CONVERTIBLE_EXTENSIONS = (".glb", ".gltf", ".obj", ".stl")
 GITHUB_LICENCE_MAP = {
     "cc0-1.0": "CC0-1.0",
     "cc-by-4.0": "CC-BY-4.0",

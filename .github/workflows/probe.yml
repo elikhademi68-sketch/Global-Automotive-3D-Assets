@@ -55,3 +55,8 @@ jobs:
           done
           echo "could not push the probe after 4 attempts"
           exit 1
+
+
+concurrency:
+  group: repo-writer
+  cancel-in-progress: false

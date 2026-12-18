@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: repo-writer
+  cancel-in-progress: false
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -37,8 +41,14 @@ jobs:
       - name: Build the Phase 5.2 platform data (systems, hierarchies, graph, OEM identification, compatibility engine, validation, release inventory)
         run: python 07_TOOLS_AND_CONVERSION/Intelligence/build_phase5_2.py
 
+      - name: Inspect every stored GLB in depth (geometry, classification, duplicates)
+        run: python 07_TOOLS_AND_CONVERSION/Intelligence/deep_inspect.py
+
       - name: Validate intelligence schemas, references and compatibility evidence
         run: python 07_TOOLS_AND_CONVERSION/Intelligence/validate_intelligence.py
+
+      - name: Write the Phase 5.7 master report
+        run: python 07_TOOLS_AND_CONVERSION/Intelligence/build_master_report.py
 
       - name: Validate structure, metadata and GLB integrity; rebuild index
         run: python 07_TOOLS_AND_CONVERSION/Validation/validate_repo.py --write

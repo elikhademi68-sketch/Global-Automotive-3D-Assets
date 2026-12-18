@@ -79,3 +79,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python 07_TOOLS_AND_CONVERSION/Discovery/open_review_issue.py
+
+
+concurrency:
+  group: repo-writer
+  cancel-in-progress: false

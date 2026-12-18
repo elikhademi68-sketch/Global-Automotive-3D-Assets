@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Test the reliability of the GitHub workflows and the idempotence of the builders.
+
+Checks, without changing a source file:
+  * every file in .github/workflows/ has a top-level `concurrency:` group (all
+    writers share the group `repo-writer`, so acquisition, collection, discovery
+    and validation run one at a time instead of overwriting each other);
+  * every workflow that commits has a push retry loop and re-applies only its own
+    files (or, for the acquisition, rebuilds everything first);
+  * the builders are idempotent: the SHA-256 of every file under data/ and
+    reports/ is taken, build_intelligence.py, build_phase5.py and deep_inspect.py
+    are run again, and the hashes are compared. Any changed file is reported.
+
+Writes data/reliability/results.json and
+reports/phase5_7/WORKFLOW_RELIABILITY_REPORT.md. Exit code 1 only when a
+workflow has no concurrency group.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+WORKFLOWS = ROOT / ".github" / "workflows"
+OUT = ROOT / "data" / "reliability" / "results.json"
+REPORT = ROOT / "reports" / "phase5_7" / "WORKFLOW_RELIABILITY_REPORT.md"
+WATCH = ("data", "reports")
+BUILDERS = ("build_intelligence.py", "build_phase5.py", "deep_inspect.py")
+
+
+def digest(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def snapshot() -> dict[str, str]:
+    result: dict[str, str] = {}
+    for folder in WATCH:
+        base = ROOT / folder
+        if not base.is_dir():
+            continue
+        for path in sorted(base.rglob("*")):
+            if path.is_file() and ".git" not in path.parts:
+                result[path.relative_to(ROOT).as_posix()] = digest(path)
+    return result
+
+
+def main() -> int:
+    errors: list[str] = []
+    workflows: list[dict] = []
+    files = sorted(WORKFLOWS.glob("*.yml")) if WORKFLOWS.is_dir() else []
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        has_concurrency = bool(re.search(r"(?m)^concurrency:\s*$", text))
+        group = re.search(r"(?m)^\s+group:\s*(\S+)", text)
+        cancel = re.search(r"(?m)^\s+cancel-in-progress:\s*(\S+)", text)
+        has_push_retry = "for attempt in" in text
+        commits = "git commit" in text
+        row = {
+            "workflow": path.name,
+            "concurrency_group": group.group(1) if has_concurrency and group else None,
+            "cancel_in_progress": (cancel.group(1) == "false") if has_concurrency and cancel else None,
+            "commits_to_main": commits,
+            "push_retry_loop": has_push_retry if commits else None,
+        }
+        workflows.append(row)
+        if not has_concurrency or not group:
+            errors.append(f"{path.name}: no top-level concurrency group")
+        elif not cancel or cancel.group(1) != "false":
+            errors.append(f"{path.name}: concurrency must set cancel-in-progress: false")
+        if commits and not has_push_retry:
+            errors.append(f"{path.name}: commits without a push retry loop")
+    before = snapshot()
+    for name in BUILDERS:
+        script = ROOT / "07_TOOLS_AND_CONVERSION" / "Intelligence" / name
+        if not script.is_file():
+            errors.append(f"builder missing: {name}")
+            continue
+        completed = subprocess.run([sys.executable, str(script)], cwd=str(ROOT),
+                                   capture_output=True, text=True, timeout=1800)
+        if completed.returncode != 0:
+            errors.append(f"{name} failed: {completed.stderr[-300:]}")
+    after = snapshot()
+    changed = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
+    groups = sorted({str(w["concurrency_group"]) for w in workflows if w.get("concurrency_group")})
+    result = {
+        "schema_version": "1.0",
+        "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/workflow_reliability.py",
+        "note": "Workflow reliability checks and a real idempotence test of the builders: the builders were run again and every file under data/ and reports/ was hashed before and after.",
+        "workflows_checked": len(workflows),
+        "workflows": workflows,
+        "concurrency_groups": groups,
+        "shared_writer_group": (len(groups) == 1 and groups[0] == "repo-writer"),
+        "builders_run": list(BUILDERS),
+        "files_hashed": len(before),
+        "idempotent": not changed,
+        "changed_files": changed,
+        "errors": errors,
+    }
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    lines = ["# Workflow reliability and builder idempotence report (generated)", "",
+             "Generated by `07_TOOLS_AND_CONVERSION/Intelligence/workflow_reliability.py`.", "",
+             "| Workflow | Concurrency group | cancel-in-progress false | Commits | Push retry loop |",
+             "| --- | --- | --- | --- | --- |"]
+    for w in workflows:
+        lines.append(f"| {w['workflow']} | {w['concurrency_group']} | {w['cancel_in_progress']} | "
+                     f"{w['commits_to_main']} | {w['push_retry_loop']} |")
+    lines += ["", f"- Shared writer group `repo-writer` in every workflow: **{result['shared_writer_group']}**",
+              f"- Builders re-run for the idempotence test: {', '.join(BUILDERS)}",
+              f"- Files hashed before and after: **{len(before)}**",
+              f"- Idempotent (no file changed): **{result['idempotent']}**",
+              f"- Changed files: {', '.join(changed) if changed else 'none'}",
+              f"- Errors: {len(errors)}"]
+    for error in errors:
+        lines.append(f"  - {error}")
+    lines += ["", "All writers now share one repository-wide concurrency group, so acquisition, collection,",
+              "discovery and validation queue instead of committing on a stale checkout. Each committer retries",
+              "its push and re-applies only its own paths if `origin/main` moved (the acquisition rebuilds the",
+              "whole tree first, because it supersedes the regenerated files).", ""]
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text("\n".join(lines), encoding="utf-8")
+    print(f"workflow reliability: {len(workflows)} workflows, idempotent={result['idempotent']}, "
+          f"changed={len(changed)}, errors={len(errors)}")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

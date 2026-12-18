@@ -1,0 +1,53 @@
+name: Workflow reliability
+
+on:
+  schedule:
+    - cron: "0 7 * * 2"
+  workflow_dispatch:
+  push:
+    paths:
+      - "07_TOOLS_AND_CONVERSION/Intelligence/workflow_reliability.py"
+      - ".github/workflows/reliability.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-writer
+  cancel-in-progress: false
+
+jobs:
+  reliability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the workflow concurrency groups and re-run the builders for idempotence
+        run: python 07_TOOLS_AND_CONVERSION/Intelligence/workflow_reliability.py
+
+      - name: Commit the reliability results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data reports
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: record workflow reliability and idempotence results"
+          for attempt in 1 2 3 4; do
+            if git push; then exit 0; fi
+            git fetch origin main
+            if git merge-base --is-ancestor origin/main HEAD; then continue; fi
+            git reset --mixed origin/main
+            git add data reports
+            git commit -m "chore: record workflow reliability and idempotence results"
+          done
+          exit 1
