@@ -454,11 +454,20 @@ class AcquisitionEngineTest(unittest.TestCase):
         self.assertIsNotNone(vehicle)
         self.assertEqual(vehicle["vehicle_id"], "lamborghini-aventador-lp700-4")
         self.assertTrue(any("only one catalog vehicle" in item for item in evidence))
-        # the candidate's own path must carry the brand or model token
+        # the candidate's own file stem must carry the brand or model token
         self.assertTrue(engine.candidate_path_supports_match(
-            vehicle, "src/static/assets/aventador/model.glb"))
+            vehicle, "src/static/assets/aventador/aventador.glb"))
         self.assertFalse(engine.candidate_path_supports_match(
             vehicle, "src/static/assets/stage/model.glb"))
+        # a file named after something else (mudkip.glb) inside a Passat project is not the Passat
+        passat, _ = engine.catalog_match(
+            catalog, name_text="Volkswagen Passat B8 App Android personal",
+            path_text="alebarzal/mi-passat tools/passat-model/assets/mudkip.glb")
+        self.assertIsNotNone(passat)
+        self.assertFalse(engine.candidate_path_supports_match(
+            passat, "tools/passat-model/assets/mudkip.glb"))
+        self.assertTrue(engine.candidate_path_supports_match(
+            passat, "app/src/main/assets/models/passat_b8.glb"))
         # a numeric model never uses the single-generation rule (Porsche 911 stays ambiguous)
         vehicle, _ = engine.catalog_match(catalog, name_text="Porsche 911", path_text="")
         self.assertIsNone(vehicle)

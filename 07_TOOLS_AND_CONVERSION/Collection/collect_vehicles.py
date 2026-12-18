@@ -143,7 +143,7 @@ CATALOG_GLB_QUERIES = [
 ]
 GITHUB_MAX_REPO_SCANS = 60
 GITHUB_CATALOG_REPO_LIMIT = 4
-GITHUB_RULES_VERSION = 3
+GITHUB_RULES_VERSION = 4
 # Per-catalog-vehicle search queries are generated from the catalog itself (Phase 5.8):
 # every catalog vehicle without a complete GLB is searched by brand, model and generation
 # code, and then by brand and model alone, on GitHub, Hugging Face and Sketchfab (public
@@ -1376,8 +1376,14 @@ def catalog_search_terms(catalog: dict[str, Any], ledger: dict[str, Any] | None 
 
 
 def candidate_path_supports_match(vehicle: dict[str, Any], path: str) -> bool:
-    """The candidate's own path must carry a brand or model token of the matched vehicle."""
-    tokens = path_tokens(path)
+    """The candidate's own file stem must carry a brand or model token of the matched vehicle.
+
+    A repository description or a directory name is not enough: a file called ``mudkip.glb``
+    inside a Passat project is not the Passat, so only the file stem is checked here.
+    """
+    filename = str(path or "").rsplit("/", 1)[-1]
+    stem = filename.rsplit(".", 1)[0] if "." in filename else filename
+    tokens = {t for t in re.split(r"[^a-z0-9]+", stem.lower()) if t}
     brand = {t for t in catalog_brand_tokens(vehicle) if t}
     model = {t for t in catalog_model_phrase(vehicle) if t not in GENERIC_MODEL_TOKENS}
     return bool(tokens & (brand | model))
@@ -2215,6 +2221,8 @@ def acquire_github_discovered(catalog: dict[str, Any], ledger: dict[str, Any], d
                 catalog_vehicle, match_evidence = catalog_match(
                     catalog, name_text=f"{model_name} {stem} {description}",
                     path_text=f"{full_name} {path} {description}")
+                if catalog_vehicle is not None and not candidate_path_supports_match(catalog_vehicle, path):
+                    catalog_vehicle, match_evidence = None, []
                 match_info = None
                 if catalog_vehicle is not None:
                     identity = identity_from_catalog(catalog_vehicle, makers, catalog)
