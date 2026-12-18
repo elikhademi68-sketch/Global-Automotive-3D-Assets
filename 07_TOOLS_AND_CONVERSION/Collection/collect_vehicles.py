@@ -243,6 +243,13 @@ INTERIOR_TOKENS = {
     "infotainment", "cabin", "upholstery", "headliner", "armrest", "glovebox",
     "speedometer", "gearstick", "shifter",
 }
+# Tokens in a source name that name something other than a vehicle: a GLB whose
+# name carries one of them is not recorded as a complete vehicle, however well
+# the repository name matches a catalog vehicle (alebarzal/mi-passat ships a
+# Mudkip plushie in tools/passat-model/assets/mudkip.glb).
+NON_VEHICLE_TOKENS = {
+    "mudkip", "plush", "plushie", "peluche", "stuffed", "teddy", "doll", "figurine",
+}
 # Tokens that carry no identity on their own when a source name is matched to the catalog:
 # a match needs the brand and the model (or the model and its generation) from the
 # source's own name, never one generic word.
@@ -1241,6 +1248,20 @@ def store_preview_bytes(ledger: dict[str, Any], *, identity: dict[str, Any], dat
     return len(data)
 
 
+def hint_is_not_a_vehicle(name_hint: str) -> list[str]:
+    """Tokens in a source name that say the GLB is not a vehicle model at all.
+
+    The Mudkip plushie in alebarzal/mi-passat is the case this guard exists for:
+    its repository is about a Volkswagen Passat B8, its licence statement is real
+    and the file is a valid GLB, but the model itself is a stuffed toy that sits
+    in the car's boot. A source-name token that names another object rejects the
+    GLB for vehicle identity, so the collector cannot record it as a complete
+    vehicle again. "toy" is not in the list: ToyCar.glb is a real Khronos vehicle
+    sample.
+    """
+    return sorted(path_tokens(name_hint) & NON_VEHICLE_TOKENS)
+
+
 def classify_glb_asset(data: bytes, name_hint: str = "") -> dict[str, Any]:
     """Classify one GLB: complete vehicle, partial vehicle, component, interior-only or unverified.
 
@@ -1266,6 +1287,13 @@ def classify_glb_asset(data: bytes, name_hint: str = "") -> dict[str, Any]:
     hint_tokens = path_tokens(name_hint)
     tokens = mesh_tokens or hint_tokens
     evidence["mesh_tokens"] = sorted(tokens)
+    not_a_vehicle = hint_is_not_a_vehicle(name_hint)
+    if not_a_vehicle:
+        evidence["not_a_vehicle_tokens"] = not_a_vehicle
+        return {"classification": "individual_component",
+                "reason": "the source name says the model is not a vehicle: "
+                          + ", ".join(not_a_vehicle),
+                "evidence": evidence}
     interior_words = sorted(tokens & INTERIOR_TOKENS)
     other_parts = sorted((tokens & PART_TOKENS) - INTERIOR_TOKENS - {"steering"})
     hint_parts = sorted((hint_tokens & PART_TOKENS) - INTERIOR_TOKENS - {"steering"})
