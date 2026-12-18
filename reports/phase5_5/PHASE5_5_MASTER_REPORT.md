@@ -294,5 +294,7 @@ Checked in the chat's browser at
 | (this report) | Phase 5.5 master report |
 
 - **Exact verified data commit:** `fd100d879536c3f560a142373ff431475a9a31c2`
-- The report commit is the commit that adds this file; a follow-up `docs:` commit
-  records its SHA here and is the head when this report is read.
+- **Master report commit:** `9533e1b1eb92d0820cb96b93ed8aeae9965235ea` (the commit
+  that added this file); a follow-up `docs:` commit records its SHA here and is the
+  repository head; `git log -1 -- reports/phase5_5/PHASE5_5_MASTER_REPORT.md` names
+  the head commit that last touched this file.
