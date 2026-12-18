@@ -73,7 +73,7 @@
       "run_id": "50188914392"
     }
   ],
-  "glb_model": {
+  "rejected_glb_model": {
     "file": "assets/vehicles/Europe/Volkswagen/Passat/B8/3d/volkswagen-passat-b8.glb",
     "sha256": "7109ae0e7c7e999d211c317a301964c7cd462e5e182128e1c2ef3fc9915c5728",
     "bytes": 229832,
@@ -107,6 +107,33 @@
       ]
     }
   },
-  "availability": "images_and_glb",
+  "availability": "images_only",
+  "glb_model": null,
+  "missing_3d_asset": {
+    "status": "missing_3d_asset",
+    "reason": "no valid complete-vehicle GLB of a Volkswagen Passat B8 is stored; the only candidate "
+              "matched to this vehicle was rejected for a vehicle identity mismatch, so the vehicle "
+              "is listed with its photographs only",
+    "needs": "a redistribution-permitting GLB of a Volkswagen Passat B8 from a source that names the "
+             "model itself"
+  },
+  "glb_rejection": {
+    "asset_name": "Mudkip",
+    "source_repository": "alebarzal/mi-passat",
+    "source_url": "https://raw.githubusercontent.com/alebarzal/mi-passat/main/tools/passat-model/assets/mudkip.glb",
+    "sha256": "7109ae0e7c7e999d211c317a301964c7cd462e5e182128e1c2ef3fc9915c5728",
+    "bytes": 229832,
+    "triangles": 3344,
+    "meshes": 2,
+    "established_licence": "CC-BY-4.0",
+    "reason": "vehicle_identity_mismatch",
+    "detail": "the repository is a Passat B8 Android app and its licence statement is real, but the "
+              "file tools/passat-model/assets/mudkip.glb is the Mudkip plush toy that sits in the "
+              "car's boot: 2 meshes, 3344 triangles, itself credited to nguyenlouis32 (CC BY 4.0). It "
+              "is not a model of the car, so it is not recorded as this vehicle's complete GLB.",
+    "rejected_on": "2026-12-18",
+    "guard": "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py NON_VEHICLE_TOKENS",
+    "verified_by": "tests/test_collection_identity_guard.py"
+  },
   "note": "Identity is curated (07_TOOLS_AND_CONVERSION/Collection/vehicle_catalog.json) or read from the source asset's own metadata; a field that no source states stays null. Images and GLBs are recorded only with their licence and SHA-256."
 }
