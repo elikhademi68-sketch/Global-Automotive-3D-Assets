@@ -8,17 +8,44 @@ nothing is fixed here: a fix belongs in the asset's metadata or in the acquisiti
 
 | Audit measure | Value |
 | --- | --- |
-| Assets audited | 1435 |
-| metadata.json read | 1435 |
-| Repository files hashed | 823 |
-| Repository file hashes matched | 823 of 823 |
+| Assets audited | 1446 |
+| metadata.json read | 1446 |
+| Repository files hashed | 834 |
+| Repository file hashes matched | 834 of 834 |
 | Duplicate SHA-256 groups | 0 |
-| Assets with at least one finding | 0 |
-| Findings in total | 0 |
+| Assets with at least one finding | 11 |
+| Findings in total | 11 |
 
 ## Findings by kind
 
-No finding was recorded: every asset passed every check.
+| Finding | Count | Meaning |
+| --- | --- | --- |
+| duplicate_hash | 0 | the same SHA-256 is recorded for more than one asset id: two records of one file |
+| missing_field | 0 | a required field is absent from metadata.json |
+| empty_field | 0 | a required field is present but empty |
+| id_mismatch | 0 | the asset id in metadata.json differs from the index |
+| sha_mismatch | 0 | metadata.json and ASSET_INDEX.json record different SHA-256 values |
+| unknown_category | 0 | the category is not in the component taxonomy |
+| type_category_conflict | 0 | the asset type disagrees with its category |
+| missing_component_record | 0 | a component has no record in its category's data file |
+| unknown_subcategory | 0 | the subcategory is not one the category lists |
+| record_mismatch | 0 | the derived component record points at a different metadata path |
+| licence_not_allowed | 0 | the licence is not one the repository allows |
+| attribution_flag | 0 | attribution_required disagrees with the licence |
+| missing_attribution_text | 0 | attribution is required but no text is recorded |
+| attribution_text | 0 | the attribution text names neither the creator nor the licence |
+| commercial_use_flag | 0 | a commercial-use licence with commercial_use_permitted not true |
+| source_url_scheme | 0 | source_url is not https |
+| source_url_host | 11 | source_url host is not a recorded approved source |
+| validation_status | 0 | validation_status is not valid |
+| download_failed | 0 | a download failed in the latest acquisition run |
+| acquisition_rejected | 0 | rejected in the latest acquisition run |
+| file_missing | 0 | the repository file recorded in local_path is not in this checkout |
+| file_size_mismatch | 0 | the file on disk is not the size metadata.json records |
+| file_hash_mismatch | 0 | the file on disk does not hash to the recorded SHA-256 |
+| release_url_missing | 0 | a release-stored asset has no https asset_url |
+| provenance_missing | 0 | the asset has no entry in the provenance index |
+| provenance_mismatch | 0 | the provenance entry disagrees with ASSET_INDEX.json |
 
 ## Duplicate SHA-256 groups
 
@@ -26,7 +53,19 @@ No SHA-256 is recorded for more than one asset id.
 
 ## Assets with a finding
 
-Every asset passed every check.
+| Asset | Findings |
+| --- | --- |
+| `G3D-POLYHAVEN-BENCH-VICE-01` | source_url_host |
+| `G3D-POLYHAVEN-METAL-JERRYCAN-GREEN` | source_url_host |
+| `G3D-POLYHAVEN-METAL-TOOL-CHEST` | source_url_host |
+| `G3D-POLYHAVEN-MODULAR-AIRDUCT-CIRCULAR-01` | source_url_host |
+| `G3D-POLYHAVEN-MODULAR-AIRDUCT-RECTANGULAR-01` | source_url_host |
+| `G3D-POLYHAVEN-MODULAR-ELECTRIC-CABLES` | source_url_host |
+| `G3D-POLYHAVEN-OLD-MILITARY-COMPRESSOR` | source_url_host |
+| `G3D-POLYHAVEN-PORTABLE-GENERATOR` | source_url_host |
+| `G3D-POLYHAVEN-PORTABLE-WELDING-CART` | source_url_host |
+| `G3D-POLYHAVEN-POWER-BOX-01` | source_url_host |
+| `G3D-POLYHAVEN-RETRO-MULTIMETER` | source_url_host |
 
 ## What this audit cannot verify here
 

@@ -3,15 +3,72 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Validation/audit_data_quality.py",
   "note": "Every finding is a defect in the stored record, reported with its asset id and its evidence. This audit never edits an asset, a licence, an attribution or an asset id, and a finding does not fail a build: it is fixed in the source metadata or with a plan change.",
   "checked": {
-    "assets": 1435,
-    "metadata": 1435,
-    "files_hashed": 823,
-    "hashes_matched": 823
+    "assets": 1446,
+    "metadata": 1446,
+    "files_hashed": 834,
+    "hashes_matched": 834
   },
   "counts": {
-    "assets": 1435,
-    "assets_with_a_finding": 0,
-    "findings": 0
+    "assets": 1446,
+    "assets_with_a_finding": 11,
+    "findings": 11,
+    "finding_source_url_host": 11
   },
-  "findings": []
+  "findings": [
+    {
+      "kind": "source_url_host",
+      "asset_id": "G3D-POLYHAVEN-BENCH-VICE-01",
+      "detail": "source_url host polyhaven.com is not a recorded approved source"
+    },
+    {
+      "kind": "source_url_host",
+      "asset_id": "G3D-POLYHAVEN-METAL-JERRYCAN-GREEN",
+      "detail": "source_url host polyhaven.com is not a recorded approved source"
+    },
+    {
+      "kind": "source_url_host",
+      "asset_id": "G3D-POLYHAVEN-METAL-TOOL-CHEST",
+      "detail": "source_url host polyhaven.com is not a recorded approved source"
+    },
+    {
+      "kind": "source_url_host",
+      "asset_id": "G3D-POLYHAVEN-MODULAR-AIRDUCT-CIRCULAR-01",
+      "detail": "source_url host polyhaven.com is not a recorded approved source"
+    },
+    {
+      "kind": "source_url_host",
+      "asset_id": "G3D-POLYHAVEN-MODULAR-AIRDUCT-RECTANGULAR-01",
+      "detail": "source_url host polyhaven.com is not a recorded approved source"
+    },
+    {
+      "kind": "source_url_host",
+      "asset_id": "G3D-POLYHAVEN-MODULAR-ELECTRIC-CABLES",
+      "detail": "source_url host polyhaven.com is not a recorded approved source"
+    },
+    {
+      "kind": "source_url_host",
+      "asset_id": "G3D-POLYHAVEN-OLD-MILITARY-COMPRESSOR",
+      "detail": "source_url host polyhaven.com is not a recorded approved source"
+    },
+    {
+      "kind": "source_url_host",
+      "asset_id": "G3D-POLYHAVEN-PORTABLE-GENERATOR",
+      "detail": "source_url host polyhaven.com is not a recorded approved source"
+    },
+    {
+      "kind": "source_url_host",
+      "asset_id": "G3D-POLYHAVEN-PORTABLE-WELDING-CART",
+      "detail": "source_url host polyhaven.com is not a recorded approved source"
+    },
+    {
+      "kind": "source_url_host",
+      "asset_id": "G3D-POLYHAVEN-POWER-BOX-01",
+      "detail": "source_url host polyhaven.com is not a recorded approved source"
+    },
+    {
+      "kind": "source_url_host",
+      "asset_id": "G3D-POLYHAVEN-RETRO-MULTIMETER",
+      "detail": "source_url host polyhaven.com is not a recorded approved source"
+    }
+  ]
 }

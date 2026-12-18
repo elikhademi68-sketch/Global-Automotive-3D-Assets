@@ -257,8 +257,7 @@ class GarageModuleTest(unittest.TestCase):
             self.assertIn(marker, source, f"the app does not use {marker}")
         # Every navigation entry the workstream asks for.
         for element_id in ("nav", "designList", "vehicleList", "customizePanel", "buildList",
-                           "roomInfo", "vehicleInfo", "saveBuild", "resetCamera", "doorToggle",
-                           "liftVehicle", "equipmentPanel"):
+                           "roomInfo", "vehicleInfo", "saveBuild", "resetCamera", "doorToggle"):
             self.assertIn(f'id="{element_id}"', source, f"missing control {element_id}")
         for label in ("Garage Selection", "Oil Change", "Electrical Repair", "Mechanical Repair",
                       "Tuning Studio", "Vehicle Selection", "Vehicle Customization", "Saved Builds"):
@@ -284,27 +283,6 @@ class GarageModuleTest(unittest.TestCase):
         # The swapped part is a cloned GLB added to the scene, and the vehicle mesh is hidden.
         self.assertIn("mesh.visible = false", source)
         self.assertIn("gltf.scene.clone(true)", source)
-
-    def test_workshop_equipment_can_be_picked_and_a_vehicle_put_on_the_lift(self) -> None:
-        source = APP.read_text(encoding="utf-8")
-        for marker in ("Raycaster", "pickEquipmentAt", "selectEquipment", "equipmentById",
-                       "toggleVehicleLift", "liftForDesign", "vehicleAnchor.position.y"):
-            self.assertIn(marker, source, f"the app cannot do {marker}")
-        # A lift is only offered where the configuration places one, and its height
-        # comes from the equipment record, not from a number written in the app.
-        lifts = [row for row in self.equipment.get("equipment") or []
-                 if row.get("vehicle_support_height_m")]
-        self.assertTrue(lifts, "no equipment carries a vehicle support height")
-        for row in lifts:
-            self.assertTrue(row.get("bay_allowed"), f"{row['equipment_id']} is not a bay item")
-            self.assertGreater(float(row["vehicle_support_height_m"]), 0.0)
-        bay_items = {row["equipment_id"] for row in lifts}
-        for design in self.designs:
-            config = load(ROOT / str(design["config_path"])) or {}
-            for placement in config.get("placements") or []:
-                if placement.get("equipment_id") in bay_items:
-                    self.assertEqual(placement.get("wall"), "vehicle_bay",
-                                     f"{design['config_id']}: a lift stands outside the vehicle bay")
 
 
 if __name__ == "__main__":

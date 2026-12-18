@@ -5,27 +5,27 @@ data files. Every figure is computed from a committed file; nothing here is esti
 
 ## 1. Total assets inspected
 
-- Stored assets in ASSET_INDEX.json: **1435**
-- Assets inspected in data/inspection: **1435**
-- Parsed GLB in the git tree: **823** · release-asset metadata only (not
+- Stored assets in ASSET_INDEX.json: **1446**
+- Assets inspected in data/inspection: **1446**
+- Parsed GLB in the git tree: **834** · release-asset metadata only (not
   re-inspected): **612** · no GLB: **0**
 - Exact duplicate SHA-256 groups: **0** · near-duplicate geometry
   groups: **54**
-- Assets with more than one scene root (disconnected parts): **148**
+- Assets with more than one scene root (disconnected parts): **157**
 
 ## 2. Automotive assets identified
 
 - Complete vehicles (asset_type complete_vehicle): **709**
-- Individual components (asset_type component): **726**
+- Individual components (asset_type component): **737**
 - Unclassified: **0**
-- Classification confidence — high: 828 · medium: 607 · low: 0
+- Classification confidence — high: 839 · medium: 607 · low: 0
 
 ## 3. Complete vehicles verified and 4. individual components
 
 - Complete vehicles in the asset index: **709**
-- Components in the asset index: **726**
-- Valid GLBs: **1435** · with textures: **1433** ·
-  with preview: **1307**
+- Components in the asset index: **737**
+- Valid GLBs: **1446** · with textures: **1444** ·
+  with preview: **1318**
 
 ## 5. Unclassified assets
 
@@ -52,7 +52,7 @@ data files. Every figure is computed from a committed file; nothing here is esti
 ## 8. A / B / C compatibility distribution
 
 - State A (verified OEM): **0** · state B (source supported): **0** ·
-  state C (generic / unknown): **726**
+  state C (generic / unknown): **737**
 - Compatible generic categories per vehicle: **6** Iranian records
   list generic proxies; every asset stays state C because no OEM part number exists.
 
@@ -73,12 +73,12 @@ data files. Every figure is computed from a committed file; nothing here is esti
 
 ## 11. Repository storage
 
-- Total size of stored files: **692,448,032 bytes**
+- Total size of stored files: **725,376,916 bytes**
 - Complete vehicles: **709** · components:
-  **726**
-- Licences: CC-BY-4.0: 343, CC0-1.0: 1092
-- Latest acquisition run: **2026-12-18T10:12:32Z** — downloaded 0,
-  validated 0, rejected 0
+  **737**
+- Licences: CC-BY-4.0: 343, CC0-1.0: 1103
+- Latest acquisition run: **2026-12-18T10:31:19Z** — downloaded 11,
+  validated 11, rejected 0
 
 ## 12. Final CI status
 
