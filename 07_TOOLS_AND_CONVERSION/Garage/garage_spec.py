@@ -103,8 +103,10 @@ ROOM: dict[str, Any] = {
                     "note": "Equipment marked bay_allowed (lifts, jacks, a drain unit, the dyno rollers) "
                             "may stand in the bay; everything else stands against a wall."},
     "camera": {
-        "position_m": [8.5, 5.2, 12.0],
-        "target_m": [0.0, 1.3, 0.0],
+        # The camera starts inside the room (the shell has an opaque ceiling and
+        # closed walls), looking diagonally at the vehicle bay.
+        "position_m": [5.4, 3.6, 8.4],
+        "target_m": [0.0, 1.2, 0.0],
         "fov_deg": 45,
         "near_m": 0.05,
         "far_m": 120.0,

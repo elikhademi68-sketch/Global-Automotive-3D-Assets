@@ -35,7 +35,7 @@ used by every configuration:
 * units metres, Y-up, right-handed glTF 2.0 handedness;
 * origin on the floor at the room centre, the vehicle at `[0, 0, 0]` with its
   nose toward the vehicle entrance on the front wall;
-* camera position `[8.5, 5.2, 12.0]`, target `[0, 1.3, 0]`, 45° field of view,
+* camera position `[5.4, 3.6, 8.4]` inside the room, target `[0, 1.2, 0]`, 45° field of view,
   orbit distance 2.5 – 28 m.
 
 The 16 configurations are **not** 16 rooms. Every one points at the same room
@@ -70,7 +70,9 @@ The library is stored locally and is resolved from the repository at runtime
 * **The room shell and 39 equipment GLBs** are modelled in this repository by
   `generate_garage_glbs.py` from the part lists in `garage_spec.py`: a pure
   standard-library glTF 2.0 writer that emits one node and one mesh per part,
-  each pivoted at its own centre, with named material roles.
+  each part stored in its assembled position (so the GLB bounds are the bounds of
+  the whole asset and the measured extents match the metadata), with the part's
+  own centre kept in its node extras and named material roles.
 * **The customization library** points at automotive parts that were already
   stored in this repository (wheels, tyres, spoilers, bumpers, side skirts and
   mud flaps, exhausts, headlights, taillights, interior parts). No binary is

@@ -137,6 +137,60 @@ def check_glb(glb_path: Path, meta: dict[str, Any], report: Report,
             "nodes": parsed.nodes, "meshes": parsed.meshes, "materials": parsed.materials}
 
 
+def world_bounds(glb_path: Path) -> tuple[list[float], list[float]] | None:
+    """World-space bounds of a GLB: every POSITION accessor moved by its node transform.
+
+    glb_parser's bounds are the accessor min/max of each mesh in the mesh's own
+    coordinates. The garage generator pivots every part on its own centre and
+    places it with a node translation, so the assembled extent is only visible
+    once the node translation (and scale) is applied. A node rotation is not used
+    by the generator; the box corners are still transformed, so a rotated node is
+    bounded conservatively.
+    """
+    import json as _json
+    import struct as _struct
+
+    try:
+        data = glb_path.read_bytes()
+        if data[:4] != b"glTF":
+            return None
+        length, chunk_type = _struct.unpack_from("<II", data, 12)
+        if chunk_type != 0x4E4F534A:
+            return None
+        gltf = _json.loads(data[20:20 + length].decode("utf-8").rstrip("\x00 "))
+    except Exception:  # noqa: BLE001
+        return None
+    accessors = gltf.get("accessors") or []
+    meshes = gltf.get("meshes") or []
+    low = [float("inf")] * 3
+    high = [float("-inf")] * 3
+    found = False
+    for node in gltf.get("nodes") or []:
+        mesh_index = node.get("mesh")
+        if not isinstance(mesh_index, int) or not (0 <= mesh_index < len(meshes)):
+            continue
+        translation = [float(v) for v in (node.get("translation") or [0.0, 0.0, 0.0])]
+        scale = [float(v) for v in (node.get("scale") or [1.0, 1.0, 1.0])]
+        for primitive in meshes[mesh_index].get("primitives") or []:
+            accessor_index = (primitive.get("attributes") or {}).get("POSITION")
+            if not isinstance(accessor_index, int) or not (0 <= accessor_index < len(accessors)):
+                continue
+            accessor = accessors[accessor_index]
+            if "min" not in accessor or "max" not in accessor:
+                continue
+            for corner in range(8):
+                point = [
+                    (float(accessor["max"][axis]) if corner & (1 << axis) else float(accessor["min"][axis]))
+                    * scale[axis] + translation[axis]
+                    for axis in range(3)
+                ]
+                for axis in range(3):
+                    low[axis] = min(low[axis], point[axis])
+                    high[axis] = max(high[axis], point[axis])
+            found = True
+    return (low, high) if found else None
+
+
 def check_room(report: Report, index: dict[str, Any]) -> dict[str, Any]:
     room = index.get("room") or {}
     for key in REQUIRED_ROOM_KEYS:
@@ -167,18 +221,31 @@ def check_room(report: Report, index: dict[str, Any]) -> dict[str, Any]:
     if glb is None:
         return {"room": room, "meta": meta}
 
-    # The GLB bounds must match the interior size the spec states.
+    # The assembled GLB bounds (every node transform applied: a part pivots on
+    # its own centre and its node translation places it) must match the shell.
     parsed = parse_glb(ROOT / glb_rel)
-    if parsed.bounds_min and parsed.bounds_max:
-        size = [parsed.bounds_max[i] - parsed.bounds_min[i] for i in range(3)]
-        if abs(size[0] - (spec.ROOM_WIDTH_M + 2 * spec.WALL_THICKNESS_M)) > 0.05:
-            report.error(f"room shell width is {size[0]:.3f} m, expected "
-                         f"{spec.ROOM_WIDTH_M + 2 * spec.WALL_THICKNESS_M:.3f} m")
-        if abs(size[2] - (spec.ROOM_LENGTH_M + 2 * spec.WALL_THICKNESS_M)) > 0.05:
-            report.error(f"room shell length is {size[2]:.3f} m, expected "
-                         f"{spec.ROOM_LENGTH_M + 2 * spec.WALL_THICKNESS_M:.3f} m")
-        if abs(parsed.bounds_max[1] - (spec.ROOM_HEIGHT_M + spec.CEILING_THICKNESS_M)) > 0.05:
-            report.error("room shell ceiling height does not match the spec")
+    expected_low = [-(spec.ROOM_WIDTH_M / 2 + spec.WALL_THICKNESS_M), -spec.FLOOR_THICKNESS_M,
+                    -(spec.ROOM_LENGTH_M / 2 + spec.WALL_THICKNESS_M)]
+    expected_high = [spec.ROOM_WIDTH_M / 2 + spec.WALL_THICKNESS_M,
+                     spec.ROOM_HEIGHT_M + spec.CEILING_THICKNESS_M,
+                     spec.ROOM_LENGTH_M / 2 + spec.WALL_THICKNESS_M]
+    bounds = world_bounds(ROOT / glb_rel)
+    if bounds is None:
+        report.error("room shell: the assembled world bounds cannot be read from the GLB")
+    else:
+        low_world, high_world = bounds
+        for axis, key in enumerate(("x", "y", "z")):
+            if abs(low_world[axis] - expected_low[axis]) > 0.05:
+                report.error(f"room shell {key} min is {low_world[axis]:.3f} m, "
+                             f"expected {expected_low[axis]:.3f} m")
+            if abs(high_world[axis] - expected_high[axis]) > 0.05:
+                report.error(f"room shell {key} max is {high_world[axis]:.3f} m, "
+                             f"expected {expected_high[axis]:.3f} m")
+    names = set(parsed.parts or [])
+    for needed in ("Floor", "Ceiling", "Wall_Back_Lower", "Wall_Back_Upper", "Wall_Left_Lower",
+                   "Wall_Right_Upper_A", "Vehicle_Door_Shutter", "Main_Door_Leaf"):
+        if needed not in names:
+            report.error(f"room shell GLB has no part named {needed}")
     return {"room": room, "meta": meta, "glb": glb}
 
 
@@ -215,17 +282,30 @@ def check_equipment(report: Report, equipment_doc: dict[str, Any]) -> dict[str, 
         for axis, key in enumerate(("x", "y", "z")):
             if abs(float(recorded.get(key) or 0.0) - float(expected[key])) > 0.01:
                 report.error(f"{equipment_id}: metadata dimension {key} does not match the spec")
-        # ... and the GLB must actually carry that geometry.
+        # ... and the GLB must carry that geometry in the assembled position:
+        # every part pivots on its own centre and its node translation places it.
+        entry_spec = spec.EQUIPMENT[equipment_id]
         parsed = parse_glb(ROOT / glb_rel)
-        if parsed.bounds_min and parsed.bounds_max:
-            size = [parsed.bounds_max[i] - parsed.bounds_min[i] for i in range(3)]
+        low_spec, high_spec = spec.parts_bounds(entry_spec["parts"])
+        bounds = world_bounds(ROOT / glb_rel)
+        if bounds is None:
+            report.error(f"{equipment_id}: the assembled world bounds cannot be read from the GLB")
+        else:
+            low_world, high_world = bounds
             for axis, key in enumerate(("x", "y", "z")):
-                if abs(size[axis] - float(expected[key])) > 0.02:
-                    report.error(f"{equipment_id}: GLB {key} extent {size[axis]:.3f} m does not "
-                                 f"match the spec {expected[key]:.3f} m")
-        if parsed.meshes != len(spec.EQUIPMENT[equipment_id]["parts"]):
+                if abs(low_world[axis] - low_spec[axis]) > 0.02:
+                    report.error(f"{equipment_id}: GLB {key} min {low_world[axis]:.3f} m "
+                                 f"does not match the spec {low_spec[axis]:.3f} m")
+                if abs(high_world[axis] - high_spec[axis]) > 0.02:
+                    report.error(f"{equipment_id}: GLB {key} max {high_world[axis]:.3f} m "
+                                 f"does not match the spec {high_spec[axis]:.3f} m")
+        if parsed.meshes != len(entry_spec["parts"]):
             report.error(f"{equipment_id}: GLB has {parsed.meshes} meshes, "
-                         f"expected {len(spec.EQUIPMENT[equipment_id]['parts'])}")
+                         f"expected {len(entry_spec['parts'])}")
+        missing_parts = (set(part["name"] for part in entry_spec["parts"])
+                         - set(parsed.parts or []))
+        if missing_parts:
+            report.error(f"{equipment_id}: GLB is missing part(s) {sorted(missing_parts)}")
         if parsed.triangles <= 0:
             report.error(f"{equipment_id}: GLB has no triangles")
     for equipment_id in spec.EQUIPMENT:

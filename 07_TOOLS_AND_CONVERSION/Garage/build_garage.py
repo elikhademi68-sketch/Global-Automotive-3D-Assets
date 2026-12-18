@@ -144,9 +144,13 @@ def room_metadata(room_report: dict[str, Any] | None) -> dict[str, Any]:
         "local_path": rel(path) if path.is_file() else None,
         "metadata_path": rel(path.parent / "metadata.json"),
         "part_names": [part["name"] for part in spec.room_shell_parts()],
+        "part_centres_m": [{"name": part["name"], "centre_m": round3(part["pos"])}
+                           for part in spec.room_shell_parts()],
         "material_roles": sorted({part["mat"] for part in spec.room_shell_parts()}),
-        "pivot": {"basis": "each part node is pivoted at its own centre",
-                  "node_translation": "part centre in metres, part geometry centred on its node"},
+        "pivot": {"basis": "every part is stored in its assembled position, so the GLB bounds are "
+                           "the bounds of the whole room",
+                  "part_centres_m": "each part's own centre is recorded in part_centres_m and in its "
+                                    "node extras (part_centre_m)"},
         "accuracy_class": "D",
         "accuracy_notes": "Modelled in this repository from boxes in generate_garage_glbs.py: a "
                           "stand-in room shell at real scale (12 x 18 x 6 m interior), not a "
@@ -181,10 +185,14 @@ def equipment_metadata(equipment_id: str, report: dict[str, Any] | None) -> dict
         "local_path": rel(path) if path.is_file() else None,
         "metadata_path": rel(path.parent / "metadata.json"),
         "part_names": [part["name"] for part in entry["parts"]],
+        "part_centres_m": [{"name": part["name"], "centre_m": round3(part["pos"])}
+                           for part in entry["parts"]],
         "material_roles": sorted({part["mat"] for part in entry["parts"]}),
         "bay_allowed": entry["bay_allowed"],
-        "pivot": {"basis": "each part node is pivoted at its own centre",
-                  "node_translation": "part centre in metres, part geometry centred on its node"},
+        "pivot": {"basis": "every part is stored in its assembled position, so the GLB bounds are "
+                           "the bounds of the whole item",
+                  "part_centres_m": "each part's own centre is recorded in part_centres_m and in its "
+                                    "node extras (part_centre_m)"},
         "accuracy_class": "D",
         "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in "
                           "for garage equipment at plausible real size, not a measured model, not "

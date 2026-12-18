@@ -12,10 +12,12 @@ Writes (and rewrites only when the bytes change, so a re-run is idempotent):
   data/garage_environments/base_room/garage_room_shell_v1/garage_room_shell_v1.glb
   data/garage_environments/garage_equipment/<folder>/<equipment_id>/<equipment_id>.glb
 
-Every part is its own node with its own mesh name and its own pivot at the part
-centre, so the garage app can colour a material role or hide a single part.
-Material roles follow ``garage_spec.MATERIALS``: the GLB carries the neutral
-default and a garage configuration overrides the colour at runtime.
+Every part is its own node with its own mesh name, stored in its assembled
+position, so the GLB bounds are the bounds of the whole asset and the garage app
+can colour a material role or hide a single part. Each part's own centre is kept
+in its node extras (``part_centre_m``). Material roles follow
+``garage_spec.MATERIALS``: the GLB carries the neutral default and a garage
+configuration overrides the colour at runtime.
 """
 from __future__ import annotations
 
@@ -203,6 +205,12 @@ def build_glb(scene_name: str, parts: list[dict]) -> bytes:
         positions, normals, indices = part_geometry(part)
         if not positions or not indices:
             continue
+        # Every part is stored in its assembled position, so the GLB bounds are the
+        # bounds of the whole asset and a viewer can measure it without reading the
+        # node transforms. The part's own centre is kept in the node extras.
+        offset = part["pos"]
+        positions = [[round(point[0] + offset[0], 6), round(point[1] + offset[1], 6),
+                      round(point[2] + offset[2], 6)] for point in positions]
         flat_positions = [value for point in positions for value in point]
         flat_normals = [value for normal in normals for value in normal]
         low = [min(point[axis] for point in positions) for axis in range(3)]
@@ -238,8 +246,10 @@ def build_glb(scene_name: str, parts: list[dict]) -> bytes:
         nodes.append({
             "name": part["name"],
             "mesh": mesh_index,
-            "translation": [round(float(v), 6) for v in part["pos"]],
-            "extras": {"material_role": role, "pivot": "part_centre"},
+            "extras": {"material_role": role,
+                       "part_centre_m": [round(float(v), 6) for v in part["pos"]],
+                       "pivot_basis": "the GLB stores the part in its assembled position; "
+                                      "part_centre_m is the part's own centre"},
         })
 
     if not nodes:
