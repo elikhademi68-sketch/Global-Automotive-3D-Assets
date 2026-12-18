@@ -87,7 +87,7 @@
       "counts": {"screens": 7},
       "screen_ids": ["vehicle_identification", "obd_connection", "live_sensor_dashboard", "dtc_fault_list", "component_map", "fault_explanation", "diagnostic_report"],
       "verification": {
-        "browser_rendering_check": "not performed in this environment",
+        "browser_rendering_check": "performed on 2026-12-18 via raw.githack (phone and desktop); see OBD_DIAGNOSTICS_PREP/phase2/BROWSER_VERIFICATION_REPORT.md",
         "backend_changes": "none"
       }
     },
@@ -116,22 +116,95 @@
       }
     }
   ],
+  "phase2": {
+    "status": "validation_passed_pending_final_rerun_after_manifest_update",
+    "evidence_date": "2026-12-18",
+    "reports": {
+      "readiness": "OBD_DIAGNOSTICS_PREP/phase2/PHASE2_READINESS_REPORT.md",
+      "validation": "OBD_DIAGNOSTICS_PREP/phase2/VALIDATION_REPORT.md",
+      "validation_machine_readable": "OBD_DIAGNOSTICS_PREP/phase2/validation_report.json",
+      "asset_intelligence": "OBD_DIAGNOSTICS_PREP/phase2/ASSET_INTELLIGENCE_AUDIT.md",
+      "dtc_coverage": "OBD_DIAGNOSTICS_PREP/phase2/DTC_COVERAGE_REPORT.md",
+      "compatibility_matrix": "OBD_DIAGNOSTICS_PREP/phase2/COMPATIBILITY_EVIDENCE_MATRIX.md",
+      "browser_verification": "OBD_DIAGNOSTICS_PREP/phase2/BROWSER_VERIFICATION_REPORT.md",
+      "integration_architecture": "OBD_DIAGNOSTICS_PREP/phase2/OBD_INTEGRATION_ARCHITECTURE.md",
+      "implementation_roadmap": "OBD_DIAGNOSTICS_PREP/phase2/IMPLEMENTATION_ROADMAP.md"
+    },
+    "validation": {
+      "status": "passed_before_manifest_update_rerun_pending",
+      "json_files_checked": 12,
+      "schema_failures": 0,
+      "errors": 0,
+      "warnings_at_last_run": 1,
+      "warning_note": "The only warning was the missing phase2 section in this manifest; this section is now added and the dedicated workflow re-runs validation.",
+      "workflow": ".github/workflows/obd_diagnostics_prep.yml",
+      "custom_checks_passed": 10
+    },
+    "asset_intelligence": {
+      "total_diagnostic_assets_audited": 1054,
+      "useful_for_diagnostics": 345,
+      "context_only": 709,
+      "primary_visual_for_diagnostic_component": 95,
+      "supporting_visual": 250,
+      "acquired_in_git_tree": 442,
+      "acquired_release_assets": 612,
+      "discovered_candidates": 8,
+      "verified_licence_candidates": 1,
+      "unverified_reference_candidates": 7,
+      "assets_with_oem_part_number": 0,
+      "assets_with_compatible_vehicles": 0,
+      "expected_components_present": 9,
+      "expected_components_missing": 16,
+      "candidates_acquired": 0
+    },
+    "dtc": {
+      "base_records": 36,
+      "expanded_records": 454,
+      "added_records": 418,
+      "obdex_reviewed_codes": 9533,
+      "procedures": 10,
+      "relationships": 454,
+      "confirmed_faults": 0,
+      "coverage_by_category": {"P": "390/7355", "B": "20/323", "C": "22/626", "U": "22/1229"},
+      "codes_without_component_asset_examples": 406,
+      "codes_without_obdex_related_codes": 36
+    },
+    "compatibility": {
+      "vehicles": 37,
+      "vehicles_with_any_evidence": 11,
+      "vehicles_with_ecu_evidence": 7,
+      "vehicles_with_protocol_evidence": 6,
+      "vehicles_with_model_equivalence_evidence": 1,
+      "compatibility_claims": 0,
+      "highest_confidence": "low_or_medium_source_confidence_but_low_applicability"
+    },
+    "browser_verification": {
+      "screens_rendered": 7,
+      "viewports": ["phone", "desktop"],
+      "issues_found": 2,
+      "issues_fixed_in_wireframes": 2,
+      "report": "OBD_DIAGNOSTICS_PREP/phase2/BROWSER_VERIFICATION_REPORT.md"
+    }
+  },
   "validation": {
-    "command": "python3 OBD_DIAGNOSTICS_PREP/tools/validate_workstream.py",
-    "executed": false,
-    "reason": "no shell in the phone environment; structural checks were written but not run",
+    "command": "python3 OBD_DIAGNOSTICS_PREP/tools/phase2_validate.py",
+    "executed": true,
+    "execution": "GitHub Actions workflow .github/workflows/obd_diagnostics_prep.yml",
+    "result": "Last executed run passed with 12/12 schema checks and 0 errors; its only warning was the missing phase2 section in this manifest, which this update adds before the re-run.",
+    "phase1_validator_command": "python3 OBD_DIAGNOSTICS_PREP/tools/validate_workstream.py",
+    "phase1_validator_executed": true,
     "builder_command": "python3 OBD_DIAGNOSTICS_PREP/tools/build_workstream_a_index.py",
-    "builder_executed": false
+    "builder_executed": true,
+    "builder_output": "asset_index.full.json written in CI to /tmp (not committed)"
   },
   "limitations": [
     "No new asset was acquired, downloaded, hashed or validated by this workstream.",
-    "No OBD adapter or vehicle was read; the adapter/session/report implementation is future work.",
-    "DTC definitions are generic/secondary; no confirmed faults; OEM service data not reviewed.",
-    "Zero vehicle-specific protocol evidence for Iran coverage; ECU evidence is EF7 calibration-family names only.",
-    "Wikipedia pages used for Iran coverage carry maintenance notices.",
-    "EF4/Runna engine association conflicts within the source and is recorded as conflicting.",
-    "HTML wireframes were not browser-rendered here.",
-    "Tools were not executed here.",
+    "No OBD adapter or real vehicle was read; the runtime adapter/session/report implementation is future work.",
+    "DTC definitions are generic: the base 36 are secondary, while the expanded 418 are OBDex-reviewed community entries with cited sources (not official SAE J2012 text and not re-fetched). No DTC is confirmed for any vehicle.",
+    "Iran compatibility evidence: 11 of 37 vehicles have any evidence, all low applicability; 0 compatibility claims. Peugeot 206/207/407 protocol rows are a global community table, Samand/MVM/Pride evidence includes AI-overview/search-snippet leads, and no vehicle-specific ECU/protocol observation was made.",
+    "Asset audit: 1,054 diagnostic assets, 345 useful for visual illustration (95 primary, 250 supporting) and 709 context-only; 0 carry an OEM part number or documented compatible vehicles; 16 expected diagnostic components (all dedicated sensors plus ignition coil, TCM, ABS module, IAC, EVAP purge valve) have no stored asset.",
+    "HTML wireframes rendered via raw.githack at phone and desktop: two mobile usability issues (hidden horizontal tabs and sticky phone frame) were fixed; the fix was re-checked and is recorded in the browser verification report.",
+    "Dedicated OBD preparation workflow .github/workflows/obd_diagnostics_prep.yml was added; existing production workflows and Garage/Audio paths were not modified. The full asset index builder output is not committed (written to /tmp in CI).",
     "Existing Complete_Vehicles.json asset_count (0) disagrees with README/Complete_Vehicles tree (709); the count uses README and metadata tree."
   ]
 }
