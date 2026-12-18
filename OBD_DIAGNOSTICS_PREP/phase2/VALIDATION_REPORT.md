@@ -12,7 +12,7 @@ No file was downloaded or re-hashed by this validator; it checks schemas, refere
 | JSON files checked against schemas | 12 |
 | Schema validations passed / failed | 12 / 0 |
 | Errors | 0 |
-| Warnings | 1 |
+| Warnings | 0 |
 | Custom checks | 10 |
 
 ## Schema results
@@ -46,12 +46,6 @@ No file was downloaded or re-hashed by this validator; it checks schemas, refere
 | Asset intelligence audit covers 1054 diagnostic assets | passed | 1054 audited |
 | Compatibility matrix makes no compatibility claim and links every evidence entry to the source manifest | passed | 37 vehicles |
 | DTC coverage report matches the expanded KB | passed |  |
-
-## Warnings
-
-| Check | Message |
-| --- | --- |
-| manifest | WORKSTREAM_MANIFEST phase2.status is not a known status |
 
 ## What this report does not prove
 
