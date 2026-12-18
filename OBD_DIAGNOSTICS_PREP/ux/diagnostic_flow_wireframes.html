@@ -466,6 +466,18 @@
     panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + id));
   }
   tabs.forEach(t => t.addEventListener('click', () => select(t.dataset.tab)));
+  const miniMap = {Vehicle: 'vehicle', Live: 'live', Codes: 'codes', Map: 'map', Report: 'report'};
+  Array.from(document.querySelectorAll('.tabsmini span')).forEach(span => {
+    const id = miniMap[span.textContent.trim()];
+    if (!id) return;
+    span.setAttribute('role', 'button');
+    span.tabIndex = 0;
+    span.style.cursor = 'pointer';
+    span.addEventListener('click', () => select(id));
+    span.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(id); }
+    });
+  });
   select('vehicle');
 </script>
 </body>
