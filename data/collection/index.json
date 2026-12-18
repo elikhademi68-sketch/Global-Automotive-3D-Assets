@@ -6,33 +6,33 @@
     "manufacturers": 74,
     "manufacturer_ids": 74,
     "brands": 74,
-    "models": 818,
-    "generations": 818,
-    "vehicles": 818,
-    "catalog_vehicles": 95,
-    "images": 336,
-    "glb_models": 157,
-    "vehicles_with_images": 154,
-    "vehicles_with_glb": 157,
-    "vehicles_with_both": 63,
-    "vehicles_with_neither": 570,
-    "complete_vehicles_verified": 157,
+    "models": 819,
+    "generations": 819,
+    "vehicles": 819,
+    "catalog_vehicles": 96,
+    "images": 357,
+    "glb_models": 171,
+    "vehicles_with_images": 169,
+    "vehicles_with_glb": 171,
+    "vehicles_with_both": 77,
+    "vehicles_with_neither": 556,
+    "complete_vehicles_verified": 171,
     "rejected_incomplete_models": 0,
     "resolved_rejections": 17,
-    "image_bytes": 80315510,
-    "glb_bytes": 125955440,
-    "real_photographs": 273,
-    "preview_images": 63,
-    "vehicles_with_real_photographs": 91,
-    "catalog_vehicles_with_photographs": 91,
-    "catalog_vehicles_with_glb": 0,
-    "catalog_vehicles_with_both": 0,
-    "catalog_vehicles_without_assets": 4,
+    "image_bytes": 83624334,
+    "glb_bytes": 156995072,
+    "real_photographs": 282,
+    "preview_images": 75,
+    "vehicles_with_real_photographs": 94,
+    "catalog_vehicles_with_photographs": 94,
+    "catalog_vehicles_with_glb": 2,
+    "catalog_vehicles_with_both": 2,
+    "catalog_vehicles_without_assets": 2,
     "partial_models": 9
   },
   "by_region": {
     "Asia": 30,
-    "Europe": 38,
+    "Europe": 39,
     "Middle East": 13,
     "North America": 14,
     "World": 723
@@ -41,7 +41,7 @@
     "China": 6,
     "Czechia": 1,
     "France": 5,
-    "Germany": 12,
+    "Germany": 13,
     "India": 3,
     "Iran": 13,
     "Italy": 8,
@@ -62,7 +62,7 @@
     "hypercar": 3,
     "passenger_car": 559,
     "pickup": 113,
-    "sports_car": 10,
+    "sports_car": 11,
     "supercar": 5,
     "suv": 69,
     "van": 50
@@ -71,7 +71,7 @@
     "diesel": 7,
     "electric": 45,
     "hybrid": 8,
-    "petrol": 68,
+    "petrol": 69,
     "unknown": 690
   },
   "by_brand": {
@@ -79,7 +79,7 @@
     "Acura": 1,
     "Aston Martin": 1,
     "Audi": 1,
-    "BMW": 2,
+    "BMW": 3,
     "BYD": 1,
     "Bugatti": 1,
     "Cadillac": 1,
@@ -152,6 +152,7 @@
   },
   "by_model_year_start": {
     "1977": 1,
+    "1986": 1,
     "1998": 1,
     "1999": 1,
     "2000": 1,
@@ -459,6 +460,77 @@
       "glb": null,
       "metadata_path": "assets/vehicles/Europe/BMW/3-Series/F30/metadata.json",
       "directory": "assets/vehicles/Europe/BMW/3-Series/F30"
+    },
+    {
+      "vehicle_id": "bmw-m3-e30",
+      "manufacturer": "BMW",
+      "manufacturer_id": "bmw",
+      "brand": "BMW",
+      "model": "M3",
+      "generation": "E30",
+      "model_years": "1986-1991",
+      "body_style": "coupe",
+      "category": "sports_car",
+      "fuel": "petrol",
+      "country": "Germany",
+      "region": "Europe",
+      "catalog_vehicle": true,
+      "availability": "images_and_glb",
+      "images": [
+        {
+          "file": "assets/vehicles/Europe/BMW/M3/E30/images/unclassified-27788836.jpg",
+          "view": "unclassified",
+          "licence": "CC BY 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by/2.0",
+          "author": "FotoSleuth",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ABMW_E30_M3.jpg",
+          "sha256": "5d5ef86dc2cd17f17cee5062449381066760900ce37454bd8965d720e41d72b9",
+          "mime": "image/jpeg",
+          "bytes": 104553
+        },
+        {
+          "file": "assets/vehicles/Europe/BMW/M3/E30/images/unclassified-139019489.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "SunflowerYuri",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ABMW_M3_E30_drift.jpg",
+          "sha256": "ff5c0383b26bdf68df1749ad8e631aaf19c7c40654a76749f5001b1ed6c0eac5",
+          "mime": "image/jpeg",
+          "bytes": 475041
+        },
+        {
+          "file": "assets/vehicles/Europe/BMW/M3/E30/images/unclassified-142081852.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "MB-one",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AEMS_2023%2C_Essen_%28P1160984%29.jpg",
+          "sha256": "c24e400f3bf96a43bc315b588733c9d38dc6fe6e97652a550ca3529f6084d8b4",
+          "mime": "image/jpeg",
+          "bytes": 380218
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/Europe/BMW/M3/E30/3d/bmw-m3-e30.glb",
+        "licence": "CC-BY-4.0",
+        "licence_basis": "README.md licence statement: | BMW M3 E30 (1986–1991) | 26 | 115k | Martin Trafas (TinoD2) | CC BY 4.0 |",
+        "sha256": "4806a9b24954a784efc349b6b2ab2b0c347f3802422f1baf1054f45e44a933d1",
+        "bytes": 2975260,
+        "nodes": 50,
+        "meshes": 26,
+        "triangles": 74922,
+        "source": "github_discovered_vehicles",
+        "source_url": "https://raw.githubusercontent.com/ahnuchen/auto-atlas/master/public/models/free_bmw_m3_e30.glb",
+        "source_page": "https://github.com/ahnuchen/auto-atlas/blob/master/public/models/free_bmw_m3_e30.glb",
+        "asset_id": "github:ahnuchen/auto-atlas:public/models/free_bmw_m3_e30.glb",
+        "match_kind": "production_vehicle"
+      },
+      "metadata_path": "assets/vehicles/Europe/BMW/M3/E30/metadata.json",
+      "directory": "assets/vehicles/Europe/BMW/M3/E30"
     },
     {
       "vehicle_id": "bmw-x5-g05",
@@ -2033,8 +2105,45 @@
       "country": "Iran",
       "region": "Middle East",
       "catalog_vehicle": true,
-      "availability": "neither",
-      "images": [],
+      "availability": "images_only",
+      "images": [
+        {
+          "file": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Soren/first-generation/images/unclassified-20589630.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "author": "Drsaeed90",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ASoren_in_Kermanshah.jpg",
+          "sha256": "53d4006422ac09213a6519d3c12268d6ad9c8f5a9474d118b3f549857d7e2d05",
+          "mime": "image/jpeg",
+          "bytes": 205052
+        },
+        {
+          "file": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Soren/first-generation/images/unclassified-36518970.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Diako1971",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ASoren_ELX.jpg",
+          "sha256": "21af452bcffe61283a85d46940096b1df9e9c60b783cf39e956569eaecbb5be9",
+          "mime": "image/jpeg",
+          "bytes": 272397
+        },
+        {
+          "file": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Soren/first-generation/images/unclassified-133818645.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "قندون",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AIKCO_Soren_Plus_01_2023-06-30.jpg",
+          "sha256": "436f2f129a18514d4584e57596c4b16b5eeb0a8a0336712ba3a5b0398b4d3fe6",
+          "mime": "image/jpeg",
+          "bytes": 327907
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Soren/first-generation/metadata.json",
       "directory": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Soren/first-generation"
@@ -2295,7 +2404,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_convertible_atoleiro.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-ATOLEIRO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-ATOLEIRO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-convertible-atoleiro/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-convertible-atoleiro/unspecified"
@@ -2328,7 +2438,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_convertible_canjica.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-CANJICA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-CANJICA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-convertible-canjica/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-convertible-canjica/unspecified"
@@ -2361,7 +2472,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_convertible_fornalha.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-FORNALHA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-FORNALHA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-convertible-fornalha/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-convertible-fornalha/unspecified"
@@ -2394,7 +2506,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_convertible_pirilampo.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-PIRILAMPO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-PIRILAMPO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-convertible-pirilampo/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-convertible-pirilampo/unspecified"
@@ -2427,7 +2540,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_convertible_procela.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-PROCELA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-PROCELA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-convertible-procela/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-convertible-procela/unspecified"
@@ -2460,7 +2574,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_convertible_rajada.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-RAJADA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-RAJADA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-convertible-rajada/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-convertible-rajada/unspecified"
@@ -2493,7 +2608,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_coupe_basalto.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-BASALTO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-BASALTO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-coupe-basalto/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-coupe-basalto/unspecified"
@@ -2526,7 +2642,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_coupe_brasa.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-BRASA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-BRASA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-coupe-brasa/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-coupe-brasa/unspecified"
@@ -2559,7 +2676,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_coupe_braseiro.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-BRASEIRO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-BRASEIRO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-coupe-braseiro/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-coupe-braseiro/unspecified"
@@ -2592,7 +2710,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_coupe_chispa.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-CHISPA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-CHISPA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-coupe-chispa/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-coupe-chispa/unspecified"
@@ -2625,7 +2744,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_coupe_fogareiro.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-FOGAREIRO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-FOGAREIRO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-coupe-fogareiro/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-coupe-fogareiro/unspecified"
@@ -2658,7 +2778,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_coupe_lampiao.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-LAMPIAO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-LAMPIAO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-coupe-lampiao/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-coupe-lampiao/unspecified"
@@ -2691,7 +2812,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_coupe_redemoinho.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-REDEMOINHO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-REDEMOINHO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-coupe-redemoinho/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-coupe-redemoinho/unspecified"
@@ -2724,7 +2846,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_coupe_serrote.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-SERROTE"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-SERROTE",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-coupe-serrote/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-coupe-serrote/unspecified"
@@ -2757,7 +2880,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_coupe_temporal.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-TEMPORAL"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-TEMPORAL",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-coupe-temporal/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-coupe-temporal/unspecified"
@@ -2790,7 +2914,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_agata.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-AGATA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-AGATA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-agata/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-agata/unspecified"
@@ -2823,7 +2948,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_ametista.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-AMETISTA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-AMETISTA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-ametista/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-ametista/unspecified"
@@ -2856,7 +2982,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_baixio.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-BAIXIO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-BAIXIO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-baixio/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-baixio/unspecified"
@@ -2889,7 +3016,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_caldeira.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CALDEIRA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CALDEIRA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-caldeira/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-caldeira/unspecified"
@@ -2922,7 +3050,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_centelha.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CENTELHA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CENTELHA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-centelha/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-centelha/unspecified"
@@ -2955,7 +3084,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_chuchu.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CHUCHU"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CHUCHU",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-chuchu/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-chuchu/unspecified"
@@ -2988,7 +3118,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_corisco.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CORISCO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CORISCO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-corisco/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-corisco/unspecified"
@@ -3021,7 +3152,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_fagulha.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-FAGULHA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-FAGULHA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-fagulha/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-fagulha/unspecified"
@@ -3054,7 +3186,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_faisca.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-FAISCA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-FAISCA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-faisca/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-faisca/unspecified"
@@ -3087,7 +3220,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_guri.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-GURI"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-GURI",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-guri/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-guri/unspecified"
@@ -3120,7 +3254,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_labareda.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-LABAREDA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-LABAREDA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-labareda/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-labareda/unspecified"
@@ -3153,7 +3288,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_lufada.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-LUFADA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-LUFADA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-lufada/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-lufada/unspecified"
@@ -3186,7 +3322,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_miudo.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-MIUDO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-MIUDO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-miudo/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-miudo/unspecified"
@@ -3219,7 +3356,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_quartzo.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-QUARTZO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-QUARTZO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-quartzo/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-quartzo/unspecified"
@@ -3252,7 +3390,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_rebojo.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-REBOJO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-REBOJO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-rebojo/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-rebojo/unspecified"
@@ -3285,7 +3424,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_rojao.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-ROJAO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-ROJAO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-rojao/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-rojao/unspecified"
@@ -3318,7 +3458,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_terral.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TERRAL"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TERRAL",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-terral/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-terral/unspecified"
@@ -3351,7 +3492,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_turmalina.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TURMALINA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TURMALINA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-turmalina/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-turmalina/unspecified"
@@ -3384,7 +3526,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_turquesa.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TURQUESA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TURQUESA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-turquesa/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-turquesa/unspecified"
@@ -3417,7 +3560,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_vendaval.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-VENDAVAL"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-VENDAVAL",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-vendaval/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-vendaval/unspecified"
@@ -3450,7 +3594,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_ventania.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-VENTANIA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-VENTANIA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-ventania/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-ventania/unspecified"
@@ -3483,7 +3628,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_hatchback_xodo.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-XODO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-XODO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-xodo/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-hatchback-xodo/unspecified"
@@ -3516,7 +3662,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_minivan_aguaceiro.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-AGUACEIRO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-AGUACEIRO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-minivan-aguaceiro/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-minivan-aguaceiro/unspecified"
@@ -3549,7 +3696,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_minivan_malaquita.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-MALAQUITA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-MALAQUITA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-minivan-malaquita/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-minivan-malaquita/unspecified"
@@ -3582,7 +3730,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_minivan_pacoca.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-PACOCA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-PACOCA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-minivan-pacoca/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-minivan-pacoca/unspecified"
@@ -3615,7 +3764,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_minivan_rabanada.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-RABANADA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-RABANADA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-minivan-rabanada/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-minivan-rabanada/unspecified"
@@ -3648,7 +3798,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_minivan_tocha.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-TOCHA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-TOCHA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-minivan-tocha/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-minivan-tocha/unspecified"
@@ -3681,7 +3832,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_minivan_vereda.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-VEREDA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-VEREDA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-minivan-vereda/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-minivan-vereda/unspecified"
@@ -3714,7 +3866,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_pickup_cuscuz.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-CUSCUZ"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-CUSCUZ",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-pickup-cuscuz/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-pickup-cuscuz/unspecified"
@@ -3747,7 +3900,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_pickup_granizo.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-GRANIZO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-GRANIZO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-pickup-granizo/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-pickup-granizo/unspecified"
@@ -3780,7 +3934,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_pickup_grota.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-GROTA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-GROTA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-pickup-grota/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-pickup-grota/unspecified"
@@ -3813,7 +3968,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_pickup_isqueiro.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-ISQUEIRO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-ISQUEIRO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-pickup-isqueiro/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-pickup-isqueiro/unspecified"
@@ -3846,7 +4002,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_pickup_jararaca.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-JARARACA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-JARARACA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-pickup-jararaca/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-pickup-jararaca/unspecified"
@@ -3879,7 +4036,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_pickup_obsidiana.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-OBSIDIANA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-OBSIDIANA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-pickup-obsidiana/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-pickup-obsidiana/unspecified"
@@ -3912,7 +4070,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_pickup_tabuleiro.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-TABULEIRO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-TABULEIRO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-pickup-tabuleiro/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-pickup-tabuleiro/unspecified"
@@ -3945,7 +4104,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_pickup_ticao.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-TICAO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-TICAO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-pickup-ticao/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-pickup-ticao/unspecified"
@@ -3978,7 +4138,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_sedan_candeia.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-CANDEIA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-CANDEIA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-sedan-candeia/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-sedan-candeia/unspecified"
@@ -4011,7 +4172,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_sedan_granito.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-GRANITO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-GRANITO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-sedan-granito/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-sedan-granito/unspecified"
@@ -4044,7 +4206,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_sedan_minuano.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-MINUANO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-MINUANO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-sedan-minuano/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-sedan-minuano/unspecified"
@@ -4077,7 +4240,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_sedan_pavio.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-PAVIO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-PAVIO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-sedan-pavio/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-sedan-pavio/unspecified"
@@ -4110,7 +4274,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_sedan_quindim.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-QUINDIM"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-QUINDIM",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-sedan-quindim/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-sedan-quindim/unspecified"
@@ -4143,7 +4308,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_sedan_relampago.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-RELAMPAGO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-RELAMPAGO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-sedan-relampago/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-sedan-relampago/unspecified"
@@ -4176,7 +4342,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_sedan_trovao.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-TROVAO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-TROVAO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-sedan-trovao/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-sedan-trovao/unspecified"
@@ -4209,7 +4376,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_suv_aracati.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-ARACATI"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-ARACATI",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-suv-aracati/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-suv-aracati/unspecified"
@@ -4242,7 +4410,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_suv_boqueirao.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-BOQUEIRAO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-BOQUEIRAO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-suv-boqueirao/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-suv-boqueirao/unspecified"
@@ -4275,7 +4444,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_suv_borrasca.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-BORRASCA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-BORRASCA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-suv-borrasca/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-suv-borrasca/unspecified"
@@ -4308,7 +4478,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_suv_caatinga.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-CAATINGA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-CAATINGA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-suv-caatinga/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-suv-caatinga/unspecified"
@@ -4341,7 +4512,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_suv_citrino.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-CITRINO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-CITRINO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-suv-citrino/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-suv-citrino/unspecified"
@@ -4374,7 +4546,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_suv_pamonha.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-PAMONHA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-PAMONHA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-suv-pamonha/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-suv-pamonha/unspecified"
@@ -4407,7 +4580,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_suv_rescaldo.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-RESCALDO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-RESCALDO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-suv-rescaldo/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-suv-rescaldo/unspecified"
@@ -4440,7 +4614,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_van_borralho.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-BORRALHO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-BORRALHO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-van-borralho/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-van-borralho/unspecified"
@@ -4473,7 +4648,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_van_cafune.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-CAFUNE"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-CAFUNE",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-van-cafune/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-van-cafune/unspecified"
@@ -4506,7 +4682,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_van_chuvarada.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-CHUVARADA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-CHUVARADA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-van-chuvarada/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-van-chuvarada/unspecified"
@@ -4539,7 +4716,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_van_lajedo.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-LAJEDO"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-LAJEDO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-van-lajedo/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-van-lajedo/unspecified"
@@ -4572,7 +4750,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_van_lestada.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-LESTADA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-LESTADA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-van-lestada/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-van-lestada/unspecified"
@@ -4605,7 +4784,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_wagon_chapada.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-CHAPADA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-CHAPADA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-wagon-chapada/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-wagon-chapada/unspecified"
@@ -4638,7 +4818,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_wagon_estopim.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-ESTOPIM"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-ESTOPIM",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-wagon-estopim/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-wagon-estopim/unspecified"
@@ -4671,7 +4852,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_wagon_forja.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-FORJA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-FORJA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-wagon-forja/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-wagon-forja/unspecified"
@@ -4704,7 +4886,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_wagon_jaspe.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-JASPE"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-JASPE",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-wagon-jaspe/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-wagon-jaspe/unspecified"
@@ -4737,7 +4920,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_wagon_pipoca.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-PIPOCA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-PIPOCA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-wagon-pipoca/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-wagon-pipoca/unspecified"
@@ -4770,7 +4954,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_wagon_tormenta.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-TORMENTA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-TORMENTA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-wagon-tormenta/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-wagon-tormenta/unspecified"
@@ -4803,7 +4988,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/rally_wagon_trovoada.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-TROVOADA"
+        "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-TROVOADA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-wagon-trovoada/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Rally-wagon-trovoada/unspecified"
@@ -4836,7 +5022,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/street_coupe_dengo.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-STREET-COUPE-DENGO"
+        "asset_id": "G3D-KAYQUER-RALLY-STREET-COUPE-DENGO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-coupe-dengo/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-coupe-dengo/unspecified"
@@ -4869,7 +5056,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/street_hatchback_bombom.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-BOMBOM"
+        "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-BOMBOM",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-hatchback-bombom/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-hatchback-bombom/unspecified"
@@ -4902,7 +5090,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/street_hatchback_brigadeiro.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-BRIGADEIRO"
+        "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-BRIGADEIRO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-hatchback-brigadeiro/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-hatchback-brigadeiro/unspecified"
@@ -4935,7 +5124,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/street_hatchback_cocada.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-COCADA"
+        "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-COCADA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-hatchback-cocada/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-hatchback-cocada/unspecified"
@@ -4968,7 +5158,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/street_hatchback_fosforo.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-FOSFORO"
+        "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-FOSFORO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-hatchback-fosforo/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-hatchback-fosforo/unspecified"
@@ -5001,7 +5192,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/street_hatchback_jujuba.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-JUJUBA"
+        "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-JUJUBA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-hatchback-jujuba/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-hatchback-jujuba/unspecified"
@@ -5034,7 +5226,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/street_hatchback_lampejo.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-LAMPEJO"
+        "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-LAMPEJO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-hatchback-lampejo/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-hatchback-lampejo/unspecified"
@@ -5067,7 +5260,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/street_hatchback_pirulito.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-PIRULITO"
+        "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-PIRULITO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-hatchback-pirulito/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-hatchback-pirulito/unspecified"
@@ -5100,7 +5294,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/street_hatchback_polvora.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-POLVORA"
+        "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-POLVORA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-hatchback-polvora/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-hatchback-polvora/unspecified"
@@ -5133,7 +5328,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/street_hatchback_rastilho.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-RASTILHO"
+        "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-RASTILHO",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-hatchback-rastilho/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-hatchback-rastilho/unspecified"
@@ -5166,7 +5362,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/street_minivan_pudim.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-STREET-MINIVAN-PUDIM"
+        "asset_id": "G3D-KAYQUER-RALLY-STREET-MINIVAN-PUDIM",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-minivan-pudim/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-minivan-pudim/unspecified"
@@ -5199,7 +5396,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models/blob/main/models/street_wagon_rapadura.glb",
         "source_page": null,
-        "asset_id": "G3D-KAYQUER-RALLY-STREET-WAGON-RAPADURA"
+        "asset_id": "G3D-KAYQUER-RALLY-STREET-WAGON-RAPADURA",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-wagon-rapadura/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Street-wagon-rapadura/unspecified"
@@ -5245,7 +5443,8 @@
         "source": "github_discovered_vehicles",
         "source_url": "https://raw.githubusercontent.com/kayquer/brazil-farm-low-poly-legacy/main/modelos/caminhao_boiadeiro.glb",
         "source_page": "https://github.com/kayquer/brazil-farm-low-poly-legacy/blob/main/modelos/caminhao_boiadeiro.glb",
-        "asset_id": "github:kayquer/brazil-farm-low-poly-legacy:modelos/caminhao_boiadeiro.glb"
+        "asset_id": "github:kayquer/brazil-farm-low-poly-legacy:modelos/caminhao_boiadeiro.glb",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Caminhao-Boiadeiro/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Caminhao-Boiadeiro/unspecified"
@@ -5291,7 +5490,8 @@
         "source": "github_discovered_vehicles",
         "source_url": "https://raw.githubusercontent.com/kayquer/brazil-farm-low-poly-legacy/main/modelos/caminhao_canavieiro.glb",
         "source_page": "https://github.com/kayquer/brazil-farm-low-poly-legacy/blob/main/modelos/caminhao_canavieiro.glb",
-        "asset_id": "github:kayquer/brazil-farm-low-poly-legacy:modelos/caminhao_canavieiro.glb"
+        "asset_id": "github:kayquer/brazil-farm-low-poly-legacy:modelos/caminhao_canavieiro.glb",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Caminhao-Canavieiro/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Caminhao-Canavieiro/unspecified"
@@ -5337,7 +5537,8 @@
         "source": "github_discovered_vehicles",
         "source_url": "https://raw.githubusercontent.com/kayquer/kit-cidade-lowpoly/main/models/veiculos/caminhao_bombeiros.glb",
         "source_page": "https://github.com/kayquer/kit-cidade-lowpoly/blob/main/models/veiculos/caminhao_bombeiros.glb",
-        "asset_id": "github:kayquer/kit-cidade-lowpoly:models/veiculos/caminhao_bombeiros.glb"
+        "asset_id": "github:kayquer/kit-cidade-lowpoly:models/veiculos/caminhao_bombeiros.glb",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Caminhao-Bombeiros/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Kayquer-low-poly-3D-models/Caminhao-Bombeiros/unspecified"
@@ -5423,7 +5624,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CesiumMilkTruck",
         "source_page": null,
-        "asset_id": "G3D-KHRONOS-MILKTRUCK-001"
+        "asset_id": "G3D-KHRONOS-MILKTRUCK-001",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Khronos-glTF-Sample-Assets/Complete-vehicle-truck-body-and-wheels-with-wheel-spin-animation/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Khronos-glTF-Sample-Assets/Complete-vehicle-truck-body-and-wheels-with-wheel-spin-animation/unspecified"
@@ -6438,7 +6640,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1920s-boattail-speedster",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1920S-BOATTAIL-SPEEDSTER"
+        "asset_id": "G3D-MINT-VEH-1920S-BOATTAIL-SPEEDSTER",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1920s-Boattail-Speedster/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1920s-Boattail-Speedster/unspecified"
@@ -6484,7 +6687,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1920s-roadster-car",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1920S-ROADSTER-CAR"
+        "asset_id": "G3D-MINT-VEH-1920S-ROADSTER-CAR",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1920s-Roadster-Car/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1920s-Roadster-Car/unspecified"
@@ -6530,7 +6734,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1920s-vintage-touring-car",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1920S-VINTAGE-TOURING-CAR"
+        "asset_id": "G3D-MINT-VEH-1920S-VINTAGE-TOURING-CAR",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1920s-Vintage-Touring-Car/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1920s-Vintage-Touring-Car/unspecified"
@@ -6576,7 +6781,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1930s-art-deco-coupe",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1930S-ART-DECO-COUPE"
+        "asset_id": "G3D-MINT-VEH-1930S-ART-DECO-COUPE",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1930s-Art-Deco-Coupe/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1930s-Art-Deco-Coupe/unspecified"
@@ -6622,7 +6828,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1930s-black-sedan",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1930S-BLACK-SEDAN"
+        "asset_id": "G3D-MINT-VEH-1930S-BLACK-SEDAN",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1930s-Black-Sedan/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1930s-Black-Sedan/unspecified"
@@ -6668,7 +6875,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1930s-luxury-limousine",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1930S-LUXURY-LIMOUSINE"
+        "asset_id": "G3D-MINT-VEH-1930S-LUXURY-LIMOUSINE",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1930s-Luxury-Limousine/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1930s-Luxury-Limousine/unspecified"
@@ -6714,7 +6922,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1930s-streamliner-car",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1930S-STREAMLINER-CAR"
+        "asset_id": "G3D-MINT-VEH-1930S-STREAMLINER-CAR",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1930s-Streamliner-Car/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1930s-Streamliner-Car/unspecified"
@@ -6760,7 +6969,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1940s-classic-sedan",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1940S-CLASSIC-SEDAN"
+        "asset_id": "G3D-MINT-VEH-1940S-CLASSIC-SEDAN",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1940s-Classic-Sedan/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1940s-Classic-Sedan/unspecified"
@@ -6806,7 +7016,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1940s-convertible-coupe",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1940S-CONVERTIBLE-COUPE"
+        "asset_id": "G3D-MINT-VEH-1940S-CONVERTIBLE-COUPE",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1940s-Convertible-Coupe/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1940s-Convertible-Coupe/unspecified"
@@ -6852,7 +7063,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1950s-classic-sedan",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1950S-CLASSIC-SEDAN"
+        "asset_id": "G3D-MINT-VEH-1950S-CLASSIC-SEDAN",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-Classic-Sedan/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-Classic-Sedan/unspecified"
@@ -6898,7 +7110,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1950s-classic-station-wagon",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1950S-CLASSIC-STATION-WAGON"
+        "asset_id": "G3D-MINT-VEH-1950S-CLASSIC-STATION-WAGON",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-Classic-Station-Wagon/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-Classic-Station-Wagon/unspecified"
@@ -6944,7 +7157,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1950s-european-sports-car",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1950S-EUROPEAN-SPORTS-CAR"
+        "asset_id": "G3D-MINT-VEH-1950S-EUROPEAN-SPORTS-CAR",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-European-Sports-Car/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-European-Sports-Car/unspecified"
@@ -6990,7 +7204,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1950s-luxury-coupe",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1950S-LUXURY-COUPE"
+        "asset_id": "G3D-MINT-VEH-1950S-LUXURY-COUPE",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-Luxury-Coupe/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-Luxury-Coupe/unspecified"
@@ -7036,7 +7251,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1950s-tailfin-convertible",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1950S-TAILFIN-CONVERTIBLE"
+        "asset_id": "G3D-MINT-VEH-1950S-TAILFIN-CONVERTIBLE",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-Tailfin-Convertible/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-Tailfin-Convertible/unspecified"
@@ -7082,7 +7298,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1960s-british-roadster",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1960S-BRITISH-ROADSTER"
+        "asset_id": "G3D-MINT-VEH-1960S-BRITISH-ROADSTER",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1960s-British-Roadster/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1960s-British-Roadster/unspecified"
@@ -7128,7 +7345,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1960s-classic-convertible",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1960S-CLASSIC-CONVERTIBLE"
+        "asset_id": "G3D-MINT-VEH-1960S-CLASSIC-CONVERTIBLE",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1960s-Classic-Convertible/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1960s-Classic-Convertible/unspecified"
@@ -7174,7 +7392,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1960s-fastback-coupe",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1960S-FASTBACK-COUPE"
+        "asset_id": "G3D-MINT-VEH-1960S-FASTBACK-COUPE",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1960s-Fastback-Coupe/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1960s-Fastback-Coupe/unspecified"
@@ -7220,7 +7439,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1960s-italian-sports-car",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1960S-ITALIAN-SPORTS-CAR"
+        "asset_id": "G3D-MINT-VEH-1960S-ITALIAN-SPORTS-CAR",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1960s-Italian-Sports-Car/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1960s-Italian-Sports-Car/unspecified"
@@ -7266,7 +7486,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1960s-luxury-sedan",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1960S-LUXURY-SEDAN"
+        "asset_id": "G3D-MINT-VEH-1960S-LUXURY-SEDAN",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1960s-Luxury-Sedan/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1960s-Luxury-Sedan/unspecified"
@@ -7312,7 +7533,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1970s-compact-hatchback",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1970S-COMPACT-HATCHBACK"
+        "asset_id": "G3D-MINT-VEH-1970S-COMPACT-HATCHBACK",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1970s-Compact-Hatchback/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1970s-Compact-Hatchback/unspecified"
@@ -7358,7 +7580,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1970s-custom-van",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1970S-CUSTOM-VAN"
+        "asset_id": "G3D-MINT-VEH-1970S-CUSTOM-VAN",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1970s-Custom-Van/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1970s-Custom-Van/unspecified"
@@ -7404,7 +7627,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1970s-japanese-coupe",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1970S-JAPANESE-COUPE"
+        "asset_id": "G3D-MINT-VEH-1970S-JAPANESE-COUPE",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1970s-Japanese-Coupe/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1970s-Japanese-Coupe/unspecified"
@@ -7450,7 +7674,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1970s-personal-luxury-coupe",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1970S-PERSONAL-LUXURY-COUPE"
+        "asset_id": "G3D-MINT-VEH-1970S-PERSONAL-LUXURY-COUPE",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1970s-Personal-Luxury-Coupe/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1970s-Personal-Luxury-Coupe/unspecified"
@@ -7496,7 +7721,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1970s-two-door-suv",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1970S-TWO-DOOR-SUV"
+        "asset_id": "G3D-MINT-VEH-1970S-TWO-DOOR-SUV",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1970s-Two-Door-SUV/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1970s-Two-Door-SUV/unspecified"
@@ -7542,7 +7768,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1980s-boxy-hatchback",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1980S-BOXY-HATCHBACK"
+        "asset_id": "G3D-MINT-VEH-1980S-BOXY-HATCHBACK",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Boxy-Hatchback/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Boxy-Hatchback/unspecified"
@@ -7588,7 +7815,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1980s-boxy-sedan",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1980S-BOXY-SEDAN"
+        "asset_id": "G3D-MINT-VEH-1980S-BOXY-SEDAN",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Boxy-Sedan/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Boxy-Sedan/unspecified"
@@ -7634,7 +7862,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1980s-boxy-station-wagon",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1980S-BOXY-STATION-WAGON"
+        "asset_id": "G3D-MINT-VEH-1980S-BOXY-STATION-WAGON",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Boxy-Station-Wagon/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Boxy-Station-Wagon/unspecified"
@@ -7680,7 +7909,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1980s-hot-hatch",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1980S-HOT-HATCH"
+        "asset_id": "G3D-MINT-VEH-1980S-HOT-HATCH",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Hot-Hatch/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Hot-Hatch/unspecified"
@@ -7726,7 +7956,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1980s-square-body-pickup",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1980S-SQUARE-BODY-PICKUP"
+        "asset_id": "G3D-MINT-VEH-1980S-SQUARE-BODY-PICKUP",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Square-Body-Pickup/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Square-Body-Pickup/unspecified"
@@ -7772,7 +8003,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1980s-wedge-sports-car",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1980S-WEDGE-SPORTS-CAR"
+        "asset_id": "G3D-MINT-VEH-1980S-WEDGE-SPORTS-CAR",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Wedge-Sports-Car/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1980s-Wedge-Sports-Car/unspecified"
@@ -7818,7 +8050,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1990s-boxy-suv",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1990S-BOXY-SUV"
+        "asset_id": "G3D-MINT-VEH-1990S-BOXY-SUV",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Boxy-SUV/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Boxy-SUV/unspecified"
@@ -7864,7 +8097,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1990s-compact-hatchback",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1990S-COMPACT-HATCHBACK"
+        "asset_id": "G3D-MINT-VEH-1990S-COMPACT-HATCHBACK",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Compact-Hatchback/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Compact-Hatchback/unspecified"
@@ -7910,7 +8144,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1990s-family-sedan",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1990S-FAMILY-SEDAN"
+        "asset_id": "G3D-MINT-VEH-1990S-FAMILY-SEDAN",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Family-Sedan/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Family-Sedan/unspecified"
@@ -7956,7 +8191,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1990s-luxury-sedan",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1990S-LUXURY-SEDAN"
+        "asset_id": "G3D-MINT-VEH-1990S-LUXURY-SEDAN",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Luxury-Sedan/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Luxury-Sedan/unspecified"
@@ -8002,7 +8238,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1990s-minivan",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1990S-MINIVAN"
+        "asset_id": "G3D-MINT-VEH-1990S-MINIVAN",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Minivan/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Minivan/unspecified"
@@ -8048,7 +8285,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1990s-pop-up-headlight-car",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1990S-POP-UP-HEADLIGHT-CAR"
+        "asset_id": "G3D-MINT-VEH-1990S-POP-UP-HEADLIGHT-CAR",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Pop-Up-Headlight-Car/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Pop-Up-Headlight-Car/unspecified"
@@ -8094,7 +8332,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1990s-supercar",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1990S-SUPERCAR"
+        "asset_id": "G3D-MINT-VEH-1990S-SUPERCAR",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Supercar/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Supercar/unspecified"
@@ -8140,7 +8379,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/1990s-tuner-coupe",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-1990S-TUNER-COUPE"
+        "asset_id": "G3D-MINT-VEH-1990S-TUNER-COUPE",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Tuner-Coupe/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Tuner-Coupe/unspecified"
@@ -8186,7 +8426,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/2000s-sport-compact-car",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-2000S-SPORT-COMPACT-CAR"
+        "asset_id": "G3D-MINT-VEH-2000S-SPORT-COMPACT-CAR",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/2000s-Sport-Compact-Car/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/2000s-Sport-Compact-Car/unspecified"
@@ -8232,7 +8473,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/adult-kick-scooter",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-ADULT-KICK-SCOOTER"
+        "asset_id": "G3D-MINT-VEH-ADULT-KICK-SCOOTER",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Adult-Kick-Scooter/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Adult-Kick-Scooter/unspecified"
@@ -8278,7 +8520,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/adventure-touring-motorcycle",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-ADVENTURE-TOURING-MOTORCYCLE"
+        "asset_id": "G3D-MINT-VEH-ADVENTURE-TOURING-MOTORCYCLE",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Adventure-Touring-Motorcycle/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Adventure-Touring-Motorcycle/unspecified"
@@ -8324,7 +8567,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/aerial-ladder-fire-truck",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-AERIAL-LADDER-FIRE-TRUCK"
+        "asset_id": "G3D-MINT-VEH-AERIAL-LADDER-FIRE-TRUCK",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Aerial-Ladder-Fire-Truck/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Aerial-Ladder-Fire-Truck/unspecified"
@@ -8370,7 +8614,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/airport-fire-truck",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-AIRPORT-FIRE-TRUCK"
+        "asset_id": "G3D-MINT-VEH-AIRPORT-FIRE-TRUCK",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Airport-Fire-Truck/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Airport-Fire-Truck/unspecified"
@@ -8416,7 +8661,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/airport-shuttle-bus",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-AIRPORT-SHUTTLE-BUS"
+        "asset_id": "G3D-MINT-VEH-AIRPORT-SHUTTLE-BUS",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Airport-Shuttle-Bus/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Airport-Shuttle-Bus/unspecified"
@@ -8462,7 +8708,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/all-terrain-station-wagon",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-ALL-TERRAIN-STATION-WAGON"
+        "asset_id": "G3D-MINT-VEH-ALL-TERRAIN-STATION-WAGON",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/All-Terrain-Station-Wagon/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/All-Terrain-Station-Wagon/unspecified"
@@ -8508,7 +8755,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/amphibious-car",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-AMPHIBIOUS-CAR"
+        "asset_id": "G3D-MINT-VEH-AMPHIBIOUS-CAR",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Amphibious-Car/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Amphibious-Car/unspecified"
@@ -8554,7 +8802,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/antique-electric-car",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-ANTIQUE-ELECTRIC-CAR"
+        "asset_id": "G3D-MINT-VEH-ANTIQUE-ELECTRIC-CAR",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Antique-Electric-Car/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Antique-Electric-Car/unspecified"
@@ -8600,7 +8849,8 @@
         "source": "mint_free_3d_models",
         "source_url": "https://mint.gg/free-3d-models/antique-horseless-carriage",
         "source_page": null,
-        "asset_id": "G3D-MINT-VEH-ANTIQUE-HORSELESS-CARRIAGE"
+        "asset_id": "G3D-MINT-VEH-ANTIQUE-HORSELESS-CARRIAGE",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Antique-Horseless-Carriage/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Antique-Horseless-Carriage/unspecified"
@@ -8619,9 +8869,36 @@
       "country": "Unknown",
       "region": "World",
       "catalog_vehicle": false,
-      "availability": "neither",
-      "images": [],
-      "glb": null,
+      "availability": "images_and_glb",
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Black-SUV/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "licence": "CC0-1.0",
+          "licence_url": null,
+          "author": null,
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/armored-black-suv",
+          "sha256": "277b543c56841c9929a8a9becc33dc5d6cbff4bfb49422784c2545e6f8d5bfe8",
+          "mime": "image/webp",
+          "bytes": 11046
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Black-SUV/unspecified/3d/mint-originals-Armored-Black-SUV.glb",
+        "licence": "CC0-1.0",
+        "licence_basis": null,
+        "sha256": "5f58e968479d4d9134baf745a07c2f62207b4aeab6b498dfae2913c35bf6e333",
+        "bytes": 2117932,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19086,
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/armored-black-suv",
+        "source_page": null,
+        "asset_id": "G3D-MINT-VEH-ARMORED-BLACK-SUV",
+        "match_kind": null
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Black-SUV/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Black-SUV/unspecified"
     },
@@ -8639,9 +8916,36 @@
       "country": "Unknown",
       "region": "World",
       "catalog_vehicle": false,
-      "availability": "neither",
-      "images": [],
-      "glb": null,
+      "availability": "images_and_glb",
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Personnel-Carrier/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "licence": "CC0-1.0",
+          "licence_url": null,
+          "author": null,
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/armored-personnel-carrier",
+          "sha256": "d30fa2030851990c0b1333a98cc46e7fb275baac11055ab426bd700e1b53d2ac",
+          "mime": "image/webp",
+          "bytes": 9232
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Personnel-Carrier/unspecified/3d/mint-originals-Armored-Personnel-Carrier.glb",
+        "licence": "CC0-1.0",
+        "licence_basis": null,
+        "sha256": "e17cc406371caf99df4241b9f1bdbd1f5f4d4f281379bf9479675ce4ec6d04b8",
+        "bytes": 2131436,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19454,
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/armored-personnel-carrier",
+        "source_page": null,
+        "asset_id": "G3D-MINT-VEH-ARMORED-PERSONNEL-CARRIER",
+        "match_kind": null
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Personnel-Carrier/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Personnel-Carrier/unspecified"
     },
@@ -8659,9 +8963,36 @@
       "country": "Unknown",
       "region": "World",
       "catalog_vehicle": false,
-      "availability": "neither",
-      "images": [],
-      "glb": null,
+      "availability": "images_and_glb",
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Security-Van/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "licence": "CC0-1.0",
+          "licence_url": null,
+          "author": null,
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/armored-security-van",
+          "sha256": "00fc28b03abf4b8d9a585f020e923ba4bf40ebd3bb1b642c3ba2c96c93dfe5db",
+          "mime": "image/webp",
+          "bytes": 16098
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Security-Van/unspecified/3d/mint-originals-Armored-Security-Van.glb",
+        "licence": "CC0-1.0",
+        "licence_basis": null,
+        "sha256": "a183ec0636d062320a732661438e81bf260192a4e490a1436756826a515fdc23",
+        "bytes": 2739492,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19306,
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/armored-security-van",
+        "source_page": null,
+        "asset_id": "G3D-MINT-VEH-ARMORED-SECURITY-VAN",
+        "match_kind": null
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Security-Van/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Security-Van/unspecified"
     },
@@ -8679,9 +9010,36 @@
       "country": "Unknown",
       "region": "World",
       "catalog_vehicle": false,
-      "availability": "neither",
-      "images": [],
-      "glb": null,
+      "availability": "images_and_glb",
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Army-Cargo-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "licence": "CC0-1.0",
+          "licence_url": null,
+          "author": null,
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/army-cargo-truck",
+          "sha256": "a7bbca48948d808b391f550d1b937f782acee9b865fdd852e308514ac9b0ec92",
+          "mime": "image/webp",
+          "bytes": 10092
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Army-Cargo-Truck/unspecified/3d/mint-originals-Army-Cargo-Truck.glb",
+        "licence": "CC0-1.0",
+        "licence_basis": null,
+        "sha256": "629cf023d02ce360361744d3b33e1ab37286a56a10b9ed64823ee74ffe2be196",
+        "bytes": 2020220,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19680,
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/army-cargo-truck",
+        "source_page": null,
+        "asset_id": "G3D-MINT-VEH-ARMY-CARGO-TRUCK",
+        "match_kind": null
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Army-Cargo-Truck/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Army-Cargo-Truck/unspecified"
     },
@@ -8699,9 +9057,36 @@
       "country": "Unknown",
       "region": "World",
       "catalog_vehicle": false,
-      "availability": "neither",
-      "images": [],
-      "glb": null,
+      "availability": "images_and_glb",
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Auto-Rickshaw/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "licence": "CC0-1.0",
+          "licence_url": null,
+          "author": null,
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/auto-rickshaw",
+          "sha256": "0809d3b8ea180b14efa9ea13f6edc76fa937e40313e1b4771d38d93ebe86f2fc",
+          "mime": "image/webp",
+          "bytes": 13050
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Auto-Rickshaw/unspecified/3d/mint-originals-Auto-Rickshaw.glb",
+        "licence": "CC0-1.0",
+        "licence_basis": null,
+        "sha256": "05b14288bd131c524a3383235c74b6b2820af9f111710b0b24b364ea0075bc11",
+        "bytes": 1904580,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19428,
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/auto-rickshaw",
+        "source_page": null,
+        "asset_id": "G3D-MINT-VEH-AUTO-RICKSHAW",
+        "match_kind": null
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Auto-Rickshaw/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Auto-Rickshaw/unspecified"
     },
@@ -8719,9 +9104,36 @@
       "country": "Unknown",
       "region": "World",
       "catalog_vehicle": false,
-      "availability": "neither",
-      "images": [],
-      "glb": null,
+      "availability": "images_and_glb",
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Autonomous-Robotaxi-Pod/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "licence": "CC0-1.0",
+          "licence_url": null,
+          "author": null,
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/autonomous-robotaxi-pod",
+          "sha256": "8550f5cb83736c40095ed7fd485716f08c89adb6ffb6a8ac69bd42c32b1651a7",
+          "mime": "image/webp",
+          "bytes": 7896
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Autonomous-Robotaxi-Pod/unspecified/3d/mint-originals-Autonomous-Robotaxi-Pod.glb",
+        "licence": "CC0-1.0",
+        "licence_basis": null,
+        "sha256": "d3dd46335e2cc63a8e8a3c40d265821808b03a4bdfe524dd58ab6b1f026bbc32",
+        "bytes": 1527476,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18882,
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/autonomous-robotaxi-pod",
+        "source_page": null,
+        "asset_id": "G3D-MINT-VEH-AUTONOMOUS-ROBOTAXI-POD",
+        "match_kind": null
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Autonomous-Robotaxi-Pod/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Autonomous-Robotaxi-Pod/unspecified"
     },
@@ -8759,9 +9171,36 @@
       "country": "Unknown",
       "region": "World",
       "catalog_vehicle": false,
-      "availability": "neither",
-      "images": [],
-      "glb": null,
+      "availability": "images_and_glb",
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Baja-Trophy-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "licence": "CC0-1.0",
+          "licence_url": null,
+          "author": null,
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/baja-trophy-truck",
+          "sha256": "9f5680449af4272f8097710075d88c913e3855b6212ca4a20d3516173b5bc120",
+          "mime": "image/webp",
+          "bytes": 14342
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Baja-Trophy-Truck/unspecified/3d/mint-originals-Baja-Trophy-Truck.glb",
+        "licence": "CC0-1.0",
+        "licence_basis": null,
+        "sha256": "91d5bd592fc85538333209cde492f963ff95659d289c5d5e5439a817e8bc1b40",
+        "bytes": 2229592,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19882,
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/baja-trophy-truck",
+        "source_page": null,
+        "asset_id": "G3D-MINT-VEH-BAJA-TROPHY-TRUCK",
+        "match_kind": null
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Baja-Trophy-Truck/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Baja-Trophy-Truck/unspecified"
     },
@@ -8779,9 +9218,36 @@
       "country": "Unknown",
       "region": "World",
       "catalog_vehicle": false,
-      "availability": "neither",
-      "images": [],
-      "glb": null,
+      "availability": "images_and_glb",
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Bangladeshi-Cycle-Rickshaw/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "licence": "CC0-1.0",
+          "licence_url": null,
+          "author": null,
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/bangladeshi-cycle-rickshaw",
+          "sha256": "133ba1aad4a1928a42a8c048ca5e5e230f28680f8f8fd8ae67cd6b72e88589ca",
+          "mime": "image/webp",
+          "bytes": 15980
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Bangladeshi-Cycle-Rickshaw/unspecified/3d/mint-originals-Bangladeshi-Cycle-Rickshaw.glb",
+        "licence": "CC0-1.0",
+        "licence_basis": null,
+        "sha256": "61608bd660f52d32cc1dbda56b9b5af4474eb06d096e12f5a764823e547e3af4",
+        "bytes": 3672072,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18830,
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/bangladeshi-cycle-rickshaw",
+        "source_page": null,
+        "asset_id": "G3D-MINT-VEH-BANGLADESHI-CYCLE-RICKSHAW",
+        "match_kind": null
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Bangladeshi-Cycle-Rickshaw/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Bangladeshi-Cycle-Rickshaw/unspecified"
     },
@@ -8799,9 +9265,36 @@
       "country": "Unknown",
       "region": "World",
       "catalog_vehicle": false,
-      "availability": "neither",
-      "images": [],
-      "glb": null,
+      "availability": "images_and_glb",
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beach-Cruiser-Bicycle/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "licence": "CC0-1.0",
+          "licence_url": null,
+          "author": null,
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/beach-cruiser-bicycle",
+          "sha256": "cc1c624e6872a4c50f8d1631ecc749d19c6339251f3b2f9c6729519b85424e69",
+          "mime": "image/webp",
+          "bytes": 11056
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beach-Cruiser-Bicycle/unspecified/3d/mint-originals-Beach-Cruiser-Bicycle.glb",
+        "licence": "CC0-1.0",
+        "licence_basis": null,
+        "sha256": "e7e5f9f34fa977df2bbf3662f5b14db1868c735368e652a004add89ecb625fc0",
+        "bytes": 2540540,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18742,
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/beach-cruiser-bicycle",
+        "source_page": null,
+        "asset_id": "G3D-MINT-VEH-BEACH-CRUISER-BICYCLE",
+        "match_kind": null
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beach-Cruiser-Bicycle/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beach-Cruiser-Bicycle/unspecified"
     },
@@ -8819,9 +9312,36 @@
       "country": "Unknown",
       "region": "World",
       "catalog_vehicle": false,
-      "availability": "neither",
-      "images": [],
-      "glb": null,
+      "availability": "images_and_glb",
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Hatchback-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "licence": "CC0-1.0",
+          "licence_url": null,
+          "author": null,
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/beige-hatchback-car",
+          "sha256": "e1611e90d6b1ce9ae58b9777de339212dc334c356c017149b94789ee88ec6ba1",
+          "mime": "image/webp",
+          "bytes": 10662
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Hatchback-Car/unspecified/3d/mint-originals-Beige-Hatchback-Car.glb",
+        "licence": "CC0-1.0",
+        "licence_basis": null,
+        "sha256": "c65ff042a8b8ed55d004d4238d42c7c2d1c84a7d268da15702d38c31f3ba1dbf",
+        "bytes": 2081472,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19618,
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/beige-hatchback-car",
+        "source_page": null,
+        "asset_id": "G3D-MINT-VEH-BEIGE-HATCHBACK-CAR",
+        "match_kind": null
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Hatchback-Car/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Hatchback-Car/unspecified"
     },
@@ -8839,9 +9359,36 @@
       "country": "Unknown",
       "region": "World",
       "catalog_vehicle": false,
-      "availability": "neither",
-      "images": [],
-      "glb": null,
+      "availability": "images_and_glb",
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Sedan-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "licence": "CC0-1.0",
+          "licence_url": null,
+          "author": null,
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/beige-sedan-car",
+          "sha256": "87465ca5aa219be5d8ac64306a4be99f82b03ad22f531ba00aaeb5734f79876f",
+          "mime": "image/webp",
+          "bytes": 9594
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Sedan-Car/unspecified/3d/mint-originals-Beige-Sedan-Car.glb",
+        "licence": "CC0-1.0",
+        "licence_basis": null,
+        "sha256": "9ea65e483c781d3609cc5b531cdfc7d6261852baf3325dbb0793e13bfdcb20a0",
+        "bytes": 1877840,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19594,
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/beige-sedan-car",
+        "source_page": null,
+        "asset_id": "G3D-MINT-VEH-BEIGE-SEDAN-CAR",
+        "match_kind": null
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Sedan-Car/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Sedan-Car/unspecified"
     },
@@ -11106,7 +11653,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://mint.gg/free-3d-models/compact-suv",
         "source_page": null,
-        "asset_id": "G3D-MINT-GEN-SUV-AI-001"
+        "asset_id": "G3D-MINT-GEN-SUV-AI-001",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Complete-vehicle-exterior-SUV-body-glass-wheels/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Complete-vehicle-exterior-SUV-body-glass-wheels/unspecified"
@@ -11152,7 +11700,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://mint.gg/free-3d-models/white-electric-car",
         "source_page": null,
-        "asset_id": "G3D-MINT-GEN-EV-AI-001"
+        "asset_id": "G3D-MINT-GEN-EV-AI-001",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Complete-vehicle-exterior-electric-car-body-glass-wheels/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Complete-vehicle-exterior-electric-car-body-glass-wheels/unspecified"
@@ -11198,7 +11747,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://mint.gg/free-3d-models/teal-sedan-car",
         "source_page": null,
-        "asset_id": "G3D-MINT-GEN-SEDAN-AI-001"
+        "asset_id": "G3D-MINT-GEN-SEDAN-AI-001",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Complete-vehicle-exterior-sedan-body-glass-wheels/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Complete-vehicle-exterior-sedan-body-glass-wheels/unspecified"
@@ -11244,7 +11794,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://mint.gg/free-3d-models/luxury-suv",
         "source_page": null,
-        "asset_id": "G3D-MINT-GEN-SUV-LOWPOLY-001"
+        "asset_id": "G3D-MINT-GEN-SUV-LOWPOLY-001",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Complete-vehicle-low-poly-SUV-body-and-wheels/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Complete-vehicle-low-poly-SUV-body-and-wheels/unspecified"
@@ -11290,7 +11841,8 @@
         "source": "repository_complete_vehicles",
         "source_url": "https://mint.gg/free-3d-models/sport-hatchback",
         "source_page": null,
-        "asset_id": "G3D-MINT-GEN-HATCH-LOWPOLY-001"
+        "asset_id": "G3D-MINT-GEN-HATCH-LOWPOLY-001",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Complete-vehicle-low-poly-hatchback-body-and-wheels/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Complete-vehicle-low-poly-hatchback-body-and-wheels/unspecified"
@@ -12549,9 +13101,36 @@
       "country": "Unknown",
       "region": "World",
       "catalog_vehicle": false,
-      "availability": "neither",
-      "images": [],
-      "glb": null,
+      "availability": "images_and_glb",
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Go-Kart-with-Driver/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "licence": "CC0-1.0",
+          "licence_url": null,
+          "author": null,
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/driver-go-kart",
+          "sha256": "f44a1dff144834d83bf363462123338987b21e19a7a54bda73da55b6accd4c43",
+          "mime": "image/webp",
+          "bytes": 12140
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Go-Kart-with-Driver/unspecified/3d/mint-originals-Go-Kart-with-Driver.glb",
+        "licence": "CC0-1.0",
+        "licence_basis": null,
+        "sha256": "79a98fbecbbc9efc1f38240a3cad12d9cd27604ffd44b728c531fba4f682cb5c",
+        "bytes": 263888,
+        "nodes": 6,
+        "meshes": 6,
+        "triangles": 2884,
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/driver-go-kart",
+        "source_page": null,
+        "asset_id": "G3D-MINT-VEH-DRIVER-GO-KART",
+        "match_kind": null
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Go-Kart-with-Driver/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Go-Kart-with-Driver/unspecified"
     },
@@ -20471,8 +21050,45 @@
       "country": "Iran",
       "region": "Middle East",
       "catalog_vehicle": true,
-      "availability": "neither",
-      "images": [],
+      "availability": "images_only",
+      "images": [
+        {
+          "file": "assets/vehicles/Middle-East/Pars-Khodro/Tondar-90/first-generation/images/unclassified-17223172.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "author": "Ahura21",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AZand_%282%29.jpg",
+          "sha256": "be57dfea1990f5e6382d597a678cc899be48da8301614308a4eca8a3f95bd380",
+          "mime": "image/jpeg",
+          "bytes": 659940
+        },
+        {
+          "file": "assets/vehicles/Middle-East/Pars-Khodro/Tondar-90/first-generation/images/unclassified-25485688.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "author": "Alborzagros",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AStation_wagon_Renault_L90.jpg",
+          "sha256": "6663179dc121aa02c818ba08a332ce4d4193f1a113441c76fee04f1eca69dfa6",
+          "mime": "image/jpeg",
+          "bytes": 312815
+        },
+        {
+          "file": "assets/vehicles/Middle-East/Pars-Khodro/Tondar-90/first-generation/images/unclassified-98788259.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "M.jhukas",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A%DA%A9%D8%A7%D8%B1%D9%88%D8%A7%D8%B4_%D9%BE%D8%A7%DA%A9%D8%B1%D8%A7%D9%86.jpg",
+          "sha256": "a2dadfe5c9fe76d73139307f55c753244436cffcaa701be5de3c2939521229bb",
+          "mime": "image/jpeg",
+          "bytes": 429713
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Middle-East/Pars-Khodro/Tondar-90/first-generation/metadata.json",
       "directory": "assets/vehicles/Middle-East/Pars-Khodro/Tondar-90/first-generation"
@@ -21651,7 +22267,7 @@
       "country": "United States",
       "region": "North America",
       "catalog_vehicle": true,
-      "availability": "images_only",
+      "availability": "images_and_glb",
       "images": [
         {
           "file": "assets/vehicles/North-America/Tesla/Model-3/first-generation/images/unclassified-130119805.jpg",
@@ -21690,7 +22306,21 @@
           "bytes": 336453
         }
       ],
-      "glb": null,
+      "glb": {
+        "file": "assets/vehicles/North-America/Tesla/Model-3/first-generation/3d/tesla-model-3.glb",
+        "licence": "CC-BY-4.0",
+        "licence_basis": "README.md licence statement: | Tesla Model 3 (2018) | 162 | 684k | Ameer Studio (uchiha.321abc) | CC BY 4.0 |",
+        "sha256": "093aa601ff9e8cdef7046da551cbb7de4f9a35b3023c94e55462f7d21fca8456",
+        "bytes": 2957832,
+        "nodes": 287,
+        "meshes": 162,
+        "triangles": 345710,
+        "source": "github_discovered_vehicles",
+        "source_url": "https://raw.githubusercontent.com/ahnuchen/auto-atlas/master/public/models/tesla_2018_model_3.glb",
+        "source_page": "https://github.com/ahnuchen/auto-atlas/blob/master/public/models/tesla_2018_model_3.glb",
+        "asset_id": "github:ahnuchen/auto-atlas:public/models/tesla_2018_model_3.glb",
+        "match_kind": "production_vehicle"
+      },
       "metadata_path": "assets/vehicles/North-America/Tesla/Model-3/first-generation/metadata.json",
       "directory": "assets/vehicles/North-America/Tesla/Model-3/first-generation"
     },
@@ -22292,7 +22922,8 @@
         "source": "github_discovered_vehicles",
         "source_url": "https://raw.githubusercontent.com/Vuena/free-game-assets-mega-starter-cc0/main/Vehicles/GLB/18_fire/fire_red.glb",
         "source_page": "https://github.com/Vuena/free-game-assets-mega-starter-cc0/blob/main/Vehicles/GLB/18_fire/fire_red.glb",
-        "asset_id": "github:Vuena/free-game-assets-mega-starter-cc0:Vehicles/GLB/18_fire/fire_red.glb"
+        "asset_id": "github:Vuena/free-game-assets-mega-starter-cc0:Vehicles/GLB/18_fire/fire_red.glb",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Vuena-free-game-assets/Fire-Red/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Vuena-free-game-assets/Fire-Red/unspecified"
@@ -22325,7 +22956,8 @@
         "source": "github_discovered_vehicles",
         "source_url": "https://raw.githubusercontent.com/Vuena/free-game-assets-mega-starter-cc0/main/Vehicles/GLB/16_icecream/icecream_pink.glb",
         "source_page": "https://github.com/Vuena/free-game-assets-mega-starter-cc0/blob/main/Vehicles/GLB/16_icecream/icecream_pink.glb",
-        "asset_id": "github:Vuena/free-game-assets-mega-starter-cc0:Vehicles/GLB/16_icecream/icecream_pink.glb"
+        "asset_id": "github:Vuena/free-game-assets-mega-starter-cc0:Vehicles/GLB/16_icecream/icecream_pink.glb",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Vuena-free-game-assets/Icecream-Pink/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Vuena-free-game-assets/Icecream-Pink/unspecified"
@@ -22358,7 +22990,8 @@
         "source": "github_discovered_vehicles",
         "source_url": "https://raw.githubusercontent.com/Vuena/free-game-assets-mega-starter-cc0/main/Vehicles/GLB/09_monster/monster_orange.glb",
         "source_page": "https://github.com/Vuena/free-game-assets-mega-starter-cc0/blob/main/Vehicles/GLB/09_monster/monster_orange.glb",
-        "asset_id": "github:Vuena/free-game-assets-mega-starter-cc0:Vehicles/GLB/09_monster/monster_orange.glb"
+        "asset_id": "github:Vuena/free-game-assets-mega-starter-cc0:Vehicles/GLB/09_monster/monster_orange.glb",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Vuena-free-game-assets/Monster-Orange/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Vuena-free-game-assets/Monster-Orange/unspecified"
@@ -22391,7 +23024,8 @@
         "source": "github_discovered_vehicles",
         "source_url": "https://raw.githubusercontent.com/Vuena/free-game-assets-mega-starter-cc0/main/Vehicles/GLB/02_muscle/muscle_blue.glb",
         "source_page": "https://github.com/Vuena/free-game-assets-mega-starter-cc0/blob/main/Vehicles/GLB/02_muscle/muscle_blue.glb",
-        "asset_id": "github:Vuena/free-game-assets-mega-starter-cc0:Vehicles/GLB/02_muscle/muscle_blue.glb"
+        "asset_id": "github:Vuena/free-game-assets-mega-starter-cc0:Vehicles/GLB/02_muscle/muscle_blue.glb",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Vuena-free-game-assets/Muscle-Blue/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Vuena-free-game-assets/Muscle-Blue/unspecified"
@@ -22424,7 +23058,8 @@
         "source": "github_discovered_vehicles",
         "source_url": "https://raw.githubusercontent.com/Vuena/free-game-assets-mega-starter-cc0/main/Vehicles/GLB/14_police/police_classic.glb",
         "source_page": "https://github.com/Vuena/free-game-assets-mega-starter-cc0/blob/main/Vehicles/GLB/14_police/police_classic.glb",
-        "asset_id": "github:Vuena/free-game-assets-mega-starter-cc0:Vehicles/GLB/14_police/police_classic.glb"
+        "asset_id": "github:Vuena/free-game-assets-mega-starter-cc0:Vehicles/GLB/14_police/police_classic.glb",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Vuena-free-game-assets/Police-Classic/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Vuena-free-game-assets/Police-Classic/unspecified"
@@ -22527,7 +23162,8 @@
         "source": "github_discovered_vehicles",
         "source_url": "https://raw.githubusercontent.com/zuujis-cc0/free-game-assets-cars/main/models/bluehour/bluehour.glb",
         "source_page": "https://github.com/zuujis-cc0/free-game-assets-cars/blob/main/models/bluehour/bluehour.glb",
-        "asset_id": "github:zuujis-cc0/free-game-assets-cars:models/bluehour/bluehour.glb"
+        "asset_id": "github:zuujis-cc0/free-game-assets-cars:models/bluehour/bluehour.glb",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Zuujis-CC0-game-assets/Blue-Hour/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Zuujis-CC0-game-assets/Blue-Hour/unspecified"
@@ -22573,7 +23209,8 @@
         "source": "github_discovered_vehicles",
         "source_url": "https://raw.githubusercontent.com/zuujis-cc0/free-game-assets-cars/main/models/broadside/broadside.glb",
         "source_page": "https://github.com/zuujis-cc0/free-game-assets-cars/blob/main/models/broadside/broadside.glb",
-        "asset_id": "github:zuujis-cc0/free-game-assets-cars:models/broadside/broadside.glb"
+        "asset_id": "github:zuujis-cc0/free-game-assets-cars:models/broadside/broadside.glb",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Zuujis-CC0-game-assets/Broadside/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Zuujis-CC0-game-assets/Broadside/unspecified"
@@ -22619,7 +23256,8 @@
         "source": "github_discovered_vehicles",
         "source_url": "https://raw.githubusercontent.com/zuujis-cc0/free-game-assets-cars/main/models/longnote/longnote.glb",
         "source_page": "https://github.com/zuujis-cc0/free-game-assets-cars/blob/main/models/longnote/longnote.glb",
-        "asset_id": "github:zuujis-cc0/free-game-assets-cars:models/longnote/longnote.glb"
+        "asset_id": "github:zuujis-cc0/free-game-assets-cars:models/longnote/longnote.glb",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Zuujis-CC0-game-assets/Longnote/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Zuujis-CC0-game-assets/Longnote/unspecified"
@@ -22665,7 +23303,8 @@
         "source": "github_discovered_vehicles",
         "source_url": "https://raw.githubusercontent.com/zuujis-cc0/free-game-assets-cars/main/models/quickstep/quickstep.glb",
         "source_page": "https://github.com/zuujis-cc0/free-game-assets-cars/blob/main/models/quickstep/quickstep.glb",
-        "asset_id": "github:zuujis-cc0/free-game-assets-cars:models/quickstep/quickstep.glb"
+        "asset_id": "github:zuujis-cc0/free-game-assets-cars:models/quickstep/quickstep.glb",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Zuujis-CC0-game-assets/Quickstep/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Zuujis-CC0-game-assets/Quickstep/unspecified"
@@ -22711,7 +23350,8 @@
         "source": "github_discovered_vehicles",
         "source_url": "https://raw.githubusercontent.com/zuujis-cc0/free-game-assets-cars/main/models/skipjack/skipjack.glb",
         "source_page": "https://github.com/zuujis-cc0/free-game-assets-cars/blob/main/models/skipjack/skipjack.glb",
-        "asset_id": "github:zuujis-cc0/free-game-assets-cars:models/skipjack/skipjack.glb"
+        "asset_id": "github:zuujis-cc0/free-game-assets-cars:models/skipjack/skipjack.glb",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Zuujis-CC0-game-assets/Skipjack/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Zuujis-CC0-game-assets/Skipjack/unspecified"
@@ -22757,7 +23397,8 @@
         "source": "github_discovered_vehicles",
         "source_url": "https://raw.githubusercontent.com/zuujis-cc0/free-game-assets-cars/main/models/windshift/windshift.glb",
         "source_page": "https://github.com/zuujis-cc0/free-game-assets-cars/blob/main/models/windshift/windshift.glb",
-        "asset_id": "github:zuujis-cc0/free-game-assets-cars:models/windshift/windshift.glb"
+        "asset_id": "github:zuujis-cc0/free-game-assets-cars:models/windshift/windshift.glb",
+        "match_kind": null
       },
       "metadata_path": "assets/vehicles/World/Zuujis-CC0-game-assets/Windshift/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Zuujis-CC0-game-assets/Windshift/unspecified"

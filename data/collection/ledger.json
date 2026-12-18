@@ -6,96 +6,96 @@
     "manufacturers": 74,
     "manufacturer_ids": 74,
     "brands": 74,
-    "models": 818,
-    "generations": 818,
-    "vehicles": 818,
-    "catalog_vehicles": 95,
-    "images": 336,
-    "glb_models": 157,
-    "vehicles_with_images": 154,
-    "vehicles_with_glb": 157,
-    "vehicles_with_both": 63,
-    "vehicles_with_neither": 570,
-    "complete_vehicles_verified": 157,
+    "models": 819,
+    "generations": 819,
+    "vehicles": 819,
+    "catalog_vehicles": 96,
+    "images": 357,
+    "glb_models": 171,
+    "vehicles_with_images": 169,
+    "vehicles_with_glb": 171,
+    "vehicles_with_both": 77,
+    "vehicles_with_neither": 556,
+    "complete_vehicles_verified": 171,
     "rejected_incomplete_models": 0,
     "resolved_rejections": 17,
-    "image_bytes": 80315510,
-    "glb_bytes": 125955440,
-    "real_photographs": 273,
-    "preview_images": 63,
-    "vehicles_with_real_photographs": 91,
-    "catalog_vehicles_with_photographs": 91,
-    "catalog_vehicles_with_glb": 0,
-    "catalog_vehicles_with_both": 0,
-    "catalog_vehicles_without_assets": 4,
+    "image_bytes": 83624334,
+    "glb_bytes": 156995072,
+    "real_photographs": 282,
+    "preview_images": 75,
+    "vehicles_with_real_photographs": 94,
+    "catalog_vehicles_with_photographs": 94,
+    "catalog_vehicles_with_glb": 2,
+    "catalog_vehicles_with_both": 2,
+    "catalog_vehicles_without_assets": 2,
     "partial_models": 9
   },
   "sources": {
     "wikimedia_commons": {
-      "searched": 191,
-      "candidates": 293,
-      "acquired": 273,
-      "rejected_licence": 17,
+      "searched": 198,
+      "candidates": 304,
+      "acquired": 282,
+      "rejected_licence": 19,
       "rejected_format": 0,
       "rejected_irrelevant": 0,
       "rejected_duplicate": 3,
       "failed": 0,
-      "bytes": 78774516
+      "bytes": 81942152
     },
     "repository_complete_vehicles": {
-      "considered": 3645,
+      "considered": 4354,
       "copied": 95,
-      "skipped_existing": 567,
-      "skipped_too_large": 10,
+      "skipped_existing": 710,
+      "skipped_too_large": 12,
       "rejected_incomplete_model": 0,
       "bytes": 23660408
     },
     "mint_free_3d_models": {
-      "considered": 138,
-      "downloaded": 48,
+      "considered": 326,
+      "downloaded": 60,
       "failed": 0,
       "rejected_incomplete_model": 0,
-      "bytes": 94670124
+      "bytes": 119776664
     },
     "github_discovered_vehicles": {
-      "search_queries": 52,
-      "repositories": 31,
-      "considered": 47,
-      "downloaded": 14,
+      "search_queries": 76,
+      "repositories": 47,
+      "considered": 58,
+      "downloaded": 16,
       "partial_vehicles": 9,
       "converted_from_gltf": 0,
-      "rejected_part": 273,
-      "rejected_irrelevant": 8,
-      "rejected_licence": 4,
+      "rejected_part": 546,
+      "rejected_irrelevant": 12,
+      "rejected_licence": 5,
       "rejected_incomplete_model": 17,
       "skipped_existing": 0,
-      "skipped_duplicate": 16,
+      "skipped_duplicate": 24,
       "skipped_too_large": 0,
       "skipped_cached": 15,
       "failed": 0,
-      "bytes": 8066900
+      "bytes": 13999992
     },
     "huggingface_datasets": {
-      "search_queries": 20,
-      "datasets": 24,
+      "search_queries": 28,
+      "datasets": 34,
       "considered": 0,
       "downloaded": 0,
       "partial_vehicles": 0,
       "converted_from_gltf": 0,
       "rejected_part": 0,
       "rejected_irrelevant": 0,
-      "rejected_licence": 24,
+      "rejected_licence": 27,
       "rejected_incomplete_model": 0,
       "skipped_existing": 0,
       "skipped_duplicate": 0,
       "skipped_too_large": 0,
       "skipped_cached": 0,
-      "skipped_gated": 0,
+      "skipped_gated": 5,
       "failed": 0,
       "bytes": 0
     },
     "sketchfab_discovered": {
-      "search_queries": 9,
+      "search_queries": 12,
       "models_recorded": 20,
       "compatible_licence_models": 15,
       "downloaded": 0,
@@ -176,6 +176,20 @@
       "recovered_glbs": 0,
       "converted_from_gltf": 0,
       "bytes": 31338797
+    },
+    {
+      "run_id": "50272306125",
+      "date": "2026-12-18",
+      "images": 9,
+      "repository_glbs": 0,
+      "release_glbs": 12,
+      "github_glbs": 2,
+      "huggingface_glbs": 0,
+      "sketchfab_glbs": 0,
+      "partial_glbs": 0,
+      "recovered_glbs": 0,
+      "converted_from_gltf": 0,
+      "bytes": 34207268
     }
   ],
   "vehicles": {
@@ -3812,7 +3826,36 @@
           "run_id": "50190350995"
         }
       ],
-      "glb": null,
+      "glb": {
+        "file": "assets/vehicles/North-America/Tesla/Model-3/first-generation/3d/tesla-model-3.glb",
+        "sha256": "093aa601ff9e8cdef7046da551cbb7de4f9a35b3023c94e55462f7d21fca8456",
+        "bytes": 2957832,
+        "nodes": 287,
+        "meshes": 162,
+        "triangles": 345710,
+        "licence": "CC-BY-4.0",
+        "licence_basis": "README.md licence statement: | Tesla Model 3 (2018) | 162 | 684k | Ameer Studio (uchiha.321abc) | CC BY 4.0 |",
+        "attribution_required": true,
+        "source": "github_discovered_vehicles",
+        "asset_id": "github:ahnuchen/auto-atlas:public/models/tesla_2018_model_3.glb",
+        "source_url": "https://raw.githubusercontent.com/ahnuchen/auto-atlas/master/public/models/tesla_2018_model_3.glb",
+        "source_page": "https://github.com/ahnuchen/auto-atlas/blob/master/public/models/tesla_2018_model_3.glb",
+        "match_kind": "production_vehicle",
+        "acquired_on": "2026-12-18",
+        "run_id": "50272306125",
+        "match": {
+          "basis": "source_name_brand_and_model_tokens",
+          "confidence": "verified",
+          "evidence": [
+            "brand tokens in source: tesla",
+            "source name: Tesla 2018 Model 3 tesla_2018_model_3",
+            "model phrase in source: model 3",
+            "model year 2018 in the source, within catalog years 2017-",
+            "source path: ahnuchen/auto-atlas public/models/tesla_2018_model_3.glb",
+            "licence: CC-BY-4.0 (README.md licence statement: | Tesla Model 3 (2018) | 162 | 684k | Ameer Studio (uchiha.321abc) | CC BY 4.0 |)"
+          ]
+        }
+      },
       "metadata_path": "assets/vehicles/North-America/Tesla/Model-3/first-generation/metadata.json"
     },
     "rivian-r1t": {
@@ -12227,8 +12270,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Black-SUV/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Black-SUV/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "277b543c56841c9929a8a9becc33dc5d6cbff4bfb49422784c2545e6f8d5bfe8",
+          "bytes": 11046,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/armored-black-suv",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/armored-black-suv.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Black-SUV/unspecified/3d/mint-originals-Armored-Black-SUV.glb",
+        "sha256": "5f58e968479d4d9134baf745a07c2f62207b4aeab6b498dfae2913c35bf6e333",
+        "bytes": 2117932,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19086,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ARMORED-BLACK-SUV",
+        "source_url": "https://mint.gg/free-3d-models/armored-black-suv",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/armored-black-suv.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Armored_Black_SUV_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50272306125"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Black-SUV/unspecified/metadata.json"
     },
     "mint-originals-Armored-Personnel-Carrier": {
@@ -12247,8 +12322,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Personnel-Carrier/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Personnel-Carrier/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "d30fa2030851990c0b1333a98cc46e7fb275baac11055ab426bd700e1b53d2ac",
+          "bytes": 9232,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/armored-personnel-carrier",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/armored-personnel-carrier.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Personnel-Carrier/unspecified/3d/mint-originals-Armored-Personnel-Carrier.glb",
+        "sha256": "e17cc406371caf99df4241b9f1bdbd1f5f4d4f281379bf9479675ce4ec6d04b8",
+        "bytes": 2131436,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19454,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ARMORED-PERSONNEL-CARRIER",
+        "source_url": "https://mint.gg/free-3d-models/armored-personnel-carrier",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/armored-personnel-carrier.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Armored_Personnel_Carrier_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50272306125"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Personnel-Carrier/unspecified/metadata.json"
     },
     "mint-originals-Armored-Security-Van": {
@@ -12267,8 +12374,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Security-Van/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Security-Van/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "00fc28b03abf4b8d9a585f020e923ba4bf40ebd3bb1b642c3ba2c96c93dfe5db",
+          "bytes": 16098,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/armored-security-van",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/armored-security-van.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Security-Van/unspecified/3d/mint-originals-Armored-Security-Van.glb",
+        "sha256": "a183ec0636d062320a732661438e81bf260192a4e490a1436756826a515fdc23",
+        "bytes": 2739492,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19306,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ARMORED-SECURITY-VAN",
+        "source_url": "https://mint.gg/free-3d-models/armored-security-van",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/armored-security-van.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Armored_Security_Van_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50272306125"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Armored-Security-Van/unspecified/metadata.json"
     },
     "mint-originals-Army-Cargo-Truck": {
@@ -12287,8 +12426,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Army-Cargo-Truck/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Army-Cargo-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "a7bbca48948d808b391f550d1b937f782acee9b865fdd852e308514ac9b0ec92",
+          "bytes": 10092,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/army-cargo-truck",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/army-cargo-truck.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Army-Cargo-Truck/unspecified/3d/mint-originals-Army-Cargo-Truck.glb",
+        "sha256": "629cf023d02ce360361744d3b33e1ab37286a56a10b9ed64823ee74ffe2be196",
+        "bytes": 2020220,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19680,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ARMY-CARGO-TRUCK",
+        "source_url": "https://mint.gg/free-3d-models/army-cargo-truck",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/army-cargo-truck.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Army_Cargo_Truck_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50272306125"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Army-Cargo-Truck/unspecified/metadata.json"
     },
     "mint-originals-Auto-Rickshaw": {
@@ -12307,8 +12478,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Auto-Rickshaw/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Auto-Rickshaw/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "0809d3b8ea180b14efa9ea13f6edc76fa937e40313e1b4771d38d93ebe86f2fc",
+          "bytes": 13050,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/auto-rickshaw",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/auto-rickshaw.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Auto-Rickshaw/unspecified/3d/mint-originals-Auto-Rickshaw.glb",
+        "sha256": "05b14288bd131c524a3383235c74b6b2820af9f111710b0b24b364ea0075bc11",
+        "bytes": 1904580,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19428,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-AUTO-RICKSHAW",
+        "source_url": "https://mint.gg/free-3d-models/auto-rickshaw",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/auto-rickshaw.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Auto_Rickshaw_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50272306125"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Auto-Rickshaw/unspecified/metadata.json"
     },
     "mint-originals-Autonomous-Robotaxi-Pod": {
@@ -12327,8 +12530,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Autonomous-Robotaxi-Pod/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Autonomous-Robotaxi-Pod/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "8550f5cb83736c40095ed7fd485716f08c89adb6ffb6a8ac69bd42c32b1651a7",
+          "bytes": 7896,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/autonomous-robotaxi-pod",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/autonomous-robotaxi-pod.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Autonomous-Robotaxi-Pod/unspecified/3d/mint-originals-Autonomous-Robotaxi-Pod.glb",
+        "sha256": "d3dd46335e2cc63a8e8a3c40d265821808b03a4bdfe524dd58ab6b1f026bbc32",
+        "bytes": 1527476,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18882,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-AUTONOMOUS-ROBOTAXI-POD",
+        "source_url": "https://mint.gg/free-3d-models/autonomous-robotaxi-pod",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/autonomous-robotaxi-pod.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Autonomous_Robotaxi_Pod_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50272306125"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Autonomous-Robotaxi-Pod/unspecified/metadata.json"
     },
     "mint-originals-Baja-Trophy-Truck": {
@@ -12347,8 +12582,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Baja-Trophy-Truck/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Baja-Trophy-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "9f5680449af4272f8097710075d88c913e3855b6212ca4a20d3516173b5bc120",
+          "bytes": 14342,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/baja-trophy-truck",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/baja-trophy-truck.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Baja-Trophy-Truck/unspecified/3d/mint-originals-Baja-Trophy-Truck.glb",
+        "sha256": "91d5bd592fc85538333209cde492f963ff95659d289c5d5e5439a817e8bc1b40",
+        "bytes": 2229592,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19882,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BAJA-TROPHY-TRUCK",
+        "source_url": "https://mint.gg/free-3d-models/baja-trophy-truck",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/baja-trophy-truck.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Baja_Trophy_Truck_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50272306125"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Baja-Trophy-Truck/unspecified/metadata.json"
     },
     "mint-originals-Bangladeshi-Cycle-Rickshaw": {
@@ -12367,8 +12634,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Bangladeshi-Cycle-Rickshaw/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Bangladeshi-Cycle-Rickshaw/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "133ba1aad4a1928a42a8c048ca5e5e230f28680f8f8fd8ae67cd6b72e88589ca",
+          "bytes": 15980,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/bangladeshi-cycle-rickshaw",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/bangladeshi-cycle-rickshaw.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Bangladeshi-Cycle-Rickshaw/unspecified/3d/mint-originals-Bangladeshi-Cycle-Rickshaw.glb",
+        "sha256": "61608bd660f52d32cc1dbda56b9b5af4474eb06d096e12f5a764823e547e3af4",
+        "bytes": 3672072,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18830,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BANGLADESHI-CYCLE-RICKSHAW",
+        "source_url": "https://mint.gg/free-3d-models/bangladeshi-cycle-rickshaw",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/bangladeshi-cycle-rickshaw.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Bangladeshi_Cycle_Rickshaw_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50272306125"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Bangladeshi-Cycle-Rickshaw/unspecified/metadata.json"
     },
     "mint-originals-Beach-Cruiser-Bicycle": {
@@ -12387,8 +12686,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beach-Cruiser-Bicycle/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beach-Cruiser-Bicycle/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "cc1c624e6872a4c50f8d1631ecc749d19c6339251f3b2f9c6729519b85424e69",
+          "bytes": 11056,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/beach-cruiser-bicycle",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/beach-cruiser-bicycle.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beach-Cruiser-Bicycle/unspecified/3d/mint-originals-Beach-Cruiser-Bicycle.glb",
+        "sha256": "e7e5f9f34fa977df2bbf3662f5b14db1868c735368e652a004add89ecb625fc0",
+        "bytes": 2540540,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18742,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BEACH-CRUISER-BICYCLE",
+        "source_url": "https://mint.gg/free-3d-models/beach-cruiser-bicycle",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/beach-cruiser-bicycle.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Beach_Cruiser_Bicycle_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50272306125"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beach-Cruiser-Bicycle/unspecified/metadata.json"
     },
     "mint-originals-Beige-Hatchback-Car": {
@@ -12407,8 +12738,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Hatchback-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Hatchback-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "e1611e90d6b1ce9ae58b9777de339212dc334c356c017149b94789ee88ec6ba1",
+          "bytes": 10662,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/beige-hatchback-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/beige-hatchback-car.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Hatchback-Car/unspecified/3d/mint-originals-Beige-Hatchback-Car.glb",
+        "sha256": "c65ff042a8b8ed55d004d4238d42c7c2d1c84a7d268da15702d38c31f3ba1dbf",
+        "bytes": 2081472,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19618,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BEIGE-HATCHBACK-CAR",
+        "source_url": "https://mint.gg/free-3d-models/beige-hatchback-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/beige-hatchback-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Beige_Hatchback_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50272306125"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Hatchback-Car/unspecified/metadata.json"
     },
     "mint-originals-Beige-Sedan-Car": {
@@ -12427,8 +12790,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Sedan-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Sedan-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "87465ca5aa219be5d8ac64306a4be99f82b03ad22f531ba00aaeb5734f79876f",
+          "bytes": 9594,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/beige-sedan-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/beige-sedan-car.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Sedan-Car/unspecified/3d/mint-originals-Beige-Sedan-Car.glb",
+        "sha256": "9ea65e483c781d3609cc5b531cdfc7d6261852baf3325dbb0793e13bfdcb20a0",
+        "bytes": 1877840,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19594,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BEIGE-SEDAN-CAR",
+        "source_url": "https://mint.gg/free-3d-models/beige-sedan-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/beige-sedan-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Beige_Sedan_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50272306125"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Beige-Sedan-Car/unspecified/metadata.json"
     },
     "mint-originals-Beige-Vintage-Pickup-Truck": {
@@ -15007,8 +15402,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Go-Kart-with-Driver/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Go-Kart-with-Driver/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "f44a1dff144834d83bf363462123338987b21e19a7a54bda73da55b6accd4c43",
+          "bytes": 12140,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/driver-go-kart",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/driver-go-kart.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Go-Kart-with-Driver/unspecified/3d/mint-originals-Go-Kart-with-Driver.glb",
+        "sha256": "79a98fbecbbc9efc1f38240a3cad12d9cd27604ffd44b728c531fba4f682cb5c",
+        "bytes": 263888,
+        "nodes": 6,
+        "meshes": 6,
+        "triangles": 2884,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-DRIVER-GO-KART",
+        "source_url": "https://mint.gg/free-3d-models/driver-go-kart",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/driver-go-kart.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Go_Kart_With_Driver_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50272306125"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Go-Kart-with-Driver/unspecified/metadata.json"
     },
     "mint-originals-Egyptian-Microbus": {
@@ -25246,7 +25673,68 @@
         "origin": "catalog"
       },
       "directory": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Soren/first-generation",
-      "images": [],
+      "images": [
+        {
+          "file": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Soren/first-generation/images/unclassified-20589630.jpg",
+          "view": "unclassified",
+          "sha256": "53d4006422ac09213a6519d3c12268d6ad9c8f5a9474d118b3f549857d7e2d05",
+          "bytes": 205052,
+          "width": 1280,
+          "height": 668,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "author": "Drsaeed90",
+          "credit": "Own work",
+          "description": null,
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ASoren_in_Kermanshah.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Soren_in_Kermanshah.jpg/1280px-Soren_in_Kermanshah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Iran Khodro (IKCO) Soren",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        },
+        {
+          "file": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Soren/first-generation/images/unclassified-36518970.jpg",
+          "view": "unclassified",
+          "sha256": "21af452bcffe61283a85d46940096b1df9e9c60b783cf39e956569eaecbb5be9",
+          "bytes": 272397,
+          "width": 1280,
+          "height": 960,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Diako1971",
+          "credit": "Own work",
+          "description": "سورن ئی ال ایکس، نمای سه رخ",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ASoren_ELX.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Soren_ELX.jpg/1280px-Soren_ELX.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Iran Khodro (IKCO) Soren",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        },
+        {
+          "file": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Soren/first-generation/images/unclassified-133818645.jpg",
+          "view": "unclassified",
+          "sha256": "436f2f129a18514d4584e57596c4b16b5eeb0a8a0336712ba3a5b0398b4d3fe6",
+          "bytes": 327907,
+          "width": 1280,
+          "height": 768,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "قندون",
+          "credit": "Own work",
+          "description": "IKCO Soren Plus photographed in Nishapur , Razavi Khorasan province, Iran",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AIKCO_Soren_Plus_01_2023-06-30.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/IKCO_Soren_Plus_01_2023-06-30.jpg/1280px-IKCO_Soren_Plus_01_2023-06-30.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Iran Khodro (IKCO) Soren",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Soren/first-generation/metadata.json"
     },
@@ -25529,9 +26017,180 @@
         "origin": "catalog"
       },
       "directory": "assets/vehicles/Middle-East/Pars-Khodro/Tondar-90/first-generation",
-      "images": [],
+      "images": [
+        {
+          "file": "assets/vehicles/Middle-East/Pars-Khodro/Tondar-90/first-generation/images/unclassified-17223172.jpg",
+          "view": "unclassified",
+          "sha256": "be57dfea1990f5e6382d597a678cc899be48da8301614308a4eca8a3f95bd380",
+          "bytes": 659940,
+          "width": 1280,
+          "height": 1707,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "author": "Ahura21",
+          "credit": "Own work",
+          "description": "shiraz",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AZand_%282%29.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Zand_%282%29.jpg/1280px-Zand_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Tondar 90",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        },
+        {
+          "file": "assets/vehicles/Middle-East/Pars-Khodro/Tondar-90/first-generation/images/unclassified-25485688.jpg",
+          "view": "unclassified",
+          "sha256": "6663179dc121aa02c818ba08a332ce4d4193f1a113441c76fee04f1eca69dfa6",
+          "bytes": 312815,
+          "width": 1280,
+          "height": 960,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "author": "Alborzagros",
+          "credit": "Own work",
+          "description": "Station wagon Renault L90",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AStation_wagon_Renault_L90.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Station_wagon_Renault_L90.jpg/1280px-Station_wagon_Renault_L90.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Tondar 90",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        },
+        {
+          "file": "assets/vehicles/Middle-East/Pars-Khodro/Tondar-90/first-generation/images/unclassified-98788259.jpg",
+          "view": "unclassified",
+          "sha256": "a2dadfe5c9fe76d73139307f55c753244436cffcaa701be5de3c2939521229bb",
+          "bytes": 429713,
+          "width": 1280,
+          "height": 1280,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "M.jhukas",
+          "credit": "Own work",
+          "description": "کارواش راه اندازی شده توسط شرکت پاکران",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A%DA%A9%D8%A7%D8%B1%D9%88%D8%A7%D8%B4_%D9%BE%D8%A7%DA%A9%D8%B1%D8%A7%D9%86.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/%DA%A9%D8%A7%D8%B1%D9%88%D8%A7%D8%B4_%D9%BE%D8%A7%DA%A9%D8%B1%D8%A7%D9%86.jpg/1280px-%DA%A9%D8%A7%D8%B1%D9%88%D8%A7%D8%B4_%D9%BE%D8%A7%DA%A9%D8%B1%D8%A7%D9%86.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Tondar 90",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Middle-East/Pars-Khodro/Tondar-90/first-generation/metadata.json"
+    },
+    "bmw-m3-e30": {
+      "vehicle_id": "bmw-m3-e30",
+      "identity": {
+        "manufacturer_id": "bmw",
+        "brand": "BMW",
+        "model": "M3",
+        "generation": "E30",
+        "model_years": "1986-1991",
+        "body_style": "coupe",
+        "category": "sports_car",
+        "fuel": "petrol",
+        "country": "Germany",
+        "region": "Europe",
+        "origin": "catalog"
+      },
+      "directory": "assets/vehicles/Europe/BMW/M3/E30",
+      "images": [
+        {
+          "file": "assets/vehicles/Europe/BMW/M3/E30/images/unclassified-27788836.jpg",
+          "view": "unclassified",
+          "sha256": "5d5ef86dc2cd17f17cee5062449381066760900ce37454bd8965d720e41d72b9",
+          "bytes": 104553,
+          "width": 1280,
+          "height": 841,
+          "mime": "image/jpeg",
+          "licence": "CC BY 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by/2.0",
+          "author": "FotoSleuth",
+          "credit": "BMW E30 M3 Uploaded by OSX",
+          "description": "At a German Car Day in 2002.",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ABMW_E30_M3.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/BMW_E30_M3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "query": "BMW M3 E30",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        },
+        {
+          "file": "assets/vehicles/Europe/BMW/M3/E30/images/unclassified-139019489.jpg",
+          "view": "unclassified",
+          "sha256": "ff5c0383b26bdf68df1749ad8e631aaf19c7c40654a76749f5001b1ed6c0eac5",
+          "bytes": 475041,
+          "width": 1280,
+          "height": 853,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "SunflowerYuri",
+          "credit": "Own work",
+          "description": "BMW M3 E30 drifting during a demonstration run at the 2023 Abreschviller hillclimb.",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ABMW_M3_E30_drift.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/BMW_M3_E30_drift.jpg/1280px-BMW_M3_E30_drift.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "BMW M3 E30",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        },
+        {
+          "file": "assets/vehicles/Europe/BMW/M3/E30/images/unclassified-142081852.jpg",
+          "view": "unclassified",
+          "sha256": "c24e400f3bf96a43bc315b588733c9d38dc6fe6e97652a550ca3529f6084d8b4",
+          "bytes": 380218,
+          "width": 1280,
+          "height": 960,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "MB-one",
+          "credit": "Own work",
+          "description": "Essen Motor Show 2023",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AEMS_2023%2C_Essen_%28P1160984%29.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/EMS_2023%2C_Essen_%28P1160984%29.jpg/1280px-EMS_2023%2C_Essen_%28P1160984%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "BMW M3 E30",
+          "acquired_on": "2026-12-18",
+          "run_id": "50272306125"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/Europe/BMW/M3/E30/3d/bmw-m3-e30.glb",
+        "sha256": "4806a9b24954a784efc349b6b2ab2b0c347f3802422f1baf1054f45e44a933d1",
+        "bytes": 2975260,
+        "nodes": 50,
+        "meshes": 26,
+        "triangles": 74922,
+        "licence": "CC-BY-4.0",
+        "licence_basis": "README.md licence statement: | BMW M3 E30 (1986–1991) | 26 | 115k | Martin Trafas (TinoD2) | CC BY 4.0 |",
+        "attribution_required": true,
+        "source": "github_discovered_vehicles",
+        "asset_id": "github:ahnuchen/auto-atlas:public/models/free_bmw_m3_e30.glb",
+        "source_url": "https://raw.githubusercontent.com/ahnuchen/auto-atlas/master/public/models/free_bmw_m3_e30.glb",
+        "source_page": "https://github.com/ahnuchen/auto-atlas/blob/master/public/models/free_bmw_m3_e30.glb",
+        "match_kind": "production_vehicle",
+        "acquired_on": "2026-12-18",
+        "run_id": "50272306125",
+        "match": {
+          "basis": "source_name_brand_and_model_tokens",
+          "confidence": "verified",
+          "evidence": [
+            "brand tokens in source: bmw",
+            "source name: Free Bmw M3 E30 free_bmw_m3_e30",
+            "model phrase in source: m3",
+            "generation tokens in source: e30",
+            "source path: ahnuchen/auto-atlas public/models/free_bmw_m3_e30.glb",
+            "licence: CC-BY-4.0 (README.md licence statement: | BMW M3 E30 (1986–1991) | 26 | 115k | Martin Trafas (TinoD2) | CC BY 4.0 |)"
+          ]
+        }
+      },
+      "metadata_path": "assets/vehicles/Europe/BMW/M3/E30/metadata.json"
     }
   },
   "partial_models": [
