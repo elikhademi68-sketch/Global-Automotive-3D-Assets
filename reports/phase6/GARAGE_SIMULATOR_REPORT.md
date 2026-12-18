@@ -262,7 +262,16 @@ The application was then driven in a browser at a pinned commit
   original wheel meshes were hidden** — a mesh swap, not a colour change;
 * the rear of the vehicle was taken from its two taillight meshes
   (`rear taken from the taillight meshes (2 mesh(es))`, sign −1), which is what
-  the spoiler and exhaust placement uses.
+  the spoiler and exhaust placement uses;
+* clicking the two-post lift selected it (`equipmentPanel`: "Two-post vehicle
+  lift · mechanical · 3.5 × 3.76 × 1.7 m · 132 triangles · vehicle_bay at 0, 0,
+  0 m") and highlighted it with a bounding box in the room;
+* the lift button moved the vehicle onto the lift: `liftForDesign` read 1.09 m
+  from the equipment record, the vehicle anchor rose to 1.09 m and the button
+  switched to "Lower the vehicle (Two-post vehicle lift)";
+* a saved build ("Blue clubsport test") stored the configuration, the vehicle
+  and the two choices, was listed back and reloaded with the same paint and roof
+  colour.
 
 ## CI
 
