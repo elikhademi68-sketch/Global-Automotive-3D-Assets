@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-PH-TEX-METAL_PLATE",
+  "name": "Metal Plate",
+  "category": "garage_environment_material",
+  "subcategory": "ceiling",
+  "source_type": "acquired",
+  "source_url": "https://polyhaven.com/a/metal_plate",
+  "creator": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "license_evidence_url": "https://polyhaven.com/license",
+  "attribution_required": false,
+  "attribution_text": "CC0 1.0 public domain dedication. Source: Poly Haven (https://polyhaven.com/a/metal_plate). Poly Haven publishes all of its assets under CC0 (https://polyhaven.com/license); credit is not required.",
+  "dimensions_m": null,
+  "dimensions_note": "A tileable PBR texture set: it has no object size. The app sets the tile size in metres when it maps the texture onto the room.",
+  "triangle_count": 0,
+  "maps": {
+    "Diffuse": {
+      "path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-METAL_PLATE/diffuse_1k.jpg",
+      "sha256": "c6b6739eac2c75ccc898e753d7833df24eafbdb9aa92fb6eabfb92abd1a680a5",
+      "bytes": 692234
+    },
+    "nor_gl": {
+      "path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-METAL_PLATE/nor_gl_1k.jpg",
+      "sha256": "994f851a84d52b51e97906021a1b7070ee6eac9a789fef041132268de47d8e6b",
+      "bytes": 770307
+    },
+    "arm": {
+      "path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-METAL_PLATE/arm_1k.jpg",
+      "sha256": "fc4708b6700a2cc387654b693091dd0ac0cd1797ae803d75c894e62554fbef07",
+      "bytes": 1004043
+    }
+  },
+  "resolution": "1k",
+  "sha256": "c6b6739eac2c75ccc898e753d7833df24eafbdb9aa92fb6eabfb92abd1a680a5",
+  "file_size_bytes": 2466584,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-METAL_PLATE/diffuse_1k.jpg",
+  "preview_path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-METAL_PLATE/diffuse_1k.jpg",
+  "metadata_path": "data/garage_environments/acquired/environments/materials/ceiling/G3D-PH-TEX-METAL_PLATE/metadata.json",
+  "accuracy_class": "C",
+  "accuracy_notes": "Poly Haven CC0 PBR texture set (1k maps: colour, OpenGL normal, AO/roughness/metal). A real scanned or authored material, not a measured building surface.",
+  "acquisition": {
+    "source_api": "https://api.polyhaven.com (public API)",
+    "polyhaven_asset_id": "metal_plate",
+    "polyhaven_categories": [
+      "metal",
+      "floor",
+      "man made",
+      "indoor",
+      "outdoor",
+      "dirty"
+    ],
+    "matched_keyword": "metal plate",
+    "maps_requested": [
+      "Diffuse",
+      "nor_gl",
+      "arm"
+    ],
+    "maps_stored": [
+      "Diffuse",
+      "arm",
+      "nor_gl"
+    ]
+  }
+}
