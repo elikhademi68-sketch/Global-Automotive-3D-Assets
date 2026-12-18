@@ -182,7 +182,7 @@ TAXONOMY: dict[str, dict[str, Any]] = {
             ("fuel_injectors", "Fuel injectors and rails", ["injector", "fuel rail"]),
             ("fuel_filters", "Fuel filters", ["fuel filter"]),
             ("intake_manifolds", "Intake manifolds", ["intake manifold", "plenum"]),
-            ("fuel_misc", "Other fuel parts", ["fuel", "throttle", "carburetor", "air filter"]),
+            ("fuel_misc", "Other fuel parts", ["fuel", "throttle", "carburetor", "air filter", "jerrycan", "fuel can"]),
         ],
     },
     "Exhaust_System": {
@@ -279,7 +279,7 @@ TAXONOMY: dict[str, dict[str, Any]] = {
             ("battery_testers", "Battery testers and chargers", ["battery tester", "battery charger", "load tester"]),
             ("scan_tools", "OBD-II scan tools and adapters", ["obd", "elm327", "scan tool", "scanner"]),
             ("air_compressors", "Air compressors", ["air compressor", "compressor"]),
-            ("workshop_equipment_misc", "Other workshop equipment", ["generator", "tool chest", "welding", "torch", "jack"]),
+            ("workshop_equipment_misc", "Other workshop equipment", ["generator", "tool chest", "toolbox", "welding", "torch", "jack", "vice", "drill press"]),
         ],
     },
     "Complete_Vehicles": {

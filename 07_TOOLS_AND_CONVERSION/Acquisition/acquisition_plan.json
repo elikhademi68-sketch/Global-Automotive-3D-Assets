@@ -455,7 +455,7 @@
       "page_url": "https://polyhaven.com/models",
       "catalogue_api": "https://api.polyhaven.com/assets?t=models",
       "files_api": "https://api.polyhaven.com/files/{id}",
-      "description": "Poly Haven CC0 3D models for the workshop and electrical equipment gap: a retro multimeter, a workshop air compressor, a power box, modular electric cables and a portable generator",
+      "description": "Poly Haven CC0 3D models for the workshop and electrical equipment gap: a retro multimeter, a workshop air compressor, a bench vice, a tool chest, a welding cart, a portable generator, a power box, modular electric cables, an HVAC air duct and a jerrycan",
       "author": "Poly Haven (polyhaven.com)",
       "license_type": "CC0-1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
@@ -470,7 +470,7 @@
       "folder_suffix": "PolyHaven",
       "resolution": "1k",
       "max_assets": 12,
-      "max_total_bytes": 32000000,
+      "max_total_bytes": 45000000,
       "max_file_bytes": 8000000,
       "extra_notes": [
         "Acquired through the Poly Haven public API only (api.polyhaven.com, under its API Terms) and the download URLs the files API returns; no page is scraped.",
@@ -481,9 +481,14 @@
       "items": [
         {"id": "retro_multimeter", "category": "workshop"},
         {"id": "old_military_compressor", "category": "workshop"},
+        {"id": "bench_vice_01", "category": "workshop"},
+        {"id": "metal_tool_chest", "category": "workshop"},
+        {"id": "portable_welding_cart", "category": "workshop"},
         {"id": "portable_generator", "category": "workshop"},
         {"id": "power_box_01", "category": "electrical"},
-        {"id": "modular_electric_cables", "category": "electrical"}
+        {"id": "modular_electric_cables", "category": "electrical"},
+        {"id": "modular_airduct_rectangular_01", "category": "hvac"},
+        {"id": "metal_jerrycan_green", "category": "fuel"}
       ]
     }
   ]
