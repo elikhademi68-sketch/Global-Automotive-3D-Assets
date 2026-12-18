@@ -446,6 +446,45 @@
       "max_file_bytes": 4000000,
       "max_total_bytes": 1400000000,
       "max_assets": 700
+    },
+    {
+      "id": "polyhaven-workshop-equipment",
+      "kind": "polyhaven_model",
+      "enabled": true,
+      "phase_added": "phase5.8",
+      "page_url": "https://polyhaven.com/models",
+      "catalogue_api": "https://api.polyhaven.com/assets?t=models",
+      "files_api": "https://api.polyhaven.com/files/{id}",
+      "description": "Poly Haven CC0 3D models for the workshop and electrical equipment gap: a retro multimeter, a workshop air compressor, a power box, modular electric cables and a portable generator",
+      "author": "Poly Haven (polyhaven.com)",
+      "license_type": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "license_source_url": "https://polyhaven.com/license",
+      "license_file_name": "polyhaven-license-page.txt",
+      "attribution_required": false,
+      "attribution_text": "CC0 1.0 public domain dedication. Source: Poly Haven ({source_url}). Poly Haven publishes all of its assets under CC0 (https://polyhaven.com/license); credit is not required.",
+      "accuracy_class": "C",
+      "accuracy_notes": "Poly Haven model: a realistic PBR model authored by Poly Haven, with the source-stated overall dimensions in millimetres converted here to metres. A generic workshop or electrical item, not a vehicle part: no OEM part number, no fitment to any vehicle and no manufacturing tolerances. Stored as the 1k texture variant packed into one GLB from the source's glTF bundle.",
+      "units_note": "metres, +Y up (glTF 2.0); the .gltf bundle is authored at real-world scale and documented_dimensions_m is the source-stated dimensions divided by 1000",
+      "asset_id_prefix": "G3D-POLYHAVEN",
+      "folder_suffix": "PolyHaven",
+      "resolution": "1k",
+      "max_assets": 12,
+      "max_total_bytes": 32000000,
+      "max_file_bytes": 8000000,
+      "extra_notes": [
+        "Acquired through the Poly Haven public API only (api.polyhaven.com, under its API Terms) and the download URLs the files API returns; no page is scraped.",
+        "The source publishes a .gltf bundle (one .gltf, one .bin and the 1k textures). 07_TOOLS_AND_CONVERSION/Acquisition/gltf_to_glb.py packs it into one self-contained GLB with the textures embedded; the separate .bin and texture files are not stored.",
+        "CC0 requires no attribution; each model's author is still recorded in its metadata.json and the Poly Haven licence page is kept in 06_METADATA/Licensing/sources.",
+        "These are workshop and electrical items, not vehicle parts: no part number and no vehicle fitment is claimed, so each asset stays compatibility state C."
+      ],
+      "items": [
+        {"id": "retro_multimeter", "category": "workshop"},
+        {"id": "old_military_compressor", "category": "workshop"},
+        {"id": "portable_generator", "category": "workshop"},
+        {"id": "power_box_01", "category": "electrical"},
+        {"id": "modular_electric_cables", "category": "electrical"}
+      ]
     }
   ]
 }

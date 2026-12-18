@@ -72,6 +72,47 @@
       "url": "https://www.3dfindit.com",
       "download_allowed": false,
       "note": "Account required; redistribution restricted."
+    },
+    {
+      "name": "Poly Haven",
+      "kind": "polyhaven_model",
+      "models_api": "https://api.polyhaven.com/assets?t=models",
+      "files_api": "https://api.polyhaven.com/files/{id}",
+      "page_url": "https://polyhaven.com/models",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "license_note": "The licence page states that all Poly Haven assets are CC0 1.0 (public domain, credit appreciated but not required). The public API is used under its own API Terms.",
+      "download_allowed": true,
+      "note": "glTF bundles (.gltf + .bin + textures) are packed into one GLB by Acquisition/gltf_to_glb.py through the acquisition plan source polyhaven-workshop-equipment. Only the models the plan names are acquired."
+    },
+    {
+      "name": "ambientCG",
+      "kind": "catalogue_api",
+      "catalogue_api": "https://ambientcg.com/api/v2/full_json?type=Material&limit=1",
+      "page_url": "https://ambientcg.com",
+      "license": "CC0-1.0",
+      "license_url": "https://docs.ambientcg.com/license/",
+      "license_note": "All ambientCG assets are published under CC0 1.0; credit is optional (suggested line in the licence page).",
+      "download_allowed": false,
+      "note": "Probed for counts only. Its downloads are zip bundles of PBR maps (or 3D model zips); no acquisition plan source exists yet, so nothing from it is stored."
+    },
+    {
+      "name": "Openverse",
+      "kind": "search_api",
+      "search_api": "https://api.openverse.org/v1/images/",
+      "page_url": "https://openverse.org",
+      "license_policy": "per_image (queried with license=cc0,by)",
+      "download_allowed": false,
+      "note": "2D image index only. It is the candidate source for dashboard, cluster and illustration images; each image's own licence and creator must be read from its Openverse record before any acquisition."
+    },
+    {
+      "name": "Hugging Face dataset search",
+      "kind": "catalogue_api",
+      "catalogue_api": "https://huggingface.co/api/datasets?search=automotive%203d&limit=20",
+      "page_url": "https://huggingface.co/datasets",
+      "license_policy": "per_dataset_licence_tag",
+      "download_allowed": false,
+      "note": "Search only: a dataset's licence tag is the uploader's declaration and still has to be checked on its dataset card before any file is acquired."
     }
   ],
   "vehicle_queries": [

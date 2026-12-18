@@ -160,7 +160,7 @@ TAXONOMY: dict[str, dict[str, Any]] = {
             ("ev_inverters", "EV inverters", ["inverter"]),
             ("traction_motors", "Traction motors", ["traction motor", "electric motor", "e-motor"]),
             ("sensors", "Sensors", ["sensor"]),
-            ("electrical_misc", "Other electrical parts", ["electrical", "fuse", "relay", "headlight", "light"]),
+            ("electrical_misc", "Other electrical parts", ["electrical", "fuse", "relay", "headlight", "light", "cable", "power box"]),
         ],
     },
     "Cooling_System": {
@@ -268,6 +268,18 @@ TAXONOMY: dict[str, dict[str, Any]] = {
             ("brackets", "Brackets", ["bracket"]),
             ("connectors", "Connectors", ["connector", "plug"]),
             ("mounting_hardware", "Mounting hardware", ["mount", "stud", "rivet", "screw", "fastener", "clamp"]),
+        ],
+    },
+    "Workshop_Equipment": {
+        "title": "Workshop equipment",
+        "root_component": None,
+        "subcategories": [
+            ("multimeters", "Multimeters and meters", ["multimeter", "voltmeter", "ammeter", "ohmmeter"]),
+            ("oscilloscopes", "Oscilloscopes", ["oscilloscope"]),
+            ("battery_testers", "Battery testers and chargers", ["battery tester", "battery charger", "load tester"]),
+            ("scan_tools", "OBD-II scan tools and adapters", ["obd", "elm327", "scan tool", "scanner"]),
+            ("air_compressors", "Air compressors", ["air compressor", "compressor"]),
+            ("workshop_equipment_misc", "Other workshop equipment", ["generator", "tool chest", "welding", "torch", "jack"]),
         ],
     },
     "Complete_Vehicles": {

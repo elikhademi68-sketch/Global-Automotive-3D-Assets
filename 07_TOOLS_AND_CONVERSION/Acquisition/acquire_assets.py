@@ -572,7 +572,72 @@ CANDIDATE_BUILDERS = {
 
 
 # --------------------------------------------------------------------------- download
+def download_polyhaven_bundle(candidate: dict, limits: dict) -> dict:
+    """Fetch a .gltf bundle, pack it into one GLB and keep the thumbnail.
+
+    Any file of the bundle that fails, and any packer error, rejects the
+    candidate: no partial bundle is stored.
+    """
+    bundle = candidate["gltf_bundle"]
+    record: dict[str, Any] = {
+        "candidate": candidate, "outcome": "failed", "reason": None,
+        "data": None, "report": None, "preview": None,
+        "converted_from": None, "original": None, "bytes_downloaded": 0,
+    }
+    status, _, gltf_bytes = fetch(bundle["url"], max_bytes=limits["max_file_bytes"] + 1)
+    if status != 200 or not gltf_bytes:
+        record["reason"] = f"HTTP {status} for the .gltf"
+        return record
+    downloaded = len(gltf_bytes)
+    cached: dict[str, tuple[bytes, str | None]] = {}
+
+    def resolve(uri: str) -> tuple[bytes, str | None]:
+        nonlocal downloaded
+        key = urllib.parse.unquote(uri)
+        if key in cached:
+            return cached[key]
+        url = bundle["include"].get(key) or bundle["include"].get(uri)
+        if not url:
+            raise ValueError(f"the .gltf references {key!r} but the files API listed no URL for it")
+        s, headers, data = fetch(url, max_bytes=limits["max_file_bytes"] + 1)
+        if s != 200 or not data:
+            raise ValueError(f"HTTP {s} for {key!r}")
+        downloaded += len(data)
+        content_type = (headers.get("Content-Type") or "").split(";")[0].strip().lower() if headers else None
+        cached[key] = (data, content_type or None)
+        return cached[key]
+
+    try:
+        glb = pack_gltf(gltf_bytes, resolve, max_bytes=limits["max_file_bytes"])
+    except (ValueError, KeyError) as exc:
+        record["outcome"] = "rejected"
+        record["reason"] = f"glTF to GLB packing failed: {exc}"
+        return record
+    record["bytes_downloaded"] = downloaded
+    report = parse_glb_bytes(glb, candidate["download_url"] + " (packed GLB from the glTF bundle)")
+    if not report.valid:
+        record["outcome"] = "rejected"
+        record["reason"] = "packed GLB invalid: " + "; ".join(report.errors[:3])
+        return record
+    record.update(
+        outcome="converted", data=glb, report=report, converted_from=".gltf",
+        converted_by="07_TOOLS_AND_CONVERSION/Acquisition/gltf_to_glb.py",
+        source_format="gltf", original=None,
+    )
+    preview_url = candidate.get("preview_url")
+    if preview_url:
+        p_status, _p_headers, p_data = fetch(preview_url, max_bytes=limits["max_preview_bytes"] + 1)
+        if p_status == 200 and p_data and len(p_data) <= limits["max_preview_bytes"] and not p_data.lstrip().startswith(b"<"):
+            extension = Path(urllib.parse.urlparse(preview_url).path).suffix.lower()
+            if extension not in {".webp", ".jpg", ".jpeg", ".png", ".gif"}:
+                extension = ".jpg"
+            record["preview"] = {"data": p_data, "ext": extension, "url": preview_url}
+    return record
+
+
 def download_candidate(candidate: dict, limits: dict) -> dict:
+    if candidate.get("gltf_bundle"):
+        return download_polyhaven_bundle(candidate, limits)
     record: dict[str, Any] = {
         "candidate": candidate, "outcome": "failed", "reason": None,
         "data": None, "report": None, "preview": None,
@@ -725,11 +790,11 @@ def build_metadata(source: dict, candidate: dict, record: dict, asset_id: str, l
         "component_category": category_folder,
         "original_file_format": "GLB",
         "converted_file_format": "GLB" if record["outcome"] == "converted" else None,
-        "original_format_in_source": (record["converted_from"] or "GLB").lstrip(".").upper(),
+        "original_format_in_source": (record.get("source_format") or record["converted_from"] or "GLB").lstrip(".").upper(),
         "conversion_history": (
             [{
                 "step": "convert_to_glb",
-                "tool": "trimesh",
+                "tool": record.get("converted_by") or "trimesh",
                 "from": (record["converted_from"] or "").lstrip(".").upper(),
                 "to": "GLB",
                 "original_file_preserved_at": original_local_path,
@@ -738,7 +803,7 @@ def build_metadata(source: dict, candidate: dict, record: dict, asset_id: str, l
         ),
         "source_url": candidate["source_url"],
         "download_url": candidate["download_url"],
-        "author": source.get("author"),
+        "author": candidate.get("author") or source.get("author"),
         "license_type": source.get("license_type"),
         "license_url": source.get("license_url"),
         "commercial_use_permitted": True,

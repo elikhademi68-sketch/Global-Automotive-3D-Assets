@@ -9,7 +9,7 @@ stored under ``Transmission_Components`` but they are drivetrain parts, and the
 exhaust, fuel and fastener categories had no system at all.
 
 This module adds the system dimension at the asset level: every stored component
-asset is assigned to exactly one of fourteen systems by a documented rule, and
+asset is assigned to exactly one of the systems below by a documented rule, and
 the rule that assigned it is recorded with the asset.  The assignment uses the
 asset's own component category and its subcategory (which the Phase 4 builder
 assigned by keyword on the component name) - never geometry, never a bounding
@@ -40,6 +40,8 @@ SYSTEMS: list[tuple[str, str, list[str], str]] = [
      "Body panels, glass, lights, interior parts, wheels and tyres."),
     ("chassis", "Chassis", ["Chassis_Components"], "Chassis frames, roll cages, shells, skid plates."),
     ("fasteners", "Fasteners", ["Fasteners_And_Small_Parts"], "Bolts, nuts, washers, clips, brackets, connectors."),
+    ("workshop", "Workshop equipment", ["Workshop_Equipment"],
+     "Workshop instruments and equipment (multimeter, air compressor, power box, cables, generator). Not a vehicle system part."),
 ]
 
 SYSTEM_IDS: list[str] = [s[0] for s in SYSTEMS]

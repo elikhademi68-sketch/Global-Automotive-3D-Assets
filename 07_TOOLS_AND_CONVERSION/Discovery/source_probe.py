@@ -245,6 +245,134 @@ def probe_vinish() -> dict:
     return out
 
 
+def probe_polyhaven() -> dict:
+    """Poly Haven models: 522 CC0 models, read from the public assets API."""
+    status, _, body = fetch("https://api.polyhaven.com/assets?t=models")
+    if status != 200:
+        return {"error": f"HTTP {status}"}
+    catalogue = json.loads(body.decode("utf-8"))
+    words = ("automotive", "car", "vehicle", "garage", "workshop", "multimeter", "voltmeter",
+             "oscilloscope", "obd", "scanner", "diagnostic", "tyre", "tire", "wheel", "battery",
+             "compressor", "generator", "wrench", "fuel", "radiator", "hose", "cable", "sensor")
+    categories: dict[str, int] = defaultdict(int)
+    relevant: list[dict] = []
+    for ident, entry in catalogue.items():
+        if not isinstance(entry, dict):
+            continue
+        category = str(entry.get("category") or "")
+        categories[category.split("/")[0] or "unknown"] += 1
+        haystack = f"{ident} {' '.join(str(t) for t in entry.get('tags') or [])} {category}".lower()
+        if any(word in haystack for word in words):
+            relevant.append({
+                "id": ident,
+                "name": entry.get("name"),
+                "category": category,
+                "polycount": entry.get("polycount"),
+            })
+    return {
+        "model_count": len(catalogue),
+        "top_categories": [{"category": k, "count": v}
+                           for k, v in sorted(categories.items(), key=lambda kv: -kv[1])[:12]],
+        "automotive_related_count": len(relevant),
+        "automotive_related": sorted(relevant, key=lambda r: str(r["id"]))[:80],
+        "license": "CC0-1.0",
+        "license_evidence_url": "https://polyhaven.com/license",
+        "note": "The Poly Haven licence page states that all of its assets are CC0 1.0 (public domain, "
+                "credit appreciated but not required). The public API is used under its API Terms. A name or "
+                "tag match is a candidate only and is never acquired without its licence and file check.",
+    }
+
+
+def probe_ambientcg() -> dict:
+    """ambientCG: CC0 1.0 PBR materials and 3D models, counted from its public API."""
+    out: dict = {}
+    for kind, key in (("Material", "materials"), ("3DModel", "models_3d")):
+        status, _, body = fetch(f"https://ambientcg.com/api/v2/full_json?type={kind}&limit=1")
+        if status != 200:
+            out[key] = {"error": f"HTTP {status}"}
+            continue
+        document = json.loads(body.decode("utf-8"))
+        out[key] = {"asset_count": document.get("numberOfResults")}
+    out.update({
+        "license": "CC0-1.0",
+        "license_evidence_url": "https://docs.ambientcg.com/license/",
+        "note": "ambientCG publishes its textures and 3D models under CC0 1.0 (credit optional). Only the "
+                "catalogue counts are read here; its assets are PBR materials and props, not vehicle parts, "
+                "and none is stored yet.",
+    })
+    return out
+
+
+def probe_openverse() -> dict:
+    """Openverse: a CC-licensed 2D image index, queried for workshop and dashboard subjects."""
+    terms = ["obd-ii scanner", "elm327 adapter", "multimeter", "car instrument cluster",
+             "car dashboard", "engine sensor"]
+    hits: dict[str, dict] = {}
+    for term in terms:
+        query = urllib.parse.urlencode({"q": term, "license": "cc0,by", "page_size": 1})
+        status, _, body = fetch(f"https://api.openverse.org/v1/images/?{query}")
+        if status != 200:
+            hits[term] = {"error": f"HTTP {status}"}
+            continue
+        document = json.loads(body.decode("utf-8"))
+        hits[term] = {"result_count": document.get("result_count")}
+    return {
+        "queries": hits,
+        "license_filter": "cc0,by (CC0 1.0 and CC BY only)",
+        "license_evidence_url": "https://openverse.org/",
+        "note": "Openverse indexes CC-licensed 2D images (not 3D models). It is a candidate source for the "
+                "2D illustration and dashboard-image groups: each image's own licence and creator must be read "
+                "from the record before any acquisition, and no image is stored yet.",
+    }
+
+
+def probe_hf_search() -> dict:
+    """Hugging Face datasets: search terms for automotive 3D datasets and their licence tags."""
+    terms = ["automotive 3d", "car parts glb", "vehicle glb", "obd diagnostics"]
+    hits: dict[str, dict] = {}
+    for term in terms:
+        query = urllib.parse.urlencode({"search": term, "limit": 20})
+        status, _, body = fetch(f"https://huggingface.co/api/datasets?{query}")
+        if status != 200:
+            hits[term] = {"error": f"HTTP {status}"}
+            continue
+        rows = json.loads(body.decode("utf-8"))
+        licences: dict[str, int] = {}
+        for row in rows:
+            for tag in row.get("tags") or []:
+                if isinstance(tag, str) and tag.startswith("license:"):
+                    key = tag.split(":", 1)[1]
+                    licences[key] = licences.get(key, 0) + 1
+        hits[term] = {
+            "datasets": len(rows),
+            "licence_tags": dict(sorted(licences.items())),
+            "example_datasets": [row.get("id") for row in rows[:5]],
+        }
+    return {
+        "queries": hits,
+        "note": "Dataset search only. A dataset licence tag is the uploader's declaration and still has to "
+                "be checked against the dataset card before any file is acquired.",
+    }
+
+
+def probe_khronos() -> dict:
+    """KhronosGroup/glTF-Sample-Assets: the sample models and their per-model licence policy."""
+    status, _, body = fetch("https://api.github.com/repos/KhronosGroup/glTF-Sample-Assets/contents/Models")
+    if status != 200:
+        return {"error": f"HTTP {status}"}
+    entries = json.loads(body.decode("utf-8"))
+    names = sorted(str(entry.get("name")) for entry in entries if entry.get("type") == "dir")
+    automotive = [name for name in names if re.search(r"car|vehicle|wheel|tire|tyre|motor", name, re.I)]
+    return {
+        "model_count": len(names),
+        "automotive_named": automotive,
+        "license": "per model (each model README has a Legal section: CC0 1.0 or CC BY 4.0)",
+        "license_evidence_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept",
+        "note": "A model is only acquired when its own README states a redistribution-permitting licence; "
+                "the repository already stores the Khronos concept car and toy car.",
+    }
+
+
 def main() -> int:
     existing = set()
     for meta_path in sorted(ROOT.rglob("metadata.json")):
@@ -263,6 +391,11 @@ def main() -> int:
         kayquer_future = pool.submit(probe_kayquer)
         brands_future = pool.submit(probe_brands)
         vinish_future = pool.submit(probe_vinish)
+        polyhaven_future = pool.submit(probe_polyhaven)
+        ambientcg_future = pool.submit(probe_ambientcg)
+        openverse_future = pool.submit(probe_openverse)
+        hf_search_future = pool.submit(probe_hf_search)
+        khronos_future = pool.submit(probe_khronos)
         probe = {
             "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "note": "Inventory only: no model file was downloaded. Licences still need to be verified per asset before any acquisition.",
@@ -271,6 +404,11 @@ def main() -> int:
             "kayquer_repos": kayquer_future.result(),
             "github_brand_search": brands_future.result(),
             "vinish_packs": vinish_future.result(),
+            "polyhaven_models": polyhaven_future.result(),
+            "ambientcg": ambientcg_future.result(),
+            "openverse_images": openverse_future.result(),
+            "huggingface_dataset_search": hf_search_future.result(),
+            "khronos_sample_assets": khronos_future.result(),
         }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(probe, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -283,6 +421,10 @@ def main() -> int:
     ])
     print("kayquer repos:", len(probe["kayquer_repos"]))
     print("vinish:", {k: v.get("slug_count") for k, v in probe["vinish_packs"].items()})
+    print("polyhaven models:", probe["polyhaven_models"].get("model_count"),
+          "automotive-related:", probe["polyhaven_models"].get("automotive_related_count"))
+    print("ambientcg:", probe["ambientcg"].get("materials"), probe["ambientcg"].get("models_3d"))
+    print("khronos models:", probe["khronos_sample_assets"].get("model_count"))
     return 0
 
 

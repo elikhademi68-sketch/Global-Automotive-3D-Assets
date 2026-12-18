@@ -16,7 +16,8 @@ from build_phase5_2_graph import entity_ids  # noqa: E402
 from systems_taxonomy import SYSTEM_IDS, classify_asset  # noqa: E402
 
 REQUIRED_SYSTEMS = {"engine", "transmission", "drivetrain", "suspension", "steering", "braking",
-                     "electrical", "cooling", "exhaust", "fuel", "hvac", "body", "chassis", "fasteners"}
+                     "electrical", "cooling", "exhaust", "fuel", "hvac", "body", "chassis", "fasteners",
+                     "workshop"}
 
 
 def load(path: Path):
@@ -45,7 +46,7 @@ class SystemsTest(unittest.TestCase):
         self.assertEqual(self.systems["schema_version"], "1.0")
         self.assertEqual(self.systems["counts"]["systems"], len(self.systems["systems"]))
 
-    def test_the_expanded_taxonomy_names_the_fourteen_systems(self) -> None:
+    def test_the_expanded_taxonomy_names_the_systems(self) -> None:
         named = {s["system"] for s in self.systems.get("systems") or []}
         self.assertEqual(named, REQUIRED_SYSTEMS)
         self.assertEqual(set(SYSTEM_IDS), REQUIRED_SYSTEMS)

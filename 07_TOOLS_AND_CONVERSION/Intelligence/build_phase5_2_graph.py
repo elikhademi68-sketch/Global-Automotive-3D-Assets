@@ -10,7 +10,7 @@ Reads only committed data:
   06_METADATA/Exploded_Views.
 
 Writes:
-  data/systems/index.json          every stored component asset -> one of 14 systems
+  data/systems/index.json          every stored component asset -> exactly one system
   data/exploded/hierarchies.json   the node hierarchy (levels, groups, children) of
                                    every exploded assembly record
   data/graph/index.json            entity and edge type registry, id scheme, counts
@@ -93,7 +93,7 @@ def component_order(component_id: str) -> tuple[int, str]:
 
 # --------------------------------------------------------------------------- systems
 def build_systems(components: list[dict[str, Any]]) -> dict[str, Any]:
-    """Classify every stored component asset into exactly one of the 14 systems."""
+    """Classify every stored component asset into exactly one of the systems."""
     assigned: dict[str, str] = {}
     by_system: dict[str, list[dict[str, Any]]] = defaultdict(list)
     rules_used: dict[str, int] = defaultdict(int)
@@ -513,7 +513,7 @@ def write_reports(*, systems_doc: dict[str, Any], hierarchies: dict[str, Any], g
         "scene-graph relationships: every record keeps `mechanical_relationship_claimed` false, so a parent",
         "edge is not a mechanical joint.",
         "",
-        "## The 14 systems (expanded taxonomy)",
+        f"## The {len(systems_doc.get('systems') or [])} systems (expanded taxonomy)",
         "",
     ]
     sys_counts = systems_doc.get("counts") or {}
@@ -555,8 +555,8 @@ def write_reports(*, systems_doc: dict[str, Any], hierarchies: dict[str, Any], g
         "",
         "- `data/exploded/assemblies.json` (Phase 5) maps every **component category** to one of ten",
         "  systems. Its shape is unchanged in Phase 5.2 so every existing reader keeps working.",
-        "- `data/systems/index.json` (Phase 5.2) maps every **stored component asset** to one of fourteen",
-        "  systems by its category and its subcategory, and records the rule that decided it. This is the",
+        f"- `data/systems/index.json` (Phase 5.2) maps every **stored component asset** to one of"
+        f" {len(systems_doc.get('systems') or [])} systems by its category and its subcategory, and records the rule that decided it. This is the",
         "  taxonomy the viewer's system filter reads.",
         "",
     ]
