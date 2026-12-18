@@ -1,29 +1,48 @@
 {
-  "generated_at": "2026-12-18T11:30:00Z",
-  "repository_commit_sha": "8ce1e5ecb59cc9288bf7b559a40ea097c0e369bd",
+  "generated_at": "2026-12-18T11:56:15Z",
+  "repository_commit_sha": "ba95428c28e4f761f3912a9494a45b6895c4dc27",
   "working_tree_dirty": true,
   "asset_count": 53,
-  "verified_hash_count": 27,
-  "pending_hash_count": 26,
+  "verified_hash_count": 53,
+  "pending_hash_count": 0,
   "total_bytes": 36511843,
   "category_count": 16,
   "categories_populated": 11,
-  "categories_missing": ["05_DRIVETRAIN", "07_SUSPENSION_STEERING", "10_TURBO_INTAKE", "11_COOLING_HVAC", "15_HYBRID_EV"],
+  "categories_missing": [
+    "05_DRIVETRAIN",
+    "07_SUSPENSION_STEERING",
+    "10_TURBO_INTAKE",
+    "11_COOLING_HVAC",
+    "15_HYBRID_EV"
+  ],
   "taxonomy_sound_count": 175,
   "taxonomy_sounds_covered": 21,
   "taxonomy_sounds_missing": 154,
   "fault_sound_count": 84,
   "fault_sounds_covered": 3,
-  "classification_counts": {"normal_operation": 41, "suspected_fault": 2, "unknown": 10},
-  "license_counts": {"CC0-1.0": 29, "CC-BY-4.0": 11, "CC-BY-3.0": 9, "CC-BY-SA-4.0": 2, "Public-Domain": 2},
-  "format_counts": {"mp3": 45, "ogg": 6, "wav": 2, "flac": 0},
+  "classification_counts": {
+    "normal_operation": 41,
+    "unknown": 10,
+    "suspected_fault": 2
+  },
+  "license_counts": {
+    "CC-BY-4.0": 11,
+    "CC0-1.0": 29,
+    "CC-BY-3.0": 9,
+    "Public-Domain": 2,
+    "CC-BY-SA-4.0": 2
+  },
+  "format_counts": {
+    "mp3": 45,
+    "ogg": 6,
+    "wav": 2
+  },
   "candidate_count": 0,
   "candidate_acquirable_count": 0,
   "duplicate_count": 0,
-  "preview_waveform_count": 11,
-  "preview_spectrogram_count": 11,
-  "normalized_copy_count": 0,
-  "mono_copy_count": 0,
-  "attribution_missing_count": 0,
-  "note": "Initial seed counts before the CI pipeline backfills the 26 pending SHA-256 values and renders the missing previews, derivatives and full reports. build_audio_reports.py regenerates this file from the manifest."
+  "preview_waveform_count": 53,
+  "preview_spectrogram_count": 53,
+  "normalized_copy_count": 53,
+  "mono_copy_count": 53,
+  "attribution_missing_count": 0
 }

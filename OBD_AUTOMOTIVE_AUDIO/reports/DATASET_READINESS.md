@@ -1,55 +1,171 @@
 # Dataset Readiness Report
 
-Generated: 2026-12-18 (initial seed state)
+Generated: 2026-12-18T11:56:15Z
 
-No model has been trained. This report measures whether the collected audio is usable for future sound classification, anomaly detection, engine/component fault recognition and audio similarity search.
+No model has been trained; this report only measures whether the collected audio is suitable for future sound classification, anomaly detection, engine/component fault recognition and audio similarity search.
 
 ## Class distribution
 
 | Class | Recordings | Share |
-| --- | ---: | ---: |
+| --- | --- | --- |
 | normal_operation | 41 | 77.4% |
 | suspected_fault | 2 | 3.8% |
 | confirmed_fault | 0 | 0.0% |
 | unknown | 10 | 18.9% |
-| synthetic_sound | 0 | 0.0% |
+| synthetic | 0 | 0.0% |
 
 ## Normal vs abnormal
 
-- Normal operating recordings: 41.
-- Suspected / confirmed abnormal recordings: 2 (one false start, one brake squeal).
-- Unknown / unlabelled: 10 (including two Lingua Libre pronunciation files).
-- Synthetic / recreated: 0; no synthetic sounds are mixed into the real recordings.
+| Group | Recordings |
+| --- | --- |
+| Normal operating recordings | 41 |
+| Suspected / confirmed abnormal recordings | 2 |
+| Unknown / unlabelled | 10 |
+| Synthetic / recreated | 0 |
 
 ## Fault category coverage
 
-3 of 84 fault taxonomy sounds have any recording; only 2 are labelled `suspected_fault`, and 0 are `confirmed_fault`. This is the largest readiness gap for anomaly detection: the dataset is strong on engine/exhaust/idle normal audio and weak on fault audio.
+| Fault taxonomy sound | Fault type | Recordings | Classification |
+| --- | --- | --- | --- |
+| Engine vibration and resonance | engine_vibration | 0 | missing |
+| Rough idle | rough_idle | 0 | missing |
+| Failed / false engine start attempt | engine_start_failure | 1 | suspected_fault |
+| Misfiring engine | misfire | 0 | missing |
+| Engine knocking | engine_knock | 0 | missing |
+| Pinging / detonation | pinging_detonation | 0 | missing |
+| Rod knock | rod_knock | 0 | missing |
+| Crankshaft bearing noise | crankshaft_bearing_noise | 0 | missing |
+| Engine bearing failure | engine_bearing_failure | 0 | missing |
+| Lifter noise | lifter_noise | 0 | missing |
+| Valve train faults | valve_train_fault | 0 | missing |
+| Timing chain rattle | timing_chain_rattle | 0 | missing |
+| Timing chain problems | timing_chain_problem | 0 | missing |
+| Timing belt damage / noise | timing_belt_damage | 0 | missing |
+| Piston slap | piston_slap | 0 | missing |
+| Worn piston rings | worn_piston_rings | 0 | missing |
+| Worn cylinder components | worn_cylinder_components | 0 | missing |
+| Engine compression problems | compression_problem | 0 | missing |
+| Injector ticking / malfunction | injector_ticking | 0 | missing |
+| Fuel pump noise | fuel_pump_noise | 0 | missing |
+| Vacuum leak | vacuum_leak | 0 | missing |
+| Intake leak | intake_leak | 0 | missing |
+| Low oil pressure engine noise | low_oil_pressure | 0 | missing |
+| Overheating-related engine sound | engine_overheating | 0 | missing |
+| Abnormal engine vibration | abnormal_engine_vibration | 0 | missing |
+| Turbocharger whining | turbocharger_whine | 0 | missing |
+| Turbocharger bearing failure | turbo_bearing_failure | 0 | missing |
+| Supercharger noise | supercharger_noise | 0 | missing |
+| Gear grinding | gear_grinding | 0 | missing |
+| Gearbox whining | gearbox_whine | 0 | missing |
+| Transmission bearing noise | transmission_bearing_noise | 0 | missing |
+| Clutch slipping | clutch_slipping | 0 | missing |
+| Clutch release bearing noise | clutch_release_bearing_noise | 0 | missing |
+| Flywheel rattling | flywheel_rattling | 0 | missing |
+| Differential whining | differential_whine | 0 | missing |
+| CV joint clicking | cv_joint_clicking | 0 | missing |
+| Driveshaft vibration | driveshaft_vibration | 0 | missing |
+| Transfer case noise | transfer_case_noise | 0 | missing |
+| Brake squealing | brake_squeal | 1 | suspected_fault |
+| Brake grinding | brake_grinding | 0 | missing |
+| Worn brake pads | worn_brake_pads | 0 | missing |
+| Rotor noise | rotor_noise | 0 | missing |
+| Brake vibration | brake_vibration | 0 | missing |
+| Brake booster noise | brake_booster_noise | 0 | missing |
+| Shock absorber noise | shock_absorber_noise | 0 | missing |
+| Strut noise | strut_noise | 0 | missing |
+| Suspension knocking | suspension_knocking | 0 | missing |
+| Ball joint noise | ball_joint_noise | 0 | missing |
+| Control arm bushing noise | control_arm_bushing_noise | 0 | missing |
+| Stabilizer link noise | stabilizer_link_noise | 0 | missing |
+| Steering rack noise | steering_rack_noise | 0 | missing |
+| Power steering pump whining | power_steering_pump_whine | 0 | missing |
+| Steering column vibration | steering_column_vibration | 0 | missing |
+| Suspension creaking | suspension_creaking | 0 | missing |
+| Spring noise | spring_noise | 0 | missing |
+| Starter motor failure | starter_failure | 0 | missing |
+| Weak battery starting | weak_battery | 0 | missing |
+| Alternator bearing noise | alternator_bearing_noise | 0 | missing |
+| Alternator belt noise | alternator_belt_noise | 0 | missing |
+| Electrical buzzing | electrical_buzzing | 0 | missing |
+| Exhaust vibration | exhaust_vibration | 0 | missing |
+| Exhaust leak | exhaust_leak | 0 | missing |
+| Exhaust manifold leak | exhaust_manifold_leak | 0 | missing |
+| Catalytic converter rattle | catalytic_converter_rattle | 0 | missing |
+| Damaged muffler | damaged_muffler | 0 | missing |
+| Resonator noise | resonator_noise | 0 | missing |
+| Turbo surge | turbo_surge | 0 | missing |
+| Turbo compressor noise | compressor_noise | 0 | missing |
+| Boost leak | boost_leak | 0 | missing |
+| Wastegate rattle | wastegate_rattle | 0 | missing |
+| Intercooler leak | intercooler_leak | 0 | missing |
+| Radiator fan failure | radiator_fan_failure | 0 | missing |
+| Thermostat-related abnormal sound | thermostat_abnormal | 0 | missing |
+| Heater fan bearing noise | heater_fan_bearing_noise | 0 | missing |
+| Uneven tire wear noise | uneven_tire_wear_noise | 0 | missing |
+| Wheel imbalance vibration | wheel_imbalance_vibration | 0 | missing |
+| Wheel bearing noise / failure | wheel_bearing_failure | 1 | unknown |
+| Door seal leaks | door_seal_leak | 0 | missing |
+| Body panel rattling | body_panel_rattling | 0 | missing |
+| Dashboard rattling | dashboard_rattling | 0 | missing |
+| Interior trim vibration | interior_trim_vibration | 0 | missing |
+| Cabin squeaks and rattles | cabin_squeaks_rattles | 0 | missing |
+| Sunroof noise | sunroof_noise | 0 | missing |
+| Window regulator noise | window_regulator_noise | 0 | missing |
 
-## Vehicle coverage
+## Vehicle type coverage
 
-- 14 makes and about 16 models are named in source titles or tags (Renault, Maserati, Jaguar, Opel, Ford, Toyota, Volkswagen, Subaru, Honda, Mitsubishi, BMW, Lamborghini, Kia, Porsche).
-- Most recordings have `vehicle_make`/`vehicle_model` null because the source does not identify the vehicle; no identity is invented.
-- Engine types are present only where the source states them (diesel, petrol, electric); otherwise null.
+| Engine type | Recordings |
+| --- | --- |
+| not stated | 44 |
+| diesel (tag) | 3 |
+| diesel (title and tag) | 2 |
+| electric (title and tag) | 1 |
+| petrol (tag gasoline) | 1 |
+| diesel (dCi135) | 1 |
+| petrol V8 (tag) | 1 |
+
+- Vehicle makes present: 14 (BMW, Ford, Honda, Jaguar, Kia, Lamborghini, Maserati, Mitsubishi, Opel, Porsche, Renault, Subaru, Toyota, Volkswagen)
+- Vehicle models present: 16 (BMW M5 Competition, Ford Edge, Ford LTL 9000, Ford Sierra RS Cosworth, Jaguar E-Type, Kia Stinger GT, Lamborghini Countach, Maserati GranTurismo, Maserati Levante GTS, Mitsubishi i-MiEV, Opel Astra, Porsche Cayman, Renault Grand Scenic, Renault Master, Subaru Impreza WRX, Volkswagen Transporter)
 
 ## Recording quality
 
-- 2 lossless WAV files (the two Lingua Libre pronunciation files); 6 OGG Opus and 45 MP3 previews.
-- 27 recordings have a verified SHA-256; 26 are pending the first CI verification pass.
-- 11 recordings have waveform and spectrogram previews; 11 have no preview yet; 0 have normalized/mono derivatives yet.
-- Freesound MP3s are transcoded 128 kbit/s previews, not lossless originals.
+| Metric | Value |
+| --- | --- |
+| Lossless originals | 2 |
+| Lossy originals | 51 |
+| Recordings with waveform preview | 53 |
+| Recordings with spectrogram preview | 53 |
+| Recordings with SHA-256 verified | 53 |
 
 ## Metadata completeness
 
-- Required fields exist for every record.
-- `rpm_range`, `microphone_distance` and usually `model_year` remain null because sources do not state them.
-- Verified SHA-256, waveform/spectrogram previews and normalized/mono copies are filled by the workflow.
+- Required metadata fields tracked: 25
+- Recordings missing attribution text despite an attribution licence: 0
+- Unknown values remain null; the fill rates for every field are in `QUALITY_REPORT.md`.
 
 ## Duplicate and licence reports
 
-- Duplicate records: 0; exact SHA-256 and perceptual duplicate checks are implemented.
-- All 53 recordings are on commercial-use-compatible licences: CC0 29, CC BY 4.0 11, CC BY 3.0 9, CC BY-SA 4.0 2, Public Domain 2.
-- Attribution is present for all 22 attribution-required recordings.
+- Duplicate records: 0 (see `DUPLICATES_REPORT.md`).
+- Licences present: CC0-1.0 (29), CC-BY-4.0 (11), CC-BY-3.0 (9), Public-Domain (2), CC-BY-SA-4.0 (2).
+- Stored recordings on non-commercial licences: 0.
 
 ## Missing categories
 
-`05_DRIVETRAIN`, `07_SUSPENSION_STEERING`, `10_TURBO_INTAKE`, `11_COOLING_HVAC`, `15_HYBRID_EV` have no recordings yet. See `MISSING_SOUNDS.md`.
+| Category | Status |
+| --- | --- |
+| 01_ENGINE_NORMAL | populated |
+| 02_ENGINE_FAILURES | populated |
+| 03_ENGINE_COMPONENTS | populated |
+| 04_TRANSMISSION | populated |
+| 05_DRIVETRAIN | missing |
+| 06_BRAKES | populated |
+| 07_SUSPENSION_STEERING | missing |
+| 08_ELECTRICAL | populated |
+| 09_EXHAUST | populated |
+| 10_TURBO_INTAKE | missing |
+| 11_COOLING_HVAC | missing |
+| 12_TIRES_WHEELS | populated |
+| 13_BODY_INTERIOR | populated |
+| 14_WARNING_ALERTS | populated |
+| 15_HYBRID_EV | missing |
+| 16_ENVIRONMENTAL | populated |

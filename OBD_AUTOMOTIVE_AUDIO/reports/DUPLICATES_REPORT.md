@@ -1,7 +1,10 @@
 # Duplicate Report
 
-Generated: 2026-12-18
+Generated: 2026-12-18T11:56:15Z
 
-Duplicate records: 0.
+Duplicate records: 0
 
-No two stored originals share a SHA-256 value. Exact duplicates are checked by SHA-256 before a download is stored; perceptual duplicates are checked after decoding with a log-band spectral fingerprint at cosine similarity ≥ 0.985. Both checks are recorded in `data/audio/duplicates.json`; a duplicate is recorded but never stored, and an existing recording is never overwritten.
+| Type | Kept asset | Duplicate | Similarity | Title | Source URL | Detected |
+| --- | --- | --- | --- | --- | --- | --- |
+
+Exact duplicates are matched by SHA-256. Perceptual duplicates are matched by cosine similarity of a log-band spectral fingerprint at a threshold of 0.985; both checks are recorded, and neither overwrites a kept recording.
