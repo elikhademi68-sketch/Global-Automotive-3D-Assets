@@ -29,7 +29,7 @@ the materials / textures / images counters; it is not a zero.
 
 ## Preview images
 
-- Stored photographs: **384** (real Commons photographs 285, model preview images 99).
+- Stored photographs: **381** (real Commons photographs 282, model preview images 99).
 - A GLB taken from a source that ships its own preview image stores that image with the
   model's licence; otherwise no preview is claimed.
 - The viewer's Vehicles tab shows a model with its own GLB even when it has no photograph.

@@ -10,13 +10,13 @@ curated catalog and the collection records. No number here is predicted.
 | Catalog vehicles (curated) | 96 |
 | Catalog vehicles with a verified production GLB | 3 |
 | Catalog vehicles without a production GLB | 93 |
-| Catalog vehicles with photographs | 95 |
+| Catalog vehicles with photographs | 94 |
 | Catalog vehicles with both | 3 |
-| Catalog vehicles with neither | 1 |
+| Catalog vehicles with neither | 2 |
 | Complete GLBs in the collection | 196 |
 | Production vehicle GLBs (catalog matches) | 3 |
 | Generic vehicle GLBs (not catalog matches) | 193 |
-| Photographs | 384 |
+| Photographs | 381 |
 | Partial vehicle models | 9 |
 
 ## Asset classes kept separate

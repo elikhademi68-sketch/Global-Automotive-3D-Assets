@@ -11,7 +11,7 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | mint_free_3d_models | 480 | 84 | 163569188 | considered=480 |
 | repository_complete_vehicles | 5772 | 95 | 23660408 | considered=5772, skipped_existing=1032, skipped_too_large=16 |
 | sketchfab_discovered | 420 | 0 | 0 | compatible_licence_models=247, models_recorded=433, not_downloaded=247, search_queries=210 |
-| wikimedia_commons | 204 | 285 | 82646015 | candidates=307, rejected_duplicate=3, rejected_licence=19, searched=204 |
+| wikimedia_commons | 204 | 282 | 81942152 | candidates=304, rejected_duplicate=3, rejected_licence=19, searched=204 |
 
 ## Discovery cache
 
@@ -262,7 +262,7 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | 50265832594 | 2026-12-18 | 21 | 0 | 12 | 0 | 0 | 0 | 31338797 |
 | 50272306125 | 2026-12-18 | 9 | 0 | 12 | 2 | 0 | 0 | 34207268 |
 | 50283811727 | 2026-12-18 | 0 | 0 | 12 | 2 | 0 | 0 | 28640180 |
-| 50317118079 | 2026-12-18 | 3 | 0 | 12 | 0 | 0 | 0 | 22559683 |
+| 50317902867 | 2026-12-18 | 0 | 0 | 12 | 0 | 0 | 0 | 21855820 |
 
 ## How the catalog is searched
 

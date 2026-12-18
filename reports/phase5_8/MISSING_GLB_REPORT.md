@@ -64,7 +64,7 @@ and holds no verified production GLB.
 | RAM | 1 | 1 | 0 |
 | Renault | 1 | 1 | 0 |
 | Rivian | 1 | 1 | 0 |
-| SAIPA | 5 | 5 | 0 |
+| SAIPA | 5 | 4 | 1 |
 | SEAT | 1 | 1 | 0 |
 | Shelby | 1 | 1 | 0 |
 | Smart | 1 | 1 | 0 |
@@ -157,7 +157,7 @@ and holds no verified production GLB.
 | SAIPA | Quick | first generation | 2019- | saipa-quick | 3 |
 | SAIPA | Saina | first generation | 2015- | saipa-saina | 3 |
 | SAIPA | Shahin | first generation | 2020- | saipa-shahin | 3 |
-| SAIPA | Tiba | first generation | 2008-2020 | saipa-tiba | 3 |
+| SAIPA | Tiba | first generation | 2008-2020 | saipa-tiba | 0 |
 | SEAT | Leon | Mk3 | 2012-2020 | seat-leon-mk3 | 3 |
 | Shelby | GT500 | S550 | 2019-2022 | shelby-gt500-s550 | 3 |
 | Smart | Fortwo | C453 | 2014-2019 | smart-fortwo-c453 | 3 |
