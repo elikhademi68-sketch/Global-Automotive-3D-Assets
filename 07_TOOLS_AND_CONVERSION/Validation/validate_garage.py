@@ -137,15 +137,53 @@ def check_glb(glb_path: Path, meta: dict[str, Any], report: Report,
             "nodes": parsed.nodes, "meshes": parsed.meshes, "materials": parsed.materials}
 
 
-def world_bounds(glb_path: Path) -> tuple[list[float], list[float]] | None:
-    """World-space bounds of a GLB: every POSITION accessor moved by its node transform.
+def _mat_mul(a: list[float], b: list[float]) -> list[float]:
+    """Multiply two row-major 4x4 matrices."""
+    return [sum(a[r * 4 + k] * b[k * 4 + c] for k in range(4)) for r in range(4) for c in range(4)]
 
-    glb_parser's bounds are the accessor min/max of each mesh in the mesh's own
-    coordinates. The garage generator pivots every part on its own centre and
-    places it with a node translation, so the assembled extent is only visible
-    once the node translation (and scale) is applied. A node rotation is not used
-    by the generator; the box corners are still transformed, so a rotated node is
-    bounded conservatively.
+
+def _node_matrix(node: dict[str, Any]) -> list[float]:
+    """The local transform of a glTF node as a row-major 4x4 matrix (T * R * S or matrix)."""
+    matrix = node.get("matrix")
+    if isinstance(matrix, list) and len(matrix) == 16:
+        values = [float(v) for v in matrix]  # glTF stores a column-major matrix
+        return [values[c * 4 + r] for r in range(4) for c in range(4)]
+    tx, ty, tz = (float(v) for v in (node.get("translation") or [0.0, 0.0, 0.0]))
+    x, y, z, w = (float(v) for v in (node.get("rotation") or [0.0, 0.0, 0.0, 1.0]))
+    sx, sy, sz = (float(v) for v in (node.get("scale") or [1.0, 1.0, 1.0]))
+    norm = x * x + y * y + z * z + w * w
+    if norm == 0.0:
+        x, y, z, w = 0.0, 0.0, 0.0, 1.0
+    else:
+        s = 2.0 / norm
+        xx, yy, zz = x * x * s, y * y * s, z * z * s
+        xy, xz, yz = x * y * s, x * z * s, y * z * s
+        wx, wy, wz = w * x * s, w * y * s, w * z * s
+        r = [
+            1.0 - (yy + zz), xy - wz, xz + wy,
+            xy + wz, 1.0 - (xx + zz), yz - wx,
+            xz - wy, yz + wx, 1.0 - (xx + yy),
+        ]
+        return [
+            r[0] * sx, r[1] * sy, r[2] * sz, tx,
+            r[3] * sx, r[4] * sy, r[5] * sz, ty,
+            r[6] * sx, r[7] * sy, r[8] * sz, tz,
+            0.0, 0.0, 0.0, 1.0,
+        ]
+
+
+def world_bounds(glb_path: Path) -> tuple[list[float], list[float]] | None:
+    """Conservative world-space AABB of a GLB: every POSITION box through its node chain.
+
+    Each POSITION accessor's min/max is the local box of its mesh. Every node
+    transform (translation, quaternion rotation, scale or a 4x4 matrix, and nested
+    children multiplied down the parent chain) is applied to the 8 corners of that
+    box and the axis-aligned bounds of the transformed corners are taken. For an
+    affine transform the AABB of the 8 transformed corners is the exact AABB of the
+    rotated box, so it bounds the mesh conservatively (the mesh is inside its box)
+    and never under-reports it. Scene roots are walked when a scene exists; a node
+    outside every scene is not part of the rendered asset. Returns None when no
+    POSITION accessor carries min/max.
     """
     import json as _json
     import struct as _struct
@@ -162,32 +200,59 @@ def world_bounds(glb_path: Path) -> tuple[list[float], list[float]] | None:
         return None
     accessors = gltf.get("accessors") or []
     meshes = gltf.get("meshes") or []
+    nodes = gltf.get("nodes") or []
     low = [float("inf")] * 3
     high = [float("-inf")] * 3
     found = False
-    for node in gltf.get("nodes") or []:
+    identity = [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    visited: set[int] = set()
+
+    def walk(index: int, parent_matrix: list[float]) -> None:
+        nonlocal found
+        if not (0 <= index < len(nodes)) or index in visited:
+            return
+        visited.add(index)
+        node = nodes[index]
+        world = _mat_mul(parent_matrix, _node_matrix(node))
         mesh_index = node.get("mesh")
-        if not isinstance(mesh_index, int) or not (0 <= mesh_index < len(meshes)):
-            continue
-        translation = [float(v) for v in (node.get("translation") or [0.0, 0.0, 0.0])]
-        scale = [float(v) for v in (node.get("scale") or [1.0, 1.0, 1.0])]
-        for primitive in meshes[mesh_index].get("primitives") or []:
-            accessor_index = (primitive.get("attributes") or {}).get("POSITION")
-            if not isinstance(accessor_index, int) or not (0 <= accessor_index < len(accessors)):
-                continue
-            accessor = accessors[accessor_index]
-            if "min" not in accessor or "max" not in accessor:
-                continue
-            for corner in range(8):
-                point = [
-                    (float(accessor["max"][axis]) if corner & (1 << axis) else float(accessor["min"][axis]))
-                    * scale[axis] + translation[axis]
-                    for axis in range(3)
-                ]
-                for axis in range(3):
-                    low[axis] = min(low[axis], point[axis])
-                    high[axis] = max(high[axis], point[axis])
-            found = True
+        if isinstance(mesh_index, int) and 0 <= mesh_index < len(meshes):
+            for primitive in meshes[mesh_index].get("primitives") or []:
+                accessor_index = (primitive.get("attributes") or {}).get("POSITION")
+                if not isinstance(accessor_index, int) or not (0 <= accessor_index < len(accessors)):
+                    continue
+                accessor = accessors[accessor_index]
+                if "min" not in accessor or "max" not in accessor:
+                    continue
+                for corner in range(8):
+                    local = [
+                        float(accessor["max"][axis]) if corner & (1 << axis) else float(accessor["min"][axis])
+                        for axis in range(3)
+                    ]
+                    point = [
+                        world[row * 4] * local[0] + world[row * 4 + 1] * local[1]
+                        + world[row * 4 + 2] * local[2] + world[row * 4 + 3]
+                        for row in range(3)
+                    ]
+                    for axis in range(3):
+                        low[axis] = min(low[axis], point[axis])
+                        high[axis] = max(high[axis], point[axis])
+                found = True
+        for child in node.get("children") or []:
+            if isinstance(child, int):
+                walk(child, world)
+
+    roots: list[int] = []
+    scenes = gltf.get("scenes") or []
+    if scenes:
+        for scene in scenes:
+            for index in scene.get("nodes") or []:
+                if isinstance(index, int):
+                    roots.append(index)
+    else:
+        children = {c for node in nodes for c in (node.get("children") or []) if isinstance(c, int)}
+        roots = [i for i in range(len(nodes)) if i not in children]
+    for root in roots:
+        walk(root, identity)
     return (low, high) if found else None
 
 
