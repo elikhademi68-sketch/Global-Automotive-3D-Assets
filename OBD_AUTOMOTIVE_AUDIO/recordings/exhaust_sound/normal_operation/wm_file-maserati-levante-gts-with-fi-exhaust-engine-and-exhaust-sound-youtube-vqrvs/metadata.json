@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "recording_id": "wm_file-maserati-levante-gts-with-fi-exhaust-engine-and-exhaust-sound-youtube-vqrvs",
   "title": "Maserati Levante GTS with Fi Exhaust - engine and exhaust sound (YouTube VQRvSSKIIDk).opus",
-  "category": "exhaust_sound",
+  "category": "exhaust",
   "label": "normal_operation",
   "label_evidence": "the source text describes normal operation of a vehicle or a component",
   "query_category": "normal_engine_idle",
@@ -31,5 +31,19 @@
   "acquisition": {
     "mime": "application/ogg"
   },
-  "date_added": "2026-12-18"
+  "date_added": "2026-12-18",
+  "sound_event": "exhaust sound",
+  "label_evidence_source": "source metadata text only (no acoustic classifier claims a fault)",
+  "verification_status": "audio_content_screened",
+  "confidence": "medium",
+  "human_review_required": false,
+  "content_screen": {
+    "frames": 2999,
+    "duration_s": 59.993,
+    "rms": 0.18092,
+    "zcr": 0.0957,
+    "voiced_ratio": 0.558,
+    "syllable_rate_hz": 3.1,
+    "screened": true
+  }
 }

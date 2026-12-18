@@ -1,48 +1,26 @@
-# OBD Automotive Audio — missing data report
+# OBD Automotive Audio — missing data and acquisition plan
 
-Target categories: **17**. Categories with no verified recording: **15**.
+| Target category | Valid retained | Missing (target 2) | Candidate sources | Licence availability | Feasibility | Required evidence for a reliable label |
+| --- | ---: | ---: | --- | --- | --- | --- |
+| normal_engine_idle | 0 | 2 | Wikimedia Commons / Internet Archive audio search; Freesound requires FREESOUND_API_KEY | CC0 / CC BY / Public Domain where the source states it; Freesound needs a token | ready to query now | source statement of a normal idling engine / a normal operating recording |
+| engine_knocking | 0 | 2 | Wikimedia Commons / Internet Archive; Freesound with token; YouTube-licensed CC BY videos on Commons | CC0 / CC BY / Public Domain where the source states it; Freesound needs a token | ready to query now | a recording the source states is engine knock (not a filename word alone); second opinion (spectral) or a workshop source |
+| engine_misfire | 0 | 2 | Wikimedia Commons / Internet Archive; Freesound with token | CC0 / CC BY / Public Domain where the source states it; Freesound needs a token | ready to query now | a source that states misfire, with engine/vehicle context and length (not a clap/tick sound effect) |
+| valvetrain_noise | 0 | 2 | Internet Archive; Freesound with token | CC0 / CC BY / Public Domain where the source states it; Freesound needs a token | ready to query now | a source that states valve train / tappet noise; single isolated part recording |
+| timing_chain_noise | 0 | 2 | Internet Archive; Freesound with token | CC0 / CC BY / Public Domain where the source states it; Freesound needs a token | ready to query now | the source text must name the symptom or condition |
+| starter_motor | 0 | 2 | Internet Archive (USC sound effect archive); Freesound with token | CC0 / CC BY / Public Domain where the source states it; Freesound needs a token | ready to query now | the source text must name the symptom or condition |
+| alternator | 0 | 2 | Internet Archive; Freesound with token | CC0 / CC BY / Public Domain where the source states it; Freesound needs a token | ready to query now | the source text must name the symptom or condition |
+| fuel_pump | 0 | 2 | Internet Archive; Freesound with token | CC0 / CC BY / Public Domain where the source states it; Freesound needs a token | ready to query now | the source text must name the symptom or condition |
+| fuel_injector | 0 | 2 | Internet Archive; Freesound with token | CC0 / CC BY / Public Domain where the source states it; Freesound needs a token | ready to query now | the source text must name the symptom or condition |
+| turbocharger | 0 | 2 | Internet Archive; Commons; Freesound with token | CC0 / CC BY / Public Domain where the source states it; Freesound needs a token | ready to query now | the source text must name the symptom or condition |
+| exhaust_leak | 0 | 2 | Internet Archive; Freesound with token | CC0 / CC BY / Public Domain where the source states it; Freesound needs a token | ready to query now | the source text must name the symptom or condition |
+| transmission_noise | 3 | 0 | Internet Archive; Freesound with token | CC0 / CC BY / Public Domain where the source states it; Freesound needs a token | needs more distinct recordings | the source text must name the symptom or condition |
+| brake_squeal | 1 | 1 | Internet Archive (ambient brake squeal records); Freesound with token | CC0 / CC BY / Public Domain where the source states it; Freesound needs a token | needs more distinct recordings | the source text must name the symptom or condition |
+| wheel_bearing | 0 | 2 | Internet Archive; Freesound with token | CC0 / CC BY / Public Domain where the source states it; Freesound needs a token | ready to query now | the source text must name the symptom or condition |
+| suspension_knock | 0 | 2 | Internet Archive; Freesound with token | CC0 / CC BY / Public Domain where the source states it; Freesound needs a token | ready to query now | the source text must name the symptom or condition |
+| hybrid_ev_motor | 0 | 2 | Wikimedia Commons / Internet Archive (EV and hybrid recordings) | CC0 / CC BY / Public Domain where the source states it; Freesound needs a token | ready to query now | the source text must name the symptom or condition |
 
-## Categories with no recording
+## Status of the historical `aud_fs_*.mp3` files
 
-- `alternator`
-- `brake_squeal`
-- `engine_knocking`
-- `engine_misfire`
-- `exhaust_leak`
-- `fuel_pump`
-- `hybrid_ev_motor`
-- `normal_engine_idle`
-- `starter_motor`
-- `suspension_knock`
-- `timing_chain_noise`
-- `transmission_noise`
-- `turbocharger`
-- `valvetrain_noise`
-- `wheel_bearing`
-
-## Categories with only one recording (insufficient verified examples)
-
-- `bearing_noise` (1 recording)
-- `fuel_injector` (1 recording)
-
-## Normal vs abnormal imbalance
-
-- normal_operation: **9**
-- suspected_fault: **1**
-- confirmed_fault: **0**
-- synthetic_sound: **0**
-- unknown: **1**
-
-## Vehicle type coverage
-
-- Recordings whose source text names a vehicle type: **2** of 11
-- No source states a VIN, make, model or year for its recording unless the title does; nothing is assigned here.
-
-## Sources still restricted
-
-- **internet_archive**: none for public items; licence must be CC0/CC BY/Public Domain
-- **wikimedia_commons**: only files whose own LicenseShortName is CC0/CC BY/Public domain are accepted
-- **huggingface_datasets**: only datasets tagged audio with a cc0-1.0/cc-by-4.0 licence tag and not gated
-- **github**: only repositories whose detected licence is CC0-1.0 are accepted
-- **freesound**: API v2 requires an authentication token; the HQ preview MP3 on cdn.freesound.org is openly served
-- **bbc_sound_effects**: the terms page is not machine-readable (JavaScript-rendered) and commercial use is not granted by the published licence; no BBC recording is acquired until the licence is verified
+- They exist only in the device working tree (never committed): 33 Freesound preview files named `aud_fs_<freesound id>_<slug>.mp3`.
+- No metadata, licence, author or source URL was recorded with them, and the Freesound API v2 answers HTTP 401 without a token.
+- They are NOT imported into the manifest; register them only after the Freesound API (with `FREESOUND_API_KEY`) returns each sound's licence and author.

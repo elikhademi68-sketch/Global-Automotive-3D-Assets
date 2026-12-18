@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "run_utc": "2026-12-18T12:19:34Z",
+  "acquired": 7,
+  "duplicates": 2,
+  "rejected": 5,
+  "failed": 0,
+  "pruned": [
+    "ia_aporee-71363-83256",
+    "ia_aporee-71365-83258"
+  ],
+  "retry_events": [],
+  "http_429_retries": 0,
+  "failures": [],
+  "rejections": [
+    {
+      "recording_id": "ia_gold-tape-04-aircraft-wwii-fighters",
+      "source": "internet_archive",
+      "url": "https://archive.org/download/GOLD_TAPE_04_Aircraft-WWII_Fighters/G04-01_P-51%20Fighter%20By.mp3",
+      "reason": "the source text names no automotive subject",
+      "timestamp": "2026-12-18T12:19:10Z"
+    },
+    {
+      "recording_id": "ia_aporee-69609-81039",
+      "source": "internet_archive",
+      "url": "https://archive.org/download/aporee_69609_81039/FreightTrainAlpineTXDec2021.mp3",
+      "reason": "the source text names no automotive subject",
+      "timestamp": "2026-12-18T12:19:10Z"
+    },
+    {
+      "recording_id": "ia_jamendo-179396",
+      "source": "internet_archive",
+      "url": "https://archive.org/download/jamendo-179396/01-1576951-Rat%20Inside-Rat%20Inside%20-%20Overspeed%20_Intro_.mp3",
+      "reason": "the source text names no automotive subject",
+      "timestamp": "2026-12-18T12:19:11Z"
+    },
+    {
+      "recording_id": "wm_file-de-kraftstoffpumpe-ogg",
+      "source": "wikimedia_commons",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/De-Kraftstoffpumpe.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "reason": "the source text names no automotive subject",
+      "timestamp": "2026-12-18T12:19:31Z"
+    },
+    {
+      "recording_id": "wm_file-ll-q7976-mis-wu-xielong-fuel-pump-wav",
+      "source": "wikimedia_commons",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/LL-Q7976_%28mis%29-Wu_Xielong-Fuel-pump.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "reason": "the source text names no automotive subject",
+      "timestamp": "2026-12-18T12:19:31Z"
+    }
+  ],
+  "note": "A transient download failure (HTTP 429/5xx or timeout, bounded retries) is recorded here and never stops QA, validation or tests; invalid files, licence violations and test failures still fail CI."
+}
