@@ -3,14 +3,14 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py",
   "note": "Verified asset-to-vehicle mapping of the complete GLB collection. Every complete GLB is listed once with the vehicle it belongs to and the basis of that match: 'catalog_identity' or 'source_name_brand_and_model_tokens' (a catalog vehicle matched on its brand and model tokens in the source's own name), or 'source_asset_identity' (a vehicle whose identity comes from the source asset itself, not from the curated catalog). A catalog match is a production vehicle; every other complete GLB is a generic vehicle. No GLB is assigned on one weak word.",
   "counts": {
-    "glb_records": 185,
-    "catalog_glb_records": 4,
-    "production_vehicle_glbs": 4,
+    "glb_records": 184,
+    "catalog_glb_records": 3,
+    "production_vehicle_glbs": 3,
     "generic_vehicle_glbs": 181,
     "unmatched_catalog_glbs": 181,
     "catalog_vehicles": 96,
-    "catalog_vehicles_with_glb": 4,
-    "catalog_vehicles_without_glb": 92,
+    "catalog_vehicles_with_glb": 3,
+    "catalog_vehicles_without_glb": 93,
     "partial_models": 9,
     "possible_duplicate_models": 0
   },
@@ -5218,40 +5218,6 @@
       }
     },
     {
-      "vehicle_id": "volkswagen-passat-b8",
-      "catalog_vehicle": true,
-      "asset_class": "production_vehicle",
-      "brand": "Volkswagen",
-      "model": "Passat",
-      "generation": "B8",
-      "model_years": "2014-2023",
-      "glb": {
-        "file": "assets/vehicles/Europe/Volkswagen/Passat/B8/3d/volkswagen-passat-b8.glb",
-        "sha256": "7109ae0e7c7e999d211c317a301964c7cd462e5e182128e1c2ef3fc9915c5728",
-        "bytes": 229832,
-        "triangles": 3344,
-        "meshes": 2,
-        "licence": "CC-BY-4.0",
-        "source": "github_discovered_vehicles",
-        "source_url": "https://raw.githubusercontent.com/alebarzal/mi-passat/main/tools/passat-model/assets/mudkip.glb",
-        "asset_id": "github:alebarzal/mi-passat:tools/passat-model/assets/mudkip.glb"
-      },
-      "match": {
-        "basis": "source_name_brand_and_model_tokens",
-        "confidence": "verified",
-        "evidence": [
-          "brand tokens in source: volkswagen",
-          "source name: Mudkip mudkip App Android personal para mi Volkswagen Passat B8 (Kotlin + Compose + Filament)",
-          "model phrase in source: passat",
-          "generation tokens in source: b8",
-          "source path: alebarzal/mi-passat tools/passat-model/assets/mudkip.glb App Android personal para mi Volkswagen Passat B8 (Kotlin + Compose + Filament)",
-          "licence: CC-BY-4.0 (README.md licence statement: Easter egg: en el maletero hay un peluche de [Mudkip](https://sketchfab.com/3d-models/mudkip-c42ac43343da4bb78bde122675228c83) de nguyenlouis32 (CC BY 4.0, crédito en Ajustes). El original está en `tools/passat-model/assets/mudkip.glb`; `ea)",
-          "source: github_discovered_vehicles",
-          "asset: github:alebarzal/mi-passat:tools/passat-model/assets/mudkip.glb"
-        ]
-      }
-    },
-    {
       "vehicle_id": "vuena-gh-free-game-assets-mega-starter-cc0-fire-red",
       "catalog_vehicle": false,
       "asset_class": "generic_vehicle",
@@ -5682,40 +5648,6 @@
           "licence: CC-BY-4.0 (README.md licence statement: | Tesla Model 3 (2018) | 162 | 684k | Ameer Studio (uchiha.321abc) | CC BY 4.0 |)",
           "source: github_discovered_vehicles",
           "asset: github:ahnuchen/auto-atlas:public/models/tesla_2018_model_3.glb"
-        ]
-      }
-    },
-    {
-      "vehicle_id": "volkswagen-passat-b8",
-      "catalog_vehicle": true,
-      "asset_class": "production_vehicle",
-      "brand": "Volkswagen",
-      "model": "Passat",
-      "generation": "B8",
-      "model_years": "2014-2023",
-      "glb": {
-        "file": "assets/vehicles/Europe/Volkswagen/Passat/B8/3d/volkswagen-passat-b8.glb",
-        "sha256": "7109ae0e7c7e999d211c317a301964c7cd462e5e182128e1c2ef3fc9915c5728",
-        "bytes": 229832,
-        "triangles": 3344,
-        "meshes": 2,
-        "licence": "CC-BY-4.0",
-        "source": "github_discovered_vehicles",
-        "source_url": "https://raw.githubusercontent.com/alebarzal/mi-passat/main/tools/passat-model/assets/mudkip.glb",
-        "asset_id": "github:alebarzal/mi-passat:tools/passat-model/assets/mudkip.glb"
-      },
-      "match": {
-        "basis": "source_name_brand_and_model_tokens",
-        "confidence": "verified",
-        "evidence": [
-          "brand tokens in source: volkswagen",
-          "source name: Mudkip mudkip App Android personal para mi Volkswagen Passat B8 (Kotlin + Compose + Filament)",
-          "model phrase in source: passat",
-          "generation tokens in source: b8",
-          "source path: alebarzal/mi-passat tools/passat-model/assets/mudkip.glb App Android personal para mi Volkswagen Passat B8 (Kotlin + Compose + Filament)",
-          "licence: CC-BY-4.0 (README.md licence statement: Easter egg: en el maletero hay un peluche de [Mudkip](https://sketchfab.com/3d-models/mudkip-c42ac43343da4bb78bde122675228c83) de nguyenlouis32 (CC BY 4.0, crédito en Ajustes). El original está en `tools/passat-model/assets/mudkip.glb`; `ea)",
-          "source: github_discovered_vehicles",
-          "asset: github:alebarzal/mi-passat:tools/passat-model/assets/mudkip.glb"
         ]
       }
     }
@@ -11244,6 +11176,7 @@
     "vinfast-vf8",
     "volkswagen-golf-mk7",
     "volkswagen-id3",
+    "volkswagen-passat-b8",
     "volvo-xc90-spa",
     "zeekr-001-first"
   ]

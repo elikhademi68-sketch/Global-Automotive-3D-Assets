@@ -81,5 +81,26 @@
       "oil_filter_rack"
     ],
     "note": "A real Poly Haven model of a real workshop object. It is not the generated placeholder of the same role and it is not claimed to be that product."
+  },
+  "professional_category": "unclassified",
+  "download_status": "downloaded",
+  "conversion_history": [
+    {
+      "step": "pack_gltf_bundle",
+      "tool": "07_TOOLS_AND_CONVERSION/Acquisition/gltf_to_glb.py",
+      "from": "GLTF (1k bundle: .gltf, .bin and textures)",
+      "to": "GLB",
+      "note": "packed into one self-contained GLB with the textures embedded"
+    }
+  ],
+  "asset_quality": {
+    "has_uv": true,
+    "textures": 3,
+    "materials": 1,
+    "pbr": true,
+    "self_contained": true,
+    "triangle_count": 1473,
+    "verdict": "good",
+    "note": "Read from the packed GLB: UV attribute present, embedded textures, materials and no external image URI."
   }
 }

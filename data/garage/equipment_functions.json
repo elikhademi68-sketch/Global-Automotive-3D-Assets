@@ -1,0 +1,2338 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Garage/build_equipment_functions.py",
+  "note": "What every placed equipment item can do in the Garage: its function, its interaction states, which of its fields are measured, which are a designed behaviour, and what is NOT simulated. A visible GLB is never called operational: every entry states its operational_claim as a declared behaviour.",
+  "count": 55,
+  "real_asset_count": 16,
+  "placeholder_count": 39,
+  "obd_interface_note": "The OBD interface is a reference point for the separate OBD-II diagnostics project. That project is not part of this repository and is not merged into the Garage.",
+  "professional_categories": [
+    {
+      "category_id": "two_post_lift",
+      "name": "Two-post hydraulic vehicle lift",
+      "slot": "lifts_and_hoists",
+      "real_assets": [],
+      "real_asset_count": 0,
+      "status": "placeholder_or_none"
+    },
+    {
+      "category_id": "four_post_lift",
+      "name": "Four-post vehicle lift",
+      "slot": "lifts_and_hoists",
+      "real_assets": [],
+      "real_asset_count": 0,
+      "status": "placeholder_or_none"
+    },
+    {
+      "category_id": "scissor_lift",
+      "name": "Scissor lift",
+      "slot": "lifts_and_hoists",
+      "real_assets": [],
+      "real_asset_count": 0,
+      "status": "placeholder_or_none"
+    },
+    {
+      "category_id": "motorcycle_lift",
+      "name": "Motorcycle lift",
+      "slot": "lifts_and_hoists",
+      "real_assets": [],
+      "real_asset_count": 0,
+      "status": "placeholder_or_none"
+    },
+    {
+      "category_id": "tyre_changer",
+      "name": "Tyre changing machine",
+      "slot": "tyre_service",
+      "real_assets": [],
+      "real_asset_count": 0,
+      "status": "placeholder_or_none"
+    },
+    {
+      "category_id": "wheel_balancer",
+      "name": "Wheel balancing machine",
+      "slot": "tyre_service",
+      "real_assets": [],
+      "real_asset_count": 0,
+      "status": "placeholder_or_none"
+    },
+    {
+      "category_id": "obd_scanner",
+      "name": "Professional OBD-II diagnostic scanner",
+      "slot": "electrical_diagnostics",
+      "real_assets": [],
+      "real_asset_count": 0,
+      "status": "placeholder_or_none"
+    },
+    {
+      "category_id": "oscilloscope",
+      "name": "Automotive oscilloscope and multimeter",
+      "slot": "electrical_diagnostics",
+      "real_assets": [],
+      "real_asset_count": 0,
+      "status": "placeholder_or_none"
+    },
+    {
+      "category_id": "battery_charger",
+      "name": "Battery analyzer and charger",
+      "slot": "battery_service",
+      "real_assets": [],
+      "real_asset_count": 0,
+      "status": "placeholder_or_none"
+    },
+    {
+      "category_id": "engine_crane",
+      "name": "Engine crane (shop hoist)",
+      "slot": "lifts_and_hoists",
+      "real_assets": [
+        "G3D-PH-OVERHEAD_CRANE"
+      ],
+      "real_asset_count": 1,
+      "status": "real_asset_acquired"
+    },
+    {
+      "category_id": "engine_stand",
+      "name": "Engine stand",
+      "slot": "workbenches_and_tools",
+      "real_assets": [],
+      "real_asset_count": 0,
+      "status": "placeholder_or_none"
+    },
+    {
+      "category_id": "dyno",
+      "name": "Rolling road / chassis dynamometer",
+      "slot": "dyno_and_tuning",
+      "real_assets": [],
+      "real_asset_count": 0,
+      "status": "placeholder_or_none"
+    },
+    {
+      "category_id": "wheel_alignment",
+      "name": "Wheel alignment equipment",
+      "slot": "tyre_service",
+      "real_assets": [],
+      "real_asset_count": 0,
+      "status": "placeholder_or_none"
+    },
+    {
+      "category_id": "brake_service",
+      "name": "Brake service equipment",
+      "slot": "workbenches_and_tools",
+      "real_assets": [],
+      "real_asset_count": 0,
+      "status": "placeholder_or_none"
+    },
+    {
+      "category_id": "ac_service",
+      "name": "Automotive AC recovery and charging station",
+      "slot": "ventilation",
+      "real_assets": [],
+      "real_asset_count": 0,
+      "status": "placeholder_or_none"
+    },
+    {
+      "category_id": "tool_cabinet",
+      "name": "Professional tool cabinet and workshop bench",
+      "slot": "tool_storage",
+      "real_assets": [
+        "G3D-PH-MEASURING_TAPE_01",
+        "G3D-PH-STEEL_FRAME_SHELVES_01"
+      ],
+      "real_asset_count": 2,
+      "status": "real_asset_acquired"
+    }
+  ],
+  "entries": [
+    {
+      "asset_id": "G3D-GARAGE-AIR-HOSE-REEL",
+      "name": "Air hose reel",
+      "slot": "furniture",
+      "source_type": "generated_placeholder",
+      "function": "furniture",
+      "capability": "seats, storage and small bay items",
+      "interaction": {
+        "states": [
+          "static"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [],
+      "not_simulated": [
+        "anything moving"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/furniture/air_hose_reel/air_hose_reel.glb",
+        "dimensions_m": {
+          "x": 0.52,
+          "y": 1.33,
+          "z": 0.355
+        },
+        "triangle_count": 276,
+        "sha256": "149cbb514d9afc63c5d516d8b55a020646f5656724d4dfb09052d786a8882845"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-BATTERY-CHARGER",
+      "name": "Battery charger cabinet",
+      "slot": "electrical",
+      "source_type": "generated_placeholder",
+      "function": "diagnostic",
+      "capability": "measures electricity and reads fault codes at the bench",
+      "interaction": {
+        "states": [
+          "off",
+          "connected",
+          "reading"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states",
+        "obd_interface_point"
+      ],
+      "not_simulated": [
+        "electrical measurement",
+        "fault code decoding",
+        "live data"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/electrical/battery_charger/battery_charger.glb",
+        "dimensions_m": {
+          "x": 0.62,
+          "y": 1.3,
+          "z": 0.6
+        },
+        "triangle_count": 84,
+        "sha256": "c133a5a2c4dc0e4ba232228bd5880896e18dfb89d670bfa0c16a5cbc693000c5"
+      },
+      "obd_interface": {
+        "port": "vehicle OBD-II socket (16-pin, in the cabin)",
+        "vehicle_anchor": "interior_anchor attachment point",
+        "connection": "a reference for the separate OBD-II diagnostics project; the diagnostics system itself is not part of this repository and is not merged into it"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-BATTERY-TESTER",
+      "name": "Battery tester trolley",
+      "slot": "electrical",
+      "source_type": "generated_placeholder",
+      "function": "diagnostic",
+      "capability": "measures electricity and reads fault codes at the bench",
+      "interaction": {
+        "states": [
+          "off",
+          "connected",
+          "reading"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states",
+        "obd_interface_point"
+      ],
+      "not_simulated": [
+        "electrical measurement",
+        "fault code decoding",
+        "live data"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/electrical/battery_tester/battery_tester.glb",
+        "dimensions_m": {
+          "x": 0.69,
+          "y": 0.79,
+          "z": 0.44
+        },
+        "triangle_count": 120,
+        "sha256": "4250f2a5274acddcbb9132999f33d2d4b126bea88ec13634fc3c27d60a1446a9"
+      },
+      "obd_interface": {
+        "port": "vehicle OBD-II socket (16-pin, in the cabin)",
+        "vehicle_anchor": "interior_anchor attachment point",
+        "connection": "a reference for the separate OBD-II diagnostics project; the diagnostics system itself is not part of this repository and is not merged into it"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-BODY-KIT-DISPLAY",
+      "name": "Body kit display rack",
+      "slot": "tuning",
+      "source_type": "generated_placeholder",
+      "function": "dyno",
+      "capability": "measures power with the driven wheels on rollers",
+      "interaction": {
+        "states": [
+          "idle",
+          "vehicle_loaded",
+          "measuring"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m",
+        "support_height_m"
+      ],
+      "designed_fields": [
+        "interaction_states",
+        "vehicle_positioning"
+      ],
+      "not_simulated": [
+        "roller torque",
+        "power measurement",
+        "tie-down straps"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/tuning/body_kit_display/body_kit_display.glb",
+        "dimensions_m": {
+          "x": 2.3,
+          "y": 1.9,
+          "z": 0.81
+        },
+        "triangle_count": 72,
+        "sha256": "92eee52e2dfc7cb5e1b8ac25fc8bd85e39563b62f7b214662c5b041d919b1e6d"
+      },
+      "vehicle_positioning": {
+        "anchor": "the vehicle bay origin [0, 0, 0] with the forward axis of the vehicle along the rollers",
+        "support_height_m": 0.33,
+        "tie_down_points": "two, either side of the rollers",
+        "note": "a positioning specification for the simulator, not a measured rolling-road installation"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-CUSTOMIZATION-BENCH",
+      "name": "Customization workbench",
+      "slot": "tuning",
+      "source_type": "generated_placeholder",
+      "function": "dyno",
+      "capability": "measures power with the driven wheels on rollers",
+      "interaction": {
+        "states": [
+          "idle",
+          "vehicle_loaded",
+          "measuring"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m",
+        "support_height_m"
+      ],
+      "designed_fields": [
+        "interaction_states",
+        "vehicle_positioning"
+      ],
+      "not_simulated": [
+        "roller torque",
+        "power measurement",
+        "tie-down straps"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/tuning/customization_bench/customization_bench.glb",
+        "dimensions_m": {
+          "x": 1.8,
+          "y": 1.64,
+          "z": 0.8
+        },
+        "triangle_count": 232,
+        "sha256": "1d6a7603688e9d5a878c6ec1d27edc2357cc5afd3a6bd25eff2ee4b5eb55d0e3"
+      },
+      "vehicle_positioning": {
+        "anchor": "the vehicle bay origin [0, 0, 0] with the forward axis of the vehicle along the rollers",
+        "support_height_m": 0.33,
+        "tie_down_points": "two, either side of the rollers",
+        "note": "a positioning specification for the simulator, not a measured rolling-road installation"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-DIAGNOSTIC-SCANNER",
+      "name": "Diagnostic scanner on a cart",
+      "slot": "electrical",
+      "source_type": "generated_placeholder",
+      "function": "diagnostic",
+      "capability": "measures electricity and reads fault codes at the bench",
+      "interaction": {
+        "states": [
+          "off",
+          "connected",
+          "reading"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states",
+        "obd_interface_point"
+      ],
+      "not_simulated": [
+        "electrical measurement",
+        "fault code decoding",
+        "live data"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/electrical/diagnostic_scanner/diagnostic_scanner.glb",
+        "dimensions_m": {
+          "x": 0.76,
+          "y": 1.18,
+          "z": 0.51
+        },
+        "triangle_count": 120,
+        "sha256": "517c48935e3212a8e854c009b561db5666d8399994a2f9edb9dbdbec86b762cf"
+      },
+      "obd_interface": {
+        "port": "vehicle OBD-II socket (16-pin, in the cabin)",
+        "vehicle_anchor": "interior_anchor attachment point",
+        "connection": "a reference for the separate OBD-II diagnostics project; the diagnostics system itself is not part of this repository and is not merged into it"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-DYNO-CONSOLE",
+      "name": "Performance diagnostic console",
+      "slot": "tuning",
+      "source_type": "generated_placeholder",
+      "function": "dyno",
+      "capability": "measures power with the driven wheels on rollers",
+      "interaction": {
+        "states": [
+          "idle",
+          "vehicle_loaded",
+          "measuring"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m",
+        "support_height_m"
+      ],
+      "designed_fields": [
+        "interaction_states",
+        "vehicle_positioning"
+      ],
+      "not_simulated": [
+        "roller torque",
+        "power measurement",
+        "tie-down straps"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/tuning/dyno_console/dyno_console.glb",
+        "dimensions_m": {
+          "x": 1.1,
+          "y": 1.49,
+          "z": 0.62
+        },
+        "triangle_count": 72,
+        "sha256": "6457aabc1fe4a9c4d122d63381fcc490e6c5622ed7d56f8b2ad7a68a8a683bd3"
+      },
+      "vehicle_positioning": {
+        "anchor": "the vehicle bay origin [0, 0, 0] with the forward axis of the vehicle along the rollers",
+        "support_height_m": 0.33,
+        "tie_down_points": "two, either side of the rollers",
+        "note": "a positioning specification for the simulator, not a measured rolling-road installation"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-ECU-TUNING-STATION",
+      "name": "ECU tuning workstation",
+      "slot": "tuning",
+      "source_type": "generated_placeholder",
+      "function": "dyno",
+      "capability": "measures power with the driven wheels on rollers",
+      "interaction": {
+        "states": [
+          "idle",
+          "vehicle_loaded",
+          "measuring"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m",
+        "support_height_m"
+      ],
+      "designed_fields": [
+        "interaction_states",
+        "vehicle_positioning"
+      ],
+      "not_simulated": [
+        "roller torque",
+        "power measurement",
+        "tie-down straps"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/tuning/ecu_tuning_station/ecu_tuning_station.glb",
+        "dimensions_m": {
+          "x": 1.9,
+          "y": 1.53,
+          "z": 0.8
+        },
+        "triangle_count": 108,
+        "sha256": "d59db9e5a9e9ea1d69b6ee7a60e77b3b21e56fc6e97bd075505a99c061a3fe76"
+      },
+      "vehicle_positioning": {
+        "anchor": "the vehicle bay origin [0, 0, 0] with the forward axis of the vehicle along the rollers",
+        "support_height_m": 0.33,
+        "tie_down_points": "two, either side of the rollers",
+        "note": "a positioning specification for the simulator, not a measured rolling-road installation"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-ELECTRICAL-BENCH",
+      "name": "Electrical test bench",
+      "slot": "electrical",
+      "source_type": "generated_placeholder",
+      "function": "diagnostic",
+      "capability": "measures electricity and reads fault codes at the bench",
+      "interaction": {
+        "states": [
+          "off",
+          "connected",
+          "reading"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states",
+        "obd_interface_point"
+      ],
+      "not_simulated": [
+        "electrical measurement",
+        "fault code decoding",
+        "live data"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/electrical/electrical_bench/electrical_bench.glb",
+        "dimensions_m": {
+          "x": 1.8,
+          "y": 1.22,
+          "z": 0.8
+        },
+        "triangle_count": 84,
+        "sha256": "3c1fe4dc097db2a71e95c155198e9b82429ee4798ee5b1cd968837cc086b0888"
+      },
+      "obd_interface": {
+        "port": "vehicle OBD-II socket (16-pin, in the cabin)",
+        "vehicle_anchor": "interior_anchor attachment point",
+        "connection": "a reference for the separate OBD-II diagnostics project; the diagnostics system itself is not part of this repository and is not merged into it"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-ELECTRICAL-CABINET",
+      "name": "Electrical distribution cabinet",
+      "slot": "electrical",
+      "source_type": "generated_placeholder",
+      "function": "diagnostic",
+      "capability": "measures electricity and reads fault codes at the bench",
+      "interaction": {
+        "states": [
+          "off",
+          "connected",
+          "reading"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states",
+        "obd_interface_point"
+      ],
+      "not_simulated": [
+        "electrical measurement",
+        "fault code decoding",
+        "live data"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/electrical/electrical_cabinet/electrical_cabinet.glb",
+        "dimensions_m": {
+          "x": 1.0,
+          "y": 1.85,
+          "z": 0.43
+        },
+        "triangle_count": 84,
+        "sha256": "6ae38fb2f14b719830282278805bc69acef6018a07fad2104426465f8428e967"
+      },
+      "obd_interface": {
+        "port": "vehicle OBD-II socket (16-pin, in the cabin)",
+        "vehicle_anchor": "interior_anchor attachment point",
+        "connection": "a reference for the separate OBD-II diagnostics project; the diagnostics system itself is not part of this repository and is not merged into it"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-ENGINE-HOIST",
+      "name": "Engine hoist (crane)",
+      "slot": "mechanical",
+      "source_type": "generated_placeholder",
+      "function": "workbench",
+      "capability": "a working surface and hand tools",
+      "interaction": {
+        "states": [
+          "idle",
+          "in_use"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "tool physics",
+        "clamping"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/mechanical/engine_hoist/engine_hoist.glb",
+        "dimensions_m": {
+          "x": 1.16,
+          "y": 2.04,
+          "z": 1.73
+        },
+        "triangle_count": 144,
+        "sha256": "506d54474dd0543792742d2bbbe5affdadaf09e83b09c8d19ee5ab45d723a8ac"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-ENGINE-STAND",
+      "name": "Engine stand (workstation)",
+      "slot": "mechanical",
+      "source_type": "generated_placeholder",
+      "function": "workbench",
+      "capability": "a working surface and hand tools",
+      "interaction": {
+        "states": [
+          "idle",
+          "in_use"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "tool physics",
+        "clamping"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/mechanical/engine_stand/engine_stand.glb",
+        "dimensions_m": {
+          "x": 1.02,
+          "y": 1.27,
+          "z": 1.02
+        },
+        "triangle_count": 188,
+        "sha256": "c648baa002186cad9b7eeaf08210232b48d71736051dabee2fc2067884665eba"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-EXHAUST-DISPLAY",
+      "name": "Performance exhaust display",
+      "slot": "tuning",
+      "source_type": "generated_placeholder",
+      "function": "dyno",
+      "capability": "measures power with the driven wheels on rollers",
+      "interaction": {
+        "states": [
+          "idle",
+          "vehicle_loaded",
+          "measuring"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m",
+        "support_height_m"
+      ],
+      "designed_fields": [
+        "interaction_states",
+        "vehicle_positioning"
+      ],
+      "not_simulated": [
+        "roller torque",
+        "power measurement",
+        "tie-down straps"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/tuning/exhaust_display/exhaust_display.glb",
+        "dimensions_m": {
+          "x": 2.29,
+          "y": 1.5,
+          "z": 0.36
+        },
+        "triangle_count": 424,
+        "sha256": "76b11ab6d7850138506acc617b52e4d9d535df4a947740c0aaa18c09f78dff08"
+      },
+      "vehicle_positioning": {
+        "anchor": "the vehicle bay origin [0, 0, 0] with the forward axis of the vehicle along the rollers",
+        "support_height_m": 0.33,
+        "tie_down_points": "two, either side of the rollers",
+        "note": "a positioning specification for the simulator, not a measured rolling-road installation"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-FIRE-EXTINGUISHER",
+      "name": "Fire extinguisher",
+      "slot": "furniture",
+      "source_type": "generated_placeholder",
+      "function": "furniture",
+      "capability": "seats, storage and small bay items",
+      "interaction": {
+        "states": [
+          "static"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [],
+      "not_simulated": [
+        "anything moving"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/furniture/fire_extinguisher/fire_extinguisher.glb",
+        "dimensions_m": {
+          "x": 0.25,
+          "y": 0.635,
+          "z": 0.18
+        },
+        "triangle_count": 196,
+        "sha256": "77a4a7ea7f17eba852f5cc3a335145543a1c1f97347ce1305d74348434ef5f99"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-INSPECTION-LAMP",
+      "name": "Portable inspection lamp",
+      "slot": "lighting",
+      "source_type": "generated_placeholder",
+      "function": "lighting",
+      "capability": "lights the bay",
+      "interaction": {
+        "states": [
+          "off",
+          "on"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "beam profile",
+        "luminous output"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/lighting/inspection_lamp/inspection_lamp.glb",
+        "dimensions_m": {
+          "x": 0.4,
+          "y": 1.49,
+          "z": 0.4
+        },
+        "triangle_count": 60,
+        "sha256": "6de3a066933194540d3966e028219eb888dfbafdb192043ceab9cf4dd210ae3f"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-LED-CEILING-LIGHT",
+      "name": "LED ceiling light batten",
+      "slot": "lighting",
+      "source_type": "generated_placeholder",
+      "function": "lighting",
+      "capability": "lights the bay",
+      "interaction": {
+        "states": [
+          "off",
+          "on"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "beam profile",
+        "luminous output"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+        "dimensions_m": {
+          "x": 1.8,
+          "y": 0.28,
+          "z": 0.26
+        },
+        "triangle_count": 48,
+        "sha256": "293e2504e6c3aaaf5239d278e4ba5275797eab0b4021eb472f425310a489a427"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-LIGHT-TUNNEL-RIG",
+      "name": "Professional automotive lighting rig",
+      "slot": "tuning",
+      "source_type": "generated_placeholder",
+      "function": "dyno",
+      "capability": "measures power with the driven wheels on rollers",
+      "interaction": {
+        "states": [
+          "idle",
+          "vehicle_loaded",
+          "measuring"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m",
+        "support_height_m"
+      ],
+      "designed_fields": [
+        "interaction_states",
+        "vehicle_positioning"
+      ],
+      "not_simulated": [
+        "roller torque",
+        "power measurement",
+        "tie-down straps"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/tuning/light_tunnel_rig/light_tunnel_rig.glb",
+        "dimensions_m": {
+          "x": 2.9,
+          "y": 2.55,
+          "z": 0.42
+        },
+        "triangle_count": 84,
+        "sha256": "10cf8533af7dcebd3a85a4eb937666eeb6ddcb42d890ef8f3d1b3d68e4c93946"
+      },
+      "vehicle_positioning": {
+        "anchor": "the vehicle bay origin [0, 0, 0] with the forward axis of the vehicle along the rollers",
+        "support_height_m": 0.33,
+        "tie_down_points": "two, either side of the rollers",
+        "note": "a positioning specification for the simulator, not a measured rolling-road installation"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-LOW-RISE-SCISSOR-LIFT",
+      "name": "Low-rise scissor lift",
+      "slot": "oil_service",
+      "source_type": "generated_placeholder",
+      "function": "fluid_service",
+      "capability": "handles oil and other workshop fluids",
+      "interaction": {
+        "states": [
+          "idle",
+          "draining"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "fluid flow",
+        "oil volume"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/oil_service/low_rise_scissor_lift/low_rise_scissor_lift.glb",
+        "dimensions_m": {
+          "x": 2.16,
+          "y": 1.105,
+          "z": 3.2
+        },
+        "triangle_count": 96,
+        "sha256": "1471ca2971b065a73a0037c85fafbb0675daef633fbba2665fc6399f4b202bea"
+      },
+      "support_height_m": 0.48,
+      "lift_range_m": {
+        "min": 0.0,
+        "max": 0.48
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-OFFICE-CHAIR",
+      "name": "Office chair",
+      "slot": "furniture",
+      "source_type": "generated_placeholder",
+      "function": "furniture",
+      "capability": "seats, storage and small bay items",
+      "interaction": {
+        "states": [
+          "static"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [],
+      "not_simulated": [
+        "anything moving"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/furniture/office_chair/office_chair.glb",
+        "dimensions_m": {
+          "x": 0.62,
+          "y": 1.005,
+          "z": 0.58
+        },
+        "triangle_count": 152,
+        "sha256": "006148df70a282c32aedd41ebd1689783ed02c296820b3b043aaaa10bb0edafe"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-OIL-DISPENSING-STATION",
+      "name": "Oil dispensing station",
+      "slot": "oil_service",
+      "source_type": "generated_placeholder",
+      "function": "fluid_service",
+      "capability": "handles oil and other workshop fluids",
+      "interaction": {
+        "states": [
+          "idle",
+          "draining"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "fluid flow",
+        "oil volume"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/oil_service/oil_dispensing_station/oil_dispensing_station.glb",
+        "dimensions_m": {
+          "x": 0.95,
+          "y": 1.32,
+          "z": 0.67
+        },
+        "triangle_count": 140,
+        "sha256": "1b29cc6bdac0626070688c72028817d382903bb6637e7b000998ce29e037c288"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-OIL-DRAIN-UNIT",
+      "name": "Mobile oil drain unit",
+      "slot": "oil_service",
+      "source_type": "generated_placeholder",
+      "function": "fluid_service",
+      "capability": "handles oil and other workshop fluids",
+      "interaction": {
+        "states": [
+          "idle",
+          "draining"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "fluid flow",
+        "oil volume"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/oil_service/oil_drain_unit/oil_drain_unit.glb",
+        "dimensions_m": {
+          "x": 0.74,
+          "y": 1.19,
+          "z": 1.06
+        },
+        "triangle_count": 232,
+        "sha256": "7ad532a64dd6009a2704dc9a9f8f65f77fbb8dad5a2480f56c895d5853d0ea01"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-OIL-FILTER-RACK",
+      "name": "Oil filter tool rack",
+      "slot": "oil_service",
+      "source_type": "generated_placeholder",
+      "function": "fluid_service",
+      "capability": "handles oil and other workshop fluids",
+      "interaction": {
+        "states": [
+          "idle",
+          "draining"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "fluid flow",
+        "oil volume"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/oil_service/oil_filter_rack/oil_filter_rack.glb",
+        "dimensions_m": {
+          "x": 1.0,
+          "y": 1.22,
+          "z": 0.5
+        },
+        "triangle_count": 368,
+        "sha256": "5e1da1fe6f76740c98ec3ee9e605034c31de3367c2ba6f72f89cf332ae5d0d18"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-OIL-STORAGE-TANK",
+      "name": "Oil storage tank on a spill bund",
+      "slot": "oil_service",
+      "source_type": "generated_placeholder",
+      "function": "fluid_service",
+      "capability": "handles oil and other workshop fluids",
+      "interaction": {
+        "states": [
+          "idle",
+          "draining"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "fluid flow",
+        "oil volume"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/oil_service/oil_storage_tank/oil_storage_tank.glb",
+        "dimensions_m": {
+          "x": 0.9,
+          "y": 1.34,
+          "z": 0.9
+        },
+        "triangle_count": 208,
+        "sha256": "c7d2475b546a50d509b5ae4e155417296c52de435a30d0fec768ac0a9bee09d6"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-OSCILLOSCOPE",
+      "name": "Oscilloscope on a mobile stand",
+      "slot": "electrical",
+      "source_type": "generated_placeholder",
+      "function": "diagnostic",
+      "capability": "measures electricity and reads fault codes at the bench",
+      "interaction": {
+        "states": [
+          "off",
+          "connected",
+          "reading"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states",
+        "obd_interface_point"
+      ],
+      "not_simulated": [
+        "electrical measurement",
+        "fault code decoding",
+        "live data"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/electrical/oscilloscope/oscilloscope.glb",
+        "dimensions_m": {
+          "x": 0.7,
+          "y": 1.41,
+          "z": 0.5
+        },
+        "triangle_count": 96,
+        "sha256": "0a9f740b91f55aef25b1844f841773904f941787044ddc068f821485ce0f9332"
+      },
+      "obd_interface": {
+        "port": "vehicle OBD-II socket (16-pin, in the cabin)",
+        "vehicle_anchor": "interior_anchor attachment point",
+        "connection": "a reference for the separate OBD-II diagnostics project; the diagnostics system itself is not part of this repository and is not merged into it"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-PARTS-RACK",
+      "name": "Parts rack (shelving)",
+      "slot": "mechanical",
+      "source_type": "generated_placeholder",
+      "function": "workbench",
+      "capability": "a working surface and hand tools",
+      "interaction": {
+        "states": [
+          "idle",
+          "in_use"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "tool physics",
+        "clamping"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/mechanical/parts_rack/parts_rack.glb",
+        "dimensions_m": {
+          "x": 1.88,
+          "y": 2.1,
+          "z": 0.68
+        },
+        "triangle_count": 120,
+        "sha256": "7f0271f0caee362fede6700d564131bde336054942c7805ab4672374fbf42bd1"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-ROLLING-ROAD",
+      "name": "Rolling road (dyno) rollers",
+      "slot": "tuning",
+      "source_type": "generated_placeholder",
+      "function": "dyno",
+      "capability": "measures power with the driven wheels on rollers",
+      "interaction": {
+        "states": [
+          "idle",
+          "vehicle_loaded",
+          "measuring"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m",
+        "support_height_m"
+      ],
+      "designed_fields": [
+        "interaction_states",
+        "vehicle_positioning"
+      ],
+      "not_simulated": [
+        "roller torque",
+        "power measurement",
+        "tie-down straps"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/tuning/rolling_road/rolling_road.glb",
+        "dimensions_m": {
+          "x": 2.82,
+          "y": 1.01,
+          "z": 3.2
+        },
+        "triangle_count": 96,
+        "sha256": "09bc57ef9fd4f7021138e088d358874621a742312123bdce3371ea9541c6ef49"
+      },
+      "support_height_m": 0.33,
+      "lift_range_m": {
+        "min": 0.0,
+        "max": 0.33
+      },
+      "vehicle_positioning": {
+        "anchor": "the vehicle bay origin [0, 0, 0] with the forward axis of the vehicle along the rollers",
+        "support_height_m": 0.33,
+        "tie_down_points": "two, either side of the rollers",
+        "note": "a positioning specification for the simulator, not a measured rolling-road installation"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-SPOILER-DISPLAY",
+      "name": "Spoiler display rack",
+      "slot": "tuning",
+      "source_type": "generated_placeholder",
+      "function": "dyno",
+      "capability": "measures power with the driven wheels on rollers",
+      "interaction": {
+        "states": [
+          "idle",
+          "vehicle_loaded",
+          "measuring"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m",
+        "support_height_m"
+      ],
+      "designed_fields": [
+        "interaction_states",
+        "vehicle_positioning"
+      ],
+      "not_simulated": [
+        "roller torque",
+        "power measurement",
+        "tie-down straps"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/tuning/spoiler_display/spoiler_display.glb",
+        "dimensions_m": {
+          "x": 1.88,
+          "y": 1.7,
+          "z": 0.65
+        },
+        "triangle_count": 72,
+        "sha256": "ee318e8d58780eb3d271b52da937c0c4308963dd39d0183a5268601a9872e964"
+      },
+      "vehicle_positioning": {
+        "anchor": "the vehicle bay origin [0, 0, 0] with the forward axis of the vehicle along the rollers",
+        "support_height_m": 0.33,
+        "tie_down_points": "two, either side of the rollers",
+        "note": "a positioning specification for the simulator, not a measured rolling-road installation"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-STOOL",
+      "name": "Workshop stool",
+      "slot": "furniture",
+      "source_type": "generated_placeholder",
+      "function": "furniture",
+      "capability": "seats, storage and small bay items",
+      "interaction": {
+        "states": [
+          "static"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [],
+      "not_simulated": [
+        "anything moving"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/furniture/stool/stool.glb",
+        "dimensions_m": {
+          "x": 0.48,
+          "y": 0.6,
+          "z": 0.48
+        },
+        "triangle_count": 288,
+        "sha256": "34336e9793ee8ec7afaf10a101a10efcb5659758809eb5d8080122924170d4df"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-STORAGE-CABINET",
+      "name": "Storage cabinet",
+      "slot": "oil_service",
+      "source_type": "generated_placeholder",
+      "function": "fluid_service",
+      "capability": "handles oil and other workshop fluids",
+      "interaction": {
+        "states": [
+          "idle",
+          "draining"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "fluid flow",
+        "oil volume"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/oil_service/storage_cabinet/storage_cabinet.glb",
+        "dimensions_m": {
+          "x": 0.9,
+          "y": 1.9,
+          "z": 0.52
+        },
+        "triangle_count": 72,
+        "sha256": "85a654b178026f5974b10312b07bea55f688c826ad5fe58930c7c18a35bb7525"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-TOOL-CABINET",
+      "name": "Mechanic tool cabinet",
+      "slot": "mechanical",
+      "source_type": "generated_placeholder",
+      "function": "workbench",
+      "capability": "a working surface and hand tools",
+      "interaction": {
+        "states": [
+          "idle",
+          "in_use"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "tool physics",
+        "clamping"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/mechanical/tool_cabinet/tool_cabinet.glb",
+        "dimensions_m": {
+          "x": 1.2,
+          "y": 1.16,
+          "z": 0.55
+        },
+        "triangle_count": 120,
+        "sha256": "906d02e898ca3e76f0af9781dc5841cdd94f0667a4c9f75d5e155c2ead578057"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-TRANSMISSION-JACK",
+      "name": "Transmission jack",
+      "slot": "mechanical",
+      "source_type": "generated_placeholder",
+      "function": "workbench",
+      "capability": "a working surface and hand tools",
+      "interaction": {
+        "states": [
+          "idle",
+          "in_use"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "tool physics",
+        "clamping"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/mechanical/transmission_jack/transmission_jack.glb",
+        "dimensions_m": {
+          "x": 0.6,
+          "y": 1.4,
+          "z": 0.9
+        },
+        "triangle_count": 96,
+        "sha256": "6c8ed6540c950fa5e0b2d64dbf96282016d8ebc651b063d00e47a091f071e2a7"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-TWO-POST-LIFT",
+      "name": "Two-post vehicle lift",
+      "slot": "mechanical",
+      "source_type": "generated_placeholder",
+      "function": "workbench",
+      "capability": "a working surface and hand tools",
+      "interaction": {
+        "states": [
+          "idle",
+          "in_use"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "tool physics",
+        "clamping"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/mechanical/two_post_lift/two_post_lift.glb",
+        "dimensions_m": {
+          "x": 3.5,
+          "y": 3.76,
+          "z": 1.7
+        },
+        "triangle_count": 132,
+        "sha256": "6a514388c71866db6556e0d06a9501e037f1e573189c1c2638fa9ac9a32defb7"
+      },
+      "support_height_m": 1.09,
+      "lift_range_m": {
+        "min": 0.0,
+        "max": 1.09
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-TYRE-CHANGER",
+      "name": "Tyre changer",
+      "slot": "tuning",
+      "source_type": "generated_placeholder",
+      "function": "dyno",
+      "capability": "measures power with the driven wheels on rollers",
+      "interaction": {
+        "states": [
+          "idle",
+          "vehicle_loaded",
+          "measuring"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m",
+        "support_height_m"
+      ],
+      "designed_fields": [
+        "interaction_states",
+        "vehicle_positioning"
+      ],
+      "not_simulated": [
+        "roller torque",
+        "power measurement",
+        "tie-down straps"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/tuning/tyre_changer/tyre_changer.glb",
+        "dimensions_m": {
+          "x": 1.07,
+          "y": 1.945,
+          "z": 1.05
+        },
+        "triangle_count": 152,
+        "sha256": "6c5b2a0ee9174e7a5952f6451b6a65c0796051c6df94454651d16d483fb18e0c"
+      },
+      "vehicle_positioning": {
+        "anchor": "the vehicle bay origin [0, 0, 0] with the forward axis of the vehicle along the rollers",
+        "support_height_m": 0.33,
+        "tie_down_points": "two, either side of the rollers",
+        "note": "a positioning specification for the simulator, not a measured rolling-road installation"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-TYRE-STACK",
+      "name": "Tyre stack",
+      "slot": "furniture",
+      "source_type": "generated_placeholder",
+      "function": "furniture",
+      "capability": "seats, storage and small bay items",
+      "interaction": {
+        "states": [
+          "static"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [],
+      "not_simulated": [
+        "anything moving"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/furniture/tyre_stack/tyre_stack.glb",
+        "dimensions_m": {
+          "x": 0.7,
+          "y": 0.89,
+          "z": 0.7
+        },
+        "triangle_count": 332,
+        "sha256": "08a5c033936b8958ce4c22bf650773928ed82189df1fbd3898cda41a1118b1a3"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-WALL-CLOCK",
+      "name": "Wall clock",
+      "slot": "furniture",
+      "source_type": "generated_placeholder",
+      "function": "furniture",
+      "capability": "seats, storage and small bay items",
+      "interaction": {
+        "states": [
+          "static"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [],
+      "not_simulated": [
+        "anything moving"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/furniture/wall_clock/wall_clock.glb",
+        "dimensions_m": {
+          "x": 0.48,
+          "y": 0.48,
+          "z": 0.085
+        },
+        "triangle_count": 184,
+        "sha256": "274c32677d936d1ba2788f6c08643f305b421c15180eb0d2bfac333e60a56532"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-WHEEL-BALANCER",
+      "name": "Wheel balancer",
+      "slot": "tuning",
+      "source_type": "generated_placeholder",
+      "function": "dyno",
+      "capability": "measures power with the driven wheels on rollers",
+      "interaction": {
+        "states": [
+          "idle",
+          "vehicle_loaded",
+          "measuring"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m",
+        "support_height_m"
+      ],
+      "designed_fields": [
+        "interaction_states",
+        "vehicle_positioning"
+      ],
+      "not_simulated": [
+        "roller torque",
+        "power measurement",
+        "tie-down straps"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/tuning/wheel_balancer/wheel_balancer.glb",
+        "dimensions_m": {
+          "x": 1.14,
+          "y": 1.28,
+          "z": 0.77
+        },
+        "triangle_count": 140,
+        "sha256": "8551ef7ed5afb7c7939d937d35e6b4aebcf050d4d2ea35e97b7d6d5d8fb6037b"
+      },
+      "vehicle_positioning": {
+        "anchor": "the vehicle bay origin [0, 0, 0] with the forward axis of the vehicle along the rollers",
+        "support_height_m": 0.33,
+        "tie_down_points": "two, either side of the rollers",
+        "note": "a positioning specification for the simulator, not a measured rolling-road installation"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-WHEEL-DISPLAY-RACK",
+      "name": "Wheel and tyre display rack",
+      "slot": "tuning",
+      "source_type": "generated_placeholder",
+      "function": "dyno",
+      "capability": "measures power with the driven wheels on rollers",
+      "interaction": {
+        "states": [
+          "idle",
+          "vehicle_loaded",
+          "measuring"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m",
+        "support_height_m"
+      ],
+      "designed_fields": [
+        "interaction_states",
+        "vehicle_positioning"
+      ],
+      "not_simulated": [
+        "roller torque",
+        "power measurement",
+        "tie-down straps"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/tuning/wheel_display_rack/wheel_display_rack.glb",
+        "dimensions_m": {
+          "x": 2.1,
+          "y": 2.03,
+          "z": 0.4
+        },
+        "triangle_count": 460,
+        "sha256": "3dc9da3c4b05197061ca897870dca36ffa11b9b6fcc6d5730127574dceba4834"
+      },
+      "vehicle_positioning": {
+        "anchor": "the vehicle bay origin [0, 0, 0] with the forward axis of the vehicle along the rollers",
+        "support_height_m": 0.33,
+        "tie_down_points": "two, either side of the rollers",
+        "note": "a positioning specification for the simulator, not a measured rolling-road installation"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-WIRING-STATION",
+      "name": "Wiring and harness station",
+      "slot": "electrical",
+      "source_type": "generated_placeholder",
+      "function": "diagnostic",
+      "capability": "measures electricity and reads fault codes at the bench",
+      "interaction": {
+        "states": [
+          "off",
+          "connected",
+          "reading"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states",
+        "obd_interface_point"
+      ],
+      "not_simulated": [
+        "electrical measurement",
+        "fault code decoding",
+        "live data"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/electrical/wiring_station/wiring_station.glb",
+        "dimensions_m": {
+          "x": 1.6,
+          "y": 1.78,
+          "z": 0.7
+        },
+        "triangle_count": 164,
+        "sha256": "99d66711815037dc868dce84187a1bf2928c45654035a2c59f4f264f6276969e"
+      },
+      "obd_interface": {
+        "port": "vehicle OBD-II socket (16-pin, in the cabin)",
+        "vehicle_anchor": "interior_anchor attachment point",
+        "connection": "a reference for the separate OBD-II diagnostics project; the diagnostics system itself is not part of this repository and is not merged into it"
+      }
+    },
+    {
+      "asset_id": "G3D-GARAGE-WORKBENCH",
+      "name": "Workbench",
+      "slot": "furniture",
+      "source_type": "generated_placeholder",
+      "function": "furniture",
+      "capability": "seats, storage and small bay items",
+      "interaction": {
+        "states": [
+          "static"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [],
+      "not_simulated": [
+        "anything moving"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/garage_equipment/furniture/workbench/workbench.glb",
+        "dimensions_m": {
+          "x": 1.8,
+          "y": 1.16,
+          "z": 0.8
+        },
+        "triangle_count": 72,
+        "sha256": "b07514882ca6dac9d7395339e621b46789f3340d9a5d70829b14943bbeae0afd"
+      }
+    },
+    {
+      "asset_id": "G3D-PH-TIRE_PUMP",
+      "name": "Tire Pump",
+      "slot": "air_and_pneumatics",
+      "source_type": "acquired_real_asset",
+      "function": "air_service",
+      "capability": "compressed air and tyre inflation",
+      "interaction": {
+        "states": [
+          "off",
+          "running"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "air pressure",
+        "hose behaviour"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/acquired/equipment/air_and_pneumatics/G3D-PH-TIRE_PUMP/G3D-PH-TIRE_PUMP.glb",
+        "dimensions_m": {
+          "x": 0.2549,
+          "y": 0.101,
+          "z": 0.5795
+        },
+        "triangle_count": 6572,
+        "sha256": "94c3a7ba88a383434ac043f292f0099c316c4a4fb726587932132abff68f821d"
+      },
+      "professional_category": "unclassified",
+      "creator": "Garrison Gager (Poly Haven)",
+      "license": "CC0-1.0"
+    },
+    {
+      "asset_id": "G3D-PH-OVERHEAD_CRANE",
+      "name": "Overhead Crane",
+      "slot": "lifts_and_hoists",
+      "source_type": "acquired_real_asset",
+      "function": "lift",
+      "capability": "moves the vehicle vertically and holds it for work underneath",
+      "interaction": {
+        "states": [
+          "lowered",
+          "raised"
+        ],
+        "controlled_by": "the lift button in the HUD",
+        "safe_positioning": "the vehicle stays in the vehicle bay; the lift does not move it sideways"
+      },
+      "measured_fields": [
+        "support_height_m"
+      ],
+      "designed_fields": [
+        "raise_lower_state"
+      ],
+      "not_simulated": [
+        "hydraulic forces",
+        "load capacity",
+        "locking latches",
+        "arm position"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/acquired/equipment/lifts_and_hoists/G3D-PH-OVERHEAD_CRANE/G3D-PH-OVERHEAD_CRANE.glb",
+        "dimensions_m": {
+          "x": 12.4917,
+          "y": 4.0,
+          "z": 5.1326
+        },
+        "triangle_count": 89964,
+        "sha256": "ffd457a581d8d6be8a8348b4ef70314580f859561b0a663f25287de933619c4a"
+      },
+      "professional_category": "engine_crane",
+      "creator": "Timothy3D (Poly Haven)",
+      "license": "CC0-1.0"
+    },
+    {
+      "asset_id": "G3D-PH-LANTERN_01",
+      "name": "Lantern 01",
+      "slot": "lighting",
+      "source_type": "acquired_real_asset",
+      "function": "lighting",
+      "capability": "lights the bay",
+      "interaction": {
+        "states": [
+          "off",
+          "on"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "beam profile",
+        "luminous output"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/acquired/equipment/lighting/G3D-PH-LANTERN_01/G3D-PH-LANTERN_01.glb",
+        "dimensions_m": {
+          "x": 0.1221,
+          "y": 0.0972,
+          "z": 0.2942
+        },
+        "triangle_count": 33902,
+        "sha256": "ab729c83274eff73be93cce64dcb9338919ce450c11b4a33b29f1b985e07a15c"
+      },
+      "professional_category": "unclassified",
+      "creator": "Rajil Jose Macatangay (Poly Haven)",
+      "license": "CC0-1.0"
+    },
+    {
+      "asset_id": "G3D-PH-LIGHTBULB_01",
+      "name": "Lightbulb 01",
+      "slot": "lighting",
+      "source_type": "acquired_real_asset",
+      "function": "lighting",
+      "capability": "lights the bay",
+      "interaction": {
+        "states": [
+          "off",
+          "on"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "beam profile",
+        "luminous output"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/acquired/equipment/lighting/G3D-PH-LIGHTBULB_01/G3D-PH-LIGHTBULB_01.glb",
+        "dimensions_m": {
+          "x": 0.06,
+          "y": 0.06,
+          "z": 0.1003
+        },
+        "triangle_count": 4372,
+        "sha256": "65ed40a7fcde19b79230745ab6d82ccd11fd12ddbbd466e37232e32f5abf1ab2"
+      },
+      "professional_category": "unclassified",
+      "creator": "Josh Dean (Poly Haven)",
+      "license": "CC0-1.0"
+    },
+    {
+      "asset_id": "G3D-PH-MODERN_CEILING_LAMP_01",
+      "name": "Modern Ceiling Lamp 01",
+      "slot": "lighting",
+      "source_type": "acquired_real_asset",
+      "function": "lighting",
+      "capability": "lights the bay",
+      "interaction": {
+        "states": [
+          "off",
+          "on"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "beam profile",
+        "luminous output"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/acquired/equipment/lighting/G3D-PH-MODERN_CEILING_LAMP_01/G3D-PH-MODERN_CEILING_LAMP_01.glb",
+        "dimensions_m": {
+          "x": 0.4316,
+          "y": 0.4317,
+          "z": 0.9516
+        },
+        "triangle_count": 5602,
+        "sha256": "4e384c8d58881c942783d7f6b0bca0b32ab05e2a519e56b1f87bc4401fc297d6"
+      },
+      "professional_category": "unclassified",
+      "creator": "James Ray Cock (Poly Haven)",
+      "license": "CC0-1.0"
+    },
+    {
+      "asset_id": "G3D-PH-BARREL_01",
+      "name": "Barrel_01",
+      "slot": "oil_service",
+      "source_type": "acquired_real_asset",
+      "function": "fluid_service",
+      "capability": "handles oil and other workshop fluids",
+      "interaction": {
+        "states": [
+          "idle",
+          "draining"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "fluid flow",
+        "oil volume"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/acquired/equipment/oil_service/G3D-PH-BARREL_01/G3D-PH-BARREL_01.glb",
+        "dimensions_m": {
+          "x": 0.563,
+          "y": 0.563,
+          "z": 0.88
+        },
+        "triangle_count": 2682,
+        "sha256": "86c74e00b22de2ce1da5507b98f9179814d3f76631fa064980a3b09108af4d89"
+      },
+      "professional_category": "unclassified",
+      "creator": "Jorge Camacho (Poly Haven)",
+      "license": "CC0-1.0"
+    },
+    {
+      "asset_id": "G3D-PH-BARREL_02",
+      "name": "Barrel 02",
+      "slot": "oil_service",
+      "source_type": "acquired_real_asset",
+      "function": "fluid_service",
+      "capability": "handles oil and other workshop fluids",
+      "interaction": {
+        "states": [
+          "idle",
+          "draining"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "fluid flow",
+        "oil volume"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/acquired/equipment/oil_service/G3D-PH-BARREL_02/G3D-PH-BARREL_02.glb",
+        "dimensions_m": {
+          "x": 0.4882,
+          "y": 0.4846,
+          "z": 0.88
+        },
+        "triangle_count": 2688,
+        "sha256": "55a9d26bb16a50268974369363c3dfd14ee9fc4531ac55ea8ada693b2c5337cd"
+      },
+      "professional_category": "unclassified",
+      "creator": "Jorge Camacho (Poly Haven)",
+      "license": "CC0-1.0"
+    },
+    {
+      "asset_id": "G3D-PH-BARREL_03",
+      "name": "Barrel 03",
+      "slot": "oil_service",
+      "source_type": "acquired_real_asset",
+      "function": "fluid_service",
+      "capability": "handles oil and other workshop fluids",
+      "interaction": {
+        "states": [
+          "idle",
+          "draining"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "fluid flow",
+        "oil volume"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/acquired/equipment/oil_service/G3D-PH-BARREL_03/G3D-PH-BARREL_03.glb",
+        "dimensions_m": {
+          "x": 0.6339,
+          "y": 0.6386,
+          "z": 0.9305
+        },
+        "triangle_count": 1473,
+        "sha256": "7db3b6cd60cb66889394516eeed860f2d886982913dfd930989bf97983d45d43"
+      },
+      "professional_category": "unclassified",
+      "creator": "Serhii Khromov (Poly Haven)",
+      "license": "CC0-1.0"
+    },
+    {
+      "asset_id": "G3D-PH-WINE_BARREL_01",
+      "name": "Wine Barrel 01",
+      "slot": "oil_service",
+      "source_type": "acquired_real_asset",
+      "function": "fluid_service",
+      "capability": "handles oil and other workshop fluids",
+      "interaction": {
+        "states": [
+          "idle",
+          "draining"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "fluid flow",
+        "oil volume"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/acquired/equipment/oil_service/G3D-PH-WINE_BARREL_01/G3D-PH-WINE_BARREL_01.glb",
+        "dimensions_m": {
+          "x": 0.7419,
+          "y": 0.756,
+          "z": 0.8713
+        },
+        "triangle_count": 10820,
+        "sha256": "2d2ba98fcca03651922ea7e75736d668dd7612788b297f87d72d58ea912fff5e"
+      },
+      "professional_category": "unclassified",
+      "creator": "James Ray Cock (Poly Haven)",
+      "license": "CC0-1.0"
+    },
+    {
+      "asset_id": "G3D-PH-MEASURING_TAPE_01",
+      "name": "Measuring Tape 01",
+      "slot": "tool_storage",
+      "source_type": "acquired_real_asset",
+      "function": "storage",
+      "capability": "holds tools in the bay",
+      "interaction": {
+        "states": [
+          "closed",
+          "open"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "drawer motion",
+        "inventory"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/acquired/equipment/tool_storage/G3D-PH-MEASURING_TAPE_01/G3D-PH-MEASURING_TAPE_01.glb",
+        "dimensions_m": {
+          "x": 0.0406,
+          "y": 0.1694,
+          "z": 0.0734
+        },
+        "triangle_count": 2868,
+        "sha256": "5f749bc436aaa8f81649bf62d941036dbe45bee98988be159aa64408b30cad49"
+      },
+      "professional_category": "tool_cabinet",
+      "creator": "Kuutti Siitonen (Poly Haven)",
+      "license": "CC0-1.0"
+    },
+    {
+      "asset_id": "G3D-PH-STEEL_FRAME_SHELVES_01",
+      "name": "Steel Frame Shelves 01",
+      "slot": "tool_storage",
+      "source_type": "acquired_real_asset",
+      "function": "storage",
+      "capability": "holds tools in the bay",
+      "interaction": {
+        "states": [
+          "closed",
+          "open"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "drawer motion",
+        "inventory"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/acquired/equipment/tool_storage/G3D-PH-STEEL_FRAME_SHELVES_01/G3D-PH-STEEL_FRAME_SHELVES_01.glb",
+        "dimensions_m": {
+          "x": 1.0974,
+          "y": 0.5021,
+          "z": 2.1405
+        },
+        "triangle_count": 4348,
+        "sha256": "8e06d5556c5e0ae3ec03e260c5d8b58e0538b0a587397b0bcfe784f0abf807db"
+      },
+      "professional_category": "tool_cabinet",
+      "creator": "James Ray Cock (Poly Haven)",
+      "license": "CC0-1.0"
+    },
+    {
+      "asset_id": "G3D-PH-OLD_TYRE",
+      "name": "Old Tyre",
+      "slot": "tyre_service",
+      "source_type": "acquired_real_asset",
+      "function": "tyre_service",
+      "capability": "tyre inflation, tyre and wheel swapping",
+      "interaction": {
+        "states": [
+          "idle",
+          "loaded",
+          "spinning"
+        ],
+        "controlled_by": "the customization panel (wheel and tyre swap)"
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "bead breaking",
+        "balancing spin",
+        "rim clamping",
+        "tyre pressure"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/acquired/equipment/tyre_service/G3D-PH-OLD_TYRE/G3D-PH-OLD_TYRE.glb",
+        "dimensions_m": {
+          "x": 0.6,
+          "y": 0.165,
+          "z": 0.6
+        },
+        "triangle_count": 2880,
+        "sha256": "1c8761858fa991bc0a3019633179f0230fbfe85b9eed24579fa8e511ea0f4831"
+      },
+      "professional_category": "unclassified",
+      "creator": "MP (Poly Haven)",
+      "license": "CC0-1.0"
+    },
+    {
+      "asset_id": "G3D-PH-WOODEN_AXE",
+      "name": "Wooden Axe",
+      "slot": "tyre_service",
+      "source_type": "acquired_real_asset",
+      "function": "tyre_service",
+      "capability": "tyre inflation, tyre and wheel swapping",
+      "interaction": {
+        "states": [
+          "idle",
+          "loaded",
+          "spinning"
+        ],
+        "controlled_by": "the customization panel (wheel and tyre swap)"
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "bead breaking",
+        "balancing spin",
+        "rim clamping",
+        "tyre pressure"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/acquired/equipment/tyre_service/G3D-PH-WOODEN_AXE/G3D-PH-WOODEN_AXE.glb",
+        "dimensions_m": {
+          "x": 0.0472,
+          "y": 0.2143,
+          "z": 0.6303
+        },
+        "triangle_count": 3348,
+        "sha256": "973bb8f483bcc37305d6598e1471baa617514301532b1dbc4afc4e531292dd44"
+      },
+      "professional_category": "unclassified",
+      "creator": "Ulan Cabanilla (Poly Haven)",
+      "license": "CC0-1.0"
+    },
+    {
+      "asset_id": "G3D-PH-CROWBAR_01",
+      "name": "Crowbar 01",
+      "slot": "workbenches_and_tools",
+      "source_type": "acquired_real_asset",
+      "function": "workbench",
+      "capability": "a working surface and hand tools",
+      "interaction": {
+        "states": [
+          "idle",
+          "in_use"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "tool physics",
+        "clamping"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/acquired/equipment/workbenches_and_tools/G3D-PH-CROWBAR_01/G3D-PH-CROWBAR_01.glb",
+        "dimensions_m": {
+          "x": 0.0404,
+          "y": 0.1276,
+          "z": 0.5554
+        },
+        "triangle_count": 2300,
+        "sha256": "35c16aa8fbfcd6d9149fc5968d50537d84424374cb7e92e52c2d7f638dbe029c"
+      },
+      "professional_category": "unclassified",
+      "creator": "Alexander Otterbeck (Poly Haven)",
+      "license": "CC0-1.0"
+    },
+    {
+      "asset_id": "G3D-PH-PIPE_WRENCH",
+      "name": "Pipe Wrench",
+      "slot": "workbenches_and_tools",
+      "source_type": "acquired_real_asset",
+      "function": "workbench",
+      "capability": "a working surface and hand tools",
+      "interaction": {
+        "states": [
+          "idle",
+          "in_use"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "tool physics",
+        "clamping"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/acquired/equipment/workbenches_and_tools/G3D-PH-PIPE_WRENCH/G3D-PH-PIPE_WRENCH.glb",
+        "dimensions_m": {
+          "x": 0.084,
+          "y": 0.0343,
+          "z": 0.4047
+        },
+        "triangle_count": 10746,
+        "sha256": "fd0c2316f85cfb5426584a03ee1f3433392047889b33f944e485aa4575f484d5"
+      },
+      "professional_category": "unclassified",
+      "creator": "Will Evarts (Poly Haven)",
+      "license": "CC0-1.0"
+    },
+    {
+      "asset_id": "G3D-PH-WOODEN_HAMMER_01",
+      "name": "Wooden Hammer 01",
+      "slot": "workbenches_and_tools",
+      "source_type": "acquired_real_asset",
+      "function": "workbench",
+      "capability": "a working surface and hand tools",
+      "interaction": {
+        "states": [
+          "idle",
+          "in_use"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "tool physics",
+        "clamping"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/acquired/equipment/workbenches_and_tools/G3D-PH-WOODEN_HAMMER_01/G3D-PH-WOODEN_HAMMER_01.glb",
+        "dimensions_m": {
+          "x": 0.1118,
+          "y": 0.0234,
+          "z": 0.2792
+        },
+        "triangle_count": 3617,
+        "sha256": "89cdee2201d36db1c66bfe23bd41031007a55c76675a44497495843bafd388ea"
+      },
+      "professional_category": "unclassified",
+      "creator": "James Ray Cock (Poly Haven)",
+      "license": "CC0-1.0"
+    }
+  ]
+}

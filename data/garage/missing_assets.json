@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "generated_by": "07_TOOLS_AND_CONVERSION/Garage/report_missing_assets.py",
   "note": "What the garage still lacks: a slot is 'placeholder_only' when only its generated class-D stand-in exists. A rejected candidate is not an asset.",
-  "real_equipment_assets": 15,
+  "real_equipment_assets": 16,
   "real_material_sets": 9,
   "placeholder_assets": 39,
   "slots_with_real_assets": 7,
@@ -45,16 +45,7 @@
       ],
       "status": "real_asset_acquired",
       "note": "Real CC0 assets are stored for this slot.",
-      "rejected_candidates": [
-        "wooden_barrels_01: over the per-slot cap",
-        "small_oil_can_01: over the per-slot cap",
-        "lubricant_spray: over the per-slot cap",
-        "compost_bag_02: over the per-slot cap",
-        "small_lpg_tank: over the per-slot cap",
-        "metal_jerrycan: over the per-slot cap",
-        "cleaner_tin_01: over the per-slot cap",
-        "drain_cleaner: over the per-slot cap"
-      ]
+      "rejected_candidates": []
     },
     {
       "slot": "electrical_diagnostics",
@@ -71,7 +62,6 @@
       "status": "placeholder_only",
       "note": "Only the generated class-D placeholder covers this slot. Poly Haven publishes no model of this equipment; a real asset needs a source that offers it under a redistribution-permitting licence.",
       "rejected_candidates": [
-        "modular_electric_cables: duplicate SHA-256 of an asset already stored",
         "retro_multimeter: duplicate SHA-256 of an asset already stored"
       ]
     },
@@ -103,9 +93,7 @@
       ],
       "status": "real_asset_acquired",
       "note": "Real CC0 assets are stored for this slot.",
-      "rejected_candidates": [
-        "old_military_compressor: duplicate SHA-256 of an asset already stored"
-      ]
+      "rejected_candidates": []
     },
     {
       "slot": "tool_storage",
@@ -117,16 +105,22 @@
         "tool_cabinet"
       ],
       "placeholder_count": 3,
-      "real_asset_count": 1,
+      "real_asset_count": 2,
       "real_assets": [
-        "G3D-PH-MEASURING_TAPE_01"
+        "G3D-PH-MEASURING_TAPE_01",
+        "G3D-PH-STEEL_FRAME_SHELVES_01"
       ],
       "status": "real_asset_acquired",
       "note": "Real CC0 assets are stored for this slot.",
       "rejected_candidates": [
-        "tool_cart: over the per-slot cap",
-        "metal_toolbox: over the per-slot cap",
-        "metal_tool_chest: duplicate SHA-256 of an asset already stored"
+        "Shelf_01: over the per-category cap",
+        "bench_vice_01: over the per-category cap",
+        "industrial_storage_cart: over the per-category cap",
+        "metal_tool_chest: over the per-category cap",
+        "metal_toolbox: over the per-category cap",
+        "painted_wooden_shelves: over the per-category cap",
+        "spinning_wheel_01: over the per-category cap",
+        "steel_frame_shelves_02: over the per-category cap"
       ]
     },
     {
@@ -148,16 +142,7 @@
       ],
       "status": "real_asset_acquired",
       "note": "Real CC0 assets are stored for this slot.",
-      "rejected_candidates": [
-        "flathead_screwdriver: over the per-slot cap",
-        "spinning_wheel_01: over the per-slot cap",
-        "sledgehammer_01: over the per-slot cap",
-        "ratchet_wrench: over the per-slot cap",
-        "cross_pein_hammer: over the per-slot cap",
-        "combination_wrench: over the per-slot cap",
-        "portable_welding_cart: over the per-slot cap",
-        "pliers: over the per-slot cap"
-      ]
+      "rejected_candidates": []
     },
     {
       "slot": "tyre_service",
@@ -176,9 +161,7 @@
       ],
       "status": "real_asset_acquired",
       "note": "Real CC0 assets are stored for this slot.",
-      "rejected_candidates": [
-        "wooden_axe_03: over the per-slot cap"
-      ]
+      "rejected_candidates": []
     },
     {
       "slot": "dyno_and_tuning",
@@ -212,16 +195,7 @@
       ],
       "status": "real_asset_acquired",
       "note": "Real CC0 assets are stored for this slot.",
-      "rejected_candidates": [
-        "desk_lamp_arm_01: over the per-slot cap",
-        "wooden_lantern_01: over the per-slot cap",
-        "brass_diya_lantern: over the per-slot cap",
-        "industrial_wall_lamp: over the per-slot cap",
-        "bench_vice_01: over the per-slot cap",
-        "spinning_wheel_01: over the per-slot cap",
-        "vintage_oil_lamp: over the per-slot cap",
-        "industrial_pipe_lamp: over the per-slot cap"
-      ]
+      "rejected_candidates": []
     },
     {
       "slot": "furniture",
@@ -238,16 +212,7 @@
       "real_assets": [],
       "status": "placeholder_only",
       "note": "Only the generated class-D placeholder covers this slot. Poly Haven publishes no model of this equipment; a real asset needs a source that offers it under a redistribution-permitting licence.",
-      "rejected_candidates": [
-        "modern_arm_chair_01: over the per-slot cap",
-        "book_encyclopedia_set_01: over the per-slot cap",
-        "round_wooden_table_01: over the per-slot cap",
-        "GothicCabinet_01: over the per-slot cap",
-        "CoffeeCart_01: over the per-slot cap",
-        "outdoor_table_chair_set_01: over the per-slot cap",
-        "GreenChair_01: over the per-slot cap",
-        "ClassicConsole_01: over the per-slot cap"
-      ]
+      "rejected_candidates": []
     },
     {
       "slot": "ventilation",
@@ -259,14 +224,7 @@
       "real_assets": [],
       "status": "placeholder_only",
       "note": "Only the generated class-D placeholder covers this slot. Poly Haven publishes no model of this equipment; a real asset needs a source that offers it under a redistribution-permitting licence.",
-      "rejected_candidates": [
-        "exterior_aircon_unit: over the per-slot cap",
-        "modular_airduct_rectangular_01: over the per-slot cap",
-        "modular_pipes: over the per-slot cap",
-        "modular_metal_gutter: over the per-slot cap",
-        "modular_airduct_circular_01: over the per-slot cap",
-        "modular_pipes_plastic_01: over the per-slot cap"
-      ]
+      "rejected_candidates": []
     }
   ],
   "texture_slots": [
