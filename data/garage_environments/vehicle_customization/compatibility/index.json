@@ -1,0 +1,3427 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Garage/build_garage.py",
+  "note": "The customization compatibility score of every vehicle the garage can load. A score describes how many of the vehicle's parts are independently selectable in its GLB: it is not a fitment, interchangeability or quality claim.",
+  "count": 97,
+  "maximum": 100,
+  "vehicles": [
+    {
+      "asset_id": "G3D-KHRONOS-CARCONCEPT-001",
+      "name": "Complete vehicle: body, interior, wheels, lights (material variants)",
+      "score": 100,
+      "maximum": 100,
+      "supported_feature_count": 11,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "roof_colour",
+        "mirror_colour",
+        "window_tint",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "glass",
+        "headlight",
+        "interior",
+        "mirror",
+        "roof",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 10,
+        "mirror_mesh_separate": 10,
+        "glass_mesh_separate": 10,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-ATOLEIRO",
+      "name": "Rally - convertible atoleiro",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-CANJICA",
+      "name": "Rally - convertible canjica",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-FORNALHA",
+      "name": "Rally - convertible fornalha",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-PIRILAMPO",
+      "name": "Rally - convertible pirilampo",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-PROCELA",
+      "name": "Rally - convertible procela",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-CONVERTIBLE-RAJADA",
+      "name": "Rally - convertible rajada",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-BASALTO",
+      "name": "Rally - coupe basalto",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-BRASA",
+      "name": "Rally - coupe brasa",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-BRASEIRO",
+      "name": "Rally - coupe braseiro",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-CHISPA",
+      "name": "Rally - coupe chispa",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-FOGAREIRO",
+      "name": "Rally - coupe fogareiro",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-LAMPIAO",
+      "name": "Rally - coupe lampiao",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-REDEMOINHO",
+      "name": "Rally - coupe redemoinho",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-SERROTE",
+      "name": "Rally - coupe serrote",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-COUPE-TEMPORAL",
+      "name": "Rally - coupe temporal",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-AGATA",
+      "name": "Rally - hatchback agata",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-AMETISTA",
+      "name": "Rally - hatchback ametista",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-BAIXIO",
+      "name": "Rally - hatchback baixio",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CALDEIRA",
+      "name": "Rally - hatchback caldeira",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CENTELHA",
+      "name": "Rally - hatchback centelha",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CHUCHU",
+      "name": "Rally - hatchback chuchu",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-CORISCO",
+      "name": "Rally - hatchback corisco",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-FAGULHA",
+      "name": "Rally - hatchback fagulha",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-FAISCA",
+      "name": "Rally - hatchback faisca",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-GURI",
+      "name": "Rally - hatchback guri",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-LABAREDA",
+      "name": "Rally - hatchback labareda",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-LUFADA",
+      "name": "Rally - hatchback lufada",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-MIUDO",
+      "name": "Rally - hatchback miudo",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-QUARTZO",
+      "name": "Rally - hatchback quartzo",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-REBOJO",
+      "name": "Rally - hatchback rebojo",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-ROJAO",
+      "name": "Rally - hatchback rojao",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TERRAL",
+      "name": "Rally - hatchback terral",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TURMALINA",
+      "name": "Rally - hatchback turmalina",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-VENDAVAL",
+      "name": "Rally - hatchback vendaval",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-VENTANIA",
+      "name": "Rally - hatchback ventania",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-XODO",
+      "name": "Rally - hatchback xodo",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-AGUACEIRO",
+      "name": "Rally - minivan aguaceiro",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-MALAQUITA",
+      "name": "Rally - minivan malaquita",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-PACOCA",
+      "name": "Rally - minivan pacoca",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-RABANADA",
+      "name": "Rally - minivan rabanada",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-TOCHA",
+      "name": "Rally - minivan tocha",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-MINIVAN-VEREDA",
+      "name": "Rally - minivan vereda",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-CUSCUZ",
+      "name": "Rally - pickup cuscuz",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-GRANIZO",
+      "name": "Rally - pickup granizo",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-GROTA",
+      "name": "Rally - pickup grota",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-ISQUEIRO",
+      "name": "Rally - pickup isqueiro",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-JARARACA",
+      "name": "Rally - pickup jararaca",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-OBSIDIANA",
+      "name": "Rally - pickup obsidiana",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-TABULEIRO",
+      "name": "Rally - pickup tabuleiro",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-PICKUP-TICAO",
+      "name": "Rally - pickup ticao",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-CANDEIA",
+      "name": "Rally - sedan candeia",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-GRANITO",
+      "name": "Rally - sedan granito",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-MINUANO",
+      "name": "Rally - sedan minuano",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-PAVIO",
+      "name": "Rally - sedan pavio",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-QUINDIM",
+      "name": "Rally - sedan quindim",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-RELAMPAGO",
+      "name": "Rally - sedan relampago",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SEDAN-TROVAO",
+      "name": "Rally - sedan trovao",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-ARACATI",
+      "name": "Rally - suv aracati",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-BOQUEIRAO",
+      "name": "Rally - suv boqueirao",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-BORRASCA",
+      "name": "Rally - suv borrasca",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-CAATINGA",
+      "name": "Rally - suv caatinga",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-CITRINO",
+      "name": "Rally - suv citrino",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-PAMONHA",
+      "name": "Rally - suv pamonha",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-SUV-RESCALDO",
+      "name": "Rally - suv rescaldo",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-BORRALHO",
+      "name": "Rally - van borralho",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-CAFUNE",
+      "name": "Rally - van cafune",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-CHUVARADA",
+      "name": "Rally - van chuvarada",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-LAJEDO",
+      "name": "Rally - van lajedo",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-VAN-LESTADA",
+      "name": "Rally - van lestada",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-CHAPADA",
+      "name": "Rally - wagon chapada",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-ESTOPIM",
+      "name": "Rally - wagon estopim",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-FORJA",
+      "name": "Rally - wagon forja",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-JASPE",
+      "name": "Rally - wagon jaspe",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-PIPOCA",
+      "name": "Rally - wagon pipoca",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-TORMENTA",
+      "name": "Rally - wagon tormenta",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-WAGON-TROVOADA",
+      "name": "Rally - wagon trovoada",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-COUPE-DENGO",
+      "name": "Street - coupe dengo",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-BOMBOM",
+      "name": "Street - hatchback bombom",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-BRIGADEIRO",
+      "name": "Street - hatchback brigadeiro",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-COCADA",
+      "name": "Street - hatchback cocada",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-FOSFORO",
+      "name": "Street - hatchback fosforo",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-JUJUBA",
+      "name": "Street - hatchback jujuba",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-LAMPEJO",
+      "name": "Street - hatchback lampejo",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-PIRULITO",
+      "name": "Street - hatchback pirulito",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-POLVORA",
+      "name": "Street - hatchback polvora",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-HATCHBACK-RASTILHO",
+      "name": "Street - hatchback rastilho",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-MINIVAN-PUDIM",
+      "name": "Street - minivan pudim",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-STREET-WAGON-RAPADURA",
+      "name": "Street - wagon rapadura",
+      "score": 70,
+      "maximum": 100,
+      "supported_feature_count": 8,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "headlight_customization",
+        "taillight_customization",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "headlight",
+        "interior",
+        "taillight",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 5,
+        "taillights_separate": 5,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 5,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KAYQUER-RALLY-RALLY-HATCHBACK-TURQUESA",
+      "name": "Rally - hatchback turquesa",
+      "score": 65,
+      "maximum": 100,
+      "supported_feature_count": 7,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "mirror_colour",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height",
+        "interior_colour"
+      ],
+      "roles": [
+        "body",
+        "interior",
+        "mirror",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 10,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 0,
+        "taillights_separate": 0,
+        "interior_mesh_separate": 10,
+        "several_body_parts": 0,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-MINT-GEN-HATCH-LOWPOLY-001",
+      "name": "Complete vehicle: low-poly hatchback body and wheels",
+      "score": 45,
+      "maximum": 100,
+      "supported_feature_count": 5,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height"
+      ],
+      "roles": [
+        "body",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 0,
+        "taillights_separate": 0,
+        "interior_mesh_separate": 0,
+        "several_body_parts": 0,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-MINT-GEN-SUV-LOWPOLY-001",
+      "name": "Complete vehicle: low-poly SUV body and wheels",
+      "score": 45,
+      "maximum": 100,
+      "supported_feature_count": 5,
+      "supported_features": [
+        "body_paint",
+        "paint_finish",
+        "wheel_replacement",
+        "tyre_replacement",
+        "suspension_height"
+      ],
+      "roles": [
+        "body",
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 20,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 0,
+        "taillights_separate": 0,
+        "interior_mesh_separate": 0,
+        "several_body_parts": 0,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KHRONOS-MILKTRUCK-001",
+      "name": "Complete vehicle: truck body and wheels with wheel-spin animation",
+      "score": 25,
+      "maximum": 100,
+      "supported_feature_count": 2,
+      "supported_features": [
+        "wheel_replacement",
+        "tyre_replacement"
+      ],
+      "roles": [
+        "wheel"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 0,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 20,
+        "headlights_separate": 0,
+        "taillights_separate": 0,
+        "interior_mesh_separate": 0,
+        "several_body_parts": 0,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-KHRONOS-TOYCAR-001",
+      "name": "Complete vehicle: body, wheels, interior accents (toy car)",
+      "score": 15,
+      "maximum": 100,
+      "supported_feature_count": 1,
+      "supported_features": [
+        "window_tint"
+      ],
+      "roles": [
+        "glass"
+      ],
+      "breakdown": {
+        "body_mesh_separate": 0,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 10,
+        "wheel_meshes_separate": 0,
+        "headlights_separate": 0,
+        "taillights_separate": 0,
+        "interior_mesh_separate": 0,
+        "several_body_parts": 0,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-MINT-GEN-EV-AI-001",
+      "name": "Complete vehicle exterior: electric car body, glass, wheels",
+      "score": 5,
+      "maximum": 100,
+      "supported_feature_count": 0,
+      "supported_features": [],
+      "roles": [],
+      "breakdown": {
+        "body_mesh_separate": 0,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 0,
+        "headlights_separate": 0,
+        "taillights_separate": 0,
+        "interior_mesh_separate": 0,
+        "several_body_parts": 0,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-MINT-GEN-SEDAN-AI-001",
+      "name": "Complete vehicle exterior: sedan body, glass, wheels",
+      "score": 5,
+      "maximum": 100,
+      "supported_feature_count": 0,
+      "supported_features": [],
+      "roles": [],
+      "breakdown": {
+        "body_mesh_separate": 0,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 0,
+        "headlights_separate": 0,
+        "taillights_separate": 0,
+        "interior_mesh_separate": 0,
+        "several_body_parts": 0,
+        "commercial_use_permitted": 5
+      }
+    },
+    {
+      "asset_id": "G3D-MINT-GEN-SUV-AI-001",
+      "name": "Complete vehicle exterior: SUV body, glass, wheels",
+      "score": 5,
+      "maximum": 100,
+      "supported_feature_count": 0,
+      "supported_features": [],
+      "roles": [],
+      "breakdown": {
+        "body_mesh_separate": 0,
+        "roof_mesh_separate": 0,
+        "mirror_mesh_separate": 0,
+        "glass_mesh_separate": 0,
+        "wheel_meshes_separate": 0,
+        "headlights_separate": 0,
+        "taillights_separate": 0,
+        "interior_mesh_separate": 0,
+        "several_body_parts": 0,
+        "commercial_use_permitted": 5
+      }
+    }
+  ]
+}

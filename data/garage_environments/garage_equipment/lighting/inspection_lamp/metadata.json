@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-INSPECTION-LAMP",
+  "name": "Portable inspection lamp",
+  "category": "garage_equipment",
+  "subcategory": "lighting",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 0.4,
+    "y": 1.49,
+    "z": 0.4
+  },
+  "footprint_m": {
+    "width_x": 0.4,
+    "depth_z": 0.4
+  },
+  "triangle_count": 60,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "4b45e933e59edc7513215f44b9261b418abb02e9d4121c8d9d3748939f34e130",
+  "file_size_bytes": 8200,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/lighting/inspection_lamp/inspection_lamp.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/lighting/inspection_lamp/metadata.json",
+  "part_names": [
+    "Base",
+    "Post",
+    "Head",
+    "Lens",
+    "Handle"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Base",
+      "centre_m": [
+        0.0,
+        0.03,
+        0.0
+      ]
+    },
+    {
+      "name": "Post",
+      "centre_m": [
+        0.0,
+        0.68,
+        0.0
+      ]
+    },
+    {
+      "name": "Head",
+      "centre_m": [
+        0.0,
+        1.38,
+        0.04
+      ]
+    },
+    {
+      "name": "Lens",
+      "centre_m": [
+        0.0,
+        1.38,
+        0.11
+      ]
+    },
+    {
+      "name": "Handle",
+      "centre_m": [
+        0.0,
+        1.22,
+        -0.1
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "led",
+    "panel",
+    "rubber",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Standing work lamp with an adjustable head.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 8200,
+    "sha256": "4b45e933e59edc7513215f44b9261b418abb02e9d4121c8d9d3748939f34e130",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 5,
+    "meshes": 5,
+    "primitives": 5,
+    "materials": 5,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 120,
+    "triangles": 60,
+    "mesh_names": [
+      "Base",
+      "Post",
+      "Head",
+      "Lens",
+      "Handle"
+    ],
+    "bounds_min": [
+      -0.2,
+      0.0,
+      -0.2
+    ],
+    "bounds_max": [
+      0.2,
+      1.49,
+      0.2
+    ]
+  }
+}

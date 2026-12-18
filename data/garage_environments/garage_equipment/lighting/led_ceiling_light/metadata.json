@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-LED-CEILING-LIGHT",
+  "name": "LED ceiling light batten",
+  "category": "garage_equipment",
+  "subcategory": "lighting",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 1.8,
+    "y": 0.28,
+    "z": 0.26
+  },
+  "footprint_m": {
+    "width_x": 1.8,
+    "depth_z": 0.26
+  },
+  "triangle_count": 48,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "0a444651f27533491807034a3aac349091a80c5ae84f36065607f1d619e6684b",
+  "file_size_bytes": 6516,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/metadata.json",
+  "part_names": [
+    "Housing",
+    "Lens",
+    "Hanger_L",
+    "Hanger_R"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Housing",
+      "centre_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Lens",
+      "centre_m": [
+        0.0,
+        -0.06,
+        0.0
+      ]
+    },
+    {
+      "name": "Hanger_L",
+      "centre_m": [
+        -0.7,
+        0.13,
+        0.0
+      ]
+    },
+    {
+      "name": "Hanger_R",
+      "centre_m": [
+        0.7,
+        0.13,
+        0.0
+      ]
+    }
+  ],
+  "material_roles": [
+    "led",
+    "panel",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Hangs from the ceiling underside; the model origin is the housing centre.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 6516,
+    "sha256": "0a444651f27533491807034a3aac349091a80c5ae84f36065607f1d619e6684b",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 4,
+    "meshes": 4,
+    "primitives": 4,
+    "materials": 3,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 96,
+    "triangles": 48,
+    "mesh_names": [
+      "Housing",
+      "Lens",
+      "Hanger_L",
+      "Hanger_R"
+    ],
+    "bounds_min": [
+      -0.9,
+      -0.07,
+      -0.13
+    ],
+    "bounds_max": [
+      0.9,
+      0.21,
+      0.13
+    ]
+  }
+}

@@ -1,0 +1,2001 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Garage/build_garage.py",
+  "note": "The 15 customization features and the components each one can load. A recolour or material feature edits a material of a mesh the vehicle already has; a component_swap or component_add feature loads a real GLB from data/garage_environments/customization/. A library part is not claimed to fit any particular vehicle.",
+  "features": [
+    {
+      "feature_id": "body_paint",
+      "name": "Body paint colour",
+      "method": "recolor",
+      "role": "body",
+      "group": "paint",
+      "note": "Sets the base colour of the vehicle's body material."
+    },
+    {
+      "feature_id": "paint_finish",
+      "name": "Metallic or matte finish",
+      "method": "material",
+      "role": "body",
+      "group": "paint",
+      "note": "Sets the metalness and roughness of the body material: metallic, satin or matte."
+    },
+    {
+      "feature_id": "roof_colour",
+      "name": "Roof colour",
+      "method": "recolor",
+      "role": "roof",
+      "group": "paint",
+      "note": "Recolours the roof mesh when the vehicle's GLB has a separate roof; a vehicle whose roof is part of the body mesh reports that instead of faking one."
+    },
+    {
+      "feature_id": "mirror_colour",
+      "name": "Mirror colour",
+      "method": "recolor",
+      "role": "mirror",
+      "group": "paint",
+      "note": "Recolours the mirror housings when the GLB has a separate mirror mesh."
+    },
+    {
+      "feature_id": "window_tint",
+      "name": "Window tint",
+      "method": "material",
+      "role": "glass",
+      "group": "paint",
+      "note": "Tints the glass material of the windows, windscreen and door glass the vehicle has."
+    },
+    {
+      "feature_id": "wheel_replacement",
+      "name": "Wheel replacement",
+      "method": "component_swap",
+      "role": "wheel",
+      "group": "wheels",
+      "note": "Replaces the vehicle's wheel meshes with a wheel rim or wheel set GLB from the library, scaled to the wheel the vehicle has and placed at its pivot."
+    },
+    {
+      "feature_id": "tyre_replacement",
+      "name": "Tyre replacement",
+      "method": "component_swap",
+      "role": "tire",
+      "group": "wheels",
+      "note": "Replaces the vehicle's tyre or wheel-and-tyre set with a tyre GLB from the library."
+    },
+    {
+      "feature_id": "spoiler_installation",
+      "name": "Spoiler installation",
+      "method": "component_add",
+      "role": "spoiler",
+      "group": "body_kits",
+      "note": "Adds a spoiler GLB at the rear of the vehicle, positioned from the vehicle bounds."
+    },
+    {
+      "feature_id": "bumper_replacement",
+      "name": "Front and rear bumper",
+      "method": "component_add",
+      "role": "bumper",
+      "group": "body_kits",
+      "note": "Adds a bumper GLB at the front or the rear of the vehicle, positioned from the vehicle bounds."
+    },
+    {
+      "feature_id": "body_kit_installation",
+      "name": "Body kit installation",
+      "method": "component_add",
+      "role": "skirt",
+      "group": "body_kits",
+      "note": "Adds side skirt and mud flap GLBs to the lower sides of the vehicle."
+    },
+    {
+      "feature_id": "suspension_height",
+      "name": "Suspension height",
+      "method": "transform",
+      "role": "body",
+      "group": "stance",
+      "note": "Lowers or raises the body meshes against the wheels: a visual stance change, not a measured suspension setting."
+    },
+    {
+      "feature_id": "headlight_customization",
+      "name": "Headlight colour",
+      "method": "recolor",
+      "role": "headlight",
+      "group": "lights",
+      "note": "Recolours the emissive of the headlight meshes the vehicle has."
+    },
+    {
+      "feature_id": "taillight_customization",
+      "name": "Taillight colour",
+      "method": "recolor",
+      "role": "taillight",
+      "group": "lights",
+      "note": "Recolours the emissive of the taillight meshes the vehicle has."
+    },
+    {
+      "feature_id": "exhaust_customization",
+      "name": "Exhaust",
+      "method": "component_add",
+      "role": "exhaust",
+      "group": "exhaust",
+      "note": "Adds an exhaust GLB at the rear underside of the vehicle."
+    },
+    {
+      "feature_id": "interior_colour",
+      "name": "Interior colour",
+      "method": "recolor",
+      "role": "interior",
+      "group": "interior",
+      "note": "Recolours the interior meshes (seats, dash, steering) the vehicle already has."
+    }
+  ],
+  "libraries": [
+    {
+      "category": "wheels",
+      "name": "Wheels",
+      "feature": "wheel_replacement",
+      "count": 24,
+      "options": [
+        {
+          "asset_id": "G3D-VINISH-ALLOY-WHEEL",
+          "name": "Alloy Wheel (Y-spoke rim, tyre)",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Alloy_Wheel_Y_Spoke_Rim_Tyre_Vinish/alloy-wheel.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 7264,
+          "license": "CC-BY-4.0",
+          "dimensions_m": {
+            "x": 0.26,
+            "y": 0.66,
+            "z": 0.66
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Alloy_Wheel_Y_Spoke_Rim_Tyre_Vinish/metadata.json"
+        },
+        {
+          "asset_id": "G3D-MINT-COMP-WHEEL-ALLOY-001",
+          "name": "Alloy wheel rim",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Alloy_Wheel_Rim_AI/alloy-wheel-rim.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 18926,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.897,
+            "y": 1.899,
+            "z": 0.315
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Alloy_Wheel_Rim_AI/metadata.json"
+        },
+        {
+          "asset_id": "G3D-MINT-COMP-RUSTED-WHEEL-RIM",
+          "name": "Rusted Steel Wheel Rim",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Rusted_Steel_Wheel_Rim_MintAI/rusted-wheel-rim.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 16440,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.4049,
+            "y": 0.4049,
+            "z": 0.15
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Rusted_Steel_Wheel_Rim_MintAI/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-A01",
+          "name": "Wheel Rim (variant a01)",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_A01_SimReady/wheelassembly_wheel_rim_a01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 128916,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_A01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-C01",
+          "name": "Wheel Rim (variant c01)",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_C01_SimReady/wheelassembly_wheel_rim_c01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 162626,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_C01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-D01",
+          "name": "Wheel Rim (variant d01)",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_D01_SimReady/wheelassembly_wheel_rim_d01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 205614,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_D01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-E01",
+          "name": "Wheel Rim (variant e01)",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_E01_SimReady/wheelassembly_wheel_rim_e01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 220976,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_E01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-WHEEL-RIM-F01",
+          "name": "Wheel Rim (variant f01)",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_F01_SimReady/wheelassembly_wheel_rim_f01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 897776,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Variant_F01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-12-SPOKE-AROEIRA-DOZE-16IN",
+          "name": "Wheel rim - alloy wheel 12 spoke aroeira doze 16in",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_12_Spoke_Aroeira_Doze_16in_Kayquer/alloy_wheel_12_spoke_aroeira_doze_16in.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 432,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.192,
+            "y": 0.473,
+            "z": 0.473
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_12_Spoke_Aroeira_Doze_16in_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-4-SPOKE-TIZIU-CRUZETA-13IN",
+          "name": "Wheel rim - alloy wheel 4 spoke tiziu cruzeta 13in",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_4_Spoke_Tiziu_Cruzeta_13in_Kayquer/alloy_wheel_4_spoke_tiziu_cruzeta_13in.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 432,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.192,
+            "y": 0.33,
+            "z": 0.33
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_4_Spoke_Tiziu_Cruzeta_13in_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-4-SPOKE-TIZIU-CRUZETA-15IN",
+          "name": "Wheel rim - alloy wheel 4 spoke tiziu cruzeta 15in",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_4_Spoke_Tiziu_Cruzeta_15in_Kayquer/alloy_wheel_4_spoke_tiziu_cruzeta_15in.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 432,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.192,
+            "y": 0.425,
+            "z": 0.425
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_4_Spoke_Tiziu_Cruzeta_15in_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-5-HOLE-TIZIU-VAZADA-15IN",
+          "name": "Wheel rim - alloy wheel 5 hole tiziu vazada 15in",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_5_Hole_Tiziu_Vazada_15in_Kayquer/alloy_wheel_5_hole_tiziu_vazada_15in.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 432,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.192,
+            "y": 0.425,
+            "z": 0.425
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_5_Hole_Tiziu_Vazada_15in_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-5-SPOKE-AROEIRA-CINCO-15IN",
+          "name": "Wheel rim - alloy wheel 5 spoke aroeira cinco 15in",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_5_Spoke_Aroeira_Cinco_15in_Kayquer/alloy_wheel_5_spoke_aroeira_cinco_15in.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 432,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.192,
+            "y": 0.425,
+            "z": 0.425
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_5_Spoke_Aroeira_Cinco_15in_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-5-SPOKE-AROEIRA-CINCO-17IN",
+          "name": "Wheel rim - alloy wheel 5 spoke aroeira cinco 17in",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_5_Spoke_Aroeira_Cinco_17in_Kayquer/alloy_wheel_5_spoke_aroeira_cinco_17in.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 432,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.192,
+            "y": 0.52,
+            "z": 0.52
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_5_Spoke_Aroeira_Cinco_17in_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-5-SPOKE-QUEBRAMOLA-ESTRELA-13IN",
+          "name": "Wheel rim - alloy wheel 5 spoke quebramola estrela 13in",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_5_Spoke_Quebramola_Estrela_13in_Kayquer/alloy_wheel_5_spoke_quebramola_estrela_13in.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 432,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.192,
+            "y": 0.33,
+            "z": 0.33
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_5_Spoke_Quebramola_Estrela_13in_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-5-SPOKE-QUEBRAMOLA-ESTRELA-15IN",
+          "name": "Wheel rim - alloy wheel 5 spoke quebramola estrela 15in",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_5_Spoke_Quebramola_Estrela_15in_Kayquer/alloy_wheel_5_spoke_quebramola_estrela_15in.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 432,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.192,
+            "y": 0.425,
+            "z": 0.425
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_5_Spoke_Quebramola_Estrela_15in_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-6-SPOKE-AROEIRA-SEIS-14IN",
+          "name": "Wheel rim - alloy wheel 6 spoke aroeira seis 14in",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_6_Spoke_Aroeira_Seis_14in_Kayquer/alloy_wheel_6_spoke_aroeira_seis_14in.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 432,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.192,
+            "y": 0.378,
+            "z": 0.378
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_6_Spoke_Aroeira_Seis_14in_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-6-SPOKE-AROEIRA-SEIS-15IN",
+          "name": "Wheel rim - alloy wheel 6 spoke aroeira seis 15in",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_6_Spoke_Aroeira_Seis_15in_Kayquer/alloy_wheel_6_spoke_aroeira_seis_15in.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 432,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.192,
+            "y": 0.425,
+            "z": 0.425
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_6_Spoke_Aroeira_Seis_15in_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-8-BLADE-TIZIU-LEQUE-14IN",
+          "name": "Wheel rim - alloy wheel 8 blade tiziu leque 14in",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_8_Blade_Tiziu_Leque_14in_Kayquer/alloy_wheel_8_blade_tiziu_leque_14in.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 432,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.192,
+            "y": 0.378,
+            "z": 0.378
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_8_Blade_Tiziu_Leque_14in_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-8-HOLE-MANDACARU-SERTAO-16IN",
+          "name": "Wheel rim - alloy wheel 8 hole mandacaru sertao 16in",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_8_Hole_Mandacaru_Sertao_16in_Kayquer/alloy_wheel_8_hole_mandacaru_sertao_16in.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 432,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.192,
+            "y": 0.473,
+            "z": 0.473
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_8_Hole_Mandacaru_Sertao_16in_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-9-BLADE-CATAVENTO-PAS-15IN",
+          "name": "Wheel rim - alloy wheel 9 blade catavento pas 15in",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_9_Blade_Catavento_Pas_15in_Kayquer/alloy_wheel_9_blade_catavento_pas_15in.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 432,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.192,
+            "y": 0.425,
+            "z": 0.425
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_9_Blade_Catavento_Pas_15in_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-BEADLOCK-MANDACARU-TRAVA-17IN",
+          "name": "Wheel rim - alloy wheel beadlock mandacaru trava 17in",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_Beadlock_Mandacaru_Trava_17in_Kayquer/alloy_wheel_beadlock_mandacaru_trava_17in.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 432,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.192,
+            "y": 0.52,
+            "z": 0.52
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_Beadlock_Mandacaru_Trava_17in_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-MESH-QUEBRAMOLA-MALHA-14IN",
+          "name": "Wheel rim - alloy wheel mesh quebramola malha 14in",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_Mesh_Quebramola_Malha_14in_Kayquer/alloy_wheel_mesh_quebramola_malha_14in.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 432,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.192,
+            "y": 0.378,
+            "z": 0.378
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_Mesh_Quebramola_Malha_14in_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-WHEELS-ALLOY-WHEEL-MESH-QUEBRAMOLA-MALHA-16IN",
+          "name": "Wheel rim - alloy wheel mesh quebramola malha 16in",
+          "feature": "wheel_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_Mesh_Quebramola_Malha_16in_Kayquer/alloy_wheel_mesh_quebramola_malha_16in.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 432,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.192,
+            "y": 0.473,
+            "z": 0.473
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Wheel_Rim_Alloy_Wheel_Mesh_Quebramola_Malha_16in_Kayquer/metadata.json"
+        }
+      ]
+    },
+    {
+      "category": "tires",
+      "name": "Tyres",
+      "feature": "tyre_replacement",
+      "count": 24,
+      "options": [
+        {
+          "asset_id": "G3D-VINISH-ALLOY-WHEEL",
+          "name": "Alloy Wheel (Y-spoke rim, tyre)",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Alloy_Wheel_Y_Spoke_Rim_Tyre_Vinish/alloy-wheel.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 7264,
+          "license": "CC-BY-4.0",
+          "dimensions_m": {
+            "x": 0.26,
+            "y": 0.66,
+            "z": 0.66
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Alloy_Wheel_Y_Spoke_Rim_Tyre_Vinish/metadata.json"
+        },
+        {
+          "asset_id": "G3D-MINT-COMP-CAR-WHEEL-AND-TIRE",
+          "name": "Car Wheel and Tire",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Car_Wheel_And_Tire_MintAI/car-wheel-and-tire.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 19878,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.7561,
+            "y": 1.9,
+            "z": 1.8985
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Car_Wheel_And_Tire_MintAI/metadata.json"
+        },
+        {
+          "asset_id": "G3D-MINT-COMP-OFF-ROAD-MUD-TIRE",
+          "name": "Off-Road Mud Tire",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Off_Road_Mud_Tire_MintAI/off-road-mud-tire.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 19570,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.7341,
+            "y": 1.9088,
+            "z": 1.8991
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Off_Road_Mud_Tire_MintAI/metadata.json"
+        },
+        {
+          "asset_id": "G3D-MINT-COMP-OLD-TIRE",
+          "name": "Old Tire",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Old_Tire_MintAI/old-tire.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 2880,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.6,
+            "y": 0.6,
+            "z": 0.165
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Old_Tire_MintAI/metadata.json"
+        },
+        {
+          "asset_id": "G3D-MINT-COMP-STACKED-TIRE-PILE",
+          "name": "Stacked Tire Pile",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Stacked_Tire_Pile_MintAI/stacked-tire-pile.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 19048,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.1991,
+            "y": 1.9111,
+            "z": 1.2045
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Stacked_Tire_Pile_MintAI/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-TIRE-A01",
+          "name": "Tire (variant a01)",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_A01_SimReady/wheelassembly_tire_a01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 499844,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_A01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-TIRE-B01",
+          "name": "Tire (variant b01)",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_B01_SimReady/wheelassembly_tire_b01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 1375126,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_B01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-TIRE-C01",
+          "name": "Tire (variant c01)",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_C01_SimReady/wheelassembly_tire_c01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 227136,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_C01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-WHEELASSEMBLY-TIRE-D01",
+          "name": "Tire (variant d01)",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_D01_SimReady/wheelassembly_tire_d01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 262608,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Variant_D01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-TIRES-DIRT-TIRE-ORVALHO-MATA-FECHADA",
+          "name": "Tire - dirt tire orvalho mata fechada",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Dirt_Tire_Orvalho_Mata_Fechada_Kayquer/dirt_tire_orvalho_mata_fechada.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 1776,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.226,
+            "y": 0.66,
+            "z": 0.66
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Dirt_Tire_Orvalho_Mata_Fechada_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-TIRES-DIRT-TIRE-PINHAO-RODAGEM-T",
+          "name": "Tire - dirt tire pinhao rodagem t",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Dirt_Tire_Pinhao_Rodagem_T_Kayquer/dirt_tire_pinhao_rodagem_t.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 1776,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.226,
+            "y": 0.66,
+            "z": 0.66
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Dirt_Tire_Pinhao_Rodagem_T_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-TIRES-DIRT-TIRE-SAIBRO-CHAO-BATIDO",
+          "name": "Tire - dirt tire saibro chao batido",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Dirt_Tire_Saibro_Chao_Batido_Kayquer/dirt_tire_saibro_chao_batido.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 1776,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.226,
+            "y": 0.66,
+            "z": 0.66
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Dirt_Tire_Saibro_Chao_Batido_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-TIRES-DIRT-TIRE-SAIBRO-CHAO-BATIDO-R",
+          "name": "Tire - dirt tire saibro chao batido r",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Dirt_Tire_Saibro_Chao_Batido_R_Kayquer/dirt_tire_saibro_chao_batido_r.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 1776,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.226,
+            "y": 0.66,
+            "z": 0.66
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Dirt_Tire_Saibro_Chao_Batido_R_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-TIRES-GRAVEL-TIRE-PINHAO-ESTRADAO",
+          "name": "Tire - gravel tire pinhao estradao",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Gravel_Tire_Pinhao_Estradao_Kayquer/gravel_tire_pinhao_estradao.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 576,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.217,
+            "y": 0.666,
+            "z": 0.666
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Gravel_Tire_Pinhao_Estradao_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-TIRES-GRAVEL-TIRE-SAIBRO-PEDREGULHO-D",
+          "name": "Tire - gravel tire saibro pedregulho d",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Gravel_Tire_Saibro_Pedregulho_D_Kayquer/gravel_tire_saibro_pedregulho_d.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 576,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.217,
+            "y": 0.666,
+            "z": 0.666
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Gravel_Tire_Saibro_Pedregulho_D_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-TIRES-GRAVEL-TIRE-SAIBRO-PEDREGULHO-M",
+          "name": "Tire - gravel tire saibro pedregulho m",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Gravel_Tire_Saibro_Pedregulho_M_Kayquer/gravel_tire_saibro_pedregulho_m.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 576,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.217,
+            "y": 0.666,
+            "z": 0.666
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Gravel_Tire_Saibro_Pedregulho_M_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-TIRES-GRAVEL-TIRE-SAIBRO-PEDREGULHO-PRO",
+          "name": "Tire - gravel tire saibro pedregulho pro",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Gravel_Tire_Saibro_Pedregulho_Pro_Kayquer/gravel_tire_saibro_pedregulho_pro.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 576,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.217,
+            "y": 0.666,
+            "z": 0.666
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Gravel_Tire_Saibro_Pedregulho_Pro_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-TIRES-MUD-TIRE-SAIBRO-BARREIRO",
+          "name": "Tire - mud tire saibro barreiro",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Mud_Tire_Saibro_Barreiro_Kayquer/mud_tire_saibro_barreiro.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 576,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.19,
+            "y": 0.675,
+            "z": 0.675
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Mud_Tire_Saibro_Barreiro_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-TIRES-MUD-TIRE-TROPEIRO-ATOLADO",
+          "name": "Tire - mud tire tropeiro atolado",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Mud_Tire_Tropeiro_Atolado_Kayquer/mud_tire_tropeiro_atolado.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 576,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.19,
+            "y": 0.675,
+            "z": 0.675
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Mud_Tire_Tropeiro_Atolado_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-TIRES-MUD-TIRE-TROPEIRO-ATOLADO-PRO",
+          "name": "Tire - mud tire tropeiro atolado pro",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Mud_Tire_Tropeiro_Atolado_Pro_Kayquer/mud_tire_tropeiro_atolado_pro.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 576,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.19,
+            "y": 0.675,
+            "z": 0.675
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Mud_Tire_Tropeiro_Atolado_Pro_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-TIRES-SAND-TIRE-DUNAR-AREIAO",
+          "name": "Tire - sand tire dunar areiao",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Sand_Tire_Dunar_Areiao_Kayquer/sand_tire_dunar_areiao.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 456,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.251,
+            "y": 0.672,
+            "z": 0.672
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Sand_Tire_Dunar_Areiao_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-TIRES-SAND-TIRE-DUNAR-AREIAO-PRO",
+          "name": "Tire - sand tire dunar areiao pro",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Sand_Tire_Dunar_Areiao_Pro_Kayquer/sand_tire_dunar_areiao_pro.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 456,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.251,
+            "y": 0.672,
+            "z": 0.672
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Sand_Tire_Dunar_Areiao_Pro_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-TIRES-SAND-TIRE-DUNAR-MIRAGEM",
+          "name": "Tire - sand tire dunar miragem",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Sand_Tire_Dunar_Miragem_Kayquer/sand_tire_dunar_miragem.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 456,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.251,
+            "y": 0.672,
+            "z": 0.672
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Sand_Tire_Dunar_Miragem_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-WHEELS-TIRES-SAND-TIRE-PINHAO-RODAGEM-AREIA",
+          "name": "Tire - sand tire pinhao rodagem areia",
+          "feature": "tyre_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Sand_Tire_Pinhao_Rodagem_Areia_Kayquer/sand_tire_pinhao_rodagem_areia.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 456,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.251,
+            "y": 0.672,
+            "z": 0.672
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Wheels_And_Tires/Tire_Sand_Tire_Pinhao_Rodagem_Areia_Kayquer/metadata.json"
+        }
+      ]
+    },
+    {
+      "category": "spoilers",
+      "name": "Spoilers",
+      "feature": "spoiler_installation",
+      "count": 10,
+      "options": [
+        {
+          "asset_id": "G3D-MINT-COMP-REAR-WING-SPOILER",
+          "name": "Rear Wing Spoiler",
+          "feature": "spoiler_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Rear_Wing_Spoiler_MintAI/rear-wing-spoiler.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 19242,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.8855,
+            "y": 0.5202,
+            "z": 0.5652
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Rear_Wing_Spoiler_MintAI/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-REAR-WING-N1",
+          "name": "Rear wing - level 1 (street)",
+          "feature": "spoiler_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Rear_Wing_Level_1_Street_Kayquer/rear_wing_n1.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 48,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.05,
+            "y": 0.121,
+            "z": 0.385
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Rear_Wing_Level_1_Street_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-REAR-WING-N2",
+          "name": "Rear wing - level 2 (sport)",
+          "feature": "spoiler_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Rear_Wing_Level_2_Sport_Kayquer/rear_wing_n2.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 72,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.15,
+            "y": 0.146,
+            "z": 0.43
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Rear_Wing_Level_2_Sport_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-REAR-WING-N3",
+          "name": "Rear wing - level 3 (competition)",
+          "feature": "spoiler_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Rear_Wing_Level_3_Competition_Kayquer/rear_wing_n3.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 208,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.212,
+            "y": 0.3,
+            "z": 0.32
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Rear_Wing_Level_3_Competition_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-REAR-WING-N4",
+          "name": "Rear wing - level 4 (rally)",
+          "feature": "spoiler_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Rear_Wing_Level_4_Rally_Kayquer/rear_wing_n4.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 100,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.312,
+            "y": 0.34,
+            "z": 0.36
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Rear_Wing_Level_4_Rally_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-REAR-WING-N5",
+          "name": "Rear wing - level 5 (full build)",
+          "feature": "spoiler_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Rear_Wing_Level_5_Full_Build_Kayquer/rear_wing_n5.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 100,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.372,
+            "y": 0.38,
+            "z": 0.38
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Rear_Wing_Level_5_Full_Build_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-REAR-WING-STOCK",
+          "name": "Rear wing - stock",
+          "feature": "spoiler_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Rear_Wing_Stock_Kayquer/rear_wing_stock.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 24,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.0,
+            "y": 0.09,
+            "z": 0.315
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Rear_Wing_Stock_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-SPOILER-A01",
+          "name": "Spoiler (variant a01)",
+          "feature": "spoiler_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Spoiler_Variant_A01_SimReady/bodypart_spoiler_a01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 239236,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Spoiler_Variant_A01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-SPOILER-B01",
+          "name": "Spoiler (variant b01)",
+          "feature": "spoiler_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Spoiler_Variant_B01_SimReady/bodypart_spoiler_b01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 74904,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Spoiler_Variant_B01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-SPOILER-C01",
+          "name": "Spoiler (variant c01)",
+          "feature": "spoiler_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Spoiler_Variant_C01_SimReady/bodypart_spoiler_c01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 22448,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Spoiler_Variant_C01_SimReady/metadata.json"
+        }
+      ]
+    },
+    {
+      "category": "bumpers",
+      "name": "Bumpers",
+      "feature": "bumper_replacement",
+      "count": 13,
+      "options": [
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-BUMPER-FRONT-A01",
+          "name": "Bumper Front (variant a01)",
+          "feature": "bumper_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Bumper_Front_Variant_A01_SimReady/bodypart_bumper_front_a01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 257208,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Bumper_Front_Variant_A01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-BUMPER-FRONT-C01",
+          "name": "Bumper Front (variant c01)",
+          "feature": "bumper_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Bumper_Front_Variant_C01_SimReady/bodypart_bumper_front_c01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 340028,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Bumper_Front_Variant_C01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-BUMPER-FRONT-D01",
+          "name": "Bumper Front (variant d01)",
+          "feature": "bumper_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Bumper_Front_Variant_D01_SimReady/bodypart_bumper_front_d01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 229846,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Bumper_Front_Variant_D01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-BUMPER-REAR-A01",
+          "name": "Bumper Rear (variant a01)",
+          "feature": "bumper_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Bumper_Rear_Variant_A01_SimReady/bodypart_bumper_rear_a01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 178622,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Bumper_Rear_Variant_A01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-BUMPER-REAR-C01",
+          "name": "Bumper Rear (variant c01)",
+          "feature": "bumper_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Bumper_Rear_Variant_C01_SimReady/bodypart_bumper_rear_c01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 149590,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Bumper_Rear_Variant_C01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-BUMPER-REAR-D01",
+          "name": "Bumper Rear (variant d01)",
+          "feature": "bumper_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Bumper_Rear_Variant_D01_SimReady/bodypart_bumper_rear_d01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 1170364,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Bumper_Rear_Variant_D01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-VINISH-FRONT-BUMPER",
+          "name": "Front Bumper (grille, intake, fog lights)",
+          "feature": "bumper_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Front_Bumper_Grille_Intake_Fog_Lights_Vinish/front-bumper.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 4298,
+          "license": "CC-BY-4.0",
+          "dimensions_m": {
+            "x": 1.84,
+            "y": 0.464,
+            "z": 0.773
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Front_Bumper_Grille_Intake_Fog_Lights_Vinish/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-FRONT-BUMPER-N1",
+          "name": "Front bumper - level 1 (street)",
+          "feature": "bumper_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Front_Bumper_Level_1_Street_Kayquer/front_bumper_n1.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 68,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.6,
+            "y": 0.42,
+            "z": 0.2
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Front_Bumper_Level_1_Street_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-FRONT-BUMPER-N2",
+          "name": "Front bumper - level 2 (sport)",
+          "feature": "bumper_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Front_Bumper_Level_2_Sport_Kayquer/front_bumper_n2.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 104,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.6,
+            "y": 0.426,
+            "z": 0.29
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Front_Bumper_Level_2_Sport_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-FRONT-BUMPER-N3",
+          "name": "Front bumper - level 3 (competition)",
+          "feature": "bumper_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Front_Bumper_Level_3_Competition_Kayquer/front_bumper_n3.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 160,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.6,
+            "y": 0.426,
+            "z": 0.36
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Front_Bumper_Level_3_Competition_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-FRONT-BUMPER-N4",
+          "name": "Front bumper - level 4 (rally)",
+          "feature": "bumper_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Front_Bumper_Level_4_Rally_Kayquer/front_bumper_n4.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 196,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.6,
+            "y": 0.446,
+            "z": 0.36
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Front_Bumper_Level_4_Rally_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-FRONT-BUMPER-N5",
+          "name": "Front bumper - level 5 (full build)",
+          "feature": "bumper_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Front_Bumper_Level_5_Full_Build_Kayquer/front_bumper_n5.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 208,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.6,
+            "y": 0.446,
+            "z": 0.36
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Front_Bumper_Level_5_Full_Build_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-FRONT-BUMPER-STOCK",
+          "name": "Front bumper - stock",
+          "feature": "bumper_replacement",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Front_Bumper_Stock_Kayquer/front_bumper_stock.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 56,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.6,
+            "y": 0.42,
+            "z": 0.183
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Front_Bumper_Stock_Kayquer/metadata.json"
+        }
+      ]
+    },
+    {
+      "category": "body_kits",
+      "name": "Body kits",
+      "feature": "body_kit_installation",
+      "count": 12,
+      "options": [
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-MUD-FLAPS-N1",
+          "name": "Mud flaps - level 1 (street)",
+          "feature": "body_kit_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Mud_Flaps_Level_1_Street_Kayquer/mud_flaps_n1.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 60,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.3,
+            "y": 0.24,
+            "z": 0.011
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Mud_Flaps_Level_1_Street_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-MUD-FLAPS-N2",
+          "name": "Mud flaps - level 2 (sport)",
+          "feature": "body_kit_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Mud_Flaps_Level_2_Sport_Kayquer/mud_flaps_n2.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 72,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.34,
+            "y": 0.36,
+            "z": 0.012
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Mud_Flaps_Level_2_Sport_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-MUD-FLAPS-N3",
+          "name": "Mud flaps - level 3 (competition)",
+          "feature": "body_kit_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Mud_Flaps_Level_3_Competition_Kayquer/mud_flaps_n3.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 124,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.354,
+            "y": 0.456,
+            "z": 0.135
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Mud_Flaps_Level_3_Competition_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-MUD-FLAPS-N4",
+          "name": "Mud flaps - level 4 (rally)",
+          "feature": "body_kit_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Mud_Flaps_Level_4_Rally_Kayquer/mud_flaps_n4.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 124,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.374,
+            "y": 0.476,
+            "z": 0.136
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Mud_Flaps_Level_4_Rally_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-MUD-FLAPS-N5",
+          "name": "Mud flaps - level 5 (full build)",
+          "feature": "body_kit_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Mud_Flaps_Level_5_Full_Build_Kayquer/mud_flaps_n5.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 148,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.394,
+            "y": 0.496,
+            "z": 0.136
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Mud_Flaps_Level_5_Full_Build_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-MUD-FLAPS-STOCK",
+          "name": "Mud flaps - stock",
+          "feature": "body_kit_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Mud_Flaps_Stock_Kayquer/mud_flaps_stock.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 60,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.26,
+            "y": 0.16,
+            "z": 0.01
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Mud_Flaps_Stock_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-SIDE-SKIRT-LEFT-A01",
+          "name": "Side Skirt Left (variant a01)",
+          "feature": "body_kit_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Side_Skirt_Left_Variant_A01_SimReady/bodypart_side_skirt_left_a01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 1662,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Side_Skirt_Left_Variant_A01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-SIDE-SKIRT-LEFT-B01",
+          "name": "Side Skirt Left (variant b01)",
+          "feature": "body_kit_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Side_Skirt_Left_Variant_B01_SimReady/bodypart_side_skirt_left_b01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 9906,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Side_Skirt_Left_Variant_B01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-SIDE-SKIRT-LEFT-C01",
+          "name": "Side Skirt Left (variant c01)",
+          "feature": "body_kit_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Side_Skirt_Left_Variant_C01_SimReady/bodypart_side_skirt_left_c01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 1872,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Side_Skirt_Left_Variant_C01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-SIDE-SKIRT-RIGHT-A01",
+          "name": "Side Skirt Right (variant a01)",
+          "feature": "body_kit_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Side_Skirt_Right_Variant_A01_SimReady/bodypart_side_skirt_right_a01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 1662,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Side_Skirt_Right_Variant_A01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-SIDE-SKIRT-RIGHT-B01",
+          "name": "Side Skirt Right (variant b01)",
+          "feature": "body_kit_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Side_Skirt_Right_Variant_B01_SimReady/bodypart_side_skirt_right_b01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 9906,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Side_Skirt_Right_Variant_B01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-SIDE-SKIRT-RIGHT-C01",
+          "name": "Side Skirt Right (variant c01)",
+          "feature": "body_kit_installation",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Side_Skirt_Right_Variant_C01_SimReady/bodypart_side_skirt_right_c01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 1872,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Side_Skirt_Right_Variant_C01_SimReady/metadata.json"
+        }
+      ]
+    },
+    {
+      "category": "exhausts",
+      "name": "Exhausts",
+      "feature": "exhaust_customization",
+      "count": 21,
+      "options": [
+        {
+          "asset_id": "G3D-VINISH-CAT-BACK-EXHAUST",
+          "name": "Cat-Back Exhaust (muffler, twin tips)",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Cat_Back_Exhaust_Muffler_Twin_Tips_Vinish/cat-back-exhaust.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 2592,
+          "license": "CC-BY-4.0",
+          "dimensions_m": {
+            "x": 0.504,
+            "y": 0.227,
+            "z": 2.29
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Cat_Back_Exhaust_Muffler_Twin_Tips_Vinish/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-EXHAUSTSYSTEM-EXHAUST-ASSEMBLY-A01",
+          "name": "Exhaust Assembly (variant a01)",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Assembly_Variant_A01_SimReady/exhaustsystem_exhaust_assembly_a01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 681346,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Assembly_Variant_A01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-EXHAUSTSYSTEM-EXHAUST-ASSEMBLY-B01",
+          "name": "Exhaust Assembly (variant b01)",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Assembly_Variant_B01_SimReady/exhaustsystem_exhaust_assembly_b01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 603886,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Assembly_Variant_B01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-EXHAUSTSYSTEM-EXHAUST-MANIFOLD-C01",
+          "name": "Exhaust Manifold (variant c01)",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Manifold_Variant_C01_SimReady/exhaustsystem_exhaust_manifold_c01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 207968,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Manifold_Variant_C01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-EXHAUSTSYSTEM-EXHAUST-MANIFOLD-E01",
+          "name": "Exhaust Manifold (variant e01)",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Manifold_Variant_E01_SimReady/exhaustsystem_exhaust_manifold_e01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 209450,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Manifold_Variant_E01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-EXHAUSTSYSTEM-EXHAUST-MANIFOLD-F01",
+          "name": "Exhaust Manifold (variant f01)",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Manifold_Variant_F01_SimReady/exhaustsystem_exhaust_manifold_f01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 274342,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Manifold_Variant_F01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-MINT-COMP-EXHAUST-MUFFLER-PIPE",
+          "name": "Exhaust Muffler Pipe",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Muffler_Pipe_MintAI/exhaust-muffler-pipe.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 18930,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.8954,
+            "y": 0.447,
+            "z": 0.9411
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Muffler_Pipe_MintAI/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-EXHAUST-HEADER-N1",
+          "name": "Exhaust header - level 1 (street)",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Header_Level_1_Street_Kayquer/exhaust_header_n1.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 412,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.42,
+            "y": 0.29,
+            "z": 0.191
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Header_Level_1_Street_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-EXHAUST-HEADER-N2",
+          "name": "Exhaust header - level 2 (sport)",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Header_Level_2_Sport_Kayquer/exhaust_header_n2.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 488,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.42,
+            "y": 0.46,
+            "z": 0.191
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Header_Level_2_Sport_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-EXHAUST-HEADER-N3",
+          "name": "Exhaust header - level 3 (competition)",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Header_Level_3_Competition_Kayquer/exhaust_header_n3.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 488,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.42,
+            "y": 0.49,
+            "z": 0.191
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Header_Level_3_Competition_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-EXHAUST-HEADER-N4",
+          "name": "Exhaust header - level 4 (rally)",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Header_Level_4_Rally_Kayquer/exhaust_header_n4.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 512,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.42,
+            "y": 0.52,
+            "z": 0.191
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Header_Level_4_Rally_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-EXHAUST-HEADER-N5",
+          "name": "Exhaust header - level 5 (full build)",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Header_Level_5_Full_Build_Kayquer/exhaust_header_n5.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 608,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.42,
+            "y": 0.55,
+            "z": 0.191
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Header_Level_5_Full_Build_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-EXHAUST-HEADER-STOCK",
+          "name": "Exhaust header - stock",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Header_Stock_Kayquer/exhaust_header_stock.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 308,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 0.42,
+            "y": 0.338,
+            "z": 0.147
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_Header_Stock_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-EXHAUST-SYSTEM-N1",
+          "name": "Exhaust system - level 1 (street)",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_System_Level_1_Street_Kayquer/exhaust_system_n1.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 284,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.003,
+            "y": 0.164,
+            "z": 0.172
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_System_Level_1_Street_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-EXHAUST-SYSTEM-N2",
+          "name": "Exhaust system - level 2 (sport)",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_System_Level_2_Sport_Kayquer/exhaust_system_n2.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 284,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.023,
+            "y": 0.175,
+            "z": 0.184
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_System_Level_2_Sport_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-EXHAUST-SYSTEM-N3",
+          "name": "Exhaust system - level 3 (competition)",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_System_Level_3_Competition_Kayquer/exhaust_system_n3.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 364,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.043,
+            "y": 0.186,
+            "z": 0.196
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_System_Level_3_Competition_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-EXHAUST-SYSTEM-N4",
+          "name": "Exhaust system - level 4 (rally)",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_System_Level_4_Rally_Kayquer/exhaust_system_n4.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 376,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.063,
+            "y": 0.238,
+            "z": 0.208
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_System_Level_4_Rally_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-EXHAUST-SYSTEM-N5",
+          "name": "Exhaust system - level 5 (full build)",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_System_Level_5_Full_Build_Kayquer/exhaust_system_n5.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 376,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.083,
+            "y": 0.25,
+            "z": 0.22
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_System_Level_5_Full_Build_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-KAYQUER-CARPARTS-EXHAUST-SYSTEM-STOCK",
+          "name": "Exhaust system - stock",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_System_Stock_Kayquer/exhaust_system_stock.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 144,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.002,
+            "y": 0.19,
+            "z": 0.2
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Exhaust_System_Stock_Kayquer/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-EXHAUSTSYSTEM-MUFFLER-C01",
+          "name": "Muffler (variant c01)",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Muffler_Variant_C01_SimReady/exhaustsystem_muffler_c01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 18848,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Muffler_Variant_C01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-EXHAUSTSYSTEM-MUFFLER-D01",
+          "name": "Muffler (variant d01)",
+          "feature": "exhaust_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Muffler_Variant_D01_SimReady/exhaustsystem_muffler_d01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 81041,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exhaust_System/Muffler_Variant_D01_SimReady/metadata.json"
+        }
+      ]
+    },
+    {
+      "category": "headlights",
+      "name": "Headlights",
+      "feature": "headlight_customization",
+      "count": 4,
+      "options": [
+        {
+          "asset_id": "G3D-MINT-COMP-CAR-HEADLIGHT",
+          "name": "Car Headlight",
+          "feature": "headlight_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Car_Headlight_MintAI/car-headlight.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 19240,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.8974,
+            "y": 0.79,
+            "z": 0.7056
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Car_Headlight_MintAI/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-HEADLIGHT-LEFT-A01",
+          "name": "HeadLight Left (variant a01)",
+          "feature": "headlight_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/HeadLight_Left_Variant_A01_SimReady/bodypart_headlight_left_a01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 549366,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/HeadLight_Left_Variant_A01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-HEADLIGHT-C01",
+          "name": "Headlight (variant c01)",
+          "feature": "headlight_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Headlight_Variant_C01_SimReady/bodypart_headlight_c01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 400936,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Headlight_Variant_C01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-HEADLIGHT-RIGHT-A01",
+          "name": "Headlight Right (variant a01)",
+          "feature": "headlight_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Headlight_Right_Variant_A01_SimReady/bodypart_headlight_right_a01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 549366,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/Headlight_Right_Variant_A01_SimReady/metadata.json"
+        }
+      ]
+    },
+    {
+      "category": "taillights",
+      "name": "Taillights",
+      "feature": "taillight_customization",
+      "count": 3,
+      "options": [
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-TAILLIGHT-A01",
+          "name": "TailLight (variant a01)",
+          "feature": "taillight_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/TailLight_Variant_A01_SimReady/bodypart_taillight_a01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 654210,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/TailLight_Variant_A01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-TAILLIGHT-B01",
+          "name": "TailLight (variant b01)",
+          "feature": "taillight_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/TailLight_Variant_B01_SimReady/bodypart_taillight_b01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 152552,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/TailLight_Variant_B01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-BODYPART-TAILLIGHT-C01",
+          "name": "TailLight (variant c01)",
+          "feature": "taillight_customization",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/TailLight_Variant_C01_SimReady/bodypart_taillight_c01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 298670,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Exterior_Components/TailLight_Variant_C01_SimReady/metadata.json"
+        }
+      ]
+    },
+    {
+      "category": "interior",
+      "name": "Interior",
+      "feature": "interior_colour",
+      "count": 13,
+      "options": [
+        {
+          "asset_id": "G3D-SIMREADY-INTERIORPART-BUCKET-SEAT-C01",
+          "name": "Bucket Seat (variant c01)",
+          "feature": "interior_colour",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Bucket_Seat_Variant_C01_SimReady/interiorpart_bucket_seat_c01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 1469922,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Bucket_Seat_Variant_C01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-MINT-COMP-CAR-FRONT-SEAT",
+          "name": "Car Front Seat",
+          "feature": "interior_colour",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Car_Front_Seat_MintAI/car-front-seat.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 19842,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.0945,
+            "y": 1.9122,
+            "z": 1.3642
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Car_Front_Seat_MintAI/metadata.json"
+        },
+        {
+          "asset_id": "G3D-MINT-COMP-CAR-INTERIOR-DASHBOARD",
+          "name": "Car Interior Dashboard",
+          "feature": "interior_colour",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Car_Interior_Dashboard_MintAI/car-interior-dashboard.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 18572,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.8344,
+            "y": 1.0937,
+            "z": 1.8857
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Car_Interior_Dashboard_MintAI/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-INTERIORPART-DASHBOARD-A01",
+          "name": "Dashboard (variant a01)",
+          "feature": "interior_colour",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Variant_A01_SimReady/interiorpart_dashboard_a01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 87697,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Variant_A01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-INTERIORPART-DASHBOARD-B01",
+          "name": "Dashboard (variant b01)",
+          "feature": "interior_colour",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Variant_B01_SimReady/interiorpart_dashboard_b01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 124187,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Variant_B01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-INTERIORPART-DASHBOARD-C01",
+          "name": "Dashboard (variant c01)",
+          "feature": "interior_colour",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Variant_C01_SimReady/interiorpart_dashboard_c01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 95012,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Variant_C01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-INTERIORPART-DASHBOARD-PANEL-ASSEMBLY-A01",
+          "name": "Dashboard Panel Assembly (variant a01)",
+          "feature": "interior_colour",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_A01_SimReady/interiorpart_dashboard_panel_assembly_a01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 117996,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_A01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-INTERIORPART-DASHBOARD-PANEL-ASSEMBLY-B01",
+          "name": "Dashboard Panel Assembly (variant b01)",
+          "feature": "interior_colour",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_B01_SimReady/interiorpart_dashboard_panel_assembly_b01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 1448270,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_B01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-INTERIORPART-DASHBOARD-PANEL-ASSEMBLY-C01",
+          "name": "Dashboard Panel Assembly (variant c01)",
+          "feature": "interior_colour",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_C01_SimReady/interiorpart_dashboard_panel_assembly_c01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 233878,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_C01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-INTERIORPART-DASHBOARD-PANEL-ASSEMBLY-D01",
+          "name": "Dashboard Panel Assembly (variant d01)",
+          "feature": "interior_colour",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_D01_SimReady/interiorpart_dashboard_panel_assembly_d01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 40672,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Dashboard_Panel_Assembly_Variant_D01_SimReady/metadata.json"
+        },
+        {
+          "asset_id": "G3D-MINT-COMP-RACING-BUCKET-SEAT",
+          "name": "Racing Bucket Seat",
+          "feature": "interior_colour",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Racing_Bucket_Seat_MintAI/racing-bucket-seat.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 19332,
+          "license": "CC0-1.0",
+          "dimensions_m": {
+            "x": 1.0561,
+            "y": 1.9006,
+            "z": 1.2889
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Racing_Bucket_Seat_MintAI/metadata.json"
+        },
+        {
+          "asset_id": "G3D-VINISH-RACING-BUCKET-SEAT",
+          "name": "Racing Bucket Seat (harness slots, rails)",
+          "feature": "interior_colour",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Racing_Bucket_Seat_Harness_Slots_Rails_Vinish/racing-bucket-seat.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 2276,
+          "license": "CC-BY-4.0",
+          "dimensions_m": {
+            "x": 0.582,
+            "y": 0.876,
+            "z": 0.759
+          },
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Racing_Bucket_Seat_Harness_Slots_Rails_Vinish/metadata.json"
+        },
+        {
+          "asset_id": "G3D-SIMREADY-INTERIORPART-REAR-SEAT-B01",
+          "name": "Rear Seat (variant b01)",
+          "feature": "interior_colour",
+          "glb": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Rear_Seat_Variant_B01_SimReady/interiorpart_rear_seat_b01.glb",
+          "asset_url": null,
+          "download_status": "downloaded",
+          "triangle_count": 552688,
+          "license": "CC-BY-4.0",
+          "dimensions_m": null,
+          "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/Interior_Components/Rear_Seat_Variant_B01_SimReady/metadata.json"
+        }
+      ]
+    }
+  ]
+}

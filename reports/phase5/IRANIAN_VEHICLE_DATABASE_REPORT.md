@@ -17,18 +17,18 @@ Phase 5 brief) joined with the existing Phase 4 records.
 
 | Vehicle | Manufacturer | Stored record | Model year | Generation | Engine | Transmission | Generic categories | OEM references |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Peugeot_206 | Peugeot | yes | 1998-2012 (production range) | 0 | null | null | 16 | 0 |
+| Peugeot_206 | Peugeot | yes | 1998-2012 (production range) | 0 | null | null | 17 | 0 |
 | Peugeot_207 | Peugeot | no | null | 0 | null | null | 0 | 0 |
 | Peugeot_405 | Peugeot | no | null | 0 | null | null | 0 | 0 |
-| Peugeot_Pars | Pars Khodro | yes | null | 0 | null | null | 16 | 0 |
-| Samand | Iran Khodro (IKCO) | yes | null | 0 | null | null | 16 | 0 |
-| Dena | Iran Khodro (IKCO) | yes | null | 0 | null | null | 16 | 0 |
+| Peugeot_Pars | Pars Khodro | yes | null | 0 | null | null | 17 | 0 |
+| Samand | Iran Khodro (IKCO) | yes | null | 0 | null | null | 17 | 0 |
+| Dena | Iran Khodro (IKCO) | yes | null | 0 | null | null | 17 | 0 |
 | Tara | Iran Khodro (IKCO) | no | null | 0 | null | null | 0 | 0 |
 | Runna | Iran Khodro (IKCO) | no | null | 0 | null | null | 0 | 0 |
-| Pride | SAIPA | yes | null | 0 | null | null | 16 | 0 |
+| Pride | SAIPA | yes | null | 0 | null | null | 17 | 0 |
 | Tiba | SAIPA | no | null | 0 | null | null | 0 | 0 |
 | Quick | SAIPA | no | null | 0 | null | null | 0 | 0 |
-| Shahin | SAIPA | yes | null | 0 | null | null | 16 | 0 |
+| Shahin | SAIPA | yes | null | 0 | null | null | 17 | 0 |
 | Renault_Logan | Renault | no | null | 0 | null | null | 0 | 0 |
 | Renault_Sandero | Renault | no | null | 0 | null | null | 0 | 0 |
 | Chery_Tiggo | Chery | no | null | 0 | null | null | 0 | 0 |

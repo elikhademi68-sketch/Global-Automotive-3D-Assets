@@ -1,0 +1,376 @@
+{
+  "schema_version": "1.0",
+  "config_id": "oil_change_design_01",
+  "name": "Oil Change Bay 1 — Pit Lane Industrial",
+  "category": "oil_change",
+  "category_name": "Oil change garage",
+  "design_index": 1,
+  "room": {
+    "room_id": "GARAGE-ROOM-BASE-V1",
+    "glb": "data/garage_environments/base_room/garage_room_shell_v1/garage_room_shell_v1.glb",
+    "width_m": 12.0,
+    "length_m": 18.0,
+    "height_m": 6.0,
+    "coordinate_system": {
+      "units": "metres",
+      "up_axis": "+Y",
+      "vehicle_forward_axis": "-Z",
+      "handedness": "right-handed (glTF 2.0)",
+      "origin": "floor centre of the room; the vehicle sits at the origin"
+    },
+    "vehicle_position": {
+      "position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "heading_deg": 0.0,
+      "note": "The vehicle is placed with its origin on the floor at the room origin and its nose toward the vehicle entrance on the front wall. Every configuration uses this point."
+    },
+    "camera": {
+      "position_m": [
+        5.4,
+        3.6,
+        8.4
+      ],
+      "target_m": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov_deg": 45,
+      "near_m": 0.05,
+      "far_m": 120.0,
+      "min_distance_m": 2.5,
+      "max_distance_m": 28.0
+    }
+  },
+  "finish": {
+    "floor": {
+      "material": "epoxy",
+      "colour": "#3b4148",
+      "roughness": 0.35,
+      "metalness": 0.05
+    },
+    "room": {
+      "wall_lower": "#1e2831",
+      "wall_upper": "#c9d2da",
+      "ceiling": "#1b1f24",
+      "trim": "#79858f",
+      "door": "#2b3138"
+    },
+    "equipment": {
+      "steel": "#8b97a2",
+      "accent": "#c2410c",
+      "panel": "#2a2f35",
+      "rubber": "#1a1a1a",
+      "led": "#cfe6ff"
+    }
+  },
+  "lighting": {
+    "key": {
+      "kelvin": 5000,
+      "intensity": 1.15
+    },
+    "fill": {
+      "kelvin": 6200,
+      "intensity": 0.55
+    },
+    "ambient": {
+      "intensity": 0.28
+    },
+    "ceiling_battens": [
+      {
+        "equipment_id": "led_ceiling_light",
+        "wall": "ceiling",
+        "slot": 0,
+        "position_m": [
+          -3.2,
+          5.79,
+          -6.0
+        ],
+        "rotation_y_deg": 0.0
+      },
+      {
+        "equipment_id": "led_ceiling_light",
+        "wall": "ceiling",
+        "slot": 1,
+        "position_m": [
+          3.2,
+          5.79,
+          -6.0
+        ],
+        "rotation_y_deg": 0.0
+      },
+      {
+        "equipment_id": "led_ceiling_light",
+        "wall": "ceiling",
+        "slot": 2,
+        "position_m": [
+          -3.2,
+          5.79,
+          0.0
+        ],
+        "rotation_y_deg": 0.0
+      },
+      {
+        "equipment_id": "led_ceiling_light",
+        "wall": "ceiling",
+        "slot": 3,
+        "position_m": [
+          3.2,
+          5.79,
+          0.0
+        ],
+        "rotation_y_deg": 0.0
+      },
+      {
+        "equipment_id": "led_ceiling_light",
+        "wall": "ceiling",
+        "slot": 4,
+        "position_m": [
+          -3.2,
+          5.79,
+          6.0
+        ],
+        "rotation_y_deg": 0.0
+      },
+      {
+        "equipment_id": "led_ceiling_light",
+        "wall": "ceiling",
+        "slot": 5,
+        "position_m": [
+          3.2,
+          5.79,
+          6.0
+        ],
+        "rotation_y_deg": 0.0
+      }
+    ],
+    "led_colour": "#bfe3ff"
+  },
+  "placements": [
+    {
+      "equipment_id": "low_rise_scissor_lift",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/oil_service/low_rise_scissor_lift/low_rise_scissor_lift.glb",
+      "position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "vehicle_bay",
+      "slot": null
+    },
+    {
+      "equipment_id": "oil_drain_unit",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/oil_service/oil_drain_unit/oil_drain_unit.glb",
+      "position_m": [
+        2.6,
+        0.0,
+        0.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "vehicle_bay",
+      "slot": null
+    },
+    {
+      "equipment_id": "oil_dispensing_station",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/oil_service/oil_dispensing_station/oil_dispensing_station.glb",
+      "position_m": [
+        4.725,
+        0.0,
+        8.7
+      ],
+      "rotation_y_deg": 180.0,
+      "wall": "back",
+      "slot": 4
+    },
+    {
+      "equipment_id": "oil_storage_tank",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/oil_service/oil_storage_tank/oil_storage_tank.glb",
+      "position_m": [
+        0.0,
+        0.0,
+        8.55
+      ],
+      "rotation_y_deg": 180.0,
+      "wall": "back",
+      "slot": 2
+    },
+    {
+      "equipment_id": "oil_filter_rack",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/oil_service/oil_filter_rack/oil_filter_rack.glb",
+      "position_m": [
+        -5.75,
+        0.0,
+        -2.0
+      ],
+      "rotation_y_deg": 90.0,
+      "wall": "left",
+      "slot": 2
+    },
+    {
+      "equipment_id": "workbench",
+      "kind": "furniture",
+      "glb": "data/garage_environments/garage_equipment/furniture/workbench/workbench.glb",
+      "position_m": [
+        5.6,
+        0.0,
+        -4.6
+      ],
+      "rotation_y_deg": -90.0,
+      "wall": "right",
+      "slot": 1
+    },
+    {
+      "equipment_id": "tool_cabinet",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/mechanical/tool_cabinet/tool_cabinet.glb",
+      "position_m": [
+        5.74,
+        0.0,
+        0.6
+      ],
+      "rotation_y_deg": -90.0,
+      "wall": "right",
+      "slot": 3
+    },
+    {
+      "equipment_id": "parts_rack",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/mechanical/parts_rack/parts_rack.glb",
+      "position_m": [
+        4.6,
+        0.0,
+        -8.66
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "front",
+      "slot": 1
+    },
+    {
+      "equipment_id": "storage_cabinet",
+      "kind": "furniture",
+      "glb": "data/garage_environments/garage_equipment/oil_service/storage_cabinet/storage_cabinet.glb",
+      "position_m": [
+        -4.6,
+        0.0,
+        8.775
+      ],
+      "rotation_y_deg": 180.0,
+      "wall": "back",
+      "slot": 0
+    },
+    {
+      "equipment_id": "stool",
+      "kind": "furniture",
+      "glb": "data/garage_environments/garage_equipment/furniture/stool/stool.glb",
+      "position_m": [
+        -5.76,
+        0.0,
+        7.2
+      ],
+      "rotation_y_deg": 90.0,
+      "wall": "left",
+      "slot": 5
+    },
+    {
+      "equipment_id": "workbench",
+      "kind": "furniture",
+      "glb": "data/garage_environments/garage_equipment/furniture/workbench/workbench.glb",
+      "position_m": [
+        -5.6,
+        0.0,
+        4.6
+      ],
+      "rotation_y_deg": 90.0,
+      "wall": "left",
+      "slot": 4
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "kind": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "position_m": [
+        -3.2,
+        5.79,
+        -6.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "ceiling",
+      "slot": 0
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "kind": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "position_m": [
+        3.2,
+        5.79,
+        -6.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "ceiling",
+      "slot": 1
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "kind": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "position_m": [
+        -3.2,
+        5.79,
+        0.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "ceiling",
+      "slot": 2
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "kind": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "position_m": [
+        3.2,
+        5.79,
+        0.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "ceiling",
+      "slot": 3
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "kind": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "position_m": [
+        -3.2,
+        5.79,
+        6.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "ceiling",
+      "slot": 4
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "kind": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "position_m": [
+        3.2,
+        5.79,
+        6.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "ceiling",
+      "slot": 5
+    }
+  ],
+  "notes": "Industrial pit-lane finish: dark epoxy floor, grey upper walls, orange accents."
+}

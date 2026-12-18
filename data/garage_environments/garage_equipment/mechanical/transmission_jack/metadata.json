@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-TRANSMISSION-JACK",
+  "name": "Transmission jack",
+  "category": "garage_equipment",
+  "subcategory": "mechanical",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 0.6,
+    "y": 1.4,
+    "z": 0.9
+  },
+  "footprint_m": {
+    "width_x": 0.6,
+    "depth_z": 0.9
+  },
+  "triangle_count": 96,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "1ffbd850088ccbaaae93bd866ec887ab14353d11014486c132d89bc1d5cef2ae",
+  "file_size_bytes": 12488,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/mechanical/transmission_jack/transmission_jack.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/mechanical/transmission_jack/metadata.json",
+  "part_names": [
+    "Base",
+    "Castor_FL",
+    "Castor_FR",
+    "Castor_RL",
+    "Castor_RR",
+    "Lift_Column",
+    "Saddle",
+    "Handle"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Base",
+      "centre_m": [
+        0.0,
+        0.14,
+        0.0
+      ]
+    },
+    {
+      "name": "Castor_FL",
+      "centre_m": [
+        -0.24,
+        0.05,
+        0.36
+      ]
+    },
+    {
+      "name": "Castor_FR",
+      "centre_m": [
+        0.24,
+        0.05,
+        0.36
+      ]
+    },
+    {
+      "name": "Castor_RL",
+      "centre_m": [
+        -0.24,
+        0.05,
+        -0.36
+      ]
+    },
+    {
+      "name": "Castor_RR",
+      "centre_m": [
+        0.24,
+        0.05,
+        -0.36
+      ]
+    },
+    {
+      "name": "Lift_Column",
+      "centre_m": [
+        0.0,
+        0.4,
+        0.0
+      ]
+    },
+    {
+      "name": "Saddle",
+      "centre_m": [
+        0.0,
+        0.66,
+        0.0
+      ]
+    },
+    {
+      "name": "Handle",
+      "centre_m": [
+        0.0,
+        0.9,
+        0.42
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "rubber",
+    "steel"
+  ],
+  "bay_allowed": true,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Low transmission jack with a tilting saddle and a long handle.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 12488,
+    "sha256": "1ffbd850088ccbaaae93bd866ec887ab14353d11014486c132d89bc1d5cef2ae",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 8,
+    "meshes": 8,
+    "primitives": 8,
+    "materials": 4,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 192,
+    "triangles": 96,
+    "mesh_names": [
+      "Base",
+      "Castor_FL",
+      "Castor_FR",
+      "Castor_RL",
+      "Castor_RR",
+      "Lift_Column",
+      "Saddle",
+      "Handle"
+    ],
+    "bounds_min": [
+      -0.3,
+      0.0,
+      -0.45
+    ],
+    "bounds_max": [
+      0.3,
+      1.4,
+      0.45
+    ]
+  }
+}

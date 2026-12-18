@@ -1,0 +1,402 @@
+{
+  "schema_version": "1.0",
+  "config_id": "electrical_design_04",
+  "name": "Electrical Bay 4 — Workshop Grey & Orange",
+  "category": "electrical",
+  "category_name": "Automotive electrical garage",
+  "design_index": 4,
+  "room": {
+    "room_id": "GARAGE-ROOM-BASE-V1",
+    "glb": "data/garage_environments/base_room/garage_room_shell_v1/garage_room_shell_v1.glb",
+    "width_m": 12.0,
+    "length_m": 18.0,
+    "height_m": 6.0,
+    "coordinate_system": {
+      "units": "metres",
+      "up_axis": "+Y",
+      "vehicle_forward_axis": "-Z",
+      "handedness": "right-handed (glTF 2.0)",
+      "origin": "floor centre of the room; the vehicle sits at the origin"
+    },
+    "vehicle_position": {
+      "position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "heading_deg": 0.0,
+      "note": "The vehicle is placed with its origin on the floor at the room origin and its nose toward the vehicle entrance on the front wall. Every configuration uses this point."
+    },
+    "camera": {
+      "position_m": [
+        5.4,
+        3.6,
+        8.4
+      ],
+      "target_m": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov_deg": 45,
+      "near_m": 0.05,
+      "far_m": 120.0,
+      "min_distance_m": 2.5,
+      "max_distance_m": 28.0
+    }
+  },
+  "finish": {
+    "floor": {
+      "material": "tile",
+      "colour": "#4d5257",
+      "roughness": 0.5,
+      "metalness": 0.04
+    },
+    "room": {
+      "wall_lower": "#26292c",
+      "wall_upper": "#d9dee3",
+      "ceiling": "#2b2f33",
+      "trim": "#8e969d",
+      "door": "#34383c"
+    },
+    "equipment": {
+      "steel": "#98a1a8",
+      "accent": "#ea580c",
+      "panel": "#2e3338",
+      "rubber": "#181818",
+      "led": "#ffd5b0"
+    }
+  },
+  "lighting": {
+    "key": {
+      "kelvin": 4500,
+      "intensity": 1.15
+    },
+    "fill": {
+      "kelvin": 5200,
+      "intensity": 0.55
+    },
+    "ambient": {
+      "intensity": 0.28
+    },
+    "ceiling_battens": [
+      {
+        "equipment_id": "led_ceiling_light",
+        "wall": "ceiling",
+        "slot": 0,
+        "position_m": [
+          -3.2,
+          5.79,
+          -6.0
+        ],
+        "rotation_y_deg": 0.0
+      },
+      {
+        "equipment_id": "led_ceiling_light",
+        "wall": "ceiling",
+        "slot": 1,
+        "position_m": [
+          3.2,
+          5.79,
+          -6.0
+        ],
+        "rotation_y_deg": 0.0
+      },
+      {
+        "equipment_id": "led_ceiling_light",
+        "wall": "ceiling",
+        "slot": 2,
+        "position_m": [
+          -3.2,
+          5.79,
+          0.0
+        ],
+        "rotation_y_deg": 0.0
+      },
+      {
+        "equipment_id": "led_ceiling_light",
+        "wall": "ceiling",
+        "slot": 3,
+        "position_m": [
+          3.2,
+          5.79,
+          0.0
+        ],
+        "rotation_y_deg": 0.0
+      },
+      {
+        "equipment_id": "led_ceiling_light",
+        "wall": "ceiling",
+        "slot": 4,
+        "position_m": [
+          -3.2,
+          5.79,
+          6.0
+        ],
+        "rotation_y_deg": 0.0
+      },
+      {
+        "equipment_id": "led_ceiling_light",
+        "wall": "ceiling",
+        "slot": 5,
+        "position_m": [
+          3.2,
+          5.79,
+          6.0
+        ],
+        "rotation_y_deg": 0.0
+      }
+    ],
+    "led_colour": "#ffd5b0"
+  },
+  "placements": [
+    {
+      "equipment_id": "diagnostic_scanner",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/electrical/diagnostic_scanner/diagnostic_scanner.glb",
+      "position_m": [
+        4.63,
+        0.0,
+        8.75
+      ],
+      "rotation_y_deg": 180.0,
+      "wall": "back",
+      "slot": 4
+    },
+    {
+      "equipment_id": "battery_tester",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/electrical/battery_tester/battery_tester.glb",
+      "position_m": [
+        0.0,
+        0.0,
+        8.78
+      ],
+      "rotation_y_deg": 180.0,
+      "wall": "back",
+      "slot": 2
+    },
+    {
+      "equipment_id": "electrical_bench",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/electrical/electrical_bench/electrical_bench.glb",
+      "position_m": [
+        -4.6,
+        0.0,
+        8.6
+      ],
+      "rotation_y_deg": 180.0,
+      "wall": "back",
+      "slot": 0
+    },
+    {
+      "equipment_id": "oscilloscope",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/electrical/oscilloscope/oscilloscope.glb",
+      "position_m": [
+        -5.75,
+        0.0,
+        2.0
+      ],
+      "rotation_y_deg": 90.0,
+      "wall": "left",
+      "slot": 3
+    },
+    {
+      "equipment_id": "battery_charger",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/electrical/battery_charger/battery_charger.glb",
+      "position_m": [
+        -5.77,
+        0.0,
+        -4.59
+      ],
+      "rotation_y_deg": 90.0,
+      "wall": "left",
+      "slot": 1
+    },
+    {
+      "equipment_id": "electrical_cabinet",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/electrical/electrical_cabinet/electrical_cabinet.glb",
+      "position_m": [
+        -5.82,
+        0.0,
+        -7.2
+      ],
+      "rotation_y_deg": 90.0,
+      "wall": "left",
+      "slot": 0
+    },
+    {
+      "equipment_id": "wiring_station",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/electrical/wiring_station/wiring_station.glb",
+      "position_m": [
+        5.65,
+        0.0,
+        -7.2
+      ],
+      "rotation_y_deg": -90.0,
+      "wall": "right",
+      "slot": 0
+    },
+    {
+      "equipment_id": "storage_cabinet",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/oil_service/storage_cabinet/storage_cabinet.glb",
+      "position_m": [
+        5.775,
+        0.0,
+        -2.0
+      ],
+      "rotation_y_deg": -90.0,
+      "wall": "right",
+      "slot": 2
+    },
+    {
+      "equipment_id": "parts_rack",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/mechanical/parts_rack/parts_rack.glb",
+      "position_m": [
+        5.66,
+        0.0,
+        3.2
+      ],
+      "rotation_y_deg": -90.0,
+      "wall": "right",
+      "slot": 4
+    },
+    {
+      "equipment_id": "tool_cabinet",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/mechanical/tool_cabinet/tool_cabinet.glb",
+      "position_m": [
+        4.6,
+        0.0,
+        -8.74
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "front",
+      "slot": 1
+    },
+    {
+      "equipment_id": "workbench",
+      "kind": "furniture",
+      "glb": "data/garage_environments/garage_equipment/furniture/workbench/workbench.glb",
+      "position_m": [
+        2.3,
+        0.0,
+        8.6
+      ],
+      "rotation_y_deg": 180.0,
+      "wall": "back",
+      "slot": 3
+    },
+    {
+      "equipment_id": "stool",
+      "kind": "furniture",
+      "glb": "data/garage_environments/garage_equipment/furniture/stool/stool.glb",
+      "position_m": [
+        -5.76,
+        0.0,
+        7.2
+      ],
+      "rotation_y_deg": 90.0,
+      "wall": "left",
+      "slot": 5
+    },
+    {
+      "equipment_id": "office_chair",
+      "kind": "furniture",
+      "glb": "data/garage_environments/garage_equipment/furniture/office_chair/office_chair.glb",
+      "position_m": [
+        -5.71,
+        0.0,
+        4.6
+      ],
+      "rotation_y_deg": 90.0,
+      "wall": "left",
+      "slot": 4
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "kind": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "position_m": [
+        -3.2,
+        5.79,
+        -6.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "ceiling",
+      "slot": 0
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "kind": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "position_m": [
+        3.2,
+        5.79,
+        -6.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "ceiling",
+      "slot": 1
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "kind": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "position_m": [
+        -3.2,
+        5.79,
+        0.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "ceiling",
+      "slot": 2
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "kind": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "position_m": [
+        3.2,
+        5.79,
+        0.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "ceiling",
+      "slot": 3
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "kind": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "position_m": [
+        -3.2,
+        5.79,
+        6.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "ceiling",
+      "slot": 4
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "kind": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "position_m": [
+        3.2,
+        5.79,
+        6.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "ceiling",
+      "slot": 5
+    }
+  ],
+  "notes": "Workshop grey with orange accents on a tiled floor."
+}

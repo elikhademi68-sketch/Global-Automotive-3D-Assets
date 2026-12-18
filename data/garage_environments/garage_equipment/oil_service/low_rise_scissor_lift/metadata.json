@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-LOW-RISE-SCISSOR-LIFT",
+  "name": "Low-rise scissor lift",
+  "category": "garage_equipment",
+  "subcategory": "oil_service",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 2.16,
+    "y": 1.105,
+    "z": 3.2
+  },
+  "footprint_m": {
+    "width_x": 2.16,
+    "depth_z": 3.2
+  },
+  "triangle_count": 96,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "4a78fa10e501d965f5bd66c71428f9a64b535bd6caf7e2164a967386da531668",
+  "file_size_bytes": 12556,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/oil_service/low_rise_scissor_lift/low_rise_scissor_lift.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/oil_service/low_rise_scissor_lift/metadata.json",
+  "part_names": [
+    "Base_Frame",
+    "Scissor_Lower",
+    "Scissor_Upper",
+    "Platform",
+    "Ramp_Front",
+    "Ramp_Rear",
+    "Control_Post",
+    "Control_Panel"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Base_Frame",
+      "centre_m": [
+        0.0,
+        0.05,
+        0.0
+      ]
+    },
+    {
+      "name": "Scissor_Lower",
+      "centre_m": [
+        0.0,
+        0.16,
+        0.9
+      ]
+    },
+    {
+      "name": "Scissor_Upper",
+      "centre_m": [
+        0.0,
+        0.16,
+        -0.9
+      ]
+    },
+    {
+      "name": "Platform",
+      "centre_m": [
+        0.0,
+        0.42,
+        0.0
+      ]
+    },
+    {
+      "name": "Ramp_Front",
+      "centre_m": [
+        0.0,
+        0.36,
+        1.4
+      ]
+    },
+    {
+      "name": "Ramp_Rear",
+      "centre_m": [
+        0.0,
+        0.36,
+        -1.4
+      ]
+    },
+    {
+      "name": "Control_Post",
+      "centre_m": [
+        1.1,
+        0.52,
+        1.1
+      ]
+    },
+    {
+      "name": "Control_Panel",
+      "centre_m": [
+        1.1,
+        1.02,
+        1.02
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "screen",
+    "steel"
+  ],
+  "bay_allowed": true,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Raises a vehicle about 0.5 m for an oil change; the platform sits inside the vehicle bay.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 12556,
+    "sha256": "4a78fa10e501d965f5bd66c71428f9a64b535bd6caf7e2164a967386da531668",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 8,
+    "meshes": 8,
+    "primitives": 8,
+    "materials": 4,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 192,
+    "triangles": 96,
+    "mesh_names": [
+      "Base_Frame",
+      "Scissor_Lower",
+      "Scissor_Upper",
+      "Platform",
+      "Ramp_Front",
+      "Ramp_Rear",
+      "Control_Post",
+      "Control_Panel"
+    ],
+    "bounds_min": [
+      -0.95,
+      -0.005,
+      -1.6
+    ],
+    "bounds_max": [
+      1.21,
+      1.1,
+      1.6
+    ]
+  }
+}

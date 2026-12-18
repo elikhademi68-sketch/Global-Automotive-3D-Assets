@@ -1,0 +1,402 @@
+{
+  "schema_version": "1.0",
+  "config_id": "tuning_design_03",
+  "name": "Tuning Studio 3 — Showroom Gloss",
+  "category": "tuning",
+  "category_name": "Tuning studio",
+  "design_index": 3,
+  "room": {
+    "room_id": "GARAGE-ROOM-BASE-V1",
+    "glb": "data/garage_environments/base_room/garage_room_shell_v1/garage_room_shell_v1.glb",
+    "width_m": 12.0,
+    "length_m": 18.0,
+    "height_m": 6.0,
+    "coordinate_system": {
+      "units": "metres",
+      "up_axis": "+Y",
+      "vehicle_forward_axis": "-Z",
+      "handedness": "right-handed (glTF 2.0)",
+      "origin": "floor centre of the room; the vehicle sits at the origin"
+    },
+    "vehicle_position": {
+      "position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "heading_deg": 0.0,
+      "note": "The vehicle is placed with its origin on the floor at the room origin and its nose toward the vehicle entrance on the front wall. Every configuration uses this point."
+    },
+    "camera": {
+      "position_m": [
+        5.4,
+        3.6,
+        8.4
+      ],
+      "target_m": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov_deg": 45,
+      "near_m": 0.05,
+      "far_m": 120.0,
+      "min_distance_m": 2.5,
+      "max_distance_m": 28.0
+    }
+  },
+  "finish": {
+    "floor": {
+      "material": "epoxy",
+      "colour": "#22262c",
+      "roughness": 0.12,
+      "metalness": 0.2
+    },
+    "room": {
+      "wall_lower": "#15181c",
+      "wall_upper": "#3a4048",
+      "ceiling": "#171a1f",
+      "trim": "#9aa3ad",
+      "door": "#2b3037"
+    },
+    "equipment": {
+      "steel": "#b5bec8",
+      "accent": "#f59e0b",
+      "panel": "#1f2429",
+      "rubber": "#0d0d0d",
+      "led": "#ffe7a3"
+    }
+  },
+  "lighting": {
+    "key": {
+      "kelvin": 4000,
+      "intensity": 1.0
+    },
+    "fill": {
+      "kelvin": 4600,
+      "intensity": 0.4
+    },
+    "ambient": {
+      "intensity": 0.2
+    },
+    "ceiling_battens": [
+      {
+        "equipment_id": "led_ceiling_light",
+        "wall": "ceiling",
+        "slot": 0,
+        "position_m": [
+          -3.2,
+          5.79,
+          -6.0
+        ],
+        "rotation_y_deg": 0.0
+      },
+      {
+        "equipment_id": "led_ceiling_light",
+        "wall": "ceiling",
+        "slot": 1,
+        "position_m": [
+          3.2,
+          5.79,
+          -6.0
+        ],
+        "rotation_y_deg": 0.0
+      },
+      {
+        "equipment_id": "led_ceiling_light",
+        "wall": "ceiling",
+        "slot": 2,
+        "position_m": [
+          -3.2,
+          5.79,
+          0.0
+        ],
+        "rotation_y_deg": 0.0
+      },
+      {
+        "equipment_id": "led_ceiling_light",
+        "wall": "ceiling",
+        "slot": 3,
+        "position_m": [
+          3.2,
+          5.79,
+          0.0
+        ],
+        "rotation_y_deg": 0.0
+      },
+      {
+        "equipment_id": "led_ceiling_light",
+        "wall": "ceiling",
+        "slot": 4,
+        "position_m": [
+          -3.2,
+          5.79,
+          6.0
+        ],
+        "rotation_y_deg": 0.0
+      },
+      {
+        "equipment_id": "led_ceiling_light",
+        "wall": "ceiling",
+        "slot": 5,
+        "position_m": [
+          3.2,
+          5.79,
+          6.0
+        ],
+        "rotation_y_deg": 0.0
+      }
+    ],
+    "led_colour": "#ffe7a3"
+  },
+  "placements": [
+    {
+      "equipment_id": "rolling_road",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/tuning/rolling_road/rolling_road.glb",
+      "position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "vehicle_bay",
+      "slot": null
+    },
+    {
+      "equipment_id": "light_tunnel_rig",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/tuning/light_tunnel_rig/light_tunnel_rig.glb",
+      "position_m": [
+        0.0,
+        0.0,
+        8.78
+      ],
+      "rotation_y_deg": 180.0,
+      "wall": "back",
+      "slot": 2
+    },
+    {
+      "equipment_id": "ecu_tuning_station",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/tuning/ecu_tuning_station/ecu_tuning_station.glb",
+      "position_m": [
+        4.6,
+        0.0,
+        8.6
+      ],
+      "rotation_y_deg": 180.0,
+      "wall": "back",
+      "slot": 4
+    },
+    {
+      "equipment_id": "wheel_display_rack",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/tuning/wheel_display_rack/wheel_display_rack.glb",
+      "position_m": [
+        -5.8,
+        0.0,
+        -2.0
+      ],
+      "rotation_y_deg": 90.0,
+      "wall": "left",
+      "slot": 2
+    },
+    {
+      "equipment_id": "body_kit_display",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/tuning/body_kit_display/body_kit_display.glb",
+      "position_m": [
+        -5.83,
+        0.0,
+        -4.6
+      ],
+      "rotation_y_deg": 90.0,
+      "wall": "left",
+      "slot": 1
+    },
+    {
+      "equipment_id": "spoiler_display",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/tuning/spoiler_display/spoiler_display.glb",
+      "position_m": [
+        -5.85,
+        0.0,
+        -7.2
+      ],
+      "rotation_y_deg": 90.0,
+      "wall": "left",
+      "slot": 0
+    },
+    {
+      "equipment_id": "exhaust_display",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/tuning/exhaust_display/exhaust_display.glb",
+      "position_m": [
+        5.86,
+        0.0,
+        -7.115
+      ],
+      "rotation_y_deg": -90.0,
+      "wall": "right",
+      "slot": 0
+    },
+    {
+      "equipment_id": "customization_bench",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/tuning/customization_bench/customization_bench.glb",
+      "position_m": [
+        5.6,
+        0.0,
+        -2.0
+      ],
+      "rotation_y_deg": -90.0,
+      "wall": "right",
+      "slot": 2
+    },
+    {
+      "equipment_id": "wheel_balancer",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/tuning/wheel_balancer/wheel_balancer.glb",
+      "position_m": [
+        5.69,
+        0.0,
+        3.03
+      ],
+      "rotation_y_deg": -90.0,
+      "wall": "right",
+      "slot": 4
+    },
+    {
+      "equipment_id": "tyre_stack",
+      "kind": "equipment",
+      "glb": "data/garage_environments/garage_equipment/furniture/tyre_stack/tyre_stack.glb",
+      "position_m": [
+        4.6,
+        0.0,
+        -8.65
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "front",
+      "slot": 1
+    },
+    {
+      "equipment_id": "office_chair",
+      "kind": "furniture",
+      "glb": "data/garage_environments/garage_equipment/furniture/office_chair/office_chair.glb",
+      "position_m": [
+        -4.6,
+        0.0,
+        8.71
+      ],
+      "rotation_y_deg": 180.0,
+      "wall": "back",
+      "slot": 0
+    },
+    {
+      "equipment_id": "stool",
+      "kind": "furniture",
+      "glb": "data/garage_environments/garage_equipment/furniture/stool/stool.glb",
+      "position_m": [
+        -5.76,
+        0.0,
+        7.2
+      ],
+      "rotation_y_deg": 90.0,
+      "wall": "left",
+      "slot": 5
+    },
+    {
+      "equipment_id": "storage_cabinet",
+      "kind": "furniture",
+      "glb": "data/garage_environments/garage_equipment/oil_service/storage_cabinet/storage_cabinet.glb",
+      "position_m": [
+        -5.775,
+        0.0,
+        4.6
+      ],
+      "rotation_y_deg": 90.0,
+      "wall": "left",
+      "slot": 4
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "kind": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "position_m": [
+        -3.2,
+        5.79,
+        -6.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "ceiling",
+      "slot": 0
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "kind": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "position_m": [
+        3.2,
+        5.79,
+        -6.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "ceiling",
+      "slot": 1
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "kind": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "position_m": [
+        -3.2,
+        5.79,
+        0.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "ceiling",
+      "slot": 2
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "kind": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "position_m": [
+        3.2,
+        5.79,
+        0.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "ceiling",
+      "slot": 3
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "kind": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "position_m": [
+        -3.2,
+        5.79,
+        6.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "ceiling",
+      "slot": 4
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "kind": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "position_m": [
+        3.2,
+        5.79,
+        6.0
+      ],
+      "rotation_y_deg": 0.0,
+      "wall": "ceiling",
+      "slot": 5
+    }
+  ],
+  "notes": "Showroom gloss: mirror-finish epoxy floor, chrome trim and warm spot lighting."
+}

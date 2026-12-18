@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-BATTERY-TESTER",
+  "name": "Battery tester trolley",
+  "category": "garage_equipment",
+  "subcategory": "electrical",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 0.69,
+    "y": 0.79,
+    "z": 0.44
+  },
+  "footprint_m": {
+    "width_x": 0.69,
+    "depth_z": 0.44
+  },
+  "triangle_count": 120,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "977aa48597c6e811a2da221b6e295e59d87a9277a195527cf9efa0af72026b95",
+  "file_size_bytes": 15516,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/electrical/battery_tester/battery_tester.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/electrical/battery_tester/metadata.json",
+  "part_names": [
+    "Base",
+    "Castor_FL",
+    "Castor_FR",
+    "Castor_RL",
+    "Castor_RR",
+    "Tester_Body",
+    "Tester_Display",
+    "Clamp_Positive",
+    "Clamp_Negative",
+    "Cable"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Base",
+      "centre_m": [
+        0.0,
+        0.12,
+        0.0
+      ]
+    },
+    {
+      "name": "Castor_FL",
+      "centre_m": [
+        -0.24,
+        0.04,
+        0.16
+      ]
+    },
+    {
+      "name": "Castor_FR",
+      "centre_m": [
+        0.24,
+        0.04,
+        0.16
+      ]
+    },
+    {
+      "name": "Castor_RL",
+      "centre_m": [
+        -0.24,
+        0.04,
+        -0.16
+      ]
+    },
+    {
+      "name": "Castor_RR",
+      "centre_m": [
+        0.24,
+        0.04,
+        -0.16
+      ]
+    },
+    {
+      "name": "Tester_Body",
+      "centre_m": [
+        0.0,
+        0.36,
+        0.0
+      ]
+    },
+    {
+      "name": "Tester_Display",
+      "centre_m": [
+        0.0,
+        0.46,
+        0.17
+      ]
+    },
+    {
+      "name": "Clamp_Positive",
+      "centre_m": [
+        0.3,
+        0.62,
+        0.06
+      ]
+    },
+    {
+      "name": "Clamp_Negative",
+      "centre_m": [
+        -0.3,
+        0.62,
+        0.06
+      ]
+    },
+    {
+      "name": "Cable",
+      "centre_m": [
+        0.28,
+        0.62,
+        -0.06
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "rubber",
+    "screen"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Bench battery tester with heavy-duty clamps on a trolley.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 15516,
+    "sha256": "977aa48597c6e811a2da221b6e295e59d87a9277a195527cf9efa0af72026b95",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 10,
+    "meshes": 10,
+    "primitives": 10,
+    "materials": 4,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 240,
+    "triangles": 120,
+    "mesh_names": [
+      "Base",
+      "Castor_FL",
+      "Castor_FR",
+      "Castor_RL",
+      "Castor_RR",
+      "Tester_Body",
+      "Tester_Display",
+      "Clamp_Positive",
+      "Clamp_Negative",
+      "Cable"
+    ],
+    "bounds_min": [
+      -0.345,
+      0.0,
+      -0.22
+    ],
+    "bounds_max": [
+      0.345,
+      0.79,
+      0.22
+    ]
+  }
+}

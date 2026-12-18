@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-WALL-CLOCK",
+  "name": "Wall clock",
+  "category": "garage_equipment",
+  "subcategory": "furniture",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 0.48,
+    "y": 0.48,
+    "z": 0.085
+  },
+  "footprint_m": {
+    "width_x": 0.48,
+    "depth_z": 0.085
+  },
+  "triangle_count": 184,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "e1af4616ffe5eb7b08df5db2797b7492427c010b0a6eef77bc7526ab3ae3d4c4",
+  "file_size_bytes": 12936,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/furniture/wall_clock/wall_clock.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/furniture/wall_clock/metadata.json",
+  "part_names": [
+    "Case",
+    "Face",
+    "Hand_Hour",
+    "Hand_Minute"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Case",
+      "centre_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Face",
+      "centre_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Hand_Hour",
+      "centre_m": [
+        0.0,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "name": "Hand_Minute",
+      "centre_m": [
+        0.06,
+        0.0,
+        0.04
+      ]
+    }
+  ],
+  "material_roles": [
+    "panel",
+    "rubber",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Wall clock; the model origin is the centre of the face.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 12936,
+    "sha256": "e1af4616ffe5eb7b08df5db2797b7492427c010b0a6eef77bc7526ab3ae3d4c4",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 4,
+    "meshes": 4,
+    "primitives": 4,
+    "materials": 3,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 296,
+    "triangles": 184,
+    "mesh_names": [
+      "Case",
+      "Face",
+      "Hand_Hour",
+      "Hand_Minute"
+    ],
+    "bounds_min": [
+      -0.24,
+      -0.24,
+      -0.035
+    ],
+    "bounds_max": [
+      0.24,
+      0.24,
+      0.05
+    ]
+  }
+}

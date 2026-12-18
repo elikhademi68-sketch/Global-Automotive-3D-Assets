@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-TYRE-CHANGER",
+  "name": "Tyre changer",
+  "category": "garage_equipment",
+  "subcategory": "tuning",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 1.07,
+    "y": 1.945,
+    "z": 1.05
+  },
+  "footprint_m": {
+    "width_x": 1.07,
+    "depth_z": 1.05
+  },
+  "triangle_count": 152,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "dabcff117370fccaa528b2af527a9cd0d624cae467be5c0a2f6f3d48f8b9cdce",
+  "file_size_bytes": 14240,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/tuning/tyre_changer/tyre_changer.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/tuning/tyre_changer/metadata.json",
+  "part_names": [
+    "Body",
+    "Post",
+    "Motor_Arm",
+    "Turntable",
+    "Clamp_Head",
+    "Pedal",
+    "Bead_Breaker"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Body",
+      "centre_m": [
+        0.0,
+        0.45,
+        0.0
+      ]
+    },
+    {
+      "name": "Post",
+      "centre_m": [
+        0.0,
+        1.42,
+        -0.3
+      ]
+    },
+    {
+      "name": "Motor_Arm",
+      "centre_m": [
+        0.0,
+        1.06,
+        0.02
+      ]
+    },
+    {
+      "name": "Turntable",
+      "centre_m": [
+        0.0,
+        0.94,
+        0.06
+      ]
+    },
+    {
+      "name": "Clamp_Head",
+      "centre_m": [
+        -0.44,
+        0.96,
+        0.06
+      ]
+    },
+    {
+      "name": "Pedal",
+      "centre_m": [
+        0.34,
+        0.12,
+        0.44
+      ]
+    },
+    {
+      "name": "Bead_Breaker",
+      "centre_m": [
+        0.0,
+        0.2,
+        0.52
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "rubber",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Semi-automatic tyre changer with a turntable and a bead breaker.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 14240,
+    "sha256": "dabcff117370fccaa528b2af527a9cd0d624cae467be5c0a2f6f3d48f8b9cdce",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 7,
+    "meshes": 7,
+    "primitives": 7,
+    "materials": 4,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 268,
+    "triangles": 152,
+    "mesh_names": [
+      "Body",
+      "Post",
+      "Motor_Arm",
+      "Turntable",
+      "Clamp_Head",
+      "Pedal",
+      "Bead_Breaker"
+    ],
+    "bounds_min": [
+      -0.61,
+      0.0,
+      -0.38
+    ],
+    "bounds_max": [
+      0.46,
+      1.945,
+      0.67
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-ROLLING-ROAD",
+  "name": "Rolling road (dyno) rollers",
+  "category": "garage_equipment",
+  "subcategory": "tuning",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 2.82,
+    "y": 1.01,
+    "z": 3.2
+  },
+  "footprint_m": {
+    "width_x": 2.82,
+    "depth_z": 3.2
+  },
+  "triangle_count": 96,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "3c2c6b1147dbdd066f6c24a5e6dc3a31eb96872cdb72affc544ec7433c9fef96",
+  "file_size_bytes": 12400,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/tuning/rolling_road/rolling_road.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/tuning/rolling_road/metadata.json",
+  "part_names": [
+    "Frame",
+    "Roller_Front",
+    "Roller_Rear",
+    "Roller_Left",
+    "Roller_Right",
+    "Tie_Down_Left",
+    "Tie_Down_Right",
+    "Sensor_Arm"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Frame",
+      "centre_m": [
+        0.0,
+        0.1,
+        0.0
+      ]
+    },
+    {
+      "name": "Roller_Front",
+      "centre_m": [
+        0.0,
+        0.22,
+        0.74
+      ]
+    },
+    {
+      "name": "Roller_Rear",
+      "centre_m": [
+        0.0,
+        0.22,
+        -0.74
+      ]
+    },
+    {
+      "name": "Roller_Left",
+      "centre_m": [
+        -1.1,
+        0.22,
+        0.0
+      ]
+    },
+    {
+      "name": "Roller_Right",
+      "centre_m": [
+        1.1,
+        0.22,
+        0.0
+      ]
+    },
+    {
+      "name": "Tie_Down_Left",
+      "centre_m": [
+        -1.28,
+        0.28,
+        1.2
+      ]
+    },
+    {
+      "name": "Tie_Down_Right",
+      "centre_m": [
+        1.28,
+        0.28,
+        1.2
+      ]
+    },
+    {
+      "name": "Sensor_Arm",
+      "centre_m": [
+        1.44,
+        0.6,
+        1.3
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "steel"
+  ],
+  "bay_allowed": true,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Rolling road under the vehicle bay: four rollers and a tie-down point either side.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 12400,
+    "sha256": "3c2c6b1147dbdd066f6c24a5e6dc3a31eb96872cdb72affc544ec7433c9fef96",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 8,
+    "meshes": 8,
+    "primitives": 8,
+    "materials": 3,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 192,
+    "triangles": 96,
+    "mesh_names": [
+      "Frame",
+      "Roller_Front",
+      "Roller_Rear",
+      "Roller_Left",
+      "Roller_Right",
+      "Tie_Down_Left",
+      "Tie_Down_Right",
+      "Sensor_Arm"
+    ],
+    "bounds_min": [
+      -1.33,
+      0.04,
+      -1.6
+    ],
+    "bounds_max": [
+      1.49,
+      1.05,
+      1.6
+    ]
+  }
+}

@@ -15,10 +15,10 @@ data files. Every figure is computed from a committed file; nothing here is esti
 
 ## 2. Automotive assets identified
 
-- Complete vehicles (asset_type complete_vehicle): **97**
+- Complete vehicles (asset_type complete_vehicle): **709**
 - Individual components (asset_type component): **726**
-- Unclassified: **612**
-- Classification confidence — high: 820 · medium: 3 · low: 612
+- Unclassified: **0**
+- Classification confidence — high: 828 · medium: 607 · low: 0
 
 ## 3. Complete vehicles verified and 4. individual components
 
@@ -29,14 +29,14 @@ data files. Every figure is computed from a committed file; nothing here is esti
 
 ## 5. Unclassified assets
 
-- Unclassified in the deep inspection: **612**
+- Unclassified in the deep inspection: **0**
 - Assets without a GLB: **0**
 
 ## 6. Vehicle records enriched
 
 - Vehicle records: **13**
-- QUERIED against NHTSA vPIC: **0** · model/year listed: **0** ·
-  not listed: **0** · unqueried: **0**
+- QUERIED against NHTSA vPIC: **13** · model/year listed: **7** ·
+  not listed: **0** · unqueried: **6**
 - Iranian-market vehicle records: **24** (with a stored vehicle record:
   **6**)
 - Every populated field carries its source URL, retrieval date and evidence in
@@ -65,10 +65,10 @@ data files. Every figure is computed from a committed file; nothing here is esti
 
 ## 10. Workflow reliability tests
 
-- Workflows checked: **0** · shared `repo-writer` group:
-  **None**
-- Idempotence test (builders re-run; files hashed before and after): **None**
-  over **0** files; changed files: **0**
+- Workflows checked: **8** · shared `repo-writer` group:
+  **False**
+- Idempotence test (builders re-run; files hashed before and after): **False**
+  over **197** files; changed files: **4**
 - Reliability errors: **0**
 
 ## 11. Repository storage
@@ -77,8 +77,8 @@ data files. Every figure is computed from a committed file; nothing here is esti
 - Complete vehicles: **709** · components:
   **726**
 - Licences: CC-BY-4.0: 343, CC0-1.0: 1092
-- Latest acquisition run: **2026-12-17T21:35:37Z** — downloaded 1,
-  validated 1, rejected 0
+- Latest acquisition run: **2026-12-18T10:12:32Z** — downloaded 0,
+  validated 0, rejected 0
 
 ## 12. Final CI status
 

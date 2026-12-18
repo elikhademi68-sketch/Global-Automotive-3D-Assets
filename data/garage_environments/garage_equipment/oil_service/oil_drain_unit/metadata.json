@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-OIL-DRAIN-UNIT",
+  "name": "Mobile oil drain unit",
+  "category": "garage_equipment",
+  "subcategory": "oil_service",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 0.74,
+    "y": 1.19,
+    "z": 1.06
+  },
+  "footprint_m": {
+    "width_x": 0.74,
+    "depth_z": 1.06
+  },
+  "triangle_count": 232,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "29df8ee0818cd91f0fd50b7201d855b1abd686a9dcc77badc34747a8c557a042",
+  "file_size_bytes": 18932,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/oil_service/oil_drain_unit/oil_drain_unit.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/oil_service/oil_drain_unit/metadata.json",
+  "part_names": [
+    "Castor_FL",
+    "Castor_FR",
+    "Castor_RL",
+    "Castor_RR",
+    "Deck",
+    "Tank",
+    "Funnel",
+    "Handle"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Castor_FL",
+      "centre_m": [
+        -0.28,
+        0.06,
+        0.4
+      ]
+    },
+    {
+      "name": "Castor_FR",
+      "centre_m": [
+        0.28,
+        0.06,
+        0.4
+      ]
+    },
+    {
+      "name": "Castor_RL",
+      "centre_m": [
+        -0.28,
+        0.06,
+        -0.4
+      ]
+    },
+    {
+      "name": "Castor_RR",
+      "centre_m": [
+        0.28,
+        0.06,
+        -0.4
+      ]
+    },
+    {
+      "name": "Deck",
+      "centre_m": [
+        0.0,
+        0.18,
+        0.0
+      ]
+    },
+    {
+      "name": "Tank",
+      "centre_m": [
+        0.0,
+        0.53,
+        0.1
+      ]
+    },
+    {
+      "name": "Funnel",
+      "centre_m": [
+        0.0,
+        0.9,
+        -0.26
+      ]
+    },
+    {
+      "name": "Handle",
+      "centre_m": [
+        0.3,
+        0.96,
+        0.34
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "rubber",
+    "steel"
+  ],
+  "bay_allowed": true,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Rolls under the vehicle for a drain or parks beside the lift. The tank holds the drained oil and the funnel catches the sump stream.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 18932,
+    "sha256": "29df8ee0818cd91f0fd50b7201d855b1abd686a9dcc77badc34747a8c557a042",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 8,
+    "meshes": 8,
+    "primitives": 8,
+    "materials": 4,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 392,
+    "triangles": 232,
+    "mesh_names": [
+      "Castor_FL",
+      "Castor_FR",
+      "Castor_RL",
+      "Castor_RR",
+      "Deck",
+      "Tank",
+      "Funnel",
+      "Handle"
+    ],
+    "bounds_min": [
+      -0.37,
+      0.0,
+      -0.56
+    ],
+    "bounds_max": [
+      0.37,
+      1.19,
+      0.5
+    ]
+  }
+}

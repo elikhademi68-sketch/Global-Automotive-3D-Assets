@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-WORKBENCH",
+  "name": "Workbench",
+  "category": "garage_equipment",
+  "subcategory": "furniture",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 1.8,
+    "y": 1.16,
+    "z": 0.8
+  },
+  "footprint_m": {
+    "width_x": 1.8,
+    "depth_z": 0.8
+  },
+  "triangle_count": 72,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "73f8161aed46bf39f5cfc22aadb611e01fe43a6c6692a62686dc47c09d1db009",
+  "file_size_bytes": 9396,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/furniture/workbench/workbench.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/furniture/workbench/metadata.json",
+  "part_names": [
+    "Top",
+    "Leg_L",
+    "Leg_R",
+    "Undershelf",
+    "Drawer",
+    "Vice"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Top",
+      "centre_m": [
+        0.0,
+        0.92,
+        0.0
+      ]
+    },
+    {
+      "name": "Leg_L",
+      "centre_m": [
+        -0.82,
+        0.44,
+        0.0
+      ]
+    },
+    {
+      "name": "Leg_R",
+      "centre_m": [
+        0.82,
+        0.44,
+        0.0
+      ]
+    },
+    {
+      "name": "Undershelf",
+      "centre_m": [
+        0.0,
+        0.28,
+        0.0
+      ]
+    },
+    {
+      "name": "Drawer",
+      "centre_m": [
+        0.5,
+        0.74,
+        0.0
+      ]
+    },
+    {
+      "name": "Vice",
+      "centre_m": [
+        -0.66,
+        1.06,
+        0.16
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Workbench with a vice, one drawer and an undershelf.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 9396,
+    "sha256": "73f8161aed46bf39f5cfc22aadb611e01fe43a6c6692a62686dc47c09d1db009",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 6,
+    "meshes": 6,
+    "primitives": 6,
+    "materials": 3,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 144,
+    "triangles": 72,
+    "mesh_names": [
+      "Top",
+      "Leg_L",
+      "Leg_R",
+      "Undershelf",
+      "Drawer",
+      "Vice"
+    ],
+    "bounds_min": [
+      -0.9,
+      0.0,
+      -0.4
+    ],
+    "bounds_max": [
+      0.9,
+      1.16,
+      0.4
+    ]
+  }
+}

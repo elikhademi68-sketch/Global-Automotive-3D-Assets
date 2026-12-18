@@ -1,0 +1,540 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Garage/build_garage.py",
+  "note": "Phase 6.0 garage: one standardised room architecture (12 x 18 x 6 m, Y-up, origin on the floor at the room centre) and 16 configurations that differ only in finish, lighting, furniture and equipment. The room shell and the equipment are modelled in this repository (accuracy class D); a customization option points at a stored asset.",
+  "room": {
+    "room_id": "GARAGE-ROOM-BASE-V1",
+    "asset_id": "G3D-GARAGE-ROOM-BASE-V1",
+    "name": "Standardised garage room shell (12 x 18 x 6 m)",
+    "glb": "data/garage_environments/base_room/garage_room_shell_v1/garage_room_shell_v1.glb",
+    "metadata_path": "data/garage_environments/base_room/garage_room_shell_v1/metadata.json",
+    "width_m": 12.0,
+    "length_m": 18.0,
+    "height_m": 6.0,
+    "floor_dimensions_m": {
+      "width_m": 12.0,
+      "length_m": 18.0,
+      "thickness_m": 0.15
+    },
+    "wall_dimensions_m": {
+      "thickness_m": 0.25,
+      "lower_band_height_m": 2.4,
+      "upper_band_height_m": 3.6
+    },
+    "ceiling": {
+      "height_m": 6.0,
+      "thickness_m": 0.2,
+      "beam_underside_m": 5.65,
+      "beam_positions_z_m": [
+        -7.5,
+        -4.5,
+        -1.5,
+        1.5,
+        4.5,
+        7.5
+      ]
+    },
+    "interior_bounds_m": {
+      "min": [
+        -6.0,
+        0.0,
+        -9.0
+      ],
+      "max": [
+        6.0,
+        6.0,
+        9.0
+      ]
+    },
+    "vehicle_entrance": {
+      "wall": "front",
+      "centre_m": [
+        0.0,
+        0.0,
+        -9.0
+      ],
+      "width_m": 4.4,
+      "height_m": 3.8,
+      "clearance_m": 3.8,
+      "clearance_note": "The opening is 4.4 m wide and 3.8 m high and the wall above it starts at 3.8 m, so a vehicle up to 3.8 m tall drives in without clipping."
+    },
+    "main_entrance": {
+      "wall": "right",
+      "centre_m": [
+        6.0,
+        0.0,
+        5.5
+      ],
+      "width_m": 1.2,
+      "height_m": 2.2,
+      "clearance_m": 2.2
+    },
+    "coordinate_system": {
+      "units": "metres",
+      "up_axis": "+Y",
+      "vehicle_forward_axis": "-Z",
+      "handedness": "right-handed (glTF 2.0)",
+      "origin": "floor centre of the room; the vehicle sits at the origin"
+    },
+    "vehicle_position": {
+      "position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "heading_deg": 0.0,
+      "note": "The vehicle is placed with its origin on the floor at the room origin and its nose toward the vehicle entrance on the front wall. Every configuration uses this point."
+    },
+    "vehicle_bay": {
+      "min": [
+        -3.2,
+        0.0,
+        -3.6
+      ],
+      "max": [
+        3.2,
+        6.0,
+        3.6
+      ],
+      "note": "Equipment marked bay_allowed (lifts, jacks, a drain unit, the dyno rollers) may stand in the bay; everything else stands against a wall."
+    },
+    "camera": {
+      "position_m": [
+        5.4,
+        3.6,
+        8.4
+      ],
+      "target_m": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov_deg": 45,
+      "near_m": 0.05,
+      "far_m": 120.0,
+      "min_distance_m": 2.5,
+      "max_distance_m": 28.0
+    },
+    "wall_slots": {
+      "back": {
+        "wall_plane_z_m": 9.0,
+        "rotation_deg": 180.0,
+        "slots_x_m": [
+          -4.6,
+          -2.3,
+          0.0,
+          2.3,
+          4.6
+        ]
+      },
+      "left": {
+        "wall_plane_x_m": -6.0,
+        "rotation_deg": 90.0,
+        "slots_z_m": [
+          -7.2,
+          -4.6,
+          -2.0,
+          2.0,
+          4.6,
+          7.2
+        ]
+      },
+      "right": {
+        "wall_plane_x_m": 6.0,
+        "rotation_deg": -90.0,
+        "slots_z_m": [
+          -7.2,
+          -4.6,
+          -2.0,
+          0.6,
+          3.2,
+          7.6
+        ]
+      },
+      "front": {
+        "wall_plane_z_m": -9.0,
+        "rotation_deg": 0.0,
+        "slots_x_m": [
+          -4.6,
+          4.6
+        ]
+      }
+    },
+    "ceiling_light_positions_m": [
+      [
+        -3.2,
+        5.65,
+        -6.0
+      ],
+      [
+        3.2,
+        5.65,
+        -6.0
+      ],
+      [
+        -3.2,
+        5.65,
+        0.0
+      ],
+      [
+        3.2,
+        5.65,
+        0.0
+      ],
+      [
+        -3.2,
+        5.65,
+        6.0
+      ],
+      [
+        3.2,
+        5.65,
+        6.0
+      ]
+    ],
+    "material_roles": {
+      "room": [
+        "floor",
+        "wall_lower",
+        "wall_upper",
+        "ceiling",
+        "trim",
+        "door"
+      ],
+      "equipment": [
+        "steel",
+        "accent",
+        "panel",
+        "rubber",
+        "led",
+        "glass",
+        "screen",
+        "trim"
+      ]
+    },
+    "license": "CC0-1.0"
+  },
+  "categories": [
+    {
+      "category": "oil_change",
+      "name": "Oil change garage",
+      "folder": "oil_change",
+      "purpose": "Draining, refilling and filter service on a low-rise lift or a drain unit."
+    },
+    {
+      "category": "electrical",
+      "name": "Automotive electrical garage",
+      "folder": "electrical",
+      "purpose": "Fault finding, battery service, harness repair and bench diagnostics."
+    },
+    {
+      "category": "mechanical",
+      "name": "Mechanical repair garage",
+      "folder": "mechanical",
+      "purpose": "Two-post lift repairs, engine and transmission work, hand tool bays."
+    },
+    {
+      "category": "tuning",
+      "name": "Tuning studio",
+      "folder": "tuning",
+      "purpose": "ECU tuning, rolling-road measurement and parts display for exterior tuning."
+    }
+  ],
+  "designs": [
+    {
+      "config_id": "oil_change_design_01",
+      "name": "Oil Change Bay 1 — Pit Lane Industrial",
+      "category": "oil_change",
+      "category_name": "Oil change garage",
+      "design_index": 1,
+      "config_path": "data/garage_environments/oil_change/oil_change_design_01/config.json",
+      "metadata_path": "data/garage_environments/oil_change/oil_change_design_01/metadata.json",
+      "room_id": "GARAGE-ROOM-BASE-V1",
+      "triangle_count": 2424,
+      "sha256": "0aeacc54421fd01e1ddafec74a6cf230276c32b189df0d3963005af6e44fec90",
+      "placement_count": 17,
+      "equipment_count": 7,
+      "furniture_count": 4,
+      "lighting_count": 6
+    },
+    {
+      "config_id": "oil_change_design_02",
+      "name": "Oil Change Bay 2 — Clean White Service",
+      "category": "oil_change",
+      "category_name": "Oil change garage",
+      "design_index": 2,
+      "config_path": "data/garage_environments/oil_change/oil_change_design_02/config.json",
+      "metadata_path": "data/garage_environments/oil_change/oil_change_design_02/metadata.json",
+      "room_id": "GARAGE-ROOM-BASE-V1",
+      "triangle_count": 2576,
+      "sha256": "b4757a41b1ad39c8dd400d4ed051cff37628951fbae379e8b49f8028e4a4672a",
+      "placement_count": 18,
+      "equipment_count": 8,
+      "furniture_count": 4,
+      "lighting_count": 6
+    },
+    {
+      "config_id": "oil_change_design_03",
+      "name": "Oil Change Bay 3 — Graphite Workshop",
+      "category": "oil_change",
+      "category_name": "Oil change garage",
+      "design_index": 3,
+      "config_path": "data/garage_environments/oil_change/oil_change_design_03/config.json",
+      "metadata_path": "data/garage_environments/oil_change/oil_change_design_03/metadata.json",
+      "room_id": "GARAGE-ROOM-BASE-V1",
+      "triangle_count": 2328,
+      "sha256": "67395a331da92ac2749cb096f147d3efea21263169b41b2f8cb109e1891a41c7",
+      "placement_count": 15,
+      "equipment_count": 7,
+      "furniture_count": 4,
+      "lighting_count": 4
+    },
+    {
+      "config_id": "oil_change_design_04",
+      "name": "Oil Change Bay 4 — Classic Yellow & Black",
+      "category": "oil_change",
+      "category_name": "Oil change garage",
+      "design_index": 4,
+      "config_path": "data/garage_environments/oil_change/oil_change_design_04/config.json",
+      "metadata_path": "data/garage_environments/oil_change/oil_change_design_04/metadata.json",
+      "room_id": "GARAGE-ROOM-BASE-V1",
+      "triangle_count": 2328,
+      "sha256": "15186ad05206c0fb63c8adbb71aafa14fbb06651872e0dec2c05aea3f6d17f26",
+      "placement_count": 15,
+      "equipment_count": 7,
+      "furniture_count": 4,
+      "lighting_count": 4
+    },
+    {
+      "config_id": "electrical_design_01",
+      "name": "Electrical Bay 1 — Diagnostic Lab Blue",
+      "category": "electrical",
+      "category_name": "Automotive electrical garage",
+      "design_index": 1,
+      "config_path": "data/garage_environments/electrical/electrical_design_01/config.json",
+      "metadata_path": "data/garage_environments/electrical/electrical_design_01/metadata.json",
+      "room_id": "GARAGE-ROOM-BASE-V1",
+      "triangle_count": 2212,
+      "sha256": "f58abefdabef65855d77cdac20c83c8cd83c1e75efeee705067b4739cca97fa1",
+      "placement_count": 19,
+      "equipment_count": 10,
+      "furniture_count": 3,
+      "lighting_count": 6
+    },
+    {
+      "config_id": "electrical_design_02",
+      "name": "Electrical Bay 2 — High-Vis Voltage Bay",
+      "category": "electrical",
+      "category_name": "Automotive electrical garage",
+      "design_index": 2,
+      "config_path": "data/garage_environments/electrical/electrical_design_02/config.json",
+      "metadata_path": "data/garage_environments/electrical/electrical_design_02/metadata.json",
+      "room_id": "GARAGE-ROOM-BASE-V1",
+      "triangle_count": 2212,
+      "sha256": "f312883edf10ff50710658642aa6456153251ee542e7e39067efee4fdd5fedff",
+      "placement_count": 19,
+      "equipment_count": 10,
+      "furniture_count": 3,
+      "lighting_count": 6
+    },
+    {
+      "config_id": "electrical_design_03",
+      "name": "Electrical Bay 3 — Dark Technical Studio",
+      "category": "electrical",
+      "category_name": "Automotive electrical garage",
+      "design_index": 3,
+      "config_path": "data/garage_environments/electrical/electrical_design_03/config.json",
+      "metadata_path": "data/garage_environments/electrical/electrical_design_03/metadata.json",
+      "room_id": "GARAGE-ROOM-BASE-V1",
+      "triangle_count": 2116,
+      "sha256": "4825e1444f430f6b9dad669313ac32e330ebf0865294d8e8a1939c56ea62808e",
+      "placement_count": 17,
+      "equipment_count": 10,
+      "furniture_count": 3,
+      "lighting_count": 4
+    },
+    {
+      "config_id": "electrical_design_04",
+      "name": "Electrical Bay 4 — Workshop Grey & Orange",
+      "category": "electrical",
+      "category_name": "Automotive electrical garage",
+      "design_index": 4,
+      "config_path": "data/garage_environments/electrical/electrical_design_04/config.json",
+      "metadata_path": "data/garage_environments/electrical/electrical_design_04/metadata.json",
+      "room_id": "GARAGE-ROOM-BASE-V1",
+      "triangle_count": 2212,
+      "sha256": "83132d73f9c3acb75d326698ad6249ac79a0ddea56515da8c74a9f8decf7f163",
+      "placement_count": 19,
+      "equipment_count": 10,
+      "furniture_count": 3,
+      "lighting_count": 6
+    },
+    {
+      "config_id": "mechanical_design_01",
+      "name": "Mechanical Bay 1 — Heavy Repair Grey",
+      "category": "mechanical",
+      "category_name": "Mechanical repair garage",
+      "design_index": 1,
+      "config_path": "data/garage_environments/mechanical/mechanical_design_01/config.json",
+      "metadata_path": "data/garage_environments/mechanical/mechanical_design_01/metadata.json",
+      "room_id": "GARAGE-ROOM-BASE-V1",
+      "triangle_count": 2252,
+      "sha256": "da8354472b456f0d21fc9c668ea9ee98bbbf20afd322bba9896456e9ffc8d649",
+      "placement_count": 19,
+      "equipment_count": 7,
+      "furniture_count": 6,
+      "lighting_count": 6
+    },
+    {
+      "config_id": "mechanical_design_02",
+      "name": "Mechanical Bay 2 — Steel Workshop Blue",
+      "category": "mechanical",
+      "category_name": "Mechanical repair garage",
+      "design_index": 2,
+      "config_path": "data/garage_environments/mechanical/mechanical_design_02/config.json",
+      "metadata_path": "data/garage_environments/mechanical/mechanical_design_02/metadata.json",
+      "room_id": "GARAGE-ROOM-BASE-V1",
+      "triangle_count": 2140,
+      "sha256": "08bd13f49c39b1aa8ece0ddcc5f25260a362472aeb975f6a59a4825166dd2950",
+      "placement_count": 19,
+      "equipment_count": 7,
+      "furniture_count": 6,
+      "lighting_count": 6
+    },
+    {
+      "config_id": "mechanical_design_03",
+      "name": "Mechanical Bay 3 — Competition Red",
+      "category": "mechanical",
+      "category_name": "Mechanical repair garage",
+      "design_index": 3,
+      "config_path": "data/garage_environments/mechanical/mechanical_design_03/config.json",
+      "metadata_path": "data/garage_environments/mechanical/mechanical_design_03/metadata.json",
+      "room_id": "GARAGE-ROOM-BASE-V1",
+      "triangle_count": 2156,
+      "sha256": "f7e8e1e3de1ca59843aa52e9d42ea9d621c773c136a6ff64659b135c2f51111c",
+      "placement_count": 17,
+      "equipment_count": 6,
+      "furniture_count": 7,
+      "lighting_count": 4
+    },
+    {
+      "config_id": "mechanical_design_04",
+      "name": "Mechanical Bay 4 — Rally Sand",
+      "category": "mechanical",
+      "category_name": "Mechanical repair garage",
+      "design_index": 4,
+      "config_path": "data/garage_environments/mechanical/mechanical_design_04/config.json",
+      "metadata_path": "data/garage_environments/mechanical/mechanical_design_04/metadata.json",
+      "room_id": "GARAGE-ROOM-BASE-V1",
+      "triangle_count": 2248,
+      "sha256": "0a6325bb280364a455be1fd3846ab9b41ed0e72e99dff6ef669dd4c0539c71bc",
+      "placement_count": 17,
+      "equipment_count": 7,
+      "furniture_count": 6,
+      "lighting_count": 4
+    },
+    {
+      "config_id": "tuning_design_01",
+      "name": "Tuning Studio 1 — Neon Black Studio",
+      "category": "tuning",
+      "category_name": "Tuning studio",
+      "design_index": 1,
+      "config_path": "data/garage_environments/tuning/tuning_design_01/config.json",
+      "metadata_path": "data/garage_environments/tuning/tuning_design_01/metadata.json",
+      "room_id": "GARAGE-ROOM-BASE-V1",
+      "triangle_count": 3180,
+      "sha256": "bcec2ad5ba64c9b253680f739f0521cad305b009648a9393f0502ca094acda56",
+      "placement_count": 19,
+      "equipment_count": 10,
+      "furniture_count": 3,
+      "lighting_count": 6
+    },
+    {
+      "config_id": "tuning_design_02",
+      "name": "Tuning Studio 2 — White Performance Lab",
+      "category": "tuning",
+      "category_name": "Tuning studio",
+      "design_index": 2,
+      "config_path": "data/garage_environments/tuning/tuning_design_02/config.json",
+      "metadata_path": "data/garage_environments/tuning/tuning_design_02/metadata.json",
+      "room_id": "GARAGE-ROOM-BASE-V1",
+      "triangle_count": 2908,
+      "sha256": "e439554536899c5c740149cbef904a711ae8cfc732f3829aa616133d6595ad5a",
+      "placement_count": 19,
+      "equipment_count": 10,
+      "furniture_count": 3,
+      "lighting_count": 6
+    },
+    {
+      "config_id": "tuning_design_03",
+      "name": "Tuning Studio 3 — Showroom Gloss",
+      "category": "tuning",
+      "category_name": "Tuning studio",
+      "design_index": 3,
+      "config_path": "data/garage_environments/tuning/tuning_design_03/config.json",
+      "metadata_path": "data/garage_environments/tuning/tuning_design_03/metadata.json",
+      "room_id": "GARAGE-ROOM-BASE-V1",
+      "triangle_count": 3168,
+      "sha256": "accf7d2ced3bf5e6fdffe9b40d4cfcff79ffc85ab4c18a9c5facfe5b73f38d87",
+      "placement_count": 19,
+      "equipment_count": 10,
+      "furniture_count": 3,
+      "lighting_count": 6
+    },
+    {
+      "config_id": "tuning_design_04",
+      "name": "Tuning Studio 4 — Motorsport Carbon & Red",
+      "category": "tuning",
+      "category_name": "Tuning studio",
+      "design_index": 4,
+      "config_path": "data/garage_environments/tuning/tuning_design_04/config.json",
+      "metadata_path": "data/garage_environments/tuning/tuning_design_04/metadata.json",
+      "room_id": "GARAGE-ROOM-BASE-V1",
+      "triangle_count": 3180,
+      "sha256": "b8c8013d65532b50935383c8fb41abf4fce14d79e272eb3431367608afd3ff60",
+      "placement_count": 19,
+      "equipment_count": 10,
+      "furniture_count": 3,
+      "lighting_count": 6
+    }
+  ],
+  "counts": {
+    "categories": 4,
+    "designs": 16,
+    "designs_per_category": {
+      "oil_change": 4,
+      "electrical": 4,
+      "mechanical": 4,
+      "tuning": 4
+    },
+    "room_architectures": 1,
+    "equipment_assets": 39,
+    "equipment_by_subcategory": {
+      "furniture": 7,
+      "electrical": 7,
+      "tuning": 11,
+      "mechanical": 6,
+      "lighting": 2,
+      "oil_service": 6
+    },
+    "customization_features": 15,
+    "customization_options": {
+      "wheels": 24,
+      "tires": 24,
+      "spoilers": 10,
+      "bumpers": 13,
+      "body_kits": 12,
+      "exhausts": 21,
+      "headlights": 4,
+      "taillights": 3,
+      "interior": 13
+    },
+    "vehicles": 97
+  },
+  "files": {
+    "equipment": "data/garage/equipment.json",
+    "customization": "data/garage/customization.json",
+    "vehicles": "data/garage/vehicles/index.json",
+    "validation": "data/garage/validation.json"
+  }
+}

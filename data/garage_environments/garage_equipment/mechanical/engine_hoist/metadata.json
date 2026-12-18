@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-ENGINE-HOIST",
+  "name": "Engine hoist (crane)",
+  "category": "garage_equipment",
+  "subcategory": "mechanical",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 1.16,
+    "y": 2.04,
+    "z": 1.73
+  },
+  "footprint_m": {
+    "width_x": 1.16,
+    "depth_z": 1.73
+  },
+  "triangle_count": 144,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "0d086ce5599fdc2e88d5d007f01804ed9443541e28f1ba9af7b29d7fa6ffc544",
+  "file_size_bytes": 18224,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/mechanical/engine_hoist/engine_hoist.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/mechanical/engine_hoist/metadata.json",
+  "part_names": [
+    "Leg_Left",
+    "Leg_Right",
+    "Cross_Member",
+    "Upright",
+    "Jib",
+    "Jib_Brace",
+    "Ram",
+    "Chain",
+    "Hook",
+    "Castor_FL",
+    "Castor_FR",
+    "Castor_R"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Leg_Left",
+      "centre_m": [
+        -0.5,
+        0.14,
+        0.0
+      ]
+    },
+    {
+      "name": "Leg_Right",
+      "centre_m": [
+        0.5,
+        0.14,
+        0.0
+      ]
+    },
+    {
+      "name": "Cross_Member",
+      "centre_m": [
+        0.0,
+        0.14,
+        -0.72
+      ]
+    },
+    {
+      "name": "Upright",
+      "centre_m": [
+        0.0,
+        1.09,
+        -0.6
+      ]
+    },
+    {
+      "name": "Jib",
+      "centre_m": [
+        0.0,
+        1.9,
+        0.1
+      ]
+    },
+    {
+      "name": "Jib_Brace",
+      "centre_m": [
+        0.0,
+        1.62,
+        -0.1
+      ]
+    },
+    {
+      "name": "Ram",
+      "centre_m": [
+        0.0,
+        1.26,
+        -0.34
+      ]
+    },
+    {
+      "name": "Chain",
+      "centre_m": [
+        0.0,
+        1.48,
+        0.86
+      ]
+    },
+    {
+      "name": "Hook",
+      "centre_m": [
+        0.0,
+        1.02,
+        0.86
+      ]
+    },
+    {
+      "name": "Castor_FL",
+      "centre_m": [
+        -0.5,
+        0.08,
+        0.66
+      ]
+    },
+    {
+      "name": "Castor_FR",
+      "centre_m": [
+        0.5,
+        0.08,
+        0.66
+      ]
+    },
+    {
+      "name": "Castor_R",
+      "centre_m": [
+        0.0,
+        0.08,
+        -0.74
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "rubber",
+    "steel"
+  ],
+  "bay_allowed": true,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Folding engine crane with a hydraulic ram and a hook on a chain.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 18224,
+    "sha256": "0d086ce5599fdc2e88d5d007f01804ed9443541e28f1ba9af7b29d7fa6ffc544",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 12,
+    "meshes": 12,
+    "primitives": 12,
+    "materials": 3,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 288,
+    "triangles": 144,
+    "mesh_names": [
+      "Leg_Left",
+      "Leg_Right",
+      "Cross_Member",
+      "Upright",
+      "Jib",
+      "Jib_Brace",
+      "Ram",
+      "Chain",
+      "Hook",
+      "Castor_FL",
+      "Castor_FR",
+      "Castor_R"
+    ],
+    "bounds_min": [
+      -0.58,
+      0.0,
+      -0.83
+    ],
+    "bounds_max": [
+      0.58,
+      2.04,
+      0.9
+    ]
+  }
+}

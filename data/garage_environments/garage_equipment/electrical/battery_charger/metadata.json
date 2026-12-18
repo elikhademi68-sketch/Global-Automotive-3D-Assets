@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-BATTERY-CHARGER",
+  "name": "Battery charger cabinet",
+  "category": "garage_equipment",
+  "subcategory": "electrical",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 0.62,
+    "y": 1.3,
+    "z": 0.6
+  },
+  "footprint_m": {
+    "width_x": 0.62,
+    "depth_z": 0.6
+  },
+  "triangle_count": 84,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "7da33cad328a576974fbe77d1c1671e855f355922da56f3b0db9df0095ca4d39",
+  "file_size_bytes": 11164,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/electrical/battery_charger/battery_charger.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/electrical/battery_charger/metadata.json",
+  "part_names": [
+    "Body",
+    "Front_Panel",
+    "Gauge",
+    "Switch",
+    "Plinth",
+    "Cable_Coil",
+    "Clamp"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Body",
+      "centre_m": [
+        0.0,
+        0.75,
+        0.0
+      ]
+    },
+    {
+      "name": "Front_Panel",
+      "centre_m": [
+        0.0,
+        1.04,
+        0.24
+      ]
+    },
+    {
+      "name": "Gauge",
+      "centre_m": [
+        -0.12,
+        1.1,
+        0.25
+      ]
+    },
+    {
+      "name": "Switch",
+      "centre_m": [
+        0.16,
+        1.1,
+        0.25
+      ]
+    },
+    {
+      "name": "Plinth",
+      "centre_m": [
+        0.0,
+        0.1,
+        0.0
+      ]
+    },
+    {
+      "name": "Cable_Coil",
+      "centre_m": [
+        0.0,
+        0.32,
+        0.3
+      ]
+    },
+    {
+      "name": "Clamp",
+      "centre_m": [
+        0.28,
+        0.32,
+        0.3
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "rubber",
+    "screen",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Wheeled charger cabinet: gauge, switch and the coiled charge leads.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 11164,
+    "sha256": "7da33cad328a576974fbe77d1c1671e855f355922da56f3b0db9df0095ca4d39",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 7,
+    "meshes": 7,
+    "primitives": 7,
+    "materials": 5,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 168,
+    "triangles": 84,
+    "mesh_names": [
+      "Body",
+      "Front_Panel",
+      "Gauge",
+      "Switch",
+      "Plinth",
+      "Cable_Coil",
+      "Clamp"
+    ],
+    "bounds_min": [
+      -0.3,
+      0.0,
+      -0.23
+    ],
+    "bounds_max": [
+      0.32,
+      1.3,
+      0.37
+    ]
+  }
+}

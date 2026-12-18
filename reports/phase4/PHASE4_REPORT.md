@@ -75,6 +75,7 @@ in `06_METADATA/Acquisition/acquisition_report.json` is:
 | Suspension_Components | 44 | 7 | 1 |
 | Transmission_Components | 49 | 5 | 3 |
 | Wheels_And_Tires | 170 | 3 | 0 |
+| Workshop_Equipment | 0 | 0 | 6 |
 
 ## What Phase 4 changed in the repository
 

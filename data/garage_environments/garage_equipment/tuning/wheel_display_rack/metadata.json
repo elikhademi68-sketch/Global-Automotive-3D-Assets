@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-WHEEL-DISPLAY-RACK",
+  "name": "Wheel and tyre display rack",
+  "category": "garage_equipment",
+  "subcategory": "tuning",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 2.1,
+    "y": 2.03,
+    "z": 0.4
+  },
+  "footprint_m": {
+    "width_x": 2.1,
+    "depth_z": 0.4
+  },
+  "triangle_count": 460,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "81ab0cb5084c6f7c651e1f6965d3f4994431c892c67e408e57a04a896b6a9c22",
+  "file_size_bytes": 31400,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/tuning/wheel_display_rack/wheel_display_rack.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/tuning/wheel_display_rack/metadata.json",
+  "part_names": [
+    "Upright_L",
+    "Upright_R",
+    "Rail_Top",
+    "Rail_1",
+    "Rail_2",
+    "Wheel_1",
+    "Wheel_2",
+    "Wheel_3",
+    "Wheel_4",
+    "Wheel_5"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Upright_L",
+      "centre_m": [
+        -1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Upright_R",
+      "centre_m": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Rail_Top",
+      "centre_m": [
+        0.0,
+        1.98,
+        0.0
+      ]
+    },
+    {
+      "name": "Rail_1",
+      "centre_m": [
+        0.0,
+        0.72,
+        0.0
+      ]
+    },
+    {
+      "name": "Rail_2",
+      "centre_m": [
+        0.0,
+        1.38,
+        0.0
+      ]
+    },
+    {
+      "name": "Wheel_1",
+      "centre_m": [
+        -0.62,
+        0.95,
+        0.0
+      ]
+    },
+    {
+      "name": "Wheel_2",
+      "centre_m": [
+        0.0,
+        0.95,
+        0.0
+      ]
+    },
+    {
+      "name": "Wheel_3",
+      "centre_m": [
+        0.62,
+        0.95,
+        0.0
+      ]
+    },
+    {
+      "name": "Wheel_4",
+      "centre_m": [
+        -0.62,
+        1.62,
+        0.0
+      ]
+    },
+    {
+      "name": "Wheel_5",
+      "centre_m": [
+        0.62,
+        1.62,
+        0.0
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Two-tier rack displaying five wheel and tyre sets; the wheels are display copies, not replacements for a vehicle's own wheels.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 31400,
+    "sha256": "81ab0cb5084c6f7c651e1f6965d3f4994431c892c67e408e57a04a896b6a9c22",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 10,
+    "meshes": 10,
+    "primitives": 10,
+    "materials": 3,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 740,
+    "triangles": 460,
+    "mesh_names": [
+      "Upright_L",
+      "Upright_R",
+      "Rail_Top",
+      "Rail_1",
+      "Rail_2",
+      "Wheel_1",
+      "Wheel_2",
+      "Wheel_3",
+      "Wheel_4",
+      "Wheel_5"
+    ],
+    "bounds_min": [
+      -1.05,
+      0.0,
+      -0.2
+    ],
+    "bounds_max": [
+      1.05,
+      2.03,
+      0.2
+    ]
+  }
+}

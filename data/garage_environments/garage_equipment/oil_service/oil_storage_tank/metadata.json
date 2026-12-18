@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-OIL-STORAGE-TANK",
+  "name": "Oil storage tank on a spill bund",
+  "category": "garage_equipment",
+  "subcategory": "oil_service",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 0.9,
+    "y": 1.34,
+    "z": 0.9
+  },
+  "footprint_m": {
+    "width_x": 0.9,
+    "depth_z": 0.9
+  },
+  "triangle_count": 208,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "d3ccf73414f2b999c9d032ab31d620ab081c5445cbecec2fc2574f2b7c5c4894",
+  "file_size_bytes": 15900,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/oil_service/oil_storage_tank/oil_storage_tank.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/oil_service/oil_storage_tank/metadata.json",
+  "part_names": [
+    "Bund_Base",
+    "Bund_Wall_Left",
+    "Bund_Wall_Right",
+    "Tank_Body",
+    "Tank_Lid",
+    "Valve"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Bund_Base",
+      "centre_m": [
+        0.0,
+        0.07,
+        0.0
+      ]
+    },
+    {
+      "name": "Bund_Wall_Left",
+      "centre_m": [
+        -0.41,
+        0.2,
+        0.0
+      ]
+    },
+    {
+      "name": "Bund_Wall_Right",
+      "centre_m": [
+        0.41,
+        0.2,
+        0.0
+      ]
+    },
+    {
+      "name": "Tank_Body",
+      "centre_m": [
+        0.0,
+        0.7,
+        0.0
+      ]
+    },
+    {
+      "name": "Tank_Lid",
+      "centre_m": [
+        0.0,
+        1.3,
+        0.0
+      ]
+    },
+    {
+      "name": "Valve",
+      "centre_m": [
+        0.0,
+        0.42,
+        0.36
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Oil drum standing in a spill bund with a drain valve at the front.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 15900,
+    "sha256": "d3ccf73414f2b999c9d032ab31d620ab081c5445cbecec2fc2574f2b7c5c4894",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 6,
+    "meshes": 6,
+    "primitives": 6,
+    "materials": 3,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 344,
+    "triangles": 208,
+    "mesh_names": [
+      "Bund_Base",
+      "Bund_Wall_Left",
+      "Bund_Wall_Right",
+      "Tank_Body",
+      "Tank_Lid",
+      "Valve"
+    ],
+    "bounds_min": [
+      -0.45,
+      0.0,
+      -0.45
+    ],
+    "bounds_max": [
+      0.45,
+      1.34,
+      0.45
+    ]
+  }
+}

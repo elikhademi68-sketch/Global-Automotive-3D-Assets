@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-TOOL-CABINET",
+  "name": "Mechanic tool cabinet",
+  "category": "garage_equipment",
+  "subcategory": "mechanical",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 1.2,
+    "y": 1.16,
+    "z": 0.55
+  },
+  "footprint_m": {
+    "width_x": 1.2,
+    "depth_z": 0.55
+  },
+  "triangle_count": 120,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "674290ce9c3c4bf3b72afa58a25c55e0f680bf91c017ae8a2c5341a41cc0bdb2",
+  "file_size_bytes": 15304,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/mechanical/tool_cabinet/tool_cabinet.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/mechanical/tool_cabinet/metadata.json",
+  "part_names": [
+    "Body",
+    "Drawer_1",
+    "Drawer_2",
+    "Drawer_3",
+    "Drawer_4",
+    "Top_Mat",
+    "Castor_FL",
+    "Castor_FR",
+    "Castor_RL",
+    "Castor_RR"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Body",
+      "centre_m": [
+        0.0,
+        0.62,
+        0.0
+      ]
+    },
+    {
+      "name": "Drawer_1",
+      "centre_m": [
+        0.0,
+        0.3,
+        0.27
+      ]
+    },
+    {
+      "name": "Drawer_2",
+      "centre_m": [
+        0.0,
+        0.52,
+        0.27
+      ]
+    },
+    {
+      "name": "Drawer_3",
+      "centre_m": [
+        0.0,
+        0.74,
+        0.27
+      ]
+    },
+    {
+      "name": "Drawer_4",
+      "centre_m": [
+        0.0,
+        0.97,
+        0.27
+      ]
+    },
+    {
+      "name": "Top_Mat",
+      "centre_m": [
+        0.0,
+        1.14,
+        0.0
+      ]
+    },
+    {
+      "name": "Castor_FL",
+      "centre_m": [
+        -0.46,
+        0.06,
+        0.18
+      ]
+    },
+    {
+      "name": "Castor_FR",
+      "centre_m": [
+        0.46,
+        0.06,
+        0.18
+      ]
+    },
+    {
+      "name": "Castor_RL",
+      "centre_m": [
+        -0.46,
+        0.06,
+        -0.18
+      ]
+    },
+    {
+      "name": "Castor_RR",
+      "centre_m": [
+        0.46,
+        0.06,
+        -0.18
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "rubber",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Roll cabinet with four drawers and a rubber top mat.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 15304,
+    "sha256": "674290ce9c3c4bf3b72afa58a25c55e0f680bf91c017ae8a2c5341a41cc0bdb2",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 10,
+    "meshes": 10,
+    "primitives": 10,
+    "materials": 3,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 240,
+    "triangles": 120,
+    "mesh_names": [
+      "Body",
+      "Drawer_1",
+      "Drawer_2",
+      "Drawer_3",
+      "Drawer_4",
+      "Top_Mat",
+      "Castor_FL",
+      "Castor_FR",
+      "Castor_RL",
+      "Castor_RR"
+    ],
+    "bounds_min": [
+      -0.6,
+      0.0,
+      -0.26
+    ],
+    "bounds_max": [
+      0.6,
+      1.16,
+      0.29
+    ]
+  }
+}
