@@ -7,8 +7,11 @@ For every candidate the pipeline:
   2. downloads the file (and the preview image) over plain https, never
      bypassing a login, payment or access control;
   3. identifies the real format from the bytes (not the extension), parses the
-     GLB container, and converts eligible mesh formats (STL/OBJ/PLY/OFF/DAE) to
-     GLB with trimesh when it is installed, keeping the original file;
+     GLB container, converts eligible mesh formats (STL/OBJ/PLY/OFF/DAE) to
+     GLB with trimesh when it is installed, keeping the original file, and
+     packs a published .gltf bundle (.gltf + .bin + textures) into one
+     self-contained GLB with Acquisition/gltf_to_glb.py (the polyhaven_model
+     source kind) so no loose file is left in the asset folder;
   4. deduplicates by SHA-256 against every asset already in the repository and
      against the rest of the same run;
   5. writes the asset folder (asset, preview, metadata.json, attribution text)
