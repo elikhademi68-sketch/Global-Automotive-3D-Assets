@@ -17,6 +17,10 @@ on:
         description: "Taxonomy queries for the expanded discovery pass"
         required: false
         default: "18"
+      max_downloads:
+        description: "Expanded recordings to acquire in this run (0 = verify only)"
+        required: false
+        default: "8"
   push:
     paths:
       - "OBD_AUTOMOTIVE_AUDIO/tools/**"
@@ -56,13 +60,17 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           python -m pip install --disable-pip-version-check numpy Pillow
 
-      - name: Discover, download, verify and index automotive audio recordings
+      - name: Discover, download, verify and index automotive audio recordings (Phase 1)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
-          RUN_MAX_FILES: ${{ github.event.inputs.max_files }}
+          RUN_MAX_FILES: ${{ github.event_name == 'schedule' && '40' || (github.event.inputs.max_files || '0') }}
         run: |
-          python OBD_AUTOMOTIVE_AUDIO/tools/audio_acquire.py --max-files "${RUN_MAX_FILES:-40}"
+          if [ "${RUN_MAX_FILES}" = "0" ]; then
+            echo "Verification-only push: skipping the Phase 1 acquisition campaign."
+          else
+            python OBD_AUTOMOTIVE_AUDIO/tools/audio_acquire.py --max-files "${RUN_MAX_FILES}"
+          fi
 
       - name: Validate every recording in the manifest
         run: python OBD_AUTOMOTIVE_AUDIO/tools/audio_acquire.py --check
@@ -85,20 +93,25 @@ jobs:
           FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          MAX_QUERIES: ${{ github.event_name == 'schedule' && '18' || (github.event.inputs.max_queries || '0') }}
         run: |
-          python 07_TOOLS_AND_CONVERSION/Audio/discover_sounds.py \
-            --out data/audio/candidates.json \
-            --max-queries ${{ github.event.inputs.max_queries || 18 }} \
-            --per-query 8 --verify-remote
+          if [ "${MAX_QUERIES}" = "0" ]; then
+            echo "Verification-only push: skipping discovery queries."
+          else
+            python 07_TOOLS_AND_CONVERSION/Audio/discover_sounds.py \
+              --out data/audio/candidates.json \
+              --max-queries "${MAX_QUERIES}" --per-query 8 --verify-remote
+          fi
 
       - name: Acquire eligible recordings (originals are never overwritten)
         env:
           FREESOUND_ACCESS_TOKEN: ${{ secrets.FREESOUND_ACCESS_TOKEN }}
           FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
+          MAX_DOWNLOADS: ${{ github.event_name == 'schedule' && '8' || (github.event.inputs.max_downloads || '0') }}
         run: |
           python 07_TOOLS_AND_CONVERSION/Audio/acquire_sounds.py \
-            --candidates data/audio/candidates.json --max-downloads 8 --max-run-bytes 120000000 \
-            --verify-existing --prefer-lossless
+            --candidates data/audio/candidates.json --max-downloads "${MAX_DOWNLOADS}" \
+            --max-run-bytes 120000000 --verify-existing --prefer-lossless
 
       - name: Build the expanded audio reports and validate
         run: |

@@ -47,8 +47,8 @@ class AudioManifestTests(unittest.TestCase):
         cls.taxonomy = common.taxonomy_by_id()
 
     def test_manifest_contains_seed_and_phase1_recordings(self):
-        self.assertEqual(len(self.assets), 53)
-        self.assertEqual(len({asset["asset_id"] for asset in self.assets}), 53)
+        self.assertGreaterEqual(len(self.assets), 53)
+        self.assertEqual(len({asset["asset_id"] for asset in self.assets}), len(self.assets))
         phase1 = common.phase1_assets()
         self.assertEqual(len(phase1), 11)
 
@@ -96,8 +96,8 @@ class AudioManifestTests(unittest.TestCase):
             with path.open("rb") as handle:
                 detected = common.detect_audio_format(handle.read(64), path.name)
             self.assertEqual(detected, asset["audio_format"], asset["asset_id"])
-        self.assertEqual(verified, 27)
-        self.assertEqual(pending, 26)
+        self.assertEqual(verified + pending, len(self.assets))
+        self.assertGreaterEqual(verified, 27)
 
     def test_phase1_pronunciation_recordings_stay_unknown(self):
         by_id = {asset["asset_id"]: asset for asset in self.assets}
@@ -165,7 +165,7 @@ class AudioValidationTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         summary = json.loads(result.stdout)
-        self.assertEqual(summary["asset_count"], 53)
+        self.assertGreaterEqual(summary["asset_count"], 53)
         self.assertEqual(summary["error_count"], 0)
 
 
