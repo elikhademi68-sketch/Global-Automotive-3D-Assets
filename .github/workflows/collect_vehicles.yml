@@ -26,6 +26,9 @@ on:
       - "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py"
       - "07_TOOLS_AND_CONVERSION/Collection/vehicle_catalog.json"
       - ".github/workflows/collect_vehicles.yml"
+  schedule:
+    # Daily incremental batch: a bounded run that only adds vehicles not yet collected.
+    - cron: "23 4 * * *"
 
 permissions:
   contents: write
