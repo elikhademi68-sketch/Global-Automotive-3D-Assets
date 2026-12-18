@@ -4,10 +4,9 @@ Generated from `MANIFEST.json` and `SOURCE_LEDGER.json`. A licence is recorded o
 
 | Licence | Recordings |
 | --- | ---: |
-| CC-BY-4.0 | 7 |
-| CC0-1.0 | 2 |
+| CC-BY-4.0 | 8 |
 | Public-Domain | 2 |
-| CC-BY-SA-4.0 | 1 |
+| CC0-1.0 | 1 |
 
 ## Sources
 
@@ -23,7 +22,7 @@ Generated from `MANIFEST.json` and `SOURCE_LEDGER.json`. A licence is recorded o
 - Method: MediaWiki API (search + imageinfo extmetadata)
 - Licence availability: CC0, CC BY, Public domain (per-file extmetadata)
 - Restrictions: only files whose own LicenseShortName is CC0/CC BY/Public domain are accepted
-- Queries: 18 · accessible recordings: 8 · downloadable: 6
+- Queries: 18 · accessible recordings: 20 · downloadable: 17
 
 ### huggingface_datasets
 
