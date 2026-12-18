@@ -1,14 +1,16 @@
 name: Collect vehicles
 
-# Autonomous acquisition engine (Phase 5.4): complete-vehicle photographs (Wikimedia
-# Commons, licence checked per file, logos and drawings rejected, view classified) and
-# complete-vehicle GLB models (the repository's own complete vehicles, Mint CC0 complete
-# vehicles from this repository's Release assets, and the public discovery sources:
-# GitHub repository search, Hugging Face datasets and the Sketchfab public API).
+# Autonomous acquisition engine (Phase 5.4, expanded in Phase 5.8): complete-vehicle
+# photographs (Wikimedia Commons, licence checked per file, logos and drawings rejected,
+# view classified) and complete-vehicle GLB models (the repository's own complete vehicles,
+# Mint CC0 complete vehicles from this repository's Release assets, and the public discovery
+# sources: GitHub repository search with one brand + model + generation query per catalog
+# vehicle, Hugging Face datasets and the Sketchfab public API).
 # Every run is bounded by a file limit and a byte budget, is incremental (a vehicle that
 # already holds its photographs or its GLB is skipped), deduplicates by SHA-256, caches
-# the sources it searched in data/collection/discovery.json and commits the acquired
-# files with the ledger and the index.
+# the sources it searched in data/collection/discovery.json, builds the Phase 5.8 coverage,
+# missing, source, licence and quality reports and commits the acquired files with the
+# ledger and the index.
 on:
   workflow_dispatch:
     inputs:
