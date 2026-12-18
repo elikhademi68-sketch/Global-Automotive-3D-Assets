@@ -260,7 +260,7 @@
       "folder": "Electrical_Components",
       "title": "Electrical and electronics",
       "vehicle_level_component": "Electrical_System",
-      "asset_count": 27,
+      "asset_count": 29,
       "data_file": "data/components/Electrical_Components.json",
       "subcategories": [
         {
@@ -345,7 +345,7 @@
         {
           "id": "electrical_misc",
           "title": "Other electrical parts",
-          "asset_count": 12,
+          "asset_count": 14,
           "asset_ids": [
             "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N1",
             "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N2",
@@ -353,6 +353,8 @@
             "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N4",
             "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-N5",
             "G3D-KAYQUER-CARPARTS-AUXILIARY-LIGHTS-STOCK",
+            "G3D-POLYHAVEN-MODULAR-ELECTRIC-CABLES",
+            "G3D-POLYHAVEN-POWER-BOX-01",
             "G3D-SIMREADY-CONSUMABLE-FUSE-MEGA-ORANGE-A01",
             "G3D-SIMREADY-CONSUMABLE-FUSE-MICRO-GREEN-A01",
             "G3D-SIMREADY-CONSUMABLE-FUSE-MIDI-WHITE-A01",
@@ -984,7 +986,7 @@
       "folder": "Fuel_System",
       "title": "Fuel",
       "vehicle_level_component": "Fuel_System",
-      "asset_count": 15,
+      "asset_count": 16,
       "data_file": "data/components/Fuel_System.json",
       "subcategories": [
         {
@@ -1036,8 +1038,9 @@
         {
           "id": "fuel_misc",
           "title": "Other fuel parts",
-          "asset_count": 3,
+          "asset_count": 4,
           "asset_ids": [
+            "G3D-POLYHAVEN-METAL-JERRYCAN-GREEN",
             "G3D-SIMREADY-CONSUMABLE-HOSE-FUEL-A01",
             "G3D-SIMREADY-CONSUMABLE-HOSE-FUEL-A02",
             "G3D-SIMREADY-FUELSYSTEM-CARBURETOR-A01"
@@ -1052,7 +1055,7 @@
       "folder": "HVAC_System",
       "title": "HVAC",
       "vehicle_level_component": "HVAC_System",
-      "asset_count": 8,
+      "asset_count": 10,
       "data_file": "data/components/HVAC_System.json",
       "subcategories": [
         {
@@ -1088,8 +1091,10 @@
         {
           "id": "air_ducts",
           "title": "Air ducts and vents",
-          "asset_count": 6,
+          "asset_count": 8,
           "asset_ids": [
+            "G3D-POLYHAVEN-MODULAR-AIRDUCT-CIRCULAR-01",
+            "G3D-POLYHAVEN-MODULAR-AIRDUCT-RECTANGULAR-01",
             "G3D-SIMREADY-HVAC-VENT-SYSTEM-A01",
             "G3D-SIMREADY-HVAC-VENT-SYSTEM-CENTER-A01",
             "G3D-SIMREADY-HVAC-VENT-SYSTEM-CORNER-A01",
@@ -1717,14 +1722,16 @@
       "folder": "Workshop_Equipment",
       "title": "Workshop equipment",
       "vehicle_level_component": null,
-      "asset_count": 0,
+      "asset_count": 6,
       "data_file": "data/components/Workshop_Equipment.json",
       "subcategories": [
         {
           "id": "multimeters",
           "title": "Multimeters and meters",
-          "asset_count": 0,
-          "asset_ids": []
+          "asset_count": 1,
+          "asset_ids": [
+            "G3D-POLYHAVEN-RETRO-MULTIMETER"
+          ]
         },
         {
           "id": "oscilloscopes",
@@ -1747,23 +1754,27 @@
         {
           "id": "air_compressors",
           "title": "Air compressors",
-          "asset_count": 0,
-          "asset_ids": []
+          "asset_count": 1,
+          "asset_ids": [
+            "G3D-POLYHAVEN-OLD-MILITARY-COMPRESSOR"
+          ]
         },
         {
           "id": "workshop_equipment_misc",
           "title": "Other workshop equipment",
-          "asset_count": 0,
-          "asset_ids": []
+          "asset_count": 4,
+          "asset_ids": [
+            "G3D-POLYHAVEN-BENCH-VICE-01",
+            "G3D-POLYHAVEN-METAL-TOOL-CHEST",
+            "G3D-POLYHAVEN-PORTABLE-GENERATOR",
+            "G3D-POLYHAVEN-PORTABLE-WELDING-CART"
+          ]
         }
       ],
       "empty_subcategories": [
-        "multimeters",
         "oscilloscopes",
         "battery_testers",
-        "scan_tools",
-        "air_compressors",
-        "workshop_equipment_misc"
+        "scan_tools"
       ]
     }
   ]

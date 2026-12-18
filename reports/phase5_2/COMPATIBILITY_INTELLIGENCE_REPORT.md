@@ -10,7 +10,7 @@ and the incompatibility drop.
 | --- | --- | --- | --- |
 | A | 0 | 0 | Verified compatible - an accepted OEM cross-reference entry names the OEM part number, the vehicle and an https evidence URL with a date. |
 | B | 0 | 0 | Evidence-supported potential compatibility - an accepted entry documents fitment to the vehicle without an OEM part number. |
-| C | 726 | 13 | Insufficient evidence - nothing in the repository names this part for a vehicle; missing evidence is not compatibility. |
+| C | 737 | 13 | Insufficient evidence - nothing in the repository names this part for a vehicle; missing evidence is not compatibility. |
 | D | 0 | 0 | Verified incompatible - an entry in incompatibility_evidence.json names the vehicle as not compatible with an https evidence URL and a date. |
 
 The Phase 4/5 compatibility index (`data/compatibility/index.json`) keeps its three states
@@ -24,14 +24,14 @@ The A/B/C component counts here match that index, and the tests check that they 
 | Accepted OEM cross-reference entries | 0 |
 | Accepted incompatibility entries | 0 |
 | Rejected incompatibility entries | 0 |
-| Component records assessed | 726 |
+| Component records assessed | 737 |
 | Vehicle records assessed | 13 |
 
 ## Confidence score
 
 | Score bucket | Components |
 | --- | --- |
-| 10-19 | 726 |
+| 10-19 | 737 |
 
 `score = base(state) + 5 when a manufacturer identity is recorded, capped at 100` - The score expresses how much evidence exists, not a probability of fitment. State C is 10 (or 15 with a manufacturer identity), so missing evidence never reads as compatibility.
 

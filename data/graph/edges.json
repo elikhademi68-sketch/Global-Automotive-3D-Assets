@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_phase5_2_graph.py",
   "note": "Every edge of the normalized entity graph as [edge_type_code, from_id, to_id]. The code maps to a name in data/graph/index.json 'edge_types'. No edge is written without a reference that already exists in the source documents.",
-  "count": 5706,
+  "count": 5739,
   "edges": [
     [
       0,
@@ -3572,6 +3572,16 @@
     [
       6,
       "system:electrical",
+      "asset:G3D-POLYHAVEN-MODULAR-ELECTRIC-CABLES"
+    ],
+    [
+      6,
+      "system:electrical",
+      "asset:G3D-POLYHAVEN-POWER-BOX-01"
+    ],
+    [
+      6,
+      "system:electrical",
       "asset:G3D-SIMREADY-CONSUMABLE-FUSE-MEGA-ORANGE-A01"
     ],
     [
@@ -4577,6 +4587,11 @@
     [
       6,
       "system:fuel",
+      "asset:G3D-POLYHAVEN-METAL-JERRYCAN-GREEN"
+    ],
+    [
+      6,
+      "system:fuel",
       "asset:G3D-SIMREADY-CONSUMABLE-HOSE-FUEL-A01"
     ],
     [
@@ -4648,6 +4663,16 @@
       6,
       "system:fuel",
       "asset:G3D-SIMREADY-FUELSYSTEM-INTAKE-MANIFOLD-E01"
+    ],
+    [
+      6,
+      "system:hvac",
+      "asset:G3D-POLYHAVEN-MODULAR-AIRDUCT-CIRCULAR-01"
+    ],
+    [
+      6,
+      "system:hvac",
+      "asset:G3D-POLYHAVEN-MODULAR-AIRDUCT-RECTANGULAR-01"
     ],
     [
       6,
@@ -5103,6 +5128,36 @@
       6,
       "system:transmission",
       "asset:G3D-VINISH-MANUAL-GEARBOX"
+    ],
+    [
+      6,
+      "system:workshop",
+      "asset:G3D-POLYHAVEN-BENCH-VICE-01"
+    ],
+    [
+      6,
+      "system:workshop",
+      "asset:G3D-POLYHAVEN-METAL-TOOL-CHEST"
+    ],
+    [
+      6,
+      "system:workshop",
+      "asset:G3D-POLYHAVEN-OLD-MILITARY-COMPRESSOR"
+    ],
+    [
+      6,
+      "system:workshop",
+      "asset:G3D-POLYHAVEN-PORTABLE-GENERATOR"
+    ],
+    [
+      6,
+      "system:workshop",
+      "asset:G3D-POLYHAVEN-PORTABLE-WELDING-CART"
+    ],
+    [
+      6,
+      "system:workshop",
+      "asset:G3D-POLYHAVEN-RETRO-MULTIMETER"
     ],
     [
       7,
@@ -23201,6 +23256,61 @@
     ],
     [
       12,
+      "asset:G3D-POLYHAVEN-BENCH-VICE-01",
+      "oem_identification:G3D-POLYHAVEN-BENCH-VICE-01"
+    ],
+    [
+      12,
+      "asset:G3D-POLYHAVEN-METAL-JERRYCAN-GREEN",
+      "oem_identification:G3D-POLYHAVEN-METAL-JERRYCAN-GREEN"
+    ],
+    [
+      12,
+      "asset:G3D-POLYHAVEN-METAL-TOOL-CHEST",
+      "oem_identification:G3D-POLYHAVEN-METAL-TOOL-CHEST"
+    ],
+    [
+      12,
+      "asset:G3D-POLYHAVEN-MODULAR-AIRDUCT-CIRCULAR-01",
+      "oem_identification:G3D-POLYHAVEN-MODULAR-AIRDUCT-CIRCULAR-01"
+    ],
+    [
+      12,
+      "asset:G3D-POLYHAVEN-MODULAR-AIRDUCT-RECTANGULAR-01",
+      "oem_identification:G3D-POLYHAVEN-MODULAR-AIRDUCT-RECTANGULAR-01"
+    ],
+    [
+      12,
+      "asset:G3D-POLYHAVEN-MODULAR-ELECTRIC-CABLES",
+      "oem_identification:G3D-POLYHAVEN-MODULAR-ELECTRIC-CABLES"
+    ],
+    [
+      12,
+      "asset:G3D-POLYHAVEN-OLD-MILITARY-COMPRESSOR",
+      "oem_identification:G3D-POLYHAVEN-OLD-MILITARY-COMPRESSOR"
+    ],
+    [
+      12,
+      "asset:G3D-POLYHAVEN-PORTABLE-GENERATOR",
+      "oem_identification:G3D-POLYHAVEN-PORTABLE-GENERATOR"
+    ],
+    [
+      12,
+      "asset:G3D-POLYHAVEN-PORTABLE-WELDING-CART",
+      "oem_identification:G3D-POLYHAVEN-PORTABLE-WELDING-CART"
+    ],
+    [
+      12,
+      "asset:G3D-POLYHAVEN-POWER-BOX-01",
+      "oem_identification:G3D-POLYHAVEN-POWER-BOX-01"
+    ],
+    [
+      12,
+      "asset:G3D-POLYHAVEN-RETRO-MULTIMETER",
+      "oem_identification:G3D-POLYHAVEN-RETRO-MULTIMETER"
+    ],
+    [
+      12,
       "asset:G3D-SIMREADY-AIRSYSTEM-AIR-FILTER-A01",
       "oem_identification:G3D-SIMREADY-AIRSYSTEM-AIR-FILTER-A01"
     ],
@@ -26828,6 +26938,61 @@
       13,
       "asset:G3D-MINT-COMP-WHEEL-ALLOY-001",
       "compatibility_evidence:G3D-MINT-COMP-WHEEL-ALLOY-001"
+    ],
+    [
+      13,
+      "asset:G3D-POLYHAVEN-BENCH-VICE-01",
+      "compatibility_evidence:G3D-POLYHAVEN-BENCH-VICE-01"
+    ],
+    [
+      13,
+      "asset:G3D-POLYHAVEN-METAL-JERRYCAN-GREEN",
+      "compatibility_evidence:G3D-POLYHAVEN-METAL-JERRYCAN-GREEN"
+    ],
+    [
+      13,
+      "asset:G3D-POLYHAVEN-METAL-TOOL-CHEST",
+      "compatibility_evidence:G3D-POLYHAVEN-METAL-TOOL-CHEST"
+    ],
+    [
+      13,
+      "asset:G3D-POLYHAVEN-MODULAR-AIRDUCT-CIRCULAR-01",
+      "compatibility_evidence:G3D-POLYHAVEN-MODULAR-AIRDUCT-CIRCULAR-01"
+    ],
+    [
+      13,
+      "asset:G3D-POLYHAVEN-MODULAR-AIRDUCT-RECTANGULAR-01",
+      "compatibility_evidence:G3D-POLYHAVEN-MODULAR-AIRDUCT-RECTANGULAR-01"
+    ],
+    [
+      13,
+      "asset:G3D-POLYHAVEN-MODULAR-ELECTRIC-CABLES",
+      "compatibility_evidence:G3D-POLYHAVEN-MODULAR-ELECTRIC-CABLES"
+    ],
+    [
+      13,
+      "asset:G3D-POLYHAVEN-OLD-MILITARY-COMPRESSOR",
+      "compatibility_evidence:G3D-POLYHAVEN-OLD-MILITARY-COMPRESSOR"
+    ],
+    [
+      13,
+      "asset:G3D-POLYHAVEN-PORTABLE-GENERATOR",
+      "compatibility_evidence:G3D-POLYHAVEN-PORTABLE-GENERATOR"
+    ],
+    [
+      13,
+      "asset:G3D-POLYHAVEN-PORTABLE-WELDING-CART",
+      "compatibility_evidence:G3D-POLYHAVEN-PORTABLE-WELDING-CART"
+    ],
+    [
+      13,
+      "asset:G3D-POLYHAVEN-POWER-BOX-01",
+      "compatibility_evidence:G3D-POLYHAVEN-POWER-BOX-01"
+    ],
+    [
+      13,
+      "asset:G3D-POLYHAVEN-RETRO-MULTIMETER",
+      "compatibility_evidence:G3D-POLYHAVEN-RETRO-MULTIMETER"
     ],
     [
       13,

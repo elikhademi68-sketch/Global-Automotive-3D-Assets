@@ -55,20 +55,20 @@ edge is not a mechanical joint.
 | Suspension | Suspension_Components | 44 | 94 | 0 |
 | Steering | Steering_Components | 18 | 94 | 0 |
 | Braking | Braking_Components | 38 | 94 | 0 |
-| Electrical | Electrical_Components, Sensors_And_Electronics | 33 | 94 | 0 |
+| Electrical | Electrical_Components, Sensors_And_Electronics | 35 | 94 | 0 |
 | Cooling | Cooling_System | 24 | 94 | 0 |
 | Exhaust | Exhaust_System | 24 | 94 | 0 |
-| Fuel | Fuel_System | 15 | 94 | 0 |
-| HVAC | HVAC_System | 8 | 94 | 0 |
+| Fuel | Fuel_System | 16 | 94 | 0 |
+| HVAC | HVAC_System | 10 | 94 | 0 |
 | Body and interior | Exterior_Components, Interior_Components, Wheels_And_Tires | 294 | 94 | 0 |
 | Chassis | Chassis_Components | 21 | 94 | 0 |
 | Fasteners | Fasteners_And_Small_Parts | 19 | 94 | 0 |
-| Workshop equipment | Workshop_Equipment | 0 | 94 | 0 |
+| Workshop equipment | Workshop_Equipment | 6 | 94 | 0 |
 
 - Systems: **15** (Phase 5 tracked 10 of them).
-- Component assets assigned: **726** of 726.
+- Component assets assigned: **737** of 737.
 - Assigned by subcategory override: 28
-- Assigned by category default: 698
+- Assigned by category default: 709
 
 The visual assembly column lists the whole-vehicle exploded records: every system lists all of
 them, because a whole-vehicle radial layout is not a claim that this system's parts are in it.

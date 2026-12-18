@@ -61,14 +61,14 @@
     "oem_cross_reference_entries_accepted": 0,
     "incompatibility_entries_accepted": 0,
     "incompatibility_entries_rejected": [],
-    "component_records": 726,
+    "component_records": 737,
     "vehicle_records": 13
   },
   "counts": {
     "components": {
       "A": 0,
       "B": 0,
-      "C": 726,
+      "C": 737,
       "D": 0
     },
     "vehicles": {
@@ -78,7 +78,7 @@
       "D": 0
     },
     "confidence_score_buckets": {
-      "10-19": 726
+      "10-19": 737
     }
   },
   "component_assessments": {
@@ -15482,6 +15482,446 @@
         }
       ]
     },
+    "G3D-POLYHAVEN-BENCH-VICE-01": {
+      "asset_id": "G3D-POLYHAVEN-BENCH-VICE-01",
+      "state": "C",
+      "state_label": "Insufficient evidence - nothing in the repository names this part for a vehicle; missing evidence is not compatibility.",
+      "confidence_score": 10,
+      "rule_id": "E4_no_entry_state_c",
+      "compatible_vehicles": [],
+      "incompatible_vehicles": [],
+      "candidate_vehicles_by_category": 13,
+      "candidate_vehicles": [
+        "BMW_X5_2024",
+        "Dena",
+        "Hyundai_Tucson_2024",
+        "Kia_Sportage_2024",
+        "Mercedes-Benz_E-Class_2024",
+        "Peugeot_206",
+        "Peugeot_Pars",
+        "Porsche_Cayenne_2024",
+        "Pride",
+        "Samand",
+        "Shahin",
+        "Tesla_Model_Y_2024",
+        "Toyota_Camry_2024"
+      ],
+      "oem_part_number": null,
+      "evidence_trail": [
+        {
+          "rule_id": "E4_no_entry_state_c",
+          "outcome": "state C",
+          "input": "no accepted entry for G3D-POLYHAVEN-BENCH-VICE-01",
+          "evidence": "No accepted OEM cross-reference entry names this part for a vehicle. Candidate vehicles are recorded by category only and are not compatibility evidence."
+        },
+        {
+          "rule_id": "E6_visual_similarity_never_a",
+          "outcome": "candidate coverage only",
+          "input": "13 vehicle record(s) list Workshop_Equipment",
+          "evidence": "a shared component category is candidate coverage; it never raises the state"
+        }
+      ]
+    },
+    "G3D-POLYHAVEN-METAL-JERRYCAN-GREEN": {
+      "asset_id": "G3D-POLYHAVEN-METAL-JERRYCAN-GREEN",
+      "state": "C",
+      "state_label": "Insufficient evidence - nothing in the repository names this part for a vehicle; missing evidence is not compatibility.",
+      "confidence_score": 10,
+      "rule_id": "E4_no_entry_state_c",
+      "compatible_vehicles": [],
+      "incompatible_vehicles": [],
+      "candidate_vehicles_by_category": 13,
+      "candidate_vehicles": [
+        "BMW_X5_2024",
+        "Dena",
+        "Hyundai_Tucson_2024",
+        "Kia_Sportage_2024",
+        "Mercedes-Benz_E-Class_2024",
+        "Peugeot_206",
+        "Peugeot_Pars",
+        "Porsche_Cayenne_2024",
+        "Pride",
+        "Samand",
+        "Shahin",
+        "Tesla_Model_Y_2024",
+        "Toyota_Camry_2024"
+      ],
+      "oem_part_number": null,
+      "evidence_trail": [
+        {
+          "rule_id": "E4_no_entry_state_c",
+          "outcome": "state C",
+          "input": "no accepted entry for G3D-POLYHAVEN-METAL-JERRYCAN-GREEN",
+          "evidence": "No accepted OEM cross-reference entry names this part for a vehicle. Candidate vehicles are recorded by category only and are not compatibility evidence."
+        },
+        {
+          "rule_id": "E6_visual_similarity_never_a",
+          "outcome": "candidate coverage only",
+          "input": "13 vehicle record(s) list Fuel_System",
+          "evidence": "a shared component category is candidate coverage; it never raises the state"
+        }
+      ]
+    },
+    "G3D-POLYHAVEN-METAL-TOOL-CHEST": {
+      "asset_id": "G3D-POLYHAVEN-METAL-TOOL-CHEST",
+      "state": "C",
+      "state_label": "Insufficient evidence - nothing in the repository names this part for a vehicle; missing evidence is not compatibility.",
+      "confidence_score": 10,
+      "rule_id": "E4_no_entry_state_c",
+      "compatible_vehicles": [],
+      "incompatible_vehicles": [],
+      "candidate_vehicles_by_category": 13,
+      "candidate_vehicles": [
+        "BMW_X5_2024",
+        "Dena",
+        "Hyundai_Tucson_2024",
+        "Kia_Sportage_2024",
+        "Mercedes-Benz_E-Class_2024",
+        "Peugeot_206",
+        "Peugeot_Pars",
+        "Porsche_Cayenne_2024",
+        "Pride",
+        "Samand",
+        "Shahin",
+        "Tesla_Model_Y_2024",
+        "Toyota_Camry_2024"
+      ],
+      "oem_part_number": null,
+      "evidence_trail": [
+        {
+          "rule_id": "E4_no_entry_state_c",
+          "outcome": "state C",
+          "input": "no accepted entry for G3D-POLYHAVEN-METAL-TOOL-CHEST",
+          "evidence": "No accepted OEM cross-reference entry names this part for a vehicle. Candidate vehicles are recorded by category only and are not compatibility evidence."
+        },
+        {
+          "rule_id": "E6_visual_similarity_never_a",
+          "outcome": "candidate coverage only",
+          "input": "13 vehicle record(s) list Workshop_Equipment",
+          "evidence": "a shared component category is candidate coverage; it never raises the state"
+        }
+      ]
+    },
+    "G3D-POLYHAVEN-MODULAR-AIRDUCT-CIRCULAR-01": {
+      "asset_id": "G3D-POLYHAVEN-MODULAR-AIRDUCT-CIRCULAR-01",
+      "state": "C",
+      "state_label": "Insufficient evidence - nothing in the repository names this part for a vehicle; missing evidence is not compatibility.",
+      "confidence_score": 10,
+      "rule_id": "E4_no_entry_state_c",
+      "compatible_vehicles": [],
+      "incompatible_vehicles": [],
+      "candidate_vehicles_by_category": 13,
+      "candidate_vehicles": [
+        "BMW_X5_2024",
+        "Dena",
+        "Hyundai_Tucson_2024",
+        "Kia_Sportage_2024",
+        "Mercedes-Benz_E-Class_2024",
+        "Peugeot_206",
+        "Peugeot_Pars",
+        "Porsche_Cayenne_2024",
+        "Pride",
+        "Samand",
+        "Shahin",
+        "Tesla_Model_Y_2024",
+        "Toyota_Camry_2024"
+      ],
+      "oem_part_number": null,
+      "evidence_trail": [
+        {
+          "rule_id": "E4_no_entry_state_c",
+          "outcome": "state C",
+          "input": "no accepted entry for G3D-POLYHAVEN-MODULAR-AIRDUCT-CIRCULAR-01",
+          "evidence": "No accepted OEM cross-reference entry names this part for a vehicle. Candidate vehicles are recorded by category only and are not compatibility evidence."
+        },
+        {
+          "rule_id": "E6_visual_similarity_never_a",
+          "outcome": "candidate coverage only",
+          "input": "13 vehicle record(s) list HVAC_System",
+          "evidence": "a shared component category is candidate coverage; it never raises the state"
+        }
+      ]
+    },
+    "G3D-POLYHAVEN-MODULAR-AIRDUCT-RECTANGULAR-01": {
+      "asset_id": "G3D-POLYHAVEN-MODULAR-AIRDUCT-RECTANGULAR-01",
+      "state": "C",
+      "state_label": "Insufficient evidence - nothing in the repository names this part for a vehicle; missing evidence is not compatibility.",
+      "confidence_score": 10,
+      "rule_id": "E4_no_entry_state_c",
+      "compatible_vehicles": [],
+      "incompatible_vehicles": [],
+      "candidate_vehicles_by_category": 13,
+      "candidate_vehicles": [
+        "BMW_X5_2024",
+        "Dena",
+        "Hyundai_Tucson_2024",
+        "Kia_Sportage_2024",
+        "Mercedes-Benz_E-Class_2024",
+        "Peugeot_206",
+        "Peugeot_Pars",
+        "Porsche_Cayenne_2024",
+        "Pride",
+        "Samand",
+        "Shahin",
+        "Tesla_Model_Y_2024",
+        "Toyota_Camry_2024"
+      ],
+      "oem_part_number": null,
+      "evidence_trail": [
+        {
+          "rule_id": "E4_no_entry_state_c",
+          "outcome": "state C",
+          "input": "no accepted entry for G3D-POLYHAVEN-MODULAR-AIRDUCT-RECTANGULAR-01",
+          "evidence": "No accepted OEM cross-reference entry names this part for a vehicle. Candidate vehicles are recorded by category only and are not compatibility evidence."
+        },
+        {
+          "rule_id": "E6_visual_similarity_never_a",
+          "outcome": "candidate coverage only",
+          "input": "13 vehicle record(s) list HVAC_System",
+          "evidence": "a shared component category is candidate coverage; it never raises the state"
+        }
+      ]
+    },
+    "G3D-POLYHAVEN-MODULAR-ELECTRIC-CABLES": {
+      "asset_id": "G3D-POLYHAVEN-MODULAR-ELECTRIC-CABLES",
+      "state": "C",
+      "state_label": "Insufficient evidence - nothing in the repository names this part for a vehicle; missing evidence is not compatibility.",
+      "confidence_score": 10,
+      "rule_id": "E4_no_entry_state_c",
+      "compatible_vehicles": [],
+      "incompatible_vehicles": [],
+      "candidate_vehicles_by_category": 13,
+      "candidate_vehicles": [
+        "BMW_X5_2024",
+        "Dena",
+        "Hyundai_Tucson_2024",
+        "Kia_Sportage_2024",
+        "Mercedes-Benz_E-Class_2024",
+        "Peugeot_206",
+        "Peugeot_Pars",
+        "Porsche_Cayenne_2024",
+        "Pride",
+        "Samand",
+        "Shahin",
+        "Tesla_Model_Y_2024",
+        "Toyota_Camry_2024"
+      ],
+      "oem_part_number": null,
+      "evidence_trail": [
+        {
+          "rule_id": "E4_no_entry_state_c",
+          "outcome": "state C",
+          "input": "no accepted entry for G3D-POLYHAVEN-MODULAR-ELECTRIC-CABLES",
+          "evidence": "No accepted OEM cross-reference entry names this part for a vehicle. Candidate vehicles are recorded by category only and are not compatibility evidence."
+        },
+        {
+          "rule_id": "E6_visual_similarity_never_a",
+          "outcome": "candidate coverage only",
+          "input": "13 vehicle record(s) list Electrical_Components",
+          "evidence": "a shared component category is candidate coverage; it never raises the state"
+        }
+      ]
+    },
+    "G3D-POLYHAVEN-OLD-MILITARY-COMPRESSOR": {
+      "asset_id": "G3D-POLYHAVEN-OLD-MILITARY-COMPRESSOR",
+      "state": "C",
+      "state_label": "Insufficient evidence - nothing in the repository names this part for a vehicle; missing evidence is not compatibility.",
+      "confidence_score": 10,
+      "rule_id": "E4_no_entry_state_c",
+      "compatible_vehicles": [],
+      "incompatible_vehicles": [],
+      "candidate_vehicles_by_category": 13,
+      "candidate_vehicles": [
+        "BMW_X5_2024",
+        "Dena",
+        "Hyundai_Tucson_2024",
+        "Kia_Sportage_2024",
+        "Mercedes-Benz_E-Class_2024",
+        "Peugeot_206",
+        "Peugeot_Pars",
+        "Porsche_Cayenne_2024",
+        "Pride",
+        "Samand",
+        "Shahin",
+        "Tesla_Model_Y_2024",
+        "Toyota_Camry_2024"
+      ],
+      "oem_part_number": null,
+      "evidence_trail": [
+        {
+          "rule_id": "E4_no_entry_state_c",
+          "outcome": "state C",
+          "input": "no accepted entry for G3D-POLYHAVEN-OLD-MILITARY-COMPRESSOR",
+          "evidence": "No accepted OEM cross-reference entry names this part for a vehicle. Candidate vehicles are recorded by category only and are not compatibility evidence."
+        },
+        {
+          "rule_id": "E6_visual_similarity_never_a",
+          "outcome": "candidate coverage only",
+          "input": "13 vehicle record(s) list Workshop_Equipment",
+          "evidence": "a shared component category is candidate coverage; it never raises the state"
+        }
+      ]
+    },
+    "G3D-POLYHAVEN-PORTABLE-GENERATOR": {
+      "asset_id": "G3D-POLYHAVEN-PORTABLE-GENERATOR",
+      "state": "C",
+      "state_label": "Insufficient evidence - nothing in the repository names this part for a vehicle; missing evidence is not compatibility.",
+      "confidence_score": 10,
+      "rule_id": "E4_no_entry_state_c",
+      "compatible_vehicles": [],
+      "incompatible_vehicles": [],
+      "candidate_vehicles_by_category": 13,
+      "candidate_vehicles": [
+        "BMW_X5_2024",
+        "Dena",
+        "Hyundai_Tucson_2024",
+        "Kia_Sportage_2024",
+        "Mercedes-Benz_E-Class_2024",
+        "Peugeot_206",
+        "Peugeot_Pars",
+        "Porsche_Cayenne_2024",
+        "Pride",
+        "Samand",
+        "Shahin",
+        "Tesla_Model_Y_2024",
+        "Toyota_Camry_2024"
+      ],
+      "oem_part_number": null,
+      "evidence_trail": [
+        {
+          "rule_id": "E4_no_entry_state_c",
+          "outcome": "state C",
+          "input": "no accepted entry for G3D-POLYHAVEN-PORTABLE-GENERATOR",
+          "evidence": "No accepted OEM cross-reference entry names this part for a vehicle. Candidate vehicles are recorded by category only and are not compatibility evidence."
+        },
+        {
+          "rule_id": "E6_visual_similarity_never_a",
+          "outcome": "candidate coverage only",
+          "input": "13 vehicle record(s) list Workshop_Equipment",
+          "evidence": "a shared component category is candidate coverage; it never raises the state"
+        }
+      ]
+    },
+    "G3D-POLYHAVEN-PORTABLE-WELDING-CART": {
+      "asset_id": "G3D-POLYHAVEN-PORTABLE-WELDING-CART",
+      "state": "C",
+      "state_label": "Insufficient evidence - nothing in the repository names this part for a vehicle; missing evidence is not compatibility.",
+      "confidence_score": 10,
+      "rule_id": "E4_no_entry_state_c",
+      "compatible_vehicles": [],
+      "incompatible_vehicles": [],
+      "candidate_vehicles_by_category": 13,
+      "candidate_vehicles": [
+        "BMW_X5_2024",
+        "Dena",
+        "Hyundai_Tucson_2024",
+        "Kia_Sportage_2024",
+        "Mercedes-Benz_E-Class_2024",
+        "Peugeot_206",
+        "Peugeot_Pars",
+        "Porsche_Cayenne_2024",
+        "Pride",
+        "Samand",
+        "Shahin",
+        "Tesla_Model_Y_2024",
+        "Toyota_Camry_2024"
+      ],
+      "oem_part_number": null,
+      "evidence_trail": [
+        {
+          "rule_id": "E4_no_entry_state_c",
+          "outcome": "state C",
+          "input": "no accepted entry for G3D-POLYHAVEN-PORTABLE-WELDING-CART",
+          "evidence": "No accepted OEM cross-reference entry names this part for a vehicle. Candidate vehicles are recorded by category only and are not compatibility evidence."
+        },
+        {
+          "rule_id": "E6_visual_similarity_never_a",
+          "outcome": "candidate coverage only",
+          "input": "13 vehicle record(s) list Workshop_Equipment",
+          "evidence": "a shared component category is candidate coverage; it never raises the state"
+        }
+      ]
+    },
+    "G3D-POLYHAVEN-POWER-BOX-01": {
+      "asset_id": "G3D-POLYHAVEN-POWER-BOX-01",
+      "state": "C",
+      "state_label": "Insufficient evidence - nothing in the repository names this part for a vehicle; missing evidence is not compatibility.",
+      "confidence_score": 10,
+      "rule_id": "E4_no_entry_state_c",
+      "compatible_vehicles": [],
+      "incompatible_vehicles": [],
+      "candidate_vehicles_by_category": 13,
+      "candidate_vehicles": [
+        "BMW_X5_2024",
+        "Dena",
+        "Hyundai_Tucson_2024",
+        "Kia_Sportage_2024",
+        "Mercedes-Benz_E-Class_2024",
+        "Peugeot_206",
+        "Peugeot_Pars",
+        "Porsche_Cayenne_2024",
+        "Pride",
+        "Samand",
+        "Shahin",
+        "Tesla_Model_Y_2024",
+        "Toyota_Camry_2024"
+      ],
+      "oem_part_number": null,
+      "evidence_trail": [
+        {
+          "rule_id": "E4_no_entry_state_c",
+          "outcome": "state C",
+          "input": "no accepted entry for G3D-POLYHAVEN-POWER-BOX-01",
+          "evidence": "No accepted OEM cross-reference entry names this part for a vehicle. Candidate vehicles are recorded by category only and are not compatibility evidence."
+        },
+        {
+          "rule_id": "E6_visual_similarity_never_a",
+          "outcome": "candidate coverage only",
+          "input": "13 vehicle record(s) list Electrical_Components",
+          "evidence": "a shared component category is candidate coverage; it never raises the state"
+        }
+      ]
+    },
+    "G3D-POLYHAVEN-RETRO-MULTIMETER": {
+      "asset_id": "G3D-POLYHAVEN-RETRO-MULTIMETER",
+      "state": "C",
+      "state_label": "Insufficient evidence - nothing in the repository names this part for a vehicle; missing evidence is not compatibility.",
+      "confidence_score": 10,
+      "rule_id": "E4_no_entry_state_c",
+      "compatible_vehicles": [],
+      "incompatible_vehicles": [],
+      "candidate_vehicles_by_category": 13,
+      "candidate_vehicles": [
+        "BMW_X5_2024",
+        "Dena",
+        "Hyundai_Tucson_2024",
+        "Kia_Sportage_2024",
+        "Mercedes-Benz_E-Class_2024",
+        "Peugeot_206",
+        "Peugeot_Pars",
+        "Porsche_Cayenne_2024",
+        "Pride",
+        "Samand",
+        "Shahin",
+        "Tesla_Model_Y_2024",
+        "Toyota_Camry_2024"
+      ],
+      "oem_part_number": null,
+      "evidence_trail": [
+        {
+          "rule_id": "E4_no_entry_state_c",
+          "outcome": "state C",
+          "input": "no accepted entry for G3D-POLYHAVEN-RETRO-MULTIMETER",
+          "evidence": "No accepted OEM cross-reference entry names this part for a vehicle. Candidate vehicles are recorded by category only and are not compatibility evidence."
+        },
+        {
+          "rule_id": "E6_visual_similarity_never_a",
+          "outcome": "candidate coverage only",
+          "input": "13 vehicle record(s) list Workshop_Equipment",
+          "evidence": "a shared component category is candidate coverage; it never raises the state"
+        }
+      ]
+    },
     "G3D-SIMREADY-AIRSYSTEM-AIR-FILTER-A01": {
       "asset_id": "G3D-SIMREADY-AIRSYSTEM-AIR-FILTER-A01",
       "state": "C",
@@ -29134,7 +29574,7 @@
       "component_asset_counts_by_state": {
         "A": 0,
         "B": 0,
-        "C": 726,
+        "C": 737,
         "D": 0
       },
       "evidence_trail": [
@@ -29147,7 +29587,7 @@
         {
           "rule_id": "E5_missing_evidence_is_not_compatibility",
           "outcome": "category coverage only",
-          "input": "726 generic component assets listed by category",
+          "input": "737 generic component assets listed by category",
           "evidence": "a listed category is coverage, not fitment"
         }
       ],
@@ -29170,7 +29610,7 @@
       "component_asset_counts_by_state": {
         "A": 0,
         "B": 0,
-        "C": 726,
+        "C": 737,
         "D": 0
       },
       "evidence_trail": [
@@ -29183,7 +29623,7 @@
         {
           "rule_id": "E5_missing_evidence_is_not_compatibility",
           "outcome": "category coverage only",
-          "input": "726 generic component assets listed by category",
+          "input": "737 generic component assets listed by category",
           "evidence": "a listed category is coverage, not fitment"
         }
       ],
@@ -29206,7 +29646,7 @@
       "component_asset_counts_by_state": {
         "A": 0,
         "B": 0,
-        "C": 726,
+        "C": 737,
         "D": 0
       },
       "evidence_trail": [
@@ -29219,7 +29659,7 @@
         {
           "rule_id": "E5_missing_evidence_is_not_compatibility",
           "outcome": "category coverage only",
-          "input": "726 generic component assets listed by category",
+          "input": "737 generic component assets listed by category",
           "evidence": "a listed category is coverage, not fitment"
         }
       ],
@@ -29242,7 +29682,7 @@
       "component_asset_counts_by_state": {
         "A": 0,
         "B": 0,
-        "C": 726,
+        "C": 737,
         "D": 0
       },
       "evidence_trail": [
@@ -29255,7 +29695,7 @@
         {
           "rule_id": "E5_missing_evidence_is_not_compatibility",
           "outcome": "category coverage only",
-          "input": "726 generic component assets listed by category",
+          "input": "737 generic component assets listed by category",
           "evidence": "a listed category is coverage, not fitment"
         }
       ],
@@ -29278,7 +29718,7 @@
       "component_asset_counts_by_state": {
         "A": 0,
         "B": 0,
-        "C": 726,
+        "C": 737,
         "D": 0
       },
       "evidence_trail": [
@@ -29291,7 +29731,7 @@
         {
           "rule_id": "E5_missing_evidence_is_not_compatibility",
           "outcome": "category coverage only",
-          "input": "726 generic component assets listed by category",
+          "input": "737 generic component assets listed by category",
           "evidence": "a listed category is coverage, not fitment"
         }
       ],
@@ -29314,7 +29754,7 @@
       "component_asset_counts_by_state": {
         "A": 0,
         "B": 0,
-        "C": 726,
+        "C": 737,
         "D": 0
       },
       "evidence_trail": [
@@ -29327,7 +29767,7 @@
         {
           "rule_id": "E5_missing_evidence_is_not_compatibility",
           "outcome": "category coverage only",
-          "input": "726 generic component assets listed by category",
+          "input": "737 generic component assets listed by category",
           "evidence": "a listed category is coverage, not fitment"
         }
       ],
@@ -29350,7 +29790,7 @@
       "component_asset_counts_by_state": {
         "A": 0,
         "B": 0,
-        "C": 726,
+        "C": 737,
         "D": 0
       },
       "evidence_trail": [
@@ -29363,7 +29803,7 @@
         {
           "rule_id": "E5_missing_evidence_is_not_compatibility",
           "outcome": "category coverage only",
-          "input": "726 generic component assets listed by category",
+          "input": "737 generic component assets listed by category",
           "evidence": "a listed category is coverage, not fitment"
         }
       ],
@@ -29386,7 +29826,7 @@
       "component_asset_counts_by_state": {
         "A": 0,
         "B": 0,
-        "C": 726,
+        "C": 737,
         "D": 0
       },
       "evidence_trail": [
@@ -29399,7 +29839,7 @@
         {
           "rule_id": "E5_missing_evidence_is_not_compatibility",
           "outcome": "category coverage only",
-          "input": "726 generic component assets listed by category",
+          "input": "737 generic component assets listed by category",
           "evidence": "a listed category is coverage, not fitment"
         }
       ],
@@ -29422,7 +29862,7 @@
       "component_asset_counts_by_state": {
         "A": 0,
         "B": 0,
-        "C": 726,
+        "C": 737,
         "D": 0
       },
       "evidence_trail": [
@@ -29435,7 +29875,7 @@
         {
           "rule_id": "E5_missing_evidence_is_not_compatibility",
           "outcome": "category coverage only",
-          "input": "726 generic component assets listed by category",
+          "input": "737 generic component assets listed by category",
           "evidence": "a listed category is coverage, not fitment"
         }
       ],
@@ -29458,7 +29898,7 @@
       "component_asset_counts_by_state": {
         "A": 0,
         "B": 0,
-        "C": 726,
+        "C": 737,
         "D": 0
       },
       "evidence_trail": [
@@ -29471,7 +29911,7 @@
         {
           "rule_id": "E5_missing_evidence_is_not_compatibility",
           "outcome": "category coverage only",
-          "input": "726 generic component assets listed by category",
+          "input": "737 generic component assets listed by category",
           "evidence": "a listed category is coverage, not fitment"
         }
       ],
@@ -29494,7 +29934,7 @@
       "component_asset_counts_by_state": {
         "A": 0,
         "B": 0,
-        "C": 726,
+        "C": 737,
         "D": 0
       },
       "evidence_trail": [
@@ -29507,7 +29947,7 @@
         {
           "rule_id": "E5_missing_evidence_is_not_compatibility",
           "outcome": "category coverage only",
-          "input": "726 generic component assets listed by category",
+          "input": "737 generic component assets listed by category",
           "evidence": "a listed category is coverage, not fitment"
         }
       ],
@@ -29530,7 +29970,7 @@
       "component_asset_counts_by_state": {
         "A": 0,
         "B": 0,
-        "C": 726,
+        "C": 737,
         "D": 0
       },
       "evidence_trail": [
@@ -29543,7 +29983,7 @@
         {
           "rule_id": "E5_missing_evidence_is_not_compatibility",
           "outcome": "category coverage only",
-          "input": "726 generic component assets listed by category",
+          "input": "737 generic component assets listed by category",
           "evidence": "a listed category is coverage, not fitment"
         }
       ],
@@ -29566,7 +30006,7 @@
       "component_asset_counts_by_state": {
         "A": 0,
         "B": 0,
-        "C": 726,
+        "C": 737,
         "D": 0
       },
       "evidence_trail": [
@@ -29579,7 +30019,7 @@
         {
           "rule_id": "E5_missing_evidence_is_not_compatibility",
           "outcome": "category coverage only",
-          "input": "726 generic component assets listed by category",
+          "input": "737 generic component assets listed by category",
           "evidence": "a listed category is coverage, not fitment"
         }
       ],

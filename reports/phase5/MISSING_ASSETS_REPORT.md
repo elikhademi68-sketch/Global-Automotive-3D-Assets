@@ -22,7 +22,6 @@ A group is only called not found for a source that was actually inspected.
 ## Categories with no asset
 
 - `Complete_Vehicles`
-- `Workshop_Equipment`
 
 ## What the SimReady scan found, group by group
 

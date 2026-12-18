@@ -50,7 +50,6 @@ asset is stored and Fasteners_And_Small_Parts stays empty.
 ## Component categories with no assets
 
 - `Complete_Vehicles`
-- `Workshop_Equipment`
 
 ## Vehicle component gaps
 

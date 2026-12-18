@@ -13,14 +13,14 @@
   ],
   "counts": {
     "systems": 15,
-    "component_assets": 726,
-    "assigned": 726,
+    "component_assets": 737,
+    "assigned": 737,
     "unassigned": 0,
     "by_rule": {
-      "category_default": 698,
+      "category_default": 709,
       "subcategory_override": 28
     },
-    "systems_with_assets": 14
+    "systems_with_assets": 15
   },
   "systems": [
     {
@@ -473,16 +473,16 @@
         "Sensors_And_Electronics"
       ],
       "subcategory_overrides": [],
-      "asset_count": 33,
+      "asset_count": 35,
       "by_category": {
-        "Electrical_Components": 27,
+        "Electrical_Components": 29,
         "Sensors_And_Electronics": 6
       },
       "by_subcategory": {
         "alternators": 3,
         "batteries": 6,
         "ecus": 2,
-        "electrical_misc": 12,
+        "electrical_misc": 14,
         "starters": 4,
         "unclassified": 6
       },
@@ -501,6 +501,8 @@
         "G3D-KAYQUER-CARPARTS-ENGINE-CONTROL-UNIT-STOCK",
         "G3D-MINT-COMP-CAR-BATTERY",
         "G3D-MINT-COMP-EV-BATTERY-PACK",
+        "G3D-POLYHAVEN-MODULAR-ELECTRIC-CABLES",
+        "G3D-POLYHAVEN-POWER-BOX-01",
         "G3D-SIMREADY-CONSUMABLE-FUSE-MEGA-ORANGE-A01",
         "G3D-SIMREADY-CONSUMABLE-FUSE-MICRO-GREEN-A01",
         "G3D-SIMREADY-CONSUMABLE-FUSE-MIDI-WHITE-A01",
@@ -620,18 +622,19 @@
         "Fuel_System"
       ],
       "subcategory_overrides": [],
-      "asset_count": 15,
+      "asset_count": 16,
       "by_category": {
-        "Fuel_System": 15
+        "Fuel_System": 16
       },
       "by_subcategory": {
         "fuel_injectors": 3,
-        "fuel_misc": 3,
+        "fuel_misc": 4,
         "fuel_pumps": 3,
         "fuel_tanks": 2,
         "intake_manifolds": 4
       },
       "asset_ids": [
+        "G3D-POLYHAVEN-METAL-JERRYCAN-GREEN",
         "G3D-SIMREADY-CONSUMABLE-HOSE-FUEL-A01",
         "G3D-SIMREADY-CONSUMABLE-HOSE-FUEL-A02",
         "G3D-SIMREADY-FUELSYSTEM-CARBURETOR-A01",
@@ -657,15 +660,17 @@
         "HVAC_System"
       ],
       "subcategory_overrides": [],
-      "asset_count": 8,
+      "asset_count": 10,
       "by_category": {
-        "HVAC_System": 8
+        "HVAC_System": 10
       },
       "by_subcategory": {
-        "air_ducts": 6,
+        "air_ducts": 8,
         "unclassified": 2
       },
       "asset_ids": [
+        "G3D-POLYHAVEN-MODULAR-AIRDUCT-CIRCULAR-01",
+        "G3D-POLYHAVEN-MODULAR-AIRDUCT-RECTANGULAR-01",
         "G3D-SIMREADY-CONSUMABLE-CABIN-FILTER-CARBON-A01",
         "G3D-SIMREADY-CONSUMABLE-CABIN-FILTER-ENHANCED-A01",
         "G3D-SIMREADY-HVAC-VENT-SYSTEM-A01",
@@ -1093,10 +1098,23 @@
         "Workshop_Equipment"
       ],
       "subcategory_overrides": [],
-      "asset_count": 0,
-      "by_category": {},
-      "by_subcategory": {},
-      "asset_ids": []
+      "asset_count": 6,
+      "by_category": {
+        "Workshop_Equipment": 6
+      },
+      "by_subcategory": {
+        "air_compressors": 1,
+        "multimeters": 1,
+        "workshop_equipment_misc": 4
+      },
+      "asset_ids": [
+        "G3D-POLYHAVEN-BENCH-VICE-01",
+        "G3D-POLYHAVEN-METAL-TOOL-CHEST",
+        "G3D-POLYHAVEN-OLD-MILITARY-COMPRESSOR",
+        "G3D-POLYHAVEN-PORTABLE-GENERATOR",
+        "G3D-POLYHAVEN-PORTABLE-WELDING-CART",
+        "G3D-POLYHAVEN-RETRO-MULTIMETER"
+      ]
     }
   ],
   "unassigned": [],
@@ -1486,6 +1504,17 @@
     "G3D-MINT-COMP-V12-ENGINE": "engine",
     "G3D-MINT-COMP-V6-CAR-ENGINE": "engine",
     "G3D-MINT-COMP-WHEEL-ALLOY-001": "body",
+    "G3D-POLYHAVEN-BENCH-VICE-01": "workshop",
+    "G3D-POLYHAVEN-METAL-JERRYCAN-GREEN": "fuel",
+    "G3D-POLYHAVEN-METAL-TOOL-CHEST": "workshop",
+    "G3D-POLYHAVEN-MODULAR-AIRDUCT-CIRCULAR-01": "hvac",
+    "G3D-POLYHAVEN-MODULAR-AIRDUCT-RECTANGULAR-01": "hvac",
+    "G3D-POLYHAVEN-MODULAR-ELECTRIC-CABLES": "electrical",
+    "G3D-POLYHAVEN-OLD-MILITARY-COMPRESSOR": "workshop",
+    "G3D-POLYHAVEN-PORTABLE-GENERATOR": "workshop",
+    "G3D-POLYHAVEN-PORTABLE-WELDING-CART": "workshop",
+    "G3D-POLYHAVEN-POWER-BOX-01": "electrical",
+    "G3D-POLYHAVEN-RETRO-MULTIMETER": "workshop",
     "G3D-SIMREADY-AIRSYSTEM-AIR-FILTER-A01": "engine",
     "G3D-SIMREADY-AIRSYSTEM-AIR-FILTER-BOX-A01": "engine",
     "G3D-SIMREADY-AIRSYSTEM-AIR-FILTER-BOX-C01": "engine",

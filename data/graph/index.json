@@ -64,17 +64,17 @@
     },
     {
       "type": "asset",
-      "count": 1435,
+      "count": 1446,
       "description": "A stored 3D asset in ASSET_INDEX.json."
     },
     {
       "type": "oem_identification",
-      "count": 1435,
+      "count": 1446,
       "description": "The OEM identification record of an asset (data/oem/index.json); confidence UNKNOWN where no evidence exists."
     },
     {
       "type": "compatibility_evidence",
-      "count": 726,
+      "count": 737,
       "description": "The compatibility engine assessment of a component asset (data/compatibility/engine.json)."
     }
   ],
@@ -132,7 +132,7 @@
       "name": "system_generic_asset",
       "from": "system",
       "to": "asset",
-      "count": 726,
+      "count": 737,
       "meaning": "The stored generic (state C) component asset classified into this system by its category and subcategory."
     },
     {
@@ -180,7 +180,7 @@
       "name": "asset_has_oem_identification",
       "from": "asset",
       "to": "oem_identification",
-      "count": 1435,
+      "count": 1446,
       "meaning": "The OEM identification record of this asset (confidence is UNKNOWN when no evidence-backed identification exists)."
     },
     {
@@ -188,14 +188,14 @@
       "name": "asset_has_compatibility_assessment",
       "from": "asset",
       "to": "compatibility_evidence",
-      "count": 726,
+      "count": 737,
       "meaning": "The compatibility engine assessment and its evidence trail for this component asset."
     }
   ],
   "counts": {
-    "entities": 5632,
+    "entities": 5665,
     "entity_types": 12,
-    "edges": 5706,
+    "edges": 5739,
     "edge_types": 14,
     "edges_by_type": {
       "manufacturer_has_brand": 47,
@@ -204,26 +204,26 @@
       "generation_has_model_year": 13,
       "model_year_has_configuration": 13,
       "configuration_covers_system": 195,
-      "system_generic_asset": 726,
+      "system_generic_asset": 737,
       "vehicle_applicable_generic_component": 104,
       "vehicle_generic_proxy": 16,
       "asset_has_exploded_assembly": 94,
       "assembly_contains_component": 1781,
       "component_parent_of": 530,
-      "asset_has_oem_identification": 1435,
-      "asset_has_compatibility_assessment": 726
+      "asset_has_oem_identification": 1446,
+      "asset_has_compatibility_assessment": 737
     },
     "entities_by_type": {
       "assembly": 94,
-      "asset": 1435,
+      "asset": 1446,
       "brand": 47,
-      "compatibility_evidence": 726,
+      "compatibility_evidence": 737,
       "component": 1781,
       "configuration": 13,
       "generation": 13,
       "manufacturer": 47,
       "model_year": 13,
-      "oem_identification": 1435,
+      "oem_identification": 1446,
       "system": 15,
       "vehicle": 13
     }

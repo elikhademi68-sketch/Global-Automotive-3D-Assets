@@ -3,7 +3,7 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_intelligence.py",
   "category": "HVAC_System",
   "title": "HVAC",
-  "asset_count": 8,
+  "asset_count": 10,
   "subcategories": [
     {
       "id": "ac_compressors",
@@ -38,8 +38,10 @@
     {
       "id": "air_ducts",
       "title": "Air ducts and vents",
-      "asset_count": 6,
+      "asset_count": 8,
       "asset_ids": [
+        "G3D-POLYHAVEN-MODULAR-AIRDUCT-CIRCULAR-01",
+        "G3D-POLYHAVEN-MODULAR-AIRDUCT-RECTANGULAR-01",
         "G3D-SIMREADY-HVAC-VENT-SYSTEM-A01",
         "G3D-SIMREADY-HVAC-VENT-SYSTEM-CENTER-A01",
         "G3D-SIMREADY-HVAC-VENT-SYSTEM-CORNER-A01",
@@ -65,6 +67,160 @@
     }
   ],
   "assets": [
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-POLYHAVEN-MODULAR-AIRDUCT-CIRCULAR-01",
+      "name": "Modular Airduct Circular 01",
+      "category": "HVAC_System",
+      "subcategory": "air_ducts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Modular_Airduct_Circular_01_PolyHaven/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Modular_Airduct_Circular_01_PolyHaven/modular_airduct_circular_01_1k.glb",
+      "asset_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_airduct_circular_01/modular_airduct_circular_01_1k.gltf",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "polyhaven-workshop-equipment",
+      "creator": "Riley Queen (Poly Haven)",
+      "original_filename": "modular_airduct_circular_01_1k.glb",
+      "sha256": "bc33193d72f734b4304b808e4d969ab8ca6833a0ced48f0f3a6104983287ed94",
+      "file_size_bytes": 1981040,
+      "polygon_count": 14280,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Modular_Airduct_Circular_01_PolyHaven/preview.png",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": {
+          "x": 4.1707,
+          "y": 1.4635,
+          "z": 1.3241
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.2760540246963501,
+            -0.27158457040786743,
+            -0.04181720316410065
+          ],
+          "max": [
+            0.2760540246963501,
+            0.6025594472885132,
+            1.4220706224441528
+          ]
+        },
+        "quantized_bounds": false
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "C",
+        "geometry_source": "Riley Queen (Poly Haven); glTF generator Khronos glTF Blender I/O v3.6.27",
+        "dimensional_evidence": "metres, +Y up (glTF 2.0); the .gltf bundle is authored at real-world scale and documented_dimensions_m is the source-stated dimensions divided by 1000",
+        "known_dimensions": {
+          "x": 4.1707,
+          "y": 1.4635,
+          "z": 1.3241
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.2760540246963501,
+            -0.27158457040786743,
+            -0.04181720316410065
+          ],
+          "max": [
+            0.2760540246963501,
+            0.6025594472885132,
+            1.4220706224441528
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "14280 triangles, 12493 vertices, 16 meshes, 16 nodes",
+        "texture_quality": "6 textures, 3 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "asset_id": "G3D-POLYHAVEN-MODULAR-AIRDUCT-RECTANGULAR-01",
+      "name": "Modular Airduct Rectangular 01",
+      "category": "HVAC_System",
+      "subcategory": "air_ducts",
+      "metadata_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Modular_Airduct_Rectangular_01_PolyHaven/metadata.json",
+      "local_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Modular_Airduct_Rectangular_01_PolyHaven/modular_airduct_rectangular_01_1k.glb",
+      "asset_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_airduct_rectangular_01/modular_airduct_rectangular_01_1k.gltf",
+      "storage": "repository",
+      "licence": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "polyhaven-workshop-equipment",
+      "creator": "James Ray Cock (Poly Haven)",
+      "original_filename": "modular_airduct_rectangular_01_1k.glb",
+      "sha256": "b9573d7fdd6f914a08f533460af88010ecf7b6adf176ff42b1a6a97288665517",
+      "file_size_bytes": 2751576,
+      "polygon_count": 45090,
+      "preview_path": "03_GENERIC_AUTOMOTIVE_COMPONENTS/HVAC_System/Modular_Airduct_Rectangular_01_PolyHaven/preview.png",
+      "validation_status": "valid",
+      "manufacturer": null,
+      "compatible_vehicles": [],
+      "oem_part_number": null,
+      "alternative_part_numbers": [],
+      "superseded_part_numbers": [],
+      "dimensions": {
+        "known": {
+          "x": 7.6635,
+          "y": 2.5866,
+          "z": 1.2562
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.5000002384185791,
+            -0.7063335180282593,
+            -0.025954099372029305
+          ],
+          "max": [
+            0.4000002443790436,
+            0.5493695735931396,
+            1.8000003099441528
+          ]
+        },
+        "quantized_bounds": false
+      },
+      "compatibility_state": "C",
+      "compatibility_confidence": "unknown",
+      "compatibility_evidence": "No OEM part number or fitment document is recorded in this asset's metadata.json (brand field: Unbranded).",
+      "technical_accuracy": {
+        "accuracy_class": "C",
+        "geometry_source": "James Ray Cock (Poly Haven); glTF generator Khronos glTF Blender I/O v1.6.16",
+        "dimensional_evidence": "metres, +Y up (glTF 2.0); the .gltf bundle is authored at real-world scale and documented_dimensions_m is the source-stated dimensions divided by 1000",
+        "known_dimensions": {
+          "x": 7.6635,
+          "y": 2.5866,
+          "z": 1.2562
+        },
+        "bbox_model_units": {
+          "min": [
+            -0.5000002384185791,
+            -0.7063335180282593,
+            -0.025954099372029305
+          ],
+          "max": [
+            0.4000002443790436,
+            0.5493695735931396,
+            1.8000003099441528
+          ]
+        },
+        "quantized_bounds": false,
+        "units": "metres, Y-up (glTF 2.0 convention)",
+        "scale_confidence": "unknown",
+        "geometry_quality": "45090 triangles, 47643 vertices, 18 meshes, 18 nodes",
+        "texture_quality": "6 textures, 6 images, embedded=True, webp=False",
+        "validation_status": "valid"
+      }
+    },
     {
       "schema_version": "1.0",
       "asset_id": "G3D-SIMREADY-CONSUMABLE-CABIN-FILTER-CARBON-A01",

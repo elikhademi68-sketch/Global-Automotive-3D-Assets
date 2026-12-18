@@ -13,18 +13,18 @@ pointer table — do not duplicate binaries there.
 | `Suspension_Components` | Suspension Components | 44 |
 | `Braking_Components` | Braking Components | 38 |
 | `Steering_Components` | Steering Components | 18 |
-| `Electrical_Components` | Electrical Components | 27 |
+| `Electrical_Components` | Electrical Components | 29 |
 | `Cooling_System` | Cooling System | 24 |
-| `Fuel_System` | Fuel System | 15 |
+| `Fuel_System` | Fuel System | 16 |
 | `Exhaust_System` | Exhaust System | 24 |
-| `HVAC_System` | HVAC System | 8 |
+| `HVAC_System` | HVAC System | 10 |
 | `Interior_Components` | Interior Components | 28 |
 | `Exterior_Components` | Exterior Components | 96 |
 | `Wheels_And_Tires` | Wheels And Tires | 170 |
 | `Chassis_Components` | Chassis Components | 21 |
 | `Sensors_And_Electronics` | Sensors And Electronics | 6 |
 | `Fasteners_And_Small_Parts` | Fasteners And Small Parts | 19 |
-| `Workshop_Equipment` | Workshop Equipment | 0 |
+| `Workshop_Equipment` | Workshop Equipment | 6 |
 | `Complete_Vehicles` | Complete Vehicles | 0 |
 
 Each asset's `metadata.json` records the exact licence (CC0 1.0 or CC BY 4.0), creator,
