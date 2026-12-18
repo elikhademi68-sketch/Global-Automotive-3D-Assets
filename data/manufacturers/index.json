@@ -4,11 +4,11 @@
   "source": "07_TOOLS_AND_CONVERSION/Intelligence/manufacturer_catalog.json and 06_METADATA/Models/*.json",
   "note": "Every manufacturer listed in the Phase 4 brief has a record, including the ones with no vehicle record yet. catalog_vehicle_count is the number of vehicle records attributed to it; verified_asset_count is the number of assets with state A (OEM-verified) compatibility, 0 in Phase 4.",
   "counts": {
-    "manufacturers": 46,
+    "manufacturers": 47,
     "with_vehicle_records": 11,
     "with_verified_assets": 0,
     "international": 34,
-    "iran_market": 21
+    "iran_market": 22
   },
   "manufacturers": [
     {
@@ -459,6 +459,17 @@
       "catalog_vehicle_count": 0,
       "verified_asset_count": 0,
       "path": "data/manufacturers/kmc.json"
+    },
+    {
+      "id": "bahman_motor",
+      "name": "Bahman Motor",
+      "country": "Iran",
+      "market_scope": [
+        "iran"
+      ],
+      "catalog_vehicle_count": 0,
+      "verified_asset_count": 0,
+      "path": "data/manufacturers/bahman_motor.json"
     },
     {
       "id": "haima",

@@ -3,7 +3,7 @@
 Source: `07_TOOLS_AND_CONVERSION/Intelligence/iranian_catalog.json` (vehicle identity from the
 Phase 5 brief) joined with the existing Phase 4 records.
 
-- Iranian-market vehicle records: **21**
+- Iranian-market vehicle records: **24**
 - With an existing stored vehicle record: **6**
 - With a recorded model year: **1**
 - With a recorded generation: **0**
@@ -38,6 +38,9 @@ Phase 5 brief) joined with the existing Phase 4 records.
 | KMC_J7 | KMC (Kerman Motor) | no | null | 0 | null | null | 0 | 0 |
 | Haima_S7 | Haima | no | null | 0 | null | null | 0 | 0 |
 | BYD_Iran_Lineup | BYD | no | null | 0 | null | null | 0 | 0 |
+| Bahman_Motor_Lineup | Bahman Motor | no | null | 0 | null | null | 0 | 0 |
+| Fownix_Lineup | Fownix | no | null | 0 | null | null | 0 | 0 |
+| Lamari_Lineup | Lamari | no | null | 0 | null | null | 0 | 0 |
 
 ## Missing-data indicators
 

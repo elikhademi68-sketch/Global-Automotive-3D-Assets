@@ -19,12 +19,12 @@
   "entity_types": [
     {
       "type": "manufacturer",
-      "count": 46,
+      "count": 47,
       "description": "A curated manufacturer record in data/manufacturers/."
     },
     {
       "type": "brand",
-      "count": 46,
+      "count": 47,
       "description": "The brand identity of one manufacturer (one per curated manufacturer)."
     },
     {
@@ -84,7 +84,7 @@
       "name": "manufacturer_has_brand",
       "from": "manufacturer",
       "to": "brand",
-      "count": 46,
+      "count": 47,
       "meaning": "The curated manufacturer record has its brand identity."
     },
     {
@@ -193,12 +193,12 @@
     }
   ],
   "counts": {
-    "entities": 5629,
+    "entities": 5631,
     "entity_types": 12,
-    "edges": 5692,
+    "edges": 5693,
     "edge_types": 14,
     "edges_by_type": {
-      "manufacturer_has_brand": 46,
+      "manufacturer_has_brand": 47,
       "brand_offers_vehicle": 13,
       "vehicle_has_generation": 13,
       "generation_has_model_year": 13,
@@ -216,12 +216,12 @@
     "entities_by_type": {
       "assembly": 94,
       "asset": 1435,
-      "brand": 46,
+      "brand": 47,
       "compatibility_evidence": 726,
       "component": 1781,
       "configuration": 13,
       "generation": 13,
-      "manufacturer": 46,
+      "manufacturer": 47,
       "model_year": 13,
       "oem_identification": 1435,
       "system": 14,

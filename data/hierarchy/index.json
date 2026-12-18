@@ -14,7 +14,7 @@
     "components"
   ],
   "counts": {
-    "manufacturers": 46,
+    "manufacturers": 47,
     "manufacturers_with_models": 11,
     "vehicle_models": 13,
     "generations": 0,
@@ -37,6 +37,28 @@
       "verified_asset_count": 0,
       "availability": "identity_only",
       "data_file": "data/manufacturers/audi.json",
+      "models": [],
+      "missing": {
+        "models": true,
+        "generations": true,
+        "trims": true,
+        "engines": true,
+        "transmissions": true,
+        "brand_specific_assets": true
+      }
+    },
+    {
+      "node_id": "bahman_motor",
+      "type": "manufacturer",
+      "name": "Bahman Motor",
+      "country": "Iran",
+      "market_scope": [
+        "iran"
+      ],
+      "model_count": 0,
+      "verified_asset_count": 0,
+      "availability": "identity_only",
+      "data_file": "data/manufacturers/bahman_motor.json",
       "models": [],
       "missing": {
         "models": true,

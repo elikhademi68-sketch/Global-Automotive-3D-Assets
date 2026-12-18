@@ -4,7 +4,7 @@
   "source": "07_TOOLS_AND_CONVERSION/Intelligence/iranian_catalog.json and the existing Phase 4 records",
   "note": "Iranian-market priority vehicles. Identity (marque, model, market) comes from the Phase 5 brief. A generation, model year, engine, transmission, OEM part number or major assembly is recorded only when a source states it; every such field is null/empty with an evidence state here. No 3D asset is assumed to exist for any of these vehicles.",
   "counts": {
-    "vehicles": 21,
+    "vehicles": 24,
     "with_stored_vehicle_record": 6,
     "with_brand_verified_assets": 0,
     "with_generic_proxies": 6,
@@ -224,6 +224,36 @@
       "stored_vehicle_record": null,
       "compatibility_state": "C",
       "path": "data/iran_vehicles/BYD_Iran_Lineup.json"
+    },
+    {
+      "vehicle_id": "Bahman_Motor_Lineup",
+      "manufacturer_id": "bahman_motor",
+      "manufacturer_name": "Bahman Motor",
+      "model": null,
+      "model_year": null,
+      "stored_vehicle_record": null,
+      "compatibility_state": "C",
+      "path": "data/iran_vehicles/Bahman_Motor_Lineup.json"
+    },
+    {
+      "vehicle_id": "Fownix_Lineup",
+      "manufacturer_id": "fownix",
+      "manufacturer_name": "Fownix",
+      "model": null,
+      "model_year": null,
+      "stored_vehicle_record": null,
+      "compatibility_state": "C",
+      "path": "data/iran_vehicles/Fownix_Lineup.json"
+    },
+    {
+      "vehicle_id": "Lamari_Lineup",
+      "manufacturer_id": "lamari",
+      "manufacturer_name": "Lamari",
+      "model": null,
+      "model_year": null,
+      "stored_vehicle_record": null,
+      "compatibility_state": "C",
+      "path": "data/iran_vehicles/Lamari_Lineup.json"
     }
   ]
 }

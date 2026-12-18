@@ -13,7 +13,7 @@ and the parity checks that go with them.
 | Stored assets | 1435 |
 | Complete vehicles | 709 |
 | Components | 726 |
-| Manufacturer records | 46 |
+| Manufacturer records | 47 |
 | Manufacturers with vehicle records | 11 |
 | Vehicle records | 13 |
 | Compatibility state A / B / C (assets) | 0 / 0 / 726 |
@@ -21,7 +21,7 @@ and the parity checks that go with them.
 | OEM cross-reference entries rejected | 0 |
 | Exploded assemblies | 94 |
 | Mechanically verified assemblies | 0 |
-| Iranian-market vehicle records | 21 |
+| Iranian-market vehicle records | 24 |
 
 Latest acquisition run (`06_METADATA/Acquisition/acquisition_report.json`)
 
@@ -50,6 +50,8 @@ Latest acquisition run (`06_METADATA/Acquisition/acquisition_report.json`)
 
 ## Honest limits
 
+- NVIDIA SimReady name-based classification: 2595 files · automotive 371 · related 291 · unrelated 1933 (name-based triage only, nothing inspected)
+- Iranian-market vehicles queried against the public NHTSA vPIC API: 0; a listed model/year confirms the vehicle identity only and no OEM part number, so assets stay state C.
 - No OEM part number is recorded: no public parts catalogue was searched or licensed, so every asset stays state C.
 - No generation, trim, engine or transmission code is recorded for any vehicle.
 - No mechanically verified assembly exists; the exploded view remains a visualisation.

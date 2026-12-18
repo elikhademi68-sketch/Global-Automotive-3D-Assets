@@ -3,7 +3,7 @@
 Computed from `data/manufacturers/*.json` (Iran-market entries) and the vehicle records with
 `market: iran` in `06_METADATA/Models`.
 
-- Iran-market manufacturers in the curated list: **21**
+- Iran-market manufacturers in the curated list: **22**
 - Iranian vehicle records: **5**
 - Vehicle records with brand-verified assets: **0**
 - Generic component assets available as placeholders: 726
@@ -27,6 +27,7 @@ Computed from `data/manufacturers/*.json` (Iran-market entries) and the vehicle 
 | MVM | Iran | 0 |
 | JAC | China | 0 |
 | KMC (Kerman Motor) | Iran | 0 |
+| Bahman Motor | Iran | 0 |
 | Haima | China | 0 |
 | Lifan | China | 0 |
 | Brilliance | China | 0 |

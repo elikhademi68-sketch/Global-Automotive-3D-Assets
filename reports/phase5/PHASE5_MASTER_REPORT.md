@@ -21,7 +21,7 @@ written as `unavailable` rather than estimated.
 | Accuracy classes | B: 329, C: 15, D: 1091 |
 | Categories populated | 17 |
 | Vehicle records | 13 |
-| Iranian-market vehicle records | 21 |
+| Iranian-market vehicle records | 24 |
 | Compatibility states A / B / C | 0 / 0 / 726 |
 
 ## The pipeline stage by stage

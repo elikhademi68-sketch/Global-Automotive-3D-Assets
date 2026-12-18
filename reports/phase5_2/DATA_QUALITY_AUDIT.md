@@ -12,8 +12,8 @@ was not read.
 | compatibility_assessments | 726 |
 | component_records | 726 |
 | exploded_assemblies | 94 |
-| graph_edges | 5692 |
-| hierarchy_manufacturers | 46 |
+| graph_edges | 5693 |
+| hierarchy_manufacturers | 47 |
 | local_files_checked | 823 |
 | mechanical_validations | 94 |
 | metadata_files_read | 1435 |

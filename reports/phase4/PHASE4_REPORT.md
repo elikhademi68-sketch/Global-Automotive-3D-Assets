@@ -45,7 +45,7 @@ in `06_METADATA/Acquisition/acquisition_report.json` is:
 | Compatibility state A (OEM verified) | 0 |
 | Compatibility state B (source supported) | 0 |
 | Compatibility state C (generic / unknown) | 726 |
-| Curated manufacturer records | 46 |
+| Curated manufacturer records | 47 |
 | Manufacturers with vehicle records | 11 |
 | Manufacturers with verified assets | 0 |
 | Provenance sources with stored assets | 12 |

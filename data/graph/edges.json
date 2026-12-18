@@ -2,12 +2,17 @@
   "schema_version": "1.0",
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/build_phase5_2_graph.py",
   "note": "Every edge of the normalized entity graph as [edge_type_code, from_id, to_id]. The code maps to a name in data/graph/index.json 'edge_types'. No edge is written without a reference that already exists in the source documents.",
-  "count": 5692,
+  "count": 5693,
   "edges": [
     [
       0,
       "manufacturer:audi",
       "brand:audi"
+    ],
+    [
+      0,
+      "manufacturer:bahman_motor",
+      "brand:bahman_motor"
     ],
     [
       0,

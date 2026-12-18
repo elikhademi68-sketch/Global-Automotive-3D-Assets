@@ -5,7 +5,7 @@ and the vehicle records in `06_METADATA/Models`. Identity fields (name, country,
 presence) come from the Phase 4 brief; the model list comes from matching each vehicle record's
 brand to the curated list.
 
-- Curated manufacturers: **46**
+- Curated manufacturers: **47**
 - With vehicle records: **11**
 - With brand-verified (state A) assets: **0**
 - Vehicle records whose brand matched no curated manufacturer: 0
@@ -15,8 +15,8 @@ brand to the curated list.
 | Country | Manufacturers |
 | --- | --- |
 | China | 11 |
+| Iran | 8 |
 | Japan | 8 |
-| Iran | 7 |
 | United States | 6 |
 | Germany | 5 |
 | France | 3 |
@@ -84,6 +84,7 @@ brand to the curated list.
 | mvm | MVM | Iran | iran | 0 |
 | jac | JAC | China | iran | 0 |
 | kmc | KMC (Kerman Motor) | Iran | iran | 0 |
+| bahman_motor | Bahman Motor | Iran | iran | 0 |
 | haima | Haima | China | iran | 0 |
 | lifan | Lifan | China | iran | 0 |
 | brilliance | Brilliance | China | iran | 0 |
