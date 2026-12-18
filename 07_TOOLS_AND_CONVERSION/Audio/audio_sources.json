@@ -1,0 +1,157 @@
+{
+  "version": "1.0",
+  "notes": "Source registry for the AIGAMERIA OBD automotive sound library. The discovery script reads this file. A source is queried only through the documented public endpoint below; gated or non-commercial sources are recorded as discovery-only and their audio is not downloaded unless the licence permits commercial use and redistribution.",
+  "acquisition_licence_policy": {
+    "commercial_use_required": true,
+    "redistribution_required": true,
+    "accepted": ["CC0-1.0", "CC-BY-2.0", "CC-BY-3.0", "CC-BY-4.0", "CC-BY-SA-2.0", "CC-BY-SA-3.0", "CC-BY-SA-4.0", "PDM-1.0", "Public-Domain"],
+    "rejected_or_discovery_only": ["CC-BY-NC-3.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0", "CC-BY-ND-4.0", "Licence-RemArc-BBC", "unknown"]
+  },
+  "sources": [
+    {
+      "name": "openverse",
+      "adapter": "openverse",
+      "title": "Openverse audio index (aggregates Freesound, Jamendo, Wikimedia and others)",
+      "enabled": true,
+      "priority": 1,
+      "requires_auth": false,
+      "optional_env": "OPENVERSE_ACCESS_TOKEN",
+      "search_endpoint": "https://api.openverse.org/v1/audio/",
+      "documentation": "https://api.openverse.org/v1/",
+      "rate_limit": "Anonymous requests are throttled; the script waits between queries and backs off on HTTP 429. A free access token raises the limit.",
+      "licence_fields": ["license", "license_version", "license_url"],
+      "notes": "Returns a direct preview URL (cdn.freesound.org for Freesound recordings) plus alt_files. The direct URL is fetched only when the licence is commercial-use compatible. Original lossless files on Freesound need OAuth; the acquire script can use FREESOUND_ACCESS_TOKEN when present."
+    },
+    {
+      "name": "freesound",
+      "adapter": "freesound",
+      "title": "Freesound API v2",
+      "enabled": true,
+      "priority": 2,
+      "requires_auth": true,
+      "optional_env": "FREESOUND_API_KEY",
+      "search_endpoint": "https://freesound.org/apiv2/search/text/",
+      "documentation": "https://freesound.org/docs/api/",
+      "rate_limit": "OAuth2/API token required; default client rate limits apply.",
+      "licence_fields": ["license"],
+      "notes": "Enabled automatically when FREESOUND_API_KEY is set. Uses the public preview URLs returned by the API; original download endpoints require OAuth2. Licences are mapped from Freesound's names to CC identifiers."
+    },
+    {
+      "name": "internet_archive",
+      "adapter": "internet_archive",
+      "title": "Internet Archive audio collection",
+      "enabled": true,
+      "priority": 3,
+      "requires_auth": false,
+      "search_endpoint": "https://archive.org/advancedsearch.php",
+      "metadata_endpoint": "https://archive.org/metadata/",
+      "documentation": "https://archive.org/advancedsearch.php",
+      "rate_limit": "No key required; polite one request per second and retries on 5xx/429.",
+      "licence_fields": ["licenseurl"],
+      "notes": "Only items whose metadata names a commercial-use-compatible licence are acquired. Files are checked for WAV/FLAC/OGG/MP3 formats and the 25 MB per-file limit."
+    },
+    {
+      "name": "wikimedia_commons",
+      "adapter": "wikimedia",
+      "title": "Wikimedia Commons audio files",
+      "enabled": true,
+      "priority": 4,
+      "requires_auth": false,
+      "search_endpoint": "https://commons.wikimedia.org/w/api.php",
+      "documentation": "https://commons.wikimedia.org/w/api.php?action=query",
+      "rate_limit": "No key required; CirrusSearch can return 'too busy' errors, which are retried with backoff.",
+      "licence_fields": ["extmetadata.LicenseShortName", "extmetadata.LicenseUrl", "extmetadata.UsageTerms"],
+      "notes": "Uses the imageinfo extmetadata licence fields. Files with NC/ND licences remain candidates but are not acquired."
+    },
+    {
+      "name": "github",
+      "adapter": "github",
+      "title": "GitHub repositories with automotive sound datasets",
+      "enabled": true,
+      "priority": 5,
+      "requires_auth": false,
+      "optional_env": "GITHUB_TOKEN",
+      "search_endpoint": "https://api.github.com/search/repositories",
+      "documentation": "https://docs.github.com/en/rest/search/search",
+      "rate_limit": "60 unauthenticated requests/hour, 5000 with GITHUB_TOKEN.",
+      "licence_fields": ["license.spdx_id"],
+      "notes": "Only repositories whose GitHub licence metadata is a permissive licence (CC0, CC-BY, CC-BY-SA, Unlicense) are acquisition-eligible; MIT/Apache audio is recorded as discovery-only because the repository licence may cover code only. Audio files are selected from the git tree and capped at 25 MB."
+    },
+    {
+      "name": "huggingface",
+      "adapter": "huggingface",
+      "title": "Hugging Face audio datasets",
+      "enabled": true,
+      "priority": 6,
+      "requires_auth": false,
+      "optional_env": "HF_TOKEN",
+      "search_endpoint": "https://huggingface.co/api/datasets",
+      "documentation": "https://huggingface.co/docs/huggingface_hub/api/hf_api",
+      "rate_limit": "Public API; rate limited politely.",
+      "licence_fields": ["cardData.license", "tags"],
+      "notes": "Datasets with a known permissive licence are inspected for audio files; per-clip licences are not assumed when the dataset card gives only a dataset-level licence, so candidates are labelled 'suspected' and require review before fault use."
+    },
+    {
+      "name": "bbc_sound_effects",
+      "adapter": "discovery_only",
+      "title": "BBC Sound Effects (bbcrewind.co.uk)",
+      "enabled": true,
+      "priority": 7,
+      "requires_auth": false,
+      "landing_url": "https://sound-effects.bbcrewind.co.uk/",
+      "documentation": "https://sound-effects.bbcrewind.co.uk/licensing",
+      "licence_fields": ["RemArc licence"],
+      "notes": "The BBC Sound Effects library uses the RemArc licence: personal, educational and research use; commercial use is not permitted without a separate licence. It is recorded as a discovery-only source and its audio is not acquired into this commercially usable library."
+    }
+  ],
+  "discovery_only_and_research_sources": [
+    {
+      "name": "esc-50",
+      "title": "ESC-50 environmental sound classification dataset",
+      "licence": "CC-BY-NC-3.0",
+      "url": "https://github.com/karolpiczak/ESC-50",
+      "automotive_relevance": "Environmental classes include engine, train and traffic contexts; not vehicle-fault-labelled.",
+      "acquisition": "discovery-only (non-commercial licence)"
+    },
+    {
+      "name": "urbansound8k",
+      "title": "UrbanSound8K",
+      "licence": "CC-BY-NC-3.0",
+      "url": "https://urbansounddataset.weebly.com/urbansound8k.html",
+      "automotive_relevance": "Includes an 'engine idling' and 'siren' class; context is urban fleet sounds, not identified vehicles.",
+      "acquisition": "discovery-only (non-commercial licence)"
+    },
+    {
+      "name": "fsd50k",
+      "title": "FSD50K (Freesound Dataset 50K)",
+      "licence": "per-clip Freesound licences; dataset metadata CC-BY-4.0",
+      "url": "https://zenodo.org/records/4060432",
+      "automotive_relevance": "Large general-purpose Freesound-derived dataset; vehicle classes are broad (car, engine, traffic).",
+      "acquisition": "pointer to Freesound clips; each clip must be checked against its own licence"
+    },
+    {
+      "name": "mimii",
+      "title": "MIMII industrial machine sound dataset",
+      "licence": "CC-BY-SA-4.0",
+      "url": "https://zenodo.org/record/3388764",
+      "automotive_relevance": "Industrial valve, pump, fan and slide-rail anomaly recordings; component-adjacent, not vehicle recordings.",
+      "acquisition": "not acquired as automotive; documented for anomaly-detection reference only"
+    },
+    {
+      "name": "kaggle-engine-sound-datasets",
+      "title": "Engine and vehicle sound datasets published on Kaggle",
+      "licence": "unknown until each dataset page is inspected",
+      "url": "https://www.kaggle.com/datasets?search=engine+sound",
+      "automotive_relevance": "Several small engine-sound datasets are published; licences vary and downloads require a Kaggle account.",
+      "acquisition": "discovery-only pending licence inspection; requires Kaggle authentication"
+    },
+    {
+      "name": "academic-automotive-research",
+      "title": "University and automotive-engineering research publications",
+      "licence": "varies by paper, repository and supplementary dataset",
+      "url": "https://scholar.google.com/scholar?q=engine+acoustic+fault+dataset",
+      "automotive_relevance": "Misfire, knock and bearing-fault datasets described in papers; supplementary audio is often hosted on request or under research-only terms.",
+      "acquisition": "discovery-only pending explicit commercial-use licence"
+    }
+  ]
+}
