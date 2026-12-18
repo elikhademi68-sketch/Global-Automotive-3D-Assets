@@ -81,6 +81,11 @@ jobs:
       - name: Build the Phase 5.8 coverage, missing, source, licence and quality reports
         run: python 07_TOOLS_AND_CONVERSION/Collection/build_coverage_report.py
 
+      - name: Screen the audio content so the shared test suite sees its reports
+        run: |
+          python -m pip install --quiet --no-cache-dir numpy Pillow
+          python OBD_AUTOMOTIVE_AUDIO/tools/audio_qa.py
+
       - name: Run the repository test suite
         run: python -m unittest discover -s tests -v
 
