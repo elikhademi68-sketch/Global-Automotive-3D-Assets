@@ -191,38 +191,40 @@ def import_phase1_recordings(assets: list[dict[str, Any]]) -> int:
             if full_rel in known_paths:
                 continue
             recording_id = str(rec.get("recording_id") or meta_path.parent.name)
-            asset_id = "aud_p1_" + re.sub(r"[^a-z0-9]+", "_", recording_id.lower()).strip("_")[:56]
-            if any(asset.get("asset_id") == asset_id for asset in assets):
-                continue
             existing = by_source_item.get(str(rec.get("source_id") or "")) or by_title.get(str(rec.get("title") or ""))
-            if existing is not None:
-                # A Phase 1 recording was moved (for example to quarantine): follow it without
-                # overwriting its bytes or licensing information.
-                existing["file_path"] = full_rel
-                existing["file_size"] = rec.get("bytes") or existing.get("file_size")
-                existing["audio_format"] = rec.get("container") or existing.get("audio_format")
-                existing["sample_rate"] = rec.get("sample_rate_hz") or existing.get("sample_rate")
-                existing["channels"] = rec.get("channels") or existing.get("channels")
-                existing["duration"] = rec.get("duration_s") or existing.get("duration")
-                existing["bitrate_kbps"] = rec.get("bitrate_kbps") or existing.get("bitrate_kbps")
-                if rec.get("sha256"):
-                    existing["sha256"] = rec.get("sha256")
-                    existing["validation_status"] = "hash_verified"
-                preview_wave = rec.get("preview_waveform_png")
-                preview_spec = rec.get("preview_spectrogram_png")
-                if preview_wave:
-                    existing["preview_waveform"] = f"OBD_AUTOMOTIVE_AUDIO/{preview_wave}"
-                if preview_spec:
-                    existing["preview_spectrogram"] = f"OBD_AUTOMOTIVE_AUDIO/{preview_spec}"
-                if "relocated" not in str(existing.get("label_evidence") or ""):
-                    existing["label_evidence"] = (str(existing.get("label_evidence") or "")
-                                                  + f" [relocated to {local_path}; imported from Phase 1 metadata]")
-                quarantine_reason = rec.get("quarantined_reason")
-                existing["quarantined"] = bool(quarantine_reason)
-                existing["quarantine_reason"] = quarantine_reason
-                known_paths.add(full_rel)
-                added += 1
+            if existing is None:
+                # New Phase 1 acquisition entries are owned by the Phase 1 manifest; this
+                # expanded manifest only follows the 53 recordings it already lists.
                 continue
+            if existing.get("file_path") == full_rel:
+                continue
+            # A Phase 1 recording was moved (for example to quarantine): follow it without
+            # overwriting its bytes or licensing information.
+            existing["file_path"] = full_rel
+            existing["file_size"] = rec.get("bytes") or existing.get("file_size")
+            existing["audio_format"] = rec.get("container") or existing.get("audio_format")
+            existing["sample_rate"] = rec.get("sample_rate_hz") or existing.get("sample_rate")
+            existing["channels"] = rec.get("channels") or existing.get("channels")
+            existing["duration"] = rec.get("duration_s") or existing.get("duration")
+            existing["bitrate_kbps"] = rec.get("bitrate_kbps") or existing.get("bitrate_kbps")
+            if rec.get("sha256"):
+                existing["sha256"] = rec.get("sha256")
+                existing["validation_status"] = "hash_verified"
+            preview_wave = rec.get("preview_waveform_png")
+            preview_spec = rec.get("preview_spectrogram_png")
+            if preview_wave:
+                existing["preview_waveform"] = f"OBD_AUTOMOTIVE_AUDIO/{preview_wave}"
+            if preview_spec:
+                existing["preview_spectrogram"] = f"OBD_AUTOMOTIVE_AUDIO/{preview_spec}"
+            if "relocated" not in str(existing.get("label_evidence") or ""):
+                existing["label_evidence"] = (str(existing.get("label_evidence") or "")
+                                              + f" [relocated to {local_path}; imported from Phase 1 metadata]")
+            quarantine_reason = rec.get("quarantined_reason")
+            existing["quarantined"] = bool(quarantine_reason)
+            existing["quarantine_reason"] = quarantine_reason
+            known_paths.add(full_rel)
+            added += 1
+            continue
             category = str(rec.get("category") or "other_automotive_sound")
             folder, taxonomy_id = PHASE1_CATEGORY_MAP.get(category, ("16_ENVIRONMENTAL", "traffic_ambience"))
             entry = taxonomy.get(taxonomy_id)
