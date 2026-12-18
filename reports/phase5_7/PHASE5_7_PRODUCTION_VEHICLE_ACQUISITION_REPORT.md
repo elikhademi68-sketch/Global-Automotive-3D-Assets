@@ -262,6 +262,12 @@ converted_from_gltf 0, bytes 34,207,268. Bot commit: `aaab33121ad7e408171531a4dd
   Phase 5.7), and the test-suite step is skipped after it. The Phase 5.7 test
   failure from the previous validate run is fixed (the mapping now carries
   `asset_class`).
+- Validate assets run on the report commit `fdd7785`: `50275126188`
+  (job `155067351090`) — same outcome: steps 1–12 (including `validate_repo.py
+  --write`, the Phase 4/5/5.2 builders, schema validation and the garage data
+  build) succeeded, step 13 (`validate_garage.py`, Phase 6.0) failed, and the
+  test-suite step was skipped. The failing step belongs to the garage module
+  work, not to the acquisition pipeline.
 
 ## 13. Constants
 
