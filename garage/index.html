@@ -163,6 +163,14 @@ function glbUrl(entry) {
   return null;
 }
 
+// Data paths in the JSON are relative to the repository root; this page sits one
+// folder down (garage/index.html), so a repo path is read as ../data/...
+function dataUrl(path) {
+  const value = String(path || '');
+  if (!value) return value;
+  return value.startsWith('data/') || value.startsWith('assets/') ? `../${value}` : value;
+}
+
 const state = window.__garageState = {
   status: 'booting', error: null,
   roomLoaded: false, roomCached: true, roomGlb: null,
@@ -962,7 +970,7 @@ async function selectConfig(configId) {
   if (!design) return false;
   setStatus(`loading ${design.name}…`);
   try {
-    const config = await fetchJson(design.config_path);
+    const config = await fetchJson(dataUrl(design.config_path));
     state.configId = design.config_id;
     state.category = design.category;
     state.design = config;
@@ -1019,7 +1027,7 @@ async function selectVehicle(assetId) {
   if (!summary) return false;
   setStatus(`loading vehicle ${summary.name}…`);
   try {
-    const detail = await fetchJson(summary.detail_path);
+    const detail = await fetchJson(dataUrl(summary.detail_path));
     const gltf = await loadGlb(glbUrl({ local_path: detail.local_path, asset_url: detail.asset_url }));
     disposeGroup(vehicleAnchor);
     vehicleAnchor.remove(vehicleGroup);

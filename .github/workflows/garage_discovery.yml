@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: garage-discovery
+  group: repo-writer
   cancel-in-progress: false
 
 jobs:
