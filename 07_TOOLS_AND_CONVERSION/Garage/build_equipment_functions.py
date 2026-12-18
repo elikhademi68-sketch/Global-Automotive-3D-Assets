@@ -211,6 +211,23 @@ def rel(path: Path) -> str:
     return path.relative_to(ROOT).as_posix()
 
 
+def _aliases() -> None:
+    """Placeholder sub-categories use short names; they share the same function.
+
+    The generated library stores ``electrical``, ``mechanical`` and ``tuning``;
+    the acquired library stores ``electrical_diagnostics``,
+    ``workbenches_and_tools`` and ``dyno_and_tuning``. Both names must resolve
+    to the same behaviour, or a placeholder diagnostic item would silently lose
+    its OBD interface point.
+    """
+    FUNCTIONS["electrical"] = FUNCTIONS["electrical_diagnostics"]
+    FUNCTIONS["mechanical"] = FUNCTIONS["workbenches_and_tools"]
+    FUNCTIONS["tuning"] = FUNCTIONS["dyno_and_tuning"]
+
+
+_aliases()
+
+
 def function_spec(item: dict[str, Any], source_type: str) -> dict[str, Any]:
     slot = str(item.get("slot") or item.get("subcategory"))
     template = FUNCTIONS.get(slot, FUNCTIONS["furniture"])

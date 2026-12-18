@@ -538,6 +538,26 @@ function selectEquipment(equipmentId) {
     ['what it is', row.note],
     ['licence', 'CC0-1.0 (generated in this repository)'],
   ];
+  // Phase 6.2: what the item can and cannot do, read from the function spec.
+  const functions = (state.equipmentFunctions || new Map()).get(equipmentId);
+  if (functions) {
+    rows.push(['function', `${functions.function} — ${functions.capability}`]);
+    const states = (functions.interaction && functions.interaction.states) || [];
+    rows.push(['states (declared)', states.join(', ')]);
+    if (functions.support_height_m !== undefined) {
+      rows.push(['lift range', `0 → ${functions.support_height_m} m (measured support height)`]);
+    }
+    if (functions.obd_interface) {
+      rows.push(['OBD interface', `${functions.obd_interface.port} · anchor `
+        + `${functions.obd_interface.vehicle_anchor}`]);
+    }
+    if (functions.vehicle_positioning) {
+      rows.push(['vehicle positioning', `${functions.vehicle_positioning.anchor} · support `
+        + `${functions.vehicle_positioning.support_height_m} m`]);
+    }
+    rows.push(['not simulated', (functions.not_simulated || []).join(', ')]);
+    rows.push(['operational claim', String(functions.operational_claim || '')]);
+  }
   console$('equipmentPanel').innerHTML = `<dl class="kv">${rows.map(([k, v]) =>
     `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
   return true;
@@ -1624,7 +1644,7 @@ window.__garageApi = {
 async function boot() {
   try {
     const [index, equipmentDoc, customizationDoc, vehicleIndex, presets, acquiredEquipmentDoc,
-           acquiredMaterialsDoc] = await Promise.all([
+           acquiredMaterialsDoc, functionsDoc] = await Promise.all([
       fetchJson('../data/garage/index.json'),
       fetchJson('../data/garage/equipment.json').catch(() => null),
       fetchJson('../data/garage/customization.json').catch(() => null),
@@ -1633,6 +1653,7 @@ async function boot() {
         .catch(() => null),
       fetchJson('../data/garage/acquired/equipment.json').catch(() => null),
       fetchJson('../data/garage/acquired/materials.json').catch(() => null),
+      fetchJson('../data/garage/equipment_functions.json').catch(() => null),
     ]);
     state.index = index;
     state.room = index.room;
@@ -1656,6 +1677,19 @@ async function boot() {
     }
     state.dataFiles.acquired = !!acquiredEquipmentDoc;
     state.dataFiles.materials = !!acquiredMaterialsDoc;
+    // Phase 6.2: the declared function of every placed item, read from the data.
+    state.equipmentFunctions = new Map();
+    for (const entry of (functionsDoc && functionsDoc.entries) || []) {
+      state.equipmentFunctions.set(entry.asset_id, entry);
+      if (entry.source_type === 'generated_placeholder') {
+        // A placement names its placeholder id (workbench), the function entry
+        // names its asset id (G3D-GARAGE-WORKBENCH): index both.
+        state.equipmentFunctions.set(
+          String(entry.asset_id).replace('G3D-GARAGE-', '').toLowerCase().replace(/-/g, '_'), entry);
+      }
+    }
+    state.dataFiles.functions = !!functionsDoc;
+    state.functionEntries = state.equipmentFunctions.size;
     state.dataFiles.index = true;
     state.dataFiles.equipment = !!equipmentDoc;
     state.dataFiles.customization = !!customizationDoc;
