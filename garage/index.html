@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive 3D Garage &amp; Vehicle Tuning Simulator</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 13px/1.4 -apple-system, system-ui, sans-serif; background: #0a0d11; color: #e6ecf3; }
+  #app { display: grid; grid-template-columns: 300px minmax(0, 1fr) 340px; height: 100vh; }
+  @media (max-width: 980px) {
+    #app { display: block; height: auto; }
+    body { overflow: auto; }
+    #left, #right { border: 0; border-bottom: 1px solid #1c2530; max-height: none; }
+    main { height: 52vh; }
+    #hud { font-size: 11px; max-height: 56%; overflow: auto; }
+  }
+  aside, #right { overflow: auto; padding: 10px; background: #0e1319; }
+  #left { border-right: 1px solid #1c2530; }
+  #right { border-left: 1px solid #1c2530; }
+  h1 { font-size: 14px; margin: 0 0 4px; }
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #8da2b8; margin: 12px 0 5px; }
+  #status { font-size: 11px; color: #8da2b8; margin-bottom: 8px; }
+  input, select, button { font: inherit; }
+  input, select { width: 100%; margin: 0 0 5px; padding: 6px; border-radius: 5px; border: 1px solid #24303c; background: #0a0f15; color: #e6ecf3; }
+  input[type="color"] { padding: 1px; height: 28px; }
+  input[type="range"] { padding: 0; }
+  input[type="checkbox"] { width: auto; margin: 0 6px 0 0; vertical-align: middle; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .btn { padding: 6px 8px; border-radius: 5px; border: 1px solid #24303c; background: #121a23; color: #e6ecf3; cursor: pointer; }
+  .btn:hover { border-color: #3b82f6; }
+  .btn[aria-selected="true"] { border-color: #3b82f6; background: #132338; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .nav { display: grid; gap: 4px; margin-bottom: 8px; }
+  .panel[hidden] { display: none; }
+  .muted { color: #8da2b8; font-size: 11px; }
+  .card { display: block; width: 100%; text-align: left; padding: 7px 8px; margin-bottom: 4px; border-radius: 6px; border: 1px solid #1d2833; background: #0c1218; color: #e6ecf3; cursor: pointer; }
+  .card[aria-selected="true"] { border-color: #3b82f6; background: #12243a; }
+  .card small { display: block; color: #8da2b8; }
+  .badge { display: inline-block; padding: 0 5px; border-radius: 4px; border: 1px solid #2a3745; font-size: 10px; color: #9fb4c9; }
+  .badge.ok { border-color: #1f5c3a; color: #6ad39a; }
+  .badge.warn { border-color: #6b4a12; color: #e0b25c; }
+  main { position: relative; min-width: 0; }
+  canvas { width: 100%; height: 100%; display: block; }
+  #hud { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 8px 10px; border-radius: 8px; background: rgba(10,13,17,.88); border: 1px solid #1d2833; font-size: 12px; }
+  #title { font-weight: 600; margin-bottom: 5px; }
+  #controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 5px; }
+  #info { color: #a9bccf; white-space: pre-wrap; }
+  .control { display: grid; grid-template-columns: 1fr 92px; gap: 6px; align-items: center; margin-bottom: 4px; }
+  .control.wide { grid-template-columns: 1fr; }
+  .control label { font-size: 12px; }
+  .control .hint { grid-column: 1 / -1; font-size: 10px; color: #7f93a8; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; font-size: 11px; }
+  .kv dt { color: #8da2b8; }
+  .kv dd { margin: 0; overflow-wrap: anywhere; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; border: 1px solid #24303c; vertical-align: middle; }
+  #buildList .card { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="left">
+    <h1>Interactive 3D Garage</h1>
+    <div id="status">loading garage data…</div>
+    <nav class="nav" id="nav">
+      <button class="btn" type="button" data-nav="garage" aria-selected="true">Garage Selection</button>
+      <button class="btn" type="button" data-nav="oil_change" aria-selected="false">Oil Change</button>
+      <button class="btn" type="button" data-nav="electrical" aria-selected="false">Electrical Repair</button>
+      <button class="btn" type="button" data-nav="mechanical" aria-selected="false">Mechanical Repair</button>
+      <button class="btn" type="button" data-nav="tuning" aria-selected="false">Tuning Studio</button>
+      <button class="btn" type="button" data-nav="vehicles" aria-selected="false">Vehicle Selection</button>
+      <button class="btn" type="button" data-nav="customize" aria-selected="false">Vehicle Customization</button>
+      <button class="btn" type="button" data-nav="builds" aria-selected="false">Saved Builds</button>
+    </nav>
+
+    <section class="panel" id="garagePanel">
+      <h2>16 garage configurations</h2>
+      <div class="muted">One room, 12 × 18 × 6 m, reused by every configuration. Only the finish,
+        lighting, furniture and equipment change.</div>
+      <div id="designList"></div>
+    </section>
+
+    <section class="panel" id="vehiclesPanel" hidden>
+      <h2>Vehicles in this repository</h2>
+      <div class="muted">A vehicle is listed only with a GLB stored in the git tree. The part names in
+        its GLB decide which customizations are available.</div>
+      <input id="vehicleSearch" placeholder="Search vehicle, brand or asset id">
+      <div id="vehicleList"></div>
+    </section>
+
+    <section class="panel" id="buildsPanel" hidden>
+      <h2>Saved builds</h2>
+      <div class="muted">A build stores the garage configuration, the vehicle and every customization
+        choice. It is saved in this browser, and can be exported as JSON.</div>
+      <input id="buildName" placeholder="Build name">
+      <div class="row">
+        <button class="btn" type="button" id="saveBuild">Save current</button>
+        <button class="btn" type="button" id="exportBuilds">Export JSON</button>
+      </div>
+      <div id="buildList"></div>
+    </section>
+  </aside>
+
+  <main>
+    <canvas id="c"></canvas>
+    <div id="hud">
+      <div id="title">Select a garage configuration</div>
+      <div id="controls">
+        <button class="btn" type="button" id="resetCamera">Reset camera</button>
+        <button class="btn" type="button" id="vehicleView">Vehicle view</button>
+        <button class="btn" type="button" id="doorToggle">Close the shutter</button>
+        <span class="badge" id="roomBadge">no room</span>
+        <span class="badge" id="vehicleBadge">no vehicle</span>
+      </div>
+      <div id="info"></div>
+    </div>
+  </main>
+
+  <section id="right">
+    <h2>Room</h2>
+    <div id="roomInfo" class="muted">No garage configuration loaded.</div>
+    <h2>Vehicle</h2>
+    <div id="vehicleInfo" class="muted">No vehicle loaded.</div>
+    <h2>Vehicle customization</h2>
+    <div id="customizeHint" class="muted">Pick a vehicle first. Each control is enabled only when the
+      vehicle's own GLB has the part it needs.</div>
+    <div id="customizePanel"></div>
+    <h2>Active customizations</h2>
+    <div id="activeCustomizations" class="muted">Nothing changed yet.</div>
+  </section>
+</div>
+
+<script type="importmap">
+{"imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+const REPO = 'elikhademi68-sketch/Global-Automotive-3D-Assets';
+const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main/`;
+const BUILD_KEY = 'aigameria.garage.builds.v1';
+
+function assetUrl(path) {
+  return RAW_BASE + String(path).split('/').map(encodeURIComponent).join('/');
+}
+
+// A stored asset may live in git (local_path) or in a GitHub Release (asset_url):
+// the GLB is resolved from asset_url first, then from local_path, exactly as the
+// main viewer resolves an asset.
+function glbUrl(entry) {
+  if (!entry) return null;
+  if (entry.asset_url) return entry.asset_url;
+  if (entry.glb && /^https?:/.test(entry.glb)) return entry.glb;
+  if (entry.local_path) return assetUrl(entry.local_path);
+  if (entry.glb) return assetUrl(entry.glb);
+  return null;
+}
+
+const state = window.__garageState = {
+  status: 'booting', error: null,
+  roomLoaded: false, roomCached: true, roomGlb: null,
+  configId: null, category: null, design: null,
+  nav: 'garage', selectedVehicle: null, vehicleLoaded: null,
+  equipmentLoaded: 0, glbCache: 0, glbRequests: 0,
+  designs: 0, categories: 0, vehicles: 0, features: 0, libraryOptions: 0,
+  vehicleDetail: null, customizations: {}, activeCustomizations: 0,
+  savedBuilds: 0, shutterClosed: true, frame: 0,
+  dataFiles: { index: false, equipment: false, customization: false, vehicles: false, presets: false },
+};
+
+const console$ = (id) => document.getElementById(id);
+
+const canvas = console$('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x080a0d);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 120);
+camera.position.set(8.5, 5.2, 12);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.target.set(0, 1.3, 0);
+
+const ambient = new THREE.HemisphereLight(0xffffff, 0x181e26, 0.35);
+scene.add(ambient);
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
+keyLight.position.set(4, 8, 6);
+scene.add(keyLight);
+const fillLight = new THREE.DirectionalLight(0x9fc4ff, 0.55);
+fillLight.position.set(-5, 5, -6);
+scene.add(fillLight);
+
+await MeshoptDecoder.ready;
+// The SimReady components in data/garage_environments/customization are quantized
+// and meshopt-compressed, so the decoder is ready before any GLB loads.
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+
+// ------------------------------------------------------------------ caches
+const glbCache = new Map();          // url -> Promise<GLTF> (load each GLB once)
+function loadGlb(url) {
+  if (!url) return Promise.reject(new Error('no GLB path'));
+  if (!glbCache.has(url)) {
+    state.glbRequests += 1;
+    const promise = loader.loadAsync(url).then((gltf) => {
+      state.glbCache = glbCache.size;
+      return gltf;
+    }, (error) => {
+      glbCache.delete(url);           // a failed load is retried on the next request
+      throw error;
+    });
+    glbCache.set(url, promise);
+    state.glbCache = glbCache.size;
+  }
+  return glbCache.get(url);
+}
+
+async function fetchJson(path) {
+  const res = await fetch(path, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`${path} HTTP ${res.status}`);
+  return res.json();
+}
+
+// ------------------------------------------------------------- scene groups
+// One room shell for every configuration, one placement group for the equipment
+// of the active configuration, and one anchor for the vehicle at the room origin.
+const roomGroup = new THREE.Group();
+const placementGroup = new THREE.Group();
+const vehicleAnchor = new THREE.Group();
+const modsGroup = new THREE.Group();       // swapped / added component GLBs
+scene.add(roomGroup, placementGroup, vehicleAnchor);
+vehicleAnchor.add(modsGroup);
+
+let roomRoleMaterials = new Map();
+let equipmentRoleMaterials = new Map();
+let vehicleMeshes = [];
+let vehicleRoleByName = new Map();
+let vehicleGroup = null;
+let roomShutterMesh = null;
+let modToken = 0;
+
+function roleMaterialsOf(root) {
+  const map = new Map();
+  root.traverse((object) => {
+    if (!object.isMesh) return;
+    const materials = Array.isArray(object.material) ? object.material : [object.material];
+    for (const material of materials) {
+      if (!material) continue;
+      const role = material.name || 'unknown';
+      if (!map.has(role)) map.set(role, new Set());
+      map.get(role).add(material);
+    }
+  });
+  return map;
+}
+
+function tintRoles(map, colours) {
+  for (const [role, hex] of Object.entries(colours || {})) {
+    const materials = map.get(role);
+    if (!materials || !hex) continue;
+    for (const material of materials) {
+      if (material.color) material.color.set(hex);
+    }
+  }
+}
+
+function disposeGroup(group) {
+  for (let index = group.children.length - 1; index >= 0; index -= 1) {
+    const child = group.children[index];
+    group.remove(child);
+  }
+}
+
+// ------------------------------------------------------------------ lighting
+function kelvinToColour(kelvin) {
+  const t = Math.min(Math.max(Number(kelvin) || 5500, 1000), 40000) / 100;
+  let r; let g; let b;
+  if (t <= 66) {
+    r = 255;
+    g = 99.4708025861 * Math.log(t) - 161.1195681661;
+    b = t <= 19 ? 0 : 138.5177312231 * Math.log(t - 10) - 305.0447927307;
+  } else {
+    r = 329.698727446 * Math.pow(t - 60, -0.1332047592);
+    g = 288.1221695283 * Math.pow(t - 60, -0.0755148492);
+    b = 255;
+  }
+  const clamp = (value) => Math.min(Math.max(value, 0), 255) / 255;
+  return new THREE.Color().setRGB(clamp(r), clamp(g), clamp(b), THREE.SRGBColorSpace);
+}
+
+function applyLighting(config) {
+  const lighting = config && config.lighting;
+  if (!lighting) return;
+  keyLight.color.copy(kelvinToColour(lighting.key.kelvin));
+  keyLight.intensity = Number(lighting.key.intensity || 1.1);
+  fillLight.color.copy(kelvinToColour(lighting.fill.kelvin));
+  fillLight.intensity = Number(lighting.fill.intensity || 0.5);
+  ambient.intensity = Number((lighting.ambient && lighting.ambient.intensity) || 0.3);
+}
+
+// ------------------------------------------------------------------ the room
+function frameRoom(config) {
+  const room = (config && config.room) || state.room;
+  if (!room || !room.camera) return;
+  camera.fov = Number(room.camera.fov_deg || 45);
+  camera.near = Number(room.camera.near_m || 0.05);
+  camera.far = Number(room.camera.far_m || 120);
+  camera.position.set(...room.camera.position_m);
+  controls.target.set(...room.camera.target_m);
+  controls.minDistance = Number(room.camera.min_distance_m || 2.5);
+  controls.maxDistance = Number(room.camera.max_distance_m || 28);
+  camera.updateProjectionMatrix();
+  controls.update();
+}
+
+function frameVehicle() {
+  if (!state.vehicleLoaded) return;
+  const box = new THREE.Box3().setFromObject(vehicleAnchor);
+  if (box.isEmpty()) return;
+  const centre = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const radius = Math.max(size.x, size.y, size.z) * 0.9 + 1.2;
+  controls.target.copy(centre);
+  camera.position.set(centre.x + radius * 0.85, centre.y + radius * 0.55, centre.z + radius * 0.95);
+  controls.update();
+}
+
+async function ensureRoom() {
+  if (state.roomLoaded) return;
+  const room = state.room;
+  const gltf = await loadGlb(glbUrl(room));
+  const shell = gltf.scene;
+  shell.traverse((object) => {
+    if (object.isMesh && object.name === 'Vehicle_Door_Shutter') roomShutterMesh = object;
+  });
+  roomGroup.add(shell);
+  roomRoleMaterials = roleMaterialsOf(roomGroup);
+  state.roomLoaded = true;
+  state.roomGlb = room.glb;
+  applyShutter();
+}
+
+function applyShutter() {
+  if (!roomShutterMesh) return;
+  roomShutterMesh.visible = state.shutterClosed;
+  console$('doorToggle').textContent = state.shutterClosed ? 'Open the shutter' : 'Close the shutter';
+}
+
+function applyRoomFinish(config) {
+  const finish = (config && config.finish) || {};
+  if (finish.room) tintRoles(roomRoleMaterials, finish.room);
+  const floor = finish.floor || {};
+  const floorMaterials = roomRoleMaterials.get('floor');
+  if (floorMaterials) {
+    for (const material of floorMaterials) {
+      if (floor.colour) material.color.set(floor.colour);
+      if (material.roughness !== undefined) material.roughness = Number(floor.roughness || 0.45);
+      if (material.metalness !== undefined) material.metalness = Number(floor.metalness || 0.05);
+    }
+  }
+  if (finish.equipment) {
+    tintRoles(equipmentRoleMaterials, finish.equipment);
+    const led = finish.equipment.led || (config && config.lighting && config.lighting.led_colour);
+    if (led) {
+      const ledMaterials = equipmentRoleMaterials.get('led');
+      if (ledMaterials) {
+        for (const material of ledMaterials) {
+          if (material.emissive) material.emissive.set(led);
+          if (material.color) material.color.set(led);
+        }
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------- placements
+// Only the equipment of the active configuration is loaded. Every GLB is cached,
+// and a placement is a clone that shares its geometry and materials.
+async function loadPlacements(config) {
+  disposeGroup(placementGroup);
+  equipmentRoleMaterials = new Map();
+  state.equipmentLoaded = 0;
+  if (!config || !config.placements) return;
+  const results = await Promise.all(config.placements.map(async (placement) => {
+    try {
+      const gltf = await loadGlb(glbUrl(placement));
+      return { placement, gltf };
+    } catch (error) {
+      state.error = `placement ${placement.equipment_id}: ${error && error.message ? error.message : error}`;
+      return null;
+    }
+  }));
+  for (const result of results) {
+    if (!result) continue;
+    const object = result.gltf.scene.clone(true);
+    const position = result.placement.position_m || [0, 0, 0];
+    object.position.set(position[0], position[1], position[2]);
+    object.rotation.y = THREE.MathUtils.degToRad(Number(result.placement.rotation_y_deg || 0));
+    object.userData.equipmentId = result.placement.equipment_id;
+    object.userData.kind = result.placement.kind;
+    placementGroup.add(object);
+    state.equipmentLoaded += 1;
+  }
+  const roles = roleMaterialsOf(placementGroup);
+  for (const [role, set] of roles) {
+    if (!equipmentRoleMaterials.has(role)) equipmentRoleMaterials.set(role, new Set());
+    for (const material of set) equipmentRoleMaterials.get(role).add(material);
+  }
+  applyRoomFinish(state.design);
+}
+
+// ----------------------------------------------------------------- vehicles
+function collectVehicleMeshes(root, detail) {
+  vehicleMeshes = [];
+  const positions = new Map();
+  root.traverse((object) => {
+    if (!object.isMesh) return;
+    const role = vehicleRoleByName.get(object.name) || null;
+    object.userData.garageRole = role;
+    // Each mesh gets its own material, so tinting one part never tints another.
+    const materials = Array.isArray(object.material) ? object.material : [object.material];
+    const cloned = materials.map((material) => (material ? material.clone() : material));
+    object.material = Array.isArray(object.material) ? cloned : cloned[0];
+    const base = Array.isArray(object.material) ? object.material : [object.material];
+    object.userData.base = base.map((material) => (material ? {
+      color: material.color ? material.color.getHex() : null,
+      emissive: material.emissive ? material.emissive.getHex() : null,
+      emissiveIntensity: material.emissiveIntensity,
+      metalness: material.metalness,
+      roughness: material.roughness,
+      opacity: material.opacity,
+      transparent: material.transparent,
+      depthWrite: material.depthWrite,
+    } : null));
+    positions.set(object, object.position.y);
+    vehicleMeshes.push(object);
+  });
+  return positions;
+}
+
+function restoreVehicleMaterials() {
+  for (const mesh of vehicleMeshes) {
+    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    const bases = mesh.userData.base || [];
+    materials.forEach((material, index) => {
+      const base = bases[index];
+      if (!material || !base) return;
+      if (material.color && base.color !== null) material.color.setHex(base.color);
+      if (material.emissive && base.emissive !== null) material.emissive.setHex(base.emissive);
+      if (base.emissiveIntensity !== undefined) material.emissiveIntensity = base.emissiveIntensity;
+      if (base.metalness !== undefined) material.metalness = base.metalness;
+      if (base.roughness !== undefined) material.roughness = base.roughness;
+      material.opacity = base.opacity;
+      material.transparent = base.transparent;
+      material.depthWrite = base.depthWrite;
+    });
+  }
+}
+
+function meshesOfRole(role) {
+  return vehicleMeshes.filter((mesh) => mesh.userData.garageRole === role);
+}
+
+function setColourOnRole(role, hex, options) {
+  const settings = options || {};
+  for (const mesh of meshesOfRole(role)) {
+    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    for (const material of materials) {
+      if (!material) continue;
+      if (settings.emissive && material.emissive) material.emissive.set(hex);
+      else if (material.color) material.color.set(hex);
+    }
+  }
+}
+
+function applyPaint() {
+  const changes = state.customizations;
+  const paint = changes.body_paint;
+  if (paint) setColourOnRole('body', paint);
+  const finish = changes.paint_finish || { metalness: 0.4, roughness: 0.35 };
+  if (changes.body_paint || changes.paint_finish) {
+    for (const mesh of meshesOfRole('body')) {
+      const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      for (const material of materials) {
+        if (!material) continue;
+        if (material.metalness !== undefined) material.metalness = Number(finish.metalness);
+        if (material.roughness !== undefined) material.roughness = Number(finish.roughness);
+      }
+    }
+  }
+  if (changes.roof_colour) setColourOnRole('roof', changes.roof_colour);
+  if (changes.mirror_colour) setColourOnRole('mirror', changes.mirror_colour);
+  if (changes.interior_colour) setColourOnRole('interior', changes.interior_colour);
+  if (changes.headlight_colour) setColourOnRole('headlight', changes.headlight_colour, { emissive: true });
+  if (changes.taillight_colour) setColourOnRole('taillight', changes.taillight_colour, { emissive: true });
+}
+
+function applyWindowTint() {
+  const tint = state.customizations.window_tint;
+  if (!tint) return;
+  for (const mesh of meshesOfRole('glass')) {
+    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    for (const material of materials) {
+      if (!material) continue;
+      if (material.color) material.color.set(tint.colour);
+      material.transparent = Number(tint.opacity) < 0.98;
+      material.opacity = Number(tint.opacity);
+      material.depthWrite = Number(tint.opacity) >= 0.98;
+    }
+  }
+}
+
+function applySuspensionHeight() {
+  const height = Number(state.customizations.suspension_height_m || 0);
+  for (const mesh of vehicleMeshes) {
+    const role = mesh.userData.garageRole;
+    if (role === 'wheel' || role === 'tire') continue;
+    const base = mesh.userData.baseY;
+    if (base === undefined) continue;
+    mesh.position.y = base + height;
+  }
+}
+
+// ---------------------------------------------------------- component parts
+// A component swap hides the vehicle's own mesh and places a real component GLB at
+// the same point, scaled to that mesh; an add places a component GLB from the
+// vehicle's own bounds. Neither is a fitment claim.
+function optionByAssetId(assetId) {
+  for (const library of state.customizationDoc.libraries || []) {
+    const found = (library.options || []).find((option) => option.asset_id === assetId);
+    if (found) return found;
+  }
+  return null;
+}
+
+function vehicleBounds() {
+  return new THREE.Box3().setFromObject(vehicleAnchor);
+}
+
+function rearSign() {
+  const taillights = meshesOfRole('taillight');
+  if (!taillights.length) return { sign: 1, evidence: 'no taillight mesh: rear assumed at +Z' };
+  const box = vehicleBounds();
+  const centre = box.getCenter(new THREE.Vector3());
+  const centroid = new THREE.Vector3();
+  const single = new THREE.Box3();
+  for (const mesh of taillights) {
+    single.setFromObject(mesh);
+    centroid.add(single.getCenter(new THREE.Vector3()));
+  }
+  centroid.divideScalar(taillights.length);
+  const sign = centroid.z >= centre.z ? 1 : -1;
+  return { sign, evidence: `rear taken from the taillight meshes (${taillights.length} mesh(es))` };
+}
+
+function fitComponent(object, targetSize) {
+  const box = new THREE.Box3().setFromObject(object);
+  const size = box.getSize(new THREE.Vector3());
+  const largest = Math.max(size.x, size.y, size.z) || 1;
+  const scale = targetSize / largest;
+  object.scale.multiplyScalar(scale);
+  return scale;
+}
+
+function centreComponent(object) {
+  const box = new THREE.Box3().setFromObject(object);
+  const centre = box.getCenter(new THREE.Vector3());
+  object.position.sub(centre);
+}
+
+async function buildComponents() {
+  const token = ++modToken;
+  disposeGroup(modsGroup);
+  for (const mesh of vehicleMeshes) mesh.visible = true;
+  const changes = state.customizations;
+  const box = vehicleBounds();
+  if (box.isEmpty()) return;
+  const size = box.getSize(new THREE.Vector3());
+  const centre = box.getCenter(new THREE.Vector3());
+  const rear = rearSign();
+
+  const swaps = [
+    { feature: 'wheel_replacement', role: 'wheel' },
+    { feature: 'tyre_replacement', role: 'tire' },
+  ];
+  for (const swap of swaps) {
+    const assetId = changes[swap.feature];
+    if (!assetId) continue;
+    const option = optionByAssetId(assetId);
+    if (!option) continue;
+    let gltf;
+    try {
+      gltf = await loadGlb(glbUrl(option));
+    } catch (error) {
+      state.error = `component ${assetId}: ${error && error.message ? error.message : error}`;
+      continue;
+    }
+    if (token !== modToken) return;
+    for (const mesh of meshesOfRole(swap.role)) {
+      const meshBox = new THREE.Box3().setFromObject(mesh);
+      const meshSize = meshBox.getSize(new THREE.Vector3());
+      const meshCentre = meshBox.getCenter(new THREE.Vector3());
+      const replacement = gltf.scene.clone(true);
+      const target = Math.max(meshSize.x, meshSize.y, meshSize.z);
+      fitComponent(replacement, target);
+      centreComponent(replacement);
+      replacement.position.add(meshCentre);
+      replacement.userData.component = assetId;
+      replacement.userData.feature = swap.feature;
+      modsGroup.add(replacement);
+      mesh.visible = false;
+    }
+  }
+
+  const adds = [
+    { feature: 'spoiler_installation', at: 'rear-top', fraction: 0.62, heightFactor: 0.98 },
+    { feature: 'bumper_front', at: 'front-mid', fraction: 0.92, heightFactor: 0.42 },
+    { feature: 'bumper_rear', at: 'rear-mid', fraction: 0.92, heightFactor: 0.42 },
+    { feature: 'body_kit_installation', at: 'side-skirts', fraction: 0.55, heightFactor: 0.2 },
+    { feature: 'exhaust_customization', at: 'rear-low', fraction: 0.2, heightFactor: 0.16 },
+  ];
+  for (const add of adds) {
+    const assetId = changes[add.feature];
+    if (!assetId) continue;
+    const option = optionByAssetId(assetId);
+    if (!option) continue;
+    let gltf;
+    try {
+      gltf = await loadGlb(glbUrl(option));
+    } catch (error) {
+      state.error = `component ${assetId}: ${error && error.message ? error.message : error}`;
+      continue;
+    }
+    if (token !== modToken) return;
+    const parts = [];
+    if (add.at === 'side-skirts') {
+      parts.push({ side: -1 }, { side: 1 });
+    } else {
+      parts.push({ side: 0 });
+    }
+    for (const part of parts) {
+      const object = gltf.scene.clone(true);
+      fitComponent(object, Math.max(size.x, size.y, size.z) * add.fraction);
+      centreComponent(object);
+      const y = box.min.y + size.y * add.heightFactor;
+      if (add.at === 'rear-top') {
+        object.position.set(centre.x, y, centre.z + rear.sign * size.z * 0.42);
+      } else if (add.at === 'front-mid') {
+        object.position.set(centre.x, y, centre.z - rear.sign * size.z * 0.46);
+      } else if (add.at === 'rear-mid') {
+        object.position.set(centre.x, y, centre.z + rear.sign * size.z * 0.46);
+      } else if (add.at === 'side-skirts') {
+        object.position.set(centre.x + part.side * size.x * 0.46, y, centre.z);
+      } else {
+        object.position.set(centre.x, y, centre.z + rear.sign * size.z * 0.44);
+      }
+      object.userData.component = assetId;
+      object.userData.feature = add.feature;
+      modsGroup.add(object);
+    }
+  }
+  state.activeCustomizations = countActiveCustomizations();
+  renderActiveCustomizations();
+}
+
+function countActiveCustomizations() {
+  let count = 0;
+  for (const [key, value] of Object.entries(state.customizations)) {
+    if (key === 'suspension_height_m') {
+      if (Number(value || 0) !== 0) count += 1;
+    } else if (value) {
+      count += 1;
+    }
+  }
+  return count;
+}
+
+function applyCustomization() {
+  if (!state.vehicleLoaded) return;
+  restoreVehicleMaterials();
+  applyPaint();
+  applyWindowTint();
+  applySuspensionHeight();
+  state.activeCustomizations = countActiveCustomizations();
+  renderActiveCustomizations();
+  buildComponents();
+}
+
+// ------------------------------------------------------------------ the UI
+function renderActiveCustomizations() {
+  const entries = [];
+  const changes = state.customizations;
+  for (const [key, value] of Object.entries(changes)) {
+    if (!value) continue;
+    if (key === 'suspension_height_m') {
+      if (Number(value) !== 0) {
+        entries.push(`${CONTROL_LABELS[key]}: ${Number(value).toFixed(2)} m`);
+      }
+      continue;
+    }
+    const label = CONTROL_LABELS[key] || key;
+    const text = typeof value === 'object'
+      ? (value.name || value.finish_id || value.colour || value.preset_id)
+      : value;
+    entries.push(`${label}: ${text}`);
+  }
+  console$('activeCustomizations').innerHTML = entries.length
+    ? entries.map((line) => `<div>• ${line}</div>`).join('')
+    : 'Nothing changed yet.';
+}
+
+const CONTROL_SPEC = {
+  body_paint: { kind: 'colour', feature: 'body_paint' },
+  paint_finish: { kind: 'select', feature: 'paint_finish', source: 'finishes' },
+  roof_colour: { kind: 'colour', feature: 'roof_colour', optional: true },
+  mirror_colour: { kind: 'colour', feature: 'mirror_colour', optional: true },
+  window_tint: { kind: 'select', feature: 'window_tint', source: 'tints' },
+  wheel_replacement: { kind: 'select', feature: 'wheel_replacement', source: 'wheels' },
+  tyre_replacement: { kind: 'select', feature: 'tyre_replacement', source: 'tires' },
+  spoiler_installation: { kind: 'select', feature: 'spoiler_installation', source: 'spoilers' },
+  bumper_front: { kind: 'select', feature: 'bumper_replacement', source: 'bumpers' },
+  bumper_rear: { kind: 'select', feature: 'bumper_replacement', source: 'bumpers' },
+  body_kit_installation: { kind: 'select', feature: 'body_kit_installation', source: 'body_kits' },
+  suspension_height_m: { kind: 'range', feature: 'suspension_height', min: -0.08, max: 0.06, step: 0.01 },
+  headlight_colour: { kind: 'colour', feature: 'headlight_customization' },
+  taillight_colour: { kind: 'colour', feature: 'taillight_customization' },
+  exhaust_customization: { kind: 'select', feature: 'exhaust_customization', source: 'exhausts' },
+  interior_colour: { kind: 'colour', feature: 'interior_colour' },
+};
+
+const CONTROL_LABELS = {
+  body_paint: 'Body paint colour',
+  paint_finish: 'Paint finish',
+  roof_colour: 'Roof colour',
+  mirror_colour: 'Mirror colour',
+  window_tint: 'Window tint',
+  wheel_replacement: 'Wheel replacement',
+  tyre_replacement: 'Tyre replacement',
+  spoiler_installation: 'Spoiler installation',
+  bumper_front: 'Front bumper',
+  bumper_rear: 'Rear bumper',
+  body_kit_installation: 'Body kit',
+  suspension_height_m: 'Suspension height (m)',
+  headlight_colour: 'Headlight colour',
+  taillight_colour: 'Taillight colour',
+  exhaust_customization: 'Exhaust',
+  interior_colour: 'Interior colour',
+};
+
+function libraryOptions(category) {
+  const library = (state.customizationDoc.libraries || []).find((item) => item.category === category);
+  return (library && library.options) || [];
+}
+
+function renderCustomizePanel() {
+  const panel = console$('customizePanel');
+  panel.innerHTML = '';
+  const detail = state.vehicleDetail;
+  if (!detail) {
+    console$('customizeHint').textContent = 'Pick a vehicle first. Each control is enabled only when '
+      + "the vehicle's own GLB has the part it needs.";
+    return;
+  }
+  console$('customizeHint').textContent = `${detail.name}: ${detail.supported_feature_count} of `
+    + `${(state.customizationDoc.features || []).length} customizations have a target mesh in this GLB. `
+    + 'A disabled control means the vehicle has no separate part of that kind.';
+
+  for (const [key, spec] of Object.entries(CONTROL_SPEC)) {
+    const feature = detail.features[spec.feature];
+    const supported = !!(feature && feature.supported);
+    const wrap = document.createElement('div');
+    wrap.className = 'control';
+    const label = document.createElement('label');
+    label.textContent = CONTROL_LABELS[key] || key;
+    label.htmlFor = `ctl_${key}`;
+    wrap.appendChild(label);
+
+    let control;
+    if (spec.kind === 'colour') {
+      control = document.createElement('input');
+      control.type = 'color';
+      control.value = state.customizations[key] || '#c8ced6';
+    } else if (spec.kind === 'range') {
+      control = document.createElement('input');
+      control.type = 'range';
+      control.min = spec.min;
+      control.max = spec.max;
+      control.step = spec.step;
+      control.value = String(state.customizations[key] || 0);
+    } else {
+      control = document.createElement('select');
+      const none = document.createElement('option');
+      none.value = '';
+      none.textContent = '— none —';
+      control.appendChild(none);
+      const options = spec.source === 'finishes'
+        ? (state.presets.paint_finishes || [])
+        : spec.source === 'tints'
+          ? (state.presets.window_tints || [])
+          : libraryOptions(spec.source);
+      for (const option of options) {
+        const entry = document.createElement('option');
+        if (spec.source === 'finishes') {
+          entry.value = option.finish_id;
+          entry.textContent = option.name;
+        } else if (spec.source === 'tints') {
+          entry.value = option.tint_id;
+          entry.textContent = option.name;
+        } else {
+          entry.value = option.asset_id;
+          entry.textContent = `${option.name} (${option.triangle_count || 0} tris)`;
+        }
+        control.appendChild(entry);
+      }
+      const current = state.customizations[key];
+      if (current && typeof current === 'object') control.value = current.finish_id || current.id || '';
+      else control.value = current || '';
+    }
+    control.id = `ctl_${key}`;
+    control.disabled = !supported;
+    control.addEventListener(spec.kind === 'range' ? 'input' : 'change', () => {
+      setCustomization(key, control.value);
+    });
+    wrap.appendChild(control);
+
+    const hint = document.createElement('div');
+    hint.className = 'hint';
+    hint.textContent = supported && feature ? (feature.note || '') : (feature ? feature.note : '');
+    wrap.appendChild(hint);
+    panel.appendChild(wrap);
+  }
+}
+
+function setCustomization(key, rawValue) {
+  const spec = CONTROL_SPEC[key];
+  if (!spec) return;
+  if (spec.kind === 'range') {
+    state.customizations[key] = Number(rawValue);
+  } else if (spec.kind === 'colour') {
+    if (!rawValue) delete state.customizations[key];
+    else state.customizations[key] = rawValue;
+  } else if (spec.source === 'finishes') {
+    const chosen = (state.presets.paint_finishes || []).find((f) => f.finish_id === rawValue);
+    if (chosen) state.customizations[key] = chosen;
+    else delete state.customizations[key];
+  } else if (spec.source === 'tints') {
+    const chosen = (state.presets.window_tints || []).find((t) => t.tint_id === rawValue);
+    if (chosen) state.customizations[key] = { id: chosen.tint_id, name: chosen.name,
+      colour: chosen.colour, opacity: chosen.opacity };
+    else delete state.customizations[key];
+  } else {
+    const option = libraryOptions(spec.source).find((item) => item.asset_id === rawValue);
+    if (option) state.customizations[key] = option.asset_id;
+    else delete state.customizations[key];
+  }
+  applyCustomization();
+  renderActiveCustomizations();
+  updateInfo();
+}
+
+function renderRoomInfo(config) {
+  const room = state.room;
+  const design = config || state.design;
+  const rows = [
+    ['room', `${room.room_id} · ${room.width_m} × ${room.length_m} × ${room.height_m} m`],
+    ['floor', `${design ? design.config_id : '—'}`],
+    ['vehicle entrance', `${room.vehicle_entrance.width_m} m wide × ${room.vehicle_entrance.clearance_m} m high`],
+    ['main entrance', `${room.main_entrance.width_m} m wide × ${room.main_entrance.clearance_m} m high`],
+    ['vehicle position', `${room.vehicle_position.position_m.join(', ')} m`],
+    ['equipment placed', `${state.equipmentLoaded}`],
+  ];
+  console$('roomInfo').innerHTML = `<dl class="kv">${rows.map(([k, v]) =>
+    `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+}
+
+function renderVehicleInfo() {
+  const detail = state.vehicleDetail;
+  if (!detail) {
+    console$('vehicleInfo').textContent = 'No vehicle loaded.';
+    return;
+  }
+  const rows = [
+    ['vehicle', detail.name],
+    ['asset', detail.asset_id],
+    ['licence', String(detail.license || 'unknown')],
+    ['triangles', String(detail.triangle_count)],
+    ['mesh count', String(detail.mesh_count)],
+    ['compatibility', `${detail.compatibility_score.score} / ${detail.compatibility_score.maximum}`],
+    ['features', `${detail.supported_feature_count} supported`],
+    ['roles', Object.keys(detail.roles).join(', ') || 'none'],
+  ];
+  console$('vehicleInfo').innerHTML = `<dl class="kv">${rows.map(([k, v]) =>
+    `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+}
+
+// ------------------------------------------------------------- selection
+function setStatus(text) {
+  console$('status').textContent = text;
+}
+
+function updateInfo() {
+  const lines = [];
+  if (state.design) {
+    lines.push(`garage: ${state.design.name} · room ${state.design.room.room_id} · `
+      + `${state.room.width_m} × ${state.room.length_m} × ${state.room.height_m} m · `
+      + `${state.equipmentLoaded} placed objects`);
+  }
+  if (state.vehicleDetail) {
+    const detail = state.vehicleDetail;
+    lines.push(`vehicle: ${detail.name} · ${detail.mesh_count} meshes · `
+      + `${detail.supported_feature_count} customizable features · compatibility `
+      + `${detail.compatibility_score.score}/${detail.compatibility_score.maximum}`);
+    const parts = Object.entries(detail.roles || {})
+      .map(([role, names]) => `${role} (${names.length})`).join(', ');
+    lines.push(`separable parts in this GLB: ${parts || 'none'}`);
+  }
+  lines.push('Drag to orbit and pinch or scroll to zoom. Pick a vehicle in Vehicle Selection, then '
+    + 'change it in Vehicle Customization.');
+  if (state.error) lines.push(`note: ${state.error}`);
+  console$('info').textContent = lines.join('\n');
+}
+
+function renderDesignList(categoryFilter) {
+  const list = console$('designList');
+  list.innerHTML = '';
+  for (const design of state.index.designs) {
+    if (categoryFilter && design.category !== categoryFilter) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'card';
+    button.setAttribute('aria-selected', String(design.config_id === state.configId));
+    button.innerHTML = `${design.name}<small>${design.category_name} · ${design.placement_count} placed objects
+      · ${design.triangle_count} triangles</small>`;
+    button.addEventListener('click', () => { selectConfig(design.config_id); });
+    list.appendChild(button);
+  }
+  if (!list.children.length) {
+    list.innerHTML = '<div class="muted">No configuration in this category.</div>';
+  }
+}
+
+async function selectConfig(configId) {
+  const design = state.index.designs.find((item) => item.config_id === configId);
+  if (!design) return false;
+  setStatus(`loading ${design.name}…`);
+  try {
+    const config = await fetchJson(design.config_path);
+    state.configId = design.config_id;
+    state.category = design.category;
+    state.design = config;
+    await ensureRoom();
+    applyLighting(config);
+    await loadPlacements(config);
+    frameRoom(config);
+    console$('title').textContent = design.name;
+    console$('roomBadge').textContent = `${design.category_name} · ${config.placements.length} objects`;
+    renderDesignList(state.nav === 'garage' ? null : state.category);
+    renderRoomInfo(config);
+    updateInfo();
+    setStatus(`loaded ${design.name} (room cached: ${state.roomLoaded ? 'yes' : 'no'})`);
+    state.status = 'ready';
+    return true;
+  } catch (error) {
+    state.error = String((error && error.message) || error);
+    setStatus(`could not load ${design.name}: ${state.error}`);
+    return false;
+  }
+}
+
+function renderVehicleList() {
+  const list = console$('vehicleList');
+  const query = console$('vehicleSearch').value.trim().toLowerCase();
+  list.innerHTML = '';
+  let shown = 0;
+  for (const vehicle of state.vehicles) {
+    const haystack = `${vehicle.name} ${vehicle.brand} ${vehicle.asset_id}`.toLowerCase();
+    if (query && !haystack.includes(query)) continue;
+    shown += 1;
+    if (shown > 60) break;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'card';
+    button.setAttribute('aria-selected', String(vehicle.asset_id === state.selectedVehicle));
+    button.innerHTML = `${vehicle.name}<small>${vehicle.brand || 'unbranded'} · `
+      + `${vehicle.supported_feature_count} customizations · score ${vehicle.compatibility_score} · `
+      + `${vehicle.license}</small>`;
+    button.addEventListener('click', () => { selectVehicle(vehicle.asset_id); });
+    list.appendChild(button);
+  }
+  if (!shown) list.innerHTML = '<div class="muted">No vehicle matches this search.</div>';
+  else if (shown > 60) {
+    const note = document.createElement('div');
+    note.className = 'muted';
+    note.textContent = 'Showing the first 60 matches; refine the search to narrow the list.';
+    list.appendChild(note);
+  }
+}
+
+async function selectVehicle(assetId) {
+  const summary = state.vehicles.find((vehicle) => vehicle.asset_id === assetId);
+  if (!summary) return false;
+  setStatus(`loading vehicle ${summary.name}…`);
+  try {
+    const detail = await fetchJson(summary.detail_path);
+    const gltf = await loadGlb(glbUrl({ local_path: detail.local_path, asset_url: detail.asset_url }));
+    disposeGroup(vehicleAnchor);
+    vehicleAnchor.remove(vehicleGroup);
+    vehicleGroup = gltf.scene;
+    vehicleGroup.traverse((object) => {
+      if (!object.isMesh) return;
+      object.castShadow = false;
+      object.receiveShadow = false;
+    });
+    vehicleAnchor.add(vehicleGroup);
+    vehicleAnchor.add(modsGroup);
+    vehicleRoleByName = new Map();
+    for (const [role, names] of Object.entries(detail.roles || {})) {
+      for (const name of names) vehicleRoleByName.set(name, role);
+    }
+    const positions = collectVehicleMeshes(vehicleGroup, detail);
+    for (const mesh of vehicleMeshes) mesh.userData.baseY = positions.get(mesh);
+    state.selectedVehicle = assetId;
+    state.vehicleDetail = detail;
+    state.vehicleLoaded = assetId;
+    state.customizations = {};
+    console$('vehicleBadge').textContent = `${detail.name} · ${detail.supported_feature_count} features`;
+    renderVehicleInfo();
+    renderCustomizePanel();
+    renderVehicleList();
+    applyCustomization();
+    frameVehicle();
+    updateInfo();
+    setStatus(`loaded ${summary.name} (${detail.triangle_count} triangles)`);
+    return true;
+  } catch (error) {
+    state.error = String((error && error.message) || error);
+    setStatus(`could not load ${summary.name}: ${state.error}`);
+    return false;
+  }
+}
+
+// -------------------------------------------------------------- saved builds
+function readBuilds() {
+  try {
+    const stored = window.localStorage.getItem(BUILD_KEY);
+    const parsed = stored ? JSON.parse(stored) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function writeBuilds(builds) {
+  try {
+    window.localStorage.setItem(BUILD_KEY, JSON.stringify(builds));
+  } catch (error) {
+    state.error = 'this browser refused to store the build';
+  }
+  state.savedBuilds = builds.length;
+}
+
+function renderBuilds() {
+  const list = console$('buildList');
+  const builds = readBuilds();
+  state.savedBuilds = builds.length;
+  list.innerHTML = '';
+  if (!builds.length) {
+    list.innerHTML = '<div class="muted">No saved build yet.</div>';
+    return;
+  }
+  for (const build of builds) {
+    const row = document.createElement('div');
+    row.className = 'card';
+    const text = document.createElement('div');
+    text.innerHTML = `${build.name}<small>${build.vehicle_name || build.vehicle_asset_id} · `
+      + `${build.config_id} · ${Object.keys(build.customizations_raw || {}).length} choices</small>`;
+    const actions = document.createElement('div');
+    actions.className = 'row';
+    const load = document.createElement('button');
+    load.type = 'button';
+    load.className = 'btn';
+    load.textContent = 'Load';
+    load.addEventListener('click', () => { loadBuild(build.build_id); });
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'btn';
+    remove.textContent = 'Delete';
+    remove.addEventListener('click', () => {
+      writeBuilds(readBuilds().filter((item) => item.build_id !== build.build_id));
+      renderBuilds();
+    });
+    actions.appendChild(load);
+    actions.appendChild(remove);
+    row.appendChild(text);
+    row.appendChild(actions);
+    list.appendChild(row);
+  }
+}
+
+function snapshotBuild() {
+  const raw = {};
+  for (const [key, value] of Object.entries(state.customizations)) {
+    if (value === null || value === undefined || value === '') continue;
+    if (typeof value === 'object') raw[key] = { id: value.id, name: value.name, colour: value.colour,
+      opacity: value.opacity, finish_id: value.finish_id, metalness: value.metalness,
+      roughness: value.roughness };
+    else raw[key] = value;
+  }
+  return {
+    build_id: `BUILD-${Date.now()}`,
+    name: console$('buildName').value.trim() || `Build ${readBuilds().length + 1}`,
+    config_id: state.configId,
+    config_name: state.design ? state.design.name : null,
+    vehicle_asset_id: state.selectedVehicle,
+    vehicle_name: state.vehicleDetail ? state.vehicleDetail.name : null,
+    customizations_raw: raw,
+  };
+}
+
+function saveBuild() {
+  if (!state.configId || !state.selectedVehicle) {
+    setStatus('open a garage configuration and pick a vehicle before saving a build');
+    return null;
+  }
+  const builds = readBuilds();
+  const build = snapshotBuild();
+  builds.push(build);
+  writeBuilds(builds);
+  renderBuilds();
+  setStatus(`saved ${build.name}`);
+  return build;
+}
+
+async function loadBuild(buildId) {
+  const build = readBuilds().find((item) => item.build_id === buildId);
+  if (!build) return false;
+  if (build.config_id) await selectConfig(build.config_id);
+  const vehicleAssetId = build.vehicle_asset_id;
+  if (vehicleAssetId) await selectVehicle(vehicleAssetId);
+  state.customizations = {};
+  for (const [key, value] of Object.entries(build.customizations_raw || {})) {
+    state.customizations[key] = value;
+  }
+  renderCustomizePanel();
+  applyCustomization();
+  setStatus(`loaded ${build.name}`);
+  return true;
+}
+
+function exportBuilds() {
+  const builds = readBuilds();
+  const blob = new Blob([`${JSON.stringify({ schema_version: '1.0', builds }, null, 2)}\n`],
+    { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'garage-builds.json';
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+// ----------------------------------------------------------------- boot
+function resize() {
+  const width = canvas.clientWidth || 1;
+  const height = canvas.clientHeight || 1;
+  renderer.setSize(width, height, false);
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+
+function animate() {
+  state.frame += 1;
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+
+let navMode = 'garage';
+function setNav(mode) {
+  navMode = mode;
+  state.nav = mode;
+  for (const button of document.querySelectorAll('#nav .btn')) {
+    button.setAttribute('aria-selected', String(button.dataset.nav === mode));
+  }
+  const isGarage = !['vehicles', 'builds'].includes(mode);
+  console$('garagePanel').hidden = !isGarage;
+  console$('vehiclesPanel').hidden = mode !== 'vehicles' && mode !== 'customize';
+  console$('buildsPanel').hidden = mode !== 'builds';
+  if (mode !== 'garage' && isGarage) renderDesignList(mode);
+  else if (mode === 'garage') renderDesignList(null);
+  if (mode === 'builds') renderBuilds();
+}
+
+for (const button of document.querySelectorAll('#nav .btn')) {
+  button.addEventListener('click', () => setNav(button.dataset.nav));
+}
+
+console$('resetCamera').addEventListener('click', () => frameRoom(state.design));
+console$('vehicleView').addEventListener('click', frameVehicle);
+console$('doorToggle').addEventListener('click', () => {
+  state.shutterClosed = !state.shutterClosed;
+  applyShutter();
+});
+console$('vehicleSearch').addEventListener('input', renderVehicleList);
+console$('saveBuild').addEventListener('click', saveBuild);
+console$('exportBuilds').addEventListener('click', exportBuilds);
+
+// The test hooks let a headless check drive the app without the UI.
+window.__garageApi = {
+  selectConfig,
+  selectVehicle,
+  setCustomization: (key, value) => { setCustomization(key, value); },
+  saveBuild,
+  loadBuild,
+  listBuilds: readBuilds,
+  libraryOptions,
+  room: () => state.room,
+  vehicleBounds: () => vehicleBounds().getSize(new THREE.Vector3()),
+  rearSign,
+  frameRoom,
+  frameVehicle,
+};
+
+async function boot() {
+  try {
+    const [index, equipmentDoc, customizationDoc, vehicleIndex, presets] = await Promise.all([
+      fetchJson('../data/garage/index.json'),
+      fetchJson('../data/garage/equipment.json').catch(() => null),
+      fetchJson('../data/garage/customization.json').catch(() => null),
+      fetchJson('../data/garage/vehicles/index.json').catch(() => null),
+      fetchJson('../data/garage_environments/vehicle_customization/material_presets/presets.json')
+        .catch(() => null),
+    ]);
+    state.index = index;
+    state.room = index.room;
+    state.equipmentDoc = equipmentDoc || { equipment: [] };
+    state.customizationDoc = customizationDoc || { features: [], libraries: [] };
+    state.vehicles = (vehicleIndex && vehicleIndex.vehicles) || [];
+    state.presets = presets || { paint_colours: [], paint_finishes: [], window_tints: [] };
+    state.vehicleIndex = vehicleIndex;
+    state.dataFiles.index = true;
+    state.dataFiles.equipment = !!equipmentDoc;
+    state.dataFiles.customization = !!customizationDoc;
+    state.dataFiles.vehicles = !!vehicleIndex;
+    state.dataFiles.presets = !!presets;
+    state.designs = (index.designs || []).length;
+    state.categories = (index.categories || []).length;
+    state.features = (state.customizationDoc.features || []).length;
+    state.libraryOptions = (state.customizationDoc.libraries || [])
+      .reduce((total, library) => total + (library.options || []).length, 0);
+
+    resize();
+    animate();
+    setNav('garage');
+    renderDesignList(null);
+    renderVehicleList();
+    renderBuilds();
+
+    // viewport: ?config=oil_change_design_01&vehicle=G3D-KHRONOS-CARCONCEPT-001&nav=tuning
+    const params = new URLSearchParams(window.location.search);
+    const nav = params.get('nav');
+    if (nav) setNav(nav);
+    const configId = params.get('config') || (index.designs[0] && index.designs[0].config_id);
+    if (configId) await selectConfig(configId);
+    const vehicleId = params.get('vehicle');
+    if (vehicleId) await selectVehicle(vehicleId);
+    state.status = 'ready';
+  } catch (error) {
+    state.status = 'error';
+    state.error = String((error && error.message) || error);
+    setStatus(`garage could not start: ${state.error}`);
+  }
+}
+
+boot();
+</script>
+</body>
+</html>

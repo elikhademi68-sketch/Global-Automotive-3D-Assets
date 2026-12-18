@@ -202,6 +202,28 @@ Every asset's `metadata.json` states its class and the reason.
 
 See [`LICENSE`](LICENSE) and [`06_METADATA/Licensing/license_registry.json`](06_METADATA/Licensing/license_registry.json).
 
+## Phase 6 — interactive 3D garage
+
+[`garage/index.html`](garage/index.html) is an interactive garage simulator on
+one standardised room (12 × 18 × 6 m, Y-up, the vehicle at the origin) with 16
+configurations — 4 categories (oil change, automotive electrical, mechanical
+repair, tuning) × 4 interior designs that differ only in finish, lighting,
+furniture and equipment. It loads a vehicle from the collection and customizes
+it live: body paint and finish, roof, mirrors, window tint, headlights,
+taillights, interior, wheel and tyre replacement (a real component GLB swapped
+in at the vehicle's own mesh), spoiler, bumpers, body kit and exhaust, and
+suspension height, with saved builds. Open it through a host that serves the
+HTML as a page, for example
+`https://raw.githack.com/elikhademi68-sketch/Global-Automotive-3D-Assets/main/garage/index.html`.
+
+The garage room shell and its 39 equipment GLBs are modelled in this repository
+(`07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py`, accuracy class D) and
+stored in `data/garage_environments/`; the customization options point at
+automotive parts already stored here. Data: `data/garage/index.json`,
+`equipment.json`, `customization.json`, `vehicles/`. Report:
+[`reports/phase6/GARAGE_SIMULATOR_REPORT.md`](reports/phase6/GARAGE_SIMULATOR_REPORT.md).
+Shareable links: `garage/index.html?config=<config_id>&vehicle=<asset_id>&nav=<section>`.
+
 ## Tools
 
 | Tool | Purpose |
@@ -213,6 +235,10 @@ See [`LICENSE`](LICENSE) and [`06_METADATA/Licensing/license_registry.json`](06_
 | `Discovery/discover_assets.py` | Query approved sources from `Discovery/sources.json`, detect licences, build link-only search URLs, optionally HEAD-verify download URLs |
 | `CAD_Conversion/convert_to_glb.py` | Convert mesh files to GLB with trimesh, never overwriting originals; refuses B-Rep CAD with an explanation |
 | `Blender_Scripts/blender_asset_toolkit.py` | Inside Blender: per-object stats, pivot list, preview render, optimisation re-export |
+| `Garage/generate_garage_glbs.py` | Write the garage room shell and the 39 garage equipment GLBs from the part lists in `garage_spec.py` (pure standard library) |
+| `Garage/build_garage.py` | Build `data/garage/*`: the 16 configurations on one room, the equipment library, the customization options and the per-vehicle part/score records |
+| `Validation/validate_garage.py` | Validate the shared room, every placement, every stored garage GLB, the customization library and the vehicle records; write `data/garage/validation.json` |
+| `Garage/discover_garage_assets.py` | List candidate sources for garage architecture and equipment (licence, formats, optional HEAD check); never downloads |
 
 Requirements: Python 3.10+ (validators and acquisition need **only the standard
 library**; `requirements.txt` lists the optional trimesh/Pillow stack used for

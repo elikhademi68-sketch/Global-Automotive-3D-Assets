@@ -46,6 +46,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "07_TOOLS_AND_CONVERSION" / "GLB_Optimization"))
 from glb_parser import parse_glb_bytes, summarise  # noqa: E402
+sys.path.insert(0, str(HERE))
+from gltf_to_glb import pack_gltf  # noqa: E402
 
 ASSET_ROOT = ROOT / "03_GENERIC_AUTOMOTIVE_COMPONENTS"
 USER_AGENT = "Global-Automotive-3D-Assets acquisition/0.2 (+https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets)"
@@ -69,6 +71,7 @@ CATEGORY_FOLDERS = {
     "chassis": "Chassis_Components",
     "sensors": "Sensors_And_Electronics",
     "fasteners": "Fasteners_And_Small_Parts",
+    "workshop": "Workshop_Equipment",
     "vehicles": "Complete_Vehicles",
 }
 CATEGORY_TITLES = {
@@ -88,6 +91,7 @@ CATEGORY_TITLES = {
     "chassis": "Chassis Components",
     "sensors": "Sensors And Electronics",
     "fasteners": "Fasteners And Small Parts",
+    "workshop": "Workshop Equipment",
     "vehicles": "Complete Vehicles",
 }
 VEHICLE_LEVEL_COMPONENTS = [
@@ -448,11 +452,122 @@ def candidates_direct_list(source: dict, stats: dict, existing_urls: set[str]) -
     return out
 
 
+POLYHAVEN_CATALOGUE_API = "https://api.polyhaven.com/assets?t=models"
+POLYHAVEN_FILES_API = "https://api.polyhaven.com/files/{id}"
+POLYHAVEN_PAGE_URL = "https://polyhaven.com/a/{id}"
+POLYHAVEN_THUMB_URL = "https://cdn.polyhaven.com/asset_img/thumbs/{id}.png?width=512&height=512"
+POLYHAVEN_LICENSE_URL = "https://polyhaven.com/license"
+
+
+def candidates_polyhaven(source: dict, stats: dict, existing_urls: set[str]) -> list[dict]:
+    """Build candidates for the Poly Haven CC0 models named in the plan.
+
+    The public API (api.polyhaven.com, used under its own API Terms) lists the
+    asset, its authors, its real-size dimensions in millimetres and the glTF
+    bundle: one .gltf plus its .bin and its texture files.  Only the models the
+    plan names are candidates; every other model in the catalogue is counted as
+    skipped_unmapped.  The .gltf bundle is packed into one GLB by
+    download_polyhaven_bundle, so the stored asset is self-contained.
+    """
+    status, _, body = fetch(POLYHAVEN_CATALOGUE_API)
+    if status != 200:
+        raise RuntimeError(f"Poly Haven asset catalogue HTTP {status}")
+    catalogue = json.loads(body.decode("utf-8"))
+    if not isinstance(catalogue, dict):
+        raise RuntimeError("Poly Haven asset catalogue is not an object")
+    resolution = str(source.get("resolution") or "1k")
+    items = [item for item in (source.get("items") or []) if isinstance(item, dict)]
+    named = {str(item.get("id") or "") for item in items}
+    stats["skipped_unmapped"] += sum(1 for key in catalogue if key not in named)
+    max_bundle = int(source.get("max_file_bytes", 12582912))
+    max_assets = int(source.get("max_assets", 100000))
+    max_total = int(source.get("max_total_bytes", 10 ** 12))
+    chosen: list[dict] = []
+    total_bytes = 0
+    for item in items:
+        ident = str(item.get("id") or "")
+        entry = catalogue.get(ident)
+        if not isinstance(entry, dict):
+            stats["skipped_missing_catalogue"] += 1
+            continue
+        source_url = POLYHAVEN_PAGE_URL.format(id=ident)
+        if source_url in existing_urls:
+            stats["skipped_existing"] += 1
+            continue
+        status, _, files_body = fetch(POLYHAVEN_FILES_API.format(id=ident))
+        if status != 200:
+            stats["skipped_missing_catalogue"] += 1
+            continue
+        files = json.loads(files_body.decode("utf-8"))
+        gltf = ((files.get("gltf") or {}).get(resolution) or {}).get("gltf")
+        if not isinstance(gltf, dict) or not gltf.get("url"):
+            stats["skipped_missing_catalogue"] += 1
+            continue
+        include = {
+            str(name): str(meta.get("url"))
+            for name, meta in (gltf.get("include") or {}).items()
+            if isinstance(meta, dict) and meta.get("url")
+        }
+        bundle_bytes = int(gltf.get("size") or 0) + sum(
+            int(meta.get("size") or 0) for meta in (gltf.get("include") or {}).values()
+            if isinstance(meta, dict)
+        )
+        if bundle_bytes > max_bundle:
+            stats["skipped_size_cap"] += 1
+            continue
+        if len(chosen) >= max_assets or total_bytes + bundle_bytes > max_total:
+            stats["skipped_budget"] += 1
+            continue
+        try:
+            millimetres = [float(v) for v in (entry.get("dimensions") or [])]
+        except (TypeError, ValueError):
+            millimetres = []
+        dimensions = (
+            {"x": round(millimetres[0] / 1000, 4), "y": round(millimetres[1] / 1000, 4),
+             "z": round(millimetres[2] / 1000, 4)}
+            if len(millimetres) == 3 and all(v > 0 for v in millimetres) else None
+        )
+        authors = ", ".join(sorted(str(name) for name in (entry.get("authors") or {}))) or "Poly Haven"
+        candidate = base_candidate(
+            source,
+            asset_id=f"{source['asset_id_prefix']}-{id_part(ident)}",
+            name=str(entry.get("name") or ident.replace("_", " ")),
+            category_key=str(item.get("category") or "workshop"),
+            original_filename=f"{ident}_{resolution}.glb",
+            download_url=str(gltf["url"]),
+            source_url=source_url,
+            preview_url=POLYHAVEN_THUMB_URL.format(id=ident),
+            documented_dimensions_m=dimensions,
+            variant=resolution,
+            author=f"{authors} (Poly Haven)",
+            extra={
+                "polyhaven_asset_id": ident,
+                "polyhaven_catalogue": POLYHAVEN_CATALOGUE_API,
+                "polyhaven_category": entry.get("category"),
+                "polyhaven_tags": list(entry.get("tags") or [])[:8],
+                "polyhaven_polycount_reported": entry.get("polycount"),
+                "source_file": f"{ident}_{resolution}.gltf",
+                "source_bundle_files": sorted(include),
+                "licence_evidence": POLYHAVEN_LICENSE_URL,
+            },
+        )
+        candidate["gltf_bundle"] = {
+            "url": str(gltf["url"]),
+            "include": include,
+            "total_bytes": bundle_bytes,
+            "resolution": resolution,
+        }
+        chosen.append(candidate)
+        total_bytes += bundle_bytes
+    return chosen
+
+
 CANDIDATE_BUILDERS = {
     "github_tree": lambda source, stats, existing_urls, limits: candidates_github_tree(source, stats, existing_urls),
     "mint_csv": candidates_mint,
     "hf_dataset": lambda source, stats, existing_urls, limits: candidates_hf_dataset(source, stats, existing_urls),
     "direct_list": lambda source, stats, existing_urls, limits: candidates_direct_list(source, stats, existing_urls),
+    "polyhaven_model": candidates_polyhaven,
 }
 
 

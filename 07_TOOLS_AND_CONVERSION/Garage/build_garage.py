@@ -348,7 +348,7 @@ def option_record(asset: dict[str, Any], library_category: str, feature_ids: lis
         if isinstance(documented, dict) and documented.get("x"):
             dimensions = {"x": documented.get("x"), "y": documented.get("y"), "z": documented.get("z")}
             dimensions_note = str(units.get("note") or "dimensions as recorded in the asset metadata")
-        elif "KHR_mesh_quantization" in (asset.get("extensions_used") or []):
+        elif "KHR_mesh_quantization" in ((asset_meta.get("compatibility") or {}).get("extensions_used") or []):
             dimensions_note = ("Accessor bounds are KHR_mesh_quantization integers, not metres; the "
                                "viewer measures the world size after loading the GLB.")
         else:
@@ -529,9 +529,20 @@ def build_vehicle_records(assets: list[dict[str, Any]],
             continue
         meta = asset_meta_cache.get(asset["asset_id"])
         if not isinstance(meta, dict):
-            continue
+            meta = {}
         report = meta.get("glb_report") or {}
+        # The GLB itself is the evidence: its mesh names decide which parts can be
+        # selected. The record in metadata.json is used only when the file is absent.
+        glb_path = ROOT / str(asset["local_path"])
         mesh_names = report.get("mesh_names") or []
+        mesh_count = report.get("meshes")
+        gltf_nodes = report.get("nodes")
+        if glb_path.is_file():
+            parsed = parse_glb(glb_path)
+            if parsed.valid:
+                mesh_names = parsed.parts or mesh_names
+                mesh_count = parsed.meshes
+                gltf_nodes = parsed.nodes
         if not mesh_names:
             continue
         roles = classify_meshes(mesh_names)
@@ -549,8 +560,8 @@ def build_vehicle_records(assets: list[dict[str, Any]],
             "local_path": asset["local_path"],
             "asset_url": asset.get("asset_url"),
             "triangle_count": asset.get("polygon_count"),
-            "mesh_count": report.get("meshes"),
-            "gltf_nodes": report.get("nodes"),
+            "mesh_count": mesh_count,
+            "gltf_nodes": gltf_nodes,
             "accuracy_class": asset.get("accuracy_class"),
             "mesh_names": mesh_names,
             "roles": {role: names for role, names in sorted(roles.items())},
@@ -705,6 +716,52 @@ def build_presets(vehicle_documents: list[dict[str, Any]]) -> dict[str, Any]:
     return document
 
 
+def build_compatibility_index(vehicle_documents: list[dict[str, Any]]) -> None:
+    """Per-vehicle customization compatibility scores, in their own folder."""
+    folder = ENVIRONMENT_ROOT / "vehicle_customization" / "compatibility"
+    rows = []
+    for document in sorted(vehicle_documents, key=lambda d: (-d["compatibility_score"]["score"],
+                                                             d["asset_id"])):
+        rows.append({
+            "asset_id": document["asset_id"],
+            "name": document["name"],
+            "score": document["compatibility_score"]["score"],
+            "maximum": document["compatibility_score"]["maximum"],
+            "supported_feature_count": document["supported_feature_count"],
+            "supported_features": document["supported_features"],
+            "roles": sorted((document.get("roles") or {}).keys()),
+            "breakdown": document["compatibility_score"]["breakdown"],
+        })
+    document = {
+        "schema_version": "1.0",
+        "generated_by": GENERATED_BY,
+        "note": "The customization compatibility score of every vehicle the garage can load. A score "
+                "describes how many of the vehicle's parts are independently selectable in its GLB: "
+                "it is not a fitment, interchangeability or quality claim.",
+        "count": len(rows),
+        "maximum": 100,
+        "vehicles": rows,
+    }
+    write_json(folder / "index.json", document)
+    write_json(folder / "metadata.json", {
+        "schema_version": "1.0",
+        "asset_id": "G3D-GARAGE-CUSTOMIZATION-COMPATIBILITY",
+        "name": "Vehicle customization compatibility index",
+        "category": "vehicle_customization",
+        "subcategory": "compatibility",
+        "source_type": "generated",
+        "source_url": "07_TOOLS_AND_CONVERSION/Garage/build_garage.py",
+        "license": "CC0-1.0",
+        "dimensions_m": None,
+        "triangle_count": 0,
+        "sha256": json_sha256(document),
+        "validation_status": "valid",
+        "local_path": rel(folder / "index.json"),
+        "metadata_path": rel(folder / "metadata.json"),
+        "note": "A data file, not a 3D model: the compatibility score of every listed vehicle.",
+    })
+
+
 # ------------------------------------------------------------------ index files
 def build_index(room_record: dict[str, Any], equipment_records: list[dict[str, Any]],
                 design_records: list[dict[str, Any]], vehicle_summaries: list[dict[str, Any]],
@@ -847,6 +904,7 @@ def main() -> int:
         "vehicles": vehicle_summaries,
     })
     build_presets(vehicle_documents)
+    build_compatibility_index(vehicle_documents)
 
     write_json(GARAGE_DATA / "equipment.json", build_equipment_file(equipment_records))
     write_json(GARAGE_DATA / "customization.json", build_customization_file(options))

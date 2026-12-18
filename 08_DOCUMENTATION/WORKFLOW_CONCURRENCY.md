@@ -1,0 +1,32 @@
+# Concurrent workflows
+
+Every workflow in `.github/workflows/` shares one repository-wide concurrency
+group so writers queue instead of committing on top of a stale checkout:
+
+```yaml
+concurrency:
+  group: repo-writer
+  cancel-in-progress: false
+```
+
+The workflows that write to `main` are:
+
+| Workflow | What it writes |
+| --- | --- |
+| `validate.yml` | index, catalog, vehicles, metadata, intelligence data, reports, tests |
+| `acquire.yml` | new component assets from the approved acquisition sources |
+| `collect_vehicles.yml` | vehicle photographs and complete-vehicle GLBs, `data/collection/*` |
+| `acquire_release_assets.yml` | release-asset verification records, `data/acquisition/*` |
+| `discovery_review.yml` | `source_probe.json`, the discovery review issue |
+| `oem_discovery.yml` | `data/compatibility/vehicle_reference_evidence.json` (NHTSA vPIC) |
+| `probe.yml` | `source_probe.json` |
+| `reliability.yml` | `data/reliability/results.json`, `reports/phase5_7/WORKFLOW_RELIABILITY_REPORT.md` |
+
+Each committer retries `git push` up to four times and, when `origin/main` moved
+meanwhile, keeps the other workflow's tree and re-applies only its own paths
+(the acquisition workflow rebuilds the whole regenerated tree first, because it
+supersedes the regenerated files).
+
+`07_TOOLS_AND_CONVERSION/Intelligence/workflow_reliability.py` checks the
+concurrency group and the push retry loop in every workflow and runs the
+builders twice to confirm their output is idempotent.

@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "note": "Approved candidate sources for garage architecture and garage equipment. A source is a candidate only: this file records what its terms say and where the evidence is, and discover_garage_assets.py never downloads a file. An asset enters the repository only through an acquisition that stores the GLB with its licence, source URL and SHA-256.",
+  "categories_needed": [
+    "garage_architecture",
+    "floors_and_walls",
+    "garage_doors",
+    "lighting",
+    "vehicle_lifts",
+    "oil_service_equipment",
+    "electrical_diagnostic_equipment",
+    "mechanical_tools",
+    "tire_changers",
+    "wheel_balancers",
+    "engine_hoists",
+    "tool_cabinets",
+    "workbenches",
+    "tuning_equipment",
+    "paint_booths",
+    "body_kits",
+    "spoilers",
+    "wheels_and_tires",
+    "exhaust_systems",
+    "interior_customization_equipment"
+  ],
+  "sources": [
+    {
+      "source_id": "polyhaven",
+      "name": "Poly Haven",
+      "url": "https://polyhaven.com/a/industrial_workshop",
+      "api_url": "https://api.polyhaven.com/assets?t=models",
+      "licence": "CC0-1.0",
+      "licence_evidence": "Poly Haven publishes every model under CC0 (https://polyhaven.com/license)",
+      "formats": ["blend", "fbx", "gltf", "usd"],
+      "covers": ["tool_cabinets", "workbenches", "mechanical_tools", "lighting", "floors_and_walls"],
+      "note": "Industrial props and furniture under CC0. Its models ship as glTF with an external .bin, so a GLB has to be packaged and validated before it is stored.",
+      "download_supported": true
+    },
+    {
+      "source_id": "poly_pizza",
+      "name": "Poly Pizza",
+      "url": "https://poly.pizza/",
+      "licence": "CC-BY-3.0 / CC0-1.0 (per model)",
+      "licence_evidence": "Each model page states its own licence; the catalogue mixes CC BY 3.0 and CC0 models",
+      "formats": ["glb"],
+      "covers": ["workbenches", "tool_cabinets", "mechanical_tools", "wheels_and_tires"],
+      "note": "Publishes GLB downloads directly and credits each uploader. The licence differs per model, so the licence has to be read from the model page before a file is accepted.",
+      "download_supported": true
+    },
+    {
+      "source_id": "kenney_assets",
+      "name": "Kenney assets",
+      "url": "https://kenney.nl/assets",
+      "licence": "CC0-1.0",
+      "licence_evidence": "Kenney publishes its asset packs under CC0 (https://kenney.nl/assets/license)",
+      "formats": ["obj", "fbx", "gltf"],
+      "covers": ["garage_doors", "mechanical_tools", "workbenches", "wheels_and_tires"],
+      "note": "Low-poly kits under CC0. Whether a pack ships glTF differs per pack, so each pack has to be checked and converted before it is stored.",
+      "download_supported": true
+    },
+    {
+      "source_id": "quaternius",
+      "name": "Quaternius",
+      "url": "https://quaternius.com/",
+      "licence": "CC0-1.0",
+      "licence_evidence": "Quaternius publishes its packs under CC0 on each pack page",
+      "formats": ["gltf", "fbx"],
+      "covers": ["tool_cabinets", "mechanical_tools", "interior_customization_equipment"],
+      "note": "CC0 props and modular kits; the packs are low-poly and not automotive equipment, so they can only stand in for furniture and hand tools.",
+      "download_supported": true
+    },
+    {
+      "source_id": "khronos_gltf_sample_assets",
+      "name": "KhronosGroup/glTF-Sample-Assets",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets",
+      "licence": "CC0-1.0 / CC BY 4.0 (per model)",
+      "licence_evidence": "Each model folder carries its own licence file",
+      "formats": ["glb", "gltf"],
+      "covers": ["wheels_and_tires"],
+      "note": "Already a source for the complete vehicles in this repository; it holds no garage equipment.",
+      "download_supported": true
+    },
+    {
+      "source_id": "nvidia_simready_glb_mirror",
+      "name": "NVIDIA SimReady, GLB mirror codepawl/simready-glb",
+      "url": "https://huggingface.co/datasets/codepawl/simready-glb",
+      "licence": "CC-BY-4.0",
+      "licence_evidence": "NVIDIA SimReady is CC BY 4.0; the mirror keeps the NVIDIA credit",
+      "formats": ["glb"],
+      "covers": ["wheels_and_tires", "body_kits", "spoilers", "exhaust_systems"],
+      "note": "Already the source of the stored body parts; it holds automotive parts, not garage equipment.",
+      "download_supported": true
+    },
+    {
+      "source_id": "kayquer_low_poly",
+      "name": "kayquer low-poly 3D models (GitHub)",
+      "url": "https://github.com/kayquer/car-parts-low-poly-3d-models",
+      "licence": "CC0-1.0",
+      "licence_evidence": "The repository README dedicates the models to the public domain",
+      "formats": ["glb"],
+      "covers": ["wheels_and_tires", "spoilers", "body_kits", "exhaust_systems"],
+      "note": "Already a stored source for wheels, tires, spoilers and exhausts; it holds no garage equipment.",
+      "download_supported": true
+    },
+    {
+      "source_id": "sketchfab",
+      "name": "Sketchfab",
+      "url": "https://sketchfab.com/",
+      "licence": "per model (many CC BY, many not downloadable)",
+      "licence_evidence": "Each model page states its licence and whether a download is offered",
+      "formats": ["glb", "gltf"],
+      "covers": ["garage_architecture", "paint_booths", "vehicle_lifts", "tire_changers", "wheel_balancers"],
+      "note": "The largest catalogue of garage interiors, lifts and paint booths, but an account is needed and most models forbid redistribution, so they are recorded as external-only search links rather than stored files.",
+      "download_supported": false
+    },
+    {
+      "source_id": "github_garage_search",
+      "name": "GitHub repository search (garage, workshop, lift, pit)",
+      "url": "https://github.com/search?q=garage+glb+workshop&type=repositories",
+      "licence": "per repository",
+      "licence_evidence": "Each repository has to be read for a licence file before anything is accepted",
+      "formats": ["glb"],
+      "covers": ["garage_architecture", "vehicle_lifts", "garage_doors", "lighting"],
+      "note": "A search, not a source: a repository found here becomes a source only after its licence file has been read and recorded.",
+      "download_supported": false
+    }
+  ]
+}

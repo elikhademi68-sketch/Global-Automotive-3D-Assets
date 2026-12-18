@@ -47,6 +47,15 @@ jobs:
       - name: Validate intelligence schemas, references and compatibility evidence
         run: python 07_TOOLS_AND_CONVERSION/Intelligence/validate_intelligence.py
 
+      - name: Generate the garage room shell and the garage equipment GLB library (Phase 6.0)
+        run: python 07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py
+
+      - name: Build the garage configurations, customization data and vehicle records (Phase 6.0)
+        run: python 07_TOOLS_AND_CONVERSION/Garage/build_garage.py
+
+      - name: Validate the garage module (shared room, 16 configurations, stored GLBs, customization)
+        run: python 07_TOOLS_AND_CONVERSION/Validation/validate_garage.py
+
       - name: Write the Phase 5.7 master report
         run: python 07_TOOLS_AND_CONVERSION/Intelligence/build_master_report.py
 
