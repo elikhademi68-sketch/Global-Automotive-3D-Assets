@@ -61,6 +61,10 @@ jobs:
         timeout-minutes: 15
         run: python 07_TOOLS_AND_CONVERSION/Garage/acquire_garage_assets.py
 
+      - name: Report the garage missing assets (placeholder-only slots)
+        if: always()
+        run: python 07_TOOLS_AND_CONVERSION/Garage/report_missing_assets.py
+
       - name: Validate the garage module (shared room, 16 configurations, stored GLBs, customization, fitment, acquired assets)
         run: python 07_TOOLS_AND_CONVERSION/Validation/validate_garage.py
 

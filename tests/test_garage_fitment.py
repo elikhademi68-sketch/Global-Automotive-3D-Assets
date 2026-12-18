@@ -207,9 +207,9 @@ class GarageFitmentTest(unittest.TestCase):
                        "data/garage/fitment/", "usedAttachments", "fitmentVerdicts"):
             self.assertIn(marker, source, f"the app does not use {marker}")
         # The Phase 6.0 room and configurations must still be there.
-        for marker in ("GARAGE-ROOM-BASE-V1", "loadPlacements", "buildComponents",
-                       "applyCustomization", "saveBuild"):
-            self.assertIn(marker, source)
+        for marker in ("room.room_id", "loadPlacements", "buildComponents",
+                       "applyCustomization", "saveBuild", "renderRoomInfo"):
+            self.assertIn(marker, source, f"the Phase 6.0 behaviour marker {marker} is gone")
 
 
 if __name__ == "__main__":
