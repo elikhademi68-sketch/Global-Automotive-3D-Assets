@@ -10,16 +10,16 @@
     "generations": 784,
     "vehicles": 784,
     "catalog_vehicles": 75,
-    "images": 119,
-    "glb_models": 104,
-    "vehicles_with_images": 51,
-    "vehicles_with_glb": 104,
-    "vehicles_with_both": 15,
-    "vehicles_with_neither": 644,
-    "complete_vehicles_verified": 104,
+    "images": 162,
+    "glb_models": 107,
+    "vehicles_with_images": 67,
+    "vehicles_with_glb": 107,
+    "vehicles_with_both": 18,
+    "vehicles_with_neither": 628,
+    "complete_vehicles_verified": 107,
     "rejected_incomplete_models": 0,
-    "image_bytes": 30019246,
-    "glb_bytes": 41783392
+    "image_bytes": 41163440,
+    "glb_bytes": 48260540
   },
   "vehicles": [
     {
@@ -36,8 +36,45 @@
       "country": "United Kingdom",
       "region": "Europe",
       "catalog_vehicle": true,
-      "availability": "neither",
-      "images": [],
+      "availability": "images_only",
+      "images": [
+        {
+          "file": "assets/vehicles/Europe/Aston-Martin/DB11/DB11/images/unclassified-67586111.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Matti Blume",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ABrabus%2C_GIMS_2018%2C_Le_Grand-Saconnex_%281X7A1155%29.jpg",
+          "sha256": "ffa405f9b6d72c0c8328ab8d3e5a797e54ebbbbe3e0bc17eca83b57a1d93da20",
+          "mime": "image/jpeg",
+          "bytes": 201148
+        },
+        {
+          "file": "assets/vehicles/Europe/Aston-Martin/DB11/DB11/images/unclassified-70174640.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Vauxford",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A2018_Aston_Martin_DB11_V8_Automatic_4.0.jpg",
+          "sha256": "21a66eccc299de6835f835819e29da6434be2ffe4f69602a268692536466c799",
+          "mime": "image/jpeg",
+          "bytes": 201169
+        },
+        {
+          "file": "assets/vehicles/Europe/Aston-Martin/DB11/DB11/images/unclassified-77583785.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Matti Blume",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AAston_Martin_DB11_AMR%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS1139%29.jpg",
+          "sha256": "aa4ade865da413fcb0d30a17a8685f9bcffda177499ddf81ba620df0e70b9a06",
+          "mime": "image/jpeg",
+          "bytes": 211484
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Europe/Aston-Martin/DB11/DB11/metadata.json",
       "directory": "assets/vehicles/Europe/Aston-Martin/DB11/DB11"
@@ -284,8 +321,45 @@
       "country": "China",
       "region": "Asia",
       "catalog_vehicle": true,
-      "availability": "neither",
-      "images": [],
+      "availability": "images_only",
+      "images": [
+        {
+          "file": "assets/vehicles/Asia/BYD/Atto-3/first-generation/images/unclassified-128222287.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Alexander Migl",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ABYD_Atto_3_1X7A6454.jpg",
+          "sha256": "2f7494bffafeed494a3083552afac510ffd2465e471f7d32294f27362168f09d",
+          "mime": "image/jpeg",
+          "bytes": 310595
+        },
+        {
+          "file": "assets/vehicles/Asia/BYD/Atto-3/first-generation/images/unclassified-128222302.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Alexander Migl",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ABYD_Atto_3_1X7A6455.jpg",
+          "sha256": "e88384e4f38769024242ac738b84667f98f2f0b9bec7ecf3def3e4658343e86d",
+          "mime": "image/jpeg",
+          "bytes": 265425
+        },
+        {
+          "file": "assets/vehicles/Asia/BYD/Atto-3/first-generation/images/unclassified-128659592.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Alexander Migl",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ABYD_Atto_3_1X7A6491.jpg",
+          "sha256": "e507c54b4eb2b8f9a7692a1d689ce49c01810aedb86af540b9660270f81a49bc",
+          "mime": "image/jpeg",
+          "bytes": 239556
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Asia/BYD/Atto-3/first-generation/metadata.json",
       "directory": "assets/vehicles/Asia/BYD/Atto-3/first-generation"
@@ -324,8 +398,45 @@
       "country": "United States",
       "region": "North America",
       "catalog_vehicle": true,
-      "availability": "neither",
-      "images": [],
+      "availability": "images_only",
+      "images": [
+        {
+          "file": "assets/vehicles/North-America/Chevrolet/Camaro/sixth-generation/images/unclassified-34150283.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "El monty",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AChevrolet_Camaro_Concept_2014_%2827%29.JPG",
+          "sha256": "03c5878176d0ffeeb0ded6ba055f742d818305eaa12050bca8d7e5d09bb5d9cf",
+          "mime": "image/jpeg",
+          "bytes": 175704
+        },
+        {
+          "file": "assets/vehicles/North-America/Chevrolet/Camaro/sixth-generation/images/unclassified-46610182.jpg",
+          "view": "unclassified",
+          "licence": "Public domain",
+          "licence_url": null,
+          "author": "Bull-Doser",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A%2716_Chevrolet_Camaro_Convertible_%28MIAS_%2716%29.jpg",
+          "sha256": "adf655afa3463004e3c7ee063adb6341a573aa864b10e0a74f69879e917139d5",
+          "mime": "image/jpeg",
+          "bytes": 182699
+        },
+        {
+          "file": "assets/vehicles/North-America/Chevrolet/Camaro/sixth-generation/images/unclassified-68954784.jpg",
+          "view": "unclassified",
+          "licence": "CC BY 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by/2.0",
+          "author": "Yahya S. from United States",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AChevrolet_Camaro_2.0_Turbo_%2801%29.jpg",
+          "sha256": "9c394582ac1b87759cb2557fffa1b44ae207ddf1ede42ad8ff913356975b0c16",
+          "mime": "image/jpeg",
+          "bytes": 205196
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/North-America/Chevrolet/Camaro/sixth-generation/metadata.json",
       "directory": "assets/vehicles/North-America/Chevrolet/Camaro/sixth-generation"
@@ -401,8 +512,45 @@
       "country": "France",
       "region": "Europe",
       "catalog_vehicle": true,
-      "availability": "neither",
-      "images": [],
+      "availability": "images_only",
+      "images": [
+        {
+          "file": "assets/vehicles/Europe/Citro-n/C3/third-generation/images/unclassified-52576336.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "El monty",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ACitro%C3%ABn_C3_-_2016_%2817%29.jpg",
+          "sha256": "b6e383a69a372b0bfa04330eef3beb500fb3fee9e5c85434b1771e0c8ea83d47",
+          "mime": "image/jpeg",
+          "bytes": 203725
+        },
+        {
+          "file": "assets/vehicles/Europe/Citro-n/C3/third-generation/images/unclassified-62727605.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Matti Blume",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ACitro%C3%ABn_C3_Aircross%2C_IAA_2017%2C_Frankfurt_%281Y7A3195%29.jpg",
+          "sha256": "fc61ce8a352cf505f9f6ead47031998886a9beb47a333c9b6e8c003c7fa7c706",
+          "mime": "image/jpeg",
+          "bytes": 204259
+        },
+        {
+          "file": "assets/vehicles/Europe/Citro-n/C3/third-generation/images/unclassified-80869520.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Daniele Costantini",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A2016_Citro%C3%ABn_C3_III_%28Ospedalicchio%2C_2019%29.jpg",
+          "sha256": "ebbdbfc398b27a0fa7f4a9321a70de936df647314e52b0812ebbaa7fdfd5af25",
+          "mime": "image/jpeg",
+          "bytes": 464700
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Europe/Citro-n/C3/third-generation/metadata.json",
       "directory": "assets/vehicles/Europe/Citro-n/C3/third-generation"
@@ -555,8 +703,45 @@
       "country": "Italy",
       "region": "Europe",
       "catalog_vehicle": true,
-      "availability": "neither",
-      "images": [],
+      "availability": "images_only",
+      "images": [
+        {
+          "file": "assets/vehicles/Europe/Ferrari/488-GTB/488/images/unclassified-48190178.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "ermell",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AFerrari-Monaco-4071029.jpg",
+          "sha256": "eca14e69aae64f640ca6d868036f13a82a958d2cf553fee6cd94a7c95965e691",
+          "mime": "image/jpeg",
+          "bytes": 217379
+        },
+        {
+          "file": "assets/vehicles/Europe/Ferrari/488-GTB/488/images/unclassified-48190180.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "ermell",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AFerrari-Monaco-4071026.jpg",
+          "sha256": "6bea5489c08f796024988147db4a7e69406e38dc72ce08ec246df3f0ce31c04a",
+          "mime": "image/jpeg",
+          "bytes": 335227
+        },
+        {
+          "file": "assets/vehicles/Europe/Ferrari/488-GTB/488/images/unclassified-48190183.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "ermell",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AFerrari-Monaco-4071021.jpg",
+          "sha256": "1802db90bcb85b9fc15b4d5cb2c7025740911066cccd72ef371509da39d93d0f",
+          "mime": "image/jpeg",
+          "bytes": 148926
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Europe/Ferrari/488-GTB/488/metadata.json",
       "directory": "assets/vehicles/Europe/Ferrari/488-GTB/488"
@@ -729,8 +914,45 @@
       "country": "South Korea",
       "region": "Asia",
       "catalog_vehicle": true,
-      "availability": "neither",
-      "images": [],
+      "availability": "images_only",
+      "images": [
+        {
+          "file": "assets/vehicles/Asia/Genesis/GV80/first-generation/images/unclassified-97297421.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Damian B Oh",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AGenesis_GV80_in_matte_grey.jpg",
+          "sha256": "f7543b75466afc1ce85533405a485a987297472dbc93d70ad0a622beb30c028f",
+          "mime": "image/jpeg",
+          "bytes": 176769
+        },
+        {
+          "file": "assets/vehicles/Asia/Genesis/GV80/first-generation/images/unclassified-100390458.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Alawadhi3000",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A2021_Genesis_GV80.jpg",
+          "sha256": "bb95e28e894278dffdd029ed6469e4a6f0fe91c827afa79787ccd0fd45a93752",
+          "mime": "image/jpeg",
+          "bytes": 261455
+        },
+        {
+          "file": "assets/vehicles/Asia/Genesis/GV80/first-generation/images/unclassified-109896521.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Alexander Migl",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AGenesis_GV80_IAA_2021_1X7A0230.jpg",
+          "sha256": "174c0c22d06d7833f35b05a268c35a870b6e91810ee9a9456a4ba79c07d74d3a",
+          "mime": "image/jpeg",
+          "bytes": 268247
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Asia/Genesis/GV80/first-generation/metadata.json",
       "directory": "assets/vehicles/Asia/Genesis/GV80/first-generation"
@@ -782,6 +1004,30 @@
           "sha256": "e01fe03b4a51014d2be8d017d20b1637e759ad6540e1473cb9f61101f17b3452",
           "mime": "image/jpeg",
           "bytes": 278217
+        },
+        {
+          "file": "assets/vehicles/Asia/Haval/H6/second-generation/images/unclassified-95882286.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Jengtingchen",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AHaval_H6_III_008.jpg",
+          "sha256": "8e81425f9c99316625c2158d80067eca3ec6e1ab5d5c67dfa083d5d4d917a2a5",
+          "mime": "image/jpeg",
+          "bytes": 336700
+        },
+        {
+          "file": "assets/vehicles/Asia/Haval/H6/second-generation/images/unclassified-95882287.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Jengtingchen",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AHaval_H6_III_009.jpg",
+          "sha256": "78cfd2f333cd3078af9e18ca82916e6d772977c8795990120accb5c74007efd0",
+          "mime": "image/jpeg",
+          "bytes": 317914
         }
       ],
       "glb": null,
@@ -802,8 +1048,45 @@
       "country": "Japan",
       "region": "Asia",
       "catalog_vehicle": true,
-      "availability": "neither",
-      "images": [],
+      "availability": "images_only",
+      "images": [
+        {
+          "file": "assets/vehicles/Asia/Honda/Civic/FK/images/unclassified-45140121.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "DLA75",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A2016_Honda_Civic_LX.jpeg",
+          "sha256": "1a7b2b2ec82ceb78ceb57b219db2e3e2e362b9a33454b7209ce2eca6e9d780c4",
+          "mime": "image/jpeg",
+          "bytes": 443295
+        },
+        {
+          "file": "assets/vehicles/Asia/Honda/Civic/FK/images/unclassified-83439225.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Ghostofakina",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A2016%2B_Honda_Civic_sedan_in_Modern_Steel_Metallic%2C_10.27.19.jpg",
+          "sha256": "7d3fda54c4de58fae6e5f6695c5b6f0601969fa2801212c9f199e353646349e8",
+          "mime": "image/jpeg",
+          "bytes": 300617
+        },
+        {
+          "file": "assets/vehicles/Asia/Honda/Civic/FK/images/unclassified-84875643.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Ghostofakina",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A2018_Honda_Civic_%28FC%29_sedan%2C_12.1.18.jpg",
+          "sha256": "4eaae0e24deeda0e1f553dbd358cefa899feadf4c22855142147c7ef6363f6f2",
+          "mime": "image/jpeg",
+          "bytes": 277779
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Asia/Honda/Civic/FK/metadata.json",
       "directory": "assets/vehicles/Asia/Honda/Civic/FK"
@@ -976,8 +1259,45 @@
       "country": "United Kingdom",
       "region": "Europe",
       "catalog_vehicle": true,
-      "availability": "neither",
-      "images": [],
+      "availability": "images_only",
+      "images": [
+        {
+          "file": "assets/vehicles/Europe/Jaguar/F-Type/X152/images/unclassified-113300546.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Alexander Migl",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A2020_Jaguar_F-Type_Convertible_IMG_5821.jpg",
+          "sha256": "21b7f2c64b291d857abeeb17ca53fc5add9149abe470ae86b3901f4c1ae193f9",
+          "mime": "image/jpeg",
+          "bytes": 235997
+        },
+        {
+          "file": "assets/vehicles/Europe/Jaguar/F-Type/X152/images/unclassified-140104300.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Alexander-93",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A2023_Jaguar_F-Type_R75_Convertible_Auto_Zuerich_2023_1X7A1054.jpg",
+          "sha256": "d39c55f687cea6390c8daca611cf3a205cc351e1f0a35453c66d2ce52b7814b0",
+          "mime": "image/jpeg",
+          "bytes": 188924
+        },
+        {
+          "file": "assets/vehicles/Europe/Jaguar/F-Type/X152/images/unclassified-140104310.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Alexander-93",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A2023_Jaguar_F-Type_R75_Convertible_Auto_Zuerich_2023_1X7A1055.jpg",
+          "sha256": "17f7873bd3d2302a224b5deb4ca03310379f91a4d543d0b0158a970f95145310",
+          "mime": "image/jpeg",
+          "bytes": 207863
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Europe/Jaguar/F-Type/X152/metadata.json",
       "directory": "assets/vehicles/Europe/Jaguar/F-Type/X152"
@@ -3929,8 +4249,45 @@
       "country": "Sweden",
       "region": "Europe",
       "catalog_vehicle": true,
-      "availability": "neither",
-      "images": [],
+      "availability": "images_only",
+      "images": [
+        {
+          "file": "assets/vehicles/Europe/Koenigsegg/Agera/Agera/images/unclassified-99440625.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Ank Kumar",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AKoenigsegg_Agera%2C_GIMS_2018_02.jpg",
+          "sha256": "f6096985e8973448ba77aee05cef083da235293feadf9b53b5dc72cc9ed33391",
+          "mime": "image/jpeg",
+          "bytes": 426587
+        },
+        {
+          "file": "assets/vehicles/Europe/Koenigsegg/Agera/Agera/images/unclassified-99440626.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Ank Kumar",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AKoenigsegg_Agera%2C_GIMS_2018_01.jpg",
+          "sha256": "c5eede99fb23d307533ab6ecb900542f6a61ce5032ee9c2467e8e78dccb897e2",
+          "mime": "image/jpeg",
+          "bytes": 445194
+        },
+        {
+          "file": "assets/vehicles/Europe/Koenigsegg/Agera/Agera/images/unclassified-99440631.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Ank Kumar",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AKoenigsegg_Agera%2C_GIMS_2018_03.jpg",
+          "sha256": "f0ab025f420aa7eefb014b760a9b4ecd5e90c06d87e643358c195a30b701a6bd",
+          "mime": "image/jpeg",
+          "bytes": 454469
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Europe/Koenigsegg/Agera/Agera/metadata.json",
       "directory": "assets/vehicles/Europe/Koenigsegg/Agera/Agera"
@@ -4103,8 +4460,45 @@
       "country": "Japan",
       "region": "Asia",
       "catalog_vehicle": true,
-      "availability": "neither",
-      "images": [],
+      "availability": "images_only",
+      "images": [
+        {
+          "file": "assets/vehicles/Asia/Lexus/RX/AL20/images/unclassified-50808340.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Navigator84",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ALexus_RX_AL20_001_China_2016-04-16.jpg",
+          "sha256": "e7152573623ce9fa91520b58949ae669b39732a352ab3391f9a093374a1cf970",
+          "mime": "image/jpeg",
+          "bytes": 175124
+        },
+        {
+          "file": "assets/vehicles/Asia/Lexus/RX/AL20/images/unclassified-50808344.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Navigator84",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ALexus_RX_AL20_002_China_2016-04-16.jpg",
+          "sha256": "5a42913e4668a471a555c696ef8bd3cecce3d0594cb1580769d58b8d420fa3af",
+          "mime": "image/jpeg",
+          "bytes": 163164
+        },
+        {
+          "file": "assets/vehicles/Asia/Lexus/RX/AL20/images/interior-90606054.jpg",
+          "view": "interior",
+          "licence": "CC BY 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by/2.0",
+          "author": "Kārlis Dambrāns",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ALexus_RX_2016_interior_%28AL20%29.jpg",
+          "sha256": "0b6e3ecd90c676fbbfb2095fecaddcc582a81da7194b337cad35d5aa820d8415",
+          "mime": "image/jpeg",
+          "bytes": 263247
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Asia/Lexus/RX/AL20/metadata.json",
       "directory": "assets/vehicles/Asia/Lexus/RX/AL20"
@@ -4431,8 +4825,45 @@
       "country": "China",
       "region": "Asia",
       "catalog_vehicle": true,
-      "availability": "neither",
-      "images": [],
+      "availability": "images_only",
+      "images": [
+        {
+          "file": "assets/vehicles/Asia/MG/HS/first-generation/images/unclassified-111637979.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Alexander Migl",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AMG_HS_PHEV_IMG_5526.jpg",
+          "sha256": "d7de66d188c94d79cd829ca553295c343f90be8c04fa146ae67db5ded3db707a",
+          "mime": "image/jpeg",
+          "bytes": 208198
+        },
+        {
+          "file": "assets/vehicles/Asia/MG/HS/first-generation/images/unclassified-118252518.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Dinkun Chen",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AMG_HS_China.jpg",
+          "sha256": "3a120edfb650b8d2ccec65f52243115956c9ca9ce06ffa0c6274c1595a339c95",
+          "mime": "image/jpeg",
+          "bytes": 276355
+        },
+        {
+          "file": "assets/vehicles/Asia/MG/HS/first-generation/images/unclassified-127692045.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "JustAnotherCarDesigner",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AMG_HS_PHEV_002.jpg",
+          "sha256": "d0b019dfdc7dd0c6e4481661c4397e94fd14cc5ba0b3f176e120f67434480ef9",
+          "mime": "image/jpeg",
+          "bytes": 341599
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Asia/MG/HS/first-generation/metadata.json",
       "directory": "assets/vehicles/Asia/MG/HS/first-generation"
@@ -4904,9 +5335,33 @@
       "country": "Unknown",
       "region": "World",
       "catalog_vehicle": false,
-      "availability": "neither",
-      "images": [],
-      "glb": null,
+      "availability": "images_and_glb",
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-Classic-Sedan/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "licence": "CC0-1.0",
+          "licence_url": null,
+          "author": null,
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/1950s-classic-sedan",
+          "sha256": "7ba279600ff478f6b3d15f9c9a62b58439658688eac2940df8c65c583dd5e835",
+          "mime": "image/webp",
+          "bytes": 12376
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-Classic-Sedan/unspecified/3d/mint-originals-1950s-Classic-Sedan.glb",
+        "licence": "CC0-1.0",
+        "sha256": "114957c523e1c11ef6c09e38fa579169962f45570495e8ba6ff407846d909995",
+        "bytes": 2012356,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19420,
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/1950s-classic-sedan",
+        "asset_id": "G3D-MINT-VEH-1950S-CLASSIC-SEDAN"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-Classic-Sedan/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-Classic-Sedan/unspecified"
     },
@@ -4924,9 +5379,33 @@
       "country": "Unknown",
       "region": "World",
       "catalog_vehicle": false,
-      "availability": "neither",
-      "images": [],
-      "glb": null,
+      "availability": "images_and_glb",
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-Classic-Station-Wagon/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "licence": "CC0-1.0",
+          "licence_url": null,
+          "author": null,
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/1950s-classic-station-wagon",
+          "sha256": "7c1ae59261b21687cd7a7d9c5a9729324b2d972debf04ba0e45c4f806f070418",
+          "mime": "image/webp",
+          "bytes": 13036
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-Classic-Station-Wagon/unspecified/3d/mint-originals-1950s-Classic-Station-Wagon.glb",
+        "licence": "CC0-1.0",
+        "sha256": "f42a2fdae5fe6eeeb93aa9de95e1742fad2980a98fe5ffd09582c25ab675b872",
+        "bytes": 2750052,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19918,
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/1950s-classic-station-wagon",
+        "asset_id": "G3D-MINT-VEH-1950S-CLASSIC-STATION-WAGON"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-Classic-Station-Wagon/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-Classic-Station-Wagon/unspecified"
     },
@@ -4944,9 +5423,33 @@
       "country": "Unknown",
       "region": "World",
       "catalog_vehicle": false,
-      "availability": "neither",
-      "images": [],
-      "glb": null,
+      "availability": "images_and_glb",
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-European-Sports-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "licence": "CC0-1.0",
+          "licence_url": null,
+          "author": null,
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/1950s-european-sports-car",
+          "sha256": "909a3e81df0a57022e8479a5dde84df0246e1d2bb085de6852cbc5d9fe3dbea0",
+          "mime": "image/webp",
+          "bytes": 9560
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-European-Sports-Car/unspecified/3d/mint-originals-1950s-European-Sports-Car.glb",
+        "licence": "CC0-1.0",
+        "sha256": "378eeec3f59d2b1443318258d8d5ad98233fa56fd19eb29f613c2604e19900e1",
+        "bytes": 1714740,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19822,
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/1950s-european-sports-car",
+        "asset_id": "G3D-MINT-VEH-1950S-EUROPEAN-SPORTS-CAR"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-European-Sports-Car/unspecified/metadata.json",
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1950s-European-Sports-Car/unspecified"
     },
@@ -17184,8 +17687,45 @@
       "country": "Japan",
       "region": "Asia",
       "catalog_vehicle": true,
-      "availability": "neither",
-      "images": [],
+      "availability": "images_only",
+      "images": [
+        {
+          "file": "assets/vehicles/Asia/Mitsubishi/Outlander/GN/images/unclassified-110985566.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Anonymousfox36",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AMitsubishi_Outlander_IMG001.jpg",
+          "sha256": "dce85917bddb312a8422e3ea3a515dbc71fb2713533edc835c66fa8dcb25115f",
+          "mime": "image/jpeg",
+          "bytes": 432580
+        },
+        {
+          "file": "assets/vehicles/Asia/Mitsubishi/Outlander/GN/images/unclassified-114595489.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Mariordo (Mario Roberto Durán Ortiz)",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AMitsubishi_Outlander_PHEV_CRI_08_2021_0611.jpg",
+          "sha256": "00390403515bd17f078c0c7e34a3d9b015145a633ca80ca5e75b8b302e023bf3",
+          "mime": "image/jpeg",
+          "bytes": 345437
+        },
+        {
+          "file": "assets/vehicles/Asia/Mitsubishi/Outlander/GN/images/unclassified-114595492.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Mariordo (Mario Roberto Durán Ortiz)",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AMitsubishi_Outlander_PHEV_CRI_12_2021_2704.jpg",
+          "sha256": "4865e9b30f9227abc6a6e9381134fa80ebcd388ad135898d1dd0b1616b36ab8c",
+          "mime": "image/jpeg",
+          "bytes": 391854
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Asia/Mitsubishi/Outlander/GN/metadata.json",
       "directory": "assets/vehicles/Asia/Mitsubishi/Outlander/GN"
@@ -17877,8 +18417,33 @@
       "country": "India",
       "region": "Asia",
       "catalog_vehicle": true,
-      "availability": "neither",
-      "images": [],
+      "availability": "images_only",
+      "images": [
+        {
+          "file": "assets/vehicles/Asia/Tata-Motors/Nexon/first-generation/images/unclassified-65445112.jpg",
+          "view": "unclassified",
+          "licence": "Public domain",
+          "licence_url": null,
+          "author": "Keithkberger",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ATata_Nexon_Blue_Dual_Tone.jpg",
+          "sha256": "2353e546f3657ef20b73ffc7a4572537c70811dd1317fdd59484aa5cf0cc6cff",
+          "mime": "image/jpeg",
+          "bytes": 289595
+        },
+        {
+          "file": "assets/vehicles/Asia/Tata-Motors/Nexon/first-generation/images/unclassified-71053119.jpg",
+          "view": "unclassified",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Vauxford",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A2018_Tata_Nexon_XM.jpg",
+          "sha256": "bb2541a943f29481f675a53fb7361f5fdcdb5ef36c8af2279c9b085641bff767",
+          "mime": "image/jpeg",
+          "bytes": 313067
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Asia/Tata-Motors/Nexon/first-generation/metadata.json",
       "directory": "assets/vehicles/Asia/Tata-Motors/Nexon/first-generation"
