@@ -70,13 +70,12 @@ jobs:
           for attempt in 1 2 3 4; do
             if git push; then exit 0; fi
             git fetch origin main
-            git merge --no-edit origin/main || { git merge --abort; sleep 5; continue; }
+            git merge --no-edit origin/main || git merge --abort
             git add OBD_AUTOMOTIVE_AUDIO
-            if git diff --cached --quiet; then
-              echo "origin/main already carries the audio tree"
-              exit 0
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: audio phase 1.1 QA screen, quarantine and reports" || true
             fi
-            git commit -m "chore: audio phase 1.1 QA screen, quarantine and reports" || true
+            sleep 3
           done
           echo "could not push the audio dataset after 4 attempts"
           exit 1
