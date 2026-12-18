@@ -223,6 +223,42 @@ the repository defines.
   processing, and decodes the SimReady meshopt/quantized components with
   `MeshoptDecoder`, exactly as the main viewer does.
 
+## What was checked, and what the checks found
+
+CI (`validate.yml`) runs the generator, the builder, the garage validator and the
+repository test suite on every push. The first run reported 69 errors and they
+were all one real defect: the generated GLBs kept each part's offset in the node
+translation, so the accessor bounds described a single part instead of the whole
+asset and the measured extents did not match the metadata. The generator now
+stores every part in its assembled position, the part centre stays in the node
+extras, and the validator checks the GLB bounds min/max and the part names
+against the spec. The library then validated clean: 0 errors, 16 configurations
+on 1 room, 39 equipment GLBs, 15 features, 124 library options, 97 vehicles and
+287 placements checked (no overlap, every wall item flush, every bay item inside
+the bay).
+
+The application was then driven in a browser at a pinned commit
+(`garage/index.html?config=oil_change_design_01`):
+
+* the page loaded the index (16 designs, 15 features, 124 options, 97 vehicles)
+  and the shared room, then the 17 placements of that configuration — 12 GLBs in
+  the cache, no error; a first run from the live page returned 404 for the
+  configuration because the repo-root paths in the data resolved one folder too
+  deep from `/garage/`, which is why the app now reads them through `dataUrl`
+  (`../data/...`);
+* opening the tuning studio and selecting the Khronos concept car loaded its
+  GLB (213,347 triangles, 97 meshes) with 8 separable roles — body 15, glass 5,
+  headlight 2, interior 34, mirror 6, roof 1, taillight 2, wheel 12 — and 11 of
+  the 15 customizations enabled;
+* the customization panel reported 6 active changes (body paint, metallic
+  finish, medium tint, interior colour, wheel replacement, −0.04 m stance) and
+  the scene summary confirmed they were real: **16 component GLBs added** to the
+  scene (12 wheel replacements, 1 spoiler, 2 side skirts, 1 exhaust) while **12
+  original wheel meshes were hidden** — a mesh swap, not a colour change;
+* the rear of the vehicle was taken from its two taillight meshes
+  (`rear taken from the taillight meshes (2 mesh(es))`, sign −1), which is what
+  the spoiler and exhaust placement uses.
+
 ## CI
 
 `validate.yml` now also generates the garage GLBs, builds the garage data and
