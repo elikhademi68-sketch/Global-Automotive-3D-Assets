@@ -1,0 +1,225 @@
+{
+  "schema_version": "1.0",
+  "workstream": "obd-ai-diagnostics-preparation",
+  "phase": "phase2_validation",
+  "generated_by": "OBD_DIAGNOSTICS_PREP/tools/phase2_validate.py",
+  "generated_on": "2026-12-18",
+  "evidence_date": "2026-12-18",
+  "status": "failed",
+  "summary": {
+    "json_files_checked": 12,
+    "schemas_checked": 12,
+    "schema_failures": 1,
+    "errors": 10,
+    "warnings": 1,
+    "checks": 10,
+    "checks_failed": 0
+  },
+  "schema_results": [
+    {
+      "file": "OBD_DIAGNOSTICS_PREP/data/workstream_a/asset_index.json",
+      "schema": "OBD_DIAGNOSTICS_PREP/schemas/workstream_a_asset_index.schema.json",
+      "phase": "phase1",
+      "status": "passed",
+      "errors": []
+    },
+    {
+      "file": "OBD_DIAGNOSTICS_PREP/data/workstream_b/dtc_knowledge_base.json",
+      "schema": "OBD_DIAGNOSTICS_PREP/schemas/workstream_b_dtc_kb.schema.json",
+      "phase": "phase1",
+      "status": "passed",
+      "errors": []
+    },
+    {
+      "file": "OBD_DIAGNOSTICS_PREP/data/workstream_c/screen_specs.json",
+      "schema": "OBD_DIAGNOSTICS_PREP/schemas/workstream_c_screen_specs.schema.json",
+      "phase": "phase1",
+      "status": "passed",
+      "errors": []
+    },
+    {
+      "file": "OBD_DIAGNOSTICS_PREP/data/workstream_d/iran_vehicle_coverage.json",
+      "schema": "OBD_DIAGNOSTICS_PREP/schemas/workstream_d_iran_vehicles.schema.json",
+      "phase": "phase1",
+      "status": "passed",
+      "errors": []
+    },
+    {
+      "file": "OBD_DIAGNOSTICS_PREP/data/workstream_b/dtc_knowledge_base_phase2.json",
+      "schema": "OBD_DIAGNOSTICS_PREP/schemas/phase2_dtc_kb.schema.json",
+      "phase": "phase2",
+      "status": "passed",
+      "errors": []
+    },
+    {
+      "file": "OBD_DIAGNOSTICS_PREP/data/phase2/asset_intelligence_audit.json",
+      "schema": "OBD_DIAGNOSTICS_PREP/schemas/phase2_asset_audit.schema.json",
+      "phase": "phase2",
+      "status": "passed",
+      "errors": []
+    },
+    {
+      "file": "OBD_DIAGNOSTICS_PREP/data/phase2/dtc_relationships.json",
+      "schema": "OBD_DIAGNOSTICS_PREP/schemas/phase2_dtc_relationships.schema.json",
+      "phase": "phase2",
+      "status": "passed",
+      "errors": []
+    },
+    {
+      "file": "OBD_DIAGNOSTICS_PREP/data/phase2/compatibility_evidence_matrix.json",
+      "schema": "OBD_DIAGNOSTICS_PREP/schemas/phase2_compatibility_matrix.schema.json",
+      "phase": "phase2",
+      "status": "passed",
+      "errors": []
+    },
+    {
+      "file": "OBD_DIAGNOSTICS_PREP/data/phase2/dtc_coverage_report.json",
+      "schema": "OBD_DIAGNOSTICS_PREP/schemas/phase2_dtc_coverage.schema.json",
+      "phase": "phase2",
+      "status": "passed",
+      "errors": []
+    },
+    {
+      "file": "OBD_DIAGNOSTICS_PREP/WORKSTREAM_MANIFEST.json",
+      "schema": "OBD_DIAGNOSTICS_PREP/schemas/workstream_manifest.schema.json",
+      "phase": "meta",
+      "status": "passed",
+      "errors": []
+    },
+    {
+      "file": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json",
+      "schema": "OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json",
+      "phase": "meta",
+      "status": "failed",
+      "errors": [
+        "sources/2: 'licence_note' is a required property",
+        "sources/3: 'licence_note' is a required property",
+        "sources/9: 'licence_note' is a required property",
+        "sources/10: 'licence_note' is a required property",
+        "sources/21: 'licence_note' is a required property",
+        "sources/22: 'licence_note' is a required property",
+        "sources/23: 'licence_note' is a required property",
+        "sources/24: 'licence_note' is a required property",
+        "sources/25: 'licence_note' is a required property",
+        "sources/26: 'licence_note' is a required property"
+      ]
+    },
+    {
+      "file": "OBD_DIAGNOSTICS_PREP/data/workstream_b/verification_model.json",
+      "schema": "OBD_DIAGNOSTICS_PREP/schemas/verification_model.schema.json",
+      "phase": "meta",
+      "status": "passed",
+      "errors": []
+    }
+  ],
+  "checks": [
+    {
+      "check_id": "phase1_asset_index",
+      "title": "Workstream A index counts, acquired/candidate separation and references",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "check_id": "dtc_kb_base",
+      "title": "DTC rules and references in OBD_DIAGNOSTICS_PREP/data/workstream_b/dtc_knowledge_base.json",
+      "status": "passed",
+      "detail": "36 records"
+    },
+    {
+      "check_id": "dtc_kb_phase2",
+      "title": "DTC rules and references in OBD_DIAGNOSTICS_PREP/data/workstream_b/dtc_knowledge_base_phase2.json",
+      "status": "passed",
+      "detail": "454 records"
+    },
+    {
+      "check_id": "ux_screens",
+      "title": "Seven UX screens and data-binding files",
+      "status": "passed",
+      "detail": "7 screens"
+    },
+    {
+      "check_id": "vehicle_coverage",
+      "title": "Workstream D counts, duplicate ids and evidence refs",
+      "status": "passed",
+      "detail": "37 vehicles"
+    },
+    {
+      "check_id": "phase2_dtc_kb",
+      "title": "Phase 2 expanded DTC knowledge base includes base records and preserves possible-only causes",
+      "status": "passed",
+      "detail": "454 records"
+    },
+    {
+      "check_id": "dtc_relationships",
+      "title": "DTC relationships match the expanded KB and procedure ids",
+      "status": "passed",
+      "detail": "454 relationships, 10 procedures"
+    },
+    {
+      "check_id": "asset_audit",
+      "title": "Asset intelligence audit covers 1054 diagnostic assets",
+      "status": "passed",
+      "detail": "1054 audited"
+    },
+    {
+      "check_id": "compatibility_matrix",
+      "title": "Compatibility matrix makes no compatibility claim and links every evidence entry to the source manifest",
+      "status": "passed",
+      "detail": "37 vehicles"
+    },
+    {
+      "check_id": "dtc_coverage",
+      "title": "DTC coverage report matches the expanded KB",
+      "status": "passed",
+      "detail": ""
+    }
+  ],
+  "errors": [
+    {
+      "check": "schemas",
+      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/2] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
+    },
+    {
+      "check": "schemas",
+      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/3] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
+    },
+    {
+      "check": "schemas",
+      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/9] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
+    },
+    {
+      "check": "schemas",
+      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/10] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
+    },
+    {
+      "check": "schemas",
+      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/21] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
+    },
+    {
+      "check": "schemas",
+      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/22] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
+    },
+    {
+      "check": "schemas",
+      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/23] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
+    },
+    {
+      "check": "schemas",
+      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/24] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
+    },
+    {
+      "check": "schemas",
+      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/25] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
+    },
+    {
+      "check": "schemas",
+      "message": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json [sources/26] against OBD_DIAGNOSTICS_PREP/schemas/source_manifest.schema.json: 'licence_note' is a required property"
+    }
+  ],
+  "warnings": [
+    {
+      "check": "manifest",
+      "message": "WORKSTREAM_MANIFEST has no phase2 section yet"
+    }
+  ]
+}

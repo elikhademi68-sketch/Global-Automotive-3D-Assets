@@ -1,0 +1,773 @@
+{
+  "schema_version": "1.0",
+  "workstream": "obd-ai-diagnostics-preparation",
+  "phase": "phase2_dtc_coverage",
+  "generated_by": "OBD_DIAGNOSTICS_PREP/tools/phase2_expand_dtc.py",
+  "generated_on": "2026-12-18",
+  "evidence_date": "2026-12-18",
+  "obdex_database": {
+    "url": "https://foerbsnavi.github.io/OBDex/generic.min.json",
+    "licence": "CC0 per OBDex README",
+    "total_codes": 9533,
+    "reviewed_codes": 9533,
+    "reviewed_date_examples": [
+      "2026-10-09",
+      "2026-10-10",
+      "2026-10-11",
+      "2026-10-12",
+      "2026-10-13"
+    ]
+  },
+  "coverage": {
+    "base_records": 36,
+    "expanded_records": 454,
+    "added_records": 418,
+    "by_category": {
+      "B": {
+        "obdex_reviewed_codes": 323,
+        "kb_records": 20,
+        "coverage_fraction": 0.0619
+      },
+      "C": {
+        "obdex_reviewed_codes": 626,
+        "kb_records": 22,
+        "coverage_fraction": 0.0351
+      },
+      "P": {
+        "obdex_reviewed_codes": 7355,
+        "kb_records": 390,
+        "coverage_fraction": 0.053
+      },
+      "U": {
+        "obdex_reviewed_codes": 1229,
+        "kb_records": 22,
+        "coverage_fraction": 0.0179
+      }
+    },
+    "families": [
+      {
+        "family": "C05",
+        "category": "C",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P01",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 74,
+        "coverage_fraction": 0.2891
+      },
+      {
+        "family": "P02",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 40,
+        "coverage_fraction": 0.1562
+      },
+      {
+        "family": "P04",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 72,
+        "coverage_fraction": 0.2812
+      },
+      {
+        "family": "P05",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 21,
+        "coverage_fraction": 0.082
+      },
+      {
+        "family": "P06",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 26,
+        "coverage_fraction": 0.1016
+      },
+      {
+        "family": "P07",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 56,
+        "coverage_fraction": 0.2188
+      },
+      {
+        "family": "P0A",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P0B",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P0C",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P0D",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P20",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P21",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P22",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P23",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P24",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P25",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P26",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P2A",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P2B",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P2C",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P00",
+        "category": "P",
+        "obdex_reviewed_codes": 255,
+        "kb_records": 31,
+        "coverage_fraction": 0.1216
+      },
+      {
+        "family": "P0E",
+        "category": "P",
+        "obdex_reviewed_codes": 255,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P2D",
+        "category": "P",
+        "obdex_reviewed_codes": 254,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P03",
+        "category": "P",
+        "obdex_reviewed_codes": 253,
+        "kb_records": 64,
+        "coverage_fraction": 0.253
+      },
+      {
+        "family": "P28",
+        "category": "P",
+        "obdex_reviewed_codes": 247,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P27",
+        "category": "P",
+        "obdex_reviewed_codes": 242,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P08",
+        "category": "P",
+        "obdex_reviewed_codes": 234,
+        "kb_records": 6,
+        "coverage_fraction": 0.0256
+      },
+      {
+        "family": "P2E",
+        "category": "P",
+        "obdex_reviewed_codes": 192,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "U01",
+        "category": "U",
+        "obdex_reviewed_codes": 182,
+        "kb_records": 2,
+        "coverage_fraction": 0.011
+      },
+      {
+        "family": "U04",
+        "category": "U",
+        "obdex_reviewed_codes": 181,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "U02",
+        "category": "U",
+        "obdex_reviewed_codes": 174,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "U05",
+        "category": "U",
+        "obdex_reviewed_codes": 161,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "U06",
+        "category": "U",
+        "obdex_reviewed_codes": 160,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P34",
+        "category": "P",
+        "obdex_reviewed_codes": 155,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "B00",
+        "category": "B",
+        "obdex_reviewed_codes": 152,
+        "kb_records": 20,
+        "coverage_fraction": 0.1316
+      },
+      {
+        "family": "P09",
+        "category": "P",
+        "obdex_reviewed_codes": 147,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "U35",
+        "category": "U",
+        "obdex_reviewed_codes": 119,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "C00",
+        "category": "C",
+        "obdex_reviewed_codes": 116,
+        "kb_records": 22,
+        "coverage_fraction": 0.1897
+      },
+      {
+        "family": "U00",
+        "category": "U",
+        "obdex_reviewed_codes": 116,
+        "kb_records": 20,
+        "coverage_fraction": 0.1724
+      },
+      {
+        "family": "C06",
+        "category": "C",
+        "obdex_reviewed_codes": 115,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "U03",
+        "category": "U",
+        "obdex_reviewed_codes": 80,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "B01",
+        "category": "B",
+        "obdex_reviewed_codes": 75,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "U30",
+        "category": "U",
+        "obdex_reviewed_codes": 55,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "C02",
+        "category": "C",
+        "obdex_reviewed_codes": 36,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "B02",
+        "category": "B",
+        "obdex_reviewed_codes": 32,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "C01",
+        "category": "C",
+        "obdex_reviewed_codes": 21,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "C03",
+        "category": "C",
+        "obdex_reviewed_codes": 20,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "C08",
+        "category": "C",
+        "obdex_reviewed_codes": 18,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "B05",
+        "category": "B",
+        "obdex_reviewed_codes": 17,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "C09",
+        "category": "C",
+        "obdex_reviewed_codes": 16,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "C04",
+        "category": "C",
+        "obdex_reviewed_codes": 15,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "B03",
+        "category": "B",
+        "obdex_reviewed_codes": 14,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "C07",
+        "category": "C",
+        "obdex_reviewed_codes": 13,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "B08",
+        "category": "B",
+        "obdex_reviewed_codes": 12,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "B04",
+        "category": "B",
+        "obdex_reviewed_codes": 8,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "B09",
+        "category": "B",
+        "obdex_reviewed_codes": 8,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "B06",
+        "category": "B",
+        "obdex_reviewed_codes": 3,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "B07",
+        "category": "B",
+        "obdex_reviewed_codes": 2,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P0F",
+        "category": "P",
+        "obdex_reviewed_codes": 1,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "U09",
+        "category": "U",
+        "obdex_reviewed_codes": 1,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      }
+    ],
+    "missing_families_with_zero_kb_coverage": [
+      {
+        "family": "C05",
+        "category": "C",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P0A",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P0B",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P0C",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P0D",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P20",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P21",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P22",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P23",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P24",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P25",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P26",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P2A",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P2B",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P2C",
+        "category": "P",
+        "obdex_reviewed_codes": 256,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P0E",
+        "category": "P",
+        "obdex_reviewed_codes": 255,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P2D",
+        "category": "P",
+        "obdex_reviewed_codes": 254,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P28",
+        "category": "P",
+        "obdex_reviewed_codes": 247,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P27",
+        "category": "P",
+        "obdex_reviewed_codes": 242,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P2E",
+        "category": "P",
+        "obdex_reviewed_codes": 192,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "U04",
+        "category": "U",
+        "obdex_reviewed_codes": 181,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "U02",
+        "category": "U",
+        "obdex_reviewed_codes": 174,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "U05",
+        "category": "U",
+        "obdex_reviewed_codes": 161,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "U06",
+        "category": "U",
+        "obdex_reviewed_codes": 160,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P34",
+        "category": "P",
+        "obdex_reviewed_codes": 155,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "P09",
+        "category": "P",
+        "obdex_reviewed_codes": 147,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "U35",
+        "category": "U",
+        "obdex_reviewed_codes": 119,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "C06",
+        "category": "C",
+        "obdex_reviewed_codes": 115,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "U03",
+        "category": "U",
+        "obdex_reviewed_codes": 80,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "B01",
+        "category": "B",
+        "obdex_reviewed_codes": 75,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "U30",
+        "category": "U",
+        "obdex_reviewed_codes": 55,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "C02",
+        "category": "C",
+        "obdex_reviewed_codes": 36,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "B02",
+        "category": "B",
+        "obdex_reviewed_codes": 32,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "C01",
+        "category": "C",
+        "obdex_reviewed_codes": 21,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "C03",
+        "category": "C",
+        "obdex_reviewed_codes": 20,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "C08",
+        "category": "C",
+        "obdex_reviewed_codes": 18,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "B05",
+        "category": "B",
+        "obdex_reviewed_codes": 17,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "C09",
+        "category": "C",
+        "obdex_reviewed_codes": 16,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "C04",
+        "category": "C",
+        "obdex_reviewed_codes": 15,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      },
+      {
+        "family": "B03",
+        "category": "B",
+        "obdex_reviewed_codes": 14,
+        "kb_records": 0,
+        "coverage_fraction": 0.0
+      }
+    ],
+    "missing_codes_seed_not_in_obdex": [],
+    "relationship_gaps": {
+      "codes_without_sensor_pids": 0,
+      "codes_without_related_components": 0,
+      "codes_without_component_asset_examples": 406,
+      "codes_without_obdex_related_codes": 36,
+      "total_relationships": 454
+    }
+  },
+  "notes": [
+    "Coverage is measured against all reviewed OBDex generic codes; it is not a claim of OEM completeness.",
+    "The expanded KB is a curated subset, not all 9,533 codes.",
+    "OBDex sources were not re-fetched; every record keeps its reviewed date and first three source URLs.",
+    "Generic causes remain possible causes; no confirmed fault exists."
+  ]
+}

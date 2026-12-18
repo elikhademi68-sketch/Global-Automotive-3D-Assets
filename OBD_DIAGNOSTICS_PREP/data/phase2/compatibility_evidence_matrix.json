@@ -1,0 +1,1079 @@
+{
+  "schema_version": "1.0",
+  "workstream": "obd-ai-diagnostics-preparation",
+  "phase": "phase2_compatibility_evidence",
+  "generated_by": "OBD_DIAGNOSTICS_PREP/tools/phase2_build_compatibility_matrix.py",
+  "generated_on": "2026-12-18",
+  "evidence_date": "2026-12-18",
+  "title": "Iran Vehicle Compatibility Evidence Matrix — Phase 2",
+  "rule": "No compatibility is claimed from a vehicle or engine name alone. Every entry has compatibility_claimed=false. Evidence gaps are kept explicit.",
+  "confidence_levels": {
+    "high": "Primary manufacturer/regulator document or a vehicle read; not achieved in this phase.",
+    "medium": "Specific model/engine table or an encyclopedic source naming the system; still not field-verified for an Iran-market ECU.",
+    "low": "Search overview/snippet, seller/parts listing or general statement; a lead needing confirmation.",
+    "none": "No ECU or protocol evidence found in reviewed sources."
+  },
+  "source_confidence_note": "source_confidence scores the source itself; applicability_confidence scores whether it applies to this exact Iranian vehicle/ECU. Both are recorded per evidence item.",
+  "priority_note": "Priority order is a research ordering from the existing Iran-market vehicle records, not a sales ranking.",
+  "counts": {
+    "vehicles": 37,
+    "vehicles_with_ecu_evidence": 7,
+    "vehicles_with_protocol_evidence": 6,
+    "vehicles_with_model_equivalence_evidence": 1,
+    "vehicles_with_any_evidence": 11,
+    "vehicles_with_low_confidence_only": 11,
+    "compatibility_claims": 0
+  },
+  "vehicles": [
+    {
+      "vehicle_id": "Samand",
+      "priority_rank": 1,
+      "make": "IKCO",
+      "manufacturer": "Iran Khodro (IKCO)",
+      "manufacturer_group": "domestic",
+      "model": "Samand",
+      "engine_variants": [
+        "1.8 L PSA XU7JP/L3 I4 (100 hp)",
+        "1.8 L PSA XU7JP4/L4 I4 (110 hp)",
+        "1.6 L PSA TU5JP4 I4 (110 hp)",
+        "1.7 L IKCO EF7 I4 (113 hp; petrol and CNG variants)"
+      ],
+      "engine_variants_evidence_refs": [
+        "src-wikipedia-ikco-samand"
+      ],
+      "ecu_evidence": [
+        {
+          "evidence_id": "ev-samand-ef7-calibration",
+          "kind": "ecu_calibration_family",
+          "claim": "Wikipedia IKCO EF engines lists ECM/calibration families under EF7 technical details: Bosch ME 7.4.9NG / FC34ME and Siemens SIM2K-48VR",
+          "evidence_ref": "src-wikipedia-ikco-ef-engines",
+          "scope": "Samand with EF7 engine family",
+          "source_confidence": "medium",
+          "applicability_confidence": "low",
+          "verification_status": "secondary_tertiary_not_field_verified",
+          "limitations": "The article carries a maintenance notice. These are calibration-family names, not ECU part numbers; they apply to the EF7 engine family in a Samand and are not confirmed for every year or trim."
+        },
+        {
+          "evidence_id": "ev-samand-ef7-service-doc-title",
+          "kind": "ecu_family",
+          "claim": "Search result snippet names a Scribd document: '0101044-Fuel Injection System-Samand LX Petrol EF7 Bosch ME7.4.9'",
+          "evidence_ref": "src-google-search-samand-ef7",
+          "scope": "Samand LX petrol EF7",
+          "source_confidence": "low",
+          "applicability_confidence": "low",
+          "verification_status": "search_result_snippet_unverified",
+          "limitations": "The Scribd document was not opened; only its search result title is visible. Treat as a lead for a Samand LX petrol EF7 service document."
+        },
+        {
+          "evidence_id": "ev-samand-cng-siemens-ci4",
+          "kind": "ecu_family",
+          "claim": "Search snippet: hobDrive changelog lists 'IKCO Samand CNG units Siemens CI4 (DTC only)'",
+          "evidence_ref": "src-google-search-samand-kwp",
+          "scope": "Samand CNG units per snippet",
+          "source_confidence": "low",
+          "applicability_confidence": "low",
+          "verification_status": "search_result_snippet_unverified",
+          "limitations": "Snippet only, source page not read. The snippet names CNG units and says DTC only; it is not a full OBD-II capability claim."
+        }
+      ],
+      "protocol_evidence": [
+        {
+          "evidence_id": "ev-samand-ef7-kwp2000",
+          "kind": "obd_protocol",
+          "claim": "AI overview states the Bosch ME7.4.9 ECU in the IKCO Samand EF7 communicates via ISO 14230-4 (KWP2000) over K-Line",
+          "evidence_ref": "src-google-search-samand-ef7",
+          "scope": "Samand EF7 with Bosch ME7.4.9 per overview",
+          "source_confidence": "low",
+          "applicability_confidence": "low",
+          "verification_status": "search_engine_ai_overview_unverified",
+          "limitations": "AI overview is generated text, not a fetched primary document. Confirm with adapter protocol detection and Mode 01 PID 1C; no compatibility claim."
+        },
+        {
+          "evidence_id": "ev-samand-non-siemens-iso",
+          "kind": "obd_protocol",
+          "claim": "Search snippet: trip-computer compatibility PDFs list Samand (except Siemens) 2006 1.8 under ISO 9141/ISO 14230 columns",
+          "evidence_ref": "src-google-search-samand-kwp",
+          "scope": "Samand (except Siemens) 2006 1.8 per snippet",
+          "source_confidence": "low",
+          "applicability_confidence": "low",
+          "verification_status": "search_result_snippet_unverified",
+          "limitations": "The PDFs were not read; the table column context is not confirmed. Do not treat as a verified ECU or model-specific protocol."
+        }
+      ],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "low",
+      "evidence_count": 5,
+      "gaps": [
+        "all evidence is low applicability (not verified for this exact vehicle/ECU)"
+      ],
+      "existing_record": "data/iran_vehicles/Samand.json"
+    },
+    {
+      "vehicle_id": "Dena",
+      "priority_rank": 2,
+      "make": "IKCO",
+      "manufacturer": "Iran Khodro (IKCO)",
+      "manufacturer_group": "domestic",
+      "model": "Dena",
+      "engine_variants": [
+        "EF7-NA (petrol/CNG bi-fuel)"
+      ],
+      "engine_variants_evidence_refs": [
+        "src-wikipedia-ikco-ef-engines"
+      ],
+      "ecu_evidence": [
+        {
+          "evidence_id": "ev-dena-ef7-calibration",
+          "kind": "ecu_calibration_family",
+          "claim": "EF7 calibration-family names from the IKCO EF engines page; the same page lists EF7-NA as used on Dena",
+          "evidence_ref": "src-wikipedia-ikco-ef-engines",
+          "scope": "Dena with EF7 engine family",
+          "source_confidence": "medium",
+          "applicability_confidence": "low",
+          "verification_status": "secondary_tertiary_not_field_verified",
+          "limitations": "Calibration family is listed under EF7, not specifically for Dena; the page carries a maintenance notice. Not an ECU part number and not confirmed on a Dena vehicle."
+        }
+      ],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "low",
+      "evidence_count": 1,
+      "gaps": [
+        "no OBD protocol evidence found in reviewed sources",
+        "all evidence is low applicability (not verified for this exact vehicle/ECU)"
+      ],
+      "existing_record": "data/iran_vehicles/Dena.json"
+    },
+    {
+      "vehicle_id": "IKCO_Dena_Plus",
+      "priority_rank": 3,
+      "make": "IKCO",
+      "manufacturer": "Iran Khodro (IKCO)",
+      "manufacturer_group": "domestic",
+      "model": "Dena Plus",
+      "engine_variants": [
+        "EF7-NA",
+        "EF7-TC",
+        "EF7P-NA",
+        "EF7P-TC"
+      ],
+      "engine_variants_evidence_refs": [
+        "src-wikipedia-ikco-ef-engines"
+      ],
+      "ecu_evidence": [
+        {
+          "evidence_id": "ev-dena-plus-ef7-calibration",
+          "kind": "ecu_calibration_family",
+          "claim": "EF7 calibration-family names from the IKCO EF engines page; EF7-NA, EF7-TC and EF7P variants are listed for Dena Plus",
+          "evidence_ref": "src-wikipedia-ikco-ef-engines",
+          "scope": "Dena Plus with EF7 family",
+          "source_confidence": "medium",
+          "applicability_confidence": "low",
+          "verification_status": "secondary_tertiary_not_field_verified",
+          "limitations": "Calibration names are listed under the EF7 family; applicability to a particular Dena Plus engine/software is not verified."
+        }
+      ],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "low",
+      "evidence_count": 1,
+      "gaps": [
+        "no OBD protocol evidence found in reviewed sources",
+        "all evidence is low applicability (not verified for this exact vehicle/ECU)"
+      ],
+      "existing_record": null
+    },
+    {
+      "vehicle_id": "Tara",
+      "priority_rank": 4,
+      "make": "IKCO",
+      "manufacturer": "Iran Khodro (IKCO)",
+      "manufacturer_group": "domestic",
+      "model": "Tara",
+      "engine_variants": [
+        "EF7P-TC"
+      ],
+      "engine_variants_evidence_refs": [
+        "src-wikipedia-ikco-ef-engines"
+      ],
+      "ecu_evidence": [
+        {
+          "evidence_id": "ev-tara-ef7p-calibration",
+          "kind": "ecu_calibration_family",
+          "claim": "EF7 calibration-family names from the IKCO EF engines page; EF7P-TC lists IKCO Tara as an application",
+          "evidence_ref": "src-wikipedia-ikco-ef-engines",
+          "scope": "Tara with EF7P-TC per EF page",
+          "source_confidence": "medium",
+          "applicability_confidence": "low",
+          "verification_status": "secondary_tertiary_not_field_verified",
+          "limitations": "The calibration names are described under EF7 technical details, not confirmed for the EF7P-TC application; article has a maintenance notice."
+        }
+      ],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "low",
+      "evidence_count": 1,
+      "gaps": [
+        "no OBD protocol evidence found in reviewed sources",
+        "all evidence is low applicability (not verified for this exact vehicle/ECU)"
+      ],
+      "existing_record": "data/iran_vehicles/Tara.json"
+    },
+    {
+      "vehicle_id": "Runna",
+      "priority_rank": 5,
+      "make": "IKCO",
+      "manufacturer": "Iran Khodro (IKCO)",
+      "manufacturer_group": "domestic",
+      "model": "Runna",
+      "engine_variants": [
+        "EF4-NA (conflict: EF4 table lists Runna, but the same article says EF4 never entered production)"
+      ],
+      "engine_variants_evidence_refs": [
+        "src-wikipedia-ikco-ef-engines"
+      ],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": "data/iran_vehicles/Runna.json"
+    },
+    {
+      "vehicle_id": "IKCO_Soren",
+      "priority_rank": 6,
+      "make": "IKCO",
+      "manufacturer": "Iran Khodro (IKCO)",
+      "manufacturer_group": "domestic",
+      "model": "Soren",
+      "engine_variants": [
+        "EF7-NA",
+        "EF7-TC",
+        "EFD-NA (diesel)"
+      ],
+      "engine_variants_evidence_refs": [
+        "src-wikipedia-ikco-ef-engines"
+      ],
+      "ecu_evidence": [
+        {
+          "evidence_id": "ev-soren-ef7-calibration",
+          "kind": "ecu_calibration_family",
+          "claim": "EF7 calibration-family names from the IKCO EF engines page; EF7-NA and EF7-TC are listed for Soren ELX",
+          "evidence_ref": "src-wikipedia-ikco-ef-engines",
+          "scope": "Soren ELX with EF7 family",
+          "source_confidence": "medium",
+          "applicability_confidence": "low",
+          "verification_status": "secondary_tertiary_not_field_verified",
+          "limitations": "Calibration names are listed under EF7; applicability to a particular Soren year/engine is not verified."
+        }
+      ],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "low",
+      "evidence_count": 1,
+      "gaps": [
+        "no OBD protocol evidence found in reviewed sources",
+        "all evidence is low applicability (not verified for this exact vehicle/ECU)"
+      ],
+      "existing_record": null
+    },
+    {
+      "vehicle_id": "IKCO_Reera",
+      "priority_rank": 7,
+      "make": "IKCO",
+      "manufacturer": "Iran Khodro (IKCO)",
+      "manufacturer_group": "domestic",
+      "model": "Reera",
+      "engine_variants": [
+        "EF7P-TC"
+      ],
+      "engine_variants_evidence_refs": [
+        "src-wikipedia-ikco-ef-engines"
+      ],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": null
+    },
+    {
+      "vehicle_id": "Pride",
+      "priority_rank": 8,
+      "make": "SAIPA",
+      "manufacturer": "SAIPA",
+      "manufacturer_group": "domestic",
+      "model": "Pride",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [
+        {
+          "evidence_id": "ev-pride-ecu-variants",
+          "kind": "ecu_family",
+          "claim": "AI overview states Pride ECU variants include Siemens, Valeo, Sagem or locally produced units and that OBD-II support varies",
+          "evidence_ref": "src-google-search-pride",
+          "scope": "SAIPA/Kia Pride generic per AI overview",
+          "source_confidence": "low",
+          "applicability_confidence": "low",
+          "verification_status": "search_engine_ai_overview_unverified",
+          "limitations": "AI overview only; no specific ECU part number or year and no confirmed protocol. The referenced Arduino forum thread was not read."
+        }
+      ],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "low",
+      "evidence_count": 1,
+      "gaps": [
+        "no OBD protocol evidence found in reviewed sources",
+        "all evidence is low applicability (not verified for this exact vehicle/ECU)"
+      ],
+      "existing_record": "data/iran_vehicles/Pride.json"
+    },
+    {
+      "vehicle_id": "Tiba",
+      "priority_rank": 9,
+      "make": "SAIPA",
+      "manufacturer": "SAIPA",
+      "manufacturer_group": "domestic",
+      "model": "Tiba",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": "data/iran_vehicles/Tiba.json"
+    },
+    {
+      "vehicle_id": "Quick",
+      "priority_rank": 10,
+      "make": "SAIPA",
+      "manufacturer": "SAIPA",
+      "manufacturer_group": "domestic",
+      "model": "Quick",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": "data/iran_vehicles/Quick.json"
+    },
+    {
+      "vehicle_id": "Shahin",
+      "priority_rank": 11,
+      "make": "SAIPA",
+      "manufacturer": "SAIPA",
+      "manufacturer_group": "domestic",
+      "model": "Shahin",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": "data/iran_vehicles/Shahin.json"
+    },
+    {
+      "vehicle_id": "SAIPA_Saina",
+      "priority_rank": 12,
+      "make": "SAIPA",
+      "manufacturer": "SAIPA",
+      "manufacturer_group": "domestic",
+      "model": "Saina",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": null
+    },
+    {
+      "vehicle_id": "SAIPA_Aria",
+      "priority_rank": 13,
+      "make": "SAIPA",
+      "manufacturer": "SAIPA",
+      "manufacturer_group": "domestic",
+      "model": "Aria",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": null
+    },
+    {
+      "vehicle_id": "SAIPA_Atlas",
+      "priority_rank": 14,
+      "make": "SAIPA",
+      "manufacturer": "SAIPA",
+      "manufacturer_group": "domestic",
+      "model": "Atlas",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": null
+    },
+    {
+      "vehicle_id": "SAIPA_Sahand",
+      "priority_rank": 15,
+      "make": "SAIPA",
+      "manufacturer": "SAIPA",
+      "manufacturer_group": "domestic",
+      "model": "Sahand",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": null
+    },
+    {
+      "vehicle_id": "Peugeot_206",
+      "priority_rank": 16,
+      "make": "Peugeot",
+      "manufacturer": "Peugeot",
+      "manufacturer_group": "european",
+      "model": "206",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [
+        {
+          "evidence_id": "ev-p206-kwp",
+          "kind": "obd_protocol",
+          "claim": "PinoutGuide Peugeot 206 compatibility table lists 1999-2005 variants as KWP SLOW/KWP FAST/ISO 14230-4/ISO 9141-2",
+          "evidence_ref": "src-pinoutguide-peugeot-obd",
+          "scope": "Global Peugeot 206 table, engine/year rows",
+          "source_confidence": "medium",
+          "applicability_confidence": "low",
+          "verification_status": "secondary_community_pinout_table_not_iran_specific",
+          "limitations": "The page itself says the list is not 100% complete (updated 2022-05-11; pinout status +1/-0 from 3 reports). The table is global Peugeot 206 data; Iran-built ECUs may differ and no engine/year is confirmed for Iran."
+        },
+        {
+          "evidence_id": "ev-p206-2008-can",
+          "kind": "obd_protocol",
+          "claim": "PinoutGuide Peugeot 206 table lists a 2008 1.4 HDi 70HP row as CAN 11bit (500kb)",
+          "evidence_ref": "src-pinoutguide-peugeot-obd",
+          "scope": "Global Peugeot 206 2008 1.4 HDi 70HP row",
+          "source_confidence": "medium",
+          "applicability_confidence": "low",
+          "verification_status": "secondary_community_pinout_table_not_iran_specific",
+          "limitations": "Global Peugeot 206 table only; not verified for an Iran-built Peugeot 206 or a specific ECU calibration."
+        }
+      ],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "low",
+      "evidence_count": 2,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "all evidence is low applicability (not verified for this exact vehicle/ECU)"
+      ],
+      "existing_record": "data/iran_vehicles/Peugeot_206.json"
+    },
+    {
+      "vehicle_id": "Peugeot_Pars",
+      "priority_rank": 17,
+      "make": "Pars Khodro",
+      "manufacturer": "Pars Khodro",
+      "manufacturer_group": "domestic",
+      "model": "Peugeot Pars",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [
+        {
+          "evidence_id": "ev-pars-kline",
+          "kind": "obd_protocol",
+          "claim": "AI overview states most Peugeot Pars ECUs communicate over K-Line (ISO 14230-4/KWP2000) and some older/PSA-derived builds use ISO 9141-2 rather than CAN on pins 6/14",
+          "evidence_ref": "src-google-search-pars-obd",
+          "scope": "Peugeot Pars generic per AI overview",
+          "source_confidence": "low",
+          "applicability_confidence": "low",
+          "verification_status": "search_engine_ai_overview_unverified",
+          "limitations": "AI overview only; the overview itself says exact protocol depends on the ECU hardware fitted. Not confirmed by a primary source or adapter read."
+        }
+      ],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "low",
+      "evidence_count": 1,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "all evidence is low applicability (not verified for this exact vehicle/ECU)"
+      ],
+      "existing_record": "data/iran_vehicles/Peugeot_Pars.json"
+    },
+    {
+      "vehicle_id": "Peugeot_207",
+      "priority_rank": 18,
+      "make": "Peugeot",
+      "manufacturer": "Peugeot",
+      "manufacturer_group": "european",
+      "model": "207",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [
+        {
+          "evidence_id": "ev-p207-kwp",
+          "kind": "obd_protocol",
+          "claim": "PinoutGuide Peugeot 207 table lists some 2006-2010 diesel/petrol variants as KWP FAST (e.g. 2006 1.6 HDi 90/110HP; 2009/2010 1.4 variant) and others as ISO 14230-4",
+          "evidence_ref": "src-pinoutguide-peugeot-obd",
+          "scope": "Global Peugeot 207 table rows",
+          "source_confidence": "medium",
+          "applicability_confidence": "low",
+          "verification_status": "secondary_community_pinout_table_not_iran_specific",
+          "limitations": "Global Peugeot 207 table; list is not 100% complete and Iran-built 207i ECUs may differ. Not model-year-specific for Iran."
+        },
+        {
+          "evidence_id": "ev-p207-can",
+          "kind": "obd_protocol",
+          "claim": "PinoutGuide Peugeot 207 table lists several 2007-2009 variants (e.g. 1.4 16v diesel, 1.6 16V VTi, 1.6 THP, RC Cup) as CAN 11bit (500kb)",
+          "evidence_ref": "src-pinoutguide-peugeot-obd",
+          "scope": "Global Peugeot 207 table rows",
+          "source_confidence": "medium",
+          "applicability_confidence": "low",
+          "verification_status": "secondary_community_pinout_table_not_iran_specific",
+          "limitations": "Global Peugeot 207 table only; not verified against an Iran-built 207i ECU calibration."
+        }
+      ],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "low",
+      "evidence_count": 2,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "all evidence is low applicability (not verified for this exact vehicle/ECU)"
+      ],
+      "existing_record": "data/iran_vehicles/Peugeot_207.json"
+    },
+    {
+      "vehicle_id": "Peugeot_405",
+      "priority_rank": 19,
+      "make": "Peugeot",
+      "manufacturer": "Peugeot",
+      "manufacturer_group": "european",
+      "model": "405",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": "data/iran_vehicles/Peugeot_405.json"
+    },
+    {
+      "vehicle_id": "Peugeot_407",
+      "priority_rank": 20,
+      "make": "Peugeot",
+      "manufacturer": "Peugeot",
+      "manufacturer_group": "european",
+      "model": "407",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [
+        {
+          "evidence_id": "ev-p407-kwp",
+          "kind": "obd_protocol",
+          "claim": "PinoutGuide Peugeot 407 table lists 2004-2007 1.8/2.0/2.2 petrol and diesel rows as KWP FAST and some 407 SW rows as ISO 14230-4/ISO 9141-2",
+          "evidence_ref": "src-pinoutguide-peugeot-obd",
+          "scope": "Global Peugeot 407 table rows",
+          "source_confidence": "medium",
+          "applicability_confidence": "low",
+          "verification_status": "secondary_community_pinout_table_not_iran_specific",
+          "limitations": "Global Peugeot 407 table only; the page says its list is not 100% complete. Iran CBU import may have its own ECU calibration; not verified."
+        },
+        {
+          "evidence_id": "ev-p407-can",
+          "kind": "obd_protocol",
+          "claim": "PinoutGuide Peugeot 407 table lists a 2006 2.0 HDi 136HP row as CAN 11bit (500kb)",
+          "evidence_ref": "src-pinoutguide-peugeot-obd",
+          "scope": "Global Peugeot 407 table row",
+          "source_confidence": "medium",
+          "applicability_confidence": "low",
+          "verification_status": "secondary_community_pinout_table_not_iran_specific",
+          "limitations": "Global Peugeot 407 table only; not verified for an Iran-market 407 or a particular ECU."
+        }
+      ],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "low",
+      "evidence_count": 2,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "all evidence is low applicability (not verified for this exact vehicle/ECU)"
+      ],
+      "existing_record": null
+    },
+    {
+      "vehicle_id": "Renault_Logan",
+      "priority_rank": 21,
+      "make": "Renault",
+      "manufacturer": "Renault",
+      "manufacturer_group": "european",
+      "model": "Logan / Tondar 90",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": "data/iran_vehicles/Renault_Logan.json"
+    },
+    {
+      "vehicle_id": "Renault_Sandero",
+      "priority_rank": 22,
+      "make": "Renault",
+      "manufacturer": "Renault",
+      "manufacturer_group": "european",
+      "model": "Sandero / Sandero Stepway",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": "data/iran_vehicles/Renault_Sandero.json"
+    },
+    {
+      "vehicle_id": "MVM_X22",
+      "priority_rank": 23,
+      "make": "MVM",
+      "manufacturer": "MVM (Modiran Vehicle Manufacturing)",
+      "manufacturer_group": "chinese",
+      "model": "X22",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [
+        {
+          "evidence_id": "ev-mvm-x22-ecu-family",
+          "kind": "ecu_family",
+          "claim": "AI overview states most MVM X22 (also sold as Chery Tiggo 2 / Tiggo 3x) use a Bosch or UAES ECU with K-Line fallback on Pin 7 for some older modules",
+          "evidence_ref": "src-google-search-mvm-x22",
+          "scope": "MVM X22 generic per AI overview",
+          "source_confidence": "low",
+          "applicability_confidence": "low",
+          "verification_status": "search_engine_ai_overview_unverified",
+          "limitations": "AI overview only; ECU make and Chery model equivalence are not confirmed in a primary document. No ECU part number."
+        }
+      ],
+      "protocol_evidence": [
+        {
+          "evidence_id": "ev-mvm-x22-can",
+          "kind": "obd_protocol",
+          "claim": "AI overview states MVM X22 uses ISO 15765-4 CAN, 11-bit ID, 500 kbaud (ELM327 protocol 6)",
+          "evidence_ref": "src-google-search-mvm-x22",
+          "scope": "MVM X22 generic per AI overview",
+          "source_confidence": "low",
+          "applicability_confidence": "low",
+          "verification_status": "search_engine_ai_overview_unverified",
+          "limitations": "AI overview only; not verified on an Iran-market MVM X22. Non-engine modules may need manufacturer-specific diagnostics."
+        }
+      ],
+      "model_equivalence_evidence": [
+        {
+          "evidence_id": "ev-mvm-x22-chery-equivalence",
+          "kind": "model_equivalence",
+          "claim": "Search snippets state MVM X22 Pro is sold/assembled in Iran under the Chery brand as Chery Tiggo 2 Pro, and the AI overview calls X22 the Chery Tiggo 2 / 3x",
+          "evidence_ref": "src-google-search-mvm-x22",
+          "scope": "MVM X22 / Chery Tiggo 2 family",
+          "source_confidence": "low",
+          "applicability_confidence": "low",
+          "verification_status": "search_result_snippet_unverified",
+          "limitations": "Part/seller snippets and an AI overview, not a primary homologation document. Even if equivalent, ECU calibration may differ by market."
+        }
+      ],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "low",
+      "evidence_count": 3,
+      "gaps": [
+        "all evidence is low applicability (not verified for this exact vehicle/ECU)"
+      ],
+      "existing_record": "data/iran_vehicles/MVM_X22.json"
+    },
+    {
+      "vehicle_id": "MVM_X33",
+      "priority_rank": 24,
+      "make": "MVM",
+      "manufacturer": "MVM (Modiran Vehicle Manufacturing)",
+      "manufacturer_group": "chinese",
+      "model": "X33",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": "data/iran_vehicles/MVM_X33.json"
+    },
+    {
+      "vehicle_id": "Chery_Tiggo",
+      "priority_rank": 25,
+      "make": "Chery",
+      "manufacturer": "Chery",
+      "manufacturer_group": "chinese",
+      "model": "Tiggo",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": "data/iran_vehicles/Chery_Tiggo.json"
+    },
+    {
+      "vehicle_id": "JAC_S5",
+      "priority_rank": 26,
+      "make": "JAC",
+      "manufacturer": "JAC",
+      "manufacturer_group": "chinese",
+      "model": "S5",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": "data/iran_vehicles/JAC_S5.json"
+    },
+    {
+      "vehicle_id": "KMC_J7",
+      "priority_rank": 27,
+      "make": "KMC",
+      "manufacturer": "KMC (Kerman Motor)",
+      "manufacturer_group": "chinese",
+      "model": "J7",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": "data/iran_vehicles/KMC_J7.json"
+    },
+    {
+      "vehicle_id": "Haima_S7",
+      "priority_rank": 28,
+      "make": "Haima",
+      "manufacturer": "Haima",
+      "manufacturer_group": "chinese",
+      "model": "S7",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": "data/iran_vehicles/Haima_S7.json"
+    },
+    {
+      "vehicle_id": "BYD_Iran_Lineup",
+      "priority_rank": 29,
+      "make": "BYD",
+      "manufacturer": "BYD",
+      "manufacturer_group": "chinese",
+      "model": null,
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": "data/iran_vehicles/BYD_Iran_Lineup.json"
+    },
+    {
+      "vehicle_id": "Bahman_Motor_Lineup",
+      "priority_rank": 30,
+      "make": "Bahman Motor",
+      "manufacturer": "Bahman Motor",
+      "manufacturer_group": "domestic",
+      "model": null,
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": "data/iran_vehicles/Bahman_Motor_Lineup.json"
+    },
+    {
+      "vehicle_id": "Fownix_Lineup",
+      "priority_rank": 31,
+      "make": "Fownix",
+      "manufacturer": "Fownix",
+      "manufacturer_group": "domestic",
+      "model": null,
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": "data/iran_vehicles/Fownix_Lineup.json"
+    },
+    {
+      "vehicle_id": "Lamari_Lineup",
+      "priority_rank": 32,
+      "make": "Lamari",
+      "manufacturer": "Lamari",
+      "manufacturer_group": "domestic",
+      "model": null,
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": "data/iran_vehicles/Lamari_Lineup.json"
+    },
+    {
+      "vehicle_id": "Suzuki_Grand_Vitara",
+      "priority_rank": 33,
+      "make": "Suzuki",
+      "manufacturer": "Suzuki",
+      "manufacturer_group": "japanese",
+      "model": "Grand Vitara",
+      "engine_variants": [
+        "2.0 L I4 (4-speed automatic or 5-speed manual per source)",
+        "2.4 L I4 (4-speed automatic or 5-speed manual per source)"
+      ],
+      "engine_variants_evidence_refs": [
+        "src-wikipedia-iran-khodro"
+      ],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": null
+    },
+    {
+      "vehicle_id": "Nissan_Teana",
+      "priority_rank": 34,
+      "make": "Nissan",
+      "manufacturer": "Nissan",
+      "manufacturer_group": "japanese",
+      "model": "Teana",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": null
+    },
+    {
+      "vehicle_id": "Kia_Cerato",
+      "priority_rank": 35,
+      "make": "Kia",
+      "manufacturer": "Kia",
+      "manufacturer_group": "korean",
+      "model": "Cerato",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": null
+    },
+    {
+      "vehicle_id": "Kia_Forte",
+      "priority_rank": 36,
+      "make": "Kia",
+      "manufacturer": "Kia",
+      "manufacturer_group": "korean",
+      "model": "Forte",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": null
+    },
+    {
+      "vehicle_id": "IKCO_Arisun",
+      "priority_rank": 37,
+      "make": "IKCO",
+      "manufacturer": "Iran Khodro (IKCO)",
+      "manufacturer_group": "domestic",
+      "model": "Arisun",
+      "engine_variants": [],
+      "engine_variants_evidence_refs": [],
+      "ecu_evidence": [],
+      "protocol_evidence": [],
+      "model_equivalence_evidence": [],
+      "compatibility_claimed": false,
+      "overall_evidence_confidence": "none",
+      "evidence_count": 0,
+      "gaps": [
+        "no ECU family or calibration evidence found in reviewed sources",
+        "no OBD protocol evidence found in reviewed sources"
+      ],
+      "existing_record": null
+    }
+  ]
+}
