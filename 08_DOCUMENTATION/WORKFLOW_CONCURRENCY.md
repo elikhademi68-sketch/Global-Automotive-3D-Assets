@@ -54,3 +54,12 @@ explicit paths stages the whole tree. The rules are:
    the validation fails, so a failure cannot hide its own errors.
 6. Run `workflow_reliability.py` (builders twice, hashes compared) to confirm
    that a re-run changes nothing.
+
+
+## Observed on 2026-12-18
+
+Validate run #79 on `050460e` passed (`.../runs/50280987920`). Run #80 on
+`0adc0b7` was cancelled one second after it was created, because a newer push
+arrived while it was pending: GitHub keeps only the newest pending run of a
+concurrency group. After a cancelled run, push a new commit (or dispatch the
+workflow) and read the checks of the commit that actually ran.
