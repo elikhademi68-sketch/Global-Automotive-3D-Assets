@@ -86,6 +86,12 @@ jobs:
           python -m pip install --quiet --no-cache-dir numpy Pillow
           python OBD_AUTOMOTIVE_AUDIO/tools/audio_qa.py
 
+      - name: Build the garage Phase 6.2 data so the shared test suite sees it
+        run: |
+          python 07_TOOLS_AND_CONVERSION/Garage/build_fitment.py
+          python 07_TOOLS_AND_CONVERSION/Garage/build_equipment_functions.py
+          python 07_TOOLS_AND_CONVERSION/Garage/report_phase6_2.py
+
       - name: Run the repository test suite
         run: python -m unittest discover -s tests -v
 
