@@ -123,10 +123,15 @@ binary is stored twice.
 | kayquer / kkyqr low-poly packs (GitHub) | 190 script-built car parts across 31 part types, plus 153 wheel, tyre and wheel+tyre set models | CC0 1.0 | not required |
 | NVIDIA SimReady, GLB mirror `codepawl/simready-glb` (catalogued by 2dto3D and COREVIS) | measured car parts at real-world scale | CC BY 4.0 | NVIDIA + CC BY 4.0 |
 | vinish.dev car-parts pack | 12 designed car parts at real-world scale | CC BY 4.0 | vinish.dev |
+| Poly Haven (polyhaven.com, public API) | workshop, electrical, HVAC and fuel equipment (multimeter, air compressor, bench vice, tool chest, welding cart, generator, power box, cables, air ducts, jerrycan) | CC0 1.0 | not required |
 
-Searched but not stored (logged with reasons in the licence registry): Sketchfab,
-TurboSquid, CGTrader, 3D Warehouse, GrabCAD, TraceParts, 3Dfindit, OEM portals.
-Their terms require an account and/or forbid redistributing the files, so they
+Probed for candidates but nothing stored yet (counts in
+[`06_METADATA/Acquisition/source_probe.json`](06_METADATA/Acquisition/source_probe.json)):
+ambientCG (2,062 CC0 materials and 2,959 CC0 3D models), Openverse (CC0 / CC BY
+2D images: no OBD-II scanner or ELM327 image found), the Hugging Face dataset
+search and the Khronos sample-asset list (157 models, 4 automotive-named).
+Sketchfab, TurboSquid, CGTrader, 3D Warehouse, GrabCAD, TraceParts, 3Dfindit and
+OEM portals require an account and/or forbid redistributing the files, so they
 are recorded as external-only search links on each vehicle record.
 
 ## What is *not* in this repository (and why)
