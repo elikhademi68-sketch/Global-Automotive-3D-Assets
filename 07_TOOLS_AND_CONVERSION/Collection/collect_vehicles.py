@@ -99,7 +99,7 @@ DEFAULT_RELEASE_LIMIT = 12
 DEFAULT_RELEASE_BYTES = 24 * 1024 * 1024
 DEFAULT_DISCOVER_FILES = 30
 DEFAULT_DISCOVER_BYTES = 40 * 1024 * 1024
-DISCOVER_MAX_FILE = 12 * 1024 * 1024
+DISCOVER_MAX_FILE = 16 * 1024 * 1024
 DISCOVER_WORKERS = 4
 DISCOVERY_CACHE_DAYS = 7
 IMAGE_MAX_BYTES = 2 * 1024 * 1024
@@ -141,9 +141,15 @@ CATALOG_GLB_QUERIES = [
     "peugeot 206 glb",
     "nvidia simready vehicle",
 ]
-GITHUB_MAX_REPO_SCANS = 30
-GITHUB_CATALOG_REPO_LIMIT = 3
-GITHUB_RULES_VERSION = 2
+GITHUB_MAX_REPO_SCANS = 60
+GITHUB_CATALOG_REPO_LIMIT = 4
+GITHUB_RULES_VERSION = 3
+# Per-catalog-vehicle search queries are generated from the catalog itself (Phase 5.8):
+# every catalog vehicle without a complete GLB is searched by brand, model and generation
+# code, and then by brand and model alone, on GitHub, Hugging Face and Sketchfab (public
+# search; a Sketchfab download still needs the token).
+CATALOG_SKETCHFAB_QUERY_LIMIT = 48
+CATALOG_HF_TERM_LIMIT = 16
 # Words that rule out a production-vehicle catalog match
 NON_PRODUCTION_TOKENS = {
     "toy", "stylized", "stylised", "cartoon", "concept", "fantasy", "kart", "rally", "drift",
@@ -167,6 +173,11 @@ GITHUB_LICENCE_MAP = {
     "cc-by-sa-4.0": "CC-BY-SA-4.0",
     "cc-by-sa-3.0": "CC BY-SA 3.0",
     "cc-by-sa-2.0": "CC BY-SA 2.0",
+    # Phase 5.8: permissive licences that permit commercial reuse with attribution.
+    # Accepted only when the licence is the repository's own licence file as reported
+    # by the GitHub API; the basis string records that (licence audit).
+    "mit": "MIT",
+    "apache-2.0": "Apache-2.0",
 }
 HF_SEARCH_TERMS = ["3d cars", "vehicle glb", "car gltf", "3d vehicles", "toyota corolla",
                    "honda civic", "porsche 911", "nvidia vehicle"]
@@ -179,6 +190,8 @@ HF_LICENCE_MAP = {
     "cc-by-sa-3.0": "CC BY-SA 3.0",
     "cc-by-sa-2.0": "CC BY-SA 2.0",
     "public-domain": "Public domain",
+    "mit": "MIT",
+    "apache-2.0": "Apache-2.0",
 }
 SKETCHFAB_QUERIES = ["car", "vehicle", "truck"]
 SKETCHFAB_LICENCE_MAP = {
@@ -1166,6 +1179,10 @@ def store_discovered_glb(ledger: dict[str, Any], *, identity: dict[str, Any], da
         "nodes": info["nodes"],
         "meshes": info["meshes"],
         "triangles": info["triangles"],
+        "materials": info.get("materials"),
+        "textures": info.get("textures"),
+        "images": info.get("images"),
+        "vertices": info.get("vertices"),
         "licence": licence,
         "licence_basis": licence_basis,
         "attribution_required": licence not in {"CC0-1.0", "CC0", "Public domain"},
@@ -1274,6 +1291,98 @@ def classify_glb_asset(data: bytes, name_hint: str = "") -> dict[str, Any]:
             "evidence": evidence}
 
 
+def _catalog_text_words(text: Any) -> str:
+    return " ".join(t for t in re.split(r"[^a-z0-9]+", str(text or "").lower()) if t)
+
+
+_MODEL_INDEX_CACHE: dict[tuple[int, int], dict[tuple[str, tuple[str, ...]], list[dict[str, Any]]]] = {}
+
+
+def catalog_brand_tokens(vehicle: dict[str, Any]) -> list[str]:
+    tokens = [t for t in path_tokens(f"{vehicle.get('brand') or ''} {vehicle.get('manufacturer_id') or ''}")
+              if t and t not in GENERIC_MODEL_TOKENS
+              and t not in {"motors", "motor", "company", "group", "automobiles", "auto", "khodro"}]
+    if not tokens:
+        tokens = [t for t in path_tokens(str(vehicle.get("manufacturer_id") or "")) if t]
+    return tokens
+
+
+def catalog_model_phrase(vehicle: dict[str, Any]) -> tuple[str, ...]:
+    return tuple(t for t in re.split(r"[^a-z0-9]+", str(vehicle.get("model") or "").lower()) if t)
+
+
+def catalog_identity_index(catalog: dict[str, Any]) -> dict[tuple[str, tuple[str, ...]], list[dict[str, Any]]]:
+    """Map a brand token + model phrase to the catalog vehicles that carry both."""
+    key = (id(catalog), len(catalog.get("vehicles") or []))
+    cached = _MODEL_INDEX_CACHE.get(key)
+    if cached is not None:
+        return cached
+    index: dict[tuple[str, tuple[str, ...]], list[dict[str, Any]]] = {}
+    for vehicle in catalog.get("vehicles") or []:
+        model = catalog_model_phrase(vehicle)
+        for brand in catalog_brand_tokens(vehicle):
+            index.setdefault((brand, model), []).append(vehicle)
+    _MODEL_INDEX_CACHE.clear()
+    _MODEL_INDEX_CACHE[key] = index
+    return index
+
+
+def catalog_search_queries(catalog: dict[str, Any], ledger: dict[str, Any] | None = None,
+                           *, limit: int | None = None) -> tuple[list[str], list[str]]:
+    """Phase 5.8 catalog-driven queries: (exact generation queries, broad model queries).
+
+    Every catalog vehicle that does not yet hold a complete GLB gets a query with its
+    brand, model and generation code, and a query with its brand and model alone.
+    """
+    with_glb: set[str] = set()
+    if isinstance(ledger, dict):
+        for vehicle_id, record in (ledger.get("vehicles") or {}).items():
+            if isinstance(record, dict) and record.get("glb"):
+                with_glb.add(str(vehicle_id))
+    exact: list[str] = []
+    broad: list[str] = []
+    for vehicle in catalog.get("vehicles") or []:
+        if str(vehicle.get("vehicle_id")) in with_glb:
+            continue
+        brand = _catalog_text_words(vehicle.get("brand") or vehicle.get("manufacturer_id"))
+        model_words = [t for t in re.split(r"[^a-z0-9]+", str(vehicle.get("model") or "").lower()) if t]
+        model = " ".join(model_words)
+        gen_words = [t for t in re.split(r"[^a-z0-9]+", str(vehicle.get("generation") or "").lower())
+                     if t and t not in GENERIC_MODEL_TOKENS]
+        gen = " ".join(gen_words)
+        if not brand or not model:
+            continue
+        if gen:
+            exact.append(f"{brand} {model} {gen} glb")
+        broad.append(f"{brand} {model} glb")
+    exact = list(dict.fromkeys(exact))
+    broad = [q for q in dict.fromkeys(broad) if q not in set(exact)]
+    if limit is not None:
+        exact = exact[:limit]
+        broad = broad[:limit]
+    return exact, broad
+
+
+def catalog_search_terms(catalog: dict[str, Any], ledger: dict[str, Any] | None = None,
+                         *, limit: int | None = None) -> list[str]:
+    """Brand + model (+ generation) search terms derived from the catalog (HF / Sketchfab)."""
+    exact, broad = catalog_search_queries(catalog, ledger, limit=limit)
+    terms: list[str] = []
+    for query in exact + broad:
+        term = query[:-4].strip() if query.endswith(" glb") else query
+        if term not in terms:
+            terms.append(term)
+    return terms
+
+
+def candidate_path_supports_match(vehicle: dict[str, Any], path: str) -> bool:
+    """The candidate's own path must carry a brand or model token of the matched vehicle."""
+    tokens = path_tokens(path)
+    brand = {t for t in catalog_brand_tokens(vehicle) if t}
+    model = {t for t in catalog_model_phrase(vehicle) if t not in GENERIC_MODEL_TOKENS}
+    return bool(tokens & (brand | model))
+
+
 def catalog_match(catalog: dict[str, Any], *, name_text: str,
                   path_text: str = "") -> tuple[dict[str, Any] | None, list[str]]:
     """Match a source's own name/path to a catalog vehicle, never on one weak word.
@@ -1299,15 +1408,11 @@ def catalog_match(catalog: dict[str, Any], *, name_text: str,
         return False
 
     for vehicle in catalog.get("vehicles") or []:
-        brand_tokens = [t for t in path_tokens(f"{vehicle.get('brand') or ''} {vehicle.get('manufacturer_id') or ''}")
-                        if t and t not in GENERIC_MODEL_TOKENS
-                        and t not in {"motors", "motor", "company", "group", "automobiles", "auto", "khodro"}]
-        if not brand_tokens:
-            brand_tokens = [t for t in path_tokens(str(vehicle.get("manufacturer_id") or "")) if t]
+        brand_tokens = catalog_brand_tokens(vehicle)
         brand_hits = [t for t in brand_tokens if t in tokens]
         if not brand_hits:
             continue
-        model_phrase = [t for t in re.split(r"[^a-z0-9]+", str(vehicle.get("model") or "").lower()) if t]
+        model_phrase = list(catalog_model_phrase(vehicle))
         model_distinct = [t for t in model_phrase if t not in GENERIC_MODEL_TOKENS and t not in {"khodro"}]
         if not model_distinct:
             continue
@@ -1321,10 +1426,22 @@ def catalog_match(catalog: dict[str, Any], *, name_text: str,
         generation_ok = (bool(generation_tokens) and all(t in tokens for t in generation_tokens)
                          and any(len(t) >= 2 for t in generation_tokens))
         # A specific generation code (F30, W205, E210 ...) must be in the source too, so a
-        # generic model name never picks one generation of several.
+        # generic model name never picks one generation of several. When the brand and the
+        # model phrase identify exactly one catalog vehicle (a single generation in the
+        # catalog) and the model is a word (not a number), the generation is determined by
+        # that single catalog entry and the match is recorded with that evidence.
+        unique_generation = False
         if generation_tokens and not generation_ok:
-            continue
-        if not (strong_model or generation_ok):
+            shared: list[dict[str, Any]] = []
+            index = catalog_identity_index(catalog)
+            for token in brand_hits:
+                shared.extend(index.get((token, tuple(model_phrase)), []))
+            if (len(shared) == 1 and any(t.isalpha() and len(t) >= 4 for t in model_distinct)
+                    and not any(t.isdigit() for t in model_distinct)):
+                unique_generation = True
+            else:
+                continue
+        if not (strong_model or generation_ok or unique_generation):
             continue
         if year is not None:
             years = parse_year_range(str(vehicle.get("model_years") or ""))
@@ -1338,6 +1455,10 @@ def catalog_match(catalog: dict[str, Any], *, name_text: str,
             evidence.append("model tokens in source: " + ", ".join(model_distinct))
         if generation_ok:
             evidence.append("generation tokens in source: " + ", ".join(generation_tokens))
+        if unique_generation:
+            evidence.append("only one catalog vehicle has this brand and model phrase: "
+                            + str(vehicle.get("vehicle_id")) + f" (generation {vehicle.get('generation')}); "
+                            "generation code not in the source")
         if year is not None:
             evidence.append(f"model year {year} in the source"
                             + (f", within catalog years {vehicle.get('model_years')}" if vehicle.get("model_years") else ""))
@@ -1877,13 +1998,16 @@ def acquire_github_discovered(catalog: dict[str, Any], ledger: dict[str, Any], d
         car_names[key] = value
         return value
 
-    all_queries = list(GITHUB_SEARCH_QUERIES) + [q for q in CATALOG_GLB_QUERIES
-                                                 if q not in GITHUB_SEARCH_QUERIES]
+    exact_queries, broad_queries = catalog_search_queries(catalog, ledger)
+    catalog_queries = exact_queries + broad_queries
+    all_queries = catalog_queries + [q for q in list(GITHUB_SEARCH_QUERIES) + list(CATALOG_GLB_QUERIES)
+                                     if q not in catalog_queries]
     repos_scanned = 0
     for query in all_queries:
         if downloaded >= limit or bytes_used >= max_bytes or repos_scanned >= GITHUB_MAX_REPO_SCANS:
             break
-        per_query = GITHUB_CATALOG_REPO_LIMIT if query in CATALOG_GLB_QUERIES else 10
+        per_query = (GITHUB_CATALOG_REPO_LIMIT
+                     if query in catalog_queries or query in CATALOG_GLB_QUERIES else 10)
         stats["search_queries"] += 1
         try:
             doc = fetch_json(f"{GITHUB_API}/search/repositories?" + urllib.parse.urlencode(
@@ -1894,6 +2018,32 @@ def acquire_github_discovered(catalog: dict[str, Any], ledger: dict[str, Any], d
             continue
         time.sleep(2.0)
         items = doc.get("items") if isinstance(doc, dict) else None
+        # A production car repository may not use the word glb in its name or description
+        # (e.g. a configurator described as GLTF), and a generation code may not be indexed.
+        # When the `glb` query finds nothing, the same catalog term is retried once without
+        # `glb`, then without its generation words, still on public search only.
+        if not items and query in catalog_queries and query.endswith(" glb"):
+            base = query[:-4].strip()
+            alternatives = [base]
+            for broad_q in broad_queries:
+                broad_base = broad_q[:-4].strip() if broad_q.endswith(" glb") else broad_q
+                if base.startswith(broad_base + " ") and broad_base not in alternatives:
+                    alternatives.append(broad_base)
+                    break
+            for alternative in alternatives:
+                stats["search_queries"] += 1
+                try:
+                    doc = fetch_json(f"{GITHUB_API}/search/repositories?" + urllib.parse.urlencode(
+                        {"q": alternative, "per_page": str(per_query), "sort": "updated"}),
+                        headers=headers)
+                    time.sleep(2.0)
+                    items = doc.get("items") if isinstance(doc, dict) else None
+                except Exception as exc:  # noqa: BLE001
+                    ledger.setdefault("errors", []).append({"stage": "github_search_fallback",
+                                                            "query": query, "error": str(exc)})
+                    items = None
+                if items:
+                    break
         for item in (items or [])[:per_query]:
             if (downloaded >= limit or bytes_used >= max_bytes
                     or repos_scanned >= GITHUB_MAX_REPO_SCANS):
@@ -1934,6 +2084,7 @@ def acquire_github_discovered(catalog: dict[str, Any], ledger: dict[str, Any], d
             blobs = {str(node.get("path")): node for node in (tree_doc.get("tree") or [])
                      if isinstance(node, dict) and node.get("type") == "blob" and node.get("path")}
             markers = marker_directories(blobs.keys())
+            description = str(item.get("description") or "")
             candidates: list[tuple[str, dict[str, Any]]] = []
             for path, node in blobs.items():
                 low = path.lower()
@@ -1951,9 +2102,9 @@ def acquire_github_discovered(catalog: dict[str, Any], ledger: dict[str, Any], d
                         stats["rejected_irrelevant"] += 1
                     continue
                 stem_hint = discovered_model_name(path.rsplit("/", 1)[-1].rsplit(".", 1)[0])
-                vehicle_hit, _ = catalog_match(catalog, name_text=stem_hint,
-                                               path_text=f"{full_name} {path}")
-                if vehicle_hit is not None:
+                vehicle_hit, _ = catalog_match(catalog, name_text=f"{stem_hint} {description}",
+                                               path_text=f"{full_name} {path} {description}")
+                if vehicle_hit is not None and candidate_path_supports_match(vehicle_hit, path):
                     candidates.append((path, node))
                 elif path_tokens(path) & (VEHICLE_KEYWORDS | SKIP_TOKENS):
                     stats["rejected_irrelevant"] += 1
@@ -1964,7 +2115,7 @@ def acquire_github_discovered(catalog: dict[str, Any], ledger: dict[str, Any], d
 
             candidates.sort(key=lambda pair: (extension_rank(pair[0]), int(pair[1].get("size") or 0)))
             readme_text = ""
-            if not licence or query in CATALOG_GLB_QUERIES:
+            if not licence:
                 if full_name not in readmes:
                     readmes[full_name] = read_readme(full_name, branch, headers)
                 readme_text = readmes[full_name]
@@ -2054,7 +2205,8 @@ def acquire_github_discovered(catalog: dict[str, Any], ledger: dict[str, Any], d
                     continue
                 info = verdict["evidence"]
                 catalog_vehicle, match_evidence = catalog_match(
-                    catalog, name_text=f"{model_name} {stem}", path_text=f"{full_name} {path}")
+                    catalog, name_text=f"{model_name} {stem} {description}",
+                    path_text=f"{full_name} {path} {description}")
                 match_info = None
                 if catalog_vehicle is not None:
                     identity = identity_from_catalog(catalog_vehicle, makers, catalog)
@@ -2134,8 +2286,10 @@ def acquire_huggingface_discovered(catalog: dict[str, Any], ledger: dict[str, An
     downloaded = 0
     bytes_used = 0
     seen_datasets: set[str] = set()
-    for term in HF_SEARCH_TERMS:
-        if downloaded >= limit or bytes_used >= max_bytes or len(seen_datasets) >= 10:
+    catalog_terms = catalog_search_terms(catalog, ledger, limit=CATALOG_HF_TERM_LIMIT)
+    hf_terms = catalog_terms + [t for t in HF_SEARCH_TERMS if t not in catalog_terms]
+    for term in hf_terms:
+        if downloaded >= limit or bytes_used >= max_bytes or len(seen_datasets) >= 14:
             break
         stats["search_queries"] += 1
         try:
@@ -2147,7 +2301,7 @@ def acquire_huggingface_discovered(catalog: dict[str, Any], ledger: dict[str, An
             continue
         time.sleep(0.5)
         for ds in (items if isinstance(items, list) else [])[:4]:
-            if downloaded >= limit or bytes_used >= max_bytes or len(seen_datasets) >= 10:
+            if downloaded >= limit or bytes_used >= max_bytes or len(seen_datasets) >= 14:
                 break
             if not isinstance(ds, dict):
                 continue
@@ -2364,7 +2518,9 @@ def discover_sketchfab(catalog: dict[str, Any], ledger: dict[str, Any], discover
     makers = source_makers(makers)
     downloaded = 0
     bytes_used = 0
-    for query in SKETCHFAB_QUERIES:
+    sketchfab_queries = catalog_search_terms(catalog, ledger, limit=CATALOG_SKETCHFAB_QUERY_LIMIT)
+    sketchfab_queries += [q for q in SKETCHFAB_QUERIES if q not in sketchfab_queries]
+    for query in sketchfab_queries:
         stats["search_queries"] += 1
         try:
             doc = fetch_json(f"{SKETCHFAB_API}/search?" + urllib.parse.urlencode(
@@ -2391,6 +2547,15 @@ def discover_sketchfab(catalog: dict[str, Any], ledger: dict[str, Any], discover
             entry.update({"uid": uid, "name": item.get("name"), "licence_label": label or None,
                           "licence": licence, "downloadable": downloadable,
                           "viewer_url": item.get("viewerUrl"), "glb_bytes": size or None, "checked": date})
+            item_name = str(item.get("name") or "")
+            tags_text = " ".join(str(tag.get("name") or "") for tag in (item.get("tags") or [])
+                                 if isinstance(tag, dict))
+            catalog_hit, catalog_hit_evidence = catalog_match(
+                catalog, name_text=f"{item_name} {tags_text}", path_text=item_name)
+            entry["catalog_vehicle_id"] = catalog_hit.get("vehicle_id") if catalog_hit else None
+            if catalog_hit:
+                entry["catalog_match_evidence"] = catalog_hit_evidence
+                entry["search_term"] = query
             if entry.get("vehicle_id"):
                 continue
             if not downloadable:
@@ -2451,10 +2616,17 @@ def discover_sketchfab(catalog: dict[str, Any], ledger: dict[str, Any], discover
             user = item.get("user") if isinstance(item.get("user"), dict) else {}
             owner = str(user.get("username") or "unbranded")
             viewer = str(item.get("viewerUrl") or f"https://sketchfab.com/3d-models/{uid}")
-            identity = discovered_identity(
-                catalog, "sketchfab", makers, maker_id=maker_for_source(owner, uid, makers),
-                source_key=uid, path=f"{uid}.glb", model_name=discovered_model_name(uid, name),
-                source_url=viewer, source_page=viewer)
+            match_info = None
+            if catalog_hit is not None:
+                identity = identity_from_catalog(catalog_hit, makers, catalog)
+                match_info = {"basis": "source_name_brand_and_model_tokens", "confidence": "verified",
+                              "evidence": catalog_hit_evidence + [f"licence: {licence} "
+                                                                  f"(Sketchfab licence label '{label}')"]}
+            else:
+                identity = discovered_identity(
+                    catalog, "sketchfab", makers, maker_id=maker_for_source(owner, uid, makers),
+                    source_key=uid, path=f"{uid}.glb", model_name=discovered_model_name(uid, name),
+                    source_url=viewer, source_page=viewer)
             status, stored = store_discovered_glb(
                 ledger, identity=identity, data=data, info=info, licence=licence,
                 licence_basis=f"Sketchfab licence label '{label}'", source="sketchfab_discovered",
@@ -2462,6 +2634,9 @@ def discover_sketchfab(catalog: dict[str, Any], ledger: dict[str, Any], discover
                 shas=shas)
             if status != "stored":
                 continue
+            if match_info is not None:
+                ledger["vehicles"][identity["vehicle_id"]]["glb"]["match"] = match_info
+                ledger["vehicles"][identity["vehicle_id"]]["glb"]["match_kind"] = "production_vehicle"
             entry.update({"status": "downloaded", "vehicle_id": identity["vehicle_id"],
                           "converted_from_gltf": converted, "run_id": run_id, "downloaded_on": date})
             downloaded += 1

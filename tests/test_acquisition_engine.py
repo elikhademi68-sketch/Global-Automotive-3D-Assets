@@ -21,7 +21,8 @@ import collect_vehicles as engine  # noqa: E402
 from glb_parser import parse_glb_bytes  # noqa: E402
 
 ALLOWED_LICENCES = {"CC0", "CC0-1.0", "CC-BY-4.0", "CC BY 2.0", "CC BY 3.0", "CC BY 4.0",
-                    "CC BY-SA 2.0", "CC BY-SA 3.0", "CC BY-SA 4.0", "Public domain", "CC-BY-SA-4.0"}
+                    "CC BY-SA 2.0", "CC BY-SA 3.0", "CC BY-SA 4.0", "Public domain", "CC-BY-SA-4.0",
+                    "MIT", "Apache-2.0"}
 IMAGE_SOURCES = {"wikimedia_commons", "repository_complete_vehicles", "mint_free_3d_models",
                  "github_discovered_vehicles", "huggingface_datasets", "sketchfab_discovered"}
 GLB_SOURCE_KEYS = {
@@ -426,6 +427,48 @@ class AcquisitionEngineTest(unittest.TestCase):
         # non-production words rule a catalog match out
         vehicle, _ = engine.catalog_match(catalog, name_text="toy BMW M3 E30", path_text="")
         self.assertIsNone(vehicle)
+
+    def test_the_catalog_drives_its_own_search_queries(self) -> None:
+        catalog = {"vehicles": [
+            {"vehicle_id": "toyota-corolla-e210", "manufacturer_id": "toyota", "brand": "Toyota",
+             "model": "Corolla", "generation": "E210", "model_years": "2018-2024"},
+            {"vehicle_id": "tesla-model-3", "manufacturer_id": "tesla", "brand": "Tesla",
+             "model": "Model 3", "generation": "first generation", "model_years": "2017-"},
+        ]}
+        exact, broad = engine.catalog_search_queries(catalog, None)
+        self.assertIn("toyota corolla e210 glb", exact)
+        self.assertIn("toyota corolla glb", broad)
+        terms = engine.catalog_search_terms(catalog, None)
+        self.assertIn("toyota corolla e210", terms)
+        # a vehicle that already holds a complete GLB is not searched again
+        ledger = {"vehicles": {"toyota-corolla-e210": {"glb": {"file": "x.glb"}}}}
+        exact, broad = engine.catalog_search_queries(catalog, ledger)
+        self.assertEqual(exact, [])
+        self.assertEqual(broad, ["tesla model 3 glb"])
+
+    def test_a_single_catalog_generation_matches_only_with_the_model_word_in_the_source(self) -> None:
+        catalog = self.catalog
+        vehicle, evidence = engine.catalog_match(
+            catalog, name_text="Lamborghini Aventador car configurator",
+            path_text="moizahmad418/aventador-3d-configurator src/static/assets/aventador/model.glb")
+        self.assertIsNotNone(vehicle)
+        self.assertEqual(vehicle["vehicle_id"], "lamborghini-aventador-lp700-4")
+        self.assertTrue(any("only one catalog vehicle" in item for item in evidence))
+        # the candidate's own path must carry the brand or model token
+        self.assertTrue(engine.candidate_path_supports_match(
+            vehicle, "src/static/assets/aventador/model.glb"))
+        self.assertFalse(engine.candidate_path_supports_match(
+            vehicle, "src/static/assets/stage/model.glb"))
+        # a numeric model never uses the single-generation rule (Porsche 911 stays ambiguous)
+        vehicle, _ = engine.catalog_match(catalog, name_text="Porsche 911", path_text="")
+        self.assertIsNone(vehicle)
+
+    def test_the_permissive_licences_are_accepted_with_attribution(self) -> None:
+        self.assertEqual(engine.GITHUB_LICENCE_MAP.get("mit"), "MIT")
+        self.assertEqual(engine.GITHUB_LICENCE_MAP.get("apache-2.0"), "Apache-2.0")
+        for licence in ("MIT", "Apache-2.0"):
+            self.assertIn(licence, ALLOWED_LICENCES)
+            self.assertNotIn(licence, {"CC0-1.0", "CC0", "Public domain"})
 
     def test_the_readme_licence_statement_is_read_per_model(self) -> None:
         readme = "\n".join([

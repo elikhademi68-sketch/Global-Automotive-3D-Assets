@@ -27,11 +27,12 @@ on:
       discover_files:
         description: "Complete-vehicle GLBs to acquire per discovery source in this run"
         required: false
-        default: "30"
+        default: "40"
   push:
     paths:
       - "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py"
       - "07_TOOLS_AND_CONVERSION/Collection/vehicle_catalog.json"
+      - "07_TOOLS_AND_CONVERSION/Collection/build_coverage_report.py"
       - ".github/workflows/collect_vehicles.yml"
   schedule:
     # Daily incremental batch: a bounded run that only adds vehicles not yet collected.
@@ -72,8 +73,11 @@ jobs:
             --image-limit "${RUN_IMAGES:-120}" \
             --repo-files "${RUN_REPO_FILES:-40}" \
             --release-limit "${RUN_RELEASE_FILES:-12}" \
-            --discover-files "${RUN_DISCOVER_FILES:-30}" \
+            --discover-files "${RUN_DISCOVER_FILES:-40}" \
             --date "$(date -u +%Y-%m-%d)"
+
+      - name: Build the Phase 5.8 coverage, missing, source, licence and quality reports
+        run: python 07_TOOLS_AND_CONVERSION/Collection/build_coverage_report.py
 
       - name: Run the repository test suite
         run: python -m unittest discover -s tests -v
@@ -82,7 +86,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets data/collection reports/phase5_3 reports/phase5_4 reports/phase5_5 reports/phase5_7
+          git add assets data/collection reports/phase5_3 reports/phase5_4 reports/phase5_5 reports/phase5_7 reports/phase5_8
           if git diff --cached --quiet; then
             echo "No collection change to commit."
             exit 0
@@ -93,7 +97,7 @@ jobs:
             git fetch origin main
             if git merge-base --is-ancestor origin/main HEAD; then continue; fi
             git reset --mixed origin/main
-            git add assets data/collection reports/phase5_3 reports/phase5_4 reports/phase5_5 reports/phase5_7
+            git add assets data/collection reports/phase5_3 reports/phase5_4 reports/phase5_5 reports/phase5_7 reports/phase5_8
             if git diff --cached --quiet; then
               echo "origin/main already carries these files"
               exit 0
