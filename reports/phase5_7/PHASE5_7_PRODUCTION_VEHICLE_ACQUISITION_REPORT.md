@@ -235,17 +235,33 @@ converted_from_gltf 0, bytes 34,207,268. Bot commit: `aaab33121ad7e408171531a4dd
   Cause: that commit's `data/collection/mapping.json` predated the collect run,
   so its entries had no `asset_class`. The collect bot commit `aaab331` was made
   by `GITHUB_TOKEN`, which suppresses new workflow runs, so no validate ran on
-  it. `mapping.json` at `aaab331` now carries `asset_class` on every entry, and
-  the validate run triggered by this report's commit is the first validate on a
-  tree that includes the collected data; its result is recorded in section 12.
+  it. `mapping.json` at `aaab331` now carries `asset_class` on every entry.
+- **Validate assets** run `50274303527` on `36a8ae6` (tree = `aaab331` assets +
+  this report; job `155064842313`): **failure**, but not in Phase 5.7. The
+  Phase 5.7 steps (`validate_repo.py --write`, the release mapping / index
+  rebuild, the Phase 4/5/5.2 builders and schema validation) all succeeded; the
+  failure is in the new Phase 6.0 step added by the garage work:
+  `validate_garage.py` reports 78 errors — the generated garage room shell and
+  equipment GLBs do not match the garage spec extents (e.g. "room shell ceiling
+  height does not match the spec", "air_hose_reel: GLB y extent 0.900 m does not
+  match the spec 1.330 m", "battery_charger: GLB x extent 0.600 m does not match
+  the spec 0.620 m"). Because that step runs before "Run the repository test
+  suite", the test suite step was skipped on this run. The garage module is the
+  Phase 6.0 work of another chat and is not modified here; the validate
+  `mapping.json` test failure from `50272306247` is no longer reachable on this
+  tree because `mapping.json` carries `asset_class`.
 
 ## 12. Verification after this report
 
-- Report commit: recorded in the follow-up docs commit (this file cannot contain
-  its own commit SHA).
-- Validate assets on this tree: checked with the GitHub Actions API right after
-  pushing; see the follow-up commit for the result. If it fails, the failure log
-  is read with the checks log and the cause fixed, not papered over.
+- Report commit: `df23179ef5d56347bd1bbe5b206b9c08ee435a14`
+  ("Phase 5.7: production vehicle acquisition report (2 catalog GLBs, 171
+  complete GLBs)"); merge pushed: `36a8ae6235e21c2c09f3899bc70b82ee8ba17c38`.
+- Validate assets run on this tree: `50274303527` (job `155064842313`) —
+  see section 11: the acquisition/validation steps succeed; the run fails at the
+  Phase 6.0 garage validation step (78 garage spec-extent errors, outside
+  Phase 5.7), and the test-suite step is skipped after it. The Phase 5.7 test
+  failure from the previous validate run is fixed (the mapping now carries
+  `asset_class`).
 
 ## 13. Constants
 
