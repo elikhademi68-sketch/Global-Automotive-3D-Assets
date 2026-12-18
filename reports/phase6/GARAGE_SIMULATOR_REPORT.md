@@ -152,12 +152,17 @@ Oil Change, Electrical Repair, Mechanical Repair, Tuning Studio, Vehicle
 Selection, Vehicle Customization and Saved Builds.
 
 A session goes: open a configuration (the room shell loads once and is reused),
-walk around the room with the orbit controls, pick a vehicle (only vehicles with
-a GLB in the git tree are listed), open the customization panel, change paint,
-finish, tint, lights, interior, swap wheels and tyres, fit a spoiler, bumper,
-body kit or exhaust, adjust the stance, then save the build. A saved build stores
-the configuration id, the vehicle asset id and the choices made — not a copy of
-any GLB — and can be opened again or exported as JSON.
+walk around the room with the orbit controls, click a piece of workshop
+equipment to highlight it and read its record (name, library folder, size,
+triangle count, wall slot, purpose), pick a vehicle (only vehicles with a GLB in
+the git tree are listed), put the vehicle on the bay lift with the lift button
+(the support height comes from the equipment record — 0.48 m for the low-rise
+scissor lift, 1.09 m for the two-post lift, 0.33 m for the dyno rollers), open
+the customization panel, change paint, finish, tint, lights, interior, swap
+wheels and tyres, fit a spoiler, bumper, body kit or exhaust, adjust the stance,
+then save the build. A saved build stores the configuration id, the vehicle
+asset id and the choices made — not a copy of any GLB — and can be opened again
+or exported as JSON.
 
 The URL carries the state so a session can be shared:
 `garage/index.html?config=oil_change_design_01&vehicle=G3D-KHRONOS-CARCONCEPT-001&nav=tuning`.
