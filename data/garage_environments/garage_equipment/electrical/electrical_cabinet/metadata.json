@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-ELECTRICAL-CABINET",
+  "name": "Electrical distribution cabinet",
+  "category": "garage_equipment",
+  "subcategory": "electrical",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 1.0,
+    "y": 1.85,
+    "z": 0.43
+  },
+  "footprint_m": {
+    "width_x": 1.0,
+    "depth_z": 0.43
+  },
+  "triangle_count": 84,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "6a45ede4d2714cc72e498d6edc7f3bab1209326b9eb30bb6ab476e32ad5192c7",
+  "file_size_bytes": 11188,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/electrical/electrical_cabinet/electrical_cabinet.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/electrical/electrical_cabinet/metadata.json",
+  "part_names": [
+    "Body",
+    "Door",
+    "Handle",
+    "Breaker_Row_1",
+    "Breaker_Row_2",
+    "Label_Board",
+    "Plinth"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Body",
+      "centre_m": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Door",
+      "centre_m": [
+        0.0,
+        1.0,
+        0.19
+      ]
+    },
+    {
+      "name": "Handle",
+      "centre_m": [
+        0.38,
+        1.0,
+        0.23
+      ]
+    },
+    {
+      "name": "Breaker_Row_1",
+      "centre_m": [
+        0.0,
+        1.44,
+        0.22
+      ]
+    },
+    {
+      "name": "Breaker_Row_2",
+      "centre_m": [
+        0.0,
+        1.26,
+        0.22
+      ]
+    },
+    {
+      "name": "Label_Board",
+      "centre_m": [
+        0.0,
+        1.06,
+        0.22
+      ]
+    },
+    {
+      "name": "Plinth",
+      "centre_m": [
+        0.0,
+        0.08,
+        0.0
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "rubber",
+    "screen",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Breaker cabinet with two DIN rows and a label board.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 11188,
+    "sha256": "6a45ede4d2714cc72e498d6edc7f3bab1209326b9eb30bb6ab476e32ad5192c7",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 7,
+    "meshes": 7,
+    "primitives": 7,
+    "materials": 5,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 168,
+    "triangles": 84,
+    "mesh_names": [
+      "Body",
+      "Door",
+      "Handle",
+      "Breaker_Row_1",
+      "Breaker_Row_2",
+      "Label_Board",
+      "Plinth"
+    ],
+    "bounds_min": [
+      -0.5,
+      0.0,
+      -0.18
+    ],
+    "bounds_max": [
+      0.5,
+      1.85,
+      0.25
+    ]
+  }
+}

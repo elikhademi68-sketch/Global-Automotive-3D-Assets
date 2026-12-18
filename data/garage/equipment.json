@@ -1,0 +1,1455 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Garage/build_garage.py",
+  "note": "The garage equipment library: every entry is a generated GLB stored in this repository, with its own metadata.json, triangle count and SHA-256. Accuracy class D: a visual stand-in, not a measured model.",
+  "count": 39,
+  "equipment": [
+    {
+      "equipment_id": "air_hose_reel",
+      "asset_id": "G3D-GARAGE-AIR-HOSE-REEL",
+      "name": "Air hose reel",
+      "subcategory": "furniture",
+      "glb": "data/garage_environments/garage_equipment/furniture/air_hose_reel/air_hose_reel.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/furniture/air_hose_reel/metadata.json",
+      "dimensions_m": {
+        "x": 0.52,
+        "y": 1.33,
+        "z": 0.355
+      },
+      "footprint_m": {
+        "width_x": 0.52,
+        "depth_z": 0.355
+      },
+      "triangle_count": 276,
+      "sha256": "2596ed9e37c94a33132ce40383f30b8b75896b83cb0516b2c03ec0ba76d0f85f",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "rubber",
+        "steel"
+      ],
+      "part_names": [
+        "Bracket",
+        "Drum",
+        "Flange_Front",
+        "Flange_Rear",
+        "Hose",
+        "Gun"
+      ],
+      "note": "Wall-mounted air hose reel; the model origin is the bracket centre."
+    },
+    {
+      "equipment_id": "battery_charger",
+      "asset_id": "G3D-GARAGE-BATTERY-CHARGER",
+      "name": "Battery charger cabinet",
+      "subcategory": "electrical",
+      "glb": "data/garage_environments/garage_equipment/electrical/battery_charger/battery_charger.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/electrical/battery_charger/metadata.json",
+      "dimensions_m": {
+        "x": 0.62,
+        "y": 1.3,
+        "z": 0.6
+      },
+      "footprint_m": {
+        "width_x": 0.62,
+        "depth_z": 0.6
+      },
+      "triangle_count": 84,
+      "sha256": "7da33cad328a576974fbe77d1c1671e855f355922da56f3b0db9df0095ca4d39",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "rubber",
+        "screen",
+        "steel"
+      ],
+      "part_names": [
+        "Body",
+        "Front_Panel",
+        "Gauge",
+        "Switch",
+        "Plinth",
+        "Cable_Coil",
+        "Clamp"
+      ],
+      "note": "Wheeled charger cabinet: gauge, switch and the coiled charge leads."
+    },
+    {
+      "equipment_id": "battery_tester",
+      "asset_id": "G3D-GARAGE-BATTERY-TESTER",
+      "name": "Battery tester trolley",
+      "subcategory": "electrical",
+      "glb": "data/garage_environments/garage_equipment/electrical/battery_tester/battery_tester.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/electrical/battery_tester/metadata.json",
+      "dimensions_m": {
+        "x": 0.69,
+        "y": 0.79,
+        "z": 0.44
+      },
+      "footprint_m": {
+        "width_x": 0.69,
+        "depth_z": 0.44
+      },
+      "triangle_count": 120,
+      "sha256": "977aa48597c6e811a2da221b6e295e59d87a9277a195527cf9efa0af72026b95",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "rubber",
+        "screen"
+      ],
+      "part_names": [
+        "Base",
+        "Castor_FL",
+        "Castor_FR",
+        "Castor_RL",
+        "Castor_RR",
+        "Tester_Body",
+        "Tester_Display",
+        "Clamp_Positive",
+        "Clamp_Negative",
+        "Cable"
+      ],
+      "note": "Bench battery tester with heavy-duty clamps on a trolley."
+    },
+    {
+      "equipment_id": "body_kit_display",
+      "asset_id": "G3D-GARAGE-BODY-KIT-DISPLAY",
+      "name": "Body kit display rack",
+      "subcategory": "tuning",
+      "glb": "data/garage_environments/garage_equipment/tuning/body_kit_display/body_kit_display.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/tuning/body_kit_display/metadata.json",
+      "dimensions_m": {
+        "x": 2.3,
+        "y": 1.9,
+        "z": 0.81
+      },
+      "footprint_m": {
+        "width_x": 2.3,
+        "depth_z": 0.81
+      },
+      "triangle_count": 72,
+      "sha256": "e5e5e9857c3142aceeb9b1fc5225a7c708fe2dacfbe6910781cba706cd1a01cd",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "steel"
+      ],
+      "part_names": [
+        "Upright_L",
+        "Upright_R",
+        "Panel_Lower",
+        "Panel_Upper",
+        "Skirt_Left",
+        "Skirt_Right"
+      ],
+      "note": "Wall rack holding two body-kit panels and a pair of side skirts."
+    },
+    {
+      "equipment_id": "customization_bench",
+      "asset_id": "G3D-GARAGE-CUSTOMIZATION-BENCH",
+      "name": "Customization workbench",
+      "subcategory": "tuning",
+      "glb": "data/garage_environments/garage_equipment/tuning/customization_bench/customization_bench.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/tuning/customization_bench/metadata.json",
+      "dimensions_m": {
+        "x": 1.8,
+        "y": 1.64,
+        "z": 0.8
+      },
+      "footprint_m": {
+        "width_x": 1.8,
+        "depth_z": 0.8
+      },
+      "triangle_count": 232,
+      "sha256": "3c22884ad499b018adb5d69dd9d3cc109e87cfa14b940e929bae32555a359cec",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "steel"
+      ],
+      "part_names": [
+        "Bench_Top",
+        "Leg_L",
+        "Leg_R",
+        "Sample_Board",
+        "Trim_Sheet",
+        "Trim_Sheet_B",
+        "Paint_Can_1",
+        "Paint_Can_2"
+      ],
+      "note": "Workbench with a paint sample board and a pair of colour cans."
+    },
+    {
+      "equipment_id": "diagnostic_scanner",
+      "asset_id": "G3D-GARAGE-DIAGNOSTIC-SCANNER",
+      "name": "Diagnostic scanner on a cart",
+      "subcategory": "electrical",
+      "glb": "data/garage_environments/garage_equipment/electrical/diagnostic_scanner/diagnostic_scanner.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/electrical/diagnostic_scanner/metadata.json",
+      "dimensions_m": {
+        "x": 0.76,
+        "y": 1.18,
+        "z": 0.51
+      },
+      "footprint_m": {
+        "width_x": 0.76,
+        "depth_z": 0.51
+      },
+      "triangle_count": 120,
+      "sha256": "140ddbebdeb81f47f5260e8063553cc2b1992893ce2d5d9081ab35eb6d11b61f",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "panel",
+        "rubber",
+        "screen",
+        "steel"
+      ],
+      "part_names": [
+        "Cart_Top",
+        "Cart_Drawer",
+        "Cart_Shelf",
+        "Leg_FL",
+        "Leg_FR",
+        "Leg_RL",
+        "Leg_RR",
+        "Tablet",
+        "Tablet_Screen",
+        "Diagnostic_Connector"
+      ],
+      "note": "Scan tool on a wheeled cart with the OBD connector on the top tray."
+    },
+    {
+      "equipment_id": "dyno_console",
+      "asset_id": "G3D-GARAGE-DYNO-CONSOLE",
+      "name": "Performance diagnostic console",
+      "subcategory": "tuning",
+      "glb": "data/garage_environments/garage_equipment/tuning/dyno_console/dyno_console.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/tuning/dyno_console/metadata.json",
+      "dimensions_m": {
+        "x": 1.1,
+        "y": 1.49,
+        "z": 0.62
+      },
+      "footprint_m": {
+        "width_x": 1.1,
+        "depth_z": 0.62
+      },
+      "triangle_count": 72,
+      "sha256": "2d11202467345a6515231788b773473fe55bc7212efe1b10c056ebaabd2a8e5a",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "rubber",
+        "screen",
+        "steel"
+      ],
+      "part_names": [
+        "Console_Body",
+        "Console_Slope",
+        "Screen_Upper",
+        "Screen_Lower",
+        "Plinth",
+        "Printer"
+      ],
+      "note": "Dyno control console with two read-out screens and a data printer."
+    },
+    {
+      "equipment_id": "ecu_tuning_station",
+      "asset_id": "G3D-GARAGE-ECU-TUNING-STATION",
+      "name": "ECU tuning workstation",
+      "subcategory": "tuning",
+      "glb": "data/garage_environments/garage_equipment/tuning/ecu_tuning_station/ecu_tuning_station.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/tuning/ecu_tuning_station/metadata.json",
+      "dimensions_m": {
+        "x": 1.9,
+        "y": 1.53,
+        "z": 0.8
+      },
+      "footprint_m": {
+        "width_x": 1.9,
+        "depth_z": 0.8
+      },
+      "triangle_count": 108,
+      "sha256": "8e3c2ef2715691cce6b427b098fe1eb64ba2f09984c8fe45284e7d3182d23077",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "rubber",
+        "screen",
+        "steel"
+      ],
+      "part_names": [
+        "Desk_Top",
+        "Desk_Leg_L",
+        "Desk_Leg_R",
+        "Monitor",
+        "Monitor_Screen",
+        "Monitor_Stand",
+        "Tower",
+        "Keyboard",
+        "ECU_Box"
+      ],
+      "note": "Tuning desk with a monitor, a tower and an ECU on the desk for bench flashing."
+    },
+    {
+      "equipment_id": "electrical_bench",
+      "asset_id": "G3D-GARAGE-ELECTRICAL-BENCH",
+      "name": "Electrical test bench",
+      "subcategory": "electrical",
+      "glb": "data/garage_environments/garage_equipment/electrical/electrical_bench/electrical_bench.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/electrical/electrical_bench/metadata.json",
+      "dimensions_m": {
+        "x": 1.8,
+        "y": 1.22,
+        "z": 0.8
+      },
+      "footprint_m": {
+        "width_x": 1.8,
+        "depth_z": 0.8
+      },
+      "triangle_count": 84,
+      "sha256": "bb856d3952fd3024224a32167974960cbb44827bf29fce8cbd29b49f4731c00f",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "rubber",
+        "screen",
+        "steel"
+      ],
+      "part_names": [
+        "Bench_Top",
+        "Drawer_Unit",
+        "Leg_L",
+        "Mat",
+        "PSU",
+        "PSU_Display",
+        "Meter"
+      ],
+      "note": "Static-dissipative bench with a power supply and a bench meter on the riser."
+    },
+    {
+      "equipment_id": "electrical_cabinet",
+      "asset_id": "G3D-GARAGE-ELECTRICAL-CABINET",
+      "name": "Electrical distribution cabinet",
+      "subcategory": "electrical",
+      "glb": "data/garage_environments/garage_equipment/electrical/electrical_cabinet/electrical_cabinet.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/electrical/electrical_cabinet/metadata.json",
+      "dimensions_m": {
+        "x": 1.0,
+        "y": 1.85,
+        "z": 0.43
+      },
+      "footprint_m": {
+        "width_x": 1.0,
+        "depth_z": 0.43
+      },
+      "triangle_count": 84,
+      "sha256": "6a45ede4d2714cc72e498d6edc7f3bab1209326b9eb30bb6ab476e32ad5192c7",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "rubber",
+        "screen",
+        "steel"
+      ],
+      "part_names": [
+        "Body",
+        "Door",
+        "Handle",
+        "Breaker_Row_1",
+        "Breaker_Row_2",
+        "Label_Board",
+        "Plinth"
+      ],
+      "note": "Breaker cabinet with two DIN rows and a label board."
+    },
+    {
+      "equipment_id": "engine_hoist",
+      "asset_id": "G3D-GARAGE-ENGINE-HOIST",
+      "name": "Engine hoist (crane)",
+      "subcategory": "mechanical",
+      "glb": "data/garage_environments/garage_equipment/mechanical/engine_hoist/engine_hoist.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/mechanical/engine_hoist/metadata.json",
+      "dimensions_m": {
+        "x": 1.16,
+        "y": 2.04,
+        "z": 1.73
+      },
+      "footprint_m": {
+        "width_x": 1.16,
+        "depth_z": 1.73
+      },
+      "triangle_count": 144,
+      "sha256": "0d086ce5599fdc2e88d5d007f01804ed9443541e28f1ba9af7b29d7fa6ffc544",
+      "validation_status": "valid",
+      "bay_allowed": true,
+      "material_roles": [
+        "accent",
+        "rubber",
+        "steel"
+      ],
+      "part_names": [
+        "Leg_Left",
+        "Leg_Right",
+        "Cross_Member",
+        "Upright",
+        "Jib",
+        "Jib_Brace",
+        "Ram",
+        "Chain",
+        "Hook",
+        "Castor_FL",
+        "Castor_FR",
+        "Castor_R"
+      ],
+      "note": "Folding engine crane with a hydraulic ram and a hook on a chain."
+    },
+    {
+      "equipment_id": "engine_stand",
+      "asset_id": "G3D-GARAGE-ENGINE-STAND",
+      "name": "Engine stand (workstation)",
+      "subcategory": "mechanical",
+      "glb": "data/garage_environments/garage_equipment/mechanical/engine_stand/engine_stand.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/mechanical/engine_stand/metadata.json",
+      "dimensions_m": {
+        "x": 1.02,
+        "y": 1.27,
+        "z": 1.02
+      },
+      "footprint_m": {
+        "width_x": 1.02,
+        "depth_z": 1.02
+      },
+      "triangle_count": 188,
+      "sha256": "d3fc001b6b560db0a53220d350efa5a91495965a36c35a9c7619f64283ac293b",
+      "validation_status": "valid",
+      "bay_allowed": true,
+      "material_roles": [
+        "accent",
+        "rubber",
+        "steel"
+      ],
+      "part_names": [
+        "Base_Left",
+        "Base_Right",
+        "Base_Cross",
+        "Castor_FL",
+        "Castor_FR",
+        "Castor_RL",
+        "Castor_RR",
+        "Upright",
+        "Mounting_Plate",
+        "Rotating_Hub"
+      ],
+      "note": "Engine stand: the block bolts to the plate and the hub lets it turn."
+    },
+    {
+      "equipment_id": "exhaust_display",
+      "asset_id": "G3D-GARAGE-EXHAUST-DISPLAY",
+      "name": "Performance exhaust display",
+      "subcategory": "tuning",
+      "glb": "data/garage_environments/garage_equipment/tuning/exhaust_display/exhaust_display.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/tuning/exhaust_display/metadata.json",
+      "dimensions_m": {
+        "x": 2.29,
+        "y": 1.5,
+        "z": 0.36
+      },
+      "footprint_m": {
+        "width_x": 2.29,
+        "depth_z": 0.36
+      },
+      "triangle_count": 424,
+      "sha256": "22e9056f7ae510e643b644e557456fa07f409ad16da62affcad468c3e40e5c7a",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "steel"
+      ],
+      "part_names": [
+        "Board",
+        "Silencer_1",
+        "Pipe_1",
+        "Silencer_2",
+        "Tip_2",
+        "Tip_1",
+        "Hook_Row"
+      ],
+      "note": "Wall board carrying two exhaust systems: silencer, pipe and tip."
+    },
+    {
+      "equipment_id": "fire_extinguisher",
+      "asset_id": "G3D-GARAGE-FIRE-EXTINGUISHER",
+      "name": "Fire extinguisher",
+      "subcategory": "furniture",
+      "glb": "data/garage_environments/garage_equipment/furniture/fire_extinguisher/fire_extinguisher.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/furniture/fire_extinguisher/metadata.json",
+      "dimensions_m": {
+        "x": 0.25,
+        "y": 0.635,
+        "z": 0.18
+      },
+      "footprint_m": {
+        "width_x": 0.25,
+        "depth_z": 0.18
+      },
+      "triangle_count": 196,
+      "sha256": "0b755681a9966080d24667bbf010178b371e237b830a4c5c29ee18aab161964b",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "rubber",
+        "steel"
+      ],
+      "part_names": [
+        "Wall_Bracket",
+        "Bottle",
+        "Valve",
+        "Handle",
+        "Hose"
+      ],
+      "note": "Wall-mounted extinguisher on a bracket."
+    },
+    {
+      "equipment_id": "inspection_lamp",
+      "asset_id": "G3D-GARAGE-INSPECTION-LAMP",
+      "name": "Portable inspection lamp",
+      "subcategory": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/inspection_lamp/inspection_lamp.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/lighting/inspection_lamp/metadata.json",
+      "dimensions_m": {
+        "x": 0.4,
+        "y": 1.49,
+        "z": 0.4
+      },
+      "footprint_m": {
+        "width_x": 0.4,
+        "depth_z": 0.4
+      },
+      "triangle_count": 60,
+      "sha256": "4b45e933e59edc7513215f44b9261b418abb02e9d4121c8d9d3748939f34e130",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "led",
+        "panel",
+        "rubber",
+        "steel"
+      ],
+      "part_names": [
+        "Base",
+        "Post",
+        "Head",
+        "Lens",
+        "Handle"
+      ],
+      "note": "Standing work lamp with an adjustable head."
+    },
+    {
+      "equipment_id": "led_ceiling_light",
+      "asset_id": "G3D-GARAGE-LED-CEILING-LIGHT",
+      "name": "LED ceiling light batten",
+      "subcategory": "lighting",
+      "glb": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/led_ceiling_light.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/lighting/led_ceiling_light/metadata.json",
+      "dimensions_m": {
+        "x": 1.8,
+        "y": 0.28,
+        "z": 0.26
+      },
+      "footprint_m": {
+        "width_x": 1.8,
+        "depth_z": 0.26
+      },
+      "triangle_count": 48,
+      "sha256": "0a444651f27533491807034a3aac349091a80c5ae84f36065607f1d619e6684b",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "led",
+        "panel",
+        "steel"
+      ],
+      "part_names": [
+        "Housing",
+        "Lens",
+        "Hanger_L",
+        "Hanger_R"
+      ],
+      "note": "Hangs from the ceiling underside; the model origin is the housing centre."
+    },
+    {
+      "equipment_id": "light_tunnel_rig",
+      "asset_id": "G3D-GARAGE-LIGHT-TUNNEL-RIG",
+      "name": "Professional automotive lighting rig",
+      "subcategory": "tuning",
+      "glb": "data/garage_environments/garage_equipment/tuning/light_tunnel_rig/light_tunnel_rig.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/tuning/light_tunnel_rig/metadata.json",
+      "dimensions_m": {
+        "x": 2.9,
+        "y": 2.55,
+        "z": 0.42
+      },
+      "footprint_m": {
+        "width_x": 2.9,
+        "depth_z": 0.42
+      },
+      "triangle_count": 84,
+      "sha256": "c36ab184ff70a04116aa911788302e40ae408a3638cb309368e1f5f08a390750",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "led",
+        "panel",
+        "steel"
+      ],
+      "part_names": [
+        "Stand_L",
+        "Stand_R",
+        "Bar_Top",
+        "Light_Top",
+        "Light_Mid",
+        "Light_Low",
+        "Baffle_Back"
+      ],
+      "note": "A three-bar inspection rig: the light bars face the aisle and the baffle behind them stops the beam."
+    },
+    {
+      "equipment_id": "low_rise_scissor_lift",
+      "asset_id": "G3D-GARAGE-LOW-RISE-SCISSOR-LIFT",
+      "name": "Low-rise scissor lift",
+      "subcategory": "oil_service",
+      "glb": "data/garage_environments/garage_equipment/oil_service/low_rise_scissor_lift/low_rise_scissor_lift.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/oil_service/low_rise_scissor_lift/metadata.json",
+      "dimensions_m": {
+        "x": 2.16,
+        "y": 1.105,
+        "z": 3.2
+      },
+      "footprint_m": {
+        "width_x": 2.16,
+        "depth_z": 3.2
+      },
+      "triangle_count": 96,
+      "sha256": "4a78fa10e501d965f5bd66c71428f9a64b535bd6caf7e2164a967386da531668",
+      "validation_status": "valid",
+      "bay_allowed": true,
+      "material_roles": [
+        "accent",
+        "panel",
+        "screen",
+        "steel"
+      ],
+      "part_names": [
+        "Base_Frame",
+        "Scissor_Lower",
+        "Scissor_Upper",
+        "Platform",
+        "Ramp_Front",
+        "Ramp_Rear",
+        "Control_Post",
+        "Control_Panel"
+      ],
+      "note": "Raises a vehicle about 0.5 m for an oil change; the platform sits inside the vehicle bay."
+    },
+    {
+      "equipment_id": "office_chair",
+      "asset_id": "G3D-GARAGE-OFFICE-CHAIR",
+      "name": "Office chair",
+      "subcategory": "furniture",
+      "glb": "data/garage_environments/garage_equipment/furniture/office_chair/office_chair.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/furniture/office_chair/metadata.json",
+      "dimensions_m": {
+        "x": 0.62,
+        "y": 1.005,
+        "z": 0.58
+      },
+      "footprint_m": {
+        "width_x": 0.62,
+        "depth_z": 0.58
+      },
+      "triangle_count": 152,
+      "sha256": "0c1cfd9cc843f40a968cdaad90b83d0d41c631df3d66505fa020537568452c28",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "steel"
+      ],
+      "part_names": [
+        "Seat",
+        "Back",
+        "Column",
+        "Base_Cross_A",
+        "Base_Cross_B",
+        "Arm_L",
+        "Arm_R"
+      ],
+      "note": "Swivel office chair."
+    },
+    {
+      "equipment_id": "oil_dispensing_station",
+      "asset_id": "G3D-GARAGE-OIL-DISPENSING-STATION",
+      "name": "Oil dispensing station",
+      "subcategory": "oil_service",
+      "glb": "data/garage_environments/garage_equipment/oil_service/oil_dispensing_station/oil_dispensing_station.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/oil_service/oil_dispensing_station/metadata.json",
+      "dimensions_m": {
+        "x": 0.95,
+        "y": 1.32,
+        "z": 0.67
+      },
+      "footprint_m": {
+        "width_x": 0.95,
+        "depth_z": 0.67
+      },
+      "triangle_count": 140,
+      "sha256": "f556daa849a7927b8a88429b5e58282bc9d8eef00756cb0ac11d36bf5b6f4a6a",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "rubber",
+        "screen",
+        "steel"
+      ],
+      "part_names": [
+        "Cabinet",
+        "Cabinet_Door",
+        "Meter_Head",
+        "Hose_Reel",
+        "Hose_Drop",
+        "Nozzle"
+      ],
+      "note": "Dispensing cabinet with a hose reel and a metered nozzle."
+    },
+    {
+      "equipment_id": "oil_drain_unit",
+      "asset_id": "G3D-GARAGE-OIL-DRAIN-UNIT",
+      "name": "Mobile oil drain unit",
+      "subcategory": "oil_service",
+      "glb": "data/garage_environments/garage_equipment/oil_service/oil_drain_unit/oil_drain_unit.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/oil_service/oil_drain_unit/metadata.json",
+      "dimensions_m": {
+        "x": 0.74,
+        "y": 1.19,
+        "z": 1.06
+      },
+      "footprint_m": {
+        "width_x": 0.74,
+        "depth_z": 1.06
+      },
+      "triangle_count": 232,
+      "sha256": "29df8ee0818cd91f0fd50b7201d855b1abd686a9dcc77badc34747a8c557a042",
+      "validation_status": "valid",
+      "bay_allowed": true,
+      "material_roles": [
+        "accent",
+        "panel",
+        "rubber",
+        "steel"
+      ],
+      "part_names": [
+        "Castor_FL",
+        "Castor_FR",
+        "Castor_RL",
+        "Castor_RR",
+        "Deck",
+        "Tank",
+        "Funnel",
+        "Handle"
+      ],
+      "note": "Rolls under the vehicle for a drain or parks beside the lift. The tank holds the drained oil and the funnel catches the sump stream."
+    },
+    {
+      "equipment_id": "oil_filter_rack",
+      "asset_id": "G3D-GARAGE-OIL-FILTER-RACK",
+      "name": "Oil filter tool rack",
+      "subcategory": "oil_service",
+      "glb": "data/garage_environments/garage_equipment/oil_service/oil_filter_rack/oil_filter_rack.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/oil_service/oil_filter_rack/metadata.json",
+      "dimensions_m": {
+        "x": 1.0,
+        "y": 1.22,
+        "z": 0.5
+      },
+      "footprint_m": {
+        "width_x": 1.0,
+        "depth_z": 0.5
+      },
+      "triangle_count": 368,
+      "sha256": "88d0ca45b666d4a81cfc244ab7e4abb73c24b53b13cc9cd826fa6ff3c97421d2",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "steel"
+      ],
+      "part_names": [
+        "Base",
+        "Back_Board",
+        "Shelf_Lower",
+        "Shelf_Upper",
+        "Filter_1",
+        "Filter_2",
+        "Filter_3",
+        "Filter_Wrench"
+      ],
+      "note": "Holds oil filters by size and the strap wrench: an oil filter tool stand."
+    },
+    {
+      "equipment_id": "oil_storage_tank",
+      "asset_id": "G3D-GARAGE-OIL-STORAGE-TANK",
+      "name": "Oil storage tank on a spill bund",
+      "subcategory": "oil_service",
+      "glb": "data/garage_environments/garage_equipment/oil_service/oil_storage_tank/oil_storage_tank.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/oil_service/oil_storage_tank/metadata.json",
+      "dimensions_m": {
+        "x": 0.9,
+        "y": 1.34,
+        "z": 0.9
+      },
+      "footprint_m": {
+        "width_x": 0.9,
+        "depth_z": 0.9
+      },
+      "triangle_count": 208,
+      "sha256": "d3ccf73414f2b999c9d032ab31d620ab081c5445cbecec2fc2574f2b7c5c4894",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "steel"
+      ],
+      "part_names": [
+        "Bund_Base",
+        "Bund_Wall_Left",
+        "Bund_Wall_Right",
+        "Tank_Body",
+        "Tank_Lid",
+        "Valve"
+      ],
+      "note": "Oil drum standing in a spill bund with a drain valve at the front."
+    },
+    {
+      "equipment_id": "oscilloscope",
+      "asset_id": "G3D-GARAGE-OSCILLOSCOPE",
+      "name": "Oscilloscope on a mobile stand",
+      "subcategory": "electrical",
+      "glb": "data/garage_environments/garage_equipment/electrical/oscilloscope/oscilloscope.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/electrical/oscilloscope/metadata.json",
+      "dimensions_m": {
+        "x": 0.7,
+        "y": 1.41,
+        "z": 0.5
+      },
+      "footprint_m": {
+        "width_x": 0.7,
+        "depth_z": 0.5
+      },
+      "triangle_count": 96,
+      "sha256": "cbd66d0b6079e6748e55b2e39e7b27473953e39f69030ed1a28c6f80185077f8",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "panel",
+        "rubber",
+        "screen",
+        "steel"
+      ],
+      "part_names": [
+        "Stand_Base",
+        "Stand_Castor_L",
+        "Stand_Castor_R",
+        "Column",
+        "Scope_Body",
+        "Scope_Screen",
+        "Probe_A",
+        "Probe_B"
+      ],
+      "note": "Two-channel oscilloscope on a mobile stand with the probe leads racked below it."
+    },
+    {
+      "equipment_id": "parts_rack",
+      "asset_id": "G3D-GARAGE-PARTS-RACK",
+      "name": "Parts rack (shelving)",
+      "subcategory": "mechanical",
+      "glb": "data/garage_environments/garage_equipment/mechanical/parts_rack/parts_rack.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/mechanical/parts_rack/metadata.json",
+      "dimensions_m": {
+        "x": 1.88,
+        "y": 2.1,
+        "z": 0.68
+      },
+      "footprint_m": {
+        "width_x": 1.88,
+        "depth_z": 0.68
+      },
+      "triangle_count": 120,
+      "sha256": "ffe058f3f204b19456a255f7206c08372d2319cbd11c6d74b7af72076e2fdcc7",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "steel"
+      ],
+      "part_names": [
+        "Upright_FL",
+        "Upright_FR",
+        "Upright_RL",
+        "Upright_RR",
+        "Shelf_1",
+        "Shelf_2",
+        "Shelf_3",
+        "Bin_1",
+        "Bin_2",
+        "Bin_3"
+      ],
+      "note": "Three-tier parts shelving with storage bins."
+    },
+    {
+      "equipment_id": "rolling_road",
+      "asset_id": "G3D-GARAGE-ROLLING-ROAD",
+      "name": "Rolling road (dyno) rollers",
+      "subcategory": "tuning",
+      "glb": "data/garage_environments/garage_equipment/tuning/rolling_road/rolling_road.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/tuning/rolling_road/metadata.json",
+      "dimensions_m": {
+        "x": 2.82,
+        "y": 1.01,
+        "z": 3.2
+      },
+      "footprint_m": {
+        "width_x": 2.82,
+        "depth_z": 3.2
+      },
+      "triangle_count": 96,
+      "sha256": "3c2c6b1147dbdd066f6c24a5e6dc3a31eb96872cdb72affc544ec7433c9fef96",
+      "validation_status": "valid",
+      "bay_allowed": true,
+      "material_roles": [
+        "accent",
+        "panel",
+        "steel"
+      ],
+      "part_names": [
+        "Frame",
+        "Roller_Front",
+        "Roller_Rear",
+        "Roller_Left",
+        "Roller_Right",
+        "Tie_Down_Left",
+        "Tie_Down_Right",
+        "Sensor_Arm"
+      ],
+      "note": "Rolling road under the vehicle bay: four rollers and a tie-down point either side."
+    },
+    {
+      "equipment_id": "spoiler_display",
+      "asset_id": "G3D-GARAGE-SPOILER-DISPLAY",
+      "name": "Spoiler display rack",
+      "subcategory": "tuning",
+      "glb": "data/garage_environments/garage_equipment/tuning/spoiler_display/spoiler_display.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/tuning/spoiler_display/metadata.json",
+      "dimensions_m": {
+        "x": 1.88,
+        "y": 1.7,
+        "z": 0.65
+      },
+      "footprint_m": {
+        "width_x": 1.88,
+        "depth_z": 0.65
+      },
+      "triangle_count": 72,
+      "sha256": "5096141f6d28b8f9a1b854a108b4bc5fde89166f19a48e14f6483d4e124294cd",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "steel"
+      ],
+      "part_names": [
+        "Upright_L",
+        "Upright_R",
+        "Arm_1",
+        "Arm_2",
+        "Spoiler_1",
+        "Spoiler_2"
+      ],
+      "note": "Wall rack carrying two rear spoilers on a pair of arms."
+    },
+    {
+      "equipment_id": "stool",
+      "asset_id": "G3D-GARAGE-STOOL",
+      "name": "Workshop stool",
+      "subcategory": "furniture",
+      "glb": "data/garage_environments/garage_equipment/furniture/stool/stool.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/furniture/stool/metadata.json",
+      "dimensions_m": {
+        "x": 0.48,
+        "y": 0.6,
+        "z": 0.48
+      },
+      "footprint_m": {
+        "width_x": 0.48,
+        "depth_z": 0.48
+      },
+      "triangle_count": 288,
+      "sha256": "218944d61a71decc6f23233c929e806d06b6ed111f8a0079686e6ae15068127d",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "rubber",
+        "steel"
+      ],
+      "part_names": [
+        "Seat",
+        "Column",
+        "Base",
+        "Castor_FL",
+        "Castor_FR",
+        "Castor_RL",
+        "Castor_RR"
+      ],
+      "note": "Round workshop stool on castors."
+    },
+    {
+      "equipment_id": "storage_cabinet",
+      "asset_id": "G3D-GARAGE-STORAGE-CABINET",
+      "name": "Storage cabinet",
+      "subcategory": "oil_service",
+      "glb": "data/garage_environments/garage_equipment/oil_service/storage_cabinet/storage_cabinet.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/oil_service/storage_cabinet/metadata.json",
+      "dimensions_m": {
+        "x": 0.9,
+        "y": 1.9,
+        "z": 0.52
+      },
+      "footprint_m": {
+        "width_x": 0.9,
+        "depth_z": 0.52
+      },
+      "triangle_count": 72,
+      "sha256": "41a7352905c29a0a153c61d18e1cc1f0e41376df2e0831fcc45b1d0f05c20d9b",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "rubber",
+        "steel"
+      ],
+      "part_names": [
+        "Body",
+        "Door_Left",
+        "Door_Right",
+        "Handle_Left",
+        "Handle_Right",
+        "Plinth"
+      ],
+      "note": "Tall storage cabinet for fluids and service consumables."
+    },
+    {
+      "equipment_id": "tool_cabinet",
+      "asset_id": "G3D-GARAGE-TOOL-CABINET",
+      "name": "Mechanic tool cabinet",
+      "subcategory": "mechanical",
+      "glb": "data/garage_environments/garage_equipment/mechanical/tool_cabinet/tool_cabinet.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/mechanical/tool_cabinet/metadata.json",
+      "dimensions_m": {
+        "x": 1.2,
+        "y": 1.16,
+        "z": 0.55
+      },
+      "footprint_m": {
+        "width_x": 1.2,
+        "depth_z": 0.55
+      },
+      "triangle_count": 120,
+      "sha256": "674290ce9c3c4bf3b72afa58a25c55e0f680bf91c017ae8a2c5341a41cc0bdb2",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "rubber",
+        "steel"
+      ],
+      "part_names": [
+        "Body",
+        "Drawer_1",
+        "Drawer_2",
+        "Drawer_3",
+        "Drawer_4",
+        "Top_Mat",
+        "Castor_FL",
+        "Castor_FR",
+        "Castor_RL",
+        "Castor_RR"
+      ],
+      "note": "Roll cabinet with four drawers and a rubber top mat."
+    },
+    {
+      "equipment_id": "transmission_jack",
+      "asset_id": "G3D-GARAGE-TRANSMISSION-JACK",
+      "name": "Transmission jack",
+      "subcategory": "mechanical",
+      "glb": "data/garage_environments/garage_equipment/mechanical/transmission_jack/transmission_jack.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/mechanical/transmission_jack/metadata.json",
+      "dimensions_m": {
+        "x": 0.6,
+        "y": 1.4,
+        "z": 0.9
+      },
+      "footprint_m": {
+        "width_x": 0.6,
+        "depth_z": 0.9
+      },
+      "triangle_count": 96,
+      "sha256": "1ffbd850088ccbaaae93bd866ec887ab14353d11014486c132d89bc1d5cef2ae",
+      "validation_status": "valid",
+      "bay_allowed": true,
+      "material_roles": [
+        "accent",
+        "panel",
+        "rubber",
+        "steel"
+      ],
+      "part_names": [
+        "Base",
+        "Castor_FL",
+        "Castor_FR",
+        "Castor_RL",
+        "Castor_RR",
+        "Lift_Column",
+        "Saddle",
+        "Handle"
+      ],
+      "note": "Low transmission jack with a tilting saddle and a long handle."
+    },
+    {
+      "equipment_id": "two_post_lift",
+      "asset_id": "G3D-GARAGE-TWO-POST-LIFT",
+      "name": "Two-post vehicle lift",
+      "subcategory": "mechanical",
+      "glb": "data/garage_environments/garage_equipment/mechanical/two_post_lift/two_post_lift.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/mechanical/two_post_lift/metadata.json",
+      "dimensions_m": {
+        "x": 3.5,
+        "y": 3.76,
+        "z": 1.7
+      },
+      "footprint_m": {
+        "width_x": 3.5,
+        "depth_z": 1.7
+      },
+      "triangle_count": 132,
+      "sha256": "9e5d18b2b4b0121fe77fae8e29e0d0df8a5d1fbbc826b72430b6fa12d740144d",
+      "validation_status": "valid",
+      "bay_allowed": true,
+      "material_roles": [
+        "accent",
+        "steel",
+        "trim"
+      ],
+      "part_names": [
+        "Post_Left",
+        "Post_Right",
+        "Post_Left_Base",
+        "Post_Right_Base",
+        "Carriage_Left",
+        "Carriage_Right",
+        "Arm_FL",
+        "Arm_FR",
+        "Arm_RL",
+        "Arm_RR",
+        "Crossbar"
+      ],
+      "note": "Two-post lift with four swing arms; the posts stand either side of the vehicle bay."
+    },
+    {
+      "equipment_id": "tyre_changer",
+      "asset_id": "G3D-GARAGE-TYRE-CHANGER",
+      "name": "Tyre changer",
+      "subcategory": "tuning",
+      "glb": "data/garage_environments/garage_equipment/tuning/tyre_changer/tyre_changer.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/tuning/tyre_changer/metadata.json",
+      "dimensions_m": {
+        "x": 1.07,
+        "y": 1.945,
+        "z": 1.05
+      },
+      "footprint_m": {
+        "width_x": 1.07,
+        "depth_z": 1.05
+      },
+      "triangle_count": 152,
+      "sha256": "dabcff117370fccaa528b2af527a9cd0d624cae467be5c0a2f6f3d48f8b9cdce",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "rubber",
+        "steel"
+      ],
+      "part_names": [
+        "Body",
+        "Post",
+        "Motor_Arm",
+        "Turntable",
+        "Clamp_Head",
+        "Pedal",
+        "Bead_Breaker"
+      ],
+      "note": "Semi-automatic tyre changer with a turntable and a bead breaker."
+    },
+    {
+      "equipment_id": "tyre_stack",
+      "asset_id": "G3D-GARAGE-TYRE-STACK",
+      "name": "Tyre stack",
+      "subcategory": "furniture",
+      "glb": "data/garage_environments/garage_equipment/furniture/tyre_stack/tyre_stack.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/furniture/tyre_stack/metadata.json",
+      "dimensions_m": {
+        "x": 0.7,
+        "y": 0.89,
+        "z": 0.7
+      },
+      "footprint_m": {
+        "width_x": 0.7,
+        "depth_z": 0.7
+      },
+      "triangle_count": 332,
+      "sha256": "243fa49d4e93e754ec383457928e10f572151bc5309b9db3168307ee2562d864",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "panel",
+        "rubber"
+      ],
+      "part_names": [
+        "Pallet",
+        "Tyre_1",
+        "Tyre_2",
+        "Tyre_3",
+        "Tyre_4"
+      ],
+      "note": "Four stacked tyres on a pallet."
+    },
+    {
+      "equipment_id": "wall_clock",
+      "asset_id": "G3D-GARAGE-WALL-CLOCK",
+      "name": "Wall clock",
+      "subcategory": "furniture",
+      "glb": "data/garage_environments/garage_equipment/furniture/wall_clock/wall_clock.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/furniture/wall_clock/metadata.json",
+      "dimensions_m": {
+        "x": 0.48,
+        "y": 0.48,
+        "z": 0.085
+      },
+      "footprint_m": {
+        "width_x": 0.48,
+        "depth_z": 0.085
+      },
+      "triangle_count": 184,
+      "sha256": "e1af4616ffe5eb7b08df5db2797b7492427c010b0a6eef77bc7526ab3ae3d4c4",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "panel",
+        "rubber",
+        "steel"
+      ],
+      "part_names": [
+        "Case",
+        "Face",
+        "Hand_Hour",
+        "Hand_Minute"
+      ],
+      "note": "Wall clock; the model origin is the centre of the face."
+    },
+    {
+      "equipment_id": "wheel_balancer",
+      "asset_id": "G3D-GARAGE-WHEEL-BALANCER",
+      "name": "Wheel balancer",
+      "subcategory": "tuning",
+      "glb": "data/garage_environments/garage_equipment/tuning/wheel_balancer/wheel_balancer.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/tuning/wheel_balancer/metadata.json",
+      "dimensions_m": {
+        "x": 1.14,
+        "y": 1.28,
+        "z": 0.77
+      },
+      "footprint_m": {
+        "width_x": 1.14,
+        "depth_z": 0.77
+      },
+      "triangle_count": 140,
+      "sha256": "8e6c4795bce37731673b70db1e317a00d572629b3880194d1fc2ea9d04c2b3fd",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "rubber",
+        "screen",
+        "steel"
+      ],
+      "part_names": [
+        "Body",
+        "Hood",
+        "Spindle",
+        "Wheel",
+        "Display",
+        "Weight_Tray"
+      ],
+      "note": "Wheel balancer with a spindle and a display; the wheel on the spindle is a display copy."
+    },
+    {
+      "equipment_id": "wheel_display_rack",
+      "asset_id": "G3D-GARAGE-WHEEL-DISPLAY-RACK",
+      "name": "Wheel and tyre display rack",
+      "subcategory": "tuning",
+      "glb": "data/garage_environments/garage_equipment/tuning/wheel_display_rack/wheel_display_rack.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/tuning/wheel_display_rack/metadata.json",
+      "dimensions_m": {
+        "x": 2.1,
+        "y": 2.03,
+        "z": 0.4
+      },
+      "footprint_m": {
+        "width_x": 2.1,
+        "depth_z": 0.4
+      },
+      "triangle_count": 460,
+      "sha256": "81ab0cb5084c6f7c651e1f6965d3f4994431c892c67e408e57a04a896b6a9c22",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "steel"
+      ],
+      "part_names": [
+        "Upright_L",
+        "Upright_R",
+        "Rail_Top",
+        "Rail_1",
+        "Rail_2",
+        "Wheel_1",
+        "Wheel_2",
+        "Wheel_3",
+        "Wheel_4",
+        "Wheel_5"
+      ],
+      "note": "Two-tier rack displaying five wheel and tyre sets; the wheels are display copies, not replacements for a vehicle's own wheels."
+    },
+    {
+      "equipment_id": "wiring_station",
+      "asset_id": "G3D-GARAGE-WIRING-STATION",
+      "name": "Wiring and harness station",
+      "subcategory": "electrical",
+      "glb": "data/garage_environments/garage_equipment/electrical/wiring_station/wiring_station.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/electrical/wiring_station/metadata.json",
+      "dimensions_m": {
+        "x": 1.6,
+        "y": 1.78,
+        "z": 0.7
+      },
+      "footprint_m": {
+        "width_x": 1.6,
+        "depth_z": 0.7
+      },
+      "triangle_count": 164,
+      "sha256": "3c3744423288572f1137b28c5b4c6ec2f32cb3251868b9bba0853e39c2beca6c",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "rubber",
+        "steel"
+      ],
+      "part_names": [
+        "Bench_Top",
+        "Leg_FL",
+        "Leg_FR",
+        "Leg_RL",
+        "Leg_RR",
+        "Harness_Board",
+        "Wire_Reel",
+        "Crimp_Tool"
+      ],
+      "note": "A wiring bench with a harness board on the back and a cable reel on the top."
+    },
+    {
+      "equipment_id": "workbench",
+      "asset_id": "G3D-GARAGE-WORKBENCH",
+      "name": "Workbench",
+      "subcategory": "furniture",
+      "glb": "data/garage_environments/garage_equipment/furniture/workbench/workbench.glb",
+      "metadata_path": "data/garage_environments/garage_equipment/furniture/workbench/metadata.json",
+      "dimensions_m": {
+        "x": 1.8,
+        "y": 1.16,
+        "z": 0.8
+      },
+      "footprint_m": {
+        "width_x": 1.8,
+        "depth_z": 0.8
+      },
+      "triangle_count": 72,
+      "sha256": "73f8161aed46bf39f5cfc22aadb611e01fe43a6c6692a62686dc47c09d1db009",
+      "validation_status": "valid",
+      "bay_allowed": false,
+      "material_roles": [
+        "accent",
+        "panel",
+        "steel"
+      ],
+      "part_names": [
+        "Top",
+        "Leg_L",
+        "Leg_R",
+        "Undershelf",
+        "Drawer",
+        "Vice"
+      ],
+      "note": "Workbench with a vice, one drawer and an undershelf."
+    }
+  ]
+}

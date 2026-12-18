@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-FIRE-EXTINGUISHER",
+  "name": "Fire extinguisher",
+  "category": "garage_equipment",
+  "subcategory": "furniture",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 0.25,
+    "y": 0.635,
+    "z": 0.18
+  },
+  "footprint_m": {
+    "width_x": 0.25,
+    "depth_z": 0.18
+  },
+  "triangle_count": 196,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "0b755681a9966080d24667bbf010178b371e237b830a4c5c29ee18aab161964b",
+  "file_size_bytes": 14524,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/furniture/fire_extinguisher/fire_extinguisher.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/furniture/fire_extinguisher/metadata.json",
+  "part_names": [
+    "Wall_Bracket",
+    "Bottle",
+    "Valve",
+    "Handle",
+    "Hose"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Wall_Bracket",
+      "centre_m": [
+        -0.1,
+        0.42,
+        0.0
+      ]
+    },
+    {
+      "name": "Bottle",
+      "centre_m": [
+        0.0,
+        0.29,
+        0.0
+      ]
+    },
+    {
+      "name": "Valve",
+      "centre_m": [
+        0.0,
+        0.6,
+        0.0
+      ]
+    },
+    {
+      "name": "Handle",
+      "centre_m": [
+        0.07,
+        0.66,
+        0.0
+      ]
+    },
+    {
+      "name": "Hose",
+      "centre_m": [
+        0.1,
+        0.4,
+        0.0
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "rubber",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Wall-mounted extinguisher on a bracket.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 14524,
+    "sha256": "0b755681a9966080d24667bbf010178b371e237b830a4c5c29ee18aab161964b",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 5,
+    "meshes": 5,
+    "primitives": 5,
+    "materials": 4,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 320,
+    "triangles": 196,
+    "mesh_names": [
+      "Wall_Bracket",
+      "Bottle",
+      "Valve",
+      "Handle",
+      "Hose"
+    ],
+    "bounds_min": [
+      -0.13,
+      0.04,
+      -0.09
+    ],
+    "bounds_max": [
+      0.12,
+      0.675,
+      0.09
+    ]
+  }
+}

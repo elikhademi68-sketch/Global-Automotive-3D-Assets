@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-TYRE-STACK",
+  "name": "Tyre stack",
+  "category": "garage_equipment",
+  "subcategory": "furniture",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 0.7,
+    "y": 0.89,
+    "z": 0.7
+  },
+  "footprint_m": {
+    "width_x": 0.7,
+    "depth_z": 0.7
+  },
+  "triangle_count": 332,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "243fa49d4e93e754ec383457928e10f572151bc5309b9db3168307ee2562d864",
+  "file_size_bytes": 20692,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/furniture/tyre_stack/tyre_stack.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/furniture/tyre_stack/metadata.json",
+  "part_names": [
+    "Pallet",
+    "Tyre_1",
+    "Tyre_2",
+    "Tyre_3",
+    "Tyre_4"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Pallet",
+      "centre_m": [
+        0.0,
+        0.03,
+        0.0
+      ]
+    },
+    {
+      "name": "Tyre_1",
+      "centre_m": [
+        0.0,
+        0.16,
+        0.0
+      ]
+    },
+    {
+      "name": "Tyre_2",
+      "centre_m": [
+        0.0,
+        0.37,
+        0.0
+      ]
+    },
+    {
+      "name": "Tyre_3",
+      "centre_m": [
+        0.0,
+        0.58,
+        0.0
+      ]
+    },
+    {
+      "name": "Tyre_4",
+      "centre_m": [
+        0.0,
+        0.79,
+        0.0
+      ]
+    }
+  ],
+  "material_roles": [
+    "panel",
+    "rubber"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Four stacked tyres on a pallet.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 20692,
+    "sha256": "243fa49d4e93e754ec383457928e10f572151bc5309b9db3168307ee2562d864",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 5,
+    "meshes": 5,
+    "primitives": 5,
+    "materials": 2,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 520,
+    "triangles": 332,
+    "mesh_names": [
+      "Pallet",
+      "Tyre_1",
+      "Tyre_2",
+      "Tyre_3",
+      "Tyre_4"
+    ],
+    "bounds_min": [
+      -0.35,
+      0.0,
+      -0.35
+    ],
+    "bounds_max": [
+      0.35,
+      0.89,
+      0.35
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-OSCILLOSCOPE",
+  "name": "Oscilloscope on a mobile stand",
+  "category": "garage_equipment",
+  "subcategory": "electrical",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 0.7,
+    "y": 1.41,
+    "z": 0.5
+  },
+  "footprint_m": {
+    "width_x": 0.7,
+    "depth_z": 0.5
+  },
+  "triangle_count": 96,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "cbd66d0b6079e6748e55b2e39e7b27473953e39f69030ed1a28c6f80185077f8",
+  "file_size_bytes": 12564,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/electrical/oscilloscope/oscilloscope.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/electrical/oscilloscope/metadata.json",
+  "part_names": [
+    "Stand_Base",
+    "Stand_Castor_L",
+    "Stand_Castor_R",
+    "Column",
+    "Scope_Body",
+    "Scope_Screen",
+    "Probe_A",
+    "Probe_B"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Stand_Base",
+      "centre_m": [
+        0.0,
+        0.09,
+        0.0
+      ]
+    },
+    {
+      "name": "Stand_Castor_L",
+      "centre_m": [
+        -0.28,
+        0.04,
+        0.0
+      ]
+    },
+    {
+      "name": "Stand_Castor_R",
+      "centre_m": [
+        0.28,
+        0.04,
+        0.0
+      ]
+    },
+    {
+      "name": "Column",
+      "centre_m": [
+        0.0,
+        0.6,
+        0.0
+      ]
+    },
+    {
+      "name": "Scope_Body",
+      "centre_m": [
+        0.0,
+        1.24,
+        0.0
+      ]
+    },
+    {
+      "name": "Scope_Screen",
+      "centre_m": [
+        0.0,
+        1.26,
+        0.16
+      ]
+    },
+    {
+      "name": "Probe_A",
+      "centre_m": [
+        -0.2,
+        0.96,
+        0.14
+      ]
+    },
+    {
+      "name": "Probe_B",
+      "centre_m": [
+        0.2,
+        0.96,
+        0.14
+      ]
+    }
+  ],
+  "material_roles": [
+    "panel",
+    "rubber",
+    "screen",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Two-channel oscilloscope on a mobile stand with the probe leads racked below it.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 12564,
+    "sha256": "cbd66d0b6079e6748e55b2e39e7b27473953e39f69030ed1a28c6f80185077f8",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 8,
+    "meshes": 8,
+    "primitives": 8,
+    "materials": 4,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 192,
+    "triangles": 96,
+    "mesh_names": [
+      "Stand_Base",
+      "Stand_Castor_L",
+      "Stand_Castor_R",
+      "Column",
+      "Scope_Body",
+      "Scope_Screen",
+      "Probe_A",
+      "Probe_B"
+    ],
+    "bounds_min": [
+      -0.35,
+      0.0,
+      -0.25
+    ],
+    "bounds_max": [
+      0.35,
+      1.41,
+      0.25
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-OIL-DISPENSING-STATION",
+  "name": "Oil dispensing station",
+  "category": "garage_equipment",
+  "subcategory": "oil_service",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 0.95,
+    "y": 1.32,
+    "z": 0.67
+  },
+  "footprint_m": {
+    "width_x": 0.95,
+    "depth_z": 0.67
+  },
+  "triangle_count": 140,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "f556daa849a7927b8a88429b5e58282bc9d8eef00756cb0ac11d36bf5b6f4a6a",
+  "file_size_bytes": 12952,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/oil_service/oil_dispensing_station/oil_dispensing_station.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/oil_service/oil_dispensing_station/metadata.json",
+  "part_names": [
+    "Cabinet",
+    "Cabinet_Door",
+    "Meter_Head",
+    "Hose_Reel",
+    "Hose_Drop",
+    "Nozzle"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Cabinet",
+      "centre_m": [
+        0.0,
+        0.65,
+        0.0
+      ]
+    },
+    {
+      "name": "Cabinet_Door",
+      "centre_m": [
+        0.0,
+        0.7,
+        0.32
+      ]
+    },
+    {
+      "name": "Meter_Head",
+      "centre_m": [
+        0.0,
+        1.2,
+        0.34
+      ]
+    },
+    {
+      "name": "Hose_Reel",
+      "centre_m": [
+        0.52,
+        1.1,
+        0.1
+      ]
+    },
+    {
+      "name": "Hose_Drop",
+      "centre_m": [
+        0.52,
+        0.62,
+        0.18
+      ]
+    },
+    {
+      "name": "Nozzle",
+      "centre_m": [
+        0.52,
+        0.2,
+        0.18
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "rubber",
+    "screen",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Dispensing cabinet with a hose reel and a metered nozzle.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 12952,
+    "sha256": "f556daa849a7927b8a88429b5e58282bc9d8eef00756cb0ac11d36bf5b6f4a6a",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 6,
+    "meshes": 6,
+    "primitives": 6,
+    "materials": 5,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 244,
+    "triangles": 140,
+    "mesh_names": [
+      "Cabinet",
+      "Cabinet_Door",
+      "Meter_Head",
+      "Hose_Reel",
+      "Hose_Drop",
+      "Nozzle"
+    ],
+    "bounds_min": [
+      -0.35,
+      0.0,
+      -0.3
+    ],
+    "bounds_max": [
+      0.6,
+      1.32,
+      0.37
+    ]
+  }
+}

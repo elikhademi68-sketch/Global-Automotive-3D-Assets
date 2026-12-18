@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-CUSTOMIZATION-BENCH",
+  "name": "Customization workbench",
+  "category": "garage_equipment",
+  "subcategory": "tuning",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 1.8,
+    "y": 1.64,
+    "z": 0.8
+  },
+  "footprint_m": {
+    "width_x": 1.8,
+    "depth_z": 0.8
+  },
+  "triangle_count": 232,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "3c22884ad499b018adb5d69dd9d3cc109e87cfa14b940e929bae32555a359cec",
+  "file_size_bytes": 18856,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/tuning/customization_bench/customization_bench.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/tuning/customization_bench/metadata.json",
+  "part_names": [
+    "Bench_Top",
+    "Leg_L",
+    "Leg_R",
+    "Sample_Board",
+    "Trim_Sheet",
+    "Trim_Sheet_B",
+    "Paint_Can_1",
+    "Paint_Can_2"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Bench_Top",
+      "centre_m": [
+        0.0,
+        0.92,
+        0.0
+      ]
+    },
+    {
+      "name": "Leg_L",
+      "centre_m": [
+        -0.82,
+        0.44,
+        0.0
+      ]
+    },
+    {
+      "name": "Leg_R",
+      "centre_m": [
+        0.82,
+        0.44,
+        0.0
+      ]
+    },
+    {
+      "name": "Sample_Board",
+      "centre_m": [
+        0.0,
+        1.34,
+        -0.3
+      ]
+    },
+    {
+      "name": "Trim_Sheet",
+      "centre_m": [
+        -0.36,
+        1.34,
+        -0.26
+      ]
+    },
+    {
+      "name": "Trim_Sheet_B",
+      "centre_m": [
+        0.36,
+        1.34,
+        -0.26
+      ]
+    },
+    {
+      "name": "Paint_Can_1",
+      "centre_m": [
+        -0.6,
+        1.06,
+        0.16
+      ]
+    },
+    {
+      "name": "Paint_Can_2",
+      "centre_m": [
+        -0.36,
+        1.06,
+        0.16
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Workbench with a paint sample board and a pair of colour cans.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 18856,
+    "sha256": "3c22884ad499b018adb5d69dd9d3cc109e87cfa14b940e929bae32555a359cec",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 8,
+    "meshes": 8,
+    "primitives": 8,
+    "materials": 3,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 392,
+    "triangles": 232,
+    "mesh_names": [
+      "Bench_Top",
+      "Leg_L",
+      "Leg_R",
+      "Sample_Board",
+      "Trim_Sheet",
+      "Trim_Sheet_B",
+      "Paint_Can_1",
+      "Paint_Can_2"
+    ],
+    "bounds_min": [
+      -0.9,
+      0.0,
+      -0.4
+    ],
+    "bounds_max": [
+      0.9,
+      1.64,
+      0.4
+    ]
+  }
+}

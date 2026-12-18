@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-DIAGNOSTIC-SCANNER",
+  "name": "Diagnostic scanner on a cart",
+  "category": "garage_equipment",
+  "subcategory": "electrical",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 0.76,
+    "y": 1.18,
+    "z": 0.51
+  },
+  "footprint_m": {
+    "width_x": 0.76,
+    "depth_z": 0.51
+  },
+  "triangle_count": 120,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "140ddbebdeb81f47f5260e8063553cc2b1992893ce2d5d9081ab35eb6d11b61f",
+  "file_size_bytes": 15504,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/electrical/diagnostic_scanner/diagnostic_scanner.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/electrical/diagnostic_scanner/metadata.json",
+  "part_names": [
+    "Cart_Top",
+    "Cart_Drawer",
+    "Cart_Shelf",
+    "Leg_FL",
+    "Leg_FR",
+    "Leg_RL",
+    "Leg_RR",
+    "Tablet",
+    "Tablet_Screen",
+    "Diagnostic_Connector"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Cart_Top",
+      "centre_m": [
+        0.0,
+        0.86,
+        0.0
+      ]
+    },
+    {
+      "name": "Cart_Drawer",
+      "centre_m": [
+        0.0,
+        0.66,
+        0.0
+      ]
+    },
+    {
+      "name": "Cart_Shelf",
+      "centre_m": [
+        0.0,
+        0.3,
+        0.0
+      ]
+    },
+    {
+      "name": "Leg_FL",
+      "centre_m": [
+        -0.3,
+        0.42,
+        0.2
+      ]
+    },
+    {
+      "name": "Leg_FR",
+      "centre_m": [
+        0.3,
+        0.42,
+        0.2
+      ]
+    },
+    {
+      "name": "Leg_RL",
+      "centre_m": [
+        -0.3,
+        0.42,
+        -0.2
+      ]
+    },
+    {
+      "name": "Leg_RR",
+      "centre_m": [
+        0.3,
+        0.42,
+        -0.2
+      ]
+    },
+    {
+      "name": "Tablet",
+      "centre_m": [
+        0.0,
+        1.06,
+        -0.06
+      ]
+    },
+    {
+      "name": "Tablet_Screen",
+      "centre_m": [
+        0.0,
+        1.06,
+        -0.03
+      ]
+    },
+    {
+      "name": "Diagnostic_Connector",
+      "centre_m": [
+        0.34,
+        0.94,
+        0.16
+      ]
+    }
+  ],
+  "material_roles": [
+    "panel",
+    "rubber",
+    "screen",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Scan tool on a wheeled cart with the OBD connector on the top tray.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 15504,
+    "sha256": "140ddbebdeb81f47f5260e8063553cc2b1992893ce2d5d9081ab35eb6d11b61f",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 10,
+    "meshes": 10,
+    "primitives": 10,
+    "materials": 4,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 240,
+    "triangles": 120,
+    "mesh_names": [
+      "Cart_Top",
+      "Cart_Drawer",
+      "Cart_Shelf",
+      "Leg_FL",
+      "Leg_FR",
+      "Leg_RL",
+      "Leg_RR",
+      "Tablet",
+      "Tablet_Screen",
+      "Diagnostic_Connector"
+    ],
+    "bounds_min": [
+      -0.35,
+      0.02,
+      -0.25
+    ],
+    "bounds_max": [
+      0.41,
+      1.2,
+      0.26
+    ]
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-KHRONOS-TOYCAR-001",
+  "name": "Complete vehicle: body, wheels, interior accents (toy car)",
+  "brand": "Unbranded",
+  "vehicle_model": "Toy Car",
+  "license": "CC0-1.0",
+  "commercial_use_permitted": true,
+  "local_path": "05_GLB_ASSETS/Complete_Vehicles/Toy_Car_Khronos/ToyCar.glb",
+  "asset_url": null,
+  "triangle_count": 108936,
+  "mesh_count": 3,
+  "gltf_nodes": 11,
+  "accuracy_class": "C",
+  "mesh_names": [
+    "ToyCar",
+    "Fabric",
+    "Glass"
+  ],
+  "roles": {
+    "glass": [
+      "Glass"
+    ]
+  },
+  "role_basis": "mesh names read from the stored GLB; a mesh is matched only by its own name",
+  "features": {
+    "body_paint": {
+      "feature_id": "body_paint",
+      "name": "Body paint colour",
+      "method": "recolor",
+      "role": "body",
+      "group": "paint",
+      "supported": false,
+      "targets": [],
+      "note": "This vehicle's GLB has no separate body mesh, so the feature has no target yet."
+    },
+    "paint_finish": {
+      "feature_id": "paint_finish",
+      "name": "Metallic or matte finish",
+      "method": "material",
+      "role": "body",
+      "group": "paint",
+      "supported": false,
+      "targets": [],
+      "note": "This vehicle's GLB has no separate body mesh, so the feature has no target yet."
+    },
+    "roof_colour": {
+      "feature_id": "roof_colour",
+      "name": "Roof colour",
+      "method": "recolor",
+      "role": "roof",
+      "group": "paint",
+      "supported": false,
+      "targets": [],
+      "note": "This vehicle's GLB has no separate roof mesh, so the feature has no target yet."
+    },
+    "mirror_colour": {
+      "feature_id": "mirror_colour",
+      "name": "Mirror colour",
+      "method": "recolor",
+      "role": "mirror",
+      "group": "paint",
+      "supported": false,
+      "targets": [],
+      "note": "This vehicle's GLB has no separate mirror mesh, so the feature has no target yet."
+    },
+    "window_tint": {
+      "feature_id": "window_tint",
+      "name": "Window tint",
+      "method": "material",
+      "role": "glass",
+      "group": "paint",
+      "supported": true,
+      "targets": [
+        "Glass"
+      ],
+      "note": "Tints the glass material of the windows, windscreen and door glass the vehicle has."
+    },
+    "wheel_replacement": {
+      "feature_id": "wheel_replacement",
+      "name": "Wheel replacement",
+      "method": "component_swap",
+      "role": "wheel",
+      "group": "wheels",
+      "supported": false,
+      "targets": [],
+      "note": "This vehicle's GLB has no separate wheel mesh, so the feature has no target yet."
+    },
+    "tyre_replacement": {
+      "feature_id": "tyre_replacement",
+      "name": "Tyre replacement",
+      "method": "component_swap",
+      "role": "tire",
+      "group": "wheels",
+      "supported": false,
+      "targets": [],
+      "note": "This vehicle's GLB has no separate tire mesh, so the feature has no target yet."
+    },
+    "spoiler_installation": {
+      "feature_id": "spoiler_installation",
+      "name": "Spoiler installation",
+      "method": "component_add",
+      "role": "spoiler",
+      "group": "body_kits",
+      "supported": false,
+      "targets": [],
+      "note": "This vehicle's GLB has no separate spoiler mesh, so the feature has no target yet."
+    },
+    "bumper_replacement": {
+      "feature_id": "bumper_replacement",
+      "name": "Front and rear bumper",
+      "method": "component_add",
+      "role": "bumper",
+      "group": "body_kits",
+      "supported": false,
+      "targets": [],
+      "note": "This vehicle's GLB has no separate bumper mesh, so the feature has no target yet."
+    },
+    "body_kit_installation": {
+      "feature_id": "body_kit_installation",
+      "name": "Body kit installation",
+      "method": "component_add",
+      "role": "skirt",
+      "group": "body_kits",
+      "supported": false,
+      "targets": [],
+      "note": "This vehicle's GLB has no separate skirt mesh, so the feature has no target yet."
+    },
+    "suspension_height": {
+      "feature_id": "suspension_height",
+      "name": "Suspension height",
+      "method": "transform",
+      "role": "body",
+      "group": "stance",
+      "supported": false,
+      "targets": [],
+      "note": "This vehicle's GLB has no separate body mesh, so the feature has no target yet."
+    },
+    "headlight_customization": {
+      "feature_id": "headlight_customization",
+      "name": "Headlight colour",
+      "method": "recolor",
+      "role": "headlight",
+      "group": "lights",
+      "supported": false,
+      "targets": [],
+      "note": "This vehicle's GLB has no separate headlight mesh, so the feature has no target yet."
+    },
+    "taillight_customization": {
+      "feature_id": "taillight_customization",
+      "name": "Taillight colour",
+      "method": "recolor",
+      "role": "taillight",
+      "group": "lights",
+      "supported": false,
+      "targets": [],
+      "note": "This vehicle's GLB has no separate taillight mesh, so the feature has no target yet."
+    },
+    "exhaust_customization": {
+      "feature_id": "exhaust_customization",
+      "name": "Exhaust",
+      "method": "component_add",
+      "role": "exhaust",
+      "group": "exhaust",
+      "supported": false,
+      "targets": [],
+      "note": "This vehicle's GLB has no separate exhaust mesh, so the feature has no target yet."
+    },
+    "interior_colour": {
+      "feature_id": "interior_colour",
+      "name": "Interior colour",
+      "method": "recolor",
+      "role": "interior",
+      "group": "interior",
+      "supported": false,
+      "targets": [],
+      "note": "This vehicle's GLB has no separate interior mesh, so the feature has no target yet."
+    }
+  },
+  "supported_feature_count": 1,
+  "supported_features": [
+    "window_tint"
+  ],
+  "compatibility_score": {
+    "score": 15,
+    "maximum": 100,
+    "scale": "0-100, higher means more of the vehicle's parts are independently selectable",
+    "breakdown": {
+      "body_mesh_separate": 0,
+      "roof_mesh_separate": 0,
+      "mirror_mesh_separate": 0,
+      "glass_mesh_separate": 10,
+      "wheel_meshes_separate": 0,
+      "headlights_separate": 0,
+      "taillights_separate": 0,
+      "interior_mesh_separate": 0,
+      "several_body_parts": 0,
+      "commercial_use_permitted": 5
+    },
+    "note": "A descriptive customization compatibility score for this repository's garage app: it scores how many parts the GLB names and can therefore be edited or swapped. It is not a fitment, interchangeability or quality claim."
+  }
+}

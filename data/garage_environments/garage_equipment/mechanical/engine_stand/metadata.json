@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-ENGINE-STAND",
+  "name": "Engine stand (workstation)",
+  "category": "garage_equipment",
+  "subcategory": "mechanical",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 1.02,
+    "y": 1.27,
+    "z": 1.02
+  },
+  "footprint_m": {
+    "width_x": 1.02,
+    "depth_z": 1.02
+  },
+  "triangle_count": 188,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "d3fc001b6b560db0a53220d350efa5a91495965a36c35a9c7619f64283ac293b",
+  "file_size_bytes": 18568,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/mechanical/engine_stand/engine_stand.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/mechanical/engine_stand/metadata.json",
+  "part_names": [
+    "Base_Left",
+    "Base_Right",
+    "Base_Cross",
+    "Castor_FL",
+    "Castor_FR",
+    "Castor_RL",
+    "Castor_RR",
+    "Upright",
+    "Mounting_Plate",
+    "Rotating_Hub"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Base_Left",
+      "centre_m": [
+        -0.44,
+        0.1,
+        0.0
+      ]
+    },
+    {
+      "name": "Base_Right",
+      "centre_m": [
+        0.44,
+        0.1,
+        0.0
+      ]
+    },
+    {
+      "name": "Base_Cross",
+      "centre_m": [
+        0.0,
+        0.1,
+        -0.44
+      ]
+    },
+    {
+      "name": "Castor_FL",
+      "centre_m": [
+        -0.44,
+        0.06,
+        0.44
+      ]
+    },
+    {
+      "name": "Castor_FR",
+      "centre_m": [
+        0.44,
+        0.06,
+        0.44
+      ]
+    },
+    {
+      "name": "Castor_RL",
+      "centre_m": [
+        -0.44,
+        0.06,
+        -0.44
+      ]
+    },
+    {
+      "name": "Castor_RR",
+      "centre_m": [
+        0.44,
+        0.06,
+        -0.44
+      ]
+    },
+    {
+      "name": "Upright",
+      "centre_m": [
+        0.0,
+        0.65,
+        -0.34
+      ]
+    },
+    {
+      "name": "Mounting_Plate",
+      "centre_m": [
+        0.0,
+        1.02,
+        -0.1
+      ]
+    },
+    {
+      "name": "Rotating_Hub",
+      "centre_m": [
+        0.0,
+        1.02,
+        -0.22
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "rubber",
+    "steel"
+  ],
+  "bay_allowed": true,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Engine stand: the block bolts to the plate and the hub lets it turn.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 18568,
+    "sha256": "d3fc001b6b560db0a53220d350efa5a91495965a36c35a9c7619f64283ac293b",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 10,
+    "meshes": 10,
+    "primitives": 10,
+    "materials": 3,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 340,
+    "triangles": 188,
+    "mesh_names": [
+      "Base_Left",
+      "Base_Right",
+      "Base_Cross",
+      "Castor_FL",
+      "Castor_FR",
+      "Castor_RL",
+      "Castor_RR",
+      "Upright",
+      "Mounting_Plate",
+      "Rotating_Hub"
+    ],
+    "bounds_min": [
+      -0.51,
+      0.0,
+      -0.51
+    ],
+    "bounds_max": [
+      0.51,
+      1.27,
+      0.51
+    ]
+  }
+}

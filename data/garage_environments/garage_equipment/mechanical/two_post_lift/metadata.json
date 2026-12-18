@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-TWO-POST-LIFT",
+  "name": "Two-post vehicle lift",
+  "category": "garage_equipment",
+  "subcategory": "mechanical",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 3.5,
+    "y": 3.76,
+    "z": 1.7
+  },
+  "footprint_m": {
+    "width_x": 3.5,
+    "depth_z": 1.7
+  },
+  "triangle_count": 132,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "9e5d18b2b4b0121fe77fae8e29e0d0df8a5d1fbbc826b72430b6fa12d740144d",
+  "file_size_bytes": 16804,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/mechanical/two_post_lift/two_post_lift.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/mechanical/two_post_lift/metadata.json",
+  "part_names": [
+    "Post_Left",
+    "Post_Right",
+    "Post_Left_Base",
+    "Post_Right_Base",
+    "Carriage_Left",
+    "Carriage_Right",
+    "Arm_FL",
+    "Arm_FR",
+    "Arm_RL",
+    "Arm_RR",
+    "Crossbar"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Post_Left",
+      "centre_m": [
+        -1.45,
+        1.8,
+        0.0
+      ]
+    },
+    {
+      "name": "Post_Right",
+      "centre_m": [
+        1.45,
+        1.8,
+        0.0
+      ]
+    },
+    {
+      "name": "Post_Left_Base",
+      "centre_m": [
+        -1.45,
+        0.04,
+        0.0
+      ]
+    },
+    {
+      "name": "Post_Right_Base",
+      "centre_m": [
+        1.45,
+        0.04,
+        0.0
+      ]
+    },
+    {
+      "name": "Carriage_Left",
+      "centre_m": [
+        -1.45,
+        1.3,
+        0.3
+      ]
+    },
+    {
+      "name": "Carriage_Right",
+      "centre_m": [
+        1.45,
+        1.3,
+        0.3
+      ]
+    },
+    {
+      "name": "Arm_FL",
+      "centre_m": [
+        -1.05,
+        1.02,
+        0.3
+      ]
+    },
+    {
+      "name": "Arm_FR",
+      "centre_m": [
+        1.05,
+        1.02,
+        0.3
+      ]
+    },
+    {
+      "name": "Arm_RL",
+      "centre_m": [
+        -1.05,
+        1.02,
+        -0.3
+      ]
+    },
+    {
+      "name": "Arm_RR",
+      "centre_m": [
+        1.05,
+        1.02,
+        -0.3
+      ]
+    },
+    {
+      "name": "Crossbar",
+      "centre_m": [
+        0.0,
+        3.64,
+        0.0
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "steel",
+    "trim"
+  ],
+  "bay_allowed": true,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Two-post lift with four swing arms; the posts stand either side of the vehicle bay.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 16804,
+    "sha256": "9e5d18b2b4b0121fe77fae8e29e0d0df8a5d1fbbc826b72430b6fa12d740144d",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 11,
+    "meshes": 11,
+    "primitives": 11,
+    "materials": 3,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 264,
+    "triangles": 132,
+    "mesh_names": [
+      "Post_Left",
+      "Post_Right",
+      "Post_Left_Base",
+      "Post_Right_Base",
+      "Carriage_Left",
+      "Carriage_Right",
+      "Arm_FL",
+      "Arm_FR",
+      "Arm_RL",
+      "Arm_RR",
+      "Crossbar"
+    ],
+    "bounds_min": [
+      -1.75,
+      0.0,
+      -0.85
+    ],
+    "bounds_max": [
+      1.75,
+      3.76,
+      0.85
+    ]
+  }
+}

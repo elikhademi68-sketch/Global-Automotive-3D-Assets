@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-LIGHT-TUNNEL-RIG",
+  "name": "Professional automotive lighting rig",
+  "category": "garage_equipment",
+  "subcategory": "tuning",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 2.9,
+    "y": 2.55,
+    "z": 0.42
+  },
+  "footprint_m": {
+    "width_x": 2.9,
+    "depth_z": 0.42
+  },
+  "triangle_count": 84,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "c36ab184ff70a04116aa911788302e40ae408a3638cb309368e1f5f08a390750",
+  "file_size_bytes": 10916,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/tuning/light_tunnel_rig/light_tunnel_rig.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/tuning/light_tunnel_rig/metadata.json",
+  "part_names": [
+    "Stand_L",
+    "Stand_R",
+    "Bar_Top",
+    "Light_Top",
+    "Light_Mid",
+    "Light_Low",
+    "Baffle_Back"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Stand_L",
+      "centre_m": [
+        -1.4,
+        1.1,
+        0.0
+      ]
+    },
+    {
+      "name": "Stand_R",
+      "centre_m": [
+        1.4,
+        1.1,
+        0.0
+      ]
+    },
+    {
+      "name": "Bar_Top",
+      "centre_m": [
+        0.0,
+        2.22,
+        0.0
+      ]
+    },
+    {
+      "name": "Light_Top",
+      "centre_m": [
+        0.0,
+        2.13,
+        0.0
+      ]
+    },
+    {
+      "name": "Light_Mid",
+      "centre_m": [
+        0.0,
+        1.55,
+        0.0
+      ]
+    },
+    {
+      "name": "Light_Low",
+      "centre_m": [
+        0.0,
+        0.97,
+        0.0
+      ]
+    },
+    {
+      "name": "Baffle_Back",
+      "centre_m": [
+        0.0,
+        1.55,
+        -0.2
+      ]
+    }
+  ],
+  "material_roles": [
+    "led",
+    "panel",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "A three-bar inspection rig: the light bars face the aisle and the baffle behind them stops the beam.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 10916,
+    "sha256": "c36ab184ff70a04116aa911788302e40ae408a3638cb309368e1f5f08a390750",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 7,
+    "meshes": 7,
+    "primitives": 7,
+    "materials": 3,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 168,
+    "triangles": 84,
+    "mesh_names": [
+      "Stand_L",
+      "Stand_R",
+      "Bar_Top",
+      "Light_Top",
+      "Light_Mid",
+      "Light_Low",
+      "Baffle_Back"
+    ],
+    "bounds_min": [
+      -1.45,
+      0.0,
+      -0.22
+    ],
+    "bounds_max": [
+      1.45,
+      2.55,
+      0.2
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-OFFICE-CHAIR",
+  "name": "Office chair",
+  "category": "garage_equipment",
+  "subcategory": "furniture",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 0.62,
+    "y": 1.005,
+    "z": 0.58
+  },
+  "footprint_m": {
+    "width_x": 0.62,
+    "depth_z": 0.58
+  },
+  "triangle_count": 152,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "0c1cfd9cc843f40a968cdaad90b83d0d41c631df3d66505fa020537568452c28",
+  "file_size_bytes": 14108,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/furniture/office_chair/office_chair.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/furniture/office_chair/metadata.json",
+  "part_names": [
+    "Seat",
+    "Back",
+    "Column",
+    "Base_Cross_A",
+    "Base_Cross_B",
+    "Arm_L",
+    "Arm_R"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Seat",
+      "centre_m": [
+        0.0,
+        0.48,
+        0.0
+      ]
+    },
+    {
+      "name": "Back",
+      "centre_m": [
+        0.0,
+        0.8,
+        -0.2
+      ]
+    },
+    {
+      "name": "Column",
+      "centre_m": [
+        0.0,
+        0.26,
+        0.0
+      ]
+    },
+    {
+      "name": "Base_Cross_A",
+      "centre_m": [
+        0.0,
+        0.05,
+        0.0
+      ]
+    },
+    {
+      "name": "Base_Cross_B",
+      "centre_m": [
+        0.0,
+        0.05,
+        0.0
+      ]
+    },
+    {
+      "name": "Arm_L",
+      "centre_m": [
+        -0.28,
+        0.62,
+        0.0
+      ]
+    },
+    {
+      "name": "Arm_R",
+      "centre_m": [
+        0.28,
+        0.62,
+        0.0
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Swivel office chair.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 14108,
+    "sha256": "0c1cfd9cc843f40a968cdaad90b83d0d41c631df3d66505fa020537568452c28",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 7,
+    "meshes": 7,
+    "primitives": 7,
+    "materials": 3,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 268,
+    "triangles": 152,
+    "mesh_names": [
+      "Seat",
+      "Back",
+      "Column",
+      "Base_Cross_A",
+      "Base_Cross_B",
+      "Arm_L",
+      "Arm_R"
+    ],
+    "bounds_min": [
+      -0.31,
+      0.025,
+      -0.29
+    ],
+    "bounds_max": [
+      0.31,
+      1.03,
+      0.29
+    ]
+  }
+}

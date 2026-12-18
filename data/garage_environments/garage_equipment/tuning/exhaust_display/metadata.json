@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-EXHAUST-DISPLAY",
+  "name": "Performance exhaust display",
+  "category": "garage_equipment",
+  "subcategory": "tuning",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 2.29,
+    "y": 1.5,
+    "z": 0.36
+  },
+  "footprint_m": {
+    "width_x": 2.29,
+    "depth_z": 0.36
+  },
+  "triangle_count": 424,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "22e9056f7ae510e643b644e557456fa07f409ad16da62affcad468c3e40e5c7a",
+  "file_size_bytes": 27008,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/tuning/exhaust_display/exhaust_display.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/tuning/exhaust_display/metadata.json",
+  "part_names": [
+    "Board",
+    "Silencer_1",
+    "Pipe_1",
+    "Silencer_2",
+    "Tip_2",
+    "Tip_1",
+    "Hook_Row"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Board",
+      "centre_m": [
+        0.0,
+        1.1,
+        -0.1
+      ]
+    },
+    {
+      "name": "Silencer_1",
+      "centre_m": [
+        -0.55,
+        1.5,
+        0.08
+      ]
+    },
+    {
+      "name": "Pipe_1",
+      "centre_m": [
+        -0.55,
+        1.5,
+        0.08
+      ]
+    },
+    {
+      "name": "Silencer_2",
+      "centre_m": [
+        0.4,
+        1.05,
+        0.08
+      ]
+    },
+    {
+      "name": "Tip_2",
+      "centre_m": [
+        0.92,
+        1.05,
+        0.08
+      ]
+    },
+    {
+      "name": "Tip_1",
+      "centre_m": [
+        -1.1,
+        1.5,
+        0.08
+      ]
+    },
+    {
+      "name": "Hook_Row",
+      "centre_m": [
+        0.0,
+        0.45,
+        0.02
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Wall board carrying two exhaust systems: silencer, pipe and tip.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 27008,
+    "sha256": "22e9056f7ae510e643b644e557456fa07f409ad16da62affcad468c3e40e5c7a",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 7,
+    "meshes": 7,
+    "primitives": 7,
+    "materials": 3,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 668,
+    "triangles": 424,
+    "mesh_names": [
+      "Board",
+      "Silencer_1",
+      "Pipe_1",
+      "Silencer_2",
+      "Tip_2",
+      "Tip_1",
+      "Hook_Row"
+    ],
+    "bounds_min": [
+      -1.23,
+      0.35,
+      -0.14
+    ],
+    "bounds_max": [
+      1.06,
+      1.85,
+      0.22
+    ]
+  }
+}

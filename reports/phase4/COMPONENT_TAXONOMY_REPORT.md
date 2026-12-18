@@ -24,6 +24,7 @@ are counted under `unclassified`.
 | Suspension_Components | 44 | 8 | 7 | 1 |
 | Transmission_Components | 49 | 8 | 5 | 3 |
 | Wheels_And_Tires | 170 | 3 | 3 | 0 |
+| Workshop_Equipment | 0 | 6 | 0 | 6 |
 
 ## Braking (`Braking_Components`)
 
@@ -221,6 +222,17 @@ are counted under `unclassified`.
 | Wheel and tire sets | wheel_tire_sets | 79 |
 | Tires | tires | 44 |
 | Wheel rims | wheel_rims | 47 |
+
+## Workshop equipment (`Workshop_Equipment`)
+
+| Subcategory | Id | Assets |
+| --- | --- | --- |
+| Multimeters and meters | multimeters | 0 |
+| Oscilloscopes | oscilloscopes | 0 |
+| Battery testers and chargers | battery_testers | 0 |
+| OBD-II scan tools and adapters | scan_tools | 0 |
+| Air compressors | air_compressors | 0 |
+| Other workshop equipment | workshop_equipment_misc | 0 |
 
 Empty subcategories are listed with count 0 as structured slots. No placeholder asset is created
 to fill a subcategory; see MISSING_ASSETS_REPORT.md for the checked sources.

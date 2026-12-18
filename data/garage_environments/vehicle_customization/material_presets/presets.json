@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Garage/build_garage.py",
+  "note": "Material presets the garage app applies to a vehicle's named part materials. A preset is a colour and a finish for a part the vehicle's GLB already has; it never replaces a part.",
+  "paint_colours": [
+    {
+      "preset_id": "paint_gloss_black",
+      "name": "Gloss black",
+      "colour": "#0b0b0d",
+      "metalness": 0.2,
+      "roughness": 0.2
+    },
+    {
+      "preset_id": "paint_matte_black",
+      "name": "Matte black",
+      "colour": "#101216",
+      "metalness": 0.0,
+      "roughness": 0.85
+    },
+    {
+      "preset_id": "paint_metallic_graphite",
+      "name": "Metallic graphite",
+      "colour": "#3a3f46",
+      "metalness": 0.85,
+      "roughness": 0.3
+    },
+    {
+      "preset_id": "paint_metallic_silver",
+      "name": "Metallic silver",
+      "colour": "#b8bec6",
+      "metalness": 0.9,
+      "roughness": 0.25
+    },
+    {
+      "preset_id": "paint_pearl_white",
+      "name": "Pearl white",
+      "colour": "#e9edf1",
+      "metalness": 0.25,
+      "roughness": 0.3
+    },
+    {
+      "preset_id": "paint_racing_red",
+      "name": "Racing red",
+      "colour": "#c1121f",
+      "metalness": 0.35,
+      "roughness": 0.35
+    },
+    {
+      "preset_id": "paint_midnight_blue",
+      "name": "Midnight blue",
+      "colour": "#12294d",
+      "metalness": 0.7,
+      "roughness": 0.3
+    },
+    {
+      "preset_id": "paint_british_racing_green",
+      "name": "Racing green",
+      "colour": "#0f3d2e",
+      "metalness": 0.5,
+      "roughness": 0.35
+    },
+    {
+      "preset_id": "paint_motorsport_yellow",
+      "name": "Motorsport yellow",
+      "colour": "#e0a80d",
+      "metalness": 0.3,
+      "roughness": 0.35
+    },
+    {
+      "preset_id": "paint_gunmetal_bronze",
+      "name": "Bronze",
+      "colour": "#7a5c33",
+      "metalness": 0.8,
+      "roughness": 0.35
+    }
+  ],
+  "paint_finishes": [
+    {
+      "finish_id": "metallic",
+      "name": "Metallic",
+      "metalness": 0.9,
+      "roughness": 0.25
+    },
+    {
+      "finish_id": "satin",
+      "name": "Satin",
+      "metalness": 0.45,
+      "roughness": 0.45
+    },
+    {
+      "finish_id": "matte",
+      "name": "Matte",
+      "metalness": 0.05,
+      "roughness": 0.85
+    }
+  ],
+  "window_tints": [
+    {
+      "tint_id": "tint_none",
+      "name": "No tint",
+      "colour": "#cfe2ef",
+      "opacity": 0.35
+    },
+    {
+      "tint_id": "tint_light",
+      "name": "Light tint",
+      "colour": "#7f9fb4",
+      "opacity": 0.45
+    },
+    {
+      "tint_id": "tint_medium",
+      "name": "Medium tint",
+      "colour": "#3f5566",
+      "opacity": 0.6
+    },
+    {
+      "tint_id": "tint_limo",
+      "name": "Limo tint",
+      "colour": "#10161c",
+      "opacity": 0.82
+    }
+  ],
+  "light_colours": [
+    {
+      "light_id": "light_warm_white",
+      "name": "Warm white",
+      "colour": "#ffe4b8"
+    },
+    {
+      "light_id": "light_white",
+      "name": "White",
+      "colour": "#f4f7ff"
+    },
+    {
+      "light_id": "light_ice_blue",
+      "name": "Ice blue",
+      "colour": "#bfe4ff"
+    },
+    {
+      "light_id": "light_amber",
+      "name": "Amber",
+      "colour": "#ffb347"
+    },
+    {
+      "light_id": "light_red",
+      "name": "Red",
+      "colour": "#ff3b3b"
+    },
+    {
+      "light_id": "light_violet",
+      "name": "Violet",
+      "colour": "#b388ff"
+    }
+  ],
+  "interior_colours": [
+    {
+      "preset_id": "interior_black",
+      "name": "Black leather",
+      "colour": "#14151a"
+    },
+    {
+      "preset_id": "interior_tan",
+      "name": "Tan leather",
+      "colour": "#a8642c"
+    },
+    {
+      "preset_id": "interior_grey",
+      "name": "Grey cloth",
+      "colour": "#5d646b"
+    },
+    {
+      "preset_id": "interior_red",
+      "name": "Red alcantara",
+      "colour": "#7f1d24"
+    },
+    {
+      "preset_id": "interior_cream",
+      "name": "Cream",
+      "colour": "#d8cdb8"
+    }
+  ]
+}

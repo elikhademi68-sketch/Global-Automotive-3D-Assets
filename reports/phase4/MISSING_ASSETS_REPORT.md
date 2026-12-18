@@ -32,7 +32,7 @@ checked is marked "not searched".
 
 | Probe field | Value |
 | --- | --- |
-| generated_utc | 2026-12-18T09:49:52Z |
+| generated_utc | 2026-12-18T10:17:08Z |
 | HF GLB files in glb/ | 2595 |
 | Prefixes in glb/ | 192 |
 | Prefixes listed in prefixes_all | 192 |
@@ -50,6 +50,7 @@ asset is stored and Fasteners_And_Small_Parts stays empty.
 ## Component categories with no assets
 
 - `Complete_Vehicles`
+- `Workshop_Equipment`
 
 ## Vehicle component gaps
 

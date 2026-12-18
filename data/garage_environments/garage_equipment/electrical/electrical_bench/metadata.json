@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-ELECTRICAL-BENCH",
+  "name": "Electrical test bench",
+  "category": "garage_equipment",
+  "subcategory": "electrical",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 1.8,
+    "y": 1.22,
+    "z": 0.8
+  },
+  "footprint_m": {
+    "width_x": 1.8,
+    "depth_z": 0.8
+  },
+  "triangle_count": 84,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "bb856d3952fd3024224a32167974960cbb44827bf29fce8cbd29b49f4731c00f",
+  "file_size_bytes": 11184,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/electrical/electrical_bench/electrical_bench.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/electrical/electrical_bench/metadata.json",
+  "part_names": [
+    "Bench_Top",
+    "Drawer_Unit",
+    "Leg_L",
+    "Mat",
+    "PSU",
+    "PSU_Display",
+    "Meter"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Bench_Top",
+      "centre_m": [
+        0.0,
+        0.92,
+        0.0
+      ]
+    },
+    {
+      "name": "Drawer_Unit",
+      "centre_m": [
+        0.56,
+        0.55,
+        0.0
+      ]
+    },
+    {
+      "name": "Leg_L",
+      "centre_m": [
+        -0.82,
+        0.44,
+        0.0
+      ]
+    },
+    {
+      "name": "Mat",
+      "centre_m": [
+        -0.36,
+        0.97,
+        0.0
+      ]
+    },
+    {
+      "name": "PSU",
+      "centre_m": [
+        -0.66,
+        1.08,
+        -0.2
+      ]
+    },
+    {
+      "name": "PSU_Display",
+      "centre_m": [
+        -0.66,
+        1.12,
+        -0.04
+      ]
+    },
+    {
+      "name": "Meter",
+      "centre_m": [
+        -0.18,
+        1.09,
+        -0.24
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "rubber",
+    "screen",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Static-dissipative bench with a power supply and a bench meter on the riser.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 11184,
+    "sha256": "bb856d3952fd3024224a32167974960cbb44827bf29fce8cbd29b49f4731c00f",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 7,
+    "meshes": 7,
+    "primitives": 7,
+    "materials": 5,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 168,
+    "triangles": 84,
+    "mesh_names": [
+      "Bench_Top",
+      "Drawer_Unit",
+      "Leg_L",
+      "Mat",
+      "PSU",
+      "PSU_Display",
+      "Meter"
+    ],
+    "bounds_min": [
+      -0.9,
+      0.0,
+      -0.4
+    ],
+    "bounds_max": [
+      0.9,
+      1.22,
+      0.4
+    ]
+  }
+}

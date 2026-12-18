@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-WIRING-STATION",
+  "name": "Wiring and harness station",
+  "category": "garage_equipment",
+  "subcategory": "electrical",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 1.6,
+    "y": 1.78,
+    "z": 0.7
+  },
+  "footprint_m": {
+    "width_x": 1.6,
+    "depth_z": 0.7
+  },
+  "triangle_count": 164,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "3c3744423288572f1137b28c5b4c6ec2f32cb3251868b9bba0853e39c2beca6c",
+  "file_size_bytes": 15724,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/electrical/wiring_station/wiring_station.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/electrical/wiring_station/metadata.json",
+  "part_names": [
+    "Bench_Top",
+    "Leg_FL",
+    "Leg_FR",
+    "Leg_RL",
+    "Leg_RR",
+    "Harness_Board",
+    "Wire_Reel",
+    "Crimp_Tool"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Bench_Top",
+      "centre_m": [
+        0.0,
+        0.9,
+        0.0
+      ]
+    },
+    {
+      "name": "Leg_FL",
+      "centre_m": [
+        -0.72,
+        0.43,
+        0.28
+      ]
+    },
+    {
+      "name": "Leg_FR",
+      "centre_m": [
+        0.72,
+        0.43,
+        0.28
+      ]
+    },
+    {
+      "name": "Leg_RL",
+      "centre_m": [
+        -0.72,
+        0.43,
+        -0.28
+      ]
+    },
+    {
+      "name": "Leg_RR",
+      "centre_m": [
+        0.72,
+        0.43,
+        -0.28
+      ]
+    },
+    {
+      "name": "Harness_Board",
+      "centre_m": [
+        0.0,
+        1.38,
+        -0.26
+      ]
+    },
+    {
+      "name": "Wire_Reel",
+      "centre_m": [
+        0.58,
+        1.12,
+        0.06
+      ]
+    },
+    {
+      "name": "Crimp_Tool",
+      "centre_m": [
+        -0.4,
+        0.97,
+        0.14
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "rubber",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "A wiring bench with a harness board on the back and a cable reel on the top.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 15724,
+    "sha256": "3c3744423288572f1137b28c5b4c6ec2f32cb3251868b9bba0853e39c2beca6c",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 8,
+    "meshes": 8,
+    "primitives": 8,
+    "materials": 4,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 292,
+    "triangles": 164,
+    "mesh_names": [
+      "Bench_Top",
+      "Leg_FL",
+      "Leg_FR",
+      "Leg_RL",
+      "Leg_RR",
+      "Harness_Board",
+      "Wire_Reel",
+      "Crimp_Tool"
+    ],
+    "bounds_min": [
+      -0.8,
+      0.0,
+      -0.35
+    ],
+    "bounds_max": [
+      0.8,
+      1.78,
+      0.35
+    ]
+  }
+}

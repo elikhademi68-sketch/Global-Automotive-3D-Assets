@@ -45,7 +45,7 @@ the GLB node tree. A component group is a root subtree with more than one node. 
 scene-graph relationships: every record keeps `mechanical_relationship_claimed` false, so a parent
 edge is not a mechanical joint.
 
-## The 14 systems (expanded taxonomy)
+## The 15 systems (expanded taxonomy)
 
 | System | Component categories | Stored assets | Visual assemblies | Verified assemblies |
 | --- | --- | --- | --- | --- |
@@ -63,8 +63,9 @@ edge is not a mechanical joint.
 | Body and interior | Exterior_Components, Interior_Components, Wheels_And_Tires | 294 | 94 | 0 |
 | Chassis | Chassis_Components | 21 | 94 | 0 |
 | Fasteners | Fasteners_And_Small_Parts | 19 | 94 | 0 |
+| Workshop equipment | Workshop_Equipment | 0 | 94 | 0 |
 
-- Systems: **14** (Phase 5 tracked 10 of them).
+- Systems: **15** (Phase 5 tracked 10 of them).
 - Component assets assigned: **726** of 726.
 - Assigned by subcategory override: 28
 - Assigned by category default: 698

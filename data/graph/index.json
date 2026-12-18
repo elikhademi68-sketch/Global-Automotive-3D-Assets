@@ -49,7 +49,7 @@
     },
     {
       "type": "system",
-      "count": 14,
+      "count": 15,
       "description": "One of the 14 mechanical systems in data/systems/index.json."
     },
     {
@@ -124,7 +124,7 @@
       "name": "configuration_covers_system",
       "from": "configuration",
       "to": "system",
-      "count": 182,
+      "count": 195,
       "meaning": "The 14 mechanical systems the platform tracks per configuration."
     },
     {
@@ -193,9 +193,9 @@
     }
   ],
   "counts": {
-    "entities": 5631,
+    "entities": 5632,
     "entity_types": 12,
-    "edges": 5693,
+    "edges": 5706,
     "edge_types": 14,
     "edges_by_type": {
       "manufacturer_has_brand": 47,
@@ -203,7 +203,7 @@
       "vehicle_has_generation": 13,
       "generation_has_model_year": 13,
       "model_year_has_configuration": 13,
-      "configuration_covers_system": 182,
+      "configuration_covers_system": 195,
       "system_generic_asset": 726,
       "vehicle_applicable_generic_component": 104,
       "vehicle_generic_proxy": 16,
@@ -224,7 +224,7 @@
       "manufacturer": 47,
       "model_year": 13,
       "oem_identification": 1435,
-      "system": 14,
+      "system": 15,
       "vehicle": 13
     }
   },

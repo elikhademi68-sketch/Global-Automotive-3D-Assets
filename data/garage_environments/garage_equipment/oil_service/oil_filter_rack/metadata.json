@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-OIL-FILTER-RACK",
+  "name": "Oil filter tool rack",
+  "category": "garage_equipment",
+  "subcategory": "oil_service",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 1.0,
+    "y": 1.22,
+    "z": 0.5
+  },
+  "footprint_m": {
+    "width_x": 1.0,
+    "depth_z": 0.5
+  },
+  "triangle_count": 368,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "88d0ca45b666d4a81cfc244ab7e4abb73c24b53b13cc9cd826fa6ff3c97421d2",
+  "file_size_bytes": 25292,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/oil_service/oil_filter_rack/oil_filter_rack.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/oil_service/oil_filter_rack/metadata.json",
+  "part_names": [
+    "Base",
+    "Back_Board",
+    "Shelf_Lower",
+    "Shelf_Upper",
+    "Filter_1",
+    "Filter_2",
+    "Filter_3",
+    "Filter_Wrench"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Base",
+      "centre_m": [
+        0.0,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "name": "Back_Board",
+      "centre_m": [
+        0.0,
+        0.67,
+        -0.21
+      ]
+    },
+    {
+      "name": "Shelf_Lower",
+      "centre_m": [
+        0.0,
+        0.42,
+        0.0
+      ]
+    },
+    {
+      "name": "Shelf_Upper",
+      "centre_m": [
+        0.0,
+        0.86,
+        0.0
+      ]
+    },
+    {
+      "name": "Filter_1",
+      "centre_m": [
+        -0.28,
+        0.54,
+        0.0
+      ]
+    },
+    {
+      "name": "Filter_2",
+      "centre_m": [
+        0.0,
+        0.54,
+        0.0
+      ]
+    },
+    {
+      "name": "Filter_3",
+      "centre_m": [
+        0.28,
+        0.54,
+        0.0
+      ]
+    },
+    {
+      "name": "Filter_Wrench",
+      "centre_m": [
+        -0.2,
+        0.98,
+        0.0
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Holds oil filters by size and the strap wrench: an oil filter tool stand.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 25292,
+    "sha256": "88d0ca45b666d4a81cfc244ab7e4abb73c24b53b13cc9cd826fa6ff3c97421d2",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 8,
+    "meshes": 8,
+    "primitives": 8,
+    "materials": 3,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 592,
+    "triangles": 368,
+    "mesh_names": [
+      "Base",
+      "Back_Board",
+      "Shelf_Lower",
+      "Shelf_Upper",
+      "Filter_1",
+      "Filter_2",
+      "Filter_3",
+      "Filter_Wrench"
+    ],
+    "bounds_min": [
+      -0.5,
+      0.0,
+      -0.25
+    ],
+    "bounds_max": [
+      0.5,
+      1.22,
+      0.25
+    ]
+  }
+}

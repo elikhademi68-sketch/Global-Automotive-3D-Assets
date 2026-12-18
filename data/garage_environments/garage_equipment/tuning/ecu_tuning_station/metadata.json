@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-GARAGE-ECU-TUNING-STATION",
+  "name": "ECU tuning workstation",
+  "category": "garage_equipment",
+  "subcategory": "tuning",
+  "source_type": "generated",
+  "source_url": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "attribution_required": false,
+  "dimensions_m": {
+    "x": 1.9,
+    "y": 1.53,
+    "z": 0.8
+  },
+  "footprint_m": {
+    "width_x": 1.9,
+    "depth_z": 0.8
+  },
+  "triangle_count": 108,
+  "triangle_count_note": "Triangle count read from the generated GLB accessors (mode-aware); the asset is modelled in this repository from boxes and cylinders, not scanned from real equipment.",
+  "sha256": "8e3c2ef2715691cce6b427b098fe1eb64ba2f09984c8fe45284e7d3182d23077",
+  "file_size_bytes": 14152,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/garage_equipment/tuning/ecu_tuning_station/ecu_tuning_station.glb",
+  "metadata_path": "data/garage_environments/garage_equipment/tuning/ecu_tuning_station/metadata.json",
+  "part_names": [
+    "Desk_Top",
+    "Desk_Leg_L",
+    "Desk_Leg_R",
+    "Monitor",
+    "Monitor_Screen",
+    "Monitor_Stand",
+    "Tower",
+    "Keyboard",
+    "ECU_Box"
+  ],
+  "part_centres_m": [
+    {
+      "name": "Desk_Top",
+      "centre_m": [
+        0.0,
+        0.92,
+        0.0
+      ]
+    },
+    {
+      "name": "Desk_Leg_L",
+      "centre_m": [
+        -0.86,
+        0.44,
+        0.0
+      ]
+    },
+    {
+      "name": "Desk_Leg_R",
+      "centre_m": [
+        0.86,
+        0.44,
+        0.0
+      ]
+    },
+    {
+      "name": "Monitor",
+      "centre_m": [
+        0.0,
+        1.28,
+        -0.26
+      ]
+    },
+    {
+      "name": "Monitor_Screen",
+      "centre_m": [
+        0.0,
+        1.28,
+        -0.22
+      ]
+    },
+    {
+      "name": "Monitor_Stand",
+      "centre_m": [
+        0.0,
+        1.0,
+        -0.26
+      ]
+    },
+    {
+      "name": "Tower",
+      "centre_m": [
+        0.68,
+        0.28,
+        0.0
+      ]
+    },
+    {
+      "name": "Keyboard",
+      "centre_m": [
+        -0.1,
+        0.97,
+        0.18
+      ]
+    },
+    {
+      "name": "ECU_Box",
+      "centre_m": [
+        -0.6,
+        1.0,
+        0.06
+      ]
+    }
+  ],
+  "material_roles": [
+    "accent",
+    "panel",
+    "rubber",
+    "screen",
+    "steel"
+  ],
+  "bay_allowed": false,
+  "pivot": {
+    "basis": "every part is stored in its assembled position, so the GLB bounds are the bounds of the whole item",
+    "part_centres_m": "each part's own centre is recorded in part_centres_m and in its node extras (part_centre_m)"
+  },
+  "accuracy_class": "D",
+  "accuracy_notes": "Modelled in this repository from boxes and cylinders: a visual stand-in for garage equipment at plausible real size, not a measured model, not an OEM drawing and not a fitment claim.",
+  "note": "Tuning desk with a monitor, a tower and an ECU on the desk for bench flashing.",
+  "glb_report": {
+    "valid": true,
+    "validation": "valid",
+    "errors": [],
+    "warnings": [],
+    "gltf_version": "2.0",
+    "generator": "07_TOOLS_AND_CONVERSION/Garage/generate_garage_glbs.py",
+    "size_bytes": 14152,
+    "sha256": "8e3c2ef2715691cce6b427b098fe1eb64ba2f09984c8fe45284e7d3182d23077",
+    "extensions_used": [],
+    "extensions_required": [],
+    "scenes": 1,
+    "nodes": 9,
+    "meshes": 9,
+    "primitives": 9,
+    "materials": 5,
+    "textures": 0,
+    "images": 0,
+    "animations": 0,
+    "cameras": 0,
+    "vertices": 216,
+    "triangles": 108,
+    "mesh_names": [
+      "Desk_Top",
+      "Desk_Leg_L",
+      "Desk_Leg_R",
+      "Monitor",
+      "Monitor_Screen",
+      "Monitor_Stand",
+      "Tower",
+      "Keyboard",
+      "ECU_Box"
+    ],
+    "bounds_min": [
+      -0.95,
+      0.0,
+      -0.4
+    ],
+    "bounds_max": [
+      0.95,
+      1.53,
+      0.4
+    ]
+  }
+}
