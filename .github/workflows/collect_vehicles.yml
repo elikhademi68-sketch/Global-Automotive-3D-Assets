@@ -88,6 +88,7 @@ jobs:
 
       - name: Build the garage Phase 6.2 data so the shared test suite sees it
         run: |
+          python 07_TOOLS_AND_CONVERSION/Garage/build_garage.py
           python 07_TOOLS_AND_CONVERSION/Garage/build_fitment.py
           python 07_TOOLS_AND_CONVERSION/Garage/build_equipment_functions.py
           python 07_TOOLS_AND_CONVERSION/Garage/report_phase6_2.py
