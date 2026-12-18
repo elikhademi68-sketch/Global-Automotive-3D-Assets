@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "generated_by": "07_TOOLS_AND_CONVERSION/Garage/acquire_garage_assets.py",
   "note": "REAL garage equipment acquired from an approved source: a stored GLB, its creator, licence, source URL, dimensions, triangle count, SHA-256, preview and validation status. These are not the generated class-D placeholders.",
-  "count": 16,
+  "count": 17,
   "slot_to_placeholders": {
     "lifts_and_hoists": [
       "engine_hoist",
@@ -417,6 +417,40 @@
       "triangle_count": 4348,
       "sha256": "8e06d5556c5e0ae3ec03e260c5d8b58e0538b0a587397b0bcfe784f0abf807db",
       "file_size_bytes": 1596352,
+      "validation_status": "valid",
+      "accuracy_class": "C",
+      "download_status": "downloaded",
+      "conversion_history": true,
+      "asset_quality": {
+        "has_uv": true,
+        "textures": 3,
+        "materials": 1,
+        "pbr": true,
+        "self_contained": true,
+        "triangle_count": 4348,
+        "verdict": "good",
+        "note": "Read from the packed GLB: UV attribute present, embedded textures, materials and no external image URI."
+      }
+    },
+    {
+      "asset_id": "G3D-PH-WOODEN_DISPLAY_SHELVES_01",
+      "name": "Wooden Display Shelves 01",
+      "slot": "tool_storage",
+      "professional_category": "tool_cabinet",
+      "glb": "data/garage_environments/acquired/equipment/tool_storage/G3D-PH-WOODEN_DISPLAY_SHELVES_01/G3D-PH-WOODEN_DISPLAY_SHELVES_01.glb",
+      "preview_path": "data/garage_environments/acquired/equipment/tool_storage/G3D-PH-WOODEN_DISPLAY_SHELVES_01/preview.png",
+      "metadata_path": "data/garage_environments/acquired/equipment/tool_storage/G3D-PH-WOODEN_DISPLAY_SHELVES_01/metadata.json",
+      "source_url": "https://polyhaven.com/a/wooden_display_shelves_01",
+      "creator": "James Ray Cock (Poly Haven)",
+      "license": "CC0-1.0",
+      "dimensions_m": {
+        "x": 1.0778,
+        "y": 0.3715,
+        "z": 1.5562
+      },
+      "triangle_count": 3174,
+      "sha256": "f328ae8c1e2881708ea6652a79e2b9e2a0137aa36ad0322f729b5ea035c75f6f",
+      "file_size_bytes": 468428,
       "validation_status": "valid",
       "accuracy_class": "C"
     },

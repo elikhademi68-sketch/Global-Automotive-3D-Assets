@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "generated_by": "07_TOOLS_AND_CONVERSION/Garage/build_equipment_functions.py",
   "note": "What every placed equipment item can do in the Garage: its function, its interaction states, which of its fields are measured, which are a designed behaviour, and what is NOT simulated. A visible GLB is never called operational: every entry states its operational_claim as a declared behaviour.",
-  "count": 55,
-  "real_asset_count": 16,
+  "count": 56,
+  "real_asset_count": 17,
   "placeholder_count": 39,
   "obd_interface_note": "The OBD interface is a reference point for the separate OBD-II diagnostics project. That project is not part of this repository and is not merged into the Garage.",
   "professional_categories": [
@@ -135,9 +135,10 @@
       "slot": "tool_storage",
       "real_assets": [
         "G3D-PH-MEASURING_TAPE_01",
-        "G3D-PH-STEEL_FRAME_SHELVES_01"
+        "G3D-PH-STEEL_FRAME_SHELVES_01",
+        "G3D-PH-WOODEN_DISPLAY_SHELVES_01"
       ],
-      "real_asset_count": 2,
+      "real_asset_count": 3,
       "status": "real_asset_acquired"
     }
   ],
@@ -2126,6 +2127,45 @@
         },
         "triangle_count": 4348,
         "sha256": "8e06d5556c5e0ae3ec03e260c5d8b58e0538b0a587397b0bcfe784f0abf807db"
+      },
+      "professional_category": "tool_cabinet",
+      "creator": "James Ray Cock (Poly Haven)",
+      "license": "CC0-1.0"
+    },
+    {
+      "asset_id": "G3D-PH-WOODEN_DISPLAY_SHELVES_01",
+      "name": "Wooden Display Shelves 01",
+      "slot": "tool_storage",
+      "source_type": "acquired_real_asset",
+      "function": "storage",
+      "capability": "holds tools in the bay",
+      "interaction": {
+        "states": [
+          "closed",
+          "open"
+        ]
+      },
+      "measured_fields": [
+        "triangle_count",
+        "dimensions_m"
+      ],
+      "designed_fields": [
+        "interaction_states"
+      ],
+      "not_simulated": [
+        "drawer motion",
+        "inventory"
+      ],
+      "operational_claim": "Declared behaviour of the simulator, not a validated simulation",
+      "asset_evidence": {
+        "glb": "data/garage_environments/acquired/equipment/tool_storage/G3D-PH-WOODEN_DISPLAY_SHELVES_01/G3D-PH-WOODEN_DISPLAY_SHELVES_01.glb",
+        "dimensions_m": {
+          "x": 1.0778,
+          "y": 0.3715,
+          "z": 1.5562
+        },
+        "triangle_count": 3174,
+        "sha256": "f328ae8c1e2881708ea6652a79e2b9e2a0137aa36ad0322f729b5ea035c75f6f"
       },
       "professional_category": "tool_cabinet",
       "creator": "James Ray Cock (Poly Haven)",
