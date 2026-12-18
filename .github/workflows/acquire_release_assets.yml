@@ -35,7 +35,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: acquire-release-assets
+  group: repo-writer
   cancel-in-progress: false
 
 jobs:
@@ -102,8 +102,3 @@ jobs:
           done
           echo "could not push the verification state after 4 attempts"
           exit 1
-
-
-concurrency:
-  group: repo-writer
-  cancel-in-progress: false

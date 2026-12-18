@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: acquire-assets
+  group: repo-writer
   cancel-in-progress: false
 
 jobs:
@@ -91,8 +91,3 @@ jobs:
           done
           echo "could not push the acquired assets after 4 attempts"
           exit 1
-
-
-concurrency:
-  group: repo-writer
-  cancel-in-progress: false

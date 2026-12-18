@@ -41,7 +41,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: collect-vehicles
+  group: repo-writer
   cancel-in-progress: false
 
 jobs:
@@ -102,8 +102,3 @@ jobs:
           done
           echo "could not push the collected vehicles after 4 attempts"
           exit 1
-
-
-concurrency:
-  group: repo-writer
-  cancel-in-progress: false
