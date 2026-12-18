@@ -7,7 +7,6 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 
 | Catalog vehicle | Licence | Commercial use permitted | Attribution required | Licence basis | Source page |
 | --- | --- | --- | --- | --- | --- |
-| Volkswagen Passat B8 | CC-BY-4.0 | yes | yes | README.md licence statement: Easter egg: en el maletero hay un peluche de [Mudkip](https://sketchfab.com/3d-models/mudkip-c42ac43343da4bb78bde122675228c83) de nguyenlouis32 (CC BY 4.0, crédito en Ajustes). El original está en `tools/passat-model/assets/mudkip.glb`; `ea | https://github.com/alebarzal/mi-passat/blob/main/tools/passat-model/assets/mudkip.glb |
 | Lamborghini Aventador LP 700-4 | CC-BY-4.0 | yes | yes | README.md licence statement: - 3D model: [“( FREE ) Lamborghini Aventador LP 700-4”](https://sketchfab.com/3d-models/free-lamborghini-aventador-lp-700-4-df69d51ba10146f79c8c765810ca2132) by SDC PERFORMANCE™️, licensed under [CC BY 4.0](https://creativecommons.org/licen | https://github.com/gilddelgado/aurelion/blob/main/assets/models/aventador-lp700-4.glb |
 | Tesla Model 3 first generation | CC-BY-4.0 | yes | yes | README.md licence statement: | Tesla Model 3 (2018) | 162 | 684k | Ameer Studio (uchiha.321abc) | CC BY 4.0 | | https://github.com/ahnuchen/auto-atlas/blob/master/public/models/tesla_2018_model_3.glb |
 | BMW M3 E30 | CC-BY-4.0 | yes | yes | README.md licence statement: | BMW M3 E30 (1986–1991) | 26 | 115k | Martin Trafas (TinoD2) | CC BY 4.0 | | https://github.com/ahnuchen/auto-atlas/blob/master/public/models/free_bmw_m3_e30.glb |
@@ -16,8 +15,8 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 
 | Licence | Complete GLBs |
 | --- | --- |
-| CC-BY-4.0 | 5 |
-| CC0-1.0 | 180 |
+| CC-BY-4.0 | 4 |
+| CC0-1.0 | 192 |
 
 ## Rejected on licence
 
@@ -49,11 +48,13 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | adrianmihalko/volkswagenpassatb8 | no licence file | not in the allowed licence set |
 | GitHub repository | advix-digital/Used-Jaguar-F-Type-Transmission-For-Sale-In-UAE | no licence file | not in the allowed licence set |
 | GitHub repository | advix-digital/Used-Lamborghini-Hurac-n-Transmission-For-Sale-In-UAE | no licence file | not in the allowed licence set |
+| GitHub repository | alebarzal/mi-passat | no licence file | not in the allowed licence set |
 | GitHub repository | chamodlashan007-pixel/BugattiChironGame | no licence file | not in the allowed licence set |
 | GitHub repository | charwxxxmy/acc_skin_720sgt3evo_cinnamoroll | no licence file | not in the allowed licence set |
 | GitHub repository | chetanpujari5105/mclaren-720s-spider-fury | no licence file | not in the allowed licence set |
 | GitHub repository | lasyamajeti0801/Lamborghini-Hurac-n | no licence file | not in the allowed licence set |
 | GitHub repository | leonxia3/apex-studio | no licence file | not in the allowed licence set |
+| GitHub repository | lezof/lezof-auto-services | no licence file | not in the allowed licence set |
 | GitHub repository | mattylll/hcf-aston-martin-2026-q3-02-aston-martin-finance-used | no licence file | not in the allowed licence set |
 | GitHub repository | moizahmad418/aventador-3d-configurator | mit | not in the allowed licence set |
 | GitHub repository | mxhm11cr/vw-mib2-emulator | no licence file | not in the allowed licence set |
@@ -77,6 +78,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | Sketchfab model | 2024 Toyota Land Cruiser LC300 VXR 409 TT | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2004 Volvo XC90 | Free Standard | licence label not in the allowed set |
 | Sketchfab model | Nissan Fairlady Z S30(240Z) 1978 | CC Attribution-NonCommercial | licence label not in the allowed set |
+| Sketchfab model | 2022 Volkswagen Passat PHEV | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2015 Nissan GT-R Nismo GT3 (R35) | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2011 Nissan Versa SL Hatchback / Tiida Emotion | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2004 Ferrari F430 | CC Attribution-NonCommercial | licence label not in the allowed set |
@@ -97,6 +99,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | Sketchfab model | 1968 Dodge Charger Mid Engine Hellacious F9 | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | Porsche 911 Turbo (996) 2000 by Alex.Ka. | CC Attribution-NonCommercial | licence label not in the allowed set |
 | Sketchfab model | 2019 Toyota Camry Hybrid XSE | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
+| Sketchfab model | 2019 Volkswagen Passat 2.0 tsi | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | Hyundai Ioniq 5 N (2025) | Free Standard | licence label not in the allowed set |
 | Sketchfab model | 2013 Renault Clio RS CUP CAR | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2017 Ford F-150 Raptor | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
@@ -185,6 +188,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | Sketchfab model | 2014 Nissan SKYLINE 350GT HYBRID Type SP V37 | CC Attribution-NonCommercial | licence label not in the allowed set |
 | Sketchfab model | 2024 Ford F-150 Raptor R | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | Toyota Land Cruiser | CC Attribution-NonCommercial | licence label not in the allowed set |
+| Sketchfab model | 2025 Volkswagen Passat Pro 380TSI 2.0T | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2016 Ferrari 488 GTB | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | Old Rusty Car | CC Attribution-NonCommercial | licence label not in the allowed set |
 | Sketchfab model | 2003 Mercedes-Benz CLK 55 AMG | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
@@ -209,6 +213,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | Sketchfab model | Dodge Charger Daytona 1969 Custom One💚 | CC Attribution-NonCommercial-NoDerivs | licence label not in the allowed set |
 | Sketchfab model | Jeep Wrangler Adventure Rubicon | www.vecarz.com | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2013 Audi S4 | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
+| Sketchfab model | 2025 Volkswagen Passat Pro 1.5 | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2024 Bmw X5 xDrive40i | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2009 Porsche Cayenne Turbo S | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2025 Toyota Land Cruiser 250 | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
@@ -245,6 +250,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | Sketchfab model | 2010 Ford Fusion | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | Low-poly truck (car "Drifter") | CC Attribution-NonCommercial | licence label not in the allowed set |
 | Sketchfab model | 2025 Mercedes-Benz G-Class AMG G 63 | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
+| Sketchfab model | 2021 Volkswagen Passat 330 TSI | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2021 Bugatti Chiron Pur Sport | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | Kia sportage GT line 2023 | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2005 Audi A4 3.2 FSI quattro | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |

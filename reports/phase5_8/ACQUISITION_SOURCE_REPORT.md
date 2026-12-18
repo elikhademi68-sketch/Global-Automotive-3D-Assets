@@ -6,20 +6,20 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 
 | Source | Considered / searched | Acquired | Bytes | Rejected / skipped |
 | --- | --- | --- | --- | --- |
-| github_discovered_vehicles | 296 | 18 | 20703468 | considered=64, failed=3, partial_vehicles=9, rejected_incomplete_model=18, rejected_irrelevant=12, rejected_licence=7, rejected_part=546, repositories=107, search_queries=116, skipped_cached=15, skipped_duplicate=24, ski |
-| huggingface_datasets | 179 | 0 | 0 | datasets=45, rejected_licence=30, search_queries=67, skipped_gated=10 |
-| mint_free_3d_models | 397 | 72 | 141713368 | considered=397 |
-| repository_complete_vehicles | 5063 | 95 | 23660408 | considered=5063, skipped_existing=865, skipped_too_large=14 |
-| sketchfab_discovered | 222 | 0 | 0 | compatible_licence_models=240, models_recorded=421, not_downloaded=240, search_queries=111 |
-| wikimedia_commons | 201 | 282 | 81942152 | candidates=304, rejected_duplicate=3, rejected_licence=19, searched=201 |
+| github_discovered_vehicles | 382 | 17 | 20473636 | considered=64, failed=6, partial_vehicles=9, rejected_incomplete_model=18, rejected_irrelevant=12, rejected_licence=7, rejected_part=546, repositories=167, search_queries=159, skipped_cached=15, skipped_duplicate=24, ski |
+| huggingface_datasets | 268 | 0 | 0 | datasets=56, rejected_licence=33, search_queries=106, skipped_cached=2, skipped_gated=15 |
+| mint_free_3d_models | 480 | 84 | 163569188 | considered=480 |
+| repository_complete_vehicles | 5772 | 95 | 23660408 | considered=5772, skipped_existing=1032, skipped_too_large=16 |
+| sketchfab_discovered | 420 | 0 | 0 | compatible_licence_models=247, models_recorded=433, not_downloaded=247, search_queries=210 |
+| wikimedia_commons | 204 | 285 | 82646015 | candidates=307, rejected_duplicate=3, rejected_licence=19, searched=204 |
 
 ## Discovery cache
 
 | Cache | Entries | With downloads | Rejected on licence |
 | --- | --- | --- | --- |
-| GitHub repositories | 76 | 4 | 42 |
+| GitHub repositories | 82 | 3 | 44 |
 | Hugging Face datasets | 11 | 0 | 4 |
-| Sketchfab models | 421 | 0 | 181 |
+| Sketchfab models | 433 | 0 | 186 |
 
 ### GitHub repositories searched
 
@@ -59,7 +59,10 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | Vuena/free-low-poly-toy-cars-cc0 | CC0-1.0 | scanned | 0 | 0 | 2026-12-18 |
 | WARMW00D/HUD-Audi-A4-B9-MLB-Evo-ESP32-S3-SuperMini-LCD-2.79-NV3007-BLE | MIT | scanned | 0 | 0 | 2026-12-18 |
 | WARMW00D/HUD-Audi-A4-B9-MLB-Evo-Waveshare-ESP32-S3-Touch-LCD-3.49 | MIT | scanned | 0 | 0 | 2026-12-18 |
+| WARMW00D/HUD-Control-App-MQB-MLB-Evo-Android | MIT | scanned | 0 | 0 | 2026-12-18 |
 | WARMW00D/HUD-MLB-Evo-MQB-ESP32-S3-SuperMini2-LCD-2.79-NV3007 | MIT | scanned | 0 | 0 | 2026-12-18 |
+| WARMW00D/HUD-VAG-MQB-MLB_Evo-CAN_bus-ESP32-S3-without-Touch-with_Navigation | MIT | scanned | 0 | 0 | 2026-12-18 |
+| WARMW00D/HUD-VAG-MQB-MLB_Evo-CAN_bus-ESP32-S3-without-Touch-with_Navigation-Variant2 | MIT | scanned | 0 | 0 | 2026-12-18 |
 | YkcBUGATTI/Veyron |  | rejected_licence | 0 | 0 | 2026-12-18 |
 | ZCWUB/cayenne-used-price |  | rejected_licence | 0 | 0 | 2026-12-18 |
 | ZYAN-cyber-debug/mercedes-glb-200-auto |  | rejected_licence | 0 | 0 | 2026-12-18 |
@@ -69,12 +72,14 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | advix-digital/Used-Jaguar-F-Type-Transmission-For-Sale-In-UAE |  | rejected_licence | 0 | 0 | 2026-12-18 |
 | advix-digital/Used-Lamborghini-Hurac-n-Transmission-For-Sale-In-UAE |  | rejected_licence | 0 | 0 | 2026-12-18 |
 | ahnuchen/auto-atlas | README.md licence statement | scanned | 2 | 2 | 2026-12-18 |
-| alebarzal/mi-passat | README.md licence statement | scanned | 3 | 1 | 2026-12-18 |
+| alebarzal/mi-passat |  | rejected_licence | 2 | 0 | 2026-12-18 |
 | alexisi7973/fiche-technique-de-Lamborghini-Hurac-n.com |  | partial | 0 | 0 | 2026-12-18 |
+| andrewkeithly/homebridge-hatch-white-noise | MIT | scanned | 0 | 0 | 2026-12-18 |
 | ar-usa-26/911-dashcam | MIT | scanned | 0 | 0 | 2026-12-18 |
 | chamodlashan007-pixel/BugattiChironGame |  | rejected_licence | 0 | 0 | 2026-12-18 |
 | charwxxxmy/acc_skin_720sgt3evo_cinnamoroll |  | rejected_licence | 0 | 0 | 2026-12-18 |
 | chetanpujari5105/mclaren-720s-spider-fury |  | rejected_licence | 0 | 0 | 2026-12-18 |
+| dahlb/ha_hatch | MIT | scanned | 0 | 0 | 2026-12-18 |
 | dspl1236/PCM-Forge | MIT | scanned | 0 | 0 | 2026-12-18 |
 | edwork/gti-clark-theme | MIT | scanned | 0 | 0 | 2026-12-18 |
 | gilddelgado/aurelion | README.md licence statement | scanned | 1 | 1 | 2026-12-18 |
@@ -85,6 +90,7 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | kayquer/rally-cars-low-poly-3d-models | CC0-1.0 | partial | 82 | 0 | 2026-12-18 |
 | lasyamajeti0801/Lamborghini-Hurac-n |  | rejected_licence | 0 | 0 | 2026-12-18 |
 | leonxia3/apex-studio |  | rejected_licence | 0 | 0 | 2026-12-18 |
+| lezof/lezof-auto-services |  | rejected_licence | 0 | 0 | 2026-12-18 |
 | mattylll/hcf-aston-martin-2026-q3-02-aston-martin-finance-used |  | rejected_licence | 0 | 0 | 2026-12-18 |
 | mintdotgg/free-3d-models | CC0-1.0 | scanned | 0 | 0 | 2026-12-18 |
 | moizahmad418/aventador-3d-configurator | mit | rejected_licence | 0 | 0 | 2026-12-18 |
@@ -256,6 +262,7 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | 50265832594 | 2026-12-18 | 21 | 0 | 12 | 0 | 0 | 0 | 31338797 |
 | 50272306125 | 2026-12-18 | 9 | 0 | 12 | 2 | 0 | 0 | 34207268 |
 | 50283811727 | 2026-12-18 | 0 | 0 | 12 | 2 | 0 | 0 | 28640180 |
+| 50317118079 | 2026-12-18 | 3 | 0 | 12 | 0 | 0 | 0 | 22559683 |
 
 ## How the catalog is searched
 

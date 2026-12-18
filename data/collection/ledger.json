@@ -10,56 +10,56 @@
     "generations": 819,
     "vehicles": 819,
     "catalog_vehicles": 96,
-    "images": 369,
-    "glb_models": 184,
-    "vehicles_with_images": 181,
-    "vehicles_with_glb": 184,
-    "vehicles_with_both": 90,
-    "vehicles_with_neither": 544,
-    "complete_vehicles_verified": 184,
+    "images": 384,
+    "glb_models": 196,
+    "vehicles_with_images": 194,
+    "vehicles_with_glb": 196,
+    "vehicles_with_both": 102,
+    "vehicles_with_neither": 531,
+    "complete_vehicles_verified": 196,
     "rejected_incomplete_models": 1,
     "resolved_rejections": 17,
-    "image_bytes": 83750654,
-    "glb_bytes": 185405420,
-    "real_photographs": 282,
-    "preview_images": 87,
-    "vehicles_with_real_photographs": 94,
-    "catalog_vehicles_with_photographs": 94,
+    "image_bytes": 84575607,
+    "glb_bytes": 207261240,
+    "real_photographs": 285,
+    "preview_images": 99,
+    "vehicles_with_real_photographs": 95,
+    "catalog_vehicles_with_photographs": 95,
     "catalog_vehicles_with_glb": 3,
     "catalog_vehicles_with_both": 3,
-    "catalog_vehicles_without_assets": 2,
+    "catalog_vehicles_without_assets": 1,
     "partial_models": 9
   },
   "sources": {
     "wikimedia_commons": {
-      "searched": 201,
-      "candidates": 304,
-      "acquired": 282,
+      "searched": 204,
+      "candidates": 307,
+      "acquired": 285,
       "rejected_licence": 19,
       "rejected_format": 0,
       "rejected_irrelevant": 0,
       "rejected_duplicate": 3,
       "failed": 0,
-      "bytes": 81942152
+      "bytes": 82646015
     },
     "repository_complete_vehicles": {
-      "considered": 5063,
+      "considered": 5772,
       "copied": 95,
-      "skipped_existing": 865,
-      "skipped_too_large": 14,
+      "skipped_existing": 1032,
+      "skipped_too_large": 16,
       "rejected_incomplete_model": 0,
       "bytes": 23660408
     },
     "mint_free_3d_models": {
-      "considered": 397,
-      "downloaded": 72,
+      "considered": 480,
+      "downloaded": 84,
       "failed": 0,
       "rejected_incomplete_model": 0,
-      "bytes": 141713368
+      "bytes": 163569188
     },
     "github_discovered_vehicles": {
-      "search_queries": 116,
-      "repositories": 107,
+      "search_queries": 159,
+      "repositories": 167,
       "considered": 64,
       "downloaded": 17,
       "partial_vehicles": 9,
@@ -72,35 +72,35 @@
       "skipped_duplicate": 24,
       "skipped_too_large": 0,
       "skipped_cached": 15,
-      "failed": 3,
+      "failed": 6,
       "bytes": 20473636
     },
     "huggingface_datasets": {
-      "search_queries": 67,
-      "datasets": 45,
+      "search_queries": 106,
+      "datasets": 56,
       "considered": 0,
       "downloaded": 0,
       "partial_vehicles": 0,
       "converted_from_gltf": 0,
       "rejected_part": 0,
       "rejected_irrelevant": 0,
-      "rejected_licence": 30,
+      "rejected_licence": 33,
       "rejected_incomplete_model": 0,
       "skipped_existing": 0,
       "skipped_duplicate": 0,
       "skipped_too_large": 0,
-      "skipped_cached": 0,
-      "skipped_gated": 10,
+      "skipped_cached": 2,
+      "skipped_gated": 15,
       "failed": 0,
       "bytes": 0
     },
     "sketchfab_discovered": {
-      "search_queries": 111,
-      "models_recorded": 421,
-      "compatible_licence_models": 240,
+      "search_queries": 210,
+      "models_recorded": 433,
+      "compatible_licence_models": 247,
       "downloaded": 0,
       "converted_from_gltf": 0,
-      "not_downloaded": 240,
+      "not_downloaded": 247,
       "rejected_incomplete_model": 0,
       "failed": 0,
       "bytes": 0
@@ -204,6 +204,20 @@
       "recovered_glbs": 0,
       "converted_from_gltf": 0,
       "bytes": 28640180
+    },
+    {
+      "run_id": "50317118079",
+      "date": "2026-12-18",
+      "images": 3,
+      "repository_glbs": 0,
+      "release_glbs": 12,
+      "github_glbs": 0,
+      "huggingface_glbs": 0,
+      "sketchfab_glbs": 0,
+      "partial_glbs": 0,
+      "recovered_glbs": 0,
+      "converted_from_gltf": 0,
+      "bytes": 22559683
     }
   ],
   "vehicles": {
@@ -13513,8 +13527,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Luxury-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Luxury-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "25cf5b7cc04779beb6a971e8985d7ebc5c9004aa2635c9ff828ceffbf5724eb4",
+          "bytes": 9218,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/black-luxury-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-luxury-car.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50317118079"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Luxury-Car/unspecified/3d/mint-originals-Black-Luxury-Car.glb",
+        "sha256": "ab3a32911af8afad758f1c316560317b07176bfba56ecf3110088f7f4555ed8b",
+        "bytes": 1904440,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19556,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLACK-LUXURY-CAR",
+        "source_url": "https://mint.gg/free-3d-models/black-luxury-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-luxury-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Black_Luxury_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50317118079"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Luxury-Car/unspecified/metadata.json"
     },
     "mint-originals-Black-Moped": {
@@ -13533,8 +13579,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Moped/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Moped/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "812d0361c3504e39f8c3d7e24a71b45e6aa42573d58972cf56343c1320797a9d",
+          "bytes": 11034,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/black-moped",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-moped.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50317118079"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Moped/unspecified/3d/mint-originals-Black-Moped.glb",
+        "sha256": "cddd0fcdb0d23e79b0d2e1f823ce785f2a8fbf72f0f05040e830b020dc7753aa",
+        "bytes": 2008168,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18662,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLACK-MOPED",
+        "source_url": "https://mint.gg/free-3d-models/black-moped",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-moped.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Black_Moped_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50317118079"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Moped/unspecified/metadata.json"
     },
     "mint-originals-Black-Sedan-Car": {
@@ -13553,8 +13631,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Sedan-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Sedan-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "5fa5206df2012da4c84755301963d3655a814018fcdcdfd1552d7a7d6903cdc4",
+          "bytes": 10214,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/black-sedan-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-sedan-car.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50317118079"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Sedan-Car/unspecified/3d/mint-originals-Black-Sedan-Car.glb",
+        "sha256": "ed598c0e29afe7ab97c3da7d028e184c8a3886ce7146d808bba387c8a2783b1d",
+        "bytes": 1864892,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19884,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLACK-SEDAN-CAR",
+        "source_url": "https://mint.gg/free-3d-models/black-sedan-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-sedan-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Black_Sedan_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50317118079"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Sedan-Car/unspecified/metadata.json"
     },
     "mint-originals-Black-Sports-Car": {
@@ -13573,8 +13683,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Sports-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Sports-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "5d416e77e432df0c1d00a133ea7879ddcb9c9193fdb0b55c33c88a8352dfbcb6",
+          "bytes": 8786,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/black-sports-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-sports-car.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50317118079"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Sports-Car/unspecified/3d/mint-originals-Black-Sports-Car.glb",
+        "sha256": "2f9f990db1351bc21519f8dee87d0cc664bc639cd63680a6594b8a562f9f0c03",
+        "bytes": 1894204,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19556,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLACK-SPORTS-CAR",
+        "source_url": "https://mint.gg/free-3d-models/black-sports-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-sports-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Black_Sports_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50317118079"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Sports-Car/unspecified/metadata.json"
     },
     "mint-originals-Black-Stretch-Limousine": {
@@ -13593,8 +13735,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Stretch-Limousine/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Stretch-Limousine/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "98f635df4294d24c2950221c9b5f551cf71b0d26caa4379840252cf6df23f34c",
+          "bytes": 7514,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/black-stretch-limousine",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-stretch-limousine.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50317118079"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Stretch-Limousine/unspecified/3d/mint-originals-Black-Stretch-Limousine.glb",
+        "sha256": "311e82ed386fafa39312c9c0c5b2201d907dbda39f8730dda7fb45c3862dfe66",
+        "bytes": 1913736,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19684,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLACK-STRETCH-LIMOUSINE",
+        "source_url": "https://mint.gg/free-3d-models/black-stretch-limousine",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-stretch-limousine.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Black_Stretch_Limousine_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50317118079"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Stretch-Limousine/unspecified/metadata.json"
     },
     "mint-originals-Black-SUV": {
@@ -13613,8 +13787,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-SUV/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-SUV/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "370d308a3228c0e518819648af681e3f2d461cac457084e62a98395ec5f38cad",
+          "bytes": 10904,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/black-suv",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-suv.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50317118079"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-SUV/unspecified/3d/mint-originals-Black-SUV.glb",
+        "sha256": "e24fdf635985fabcd82afd75c2a5e21f001ca081b50ea0276272cdef4865b1dc",
+        "bytes": 1918232,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19974,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLACK-SUV",
+        "source_url": "https://mint.gg/free-3d-models/black-suv",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/black-suv.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Black_SUV_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50317118079"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-SUV/unspecified/metadata.json"
     },
     "mint-originals-Blue-City-Car": {
@@ -13633,8 +13839,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-City-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-City-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "ad47f460be47e18534c0c055a7846081e0be70f97c98d3a3963039e5cce53027",
+          "bytes": 10602,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/blue-city-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/blue-city-car.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50317118079"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-City-Car/unspecified/3d/mint-originals-Blue-City-Car.glb",
+        "sha256": "b888396c8c37e24a362f1d78f5c067817b4f52a792f29e9d49a315e6ab93abce",
+        "bytes": 1549496,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19240,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLUE-CITY-CAR",
+        "source_url": "https://mint.gg/free-3d-models/blue-city-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/blue-city-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Blue_City_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50317118079"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-City-Car/unspecified/metadata.json"
     },
     "mint-originals-Blue-Crossover-SUV": {
@@ -13653,8 +13891,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Crossover-SUV/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Crossover-SUV/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "6fc7952e599a98378749bfaf8d7d2449d97ee2abd84613221c7a86e8b6c9b8a9",
+          "bytes": 10378,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/blue-crossover-suv",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/blue-crossover-suv.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50317118079"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Crossover-SUV/unspecified/3d/mint-originals-Blue-Crossover-SUV.glb",
+        "sha256": "4e335ddfef44a7ddb31693f45d9657942868a3fab09139a540c66d4d0946a3f5",
+        "bytes": 1791312,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19084,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLUE-CROSSOVER-SUV",
+        "source_url": "https://mint.gg/free-3d-models/blue-crossover-suv",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/blue-crossover-suv.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Blue_Crossover_SUV_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50317118079"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Crossover-SUV/unspecified/metadata.json"
     },
     "mint-originals-Blue-Electric-Hatchback": {
@@ -13673,8 +13943,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Electric-Hatchback/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Electric-Hatchback/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "6f76c585ad417477a83a7fda61e4d930451828e8b4e06f3138ac4a9efbe12f57",
+          "bytes": 11250,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/blue-electric-hatchback",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/blue-electric-hatchback.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50317118079"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Electric-Hatchback/unspecified/3d/mint-originals-Blue-Electric-Hatchback.glb",
+        "sha256": "3992320174d8f37cf118bd15c8df1f78b39e24ff0ddabad0e5ba8dd90c9dc74d",
+        "bytes": 1866752,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19214,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLUE-ELECTRIC-HATCHBACK",
+        "source_url": "https://mint.gg/free-3d-models/blue-electric-hatchback",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/blue-electric-hatchback.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Blue_Electric_Hatchback_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50317118079"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Electric-Hatchback/unspecified/metadata.json"
     },
     "mint-originals-Blue-Electric-SUV": {
@@ -13693,8 +13995,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Electric-SUV/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Electric-SUV/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "9509a88638613db8d748bf82d2ef17f930ac9237fdcdb4d297573ad905003f95",
+          "bytes": 11370,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/blue-electric-suv",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/blue-electric-suv.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50317118079"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Electric-SUV/unspecified/3d/mint-originals-Blue-Electric-SUV.glb",
+        "sha256": "f4d16a65c22744bca8b3cdb8097fbabf1a047457821313a0dc1dd513e1a39ca1",
+        "bytes": 1687880,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19692,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLUE-ELECTRIC-SUV",
+        "source_url": "https://mint.gg/free-3d-models/blue-electric-suv",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/blue-electric-suv.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Blue_Electric_SUV_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50317118079"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Electric-SUV/unspecified/metadata.json"
     },
     "mint-originals-Blue-Farm-Tractor": {
@@ -13713,8 +14047,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Farm-Tractor/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Farm-Tractor/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "11b6f07648b7f5c87d290a64aa2aa974ca5c7bbd1d2d99db397cdd8cec3498db",
+          "bytes": 10130,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/blue-farm-tractor",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/blue-farm-tractor.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50317118079"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Farm-Tractor/unspecified/3d/mint-originals-Blue-Farm-Tractor.glb",
+        "sha256": "aedb5f1a56367d630276f4b5a6dbb1e6f997ed6c2d37ada5ce516b78dc71abbd",
+        "bytes": 1775652,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18840,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLUE-FARM-TRACTOR",
+        "source_url": "https://mint.gg/free-3d-models/blue-farm-tractor",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/blue-farm-tractor.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Blue_Farm_Tractor_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50317118079"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Farm-Tractor/unspecified/metadata.json"
     },
     "mint-originals-Blue-Hatchback-Car": {
@@ -13733,8 +14099,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Hatchback-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Hatchback-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "fa297805ed245fa92c9af5e2c1c498e5527b61a723f64c20c39a79f3313c4820",
+          "bytes": 9690,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/blue-hatchback-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/blue-hatchback-car.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50317118079"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Hatchback-Car/unspecified/3d/mint-originals-Blue-Hatchback-Car.glb",
+        "sha256": "c6101adf77792ef7932049ec9828a8a87348ee7f0d35e382fc43cfb3361f6c35",
+        "bytes": 1681056,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19262,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-BLUE-HATCHBACK-CAR",
+        "source_url": "https://mint.gg/free-3d-models/blue-hatchback-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/blue-hatchback-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Blue_Hatchback_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50317118079"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Hatchback-Car/unspecified/metadata.json"
     },
     "mint-originals-Blue-Lowrider": {
@@ -26266,7 +26664,68 @@
         "origin": "catalog"
       },
       "directory": "assets/vehicles/Middle-East/SAIPA/Tiba/first-generation",
-      "images": [],
+      "images": [
+        {
+          "file": "assets/vehicles/Middle-East/SAIPA/Tiba/first-generation/images/unclassified-17813901.jpg",
+          "view": "unclassified",
+          "sha256": "c59b75998f32009ecc7cf85c62ed82be1ae6dd4f5bac2c78ab4c81289d001868",
+          "bytes": 24758,
+          "width": 1280,
+          "height": 1220,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "author": "Zomorrod",
+          "credit": "Own work",
+          "description": "Saipa New Car Tiba",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ASaipa-tiba-new-car.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Saipa-tiba-new-car.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "query": "SAIPA Tiba",
+          "acquired_on": "2026-12-18",
+          "run_id": "50317118079"
+        },
+        {
+          "file": "assets/vehicles/Middle-East/SAIPA/Tiba/first-generation/images/unclassified-24631787.jpg",
+          "view": "unclassified",
+          "sha256": "7c18c9131090e16337676159c1d87952e9238356d7e4ec9ce44c44d77afd8238",
+          "bytes": 359456,
+          "width": 1280,
+          "height": 1707,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "author": "Alborzagros",
+          "credit": "Own work",
+          "description": "feature of car named Saipa Tiba made by Iran.",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ASaipa_Tiba_edit.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Saipa_Tiba_edit.jpg/1280px-Saipa_Tiba_edit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "SAIPA Tiba",
+          "acquired_on": "2026-12-18",
+          "run_id": "50317118079"
+        },
+        {
+          "file": "assets/vehicles/Middle-East/SAIPA/Tiba/first-generation/images/unclassified-80126644.jpg",
+          "view": "unclassified",
+          "sha256": "f6118af853a9adf086f35addb524162a7354a07e113e6215b9c50ac34c8a2c0b",
+          "bytes": 319649,
+          "width": 1280,
+          "height": 756,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Pal Negyesi",
+          "credit": "Own work",
+          "description": "A SAIPA Tiba Hatchback with Iranian number plates was seen in Istanbul in June, 2019",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ASAIPA_Tiba.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/SAIPA_Tiba.jpg/1280px-SAIPA_Tiba.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "SAIPA Tiba",
+          "acquired_on": "2026-12-18",
+          "run_id": "50317118079"
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Middle-East/SAIPA/Tiba/first-generation/metadata.json"
     },
@@ -27041,6 +27500,21 @@
     }
   ],
   "errors": [
+    {
+      "stage": "github_tree",
+      "repository": "PIETROCHAVES9B/ferrari-488-gtb",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "Seirgueil/f488",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "alexisi7973/fiche-technique-de-Lamborghini-Hurac-n.com",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
     {
       "stage": "github_tree",
       "repository": "PIETROCHAVES9B/ferrari-488-gtb",

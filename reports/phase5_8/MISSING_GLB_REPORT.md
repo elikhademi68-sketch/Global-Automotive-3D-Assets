@@ -64,7 +64,7 @@ and holds no verified production GLB.
 | RAM | 1 | 1 | 0 |
 | Renault | 1 | 1 | 0 |
 | Rivian | 1 | 1 | 0 |
-| SAIPA | 5 | 4 | 1 |
+| SAIPA | 5 | 5 | 0 |
 | SEAT | 1 | 1 | 0 |
 | Shelby | 1 | 1 | 0 |
 | Smart | 1 | 1 | 0 |
@@ -73,7 +73,7 @@ and holds no verified production GLB.
 | Tesla | 1 | 1 | 0 |
 | Toyota | 4 | 4 | 0 |
 | VinFast | 1 | 1 | 0 |
-| Volkswagen | 2 | 2 | 0 |
+| Volkswagen | 3 | 3 | 0 |
 | Volvo | 1 | 1 | 0 |
 | Zeekr | 1 | 1 | 0 |
 | Škoda | 1 | 1 | 0 |
@@ -157,7 +157,7 @@ and holds no verified production GLB.
 | SAIPA | Quick | first generation | 2019- | saipa-quick | 3 |
 | SAIPA | Saina | first generation | 2015- | saipa-saina | 3 |
 | SAIPA | Shahin | first generation | 2020- | saipa-shahin | 3 |
-| SAIPA | Tiba | first generation | 2008-2020 | saipa-tiba | 0 |
+| SAIPA | Tiba | first generation | 2008-2020 | saipa-tiba | 3 |
 | SEAT | Leon | Mk3 | 2012-2020 | seat-leon-mk3 | 3 |
 | Shelby | GT500 | S550 | 2019-2022 | shelby-gt500-s550 | 3 |
 | Smart | Fortwo | C453 | 2014-2019 | smart-fortwo-c453 | 3 |
@@ -171,9 +171,10 @@ and holds no verified production GLB.
 | VinFast | VF 8 | first generation | 2022- | vinfast-vf8 | 3 |
 | Volkswagen | Golf | Mk7 | 2012-2020 | volkswagen-golf-mk7 | 3 |
 | Volkswagen | ID.3 | first generation | 2019- | volkswagen-id3 | 3 |
+| Volkswagen | Passat | B8 | 2014-2023 | volkswagen-passat-b8 | 3 |
 | Volvo | XC90 | SPA | 2015- | volvo-xc90-spa | 3 |
 | Zeekr | 001 | first generation | 2021- | zeekr-001-first | 3 |
 | Škoda | Octavia | Mk4 | 2019- | skoda-octavia-mk4 | 3 |
 
-Total missing: **92** of 96 catalog vehicles.
+Total missing: **93** of 96 catalog vehicles.
 

@@ -3,11 +3,11 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py",
   "note": "Verified asset-to-vehicle mapping of the complete GLB collection. Every complete GLB is listed once with the vehicle it belongs to and the basis of that match: 'catalog_identity' or 'source_name_brand_and_model_tokens' (a catalog vehicle matched on its brand and model tokens in the source's own name), or 'source_asset_identity' (a vehicle whose identity comes from the source asset itself, not from the curated catalog). A catalog match is a production vehicle; every other complete GLB is a generic vehicle. No GLB is assigned on one weak word.",
   "counts": {
-    "glb_records": 184,
+    "glb_records": 196,
     "catalog_glb_records": 3,
     "production_vehicle_glbs": 3,
-    "generic_vehicle_glbs": 181,
-    "unmatched_catalog_glbs": 181,
+    "generic_vehicle_glbs": 193,
+    "unmatched_catalog_glbs": 193,
     "catalog_vehicles": 96,
     "catalog_vehicles_with_glb": 3,
     "catalog_vehicles_without_glb": 93,
@@ -4974,6 +4974,186 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-Black-Luxury-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Luxury Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Luxury-Car/unspecified/3d/mint-originals-Black-Luxury-Car.glb",
+        "sha256": "ab3a32911af8afad758f1c316560317b07176bfba56ecf3110088f7f4555ed8b",
+        "bytes": 1904440,
+        "triangles": 19556,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-luxury-car",
+        "asset_id": "G3D-MINT-VEH-BLACK-LUXURY-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-luxury-car",
+          "asset: G3D-MINT-VEH-BLACK-LUXURY-CAR",
+          "identity: Mint originals (AI-generated vehicles) Black Luxury Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Moped",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Moped",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Moped/unspecified/3d/mint-originals-Black-Moped.glb",
+        "sha256": "cddd0fcdb0d23e79b0d2e1f823ce785f2a8fbf72f0f05040e830b020dc7753aa",
+        "bytes": 2008168,
+        "triangles": 18662,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-moped",
+        "asset_id": "G3D-MINT-VEH-BLACK-MOPED"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-moped",
+          "asset: G3D-MINT-VEH-BLACK-MOPED",
+          "identity: Mint originals (AI-generated vehicles) Black Moped (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-SUV/unspecified/3d/mint-originals-Black-SUV.glb",
+        "sha256": "e24fdf635985fabcd82afd75c2a5e21f001ca081b50ea0276272cdef4865b1dc",
+        "bytes": 1918232,
+        "triangles": 19974,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-suv",
+        "asset_id": "G3D-MINT-VEH-BLACK-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-suv",
+          "asset: G3D-MINT-VEH-BLACK-SUV",
+          "identity: Mint originals (AI-generated vehicles) Black SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Sedan-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Sedan Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Sedan-Car/unspecified/3d/mint-originals-Black-Sedan-Car.glb",
+        "sha256": "ed598c0e29afe7ab97c3da7d028e184c8a3886ce7146d808bba387c8a2783b1d",
+        "bytes": 1864892,
+        "triangles": 19884,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-sedan-car",
+        "asset_id": "G3D-MINT-VEH-BLACK-SEDAN-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-sedan-car",
+          "asset: G3D-MINT-VEH-BLACK-SEDAN-CAR",
+          "identity: Mint originals (AI-generated vehicles) Black Sedan Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Sports-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Sports Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Sports-Car/unspecified/3d/mint-originals-Black-Sports-Car.glb",
+        "sha256": "2f9f990db1351bc21519f8dee87d0cc664bc639cd63680a6594b8a562f9f0c03",
+        "bytes": 1894204,
+        "triangles": 19556,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-sports-car",
+        "asset_id": "G3D-MINT-VEH-BLACK-SPORTS-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-sports-car",
+          "asset: G3D-MINT-VEH-BLACK-SPORTS-CAR",
+          "identity: Mint originals (AI-generated vehicles) Black Sports Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Stretch-Limousine",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Stretch Limousine",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Stretch-Limousine/unspecified/3d/mint-originals-Black-Stretch-Limousine.glb",
+        "sha256": "311e82ed386fafa39312c9c0c5b2201d907dbda39f8730dda7fb45c3862dfe66",
+        "bytes": 1913736,
+        "triangles": 19684,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-stretch-limousine",
+        "asset_id": "G3D-MINT-VEH-BLACK-STRETCH-LIMOUSINE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-stretch-limousine",
+          "asset: G3D-MINT-VEH-BLACK-STRETCH-LIMOUSINE",
+          "identity: Mint originals (AI-generated vehicles) Black Stretch Limousine (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-Black-and-White-Police-Car",
       "catalog_vehicle": false,
       "asset_class": "generic_vehicle",
@@ -5000,6 +5180,186 @@
           "source url: https://mint.gg/free-3d-models/black-and-white-police-car",
           "asset: G3D-MINT-VEH-BLACK-AND-WHITE-POLICE-CAR",
           "identity: Mint originals (AI-generated vehicles) Black and White Police Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-City-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue City Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-City-Car/unspecified/3d/mint-originals-Blue-City-Car.glb",
+        "sha256": "b888396c8c37e24a362f1d78f5c067817b4f52a792f29e9d49a315e6ab93abce",
+        "bytes": 1549496,
+        "triangles": 19240,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-city-car",
+        "asset_id": "G3D-MINT-VEH-BLUE-CITY-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-city-car",
+          "asset: G3D-MINT-VEH-BLUE-CITY-CAR",
+          "identity: Mint originals (AI-generated vehicles) Blue City Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Crossover-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Crossover SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Crossover-SUV/unspecified/3d/mint-originals-Blue-Crossover-SUV.glb",
+        "sha256": "4e335ddfef44a7ddb31693f45d9657942868a3fab09139a540c66d4d0946a3f5",
+        "bytes": 1791312,
+        "triangles": 19084,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-crossover-suv",
+        "asset_id": "G3D-MINT-VEH-BLUE-CROSSOVER-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-crossover-suv",
+          "asset: G3D-MINT-VEH-BLUE-CROSSOVER-SUV",
+          "identity: Mint originals (AI-generated vehicles) Blue Crossover SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Electric-Hatchback",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Electric Hatchback",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Electric-Hatchback/unspecified/3d/mint-originals-Blue-Electric-Hatchback.glb",
+        "sha256": "3992320174d8f37cf118bd15c8df1f78b39e24ff0ddabad0e5ba8dd90c9dc74d",
+        "bytes": 1866752,
+        "triangles": 19214,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-electric-hatchback",
+        "asset_id": "G3D-MINT-VEH-BLUE-ELECTRIC-HATCHBACK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-electric-hatchback",
+          "asset: G3D-MINT-VEH-BLUE-ELECTRIC-HATCHBACK",
+          "identity: Mint originals (AI-generated vehicles) Blue Electric Hatchback (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Electric-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Electric SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Electric-SUV/unspecified/3d/mint-originals-Blue-Electric-SUV.glb",
+        "sha256": "f4d16a65c22744bca8b3cdb8097fbabf1a047457821313a0dc1dd513e1a39ca1",
+        "bytes": 1687880,
+        "triangles": 19692,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-electric-suv",
+        "asset_id": "G3D-MINT-VEH-BLUE-ELECTRIC-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-electric-suv",
+          "asset: G3D-MINT-VEH-BLUE-ELECTRIC-SUV",
+          "identity: Mint originals (AI-generated vehicles) Blue Electric SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Farm-Tractor",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Farm Tractor",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Farm-Tractor/unspecified/3d/mint-originals-Blue-Farm-Tractor.glb",
+        "sha256": "aedb5f1a56367d630276f4b5a6dbb1e6f997ed6c2d37ada5ce516b78dc71abbd",
+        "bytes": 1775652,
+        "triangles": 18840,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-farm-tractor",
+        "asset_id": "G3D-MINT-VEH-BLUE-FARM-TRACTOR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-farm-tractor",
+          "asset: G3D-MINT-VEH-BLUE-FARM-TRACTOR",
+          "identity: Mint originals (AI-generated vehicles) Blue Farm Tractor (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Hatchback-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Hatchback Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Hatchback-Car/unspecified/3d/mint-originals-Blue-Hatchback-Car.glb",
+        "sha256": "c6101adf77792ef7932049ec9828a8a87348ee7f0d35e382fc43cfb3361f6c35",
+        "bytes": 1681056,
+        "triangles": 19262,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-hatchback-car",
+        "asset_id": "G3D-MINT-VEH-BLUE-HATCHBACK-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-hatchback-car",
+          "asset: G3D-MINT-VEH-BLUE-HATCHBACK-CAR",
+          "identity: Mint originals (AI-generated vehicles) Blue Hatchback Car (from the source asset, not from the catalog)"
         ]
       }
     },
@@ -10544,6 +10904,186 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-Black-Luxury-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Luxury Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Luxury-Car/unspecified/3d/mint-originals-Black-Luxury-Car.glb",
+        "sha256": "ab3a32911af8afad758f1c316560317b07176bfba56ecf3110088f7f4555ed8b",
+        "bytes": 1904440,
+        "triangles": 19556,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-luxury-car",
+        "asset_id": "G3D-MINT-VEH-BLACK-LUXURY-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-luxury-car",
+          "asset: G3D-MINT-VEH-BLACK-LUXURY-CAR",
+          "identity: Mint originals (AI-generated vehicles) Black Luxury Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Moped",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Moped",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Moped/unspecified/3d/mint-originals-Black-Moped.glb",
+        "sha256": "cddd0fcdb0d23e79b0d2e1f823ce785f2a8fbf72f0f05040e830b020dc7753aa",
+        "bytes": 2008168,
+        "triangles": 18662,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-moped",
+        "asset_id": "G3D-MINT-VEH-BLACK-MOPED"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-moped",
+          "asset: G3D-MINT-VEH-BLACK-MOPED",
+          "identity: Mint originals (AI-generated vehicles) Black Moped (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-SUV/unspecified/3d/mint-originals-Black-SUV.glb",
+        "sha256": "e24fdf635985fabcd82afd75c2a5e21f001ca081b50ea0276272cdef4865b1dc",
+        "bytes": 1918232,
+        "triangles": 19974,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-suv",
+        "asset_id": "G3D-MINT-VEH-BLACK-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-suv",
+          "asset: G3D-MINT-VEH-BLACK-SUV",
+          "identity: Mint originals (AI-generated vehicles) Black SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Sedan-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Sedan Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Sedan-Car/unspecified/3d/mint-originals-Black-Sedan-Car.glb",
+        "sha256": "ed598c0e29afe7ab97c3da7d028e184c8a3886ce7146d808bba387c8a2783b1d",
+        "bytes": 1864892,
+        "triangles": 19884,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-sedan-car",
+        "asset_id": "G3D-MINT-VEH-BLACK-SEDAN-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-sedan-car",
+          "asset: G3D-MINT-VEH-BLACK-SEDAN-CAR",
+          "identity: Mint originals (AI-generated vehicles) Black Sedan Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Sports-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Sports Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Sports-Car/unspecified/3d/mint-originals-Black-Sports-Car.glb",
+        "sha256": "2f9f990db1351bc21519f8dee87d0cc664bc639cd63680a6594b8a562f9f0c03",
+        "bytes": 1894204,
+        "triangles": 19556,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-sports-car",
+        "asset_id": "G3D-MINT-VEH-BLACK-SPORTS-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-sports-car",
+          "asset: G3D-MINT-VEH-BLACK-SPORTS-CAR",
+          "identity: Mint originals (AI-generated vehicles) Black Sports Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Black-Stretch-Limousine",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Black Stretch Limousine",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Black-Stretch-Limousine/unspecified/3d/mint-originals-Black-Stretch-Limousine.glb",
+        "sha256": "311e82ed386fafa39312c9c0c5b2201d907dbda39f8730dda7fb45c3862dfe66",
+        "bytes": 1913736,
+        "triangles": 19684,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/black-stretch-limousine",
+        "asset_id": "G3D-MINT-VEH-BLACK-STRETCH-LIMOUSINE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/black-stretch-limousine",
+          "asset: G3D-MINT-VEH-BLACK-STRETCH-LIMOUSINE",
+          "identity: Mint originals (AI-generated vehicles) Black Stretch Limousine (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-Black-and-White-Police-Car",
       "catalog_vehicle": false,
       "asset_class": "generic_vehicle",
@@ -10570,6 +11110,186 @@
           "source url: https://mint.gg/free-3d-models/black-and-white-police-car",
           "asset: G3D-MINT-VEH-BLACK-AND-WHITE-POLICE-CAR",
           "identity: Mint originals (AI-generated vehicles) Black and White Police Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-City-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue City Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-City-Car/unspecified/3d/mint-originals-Blue-City-Car.glb",
+        "sha256": "b888396c8c37e24a362f1d78f5c067817b4f52a792f29e9d49a315e6ab93abce",
+        "bytes": 1549496,
+        "triangles": 19240,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-city-car",
+        "asset_id": "G3D-MINT-VEH-BLUE-CITY-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-city-car",
+          "asset: G3D-MINT-VEH-BLUE-CITY-CAR",
+          "identity: Mint originals (AI-generated vehicles) Blue City Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Crossover-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Crossover SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Crossover-SUV/unspecified/3d/mint-originals-Blue-Crossover-SUV.glb",
+        "sha256": "4e335ddfef44a7ddb31693f45d9657942868a3fab09139a540c66d4d0946a3f5",
+        "bytes": 1791312,
+        "triangles": 19084,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-crossover-suv",
+        "asset_id": "G3D-MINT-VEH-BLUE-CROSSOVER-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-crossover-suv",
+          "asset: G3D-MINT-VEH-BLUE-CROSSOVER-SUV",
+          "identity: Mint originals (AI-generated vehicles) Blue Crossover SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Electric-Hatchback",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Electric Hatchback",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Electric-Hatchback/unspecified/3d/mint-originals-Blue-Electric-Hatchback.glb",
+        "sha256": "3992320174d8f37cf118bd15c8df1f78b39e24ff0ddabad0e5ba8dd90c9dc74d",
+        "bytes": 1866752,
+        "triangles": 19214,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-electric-hatchback",
+        "asset_id": "G3D-MINT-VEH-BLUE-ELECTRIC-HATCHBACK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-electric-hatchback",
+          "asset: G3D-MINT-VEH-BLUE-ELECTRIC-HATCHBACK",
+          "identity: Mint originals (AI-generated vehicles) Blue Electric Hatchback (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Electric-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Electric SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Electric-SUV/unspecified/3d/mint-originals-Blue-Electric-SUV.glb",
+        "sha256": "f4d16a65c22744bca8b3cdb8097fbabf1a047457821313a0dc1dd513e1a39ca1",
+        "bytes": 1687880,
+        "triangles": 19692,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-electric-suv",
+        "asset_id": "G3D-MINT-VEH-BLUE-ELECTRIC-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-electric-suv",
+          "asset: G3D-MINT-VEH-BLUE-ELECTRIC-SUV",
+          "identity: Mint originals (AI-generated vehicles) Blue Electric SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Farm-Tractor",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Farm Tractor",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Farm-Tractor/unspecified/3d/mint-originals-Blue-Farm-Tractor.glb",
+        "sha256": "aedb5f1a56367d630276f4b5a6dbb1e6f997ed6c2d37ada5ce516b78dc71abbd",
+        "bytes": 1775652,
+        "triangles": 18840,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-farm-tractor",
+        "asset_id": "G3D-MINT-VEH-BLUE-FARM-TRACTOR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-farm-tractor",
+          "asset: G3D-MINT-VEH-BLUE-FARM-TRACTOR",
+          "identity: Mint originals (AI-generated vehicles) Blue Farm Tractor (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Hatchback-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Hatchback Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Hatchback-Car/unspecified/3d/mint-originals-Blue-Hatchback-Car.glb",
+        "sha256": "c6101adf77792ef7932049ec9828a8a87348ee7f0d35e382fc43cfb3361f6c35",
+        "bytes": 1681056,
+        "triangles": 19262,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-hatchback-car",
+        "asset_id": "G3D-MINT-VEH-BLUE-HATCHBACK-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-hatchback-car",
+          "asset: G3D-MINT-VEH-BLUE-HATCHBACK-CAR",
+          "identity: Mint originals (AI-generated vehicles) Blue Hatchback Car (from the source asset, not from the catalog)"
         ]
       }
     },

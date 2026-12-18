@@ -8,23 +8,23 @@ curated catalog and the collection records. No number here is predicted.
 | Measure | Value |
 | --- | --- |
 | Catalog vehicles (curated) | 96 |
-| Catalog vehicles with a verified production GLB | 4 |
-| Catalog vehicles without a production GLB | 92 |
-| Catalog vehicles with photographs | 94 |
-| Catalog vehicles with both | 4 |
-| Catalog vehicles with neither | 2 |
-| Complete GLBs in the collection | 185 |
-| Production vehicle GLBs (catalog matches) | 4 |
-| Generic vehicle GLBs (not catalog matches) | 181 |
-| Photographs | 369 |
+| Catalog vehicles with a verified production GLB | 3 |
+| Catalog vehicles without a production GLB | 93 |
+| Catalog vehicles with photographs | 95 |
+| Catalog vehicles with both | 3 |
+| Catalog vehicles with neither | 1 |
+| Complete GLBs in the collection | 196 |
+| Production vehicle GLBs (catalog matches) | 3 |
+| Generic vehicle GLBs (not catalog matches) | 193 |
+| Photographs | 384 |
 | Partial vehicle models | 9 |
 
 ## Asset classes kept separate
 
 | Class | Count | Where it is recorded |
 | --- | --- | --- |
-| production_vehicle | 4 | mapping.json entries with catalog_vehicle true; asset_class production_vehicle |
-| generic_vehicle | 181 | mapping.json entries with catalog_vehicle false; asset_class generic_vehicle |
+| production_vehicle | 3 | mapping.json entries with catalog_vehicle true; asset_class production_vehicle |
+| generic_vehicle | 193 | mapping.json entries with catalog_vehicle false; asset_class generic_vehicle |
 | vehicle_component | 737 | ASSET_INDEX.json asset_type component (generic components, not vehicles) |
 | incomplete_vehicle | 9 | data/collection/ledger.json partial_models (outside the collection) |
 
@@ -32,15 +32,12 @@ curated catalog and the collection records. No number here is predicted.
 
 | Catalog vehicle | Vehicle id | GLB | Triangles | Licence | Licence basis |
 | --- | --- | --- | --- | --- | --- |
-| Volkswagen Passat B8 | volkswagen-passat-b8 | assets/vehicles/Europe/Volkswagen/Passat/B8/3d/volkswagen-passat-b8.glb | 3344 | CC-BY-4.0 | README.md licence statement: Easter egg: en el maletero hay un peluche de [Mudkip](https://sketchfab.com/3d-models/mudkip-c42ac43343da4bb78bde122675228c83) de nguyenlouis32 (CC BY 4.0, crédito en Ajustes). El original está en `tools/passat-model/assets/mudkip.glb`; `ea |
 | Lamborghini Aventador LP 700-4 | lamborghini-aventador-lp700-4 | assets/vehicles/Europe/Lamborghini/Aventador/LP-700-4/3d/lamborghini-aventador-lp700-4.glb | 1037826 | CC-BY-4.0 | README.md licence statement: - 3D model: [“( FREE ) Lamborghini Aventador LP 700-4”](https://sketchfab.com/3d-models/free-lamborghini-aventador-lp-700-4-df69d51ba10146f79c8c765810ca2132) by SDC PERFORMANCE™️, licensed under [CC BY 4.0](https://creativecommons.org/licen |
 | Tesla Model 3 first generation | tesla-model-3 | assets/vehicles/North-America/Tesla/Model-3/first-generation/3d/tesla-model-3.glb | 345710 | CC-BY-4.0 | README.md licence statement: | Tesla Model 3 (2018) | 162 | 684k | Ameer Studio (uchiha.321abc) | CC BY 4.0 | |
 | BMW M3 E30 | bmw-m3-e30 | assets/vehicles/Europe/BMW/M3/E30/3d/bmw-m3-e30.glb | 74922 | CC-BY-4.0 | README.md licence statement: | BMW M3 E30 (1986–1991) | 26 | 115k | Martin Trafas (TinoD2) | CC BY 4.0 | |
 
 ### Match evidence
 
-- **Volkswagen Passat B8** (`volkswagen-passat-b8`) — basis source_name_brand_and_model_tokens, confidence verified
-  - brand tokens in source: volkswagen | source name: Mudkip mudkip App Android personal para mi Volkswagen Passat B8 (Kotlin + Compose + Filament) | model phrase in source: passat | generation tokens in source: b8 | source path: alebarzal/mi-passat tools/passat-model/assets/mudkip.glb App Android personal para mi Volkswagen Passat B8 (Kotlin + Compose + Filament) | licence: CC-BY-4.0 (README.md licence statement: Easter egg: en el maletero hay un peluche de [Mudkip](https://sketchfab.com/3d-models/mudkip-c42ac43343da4bb78bde122675228c83) de nguyenlouis32 (CC BY 4.0, crédito en Ajustes). El original está en `tools/passat-model/assets/mudkip.glb`; `ea) | source: github_discovered_vehicles | asset: github:alebarzal/mi-passat:tools/passat-model/assets/mudkip.glb
 - **Lamborghini Aventador LP 700-4** (`lamborghini-aventador-lp700-4`) — basis source_name_brand_and_model_tokens, confidence verified
   - brand tokens in source: lamborghini | source name: Aventador Lp700 4 aventador-lp700-4 AURELION is a Lamborghini Aventador LP 700-4 configurator featuring engineering details, specs, and cockpit views. Customize paint, wheels, brakes, and interior, explore multiple angles and lighting, preview car features, and rotate the 3D model. Save, copy, or share your build, with factory options and support for future models. | model phrase in source: aventador | generation tokens in source: 700, 4, lp | source path: gilddelgado/aurelion assets/models/aventador-lp700-4.glb AURELION is a Lamborghini Aventador LP 700-4 configurator featuring engineering details, specs, and cockpit views. Customize paint, wheels, brakes, and interior, explore multiple angles and lighting, preview car features, and rotate the 3D model. Save, copy, or share your build, with factory options and support for future models. | licence: CC-BY-4.0 (README.md licence statement: - 3D model: [“( FREE ) Lamborghini Aventador LP 700-4”](https://sketchfab.com/3d-models/free-lamborghini-aventador-lp-700-4-df69d51ba10146f79c8c765810ca2132) by SDC PERFORMANCE™️, licensed under [CC BY 4.0](https://creativecommons.org/licen) | source: github_discovered_vehicles | asset: github:gilddelgado/aurelion:assets/models/aventador-lp700-4.glb
 - **Tesla Model 3 first generation** (`tesla-model-3`) — basis source_name_brand_and_model_tokens, confidence verified
