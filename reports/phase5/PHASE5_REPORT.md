@@ -27,14 +27,14 @@ Latest acquisition run (`06_METADATA/Acquisition/acquisition_report.json`)
 
 | Field | Value |
 | --- | --- |
-| run_id | 2026-12-17T21:35:37Z |
-| assets_discovered | 1 |
-| assets_downloaded | 1 |
-| assets_validated | 1 |
+| run_id | 2026-12-18T10:12:32Z |
+| assets_discovered | 0 |
+| assets_downloaded | 0 |
+| assets_validated | 0 |
 | assets_rejected | 0 |
 | assets_duplicate_skipped | 0 |
 | assets_failed_download | 0 |
-| previews_saved | 1 |
+| previews_saved | 0 |
 
 ## What Phase 5 adds
 
@@ -51,7 +51,7 @@ Latest acquisition run (`06_METADATA/Acquisition/acquisition_report.json`)
 ## Honest limits
 
 - NVIDIA SimReady name-based classification: 2595 files · automotive 371 · related 291 · unrelated 1933 (name-based triage only, nothing inspected)
-- Iranian-market vehicles queried against the public NHTSA vPIC API: 0; a listed model/year confirms the vehicle identity only and no OEM part number, so assets stay state C.
+- Iranian-market vehicles queried against the public NHTSA vPIC API: 13; a listed model/year confirms the vehicle identity only and no OEM part number, so assets stay state C.
 - No OEM part number is recorded: no public parts catalogue was searched or licensed, so every asset stays state C.
 - No generation, trim, engine or transmission code is recorded for any vehicle.
 - No mechanically verified assembly exists; the exploded view remains a visualisation.
