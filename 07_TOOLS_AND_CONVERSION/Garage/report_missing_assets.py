@@ -60,6 +60,10 @@ def main() -> int:
         if row.get("decision") == "rejected":
             rejected_by_slot.setdefault(str(row.get("slot")), []).append(
                 f"{row.get('candidate_id')}: {row.get('reason')}")
+    # A real reason (a licence, a download, a duplicate, a size cap) is more useful
+    # than the per-slot cap noise, so it is listed first.
+    for slot, reasons in rejected_by_slot.items():
+        reasons.sort(key=lambda text: ("per-slot cap" in text, text))
 
     material_slots = {str(row.get("slot")) for row in materials}
     slots: list[dict[str, Any]] = []
