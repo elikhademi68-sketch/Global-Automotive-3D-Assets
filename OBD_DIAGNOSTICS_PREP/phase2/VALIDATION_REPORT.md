@@ -51,7 +51,7 @@ No file was downloaded or re-hashed by this validator; it checks schemas, refere
 
 | Check | Message |
 | --- | --- |
-| manifest | WORKSTREAM_MANIFEST has no phase2 section yet |
+| manifest | WORKSTREAM_MANIFEST phase2.status is not a known status |
 
 ## What this report does not prove
 
