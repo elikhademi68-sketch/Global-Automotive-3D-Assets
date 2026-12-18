@@ -1,0 +1,466 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-18T10:59:10Z",
+  "sources": {
+    "internet_archive": {
+      "source": "internet_archive",
+      "method": "advancedsearch + metadata API",
+      "queries": [
+        {
+          "query": "engine idle",
+          "intended_category": "normal_engine_idle",
+          "results": 3,
+          "accessible": 3,
+          "downloadable": 3
+        },
+        {
+          "query": "car engine idling",
+          "intended_category": "normal_engine_idle",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "engine knocking",
+          "intended_category": "engine_knocking",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "engine misfire",
+          "intended_category": "engine_misfire",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "valve train noise",
+          "intended_category": "valvetrain_noise",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "timing chain noise",
+          "intended_category": "timing_chain_noise",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "bearing noise",
+          "intended_category": "bearing_noise",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "starter motor",
+          "intended_category": "starter_motor",
+          "results": 1,
+          "accessible": 1,
+          "downloadable": 1
+        },
+        {
+          "query": "alternator",
+          "intended_category": "alternator",
+          "results": 6,
+          "accessible": 6,
+          "downloadable": 0
+        },
+        {
+          "query": "fuel pump",
+          "intended_category": "fuel_pump",
+          "results": 3,
+          "accessible": 3,
+          "downloadable": 0
+        },
+        {
+          "query": "fuel injector",
+          "intended_category": "fuel_injector",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "turbocharger",
+          "intended_category": "turbocharger",
+          "results": 3,
+          "accessible": 3,
+          "downloadable": 0
+        },
+        {
+          "query": "exhaust leak",
+          "intended_category": "exhaust_leak",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "transmission noise",
+          "intended_category": "transmission_noise",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "brake squeal",
+          "intended_category": "brake_squeal",
+          "results": 3,
+          "accessible": 3,
+          "downloadable": 2
+        },
+        {
+          "query": "wheel bearing",
+          "intended_category": "wheel_bearing",
+          "results": 1,
+          "accessible": 1,
+          "downloadable": 0
+        },
+        {
+          "query": "suspension knock",
+          "intended_category": "suspension_knock",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "electric car motor sound",
+          "intended_category": "hybrid_ev_motor",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        }
+      ],
+      "errors": [],
+      "restrictions": "none for public items; licence must be CC0/CC BY/Public Domain",
+      "accessible_recordings": 20,
+      "downloadable_recordings": 6,
+      "licence_available": "CC0 1.0, CC BY (2.0-4.0), Public Domain (source licenseurl)"
+    },
+    "wikimedia_commons": {
+      "source": "wikimedia_commons",
+      "method": "MediaWiki API (search + imageinfo extmetadata)",
+      "queries": [
+        {
+          "query": "engine idle",
+          "intended_category": "normal_engine_idle",
+          "results": 6,
+          "accessible": 6,
+          "downloadable": 6
+        },
+        {
+          "query": "car engine idling",
+          "intended_category": "normal_engine_idle",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "engine knocking",
+          "intended_category": "engine_knocking",
+          "results": 2,
+          "accessible": 2,
+          "downloadable": 0
+        },
+        {
+          "query": "engine misfire",
+          "intended_category": "engine_misfire",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "valve train noise",
+          "intended_category": "valvetrain_noise",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "timing chain noise",
+          "intended_category": "timing_chain_noise",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "bearing noise",
+          "intended_category": "bearing_noise",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "starter motor",
+          "intended_category": "starter_motor",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "alternator",
+          "intended_category": "alternator",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "fuel pump",
+          "intended_category": "fuel_pump",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "fuel injector",
+          "intended_category": "fuel_injector",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "turbocharger",
+          "intended_category": "turbocharger",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "exhaust leak",
+          "intended_category": "exhaust_leak",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "transmission noise",
+          "intended_category": "transmission_noise",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "brake squeal",
+          "intended_category": "brake_squeal",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "wheel bearing",
+          "intended_category": "wheel_bearing",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "suspension knock",
+          "intended_category": "suspension_knock",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "electric car motor sound",
+          "intended_category": "hybrid_ev_motor",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        }
+      ],
+      "errors": [],
+      "restrictions": "only files whose own LicenseShortName is CC0/CC BY/Public domain are accepted",
+      "accessible_recordings": 8,
+      "downloadable_recordings": 6,
+      "licence_available": "CC0, CC BY, Public domain (per-file extmetadata)"
+    },
+    "huggingface_datasets": {
+      "source": "huggingface_datasets",
+      "method": "datasets search API + tree API",
+      "queries": [
+        {
+          "query": "engine idle",
+          "intended_category": "normal_engine_idle",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "car engine idling",
+          "intended_category": "normal_engine_idle",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "engine knocking",
+          "intended_category": "engine_knocking",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "engine misfire",
+          "intended_category": "engine_misfire",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "valve train noise",
+          "intended_category": "valvetrain_noise",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "timing chain noise",
+          "intended_category": "timing_chain_noise",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "bearing noise",
+          "intended_category": "bearing_noise",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "starter motor",
+          "intended_category": "starter_motor",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        }
+      ],
+      "errors": [],
+      "restrictions": "only datasets tagged audio with a cc0-1.0/cc-by-4.0 licence tag and not gated",
+      "accessible_recordings": 0,
+      "downloadable_recordings": 0,
+      "licence_available": "cc0-1.0, cc-by-4.0, cc-by-sa-4.0 tags only"
+    },
+    "github": {
+      "source": "github",
+      "method": "GitHub repository search + git tree + raw download",
+      "queries": [
+        {
+          "query": "engine idle",
+          "intended_category": "normal_engine_idle",
+          "results": 4,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "car engine idling",
+          "intended_category": "normal_engine_idle",
+          "results": 4,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "engine knocking",
+          "intended_category": "engine_knocking",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "engine misfire",
+          "intended_category": "engine_misfire",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "valve train noise",
+          "intended_category": "valvetrain_noise",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "timing chain noise",
+          "intended_category": "timing_chain_noise",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "bearing noise",
+          "intended_category": "bearing_noise",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "starter motor",
+          "intended_category": "starter_motor",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "alternator",
+          "intended_category": "alternator",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        },
+        {
+          "query": "fuel pump",
+          "intended_category": "fuel_pump",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0
+        }
+      ],
+      "errors": [],
+      "restrictions": "only repositories whose detected licence is CC0-1.0 are accepted",
+      "accessible_recordings": 0,
+      "downloadable_recordings": 0,
+      "licence_available": "CC0-1.0 repository licence only"
+    },
+    "freesound": {
+      "source": "freesound",
+      "method": "Freesound API v2 (search/text) + HQ preview MP3",
+      "queries": [
+        {
+          "query": "(all)",
+          "results": 0,
+          "accessible": 0,
+          "downloadable": 0,
+          "note": "no FREESOUND_API_KEY set; nothing acquired from Freesound in this run"
+        }
+      ],
+      "errors": [
+        "Freesound API v2 without a token: HTTP 401 (401 = credentials required)"
+      ],
+      "licence_available": "CC0 1.0 and CC BY 4.0 per sound (field 'license')",
+      "restrictions": "API v2 requires an authentication token; the HQ preview MP3 on cdn.freesound.org is openly served",
+      "accessible_recordings": 0,
+      "downloadable_recordings": 0
+    },
+    "bbc_sound_effects": {
+      "source": "bbc_sound_effects",
+      "method": "public site probe only (no file acquired)",
+      "queries": [
+        {
+          "query": "(site reachable check)",
+          "results": null,
+          "accessible": null,
+          "downloadable": null
+        }
+      ],
+      "http_status": 200,
+      "accessible_recordings": null,
+      "downloadable_recordings": null,
+      "licence_available": "RemArc licence (personal, educational and research use); commercial use is not clearly granted by that licence",
+      "restrictions": "the terms page is not machine-readable (JavaScript-rendered) and commercial use is not granted by the published licence; no BBC recording is acquired until the licence is verified",
+      "errors": []
+    }
+  }
+}
