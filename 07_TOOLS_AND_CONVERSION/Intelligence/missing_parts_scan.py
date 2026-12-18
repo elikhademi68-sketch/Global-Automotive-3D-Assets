@@ -42,6 +42,22 @@ FASTENER_TOKENS = {"bolt", "bolts", "nut", "nuts", "washer", "washers", "screw",
                    "connector", "connectors", "rivet", "rivets", "stud", "studs",
                    "clamp", "clamps", "grommet", "grommets"}
 WASHER_SYSTEM_WORDS = ("windshield", "wiper", "reservoir", "fluid", "nozzle", "washer_pump", "washer_pump")
+AUTO_TOKENS = {"engine", "engines", "motor", "motors", "tire", "tires", "tyre", "tyres", "wheel", "wheels", "rim",
+               "rims", "brake", "brakes", "braking", "suspension", "steering", "chassis", "bumper", "bumpers", "hood",
+               "fender", "fenders", "door", "doors", "seat", "seats", "mirror", "mirrors", "headlight", "headlights",
+               "taillight", "taillights", "lightbulb", "lightbulbs", "battery", "batteries", "alternator", "alternators",
+               "starter", "starters", "radiator", "radiators", "hose", "hoses", "belt", "belts", "fan", "fans", "clutch",
+               "gearbox", "gearboxes", "drivetrain", "axle", "axles", "differential", "shaft", "shafts", "spark",
+               "injector", "injectors", "filter", "filters", "oil", "coolant", "fuel", "exhaust", "muffler", "mufflers",
+               "catalytic", "sensor", "sensors", "pump", "pumps", "compressor", "compressors", "car", "cars", "vehicle",
+               "vehicles", "truck", "trucks", "van", "vans", "bus", "motorcycle", "motorcycles", "scooter", "scooters",
+               "windshield", "wiper", "wipers", "gasket", "gaskets", "piston", "pistons", "crankshaft", "camshaft",
+               "flywheel", "valve", "valves", "turbocharger", "intercooler", "fuse", "fuses", "relay", "relays", "bulb",
+               "bulbs", "seal", "seals", "socket", "sockets", "bearing", "bearings", "mount", "mounts", "bracket",
+               "brackets", "bolt", "bolts", "nut", "nuts", "screw", "screws", "clamp", "clamps"}
+RELATED_TOKENS = {"electric", "electronic", "charger", "jack", "ramp", "ramps", "tool", "tools", "equipment", "fluid",
+                  "fluids", "container", "can", "gas", "paint", "roof", "rack", "towing", "tow", "trailer", "trailers",
+                  "traffic", "highway", "street", "parking", "garage", "wash", "cleaning", "air", "heater", "cooling"}
 
 TARGETS: list[tuple[str, str, str]] = [
     ("fasteners", "Fasteners (bolts, nuts, washers, screws, clips, brackets, connectors, rivets, studs, clamps)",
@@ -164,6 +180,8 @@ def main() -> int:
             stored_ids = set()
     unclassified: dict[str, dict[str, Any]] = defaultdict(lambda: {"count": 0, "bytes": 0, "examples": []})
     target_hits: dict[str, list[dict[str, Any]]] = {t[0]: [] for t in TARGETS}
+    classification: dict[str, dict[str, Any]] = defaultdict(lambda: {"count": 0, "bytes": 0,
+        "hits": {"automotive": 0, "related": 0, "unrelated": 0}, "examples": []})
     mapped_count = excluded_count = 0
     for entry in files:
         path = str(entry.get("path", ""))
@@ -175,6 +193,13 @@ def main() -> int:
         low = stem.lower()
         is_mapped = prefix in prefix_map or stem.lower() in mapped_ids
         is_excluded = prefix in exclude
+        cls = "automotive" if tokens & AUTO_TOKENS else ("related" if tokens & RELATED_TOKENS else "unrelated")
+        pref = classification[prefix]
+        pref["count"] += 1
+        pref["bytes"] += size
+        pref["hits"][cls] += 1
+        if len(pref["examples"]) < 5:
+            pref["examples"].append(stem)
         if is_mapped:
             mapped_count += 1
         elif is_excluded:
@@ -204,6 +229,31 @@ def main() -> int:
                     "prefix_in_acquisition_plan": prefix in prefix_map or stem.lower() in mapped_ids,
                     "rule": rule,
                 })
+    # ---------------- classification of all 2,595 SimReady files
+    order = ("automotive", "related", "unrelated")
+    class_totals = {"automotive": 0, "related": 0, "unrelated": 0}
+    class_out = []
+    for prefix, info in sorted(classification.items(), key=lambda kv: (-kv[1]["hits"]["automotive"], -kv[1]["count"], kv[0])):
+        hits = info["hits"]
+        for key in order:
+            class_totals[key] += hits[key]
+        group = max(order, key=lambda k: (hits[k], -order.index(k)))
+        class_out.append({
+            "prefix": prefix, "class": group, "files": info["count"], "bytes": info["bytes"],
+            "automotive_files": hits["automotive"], "related_files": hits["related"],
+            "unrelated_files": hits["unrelated"], "examples": info["examples"],
+        })
+    cls_path = ROOT / "data" / "discovery" / "nvidia_classification.json"
+    cls_path.write_text(json.dumps({
+        "schema_version": "1.0",
+        "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/missing_parts_scan.py",
+        "note": "Keyword classification of every file in the SimReady glb/ listing. A file is 'automotive' when its name carries an automotive engineering word (engine, wheel, brake, suspension, filter, fastener ...), 'related' when it only carries a vehicle-adjacent word (charger, jack, tool, container ...), and 'unrelated' otherwise. It is a name-based triage only: nothing was downloaded or inspected, so a class does not assert a licence or a geometry.",
+        "source": {"dataset": "codepawl/simready-glb", "dir": "glb", "tree_api": TREE_URL},
+        "file_count": len(files),
+        "totals": {**class_totals, "prefixes": len(class_out)},
+        "prefixes": class_out,
+    }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
     unclassified_total = sum(b["count"] for b in unclassified.values())
     unclassified_bytes = sum(b["bytes"] for b in unclassified.values())
     targets_out = []

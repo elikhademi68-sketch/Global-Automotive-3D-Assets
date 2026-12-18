@@ -152,6 +152,10 @@
         <button class="btn" type="button" id="clearCompare">Clear</button>
       </div>
       <div id="compareState" class="muted"></div>
+      <div class="row" style="margin-top:6px">
+        <button class="btn" type="button" id="exportCsv">Export CSV</button>
+        <button class="btn" type="button" id="exportMd">Copy Markdown</button>
+      </div>
       <div id="compareTable"></div>
       <div class="muted" style="margin-top:8px">Synchronised: one camera orbits and zooms both assets together at the same
         scale (metres).</div>
@@ -1645,6 +1649,49 @@ function renderAssemblies() {
     host.appendChild(btn);
   }
 }
+
+function compareRows() {
+  return [...document.querySelectorAll('#compareTable tr')]
+    .map((tr) => [...tr.children].map((td) => td.textContent));
+}
+function csvCell(value) {
+  return '"' + String(value).replace(/"/g, '""') + '"';
+}
+$('exportCsv').addEventListener('click', () => {
+  const rows = compareRows();
+  if (rows.length < 2 || !state.compare.loaded) {
+    $('compareState').textContent = 'Compare two assets before exporting.';
+    return;
+  }
+  const csv = ['# geometric comparison only; not an interchangeability claim']
+    .concat(rows.map((row) => row.map(csvCell).join(','))).join('\n') + '\n';
+  const a = document.createElement('a');
+  a.download = `comparison_${state.compare.a}_vs_${state.compare.b}.csv`;
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  state.compareExported = a.download;
+  $('compareState').textContent = `CSV exported: ${a.download} (geometric comparison only).`;
+});
+$('exportMd').addEventListener('click', async () => {
+  const rows = compareRows();
+  if (rows.length < 2 || !state.compare.loaded) {
+    $('compareState').textContent = 'Compare two assets before copying.';
+    return;
+  }
+  const md = ['Geometric comparison only; not an interchangeability claim.', '',
+    '| ' + rows[0].join(' | ') + ' |',
+    '| ' + rows[0].map(() => '---').join(' | ') + ' |']
+    .concat(rows.slice(1).map((row) => '| ' + row.map((c) => c.replace(/\|/g, '/')).join(' | ') + ' |'))
+    .join('\n') + '\n';
+  state.compareExported = 'markdown';
+  try {
+    await navigator.clipboard.writeText(md);
+    $('compareState').textContent = 'Comparison sheet copied as Markdown.';
+  } catch (err) {
+    $('compareState').textContent = 'Markdown sheet ready (clipboard unavailable): ' + md.slice(0, 240);
+  }
+});
 
 // ------------------------------------------------------------------ modes
 function setMode(next) {

@@ -407,6 +407,12 @@ def write_reports(*, assets, asset_ids, makers_tree, hierarchy, vehicles, iran_v
     latest = max(runs, key=lambda r: str(r.get("run_id") or "")) if runs else {}
     latest_totals = latest.get("totals") or {}
     asset_states = compat_index.get("counts") or {}
+    ncls = load_json(DATA / "discovery" / "nvidia_classification.json") or {}
+    ncls_totals = ncls.get("totals") or {}
+    ncls_summary = (f"{ncls.get('file_count', 0)} files · automotive {ncls_totals.get('automotive', 0)} · "
+                    f"related {ncls_totals.get('related', 0)} · unrelated {ncls_totals.get('unrelated', 0)} "
+                    "(name-based triage only, nothing inspected)")
+    vpic_count = len((load_json(DATA / "compatibility" / "vehicle_reference_evidence.json") or {}).get("records") or [])
     total_assets = len(assets)
     types = {}
     for a in assets:
@@ -473,6 +479,8 @@ def write_reports(*, assets, asset_ids, makers_tree, hierarchy, vehicles, iran_v
               "- `07_TOOLS_AND_CONVERSION/Intelligence/nvidia_sources.json`: the NVIDIA source audit (what was inspected, each source's own licence evidence, and why USDCraft-Daily-10K, the gated SimReady Central library, AllSides, NuRec and the AV sensor datasets were not acquired).",
               "",
               "## Honest limits", "",
+              f"- NVIDIA SimReady name-based classification: {ncls_summary}",
+              "- Iranian-market vehicles queried against the public NHTSA vPIC API: " + str(vpic_count) + "; a listed model/year confirms the vehicle identity only and no OEM part number, so assets stay state C.",
               "- No OEM part number is recorded: no public parts catalogue was searched or licensed, so every asset stays state C.",
               "- No generation, trim, engine or transmission code is recorded for any vehicle.",
               "- No mechanically verified assembly exists; the exploded view remains a visualisation.",

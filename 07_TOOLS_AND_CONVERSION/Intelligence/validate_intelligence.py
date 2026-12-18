@@ -244,6 +244,21 @@ def main() -> int:
         if not str(entry.get("evidence") or "").startswith(("http", "https")) and "http" not in str(entry.get("evidence") or ""):
             errors.append(f"oem cross reference: entry {entry.get('entry_id')} has no evidence URL")
 
+    vre = load(DATA / "compatibility" / "vehicle_reference_evidence.json")
+    if isinstance(vre, dict):
+        for rec in vre.get("records") or []:
+            if rec.get("listed") is not None and (not rec.get("source_url") or not rec.get("retrieved_utc")):
+                errors.append(f"vehicle_reference_evidence: {rec.get('vehicle_id')} has a result without source_url/retrieved_utc")
+    else:
+        warnings.append("vehicle_reference_evidence.json is missing")
+    ncls = load(DATA / "discovery" / "nvidia_classification.json")
+    if isinstance(ncls, dict):
+        totals = ncls.get("totals") or {}
+        if sum(int(totals.get(k) or 0) for k in ("automotive", "related", "unrelated")) != int(ncls.get("file_count") or 0):
+            errors.append("nvidia_classification: class totals do not add up to file_count")
+    else:
+        warnings.append("nvidia_classification.json is missing")
+
     # Exploded data
     for entry in (load(DATA / "exploded" / "index.json") or {}).get("assets") or []:
         if entry.get("asset_id") not in asset_ids:

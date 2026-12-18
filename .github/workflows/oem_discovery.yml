@@ -1,0 +1,52 @@
+name: OEM reference discovery
+
+on:
+  schedule:
+    - cron: "30 5 1 * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "07_TOOLS_AND_CONVERSION/Intelligence/oem_discover.py"
+      - ".github/workflows/oem_discovery.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  oem-discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Query the public NHTSA vPIC API for vehicle reference evidence
+        run: python 07_TOOLS_AND_CONVERSION/Intelligence/oem_discover.py
+
+      - name: Validate the intelligence data
+        run: python 07_TOOLS_AND_CONVERSION/Intelligence/validate_intelligence.py
+
+      - name: Commit the vehicle reference evidence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/compatibility/vehicle_reference_evidence.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: record NHTSA vPIC vehicle reference evidence"
+          for attempt in 1 2 3 4; do
+            if git push; then exit 0; fi
+            git fetch origin main
+            if git merge-base --is-ancestor origin/main HEAD; then continue; fi
+            git reset --mixed origin/main
+            git add data/compatibility/vehicle_reference_evidence.json
+            git commit -m "chore: record NHTSA vPIC vehicle reference evidence"
+          done
+          exit 1
