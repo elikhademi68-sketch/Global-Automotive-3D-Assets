@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/obd-diagnostics-prep/workstream_a_asset_index.schema.json",
+  "title": "Workstream A diagnostic asset index",
+  "type": "object",
+  "required": ["schema_version", "workstream", "counts", "diagnostic_groups", "acquired_assets", "discovered_candidates"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "workstream": {"const": "obd-ai-diagnostics-preparation"},
+    "counts": {
+      "type": "object",
+      "required": ["existing_diagnostic_assets_in_repo", "priority_acquired_records_in_this_file", "discovered_candidates_in_this_file", "candidates_acquired_by_this_workstream"],
+      "properties": {
+        "candidates_acquired_by_this_workstream": {"const": 0}
+      }
+    },
+    "acquired_assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "acquisition_status", "source_url", "creator", "licence", "file_format", "sha256", "validation_status", "accuracy_class", "compatibility_state", "local_path", "metadata_path"],
+        "properties": {
+          "acquisition_status": {"const": "acquired_existing_in_repo"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "compatibility_state": {"enum": ["A", "B", "C"]},
+          "validation_status": {"enum": ["valid", "valid_with_warnings"]}
+        }
+      }
+    },
+    "discovered_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["candidate_id", "source_url", "acquisition_status", "validation_status"],
+        "properties": {
+          "acquisition_status": {"const": "discovered_only"},
+          "validation_status": {"const": "not_downloaded"},
+          "sha256": {"type": "null"}
+        }
+      }
+    }
+  }
+}

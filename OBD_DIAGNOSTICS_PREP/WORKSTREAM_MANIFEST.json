@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "workstream": "obd-ai-diagnostics-preparation",
+  "title": "OBD-II AI Vehicle Diagnostics — parallel preparation workstream",
+  "status": "preparation_deliverables_complete_runtime_not_built",
+  "evidence_date": "2026-12-18",
+  "branch": "workstream/obd-ai-diagnostics-prep",
+  "base_branch": "main",
+  "start_commit": "b993987",
+  "base_commit_note": "The branch was created from main at b993987. Concurrent work advanced main and the branch already contains later concurrent main commits (branch tip before this workstream commit was acfb521). No history was rewritten; this workstream adds only OBD_DIAGNOSTICS_PREP files on top and does not merge, reset or push.",
+  "scope_path": "OBD_DIAGNOSTICS_PREP",
+  "boundaries": {
+    "independent_of": ["garage/", "OBD_AUTOMOTIVE_AUDIO/"],
+    "shared_ci_modified": false,
+    "existing_files_modified": [],
+    "new_files_only": true,
+    "merge_rule": "Only OBD_DIAGNOSTICS_PREP is added; no existing backend, viewer, garage, audio or workflow file is changed by this workstream."
+  },
+  "deliverables": {
+    "readme": "OBD_DIAGNOSTICS_PREP/README.md",
+    "architecture": "OBD_DIAGNOSTICS_PREP/ARCHITECTURE_INTEGRATION.md",
+    "evidence_report": "OBD_DIAGNOSTICS_PREP/reports/EVIDENCE_REPORT.md",
+    "merge_and_review_guide": "OBD_DIAGNOSTICS_PREP/reports/MERGE_AND_REVIEW_GUIDE.md",
+    "source_manifest": "OBD_DIAGNOSTICS_PREP/data/source_manifest.json",
+    "verification_model": "OBD_DIAGNOSTICS_PREP/data/workstream_b/verification_model.json",
+    "schemas": [
+      "OBD_DIAGNOSTICS_PREP/schemas/workstream_a_asset_index.schema.json",
+      "OBD_DIAGNOSTICS_PREP/schemas/workstream_b_dtc_kb.schema.json",
+      "OBD_DIAGNOSTICS_PREP/schemas/workstream_c_screen_specs.schema.json",
+      "OBD_DIAGNOSTICS_PREP/schemas/workstream_d_iran_vehicles.schema.json"
+    ],
+    "tools": [
+      "OBD_DIAGNOSTICS_PREP/tools/build_workstream_a_index.py",
+      "OBD_DIAGNOSTICS_PREP/tools/validate_workstream.py"
+    ]
+  },
+  "workstreams": [
+    {
+      "id": "workstream_a",
+      "title": "Automotive Visual Asset Library",
+      "dataset": "OBD_DIAGNOSTICS_PREP/data/workstream_a/asset_index.json",
+      "report": "OBD_DIAGNOSTICS_PREP/reports/WORKSTREAM_A_ASSET_DISCOVERY.md",
+      "status": "priority_index_and_discovery_complete_no_new_acquisition",
+      "counts": {
+        "existing_diagnostic_assets_in_repo": 1054,
+        "priority_acquired_records_in_this_file": 14,
+        "discovered_candidates_in_this_file": 8,
+        "candidates_acquired_by_this_workstream": 0,
+        "new_files_downloaded": 0
+      },
+      "groups": ["complete_vehicles", "engine_and_transmission", "sensors_ecu_electrical", "fuel_ignition_cooling", "brake_suspension"],
+      "verification": {
+        "acquired_fields": "copied from existing committed metadata.json; SHA-256 and validation_status are existing repository values",
+        "candidates": "not downloaded; sha256 null; validation_status not_downloaded",
+        "full_index_builder": "written but not executed in this environment"
+      }
+    },
+    {
+      "id": "workstream_b",
+      "title": "Automotive Fault Knowledge Base",
+      "dataset": "OBD_DIAGNOSTICS_PREP/data/workstream_b/dtc_knowledge_base.json",
+      "report": "OBD_DIAGNOSTICS_PREP/reports/WORKSTREAM_B_DTC_KNOWLEDGE_BASE.md",
+      "status": "candidate_generic_kb_no_vehicle_verification",
+      "counts": {
+        "dtc_records": 36,
+        "categories": {"P": 32, "C": 2, "B": 0, "U": 2},
+        "records_with_confirmed_fault": 0,
+        "possible_causes": "all confirmed=false",
+        "records_with_vehicle_specific_verification": 0
+      },
+      "verification": {
+        "descriptions": "generic SAE-style names from secondary public tables; official SAE text not accessed",
+        "evidence_quality": "standard_definition_secondary for every record",
+        "verification_status": "generic_definition_only for every record",
+        "confirmed_fault": "null for every record"
+      }
+    },
+    {
+      "id": "workstream_c",
+      "title": "Diagnostic UX Specification",
+      "specification": "OBD_DIAGNOSTICS_PREP/ux/DIAGNOSTIC_UX_SPECIFICATION.md",
+      "screen_contracts": "OBD_DIAGNOSTICS_PREP/data/workstream_c/screen_specs.json",
+      "visual_reference": "OBD_DIAGNOSTICS_PREP/ux/diagnostic_flow_wireframes.html",
+      "sample_report": "OBD_DIAGNOSTICS_PREP/ux/sample_diagnostic_report.md",
+      "report": "OBD_DIAGNOSTICS_PREP/reports/WORKSTREAM_C_UX_SPECIFICATION.md",
+      "status": "specification_and_static_wireframes_complete_no_backend_changes",
+      "counts": {"screens": 7},
+      "screen_ids": ["vehicle_identification", "obd_connection", "live_sensor_dashboard", "dtc_fault_list", "component_map", "fault_explanation", "diagnostic_report"],
+      "verification": {
+        "browser_rendering_check": "not performed in this environment",
+        "backend_changes": "none"
+      }
+    },
+    {
+      "id": "workstream_d",
+      "title": "Iran Vehicle Coverage",
+      "dataset": "OBD_DIAGNOSTICS_PREP/data/workstream_d/iran_vehicle_coverage.json",
+      "report": "OBD_DIAGNOSTICS_PREP/reports/WORKSTREAM_D_IRAN_COVERAGE.md",
+      "status": "coverage_with_secondary_evidence_no_protocol_or_compatibility_claims",
+      "counts": {
+        "vehicles": 37,
+        "by_group": {"domestic": 20, "chinese": 7, "european": 6, "japanese": 2, "korean": 2},
+        "existing_repo_records_preserved": 24,
+        "new_records_added": 13,
+        "with_engine_evidence": 8,
+        "with_ecu_variant_evidence": 4,
+        "with_protocol_evidence": 0,
+        "with_generation_evidence": 0,
+        "additional_model_evidence_entries": 16
+      },
+      "verification": {
+        "vehicle_sources": "Wikipedia pages fetched on 2026-12-18; several carry maintenance notices",
+        "ecu_sources": "EF7 calibration-family names only (Bosch ME 7.4.9NG / FC34ME; Siemens SIM2K-48VR) from Wikipedia IKCO EF engines; not field-verified",
+        "protocol_sources": "generic OBD-II protocol candidates only; no vehicle-specific protocol evidence",
+        "compatibility_claim": "none for every vehicle"
+      }
+    }
+  ],
+  "validation": {
+    "command": "python3 OBD_DIAGNOSTICS_PREP/tools/validate_workstream.py",
+    "executed": false,
+    "reason": "no shell in the phone environment; structural checks were written but not run",
+    "builder_command": "python3 OBD_DIAGNOSTICS_PREP/tools/build_workstream_a_index.py",
+    "builder_executed": false
+  },
+  "limitations": [
+    "No new asset was acquired, downloaded, hashed or validated by this workstream.",
+    "No OBD adapter or vehicle was read; the adapter/session/report implementation is future work.",
+    "DTC definitions are generic/secondary; no confirmed faults; OEM service data not reviewed.",
+    "Zero vehicle-specific protocol evidence for Iran coverage; ECU evidence is EF7 calibration-family names only.",
+    "Wikipedia pages used for Iran coverage carry maintenance notices.",
+    "EF4/Runna engine association conflicts within the source and is recorded as conflicting.",
+    "HTML wireframes were not browser-rendered here.",
+    "Tools were not executed here.",
+    "Existing Complete_Vehicles.json asset_count (0) disagrees with README/Complete_Vehicles tree (709); the count uses README and metadata tree."
+  ]
+}

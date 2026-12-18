@@ -1,0 +1,408 @@
+{
+  "schema_version": "1.0",
+  "workstream": "obd-ai-diagnostics-preparation",
+  "workstream_id": "workstream_d",
+  "evidence_date": "2026-12-18",
+  "title": "Iran Vehicle Coverage — evidence-backed identity and diagnostic gaps",
+  "note": "Vehicle identity, market presence and any engine/ECU strings come from the cited sources only. Generation, engine, ECU variant and supported protocol fields stay null/empty with state missing_evidence when no cited source states them. No ECU part number, calibration ID or OBD protocol is asserted as compatible. Existing data/iran_vehicles and data/manufacturers records are preserved unchanged; this file is a read-only preparation dataset.",
+  "rules": [
+    "compatibility_claim is 'none' for every record; this dataset makes no fitment or diagnostic compatibility claim.",
+    "A vehicle's supported_protocols list is empty unless a vehicle-specific source states a protocol; it is never inferred from make, model, year or ECU name.",
+    "An engine named by a source is a candidate engine family for the model, not a claim for every trim, year or market.",
+    "ECU strings named by Wikipedia are calibration-family names (secondary evidence), not verified ECU part numbers; identify the ECU at runtime via Mode 09 PIDs 02/04/06/0A and Mode 01 PID 1C.",
+    "Where the source itself conflicts (EF4 produced vs not produced), the conflict is recorded instead of choosing one side."
+  ],
+  "counts": {
+    "vehicles": 37,
+    "by_group": {
+      "domestic": 20,
+      "chinese": 7,
+      "european": 6,
+      "japanese": 2,
+      "korean": 2
+    },
+    "existing_repo_records_preserved": 24,
+    "new_records_added": 13,
+    "with_engine_evidence": 8,
+    "with_ecu_variant_evidence": 4,
+    "with_protocol_evidence": 0,
+    "with_generation_evidence": 0,
+    "additional_model_evidence_entries": 16
+  },
+  "group_definitions": {
+    "domestic": "Iranian manufacturers (IKCO, SAIPA, Pars Khodro, Bahman Motor and Iran-market marques listed in data/manufacturers).",
+    "chinese": "Chinese-origin marques sold or assembled in Iran (Chery, MVM, JAC, KMC/Kerman Motor, Haima, BYD and the like).",
+    "european": "Imported or licensed European marques present in Iran (Peugeot, Renault).",
+    "japanese": "Japanese marques recorded as present or assembled in Iran (Suzuki, Nissan).",
+    "korean": "Korean marques recorded as present in Iran (Kia)."
+  },
+  "protocol_research": {
+    "note": "Generic OBD-II protocols permitted by the interface. These are candidate signalling standards the adapter should probe, not a claim that any listed vehicle implements one.",
+    "generic_standards": [
+      {"protocol": "SAE J1850 PWM", "nominal_rate": "41.6 kbit/s", "pins": "2 (Bus+), 10 (Bus-)", "evidence_ref": "src-wikipedia-obd", "status": "generic_standard_candidate"},
+      {"protocol": "SAE J1850 VPW", "nominal_rate": "10.4/41.6 kbit/s", "pins": "2 (Bus+)", "evidence_ref": "src-wikipedia-obd", "status": "generic_standard_candidate"},
+      {"protocol": "ISO 9141-2", "nominal_rate": "10.4 kbit/s asynchronous serial", "pins": "7 (K-line), 15 (L-line optional)", "evidence_ref": "src-wikipedia-obd", "status": "generic_standard_candidate"},
+      {"protocol": "ISO 14230-4 KWP2000", "nominal_rate": "1.2 to 10.4 kbaud", "pins": "7 (K-line), 15 (L-line optional)", "evidence_ref": "src-wikipedia-obd", "status": "generic_standard_candidate"},
+      {"protocol": "ISO 15765-4 CAN", "nominal_rate": "250 kbit/s or 500 kbit/s", "pins": "6 (CAN high), 14 (CAN low)", "evidence_ref": "src-wikipedia-obd", "status": "generic_standard_candidate"},
+      {"protocol": "ISO 15765-4 CAN 29-bit", "nominal_rate": "250 kbit/s or 500 kbit/s", "pins": "6 (CAN high), 14 (CAN low)", "evidence_ref": "src-wikipedia-obd-pids", "status": "generic_standard_candidate"}
+    ],
+    "runtime_identification": [
+      "Let the adapter auto-detect the protocol and store the protocol it reports (not a guess).",
+      "Read Mode 09 PID 02 (VIN), PID 04 (CALID), PID 06 (CVN) and PID 0A (ECU name) where supported; store raw bytes and decode per SAE J1979.",
+      "Read Mode 01 PID 1C (OBD standard the ECU reports) and store the reported value; do not translate it into a make/model fitment claim.",
+      "Record the adapter, firmware, baud rate, protocol and timestamp with every session; a missing answer is 'not supported by this ECU/adapter', not 'not compatible'."
+    ],
+    "evidence_quality": "generic_standard_from_secondary_source",
+    "limitations": "No vehicle-specific protocol list was found in the reviewed sources. Manufacturer service data, a vehicle read or an adapter scan log is needed to record one."
+  },
+  "vehicles": [
+    {
+      "vehicle_id": "Samand", "make": "IKCO", "manufacturer_group": "domestic", "manufacturer": "Iran Khodro (IKCO)", "model": "Samand", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"},
+      "engines": [
+        {"name": "1.8 L PSA XU7JP/L3 I4 (100 hp)", "evidence_ref": "src-wikipedia-ikco-samand", "status": "secondary_source_candidate"},
+        {"name": "1.8 L PSA XU7JP4/L4 I4 (110 hp)", "evidence_ref": "src-wikipedia-ikco-samand", "status": "secondary_source_candidate"},
+        {"name": "1.6 L PSA TU5JP4 I4 (110 hp)", "evidence_ref": "src-wikipedia-ikco-samand", "status": "secondary_source_candidate"},
+        {"name": "1.7 L IKCO EF7 I4 (113 hp; petrol and CNG variants)", "evidence_ref": "src-wikipedia-ikco-samand", "status": "secondary_source_candidate"}
+      ],
+      "ecu_variants": [
+        {"name": "Bosch ME 7.4.9NG / FC34ME (calibration family named under EF7 technical details)", "applies_to_engine": "EF7", "evidence_ref": "src-wikipedia-ikco-ef-engines", "status": "secondary_calibration_family_not_field_verified"},
+        {"name": "Siemens SIM2K-48VR (calibration family named under EF7 technical details)", "applies_to_engine": "EF7", "evidence_ref": "src-wikipedia-ikco-ef-engines", "status": "secondary_calibration_family_not_field_verified"}
+      ],
+      "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records", "src-wikipedia-ikco-samand", "src-wikipedia-ikco-ef-engines"],
+      "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice", "verification_status": "not_verified",
+      "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Samand.json",
+      "notes": "Production 2001-2022 per IKCO page; 5-speed manual and Peugeot 405 platform per Samand page. ECU strings are calibration-family names, not part numbers."
+    },
+    {
+      "vehicle_id": "Dena", "make": "IKCO", "manufacturer_group": "domestic", "manufacturer": "Iran Khodro (IKCO)", "model": "Dena", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"},
+      "engines": [
+        {"name": "EF7-NA (petrol/CNG bi-fuel)", "evidence_ref": "src-wikipedia-ikco-ef-engines", "status": "secondary_source_candidate"}
+      ],
+      "ecu_variants": [
+        {"name": "Bosch ME 7.4.9NG / FC34ME (calibration family named under EF7 technical details)", "applies_to_engine": "EF7", "evidence_ref": "src-wikipedia-ikco-ef-engines", "status": "secondary_calibration_family_not_field_verified"},
+        {"name": "Siemens SIM2K-48VR (calibration family named under EF7 technical details)", "applies_to_engine": "EF7", "evidence_ref": "src-wikipedia-ikco-ef-engines", "status": "secondary_calibration_family_not_field_verified"}
+      ],
+      "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records", "src-wikipedia-ikco-ef-engines"],
+      "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice", "verification_status": "not_verified",
+      "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Dena.json",
+      "notes": "EF7-NA is listed as used on Dena; EF7-TC and EF7P variants are associated with Dena Plus, recorded separately."
+    },
+    {
+      "vehicle_id": "IKCO_Dena_Plus", "make": "IKCO", "manufacturer_group": "domestic", "manufacturer": "Iran Khodro (IKCO)", "model": "Dena Plus", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"},
+      "engines": [
+        {"name": "EF7-NA", "evidence_ref": "src-wikipedia-ikco-ef-engines", "status": "secondary_source_candidate"},
+        {"name": "EF7-TC", "evidence_ref": "src-wikipedia-ikco-ef-engines", "status": "secondary_source_candidate"},
+        {"name": "EF7P-NA", "evidence_ref": "src-wikipedia-ikco-ef-engines", "status": "secondary_source_candidate"},
+        {"name": "EF7P-TC", "evidence_ref": "src-wikipedia-ikco-ef-engines", "status": "secondary_source_candidate"}
+      ],
+      "ecu_variants": [
+        {"name": "Bosch ME 7.4.9NG / FC34ME (calibration family named under EF7 technical details)", "applies_to_engine": "EF7", "evidence_ref": "src-wikipedia-ikco-ef-engines", "status": "secondary_calibration_family_not_field_verified"}
+      ],
+      "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-wikipedia-iran-khodro", "src-wikipedia-ikco-ef-engines"],
+      "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice", "verification_status": "not_verified",
+      "compatibility_claim": "none", "existing_record": null,
+      "notes": "New record. IKCO timeline lists Dena+ from 2016 and Dena+ turbo from 2017; engine associations are from the EF engine page."
+    },
+    {
+      "vehicle_id": "IKCO_Soren", "make": "IKCO", "manufacturer_group": "domestic", "manufacturer": "Iran Khodro (IKCO)", "model": "Soren", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"},
+      "engines": [
+        {"name": "EF7-NA", "evidence_ref": "src-wikipedia-ikco-ef-engines", "status": "secondary_source_candidate"},
+        {"name": "EF7-TC", "evidence_ref": "src-wikipedia-ikco-ef-engines", "status": "secondary_source_candidate"},
+        {"name": "EFD-NA (diesel)", "evidence_ref": "src-wikipedia-ikco-ef-engines", "status": "secondary_source_candidate"}
+      ],
+      "ecu_variants": [
+        {"name": "Bosch ME 7.4.9NG / FC34ME (calibration family named under EF7 technical details)", "applies_to_engine": "EF7", "evidence_ref": "src-wikipedia-ikco-ef-engines", "status": "secondary_calibration_family_not_field_verified"}
+      ],
+      "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-wikipedia-iran-khodro", "src-wikipedia-ikco-ef-engines"],
+      "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice", "verification_status": "not_verified",
+      "compatibility_claim": "none", "existing_record": null,
+      "notes": "New record. IKCO timeline lists Soren 2007-2019 and Soren+ from 2019; EF page lists EF7-NA/EF7-TC for Soren ELX and EFD-NA on some Sorens."
+    },
+    {
+      "vehicle_id": "IKCO_Reera", "make": "IKCO", "manufacturer_group": "domestic", "manufacturer": "Iran Khodro (IKCO)", "model": "Reera", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"},
+      "engines": [
+        {"name": "EF7P-TC", "evidence_ref": "src-wikipedia-ikco-ef-engines", "status": "secondary_source_candidate"}
+      ],
+      "ecu_variants": [],
+      "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-wikipedia-iran-khodro", "src-wikipedia-ikco-ef-engines"],
+      "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice", "verification_status": "not_verified",
+      "compatibility_claim": "none", "existing_record": null,
+      "notes": "New record. IKCO timeline lists Reera from 2024; EF7P-TC lists Reera as an application."
+    },
+    {
+      "vehicle_id": "IKCO_Arisun", "make": "IKCO", "manufacturer_group": "domestic", "manufacturer": "Iran Khodro (IKCO)", "model": "Arisun", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"},
+      "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-wikipedia-iran-khodro"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": null,
+      "notes": "New record. IKCO timeline lists Arisun 2014-2020 and Arisun 2 from 2021; no engine, ECU or protocol evidence was found in the reviewed pages."
+    },
+    {
+      "vehicle_id": "Tara", "make": "IKCO", "manufacturer_group": "domestic", "manufacturer": "Iran Khodro (IKCO)", "model": "Tara", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"},
+      "engines": [
+        {"name": "EF7P-TC", "evidence_ref": "src-wikipedia-ikco-ef-engines", "status": "secondary_source_candidate"}
+      ],
+      "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records", "src-wikipedia-iran-khodro", "src-wikipedia-ikco-ef-engines"],
+      "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice", "verification_status": "not_verified",
+      "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Tara.json",
+      "notes": "IKCO timeline lists Tara from 2020; EF7P-TC lists IKCO Tara as an application (source table is secondary and may conflate trims)."
+    },
+    {
+      "vehicle_id": "Runna", "make": "IKCO", "manufacturer_group": "domestic", "manufacturer": "Iran Khodro (IKCO)", "model": "Runna", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"},
+      "engines": [
+        {"name": "EF4-NA (conflict: EF4 table lists Runna, but the same article says EF4 never entered production)", "evidence_ref": "src-wikipedia-ikco-ef-engines", "status": "secondary_source_conflicting"}
+      ],
+      "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records", "src-wikipedia-iran-khodro", "src-wikipedia-ikco-ef-engines"],
+      "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice", "verification_status": "not_verified",
+      "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Runna.json",
+      "notes": "IKCO timeline lists Runna 2012-2020 and Runna+ from 2019. EF4 association is conflicting in the source and must not be treated as fitted."
+    },
+    {
+      "vehicle_id": "Pride", "make": "SAIPA", "manufacturer_group": "domestic", "manufacturer": "SAIPA", "model": "Pride", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records", "src-wikipedia-saipa"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Pride.json",
+      "notes": "SAIPA page describes Pride (Saba/Nasim) production from 1993; no engine, ECU or protocol evidence recorded."
+    },
+    {
+      "vehicle_id": "Tiba", "make": "SAIPA", "manufacturer_group": "domestic", "manufacturer": "SAIPA", "model": "Tiba", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records", "src-wikipedia-saipa"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Tiba.json",
+      "notes": "SAIPA page mentions the Tiba with a 1,500 cc four-cylinder engine and ABS in its history section; that engine description was not tied to a named engine family, so engines stays empty here pending a service source."
+    },
+    {
+      "vehicle_id": "Quick", "make": "SAIPA", "manufacturer_group": "domestic", "manufacturer": "SAIPA", "model": "Quick", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records", "src-wikipedia-saipa"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Quick.json",
+      "notes": "Existing record (SAIPA page spells it 'Quik', introduced 2017); no engine, ECU or protocol evidence."
+    },
+    {
+      "vehicle_id": "Shahin", "make": "SAIPA", "manufacturer_group": "domestic", "manufacturer": "SAIPA", "model": "Shahin", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records", "src-wikipedia-saipa"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Shahin.json",
+      "notes": "SAIPA page lists Shahin (2019); no engine, ECU or protocol evidence."
+    },
+    {
+      "vehicle_id": "SAIPA_Saina", "make": "SAIPA", "manufacturer_group": "domestic", "manufacturer": "SAIPA", "model": "Saina", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-wikipedia-saipa"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": null,
+      "notes": "New record. SAIPA page lists Saina (2016); no engine, ECU or protocol evidence."
+    },
+    {
+      "vehicle_id": "SAIPA_Aria", "make": "SAIPA", "manufacturer_group": "domestic", "manufacturer": "SAIPA", "model": "Aria", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-wikipedia-saipa"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": null,
+      "notes": "New record. SAIPA page lists Aria (2022); no engine, ECU or protocol evidence."
+    },
+    {
+      "vehicle_id": "SAIPA_Atlas", "make": "SAIPA", "manufacturer_group": "domestic", "manufacturer": "SAIPA", "model": "Atlas", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-wikipedia-saipa"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": null,
+      "notes": "New record. SAIPA page lists Atlas (2022); no engine, ECU or protocol evidence."
+    },
+    {
+      "vehicle_id": "SAIPA_Sahand", "make": "SAIPA", "manufacturer_group": "domestic", "manufacturer": "SAIPA", "model": "Sahand", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-wikipedia-saipa"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": null,
+      "notes": "New record. SAIPA page lists Sahand (2023); no engine, ECU or protocol evidence."
+    },
+    {
+      "vehicle_id": "Peugeot_Pars", "make": "Pars Khodro", "manufacturer_group": "domestic", "manufacturer": "Pars Khodro", "model": "Peugeot Pars", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records", "src-wikipedia-iran-khodro", "src-wikipedia-saipa"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Peugeot_Pars.json",
+      "notes": "Existing Pars Khodro record; IKCO and SAIPA pages mention Pars production/licence history, not ECU or protocol."
+    },
+    {
+      "vehicle_id": "Bahman_Motor_Lineup", "make": "Bahman Motor", "manufacturer_group": "domestic", "manufacturer": "Bahman Motor", "model": null, "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records", "src-wikipedia-iran-automotive-industry"], "evidence_quality": "repository_manifest_verified_in_repo",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Bahman_Motor_Lineup.json",
+      "notes": "Lineup record; model list, engine, ECU and protocol are not documented in the reviewed sources. data/manufacturers/bahman_motor.json is identity-only."
+    },
+    {
+      "vehicle_id": "Fownix_Lineup", "make": "Fownix", "manufacturer_group": "domestic", "manufacturer": "Fownix", "model": null, "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records"], "evidence_quality": "repository_manifest_verified_in_repo",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Fownix_Lineup.json",
+      "notes": "Lineup record only; identity and Iran-market listing come from the existing record, no model/engine/ECU/protocol evidence."
+    },
+    {
+      "vehicle_id": "Lamari_Lineup", "make": "Lamari", "manufacturer_group": "domestic", "manufacturer": "Lamari", "model": null, "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records"], "evidence_quality": "repository_manifest_verified_in_repo",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Lamari_Lineup.json",
+      "notes": "Lineup record only; identity and Iran-market listing come from the existing record, no model/engine/ECU/protocol evidence."
+    },
+    {
+      "vehicle_id": "Peugeot_206", "make": "Peugeot", "manufacturer_group": "european", "manufacturer": "Peugeot", "model": "206", "model_year": "1998-2012 (production range)",
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records", "src-wikipedia-iran-khodro"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Peugeot_206.json",
+      "notes": "Existing record with production range; IKCO page records Peugeot 206 assembly and 207i (Iran version). No engine/ECU/protocol evidence."
+    },
+    {
+      "vehicle_id": "Peugeot_207", "make": "Peugeot", "manufacturer_group": "european", "manufacturer": "Peugeot", "model": "207", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records", "src-wikipedia-iran-khodro"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Peugeot_207.json",
+      "notes": "Existing record; IKCO page describes 207i production 2011-2012. No engine/ECU/protocol evidence."
+    },
+    {
+      "vehicle_id": "Peugeot_405", "make": "Peugeot", "manufacturer_group": "european", "manufacturer": "Peugeot", "model": "405", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records", "src-wikipedia-iran-khodro"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Peugeot_405.json",
+      "notes": "Existing record; IKCO page mentions 405 GLi/GLX/SLX trims and TU5 engine in SLX. Trim-level engine link is secondary; engines stays empty until a service source records the fitted engine per vehicle."
+    },
+    {
+      "vehicle_id": "Peugeot_407", "make": "Peugeot", "manufacturer_group": "european", "manufacturer": "Peugeot", "model": "407", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-wikipedia-iran-khodro"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": null,
+      "notes": "New record. IKCO page states the 407 was imported as CBU (about 2,000 units) by Iran Khodro. No engine/ECU/protocol evidence."
+    },
+    {
+      "vehicle_id": "Renault_Logan", "make": "Renault", "manufacturer_group": "european", "manufacturer": "Renault", "model": "Logan / Tondar 90", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records", "src-wikipedia-iran-khodro", "src-wikipedia-saipa"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Renault_Logan.json",
+      "notes": "IKCO/SAIPA pages record Tondar 90 (Dacia Logan) production; no engine/ECU/protocol evidence."
+    },
+    {
+      "vehicle_id": "Renault_Sandero", "make": "Renault", "manufacturer_group": "european", "manufacturer": "Renault", "model": "Sandero / Sandero Stepway", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records", "src-wikipedia-saipa"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Renault_Sandero.json",
+      "notes": "SAIPA page lists Renault Sandero/Stepway in the Pars Khodro range; no engine/ECU/protocol evidence."
+    },
+    {
+      "vehicle_id": "Chery_Tiggo", "make": "Chery", "manufacturer_group": "chinese", "manufacturer": "Chery", "model": "Tiggo", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records", "src-wikipedia-iran-automotive-industry"], "evidence_quality": "repository_manifest_verified_in_repo",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Chery_Tiggo.json",
+      "notes": "Existing record. Automotive-industry page names Chery in an IKCO joint-venture context; no model-level engine/ECU/protocol evidence."
+    },
+    {
+      "vehicle_id": "MVM_X22", "make": "MVM", "manufacturer_group": "chinese", "manufacturer": "MVM (Modiran Vehicle Manufacturing)", "model": "X22", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records"], "evidence_quality": "repository_manifest_verified_in_repo",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/MVM_X22.json",
+      "notes": "Existing record; identity-only evidence, no engine/ECU/protocol."
+    },
+    {
+      "vehicle_id": "MVM_X33", "make": "MVM", "manufacturer_group": "chinese", "manufacturer": "MVM (Modiran Vehicle Manufacturing)", "model": "X33", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records"], "evidence_quality": "repository_manifest_verified_in_repo",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/MVM_X33.json",
+      "notes": "Existing record; identity-only evidence, no engine/ECU/protocol."
+    },
+    {
+      "vehicle_id": "JAC_S5", "make": "JAC", "manufacturer_group": "chinese", "manufacturer": "JAC", "model": "S5", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records"], "evidence_quality": "repository_manifest_verified_in_repo",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/JAC_S5.json",
+      "notes": "Existing record; identity-only evidence, no engine/ECU/protocol."
+    },
+    {
+      "vehicle_id": "KMC_J7", "make": "KMC", "manufacturer_group": "chinese", "manufacturer": "KMC (Kerman Motor)", "model": "J7", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records"], "evidence_quality": "repository_manifest_verified_in_repo",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/KMC_J7.json",
+      "notes": "Existing record; the manufacturer record is identity-only and does not name the model; model name comes from the existing vehicle record."
+    },
+    {
+      "vehicle_id": "Haima_S7", "make": "Haima", "manufacturer_group": "chinese", "manufacturer": "Haima", "model": "S7", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records", "src-wikipedia-iran-khodro"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/Haima_S7.json",
+      "notes": "Existing record; IKCO page lists Haima S7/S5/8S/7X. No engine/ECU/protocol evidence."
+    },
+    {
+      "vehicle_id": "BYD_Iran_Lineup", "make": "BYD", "manufacturer_group": "chinese", "manufacturer": "BYD", "model": null, "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-repo-iran-records"], "evidence_quality": "repository_manifest_verified_in_repo",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": "data/iran_vehicles/BYD_Iran_Lineup.json",
+      "notes": "Lineup record; no model, engine, ECU or protocol evidence in the reviewed sources."
+    },
+    {
+      "vehicle_id": "Suzuki_Grand_Vitara", "make": "Suzuki", "manufacturer_group": "japanese", "manufacturer": "Suzuki", "model": "Grand Vitara", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"},
+      "engines": [
+        {"name": "2.0 L I4 (4-speed automatic or 5-speed manual per source)", "evidence_ref": "src-wikipedia-iran-khodro", "status": "secondary_source_candidate"},
+        {"name": "2.4 L I4 (4-speed automatic or 5-speed manual per source)", "evidence_ref": "src-wikipedia-iran-khodro", "status": "secondary_source_candidate"}
+      ],
+      "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-wikipedia-iran-khodro"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": null,
+      "notes": "New record. IKCO page lists Grand Vitara assembly (2.0 L and 2.4 L, automatic/manual); no ECU or protocol evidence."
+    },
+    {
+      "vehicle_id": "Nissan_Teana", "make": "Nissan", "manufacturer_group": "japanese", "manufacturer": "Nissan", "model": "Teana", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-wikipedia-saipa"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": null,
+      "notes": "New record. SAIPA page lists Nissan Teana (J32) in its joint-venture vehicle list; no engine/ECU/protocol evidence."
+    },
+    {
+      "vehicle_id": "Kia_Cerato", "make": "Kia", "manufacturer_group": "korean", "manufacturer": "Kia", "model": "Cerato", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-wikipedia-saipa"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": null,
+      "notes": "New record. SAIPA page lists Kia Cerato under 'Other Models'; no engine/ECU/protocol evidence."
+    },
+    {
+      "vehicle_id": "Kia_Forte", "make": "Kia", "manufacturer_group": "korean", "manufacturer": "Kia", "model": "Forte", "model_year": null,
+      "generation": {"value": null, "state": "missing_evidence"}, "engines": [], "ecu_variants": [], "supported_protocols": [], "protocol_state": "missing_evidence",
+      "evidence_refs": ["src-wikipedia-saipa"], "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "verification_status": "not_verified", "compatibility_claim": "none", "existing_record": null,
+      "notes": "New record. SAIPA page lists Kia Forte under 'Other Models'; no engine/ECU/protocol evidence."
+    }
+  ],
+  "additional_model_evidence": [
+    {"make": "Haima", "model": "S5", "manufacturer_group": "chinese", "evidence_ref": "src-wikipedia-iran-khodro", "fields_recorded": "model_name_only"},
+    {"make": "Haima", "model": "8S", "manufacturer_group": "chinese", "evidence_ref": "src-wikipedia-iran-khodro", "fields_recorded": "model_name_only"},
+    {"make": "Haima", "model": "7X", "manufacturer_group": "chinese", "evidence_ref": "src-wikipedia-iran-khodro", "fields_recorded": "model_name_only"},
+    {"make": "Kia", "model": "Rio", "manufacturer_group": "korean", "evidence_ref": "src-wikipedia-saipa", "fields_recorded": "model_name_only"},
+    {"make": "Citroen", "model": "C3", "manufacturer_group": "european", "evidence_ref": "src-wikipedia-saipa", "fields_recorded": "model_name_only"},
+    {"make": "Citroen", "model": "C3-XR", "manufacturer_group": "european", "evidence_ref": "src-wikipedia-saipa", "fields_recorded": "model_name_only"},
+    {"make": "Nissan", "model": "Maxima", "manufacturer_group": "japanese", "evidence_ref": "src-wikipedia-saipa", "fields_recorded": "model_name_only"},
+    {"make": "Nissan", "model": "Qashqai", "manufacturer_group": "japanese", "evidence_ref": "src-wikipedia-saipa", "fields_recorded": "model_name_only"},
+    {"make": "Nissan", "model": "Roniz", "manufacturer_group": "japanese", "evidence_ref": "src-wikipedia-saipa", "fields_recorded": "model_name_only"},
+    {"make": "Renault", "model": "Koleos", "manufacturer_group": "european", "evidence_ref": "src-wikipedia-saipa", "fields_recorded": "model_name_only"},
+    {"make": "Changan", "model": "Eado", "manufacturer_group": "chinese", "evidence_ref": "src-wikipedia-saipa", "fields_recorded": "model_name_only"},
+    {"make": "Dongfeng", "model": "Rich", "manufacturer_group": "chinese", "evidence_ref": "src-wikipedia-saipa", "fields_recorded": "model_name_only"},
+    {"make": "Jinbei", "model": "Haise", "manufacturer_group": "chinese", "evidence_ref": "src-wikipedia-saipa", "fields_recorded": "model_name_only"},
+    {"make": "Peugeot", "model": "508", "manufacturer_group": "european", "evidence_ref": "src-wikipedia-iran-khodro", "fields_recorded": "model_name_only"},
+    {"make": "Peugeot", "model": "2008", "manufacturer_group": "european", "evidence_ref": "src-wikipedia-iran-khodro", "fields_recorded": "model_name_only"},
+    {"make": "Peugeot", "model": "301", "manufacturer_group": "european", "evidence_ref": "src-wikipedia-iran-khodro", "fields_recorded": "model_name_only"}
+  ],
+  "biggest_evidence_gaps": [
+    "No reviewed public source gives an ECU part number, software level or OBD protocol for any listed vehicle; every record needs a runtime scan (VIN, CALID, CVN, ECU name, PID 1C, detected protocol) or an OEM service document.",
+    "Only EF7-family vehicles have any ECU calibration-family names (from a Wikipedia article carrying a maintenance notice); these were not confirmed against an ECU label or a scan.",
+    "Model generation/trim split is missing across the board; generation is never inferred from a model name.",
+    "Imported Japanese/Korean/European model coverage is identity-level only; no Iran-specific ECU or protocol evidence was found in the reviewed pages.",
+    "Chinese-brand model coverage in this file is limited to models already recorded in data/iran_vehicles plus Wikipedia model-name lists; no engine, ECU or protocol claims are made."
+  ]
+}

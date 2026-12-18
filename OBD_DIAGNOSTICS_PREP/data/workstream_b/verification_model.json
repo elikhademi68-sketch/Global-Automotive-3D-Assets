@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "workstream": "obd-ai-diagnostics-preparation",
+  "evidence_date": "2026-12-18",
+  "purpose": "Define the vocabulary that keeps acquired vs discovered assets, possible vs confirmed faults, and documented vs missing evidence separate across Workstreams A-D.",
+  "asset_status": {
+    "acquired_existing_in_repo": "The file is already stored in this repository and its metadata.json carries a valid GLB validation status. This workstream only references it.",
+    "discovered_only": "A candidate was found and its source URL recorded, but the file was not downloaded or hashed by this workstream. sha256 is null and validation_status is not_downloaded.",
+    "rules": [
+      "A discovered candidate is never counted as an acquired asset.",
+      "Dimensions, scale and compatibility are null unless a cited source states them.",
+      "An asset's own metadata compatibility_state is copied unchanged; no new fitment claim is created."
+    ]
+  },
+  "evidence_quality_levels": [
+    {
+      "id": "official_repository_asset_readme",
+      "meaning": "The asset's own repository README states the licence and creator."
+    },
+    {
+      "id": "repository_manifest_verified_in_repo",
+      "meaning": "The value is present in a committed repository manifest or metadata.json. It is verified as a repository record, not re-verified against the upstream source here."
+    },
+    {
+      "id": "catalog_declaration_recorded_in_repo",
+      "meaning": "The licence is a catalog-level declaration already recorded in the repository source registry; not re-checked at the individual asset page."
+    },
+    {
+      "id": "source_readme_no_licence_statement",
+      "meaning": "The source README exists and was read, but does not state a licence for the model."
+    },
+    {
+      "id": "tertiary_encyclopedia_with_citations",
+      "meaning": "A Wikipedia article with citations; used for context and generic definitions, not as an official standard."
+    },
+    {
+      "id": "tertiary_encyclopedia_with_maintenance_notice",
+      "meaning": "A Wikipedia article carrying maintenance notices (unsourced statements, needs citations, suspected LLM text). Treat claims as weak secondary evidence."
+    },
+    {
+      "id": "secondary_compilation_unverified",
+      "meaning": "A secondary list or compilation that was not checked against a primary document."
+    },
+    {
+      "id": "standard_reference_via_secondary_source",
+      "meaning": "The existence/scope of a standard is known from a secondary citation, but the standard text was not read."
+    },
+    {
+      "id": "missing_evidence",
+      "meaning": "No source reviewed for this workstream states the value."
+    }
+  ],
+  "verification_status": {
+    "verified_in_repo": "Checked against committed repository files in this workstream.",
+    "verified_in_source_at_access_date": "The cited page stated it when fetched on the evidence date.",
+    "secondary_source_not_field_verified": "A secondary source states it; no vehicle read, service document or physical check confirms it.",
+    "unverified_not_downloaded": "Not downloaded or hashed; no validation performed.",
+    "not_verified": "Explicitly not verified yet.",
+    "missing_evidence": "No evidence recorded.",
+    "rules": [
+      "A repository record is verified as present, not as mechanically true.",
+      "A Wikipedia statement is secondary even when its article cites a manufacturer PDF that was not opened."
+    ]
+  },
+  "fault_confirmation_model": {
+    "possible_cause": "A hypothesis linked to a DTC. It is never shown as the fault. Every cause in the Workstream B knowledge base starts as possible_cause.",
+    "stored_dtc": "The ECU reports the code as stored/confirmed emissions-related trouble code (SAE J1979 Mode 03). 'Stored' is an ECU status, not proof that a particular component failed.",
+    "pending_dtc": "The ECU reports the code as pending (Mode 07); it may clear on its own after a drive cycle.",
+    "permanent_dtc": "The ECU reports the code as permanent (Mode 0A); it is retained until the ECU verifies the fault is gone.",
+    "confirmed_fault": "Only when a vehicle-specific verification exists: a guided test result that fails against the service limit, a component measurement, a documented repair with post-repair verification, or an OEM service record. The Workstream B knowledge base stores confirmed_fault = null for every generic code because no vehicle-specific verification was performed.",
+    "freeze_frame": "A snapshot of Mode 02 PIDs at the moment the code was set. It is evidence of operating conditions, not proof of a cause.",
+    "display_rule": "UI must label causes as 'Possible cause — not confirmed', show evidence quality per cause/test, and never convert repeated codes or common causes into confirmation. Clearing codes (Mode 04) does not confirm a repair.",
+    "required_evidence_for_confirmation": [
+      "vehicle identification (VIN or manual selection) and ECU identity (Mode 09 PID 04 CALID / PID 06 CVN where available)",
+      "the exact DTC status (stored, pending, permanent) and freeze-frame record",
+      "the test performed, its measured value and the service limit it was compared with",
+      "who/what performed the verification and the date"
+    ],
+    "confirmation_statuses": [
+      "not_confirmed",
+      "partially_verified_test_only",
+      "confirmed_with_vehicle_evidence",
+      "refuted_by_test"
+    ]
+  },
+  "compatibility_model": {
+    "existing_repo_states": {
+      "A": "OEM part number and fitment named in an evidence entry.",
+      "B": "Source documents fitment.",
+      "C": "No compatibility evidence; generic or unbranded asset."
+    },
+    "rules": [
+      "This workstream creates no new state A or B entries.",
+      "Asset compatibility_state is copied from each asset's metadata.json.",
+      "Vehicle-to-asset visual mapping is a visual aid only and is not a fitment claim; the UI must say so.",
+      "Iran vehicle records make no ECU or protocol claim unless a cited source states it."
+    ]
+  },
+  "protocol_claim_model": {
+    "generic_standards": "SAE J1850 PWM/VPW, ISO 9141-2, ISO 14230-4 KWP2000 and ISO 15765-4 CAN (11-bit/500 kbit/s, 11-bit/250 kbit/s, 29-bit/500 kbit/s, 29-bit/250 kbit/s) are generic OBD-II signalling options.",
+    "per_vehicle_claim": "None is made in Workstream D. A vehicle record lists supported_protocols only when a vehicle-specific source states it; otherwise the list is empty and protocol_state is missing_evidence.",
+    "runtime_identification": "The adapter must auto-detect and report the protocol it actually established. The app records the detected protocol and Mode 01 PID 1C (OBD standard the ECU reports) with the session, rather than asserting support from make/model."
+  }
+}

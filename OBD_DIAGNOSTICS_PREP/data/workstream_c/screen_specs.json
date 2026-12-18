@@ -1,0 +1,466 @@
+{
+  "schema_version": "1.0",
+  "workstream": "obd-ai-diagnostics-preparation",
+  "workstream_id": "workstream_c",
+  "evidence_date": "2026-12-18",
+  "title": "Diagnostic UX specification — implementation-ready screen contracts",
+  "note": "Specification only. No backend, viewer, garage or audio file is changed. The UI is designed to consume the Workstream A-D datasets and existing repository data read-only. Every screen must keep possible causes, acquired assets, ECU/protocol claims and compatibility visually distinct from confirmed facts.",
+  "platform": {
+    "target": "mobile-first web app (PWA-capable) inside the existing viewer host; later iOS wrapper",
+    "layout": "single-column phone layout (360-430 px) expanding to two columns from 960 px",
+    "languages": ["en", "fa (RTL)"],
+    "theme": "existing dark viewer palette preferred; high-contrast light theme required",
+    "offline": "browse vehicle/component data and previously saved sessions offline; live connection requires adapter"
+  },
+  "design_principles": [
+    "Evidence first: any vehicle, asset, ECU, protocol or cause shows its evidence state next to the claim.",
+    "Possible is not confirmed: possible causes use a distinct amber 'Possible cause — not confirmed' badge until vehicle-specific verification is recorded.",
+    "Unsupported is not zero: a PID or code that the adapter/ECU does not return shows 'Not supported / not returned', never a zero value.",
+    "Discovered is not acquired: Workstream A candidates show 'Discovered only — not downloaded' and never appear as assets in the component map.",
+    "No compatibility by appearance: a visual component map is labelled 'Visual reference only — not a fitment or wiring claim'.",
+    "Destructive actions need confirmation: clearing DTCs (Mode 04) requires an explicit confirmation with consequences shown; it is never automatic.",
+    "Privacy: VIN and location are local by default; sharing a report offers redaction before export."
+  ],
+  "navigation": {
+    "flow": ["vehicle_identification", "obd_connection", "live_sensor_dashboard", "dtc_fault_list", "component_map", "fault_explanation", "diagnostic_report"],
+    "routes": {
+      "vehicle_identification": "#/session/new/vehicle",
+      "obd_connection": "#/session/:sessionId/connect",
+      "live_sensor_dashboard": "#/session/:sessionId/live",
+      "dtc_fault_list": "#/session/:sessionId/codes",
+      "component_map": "#/session/:sessionId/map",
+      "fault_explanation": "#/session/:sessionId/codes/:code",
+      "diagnostic_report": "#/session/:sessionId/report"
+    },
+    "persistent_elements": [
+      "Top app bar: back, screen title, session status dot (offline / connected / reading / error)",
+      "Bottom tab bar inside a session: Live, Codes, Map, Report",
+      "Evidence legend button (bottom sheet explaining badges)"
+    ],
+    "guard_rules": [
+      "A session is created with an explicit vehicle context: either a VIN/vehicle record or 'Unknown vehicle (manual entry)'.",
+      "No tab that needs live data is available before a connection is established; it links to the connection screen.",
+      "Deep links without a session open the vehicle identification screen."
+    ]
+  },
+  "screens": [
+    {
+      "screen_id": "vehicle_identification",
+      "title": "Vehicle identification",
+      "route": "#/session/new/vehicle",
+      "purpose": "Establish the vehicle context for the session from a VIN read, a VIN entry or a manual Iran-market selection, with the evidence state of every field visible.",
+      "entry": ["New diagnostic session", "Report header edit", "Deep link without a session"],
+      "next": ["obd_connection"],
+      "layout": [
+        "Hero: 'Which vehicle are we diagnosing?' with a short note that nothing is sent off-device",
+        "Card 1: VIN — 17-character input, Paste, Scan VIN from ECU (Mode 09 PID 02, enabled after connection)",
+        "Card 2: Vehicle record — searchable list from Workstream D (Iran vehicle coverage) with raw VIN fallback",
+        "Card 3: Evidence summary — record source, evidence quality, missing fields (generation, engine, ECU, protocol)",
+        "Sticky primary action: 'Continue to OBD connection'"
+      ],
+      "components": [
+        {"component_id": "vin_input", "type": "text_input", "label": "VIN (17 characters)", "validation": "17 chars, no I/O/Q; show checksum result only if a VIN decoder is configured", "data_binding": "session.vin"},
+        {"component_id": "vin_scan_button", "type": "button", "label": "Read VIN from ECU", "enabled_when": "adapter connected", "data_binding": "runtime: Mode 09 PID 02", "note": "Unavailable before connection; never blocks manual continuation."},
+        {"component_id": "vehicle_search", "type": "search_list", "label": "Choose Iran-market vehicle record", "data_binding": "OBD_DIAGNOSTICS_PREP/data/workstream_d/iran_vehicle_coverage.json#vehicles + #additional_model_evidence", "item_fields": ["make", "model", "manufacturer_group", "evidence_state"]},
+        {"component_id": "evidence_badges", "type": "badge_row", "data_binding": "vehicle record evidence_refs, evidence_quality, verification_status", "labels": ["Evidence: wiki/secondary", "Engine: missing evidence", "ECU: missing evidence", "Protocol: missing evidence"]},
+        {"component_id": "unknown_vehicle_option", "type": "radio", "label": "Unknown vehicle / I will enter it later", "data_binding": "session.vehicle_context = unknown"},
+        {"component_id": "continue_button", "type": "primary_button", "label": "Continue to OBD connection", "enabled_when": "vehicle context chosen (record or unknown)"}
+      ],
+      "data_bindings": [
+        {"source": "OBD_DIAGNOSTICS_PREP/data/workstream_d/iran_vehicle_coverage.json", "fields": ["vehicles", "additional_model_evidence", "protocol_research"], "access": "read-only embedded JSON"},
+        {"source": "data/manufacturers/index.json + data/iran_vehicles/index.json", "fields": ["make", "model", "manufacturer_group"], "access": "read-only existing data"},
+        {"source": "runtime OBD service 09 PID 02", "fields": ["VIN"], "access": "adapter only after connection"},
+        {"source": "future VIN decoder (not required)", "fields": ["make", "model", "year"], "access": "local; missing decoder shows 'decoder not configured'"}
+      ],
+      "states": {
+        "loading": "Skeleton for the vehicle list; VIN field usable immediately.",
+        "empty": "No vehicle record selected — show 'Choose a record or continue with Unknown vehicle'.",
+        "error": "Invalid VIN length/characters inline under the field; never auto-guess a make/model.",
+        "offline": "Search works from embedded Workstream D data; read-VIN-from-ECU disabled with 'Connect an adapter to read VIN'.",
+        "permission": "No permission needed; if a VIN decoder requires a key, show 'decoder not configured'."
+      },
+      "actions": [
+        {"action_id": "identify_via_vin_scan", "label": "Read VIN from ECU", "requires_confirmation": false, "result": "Fills VIN from Mode 09 PID 02 or shows 'VIN not supported by this ECU'."},
+        {"action_id": "select_vehicle_record", "label": "Select vehicle", "requires_confirmation": false, "result": "Sets session.vehicle_context with evidence refs attached."},
+        {"action_id": "continue", "label": "Continue to OBD connection", "requires_confirmation": false, "result": "Creates session id and opens obd_connection."}
+      ],
+      "accessibility": {
+        "targets": "44 px minimum touch targets",
+        "screen_reader": "VIN field labelled; evidence badges have text, not colour-only meaning",
+        "rtl": "Mirror layout for fa; VIN remains LTR with dir='ltr'",
+        "contrast": "WCAG AA 4.5:1 body text"
+      },
+      "evidence_rules": [
+        "Never present a VIN decode as a confirmed model unless a decoder source is configured and the decode is labelled as decoded.",
+        "Vehicle record fields with missing_evidence display 'Not recorded' with the missing-field list, not a placeholder guess.",
+        "Manual selection says 'Selected by user — not verified by VIN'."
+      ],
+      "acceptance_criteria": [
+        "A user can complete a session setup with a vehicle record, a VIN, or 'Unknown vehicle'.",
+        "Every selected vehicle shows its evidence_refs/evidence_quality and a missing-evidence list for engine/ECU/protocol/generation.",
+        "No make/model is inferred when the VIN field is empty."
+      ]
+    },
+    {
+      "screen_id": "obd_connection",
+      "title": "OBD connection",
+      "route": "#/session/:sessionId/connect",
+      "purpose": "Connect to an OBD-II adapter, detect the signalling protocol and confirm that the ECU answers, with visible read-only and voltage safety state.",
+      "entry": ["After vehicle identification", "Reconnect from any session screen"],
+      "next": ["live_sensor_dashboard", "dtc_fault_list"],
+      "layout": [
+        "Vehicle context strip: make/model (or Unknown) + evidence badge",
+        "Adapter card: transport selector (Web Serial / Web Bluetooth / Native bridge / Demo simulator), Connect button, permission state",
+        "Connection stepper: Adapter → Voltage → Init → Protocol detected → ECU responds → Supported PIDs",
+        "Status card: adapter version, protocol detected, voltage, ECU count, VIN read state",
+        "Safety card: 'Read-only session. Keep the vehicle parked. Do not clear codes automatically.'",
+        "Sticky primary action: 'Open live dashboard' (enabled when ECU responds)"
+      ],
+      "components": [
+        {"component_id": "transport_selector", "type": "segmented_control", "options": ["Web Serial (USB/ELM327)", "Web Bluetooth (BLE)", "Native bridge", "Demo simulator"], "data_binding": "session.transport", "note": "Browser support shown per option; unsupported options disabled with reason."},
+        {"component_id": "connect_button", "type": "primary_button", "label": "Connect adapter", "states": ["Connect", "Connecting…", "Disconnect"], "requires_user_gesture": true},
+        {"component_id": "stepper", "type": "progress_steps", "steps": ["Adapter opened", "Voltage checked", "Initialized", "Protocol detected", "ECU responded", "Supported PIDs scanned"]},
+        {"component_id": "status_card", "type": "key_value", "fields": ["adapter.identity", "protocol.detected", "battery_voltage", "ecu_count", "vin.read"]},
+        {"component_id": "error_banner", "type": "alert", "variants": ["permission_denied", "no_adapter", "ignition_off", "no_response", "low_voltage", "unsupported_protocol"]},
+        {"component_id": "demo_mode_note", "type": "callout", "label": "Demo simulator: sample data for UI review only — not a real vehicle read."}
+      ],
+      "data_bindings": [
+        {"source": "adapter driver (future)", "fields": ["ATI/ATRV response", "protocol string", "voltage", "Mode 09 PID 02", "Mode 01 PID 00/20/40/60/80 support bitmaps"], "access": "runtime"},
+        {"source": "OBD_DIAGNOSTICS_PREP/data/workstream_b/verification_model.json#protocol_claim_model", "fields": ["generic_standards", "runtime_identification"], "access": "read-only"},
+        {"source": "OBD_DIAGNOSTICS_PREP/data/workstream_d/iran_vehicle_coverage.json#protocol_research", "fields": ["generic_standards"], "access": "read-only; no per-vehicle claim"}
+      ],
+      "states": {
+        "loading": "Connecting spinner per step; current step text changes.",
+        "empty": "No adapter selected — Connect disabled until a transport is chosen; Demo simulator always available.",
+        "error": {
+          "permission_denied": "Show 'Browser permission denied — allow the port/bluetooth device and retry', with Retry.",
+          "no_adapter": "Show 'No adapter found — check the USB/BLE connection and ignition'.",
+          "ignition_off": "Show 'Adapter has power but the ECU does not answer — is the ignition on?'.",
+          "no_response": "Show 'No ECU response on the auto-detected protocol — retry or select protocol manually'.",
+          "low_voltage": "Show warning at measured voltage below 12.0 V (sample threshold; label as configurable) and block clearing codes until voltage recovers.",
+          "unsupported_protocol": "Show 'Protocol not identified — use an ELM327/STN adapter that supports J1850/ISO 9141/KWP/CAN'."
+        },
+        "offline": "Adapter is local; app UI loads offline. Cloud features unavailable."
+      },
+      "actions": [
+        {"action_id": "connect", "label": "Connect adapter", "requires_confirmation": false, "result": "Opens adapter, probes protocol and reads supported-PID bitmaps."},
+        {"action_id": "disconnect", "label": "Disconnect", "requires_confirmation": false, "result": "Stops polling, keeps the session record and last readings."},
+        {"action_id": "retry_protocol", "label": "Retry auto-detect", "requires_confirmation": false, "result": "Re-runs ATSP0/0100 probe and updates protocol.detected."},
+        {"action_id": "open_live", "label": "Open live dashboard", "requires_confirmation": false, "result": "Navigates to live_sensor_dashboard."}
+      ],
+      "accessibility": {
+        "screen_reader": "Live step status announced via aria-live=polite; error banner role=alert",
+        "contrast": "Error/warning badges use icon + text",
+        "rtl": "Stepper direction mirrors; protocol strings stay LTR"
+      },
+      "evidence_rules": [
+        "Protocol shown is the protocol the adapter actually reported; if the adapter does not report it, show 'Not reported by adapter'.",
+        "Voltage shown is raw Mode 01 PID 42 decoded (0.001 V per bit, per SAE J1979 table) or adapter voltage reading, labelled with its source.",
+        "Never label a vehicle 'compatible' because a protocol was detected."
+      ],
+      "acceptance_criteria": [
+        "A connection attempt shows permission, init, protocol and ECU-response outcomes separately.",
+        "Unsupported browser transports are disabled with an explanation rather than failing silently.",
+        "A failed connection leaves the session usable offline and offers retry plus a demo mode labelled as demo."
+      ]
+    },
+    {
+      "screen_id": "live_sensor_dashboard",
+      "title": "Live sensor dashboard",
+      "route": "#/session/:sessionId/live",
+      "purpose": "Show live OBD-II sensor values with units, PID availability and data freshness, without turning readings into a diagnosis.",
+      "entry": ["After successful OBD connection", "Live tab"],
+      "next": ["fault_explanation", "diagnostic_report"],
+      "layout": [
+        "Connection strip: protocol, voltage, ECU count, last update timestamp",
+        "Pinned metric grid: 2-column cards (RPM, coolant temperature, vehicle speed, MAF, throttle, MAP, fuel trims, control voltage)",
+        "Expandable 'All supported PIDs' list grouped by system",
+        "Sparkline panel for a selected card with a fixed time window label",
+        "Logging controls: Pause/Resume, sample rate, CSV export"
+      ],
+      "components": [
+        {"component_id": "metric_card", "type": "data_card", "fields": ["label", "value", "unit", "pid", "age_ms", "supported_state", "sparkline"], "tap_target": "opens PID detail bottom sheet"},
+        {"component_id": "pid_detail_sheet", "type": "bottom_sheet", "fields": ["pid_hex", "service", "description", "units", "formula_source", "raw_bytes", "min_max", "supported"], "data_binding": "OBD_DIAGNOSTICS_PREP/data/workstream_b/dtc_knowledge_base.json tests PID references + SAE J1979 PID table"},
+        {"component_id": "logging_control", "type": "toggle_group", "options": ["Pause", "Resume"], "state": "session.logging"},
+        {"component_id": "export_log_button", "type": "button", "label": "Export session log (CSV)", "requires_confirmation": false},
+        {"component_id": "supported_pid_list", "type": "list", "data_binding": "Mode 01 PID 00/20/40/60/80 bitmaps + probe results"}
+      ],
+      "data_bindings": [
+        {"source": "runtime Mode 01 PID polls", "pids": ["0C", "05", "0D", "10", "0B", "0F", "11", "06", "07", "42", "2F", "5C"], "note": "Not all PIDs are supported on every vehicle; unsupported PIDs are omitted or marked unsupported."},
+        {"source": "OBD_DIAGNOSTICS_PREP/data/workstream_b/dtc_knowledge_base.json", "fields": ["recommended_diagnostic_tests[].pids"], "access": "read-only for PID descriptions"},
+        {"source": "OBD_DIAGNOSTICS_PREP/data/workstream_b/verification_model.json", "fields": ["fault_confirmation_model"], "access": "read-only"}
+      ],
+      "states": {
+        "loading": "Card skeletons until the first poll returns; header shows 'Waiting for first sample'.",
+        "empty": "No supported PIDs found — show 'ECU returned no supported PID bitmap; connection may be read-only or ignition off'.",
+        "error": "Stale values after timeout: grey card, show age and 'Stale — last value at HH:MM:SS'.",
+        "unsupported": "Card shows 'Not supported by this ECU' and is excluded from graphs; never show 0 as a reading.",
+        "low_voltage": "Persistent amber banner when PID 42 < 12.0 V; live values remain visible."
+      },
+      "actions": [
+        {"action_id": "pin_pid", "label": "Pin / unpin PID", "requires_confirmation": false},
+        {"action_id": "pause_logging", "label": "Pause logging", "requires_confirmation": false, "result": "Stops writing samples; connection stays alive."},
+        {"action_id": "select_pid_detail", "label": "Show PID detail", "requires_confirmation": false},
+        {"action_id": "export_log", "label": "Export session log", "requires_confirmation": false, "result": "Downloads CSV of timestamp, PID, raw bytes, value, unit, session id."}
+      ],
+      "accessibility": {
+        "screen_reader": "Cards announce label, value, unit and age; charts have a tabular alternative",
+        "motion": "Sparklines respect prefers-reduced-motion (static last values)",
+        "rtl": "Numbers Latin; layout mirrored"
+      },
+      "evidence_rules": [
+        "Value, unit and PID are shown together; a raw value is never shown without its decoded unit.",
+        "A reading is labelled as a sensor observation, not 'normal' or 'faulty' unless compared against a cited service limit.",
+        "Threshold warnings (e.g. coolant > 105 °C, voltage < 12 V) are labelled 'Attention threshold — not a diagnosis'."
+      ],
+      "acceptance_criteria": [
+        "Every displayed card shows PID, unit, timestamp age and supported state.",
+        "Unsupported or stale PIDs never appear as zero.",
+        "Export includes raw bytes and decoded values with the session vehicle/context id."
+      ]
+    },
+    {
+      "screen_id": "dtc_fault_list",
+      "title": "DTC fault list",
+      "route": "#/session/:sessionId/codes",
+      "purpose": "List stored, pending and permanent DTCs from the ECU with status, evidence and safe access to freeze frames, explanations and clearing.",
+      "entry": ["Codes tab", "After connection"],
+      "next": ["fault_explanation", "component_map", "live_sensor_dashboard"],
+      "layout": [
+        "Header: session vehicle + 'Read-only until you clear codes' notice",
+        "Segmented filter: All / Stored (Mode 03) / Pending (Mode 07) / Permanent (Mode 0A)",
+        "DTC list: code, generic description, system, status chip, freeze-frame available chip, open explanation",
+        "Empty state: 'No DTCs returned' with readiness/monitor note where supported",
+        "Footer action: 'Clear DTCs (Mode 04)' with confirmation sheet"
+      ],
+      "components": [
+        {"component_id": "status_filter", "type": "segmented_control", "options": ["All", "Stored", "Pending", "Permanent"]},
+        {"component_id": "dtc_row", "type": "list_row", "fields": ["code", "description", "system", "status", "freeze_frame", "evidence_badge"], "tap_target": "fault_explanation"},
+        {"component_id": "clear_codes_button", "type": "danger_button", "label": "Clear DTCs (Mode 04)", "enabled_when": "connection alive and voltage >= threshold"},
+        {"component_id": "clear_confirmation_sheet", "type": "modal", "fields": ["vehicle context", "codes to clear", "freeze frames and permanent codes warning", "voltage", "read-only note"]}
+      ],
+      "data_bindings": [
+        {"source": "runtime OBD services 03, 07, 0A", "fields": ["stored DTCs", "pending DTCs", "permanent DTCs"], "access": "adapter"},
+        {"source": "OBD_DIAGNOSTICS_PREP/data/workstream_b/dtc_knowledge_base.json", "fields": ["records[].code", "description", "system", "evidence_quality", "verification_status"], "access": "read-only embedded JSON"},
+        {"source": "runtime Mode 01 PID 01", "fields": ["MIL state", "DTC count", "readiness bitmaps"], "access": "adapter"}
+      ],
+      "states": {
+        "loading": "List skeleton while 03/07/0A responses are read.",
+        "empty": "No DTCs: show 'The ECU returned no stored, pending or permanent DTCs' and a note that this is not a repair confirmation.",
+        "unknown_code": "A code not in the knowledge base shows code, status and 'No generic knowledge-base record yet — description not shown'.",
+        "error": "Mode 03 does not answer: 'Stored codes not supported or ECU did not respond'; show retry.",
+        "unsupported": "A mode/status not supported shows 'Pending codes not supported by this ECU' rather than an empty success."
+      },
+      "actions": [
+        {"action_id": "open_code", "label": "Open fault explanation", "requires_confirmation": false},
+        {"action_id": "read_freeze_frame", "label": "Read freeze frame", "requires_confirmation": false, "result": "Reads Mode 02 snapshot and attaches it to the code."},
+        {"action_id": "clear_codes", "label": "Clear DTCs", "requires_confirmation": true, "confirmation_text": "Clearing codes resets monitors, clears stored and pending codes and may clear freeze frames. Permanent codes remain until the ECU confirms the repair. Clearing is not a repair and can erase evidence.", "result": "Sends Mode 04 only after an explicit tap; records time, voltage and pre-clear code list."}
+      ],
+      "accessibility": {
+        "screen_reader": "List rows announce code, status and description; status is not colour-only",
+        "touch": "Danger button separated from rows; confirmation modal has Cancel first",
+        "rtl": "Mirrored layout"
+      },
+      "evidence_rules": [
+        "Stored, pending and permanent are ECU statuses, not fault confirmation.",
+        "Description is labelled generic and shows the evidence quality badge; OEM-specific definitions require their own source.",
+        "The clear confirmation must show that clearing does not confirm a repair."
+      ],
+      "acceptance_criteria": [
+        "Stored, pending and permanent codes are visible separately and never merged into one 'confirmed faults' list.",
+        "No code is cleared without an explicit modal confirmation.",
+        "An unknown code still displays raw code/status with a clear 'no KB record' state."
+      ]
+    },
+    {
+      "screen_id": "component_map",
+      "title": "Interactive vehicle component map",
+      "route": "#/session/:sessionId/map",
+      "purpose": "Show a visual map of the vehicle's systems using existing stored assets and the DTC knowledge base, linking to fault explanations without claiming fitment, wiring or mechanical relationships.",
+      "entry": ["Map tab", "From a DTC explanation's related component"],
+      "next": ["fault_explanation"],
+      "layout": [
+        "Top vehicle strip: selected vehicle record (or Unknown), visual proxy badge and 'Visual reference only' label",
+        "Center: 3D viewport (existing viewer/meshopt-capable) with system hotspots (engine, ignition, fuel, cooling, transmission, braking, suspension, electrical/sensors)",
+        "Side/bottom panel: selected component — name, category, stored asset id, licence, accuracy class, compatibility state, 'Open fault explanation' / 'Open asset preview'",
+        "No-asset state per hotspot: 'No stored visual asset for this component in the index'",
+        "Toggle: 'Show DTC markers' (codes from the current session)"
+      ],
+      "components": [
+        {"component_id": "model_viewer", "type": "three_d_viewport", "data_binding": "ASSET_INDEX.json + existing viewer loaders (asset_url then raw local_path)", "note": "Read-only; use MeshoptDecoder and KHR_mesh_quantization for SimReady assets; read real world scale from the loaded scene, not raw accessor bounds."},
+        {"component_id": "system_hotspot", "type": "hotspot", "data_binding": "OBD_DIAGNOSTICS_PREP/data/workstream_a/asset_index.json#diagnostic_groups + workstream B related_components", "note": "Hotspot positions are illustrative if not stated by the asset; label 'illustrative position'."},
+        {"component_id": "component_panel", "type": "detail_panel", "fields": ["component_name", "category", "asset_id", "asset_licence", "accuracy_class", "compatibility_state", "evidence_badge", "disclaimer"]},
+        {"component_id": "dtc_marker", "type": "badge_on_hotspot", "data_binding": "session.dtcs[].system / related_components[].component_category", "note": "A marker means the DTC names the system; it does not mean this exact part failed."},
+        {"component_id": "empty_asset_state", "type": "empty_state", "text": "No stored visual asset for this component.", "rule": "Never show a discovered only candidate as a loaded asset."}
+      ],
+      "data_bindings": [
+        {"source": "OBD_DIAGNOSTICS_PREP/data/workstream_a/asset_index.json", "fields": ["acquired_assets", "discovered_candidates", "diagnostic_groups"], "access": "read-only embedded JSON"},
+        {"source": "ASSET_INDEX.json and existing metadata.json", "fields": ["asset_id", "local_path", "asset_url", "licence", "accuracy_class", "compatibility_state"], "access": "read-only existing viewer data; no existing file changed"},
+        {"source": "OBD_DIAGNOSTICS_PREP/data/workstream_b/dtc_knowledge_base.json", "fields": ["related_components", "code"], "access": "read-only"}
+      ],
+      "states": {
+        "loading": "Viewport spinner + 'Loading stored asset…'; if asset_url fails try local raw path as the existing viewer does.",
+        "empty": "No vehicle chosen: show vehicle selection prompt; no generic placeholder vehicle.",
+        "no_asset": "Hotspot without a stored asset shows 'No stored visual asset' and still opens the system's DTC list.",
+        "error": "WebGL unavailable or model failed: show text fallback list of systems/components and error text.",
+        "offline": "3D assets already cached load offline; uncached remote assets show 'Asset not available offline'."
+      },
+      "actions": [
+        {"action_id": "select_hotspot", "label": "Select component", "requires_confirmation": false, "result": "Highlights component and opens its panel."},
+        {"action_id": "toggle_xray", "label": "X-Ray body", "requires_confirmation": false, "result": "Reuses the existing viewer's transparent-body behavior where available."},
+        {"action_id": "open_related_dtc", "label": "Open related faults", "requires_confirmation": false, "result": "Filters the DTC list to the selected system/component category."},
+        {"action_id": "open_asset_preview", "label": "Open asset preview", "requires_confirmation": false, "result": "Shows asset metadata, licence and accuracy class in a sheet."}
+      ],
+      "accessibility": {
+        "screen_reader": "A parallel text list of systems, components and asset ids is always available",
+        "keyboard": "Hotspots reachable via the text list; viewport has no keyboard-only trap",
+        "rtl": "Panel and labels mirror; 3D viewport not mirrored"
+      },
+      "evidence_rules": [
+        "A map relationship between a DTC and a component is a KB association, not a diagnosis; label 'Associated system/component — not confirmed'.",
+        "Asset compatibility_state C is shown as 'Visual proxy — compatibility state C (no OEM fitment evidence)'.",
+        "Discovered-only candidates are listed under 'Not in the library yet' and never loaded as if acquired.",
+        "No hotspot position or exploded position is presented as measured or mechanical unless the source metadata says so."
+      ],
+      "acceptance_criteria": [
+        "The map loads only assets that exist in the repository index and shows their licence/accuracy/compatibility state.",
+        "A DTC marker opens the matching explanation without claiming part failure.",
+        "With no stored asset or no WebGL, the map still offers a usable system/component list."
+      ]
+    },
+    {
+      "screen_id": "fault_explanation",
+      "title": "Fault explanation",
+      "route": "#/session/:sessionId/codes/:code",
+      "purpose": "Explain one DTC: what the ECU reports, possible causes and tests, and record vehicle-specific test evidence without falsely confirming a fault.",
+      "entry": ["DTC list row", "Component map related fault", "Report deep link"],
+      "next": ["diagnostic_report", "component_map"],
+      "layout": [
+        "Header: code, generic description, ECU status chip (stored/pending/permanent), MIL state",
+        "Banner: 'Possible causes are not a confirmed diagnosis.'",
+        "Section: What the ECU reports — freeze frame snapshot (Mode 02) when available, status and count",
+        "Section: Possible causes — list with 'Possible cause — not confirmed' badge and a 'Record evidence' button",
+        "Section: Recommended diagnostic tests — test cards with purpose, expected result, PIDs, and 'Record result' form",
+        "Section: Related components — category names and available stored asset thumbnails, link to component map",
+        "Section: Sources & evidence — source refs, evidence quality, verification status",
+        "Footer: 'Add to report' / 'Back to codes'"
+      ],
+      "components": [
+        {"component_id": "status_header", "type": "header", "data_binding": "session.dtcs[].status", "labels": ["Stored by ECU", "Pending", "Permanent"]},
+        {"component_id": "possible_cause_item", "type": "list_item", "fields": ["cause", "likelihood", "confirmed", "note"], "badge": "Possible cause — not confirmed", "confirmed_value": false},
+        {"component_id": "test_card", "type": "card", "fields": ["test", "expected", "obd_services", "pids", "result_status"], "result_form": ["measured_value", "unit", "service_limit", "outcome (pass/fail/inconclusive/not done)", "notes", "evidence_image_optional"]},
+        {"component_id": "freeze_frame_panel", "type": "data_table", "data_binding": "Mode 02 snapshot PIDs", "note": "Show 'No freeze frame stored' when Mode 02 returns none."},
+        {"component_id": "component_thumbnails", "type": "thumbnail_row", "data_binding": "workstream_a asset_index acquired records + component_category", "note": "Discovered candidates not shown as thumbnails unless labelled discovered only."},
+        {"component_id": "sources_panel", "type": "expandable", "fields": ["source_refs", "evidence_quality", "verification_status", "confirmation_rule"]}
+      ],
+      "data_bindings": [
+        {"source": "OBD_DIAGNOSTICS_PREP/data/workstream_b/dtc_knowledge_base.json", "fields": ["records[0]", "possible_causes", "recommended_diagnostic_tests", "related_components", "source_refs", "evidence_quality", "verification_status", "confirmed_fault"], "access": "read-only embedded JSON"},
+        {"source": "OBD_DIAGNOSTICS_PREP/data/workstream_b/verification_model.json", "fields": ["fault_confirmation_model", "confirmation_statuses"], "access": "read-only"},
+        {"source": "OBD_DIAGNOSTICS_PREP/data/workstream_a/asset_index.json", "fields": ["acquired_assets[].example_asset_ids", "metadata_path"], "access": "read-only"},
+        {"source": "runtime Mode 02 / 03 / 07 / 0A / 01", "fields": ["freeze frame", "code status", "live values"], "access": "adapter"}
+      ],
+      "states": {
+        "loading": "Skeleton for the record; live freeze frame loads separately.",
+        "unknown_code": "No KB record: show code, status and 'No generic explanation is recorded for this code. Check OEM service data.' No causes or tests are invented.",
+        "no_freeze_frame": "Show 'No freeze frame stored for this code.'",
+        "unconfirmed": "Default: every cause shows 'Possible cause — not confirmed'.",
+        "partially_verified": "A test result with measured value, service limit and outcome 'fail' gives the test status 'failed test on this vehicle (partially verified)'; it does not set confirmed_fault on the generic KB record.",
+        "confirmed": "Only when all required evidence fields are complete: show 'Confirmed with vehicle evidence' and the user-entered record; the generic KB record remains confirmed_fault null."
+      },
+      "actions": [
+        {"action_id": "record_test_result", "label": "Record test result", "requires_confirmation": false, "result": "Adds measured value, service limit, outcome, note and timestamp to the session; evidence is vehicle-specific."},
+        {"action_id": "mark_cause_confirmed", "label": "Mark cause confirmed with evidence", "requires_confirmation": true, "enabled_when": "a recorded test/measurement with service limit supports it", "result": "Requires explicit user action; never automatic."},
+        {"action_id": "open_component_map", "label": "Locate on component map", "requires_confirmation": false},
+        {"action_id": "add_to_report", "label": "Add to report", "requires_confirmation": false}
+      ],
+      "accessibility": {
+        "screen_reader": "Cause badges and test statuses are text; form fields have visible labels and error text",
+        "touch": "Test result form uses numeric keypad for measured values; 44 px targets",
+        "rtl": "Mirrored layout; codes and PIDs stay LTR"
+      },
+      "evidence_rules": [
+        "Never show a cause as confirmed by default; show 'Possible cause — not confirmed' unless the user recorded vehicle evidence and explicitly confirmed it.",
+        "Show 'Stored by ECU' as a code status, not proof of a component's failure.",
+        "A test expected result is shown as a check to compare against, not as a completed result.",
+        "Do not display a confirmed_fault from the generic KB: the KB record has confirmed_fault null. Vehicle-specific confirmations live in the session report."
+      ],
+      "acceptance_criteria": [
+        "A user can record a test outcome with measured value and service limit, and see the cause remain 'not confirmed' until explicitly confirmed.",
+        "An unknown DTC shows no invented description/causes and points to OEM service data.",
+        "Every explanation displays sources, evidence quality and verification status."
+      ]
+    },
+    {
+      "screen_id": "diagnostic_report",
+      "title": "Diagnostic report",
+      "route": "#/session/:sessionId/report",
+      "purpose": "Produce a shareable, evidence-labelled session report that separates raw ECU readings, possible causes and vehicle-verified test results, and records what was not read.",
+      "entry": ["Report tab", "After codes/live data collection", "Export from fault explanation"],
+      "next": ["vehicle_identification (new session)", "fault_explanation (from a report item)"],
+      "layout": [
+        "Report header: report id, date/time, app version, session id",
+        "Vehicle summary: VIN (or Unknown), selected record, evidence badge, missing fields",
+        "Connection summary: adapter, protocol detected, voltage, ECU count, supported PIDs scanned",
+        "DTC summary table: code, status, description, freeze frame present, confirmed status",
+        "Sensor summary: key live values with min/max/timestamp range and sampling note",
+        "Recorded tests table: code, test, measured value, service limit, outcome, who/when",
+        "Possible causes listed separately from confirmed findings",
+        "Evidence & limitations: source refs, KB evidence quality, visual map references, what was not read",
+        "Privacy/export card"
+      ],
+      "components": [
+        {"component_id": "report_header", "type": "header", "fields": ["report_id", "generated_at", "app_version", "session_id"]},
+        {"component_id": "vehicle_summary", "type": "summary_card", "fields": ["vin_masked", "vehicle_record", "evidence_refs", "missing_fields"]},
+        {"component_id": "dtc_summary_table", "type": "table", "fields": ["code", "status", "description", "freeze_frame", "vehicle_confirmation_status"]},
+        {"component_id": "sensor_summary", "type": "table", "fields": ["pid", "label", "min", "max", "last", "unit", "supported_state", "sample_window"]},
+        {"component_id": "recorded_tests_table", "type": "table", "fields": ["code", "test", "measured_value", "service_limit", "outcome", "recorded_at", "recorded_by"]},
+        {"component_id": "possible_vs_confirmed", "type": "two_column", "columns": ["Possible causes (not confirmed)", "Vehicle-verified findings"]},
+        {"component_id": "limitations_section", "type": "text_block", "fields": ["not_read", "unsupported_modes", "kb_source_refs", "disclaimer"]},
+        {"component_id": "export_controls", "type": "button_group", "options": ["Export JSON", "Export Markdown", "Print/Save PDF", "Copy summary"], "requires_confirmation": false}
+      ],
+      "data_bindings": [
+        {"source": "session store (local)", "fields": ["vehicle_context", "connection", "dtcs", "freeze_frames", "sensor_log", "test_results", "notes"], "access": "local persistence"},
+        {"source": "OBD_DIAGNOSTICS_PREP/data/workstream_b/verification_model.json", "fields": ["confirmation_statuses", "fault_confirmation_model"], "access": "read-only"},
+        {"source": "OBD_DIAGNOSTICS_PREP/data/workstream_b/dtc_knowledge_base.json", "fields": ["source_refs", "evidence_quality", "confirmation_rule"], "access": "read-only"},
+        {"source": "OBD_DIAGNOSTICS_PREP/data/workstream_a/asset_index.json", "fields": ["asset metadata for referenced component thumbnails"], "access": "read-only"}
+      ],
+      "states": {
+        "loading": "Build report asynchronously from the local session; show progress by section.",
+        "empty": "No session data: show 'No diagnostics recorded yet' and a button back to connect.",
+        "incomplete": "Banner: 'This report records what was read. Missing/unsupported items are listed below and are not failures.'",
+        "privacy": "VIN masked by default in share text; full VIN only on explicit toggle; location not recorded unless user opts in.",
+        "error": "Export blocked in a browser? Offer Copy summary and JSON fallback."
+      },
+      "actions": [
+        {"action_id": "export_json", "label": "Export JSON", "requires_confirmation": false, "result": "Downloads a complete structured session export."},
+        {"action_id": "export_markdown", "label": "Export Markdown", "requires_confirmation": false, "result": "Downloads a readable report with evidence badges in text."},
+        {"action_id": "print_pdf", "label": "Print / Save PDF", "requires_confirmation": false, "result": "Uses browser print with print stylesheet."},
+        {"action_id": "copy_summary", "label": "Copy summary", "requires_confirmation": false, "result": "Copies a concise text summary; VIN masked if redaction is on."},
+        {"action_id": "redact_vin", "label": "Redact VIN in exports", "requires_confirmation": false, "default": true}
+      ],
+      "accessibility": {
+        "screen_reader": "Tables have caption and headers; print stylesheet preserves headings",
+        "contrast": "Status badges use text and icon",
+        "rtl": "Mirrored layout for fa; tables keep LTR codes/values"
+      },
+      "evidence_rules": [
+        "Confirmed findings appear only when a vehicle-specific test/measurement record with a service limit exists; otherwise the section says 'No vehicle-verified findings recorded'.",
+        "Possible causes remain in their own column even if a test failed until the user explicitly confirms the cause.",
+        "Not-read/unsupported items are listed explicitly and never implied as 'OK'.",
+        "Every report includes the source refs and KB evidence quality, plus the disclaimer that this is not a substitute for OEM service information."
+      ],
+      "acceptance_criteria": [
+        "A report generated with only DTCs shows zero confirmed faults and all causes labelled possible.",
+        "A recorded test with measured value + service limit appears in the recorded tests table and in the vehicle-verified findings only after explicit confirmation.",
+        "Export JSON contains the full trace (raw bytes/PIDs, timestamps, evidence refs) and redacts VIN when selected."
+      ]
+    }
+  ],
+  "shared_components": [
+    {"component_id": "evidence_badge", "variants": ["verified_in_repo", "secondary_source", "missing_evidence", "discovered_only", "not_downloaded", "possible_unconfirmed", "confirmed_with_vehicle_evidence"], "rule": "Always text + icon; colour is never the only signal."},
+    {"component_id": "status_chip", "variants": ["stored", "pending", "permanent", "supported", "unsupported", "stale", "offline", "error"]},
+    {"component_id": "disclaimer", "text": "Diagnostic guidance only. Not a substitute for OEM service information. Possible causes are not confirmed faults until verified on this vehicle."}
+  ],
+  "visual_reference": "OBD_DIAGNOSTICS_PREP/ux/diagnostic_flow_wireframes.html",
+  "no_backend_changes": "Workstream C specifies UI and data contracts only. It does not change viewer/index.html, garage/, OBD_AUTOMOTIVE_AUDIO/, data/, or any existing backend."
+}

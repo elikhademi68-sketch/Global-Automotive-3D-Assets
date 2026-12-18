@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/obd-diagnostics-prep/workstream_c_screen_specs.schema.json",
+  "title": "Workstream C screen specifications",
+  "type": "object",
+  "required": ["schema_version", "design_principles", "screens"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "design_principles": {"type": "array", "minItems": 4, "items": {"type": "string"}},
+    "screens": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["screen_id", "title", "route", "purpose", "layout", "components", "data_bindings", "states", "actions", "evidence_rules", "acceptance_criteria"],
+        "properties": {
+          "screen_id": {
+            "enum": ["vehicle_identification", "obd_connection", "live_sensor_dashboard", "dtc_fault_list", "component_map", "fault_explanation", "diagnostic_report"]
+          },
+          "route": {"type": "string", "pattern": "^#/"},
+          "layout": {"type": "array", "minItems": 1},
+          "components": {"type": "array", "minItems": 1},
+          "data_bindings": {"type": "array", "minItems": 1},
+          "states": {"type": "object"},
+          "actions": {"type": "array", "minItems": 1},
+          "evidence_rules": {"type": "array", "minItems": 1},
+          "acceptance_criteria": {"type": "array", "minItems": 1}
+        }
+      }
+    }
+  }
+}

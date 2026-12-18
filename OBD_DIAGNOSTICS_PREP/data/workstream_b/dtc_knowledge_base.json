@@ -1,0 +1,1020 @@
+{
+  "schema_version": "1.0",
+  "workstream": "obd-ai-diagnostics-preparation",
+  "workstream_id": "workstream_b",
+  "evidence_date": "2026-12-18",
+  "title": "Automotive Fault Knowledge Base (candidate records)",
+  "note": "Each record pairs a generic SAE-style DTC definition with possible causes and diagnostic tests. Descriptions are generic, widely published code names; exact OEM definitions can differ and must be checked in OEM service data. Every cause is a candidate, not a diagnosis. confirmed_fault is null for every record because no vehicle-specific verification was performed in this workstream.",
+  "confirmation_rule": "A possible cause becomes a confirmed fault only when vehicle-specific evidence is recorded: a guided test result against a service limit, a component measurement, a documented repair followed by post-repair verification, or an OEM service record. A stored DTC means the ECU set the code; it does not confirm which component failed. Clearing codes does not confirm a repair.",
+  "source_ids": ["src-wikipedia-obd", "src-wikipedia-obd-pids", "src-sae-j2012-secondary", "src-sae-j1979-secondary"],
+  "scope": {
+    "code_count": 36,
+    "systems_covered": [
+      "engine_valvetrain",
+      "engine_air_fuel",
+      "engine_ignition_misfire",
+      "engine_emissions",
+      "engine_controls_idle",
+      "transmission",
+      "network",
+      "chassis_abs"
+    ],
+    "dtc_categories": ["P", "C", "U"],
+    "not_covered": "B-body codes, diesel aftertreatment SCR/DPF-specific codes and manufacturer-specific P1xxx/P2xxx/P3xxx codes are not yet recorded. No claim is made that a vehicle supports all codes or all PIDs below.",
+    "generic_obd_access_note": "Generic OBD-II services 03/07/0A are required for emissions-related P codes, but many body, chassis and network codes require enhanced/OEM diagnostics. The UI must say when a code is not readable through the generic adapter."
+  },
+  "records": [
+    {
+      "code": "P0011",
+      "description": "Camshaft Position Timing Over-Advanced or System Performance (Bank 1)",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_valvetrain_vvt",
+      "related_components": [
+        {"name": "Camshaft / camshaft phaser", "component_category": "Engine_Components", "example_asset_ids": ["G3D-KAYQUER-CARPARTS-CAMSHAFT-STOCK"]},
+        {"name": "Timing chain or belt and tensioner", "component_category": "Engine_Components", "example_asset_ids": []},
+        {"name": "VVT oil control valve / solenoid and engine oil", "component_category": "Engine_Components", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["Rough idle or unstable idle", "Reduced power or hesitation", "Worse fuel economy", "Cold-start rattle on some engines"],
+      "possible_causes": [
+        {"cause": "Low, dirty or wrong-viscosity engine oil starving the VVT phaser", "likelihood": "possible", "confirmed": false, "note": "Oil condition is a common but unconfirmed contributor; check service history and level."},
+        {"cause": "Stuck or clogged VVT solenoid / oil control valve", "likelihood": "possible", "confirmed": false, "note": "Needs a solenoid operation or resistance test from OEM data."},
+        {"cause": "Stretched timing chain or belt jumped a tooth", "likelihood": "possible", "confirmed": false, "note": "Mechanical inspection required; timing correlation may also set P0016."},
+        {"cause": "Worn camshaft phaser or drained oil passage", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Check engine oil level, condition and service history against OEM specification", "obd_services": [], "pids": [], "expected": "Oil at correct level and grade; no evidence of sludge."},
+        {"test": "Log Mode 01 timing advance and RPM at warm idle and at ~2500 rpm, plus fuel trims", "obd_services": ["01"], "pids": ["0C", "0E", "05", "06", "07"], "expected": "Timing advance responds to RPM; compare with OEM specification."},
+        {"test": "Inspect timing marks and test VVT solenoid operation/resistance per OEM service data", "obd_services": [], "pids": [], "expected": "Marks aligned and solenoid within OEM specification."}
+      ],
+      "source_refs": ["src-wikipedia-obd", "src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0016",
+      "description": "Crankshaft Position - Camshaft Position Correlation (Bank 1 Sensor A)",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_valvetrain_timing",
+      "related_components": [
+        {"name": "Crankshaft position sensor", "component_category": "Sensors_And_Electronics", "example_asset_ids": []},
+        {"name": "Camshaft position sensor", "component_category": "Sensors_And_Electronics", "example_asset_ids": []},
+        {"name": "Timing chain/belt, tensioner and tone wheel", "component_category": "Engine_Components", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["Hard or extended cranking", "No-start or intermittent stall", "Rough running", "Timing-related rattle"],
+      "possible_causes": [
+        {"cause": "Stretched timing chain or failed tensioner / jumped tooth", "likelihood": "possible", "confirmed": false, "note": "Mechanical timing must be checked; a correlation code alone does not prove chain stretch."},
+        {"cause": "Faulty crankshaft or camshaft position sensor", "likelihood": "possible", "confirmed": false},
+        {"cause": "Wiring, connector or tone-wheel damage", "likelihood": "possible", "confirmed": false},
+        {"cause": "ECM received a wrong or corrupted crank signal", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read freeze-frame and live RPM/timing data during cranking and warm idle", "obd_services": ["01", "02"], "pids": ["0C", "0D", "0E", "05"], "expected": "RPM present while cranking; timing value stable and within OEM range."},
+        {"test": "Check crank and cam sensor signals, connectors and mounting per OEM procedure", "obd_services": [], "pids": [], "expected": "Clean signals and no wiring fault."},
+        {"test": "Verify timing marks and chain/belt condition against OEM service data", "obd_services": [], "pids": [], "expected": "Marks aligned; no stretch or skipped tooth."}
+      ],
+      "source_refs": ["src-wikipedia-obd", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0101",
+      "description": "Mass or Volume Air Flow (MAF) Sensor Circuit Range/Performance",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_air_fuel_metering",
+      "related_components": [
+        {"name": "MAF sensor", "component_category": "Sensors_And_Electronics", "example_asset_ids": []},
+        {"name": "Air filter and intake duct", "component_category": "Engine_Components", "example_asset_ids": ["G3D-KAYQUER-CARPARTS-AIR-FILTER-STOCK"]},
+        {"name": "Throttle body and intake manifold", "component_category": "Fuel_System", "example_asset_ids": ["G3D-SIMREADY-FUELSYSTEM-INTAKE-MANIFOLD-A01"]}
+      ],
+      "common_symptoms": ["Rough idle or hesitation", "Poor acceleration", "Reduced fuel economy", "Smoke or power loss on diesel"],
+      "possible_causes": [
+        {"cause": "Contaminated or failing MAF sensing element", "likelihood": "possible", "confirmed": false},
+        {"cause": "Unmetered air leak after the MAF sensor (split hose, clamp, PCV)", "likelihood": "possible", "confirmed": false},
+        {"cause": "Restricted or incorrectly fitted air filter", "likelihood": "possible", "confirmed": false},
+        {"cause": "MAF wiring/connector or intake turbulence from a non-standard part", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Compare live MAF g/s at idle and during a safe snap-throttle with OEM expected range", "obd_services": ["01"], "pids": ["10", "0C", "0B", "11"], "expected": "Mass airflow rises smoothly with RPM and throttle; compare against OEM data."},
+        {"test": "Read short/long-term fuel trims and freeze frame", "obd_services": ["01", "02"], "pids": ["06", "07", "05"], "expected": "Trims near zero or show a consistent lean/rich pattern rather than random variation."},
+        {"test": "Inspect air filter and intake duct, and perform a smoke test for unmetered air", "obd_services": [], "pids": [], "expected": "No leak or restriction; MAF connector clean and seated."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0102",
+      "description": "Mass or Volume Air Flow (MAF) Sensor Circuit Low Input",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_air_fuel_metering",
+      "related_components": [
+        {"name": "MAF sensor and wiring", "component_category": "Sensors_And_Electronics", "example_asset_ids": []},
+        {"name": "Air filter and intake duct", "component_category": "Engine_Components", "example_asset_ids": ["G3D-KAYQUER-CARPARTS-AIR-FILTER-STOCK"]}
+      ],
+      "common_symptoms": ["Hard start or stall", "Lack of power", "Very low or zero MAF reading"],
+      "possible_causes": [
+        {"cause": "MAF signal wire open, shorted to ground or poor connector contact", "likelihood": "possible", "confirmed": false},
+        {"cause": "Failed MAF sensor", "likelihood": "possible", "confirmed": false},
+        {"cause": "Large intake leak or disconnected intake duct before the throttle", "likelihood": "possible", "confirmed": false},
+        {"cause": "ECM supply/reference voltage fault", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read MAF g/s and control-module voltage at key-on, idle and raised RPM", "obd_services": ["01"], "pids": ["10", "42", "0C", "0B"], "expected": "MAF reads within sensor range and increases with airflow; battery/control voltage normal."},
+        {"test": "Check MAF supply, ground and signal wiring per OEM wiring diagram", "obd_services": [], "pids": [], "expected": "Reference voltage and continuity within specification."},
+        {"test": "Inspect intake duct for disconnection or large leak", "obd_services": [], "pids": [], "expected": "Duct clamped and sealed."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0103",
+      "description": "Mass or Volume Air Flow (MAF) Sensor Circuit High Input",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_air_fuel_metering",
+      "related_components": [
+        {"name": "MAF sensor and wiring", "component_category": "Sensors_And_Electronics", "example_asset_ids": []},
+        {"name": "Air intake and throttle body", "component_category": "Engine_Components", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["Rich running or black smoke", "Fuel trim high negative", "Limp mode or reduced power"],
+      "possible_causes": [
+        {"cause": "MAF signal wire shorted to voltage", "likelihood": "possible", "confirmed": false},
+        {"cause": "Failed MAF sensor or incorrect sensor part/calibration", "likelihood": "possible", "confirmed": false},
+        {"cause": "Severe intake restriction that forces an implausible correlation", "likelihood": "possible", "confirmed": false},
+        {"cause": "ECM reference-voltage fault", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read MAF g/s at key-on, idle and raised RPM and compare with OEM limits", "obd_services": ["01"], "pids": ["10", "0C", "0B", "06", "07"], "expected": "Key-on reading near zero and airflow increasing proportionally with RPM."},
+        {"test": "Check MAF signal voltage, ground, connector and part number", "obd_services": [], "pids": [], "expected": "Signal within OEM range and correct sensor fitted."},
+        {"test": "Inspect intake for restriction or foreign object", "obd_services": [], "pids": [], "expected": "No blockage; filter and duct correct."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0113",
+      "description": "Intake Air Temperature Circuit High Input",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_sensors",
+      "related_components": [
+        {"name": "Intake air temperature (IAT) sensor", "component_category": "Sensors_And_Electronics", "example_asset_ids": []},
+        {"name": "IAT wiring and connector", "component_category": "Electrical_Components", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["Default or fixated intake temperature reading", "Poor cold-start behaviour", "Slightly increased fuel consumption"],
+      "possible_causes": [
+        {"cause": "Open IAT sensor or open circuit", "likelihood": "possible", "confirmed": false},
+        {"cause": "Corroded/poor sensor connector", "likelihood": "possible", "confirmed": false},
+        {"cause": "Wiring short or ECM input fault", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read IAT and ambient temperature after a cold soak and compare with actual ambient", "obd_services": ["01"], "pids": ["0F", "46"], "expected": "IAT close to ambient at cold start and rising during warm-up."},
+        {"test": "Check sensor resistance against a temperature/resistance table from OEM data", "obd_services": [], "pids": [], "expected": "Resistance within specification."},
+        {"test": "Inspect IAT connector and wiring continuity", "obd_services": [], "pids": [], "expected": "No open/short; connector clean and seated."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0117",
+      "description": "Engine Coolant Temperature Circuit Low Input",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_cooling_sensors",
+      "related_components": [
+        {"name": "Engine coolant temperature (ECT) sensor", "component_category": "Sensors_And_Electronics", "example_asset_ids": []},
+        {"name": "Thermostat and coolant circuit", "component_category": "Cooling_System", "example_asset_ids": ["G3D-SIMREADY-COOLINGSYSTEM-THERMOSTAT-A01"]}
+      ],
+      "common_symptoms": ["Coolant temperature reads implausibly low or pegged", "High fuel consumption or rich running", "Cooling fan runs when cold"],
+      "possible_causes": [
+        {"cause": "ECT signal shorted to ground", "likelihood": "possible", "confirmed": false},
+        {"cause": "Failed ECT sensor", "likelihood": "possible", "confirmed": false},
+        {"cause": "Wiring/connector or ECM input fault", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Compare ECT with actual engine temperature after cold soak and warm-up", "obd_services": ["01"], "pids": ["05", "0F", "46"], "expected": "ECT rises smoothly from near ambient toward ~85-100 C (engine dependent)."},
+        {"test": "Check ECT sensor resistance/temperature table and connector", "obd_services": [], "pids": [], "expected": "Resistance within specification."},
+        {"test": "Check signal wire for short to ground with OEM wiring diagram", "obd_services": [], "pids": [], "expected": "No short; reference voltage present."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0128",
+      "description": "Coolant Thermostat (Coolant Temperature Below Thermostat Regulating Temperature)",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_cooling",
+      "related_components": [
+        {"name": "Thermostat", "component_category": "Cooling_System", "example_asset_ids": ["G3D-SIMREADY-COOLINGSYSTEM-THERMOSTAT-A01"]},
+        {"name": "ECT sensor and coolant", "component_category": "Cooling_System", "example_asset_ids": []},
+        {"name": "Cooling fan shroud/fan control", "component_category": "Cooling_System", "example_asset_ids": ["G3D-SIMREADY-COOLINGSYSTEM-FAN-SHROUD-A01"]}
+      ],
+      "common_symptoms": ["Slow warm-up or temperature never reaches normal", "Heater output low", "Higher fuel consumption"],
+      "possible_causes": [
+        {"cause": "Thermostat stuck open", "likelihood": "possible", "confirmed": false},
+        {"cause": "Low coolant or air lock", "likelihood": "possible", "confirmed": false},
+        {"cause": "Faulty ECT sensor reading low", "likelihood": "possible", "confirmed": false},
+        {"cause": "Cooling fan running continuously due to fan control/relay fault", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Monitor warm-up from cold: ECT, intake air and vehicle speed over time", "obd_services": ["01"], "pids": ["05", "0F", "0D", "0C"], "expected": "ECT reaches thermostat rating within OEM warm-up time with normal driving."},
+        {"test": "Check coolant level/condition and feel radiator hoses after warm-up", "obd_services": [], "pids": [], "expected": "Coolant full; upper hose warms only after the engine reaches thermostat opening temperature."},
+        {"test": "Compare ECT sensor reading with a thermometer or OEM test at the housing", "obd_services": [], "pids": [], "expected": "Sensor reading agrees within a small tolerance."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0130",
+      "description": "O2 Sensor Circuit (Bank 1 Sensor 1)",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_emissions_oxygen_sensor",
+      "related_components": [
+        {"name": "Upstream oxygen sensor (Bank 1 Sensor 1)", "component_category": "Sensors_And_Electronics", "example_asset_ids": []},
+        {"name": "O2 sensor wiring and exhaust front pipe", "component_category": "Exhaust_System", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["Rough running or poor fuel economy", "Rich/lean smell", "Check engine light", "Fuel trims stuck high or low"],
+      "possible_causes": [
+        {"cause": "Failed or contaminated oxygen sensor", "likelihood": "possible", "confirmed": false},
+        {"cause": "Sensor wiring/connector fault", "likelihood": "possible", "confirmed": false},
+        {"cause": "Exhaust leak before the sensor or intake leak affecting the reading", "likelihood": "possible", "confirmed": false},
+        {"cause": "Engine running too rich or lean for another reason", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read upstream O2 voltage and fuel trims at idle and ~2500 rpm", "obd_services": ["01"], "pids": ["14", "24", "06", "07", "0C"], "expected": "Upstream O2 voltage switches and trims stay within OEM range."},
+        {"test": "Read Mode 06 O2 monitor test results if supported", "obd_services": ["06"], "pids": [], "expected": "Monitor values within OEM thresholds."},
+        {"test": "Check exhaust for leaks and inspect sensor connector/wiring", "obd_services": [], "pids": [], "expected": "No leak; connector clean and sensor installed correctly."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0135",
+      "description": "O2 Sensor Heater Circuit (Bank 1 Sensor 1)",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_emissions_oxygen_sensor",
+      "related_components": [
+        {"name": "Oxygen sensor heater (Bank 1 Sensor 1)", "component_category": "Sensors_And_Electronics", "example_asset_ids": []},
+        {"name": "O2 sensor fuse, relay and wiring", "component_category": "Electrical_Components", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["Slow closed-loop entry when cold", "Check engine light", "Slightly higher fuel consumption when cold"],
+      "possible_causes": [
+        {"cause": "Open heater element inside the oxygen sensor", "likelihood": "possible", "confirmed": false},
+        {"cause": "Blown fuse, faulty relay or wiring open/short", "likelihood": "possible", "confirmed": false},
+        {"cause": "ECM heater driver fault", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Check O2 heater fuse and voltage at the sensor connector at key-on", "obd_services": [], "pids": [], "expected": "Battery voltage present when the heater is commanded on; fuse intact."},
+        {"test": "Measure heater resistance per OEM service data", "obd_services": [], "pids": [], "expected": "Resistance within OEM specification."},
+        {"test": "Read Mode 06 O2 monitor/heater description if supported", "obd_services": ["06"], "pids": [], "expected": "Test completed without failing threshold; otherwise OEM test."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0171",
+      "description": "System Too Lean (Bank 1)",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_fuel_metering",
+      "related_components": [
+        {"name": "MAF sensor and intake duct", "component_category": "Engine_Components", "example_asset_ids": ["G3D-KAYQUER-CARPARTS-AIR-FILTER-STOCK"]},
+        {"name": "Fuel injector, fuel pump and filter", "component_category": "Fuel_System", "example_asset_ids": ["G3D-SIMREADY-FUELSYSTEM-FUEL-INJECTOR-A01", "G3D-SIMREADY-FUELSYSTEM-FUEL-PUMP-ASSEMBLY-B01"]},
+        {"name": "Vacuum hoses, PCV and intake manifold gaskets", "component_category": "Fuel_System", "example_asset_ids": ["G3D-SIMREADY-FUELSYSTEM-INTAKE-MANIFOLD-A01"]},
+        {"name": "Oxygen sensor / exhaust", "component_category": "Sensors_And_Electronics", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["Rough idle or misfire", "Hesitation or lack of power", "Higher fuel economy? usually poor economy on some engines", "Fuel trims positive at idle or under load"],
+      "possible_causes": [
+        {"cause": "Vacuum/intake leak after the MAF sensor (hose, PCV, gasket, brake booster)", "likelihood": "possible", "confirmed": false},
+        {"cause": "Dirty or under-reporting MAF sensor", "likelihood": "possible", "confirmed": false},
+        {"cause": "Low fuel pressure from weak pump, clogged filter or regulator", "likelihood": "possible", "confirmed": false},
+        {"cause": "Restricted injector or faulty upstream O2 reading lean", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Record short- and long-term fuel trims at idle, 1500 rpm and 2500 rpm", "obd_services": ["01"], "pids": ["06", "07", "0C", "0B", "10"], "expected": "Positive trims that may reduce at higher RPM point toward a leak; compare with OEM limits."},
+        {"test": "Perform an intake smoke test or propane test around hoses, PCV and gaskets", "obd_services": [], "pids": [], "expected": "No leak or idle change when vapor is applied."},
+        {"test": "Measure fuel rail pressure and delivery per OEM data", "obd_services": ["01"], "pids": ["0A", "23", "59", "5E"], "expected": "Fuel pressure/rate within OEM range under load; otherwise inspect pump/filter."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0172",
+      "description": "System Too Rich (Bank 1)",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_fuel_metering",
+      "related_components": [
+        {"name": "Fuel injector and fuel pressure regulator", "component_category": "Fuel_System", "example_asset_ids": ["G3D-SIMREADY-FUELSYSTEM-FUEL-INJECTOR-A01"]},
+        {"name": "MAF sensor and air filter", "component_category": "Engine_Components", "example_asset_ids": ["G3D-KAYQUER-CARPARTS-AIR-FILTER-STOCK"]},
+        {"name": "EVAP purge valve and canister", "component_category": "Fuel_System", "example_asset_ids": []},
+        {"name": "Upstream oxygen sensor", "component_category": "Sensors_And_Electronics", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["Black smoke or strong fuel smell", "Rough idle or flooded start", "Worse fuel economy", "Fuel trims negative"],
+      "possible_causes": [
+        {"cause": "Leaking fuel injector or faulty fuel pressure regulator (high pressure)", "likelihood": "possible", "confirmed": false},
+        {"cause": "MAF over-reporting airflow", "likelihood": "possible", "confirmed": false},
+        {"cause": "EVAP purge valve stuck open or fuel-contaminated purge line", "likelihood": "possible", "confirmed": false},
+        {"cause": "Restricted air filter or intake", "likelihood": "possible", "confirmed": false},
+        {"cause": "Faulty upstream O2 sensor reading rich", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Record fuel trims, MAF, MAP and engine temperature at idle and raised RPM", "obd_services": ["01"], "pids": ["06", "07", "10", "0B", "05", "0C"], "expected": "Negative trims; check if they clear at higher RPM or persist."},
+        {"test": "Read fuel pressure and commanded/actual purge if PIDs are supported", "obd_services": ["01"], "pids": ["0A", "23", "59", "2E", "32"], "expected": "Pressure within OEM range and purge valve closed at idle."},
+        {"test": "Perform injector leak/balance check and inspect air filter", "obd_services": ["08", "06"], "pids": [], "expected": "No leaking injector; filter clean."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0201",
+      "description": "Injector Circuit/Open - Cylinder 1",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_fuel_injector_circuit",
+      "related_components": [
+        {"name": "Fuel injector cylinder 1", "component_category": "Fuel_System", "example_asset_ids": ["G3D-SIMREADY-FUELSYSTEM-FUEL-INJECTOR-A01"]},
+        {"name": "Injector harness/connector and ECM driver", "component_category": "Electrical_Components", "example_asset_ids": ["G3D-SIMREADY-ELECTRICALSYSTEM-ENGINE-CONTROL-MODULE-A01"]}
+      ],
+      "common_symptoms": ["Misfire on cylinder 1", "Rough idle/shake", "Fuel smell or poor power", "Cylinder misfire counter"],
+      "possible_causes": [
+        {"cause": "Open injector coil winding", "likelihood": "possible", "confirmed": false},
+        {"cause": "Injector wiring/connector open or short", "likelihood": "possible", "confirmed": false},
+        {"cause": "ECM injector driver fault", "likelihood": "possible", "confirmed": false},
+        {"cause": "Blown injector fuse if individually fused", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read misfire status and fuel trims at idle; compare cylinders", "obd_services": ["01", "06"], "pids": ["06", "07", "0C", "0B"], "expected": "Misfire counter or trim shift localized to cylinder 1."},
+        {"test": "Measure injector resistance and check voltage pulse/connector per OEM data", "obd_services": [], "pids": [], "expected": "Resistance within OEM range and pulsing signal present."},
+        {"test": "Swap injector/coil/plug with a neighbouring cylinder to localize the fault (record before/after counters)", "obd_services": ["06"], "pids": [], "expected": "Misfire follows the swapped component only if that component is the cause; still a test, not confirmation until verified."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0300",
+      "description": "Random / Multiple Cylinder Misfire Detected",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_ignition_misfire",
+      "related_components": [
+        {"name": "Spark plugs and ignition coils", "component_category": "Engine_Components", "example_asset_ids": ["G3D-SIMREADY-ENGINECOMPONENT-SPARK-PLUG-B01"]},
+        {"name": "Fuel injectors and fuel pressure", "component_category": "Fuel_System", "example_asset_ids": ["G3D-SIMREADY-FUELSYSTEM-FUEL-INJECTOR-A01"]},
+        {"name": "Intake, MAF and vacuum system", "component_category": "Engine_Components", "example_asset_ids": ["G3D-KAYQUER-CARPARTS-AIR-FILTER-STOCK"]}
+      ],
+      "common_symptoms": ["Rough idle", "Shaking or hesitation under acceleration", "Flashing or steady check-engine light", "Loss of power", "Fuel smell"],
+      "possible_causes": [
+        {"cause": "Worn or incorrect spark plugs", "likelihood": "possible", "confirmed": false},
+        {"cause": "Weak/failing ignition coil(s)", "likelihood": "possible", "confirmed": false},
+        {"cause": "Vacuum leak or unmetered air", "likelihood": "possible", "confirmed": false},
+        {"cause": "Low fuel pressure or clogged fuel filter", "likelihood": "possible", "confirmed": false},
+        {"cause": "Mechanical fault (compression, valve, timing, head gasket)", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Record the freeze frame (Mode 02) and live RPM/load/MAF/fuel trims during the misfire", "obd_services": ["01", "02"], "pids": ["0C", "04", "10", "06", "07", "0B", "05"], "expected": "Capture exact conditions (RPM, load, temperature) when the code set."},
+        {"test": "Read Mode 06 misfire counters per cylinder where supported", "obd_services": ["06"], "pids": [], "expected": "Counters identify affected cylinders or confirm random distribution."},
+        {"test": "Inspect spark plugs/coils and perform a compression or relative compression test", "obd_services": [], "pids": [], "expected": "Plugs/coils in specification; compression balanced within OEM limits."},
+        {"test": "Check fuel delivery and intake smoke test", "obd_services": [], "pids": [], "expected": "Fuel pressure and airflow within specifications; no leak."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0301",
+      "description": "Cylinder 1 Misfire Detected",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_ignition_misfire",
+      "related_components": [
+        {"name": "Spark plug cylinder 1 and ignition coil", "component_category": "Engine_Components", "example_asset_ids": ["G3D-SIMREADY-ENGINECOMPONENT-SPARK-PLUG-B01"]},
+        {"name": "Fuel injector cylinder 1", "component_category": "Fuel_System", "example_asset_ids": ["G3D-SIMREADY-FUELSYSTEM-FUEL-INJECTOR-A01"]}
+      ],
+      "common_symptoms": ["Shake at idle", "Misfire counter on cylinder 1", "Power loss", "Fuel smell"],
+      "possible_causes": [
+        {"cause": "Faulty spark plug or ignition coil on cylinder 1", "likelihood": "possible", "confirmed": false},
+        {"cause": "Injector/fuel delivery fault on cylinder 1", "likelihood": "possible", "confirmed": false},
+        {"cause": "Vacuum/intake leak local to cylinder 1", "likelihood": "possible", "confirmed": false},
+        {"cause": "Mechanical fault on cylinder 1 (compression, valve, head gasket)", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read freeze frame and Mode 06 per-cylinder misfire counters", "obd_services": ["02", "06"], "pids": ["0C", "04", "05", "06", "07"], "expected": "Misfire localized to cylinder 1."},
+        {"test": "Swap coil/plug with another cylinder and observe whether the misfire moves (record evidence)", "obd_services": ["06"], "pids": [], "expected": "Misfire moves with a faulty component only; this is a diagnostic test, not automatic confirmation."},
+        {"test": "Perform compression/leak-down and injector balance test on cylinder 1", "obd_services": ["08"], "pids": [], "expected": "Compression and injector response within OEM limits."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0302",
+      "description": "Cylinder 2 Misfire Detected",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_ignition_misfire",
+      "related_components": [
+        {"name": "Spark plug cylinder 2 and ignition coil", "component_category": "Engine_Components", "example_asset_ids": ["G3D-SIMREADY-ENGINECOMPONENT-SPARK-PLUG-B01"]},
+        {"name": "Fuel injector cylinder 2", "component_category": "Fuel_System", "example_asset_ids": ["G3D-SIMREADY-FUELSYSTEM-FUEL-INJECTOR-A01"]}
+      ],
+      "common_symptoms": ["Shake at idle", "Misfire counter on cylinder 2", "Power loss"],
+      "possible_causes": [
+        {"cause": "Faulty spark plug or ignition coil on cylinder 2", "likelihood": "possible", "confirmed": false},
+        {"cause": "Injector/fuel delivery fault on cylinder 2", "likelihood": "possible", "confirmed": false},
+        {"cause": "Vacuum/intake leak local to cylinder 2", "likelihood": "possible", "confirmed": false},
+        {"cause": "Mechanical fault on cylinder 2 (compression, valve, head gasket)", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read freeze frame and Mode 06 per-cylinder misfire counters", "obd_services": ["02", "06"], "pids": ["0C", "04", "05", "06", "07"], "expected": "Misfire localized to cylinder 2."},
+        {"test": "Swap coil/plug with another cylinder and record whether the misfire moves", "obd_services": ["06"], "pids": [], "expected": "Misfire moves with a faulty component only."},
+        {"test": "Compression/leak-down and injector balance test on cylinder 2", "obd_services": ["08"], "pids": [], "expected": "Compression and injector response within OEM limits."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0325",
+      "description": "Knock Sensor 1 Circuit Malfunction (Bank 1 or Single Sensor)",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_ignition_knock",
+      "related_components": [
+        {"name": "Knock sensor", "component_category": "Sensors_And_Electronics", "example_asset_ids": []},
+        {"name": "Knock sensor wiring/shield and mounting bolt", "component_category": "Electrical_Components", "example_asset_ids": []},
+        {"name": "ECM", "component_category": "Electrical_Components", "example_asset_ids": ["G3D-SIMREADY-ELECTRICALSYSTEM-ENGINE-CONTROL-MODULE-A01"]}
+      ],
+      "common_symptoms": ["Reduced power and retarded ignition timing", "Check-engine light", "Audible knock under load (only if mechanical knock exists)"],
+      "possible_causes": [
+        {"cause": "Faulty knock sensor", "likelihood": "possible", "confirmed": false},
+        {"cause": "Open/shorted sensor wiring, shield or poor connector", "likelihood": "possible", "confirmed": false},
+        {"cause": "Loose sensor mounting or incorrect torque", "likelihood": "possible", "confirmed": false},
+        {"cause": "ECM input fault", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Log timing advance and engine load at idle and under a safe, moderate load", "obd_services": ["01"], "pids": ["0E", "04", "0C", "0B", "10"], "expected": "Timing advances normally without persistent pullback."},
+        {"test": "Inspect knock sensor mounting torque and wiring/shield per OEM data", "obd_services": [], "pids": [], "expected": "Correct torque and intact wiring."},
+        {"test": "Check for mechanical engine noise or a loose accessory that can mimic knock", "obd_services": [], "pids": [], "expected": "No mechanical source of knock found."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0335",
+      "description": "Crankshaft Position Sensor A Circuit Malfunction",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_ignition_trigger",
+      "related_components": [
+        {"name": "Crankshaft position sensor", "component_category": "Sensors_And_Electronics", "example_asset_ids": []},
+        {"name": "Sensor wiring/connector and tone wheel", "component_category": "Engine_Components", "example_asset_ids": []},
+        {"name": "ECM", "component_category": "Electrical_Components", "example_asset_ids": ["G3D-SIMREADY-ELECTRICALSYSTEM-ENGINE-CONTROL-MODULE-A01"]}
+      ],
+      "common_symptoms": ["No-start or long cranking", "Engine stalls", "No RPM signal while cranking", "Intermittent power loss"],
+      "possible_causes": [
+        {"cause": "Faulty crankshaft position sensor", "likelihood": "possible", "confirmed": false},
+        {"cause": "Wiring/connector open, short or chafed harness", "likelihood": "possible", "confirmed": false},
+        {"cause": "Damaged tone wheel/reluctor or air gap", "likelihood": "possible", "confirmed": false},
+        {"cause": "ECM input or supply fault", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read RPM while cranking (Mode 01 PID 0C) and check for a signal", "obd_services": ["01"], "pids": ["0C", "42", "05"], "expected": "RPM shows a stable cranking value; no RPM points to sensor/wiring."},
+        {"test": "Inspect sensor, tone wheel, connector and harness per OEM procedure", "obd_services": [], "pids": [], "expected": "No damage, correct air gap and connector seated."},
+        {"test": "Check sensor supply/ground/signal with a scope or multimeter per OEM data", "obd_services": [], "pids": [], "expected": "Waveform/voltage within specification."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0340",
+      "description": "Camshaft Position Sensor 'A' Circuit Malfunction (Bank 1 or Single Sensor)",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_ignition_trigger",
+      "related_components": [
+        {"name": "Camshaft position sensor", "component_category": "Sensors_And_Electronics", "example_asset_ids": []},
+        {"name": "Timing chain/belt, tone wheel and wiring", "component_category": "Engine_Components", "example_asset_ids": []},
+        {"name": "ECM", "component_category": "Electrical_Components", "example_asset_ids": ["G3D-SIMREADY-ELECTRICALSYSTEM-ENGINE-CONTROL-MODULE-A01"]}
+      ],
+      "common_symptoms": ["Hard start or stall", "Rough running", "Intermittent check-engine light", "Timing correlation code may accompany it"],
+      "possible_causes": [
+        {"cause": "Faulty camshaft position sensor", "likelihood": "possible", "confirmed": false},
+        {"cause": "Wiring/connector or tone-wheel fault", "likelihood": "possible", "confirmed": false},
+        {"cause": "Jumped timing or stretched chain/belt", "likelihood": "possible", "confirmed": false},
+        {"cause": "ECM input fault", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read RPM and timing advance live; check for a crank/cam correlation code", "obd_services": ["01"], "pids": ["0C", "0E", "05", "42"], "expected": "RPM present; timing responds; record any accompanying P0016/P0340 pattern."},
+        {"test": "Inspect sensor, connector, harness and timing marks per OEM data", "obd_services": [], "pids": [], "expected": "No wiring fault; timing marks aligned."},
+        {"test": "Check sensor signal with a scope per OEM procedure", "obd_services": [], "pids": [], "expected": "Signal waveform within specification."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0401",
+      "description": "Exhaust Gas Recirculation (EGR) Flow Insufficient Detected",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_emissions_egr",
+      "related_components": [
+        {"name": "EGR valve and passages", "component_category": "Engine_Components", "example_asset_ids": []},
+        {"name": "EGR solenoid/vacuum hose or wiring", "component_category": "Electrical_Components", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["Check-engine light", "Pinging/knock under light load", "Failed emissions test", "Slightly rough idle if stuck open"],
+      "possible_causes": [
+        {"cause": "Carbon-blocked EGR passage or valve stuck closed", "likelihood": "possible", "confirmed": false},
+        {"cause": "Broken/leaking EGR vacuum hose or solenoid", "likelihood": "possible", "confirmed": false},
+        {"cause": "Faulty EGR position sensor or wiring", "likelihood": "possible", "confirmed": false},
+        {"cause": "EGR valve not receiving command from the ECM", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read commanded EGR and EGR error at idle and a safe light-load drive", "obd_services": ["01"], "pids": ["2C", "2D", "0C", "04", "0B"], "expected": "Commanded and actual/error follow each other within OEM limits."},
+        {"test": "Inspect EGR valve, passages and vacuum hoses for carbon/leaks", "obd_services": [], "pids": [], "expected": "Valve moves and passages clear."},
+        {"test": "Actuate the EGR valve with Mode 08 where supported and confirm movement", "obd_services": ["08"], "pids": [], "expected": "Valve responds when commanded; otherwise use OEM actuator test."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0420",
+      "description": "Catalyst System Efficiency Below Threshold (Bank 1)",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_emissions_catalyst",
+      "related_components": [
+        {"name": "Catalytic converter (Bank 1)", "component_category": "Exhaust_System", "example_asset_ids": []},
+        {"name": "Upstream/downstream oxygen sensors (Bank 1)", "component_category": "Sensors_And_Electronics", "example_asset_ids": []},
+        {"name": "Exhaust pipe and gaskets", "component_category": "Exhaust_System", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["Check-engine light", "Failed emissions test", "No driveability symptom on many vehicles", "Sulfur or burning smell if catalyst is overheating"],
+      "possible_causes": [
+        {"cause": "Aged or failed catalytic converter", "likelihood": "possible", "confirmed": false},
+        {"cause": "Exhaust leak before/after the catalyst affecting oxygen readings", "likelihood": "possible", "confirmed": false},
+        {"cause": "Engine running too rich/lean or misfiring (damaging the catalyst)", "likelihood": "possible", "confirmed": false},
+        {"cause": "Faulty upstream or downstream oxygen sensor", "likelihood": "possible", "confirmed": false},
+        {"cause": "Oil, coolant or unburned fuel contaminating the catalyst", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Compare upstream and downstream O2 sensor switching at idle and ~2500 rpm", "obd_services": ["01"], "pids": ["14", "24", "15", "25", "0C"], "expected": "Downstream sensor switches less than upstream when the catalyst is healthy."},
+        {"test": "Read Mode 06 catalyst monitor results where supported", "obd_services": ["06"], "pids": [], "expected": "Monitor value within OEM threshold; failed monitor supports further catalyst checks."},
+        {"test": "Check fuel trims, misfire counters and exhaust leaks before condemning the catalyst", "obd_services": ["01", "03", "06", "07"], "pids": ["06", "07", "05"], "expected": "No unresolved rich/lean/misfire or exhaust leak cause."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0430",
+      "description": "Catalyst System Efficiency Below Threshold (Bank 2)",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_emissions_catalyst",
+      "related_components": [
+        {"name": "Catalytic converter (Bank 2)", "component_category": "Exhaust_System", "example_asset_ids": []},
+        {"name": "Upstream/downstream oxygen sensors (Bank 2)", "component_category": "Sensors_And_Electronics", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["Check-engine light", "Failed emissions test", "No driveability symptom on many vehicles"],
+      "possible_causes": [
+        {"cause": "Aged or failed Bank 2 catalytic converter", "likelihood": "possible", "confirmed": false},
+        {"cause": "Exhaust leak affecting Bank 2 oxygen readings", "likelihood": "possible", "confirmed": false},
+        {"cause": "Bank 2 rich/lean/misfire damaging the catalyst", "likelihood": "possible", "confirmed": false},
+        {"cause": "Faulty Bank 2 oxygen sensor", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Compare Bank 2 upstream and downstream O2 sensor activity and fuel trims", "obd_services": ["01"], "pids": ["15", "25", "16", "26", "08", "09", "0C"], "expected": "Downstream switching reduced relative to upstream; trims balanced."},
+        {"test": "Read Mode 06 catalyst monitor results where supported", "obd_services": ["06"], "pids": [], "expected": "Monitor value within OEM threshold."},
+        {"test": "Check Bank 2 exhaust leaks, misfire and fuel mixture before catalyst replacement", "obd_services": ["03", "07"], "pids": [], "expected": "No unresolved cause that could damage a new catalyst."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0441",
+      "description": "Evaporative Emission System Incorrect Purge Flow",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_emissions_evap",
+      "related_components": [
+        {"name": "EVAP purge valve/solenoid", "component_category": "Fuel_System", "example_asset_ids": []},
+        {"name": "Purge vacuum hose, canister and vent valve", "component_category": "Fuel_System", "example_asset_ids": []},
+        {"name": "Fuel tank and filler cap", "component_category": "Fuel_System", "example_asset_ids": ["G3D-SIMREADY-FUELSYSTEM-FUEL-TANK-C01"]}
+      ],
+      "common_symptoms": ["Check-engine light", "Slight rough idle if purge valve sticks open", "Fuel smell", "Failed EVAP monitor"],
+      "possible_causes": [
+        {"cause": "Purge valve stuck closed/open or leaking", "likelihood": "possible", "confirmed": false},
+        {"cause": "Blocked/disconnected purge vacuum hose", "likelihood": "possible", "confirmed": false},
+        {"cause": "Faulty EVAP pressure sensor or vent valve", "likelihood": "possible", "confirmed": false},
+        {"cause": "Wiring/connector fault at the purge solenoid", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read commanded purge and EVAP pressure at idle and after a safe drive cycle", "obd_services": ["01"], "pids": ["2E", "32", "54", "53", "0C"], "expected": "EVAP pressure responds to purge command within OEM behavior."},
+        {"test": "Inspect purge valve, hoses and canister; test valve for sticking or leakage", "obd_services": [], "pids": [], "expected": "Valve holds when closed, opens when actuated, hoses intact."},
+        {"test": "Run an EVAP smoke/leak test if pressure readings are inconsistent", "obd_services": [], "pids": [], "expected": "No leak; EVAP monitor can complete."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0442",
+      "description": "Evaporative Emission System Leak Detected (Small Leak)",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_emissions_evap",
+      "related_components": [
+        {"name": "Fuel filler cap and neck", "component_category": "Fuel_System", "example_asset_ids": []},
+        {"name": "EVAP hoses, purge valve and vent valve", "component_category": "Fuel_System", "example_asset_ids": []},
+        {"name": "EVAP canister and tank", "component_category": "Fuel_System", "example_asset_ids": ["G3D-SIMREADY-FUELSYSTEM-FUEL-TANK-C01"]}
+      ],
+      "common_symptoms": ["Check-engine light", "Fuel smell near the cap/canister", "Failed EVAP monitor"],
+      "possible_causes": [
+        {"cause": "Loose, damaged or non-sealing fuel filler cap (most common but not confirmed)", "likelihood": "possible", "confirmed": false},
+        {"cause": "Small crack or leak in an EVAP hose", "likelihood": "possible", "confirmed": false},
+        {"cause": "Leaking purge or vent valve", "likelihood": "possible", "confirmed": false},
+        {"cause": "Leak at the fuel tank/sender seal or filler neck", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Check filler cap seal and seating; check for stored EVAP freeze frame", "obd_services": ["02"], "pids": ["2E", "32", "54"], "expected": "Cap seals correctly and is the correct part."},
+        {"test": "Perform an EVAP smoke test focused on cap, hoses, canister and purge/vent valves", "obd_services": [], "pids": [], "expected": "No smoke leak visible."},
+        {"test": "Monitor EVAP pressure during a drive cycle after any repair", "obd_services": ["01"], "pids": ["32", "54", "53"], "expected": "EVAP monitor completes without returning P0442."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0455",
+      "description": "Evaporative Emission System Leak Detected (Large Leak)",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_emissions_evap",
+      "related_components": [
+        {"name": "Fuel filler cap, filler neck and tank", "component_category": "Fuel_System", "example_asset_ids": ["G3D-SIMREADY-FUELSYSTEM-FUEL-TANK-C01"]},
+        {"name": "EVAP hoses, purge valve and vent valve", "component_category": "Fuel_System", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["Check-engine light", "Strong fuel smell", "Failed EVAP monitor", "Whistling or hiss from the tank area"],
+      "possible_causes": [
+        {"cause": "Missing, loose or badly damaged fuel filler cap", "likelihood": "possible", "confirmed": false},
+        {"cause": "Disconnected or split EVAP hose", "likelihood": "possible", "confirmed": false},
+        {"cause": "Vent valve stuck open or damaged canister", "likelihood": "possible", "confirmed": false},
+        {"cause": "Damaged fuel tank or filler neck", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Inspect filler cap, filler neck and visible EVAP hoses first", "obd_services": [], "pids": [], "expected": "Cap present and sealing; no hose disconnected."},
+        {"test": "Read EVAP pressure and purge status, then run a smoke test if needed", "obd_services": ["01"], "pids": ["2E", "32", "54", "53"], "expected": "EVAP pressure behaves normally with purge/vent commanded."},
+        {"test": "Re-run the EVAP monitor after repair and record completion", "obd_services": ["01"], "pids": ["32", "54", "53"], "expected": "Monitor completes; code does not return."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0500",
+      "description": "Vehicle Speed Sensor 'A' Malfunction",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "vehicle_speed_idle",
+      "related_components": [
+        {"name": "Vehicle speed sensor / ABS wheel speed sensors", "component_category": "Sensors_And_Electronics", "example_asset_ids": []},
+        {"name": "Wiring, tone ring and ABS/TCU module", "component_category": "Electrical_Components", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["Speedometer inaccurate or dead", "No shift or harsh shifting", "ABS/traction light with other codes", "Speed PID reads zero while moving"],
+      "possible_causes": [
+        {"cause": "Faulty vehicle speed sensor or wheel speed sensor", "likelihood": "possible", "confirmed": false},
+        {"cause": "Wiring/connector or tone ring damage", "likelihood": "possible", "confirmed": false},
+        {"cause": "ABS module or transmission control module fault", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Log Mode 01 vehicle speed on a safe drive and compare with a known reference (GPS/marked distance)", "obd_services": ["01"], "pids": ["0D", "0C", "0B"], "expected": "Speed PID tracks actual road speed."},
+        {"test": "Read all ABS and transmission codes with an OEM-capable scan if available", "obd_services": ["03", "07"], "pids": [], "expected": "Identify whether a wheel speed sensor or ABS module code is also stored."},
+        {"test": "Inspect speed sensor, tone ring, wiring and connectors per OEM location", "obd_services": [], "pids": [], "expected": "No damage or wiring fault."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0507",
+      "description": "Idle Control System RPM Higher Than Expected",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "vehicle_speed_idle",
+      "related_components": [
+        {"name": "Throttle body, idle air control and intake manifold", "component_category": "Fuel_System", "example_asset_ids": ["G3D-SIMREADY-FUELSYSTEM-INTAKE-MANIFOLD-A01"]},
+        {"name": "Vacuum hoses, PCV and gaskets", "component_category": "Engine_Components", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["High idle at warm-up", "Idle hangs when coasting", "Engine surge at idle"],
+      "possible_causes": [
+        {"cause": "Vacuum/intake leak after the throttle", "likelihood": "possible", "confirmed": false},
+        {"cause": "Carbon-stuck throttle body or idle air control valve", "likelihood": "possible", "confirmed": false},
+        {"cause": "Mis-adjusted throttle stop/cable or incorrect throttle learning", "likelihood": "possible", "confirmed": false},
+        {"cause": "PCV valve stuck open or brake booster leak", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read idle RPM, commanded throttle and fuel trims at warm idle", "obd_services": ["01"], "pids": ["0C", "11", "05", "0B", "06", "07"], "expected": "Idle RPM within OEM range and throttle/trims normal."},
+        {"test": "Inspect throttle body/idle valve for carbon and check PCV/brake booster hoses", "obd_services": [], "pids": [], "expected": "Clean valve, no vacuum leak."},
+        {"test": "Check throttle adaptation/learning per OEM procedure after cleaning", "obd_services": [], "pids": [], "expected": "Idle returns within specification."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null
+    },
+    {
+      "code": "P0601",
+      "description": "Internal Control Module Memory Check Sum Error (Powertrain Control Module)",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "engine_controls_ecu",
+      "related_components": [
+        {"name": "ECM/PCM", "component_category": "Electrical_Components", "example_asset_ids": ["G3D-SIMREADY-ELECTRICALSYSTEM-ENGINE-CONTROL-MODULE-A01", "G3D-KAYQUER-CARPARTS-ENGINE-CONTROL-UNIT-N1"]},
+        {"name": "Battery, power and ground grounds", "component_category": "Electrical_Components", "example_asset_ids": ["G3D-MINT-COMP-CAR-BATTERY"]}
+      ],
+      "common_symptoms": ["Check-engine light", "No-start or intermittent stall", "Other module/U codes", "Limp mode"],
+      "possible_causes": [
+        {"cause": "Internal ECM memory/checksum failure", "likelihood": "possible", "confirmed": false},
+        {"cause": "Low battery voltage or voltage drop during cranking", "likelihood": "possible", "confirmed": false},
+        {"cause": "Poor ECM ground/connection or power after a jump start", "likelihood": "possible", "confirmed": false},
+        {"cause": "Corrupted software/calibration after a partial update", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Record control-module voltage at rest, key-on and during cranking", "obd_services": ["01"], "pids": ["42", "0C"], "expected": "Battery/charging voltage within OEM range."},
+        {"test": "Read calibration ID and CVN (Mode 09 PID 04 and 06) and record them before any reprogramming", "obd_services": ["09"], "pids": ["04", "06", "02"], "expected": "Recorded baseline; compare in-range if a service bulletin lists expected values."},
+        {"test": "Check ECM power, ground and connectors per OEM data; clear may not be appropriate before recording everything", "obd_services": [], "pids": [], "expected": "No voltage-drop or connection fault."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null,
+      "safety_notes": "Read and record freeze frame and permanent codes before clearing. Clearing is not a repair and can erase evidence."
+    },
+    {
+      "code": "P0700",
+      "description": "Transmission Control System Malfunction",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "transmission",
+      "related_components": [
+        {"name": "Transmission control module (TCM)", "component_category": "Electrical_Components", "example_asset_ids": []},
+        {"name": "Transmission harness, solenoids and fluid", "component_category": "Transmission_Components", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["Check-engine light with transmission warning", "Limp mode / stuck gear", "Harsh or delayed shifting", "No shift"],
+      "possible_causes": [
+        {"cause": "Transmission-specific DTC stored in the TCM (P0700 is a request to read TCM codes)", "likelihood": "possible", "confirmed": false},
+        {"cause": "TCM power/ground or CAN communication fault", "likelihood": "possible", "confirmed": false},
+        {"cause": "Low transmission fluid or internal mechanical/hydraulic fault", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read TCM-specific codes with an OEM/enhanced scanner; record them; generic Mode 03 only shows P0700", "obd_services": ["03", "07", "0A"], "pids": [], "expected": "The TCM code identifies the actual subsystem; without it P0700 is not a diagnosis."},
+        {"test": "Check transmission fluid level and condition per OEM procedure (engine running, temperature correct)", "obd_services": ["01"], "pids": ["05"], "expected": "Fluid at correct level and not burnt."},
+        {"test": "Check TCM power, ground and CAN continuity per OEM wiring diagram", "obd_services": [], "pids": [], "expected": "No power/ground or wiring fault."}
+      ],
+      "source_refs": ["src-wikipedia-obd", "src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null,
+      "generic_obd_access": "Generic OBD-II Mode 03 may show only P0700; TCM codes usually require enhanced/OEM diagnostics."
+    },
+    {
+      "code": "P0715",
+      "description": "Input/Turbine Speed Sensor 'A' Circuit",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "transmission",
+      "related_components": [
+        {"name": "Input/turbine speed sensor", "component_category": "Transmission_Components", "example_asset_ids": []},
+        {"name": "Transmission wiring, tone ring and TCM", "component_category": "Transmission_Components", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["Harsh shifts", "No or late shift", "Limp mode", "Turbine speed reading missing"],
+      "possible_causes": [
+        {"cause": "Faulty input/turbine speed sensor", "likelihood": "possible", "confirmed": false},
+        {"cause": "Wiring/connector or tone ring fault", "likelihood": "possible", "confirmed": false},
+        {"cause": "TCM input fault", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read TCM live data for input/turbine speed vs output speed with an OEM/enhanced scanner", "obd_services": [], "pids": [], "expected": "Sensor speed tracks engine speed/turbine output within OEM behavior."},
+        {"test": "Check sensor resistance/signal and wiring per OEM data", "obd_services": [], "pids": [], "expected": "Signal within specification."},
+        {"test": "Check transmission fluid level/condition", "obd_services": [], "pids": [], "expected": "Fluid correct; no evidence of contamination."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null,
+      "generic_obd_access": "Transmission subsystem data usually requires enhanced/OEM diagnostics."
+    },
+    {
+      "code": "P0740",
+      "description": "Torque Converter Clutch Circuit Malfunction",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "transmission",
+      "related_components": [
+        {"name": "Torque converter clutch solenoid and valve body", "component_category": "Transmission_Components", "example_asset_ids": []},
+        {"name": "Transmission fluid and TCM wiring", "component_category": "Transmission_Components", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["Shudder at constant speed", "Poor fuel economy", "TCC not engaging", "Overheating or slipping"],
+      "possible_causes": [
+        {"cause": "TCC solenoid or valve body fault", "likelihood": "possible", "confirmed": false},
+        {"cause": "Wiring/connector/TCM driver fault", "likelihood": "possible", "confirmed": false},
+        {"cause": "Low/dirty fluid or torque converter mechanical fault", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read TCM data: TCC slip, input/output speed and line pressure where available", "obd_services": [], "pids": [], "expected": "Slip within OEM specification when TCC is commanded on."},
+        {"test": "Check TCC solenoid resistance and wiring per OEM data", "obd_services": [], "pids": [], "expected": "Resistance within specification."},
+        {"test": "Check transmission fluid level/condition and service history", "obd_services": [], "pids": [], "expected": "Fluid correct."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null,
+      "generic_obd_access": "Transmission subsystem data usually requires enhanced/OEM diagnostics."
+    },
+    {
+      "code": "P0750",
+      "description": "Shift Solenoid 'A' Malfunction",
+      "category": "P",
+      "system": "powertrain",
+      "subsystem": "transmission",
+      "related_components": [
+        {"name": "Shift solenoid A and valve body", "component_category": "Transmission_Components", "example_asset_ids": []},
+        {"name": "TCM wiring and transmission fluid", "component_category": "Transmission_Components", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["Harsh or missing shifts", "Limp mode", "Wrong gear held", "Delayed engagement"],
+      "possible_causes": [
+        {"cause": "Shift solenoid A electrical failure", "likelihood": "possible", "confirmed": false},
+        {"cause": "Wiring/connector fault at solenoid or TCM", "likelihood": "possible", "confirmed": false},
+        {"cause": "Valve body/hydraulic stick or contaminated fluid", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read TCM data and shift solenoid command/feedback with an OEM/enhanced scanner", "obd_services": [], "pids": [], "expected": "Solenoid command and gear ratio match OEM behavior for each commanded shift."},
+        {"test": "Measure shift solenoid A resistance and check wiring per OEM data", "obd_services": [], "pids": [], "expected": "Resistance within specification."},
+        {"test": "Check transmission fluid condition and service history", "obd_services": [], "pids": [], "expected": "Fluid at correct level and not burnt."}
+      ],
+      "source_refs": ["src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null,
+      "generic_obd_access": "Transmission subsystem data usually requires enhanced/OEM diagnostics."
+    },
+    {
+      "code": "U0100",
+      "description": "Lost Communication With ECM/PCM 'A'",
+      "category": "U",
+      "system": "network",
+      "subsystem": "can_communication",
+      "related_components": [
+        {"name": "ECM/PCM power, ground and connectors", "component_category": "Electrical_Components", "example_asset_ids": ["G3D-SIMREADY-ELECTRICALSYSTEM-ENGINE-CONTROL-MODULE-A01"]},
+        {"name": "CAN bus harness and termination", "component_category": "Electrical_Components", "example_asset_ids": []},
+        {"name": "Battery and charging voltage", "component_category": "Electrical_Components", "example_asset_ids": ["G3D-MINT-COMP-CAR-BATTERY"]}
+      ],
+      "common_symptoms": ["Several warning lights on", "No start or stall", "Multiple modules offline", "No scan-tool response from ECM"],
+      "possible_causes": [
+        {"cause": "CAN bus wiring/connector or open circuit", "likelihood": "possible", "confirmed": false},
+        {"cause": "ECM power/ground or connector fault", "likelihood": "possible", "confirmed": false},
+        {"cause": "Low battery/charging voltage", "likelihood": "possible", "confirmed": false},
+        {"cause": "Faulty ECM or another module loading/disturbing the bus", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Check battery voltage and charging at rest/key-on and verify ECM responds to Mode 01", "obd_services": ["01"], "pids": ["42", "0C"], "expected": "Voltage normal; ECM responds with a PID answer."},
+        {"test": "Read all module codes with an OEM-capable scan and record which modules are offline", "obd_services": ["03", "07"], "pids": [], "expected": "Map of online/offline modules; additional U codes."},
+        {"test": "Check CAN bus continuity/termination, ECM power/ground and connectors per OEM wiring diagram", "obd_services": [], "pids": [], "expected": "Bus and power/ground within specification."}
+      ],
+      "source_refs": ["src-wikipedia-obd", "src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null,
+      "generic_obd_access": "Network codes may require enhanced/OEM diagnostics and CAN access; not all are available through every adapter."
+    },
+    {
+      "code": "U0122",
+      "description": "Lost Communication With Vehicle Dynamics Control Module",
+      "category": "U",
+      "system": "network",
+      "subsystem": "can_communication",
+      "related_components": [
+        {"name": "ABS/vehicle dynamics control module", "component_category": "Electrical_Components", "example_asset_ids": []},
+        {"name": "ABS fuses/relays, CAN wiring and power/ground", "component_category": "Electrical_Components", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["ABS/traction/ESP light on", "Multiple chassis codes", "Stability control unavailable", "Other U codes"],
+      "possible_causes": [
+        {"cause": "ABS/VDC module power/ground or fuse/relay fault", "likelihood": "possible", "confirmed": false},
+        {"cause": "CAN bus wiring/connector fault", "likelihood": "possible", "confirmed": false},
+        {"cause": "Faulty ABS/VDC module", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Check ABS/VDC fuses, relays, power and grounds per OEM data", "obd_services": [], "pids": [], "expected": "Power/ground present at module."},
+        {"test": "Read ABS/VDC module codes and live wheel-speed data with an OEM/enhanced scanner", "obd_services": [], "pids": [], "expected": "Module responds; identify any internal code."},
+        {"test": "Check CAN wiring/continuity between modules", "obd_services": ["01"], "pids": ["42"], "expected": "Communication restored; no bus fault."}
+      ],
+      "source_refs": ["src-wikipedia-obd", "src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null,
+      "generic_obd_access": "Network and chassis module communication diagnostics may require enhanced/OEM diagnostics."
+    },
+    {
+      "code": "C0035",
+      "description": "Left Front Wheel Speed Sensor Circuit",
+      "category": "C",
+      "system": "chassis",
+      "subsystem": "abs_wheel_speed",
+      "related_components": [
+        {"name": "Left front wheel speed sensor and harness", "component_category": "Sensors_And_Electronics", "example_asset_ids": []},
+        {"name": "Hub bearing/tone ring and ABS module", "component_category": "Chassis_Components", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["ABS light on", "Traction/stability light on", "Speedometer or ABS data missing for left front", "ABS activates at low speed"],
+      "possible_causes": [
+        {"cause": "Faulty left front wheel speed sensor", "likelihood": "possible", "confirmed": false},
+        {"cause": "Harness/connector open or chafed near the strut", "likelihood": "possible", "confirmed": false},
+        {"cause": "Damaged tone ring/hub bearing or debris on the sensor", "likelihood": "possible", "confirmed": false},
+        {"cause": "ABS module input fault", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read left-front wheel speed live with an OEM/enhanced ABS scan while rotating the wheel by hand or rolling safely", "obd_services": [], "pids": [], "expected": "Speed present and consistent with the other front wheel."},
+        {"test": "Inspect sensor, harness, connector, hub and tone ring", "obd_services": [], "pids": [], "expected": "No chafing, debris or damaged ring."},
+        {"test": "Measure sensor resistance/signal per OEM data", "obd_services": [], "pids": [], "expected": "Within specification."}
+      ],
+      "source_refs": ["src-wikipedia-obd", "src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null,
+      "generic_obd_access": "Chassis/ABS codes and wheel-speed data usually require enhanced/OEM diagnostics; generic OBD-II may not show C0035 on every vehicle."
+    },
+    {
+      "code": "C0040",
+      "description": "Right Front Wheel Speed Sensor Circuit",
+      "category": "C",
+      "system": "chassis",
+      "subsystem": "abs_wheel_speed",
+      "related_components": [
+        {"name": "Right front wheel speed sensor and harness", "component_category": "Sensors_And_Electronics", "example_asset_ids": []},
+        {"name": "Hub bearing/tone ring and ABS module", "component_category": "Chassis_Components", "example_asset_ids": []}
+      ],
+      "common_symptoms": ["ABS light on", "Traction/stability light on", "Speedometer or ABS data missing for right front", "ABS activates at low speed"],
+      "possible_causes": [
+        {"cause": "Faulty right front wheel speed sensor", "likelihood": "possible", "confirmed": false},
+        {"cause": "Harness/connector open or chafed near the strut", "likelihood": "possible", "confirmed": false},
+        {"cause": "Damaged tone ring/hub bearing or debris on the sensor", "likelihood": "possible", "confirmed": false},
+        {"cause": "ABS module input fault", "likelihood": "possible", "confirmed": false}
+      ],
+      "recommended_diagnostic_tests": [
+        {"test": "Read right-front wheel speed live with an OEM/enhanced ABS scan while rotating the wheel by hand or rolling safely", "obd_services": [], "pids": [], "expected": "Speed present and consistent with the other front wheel."},
+        {"test": "Inspect sensor, harness, connector, hub and tone ring", "obd_services": [], "pids": [], "expected": "No chafing, debris or damaged ring."},
+        {"test": "Measure sensor resistance/signal per OEM data", "obd_services": [], "pids": [], "expected": "Within specification."}
+      ],
+      "source_refs": ["src-wikipedia-obd", "src-wikipedia-obd-pids", "src-sae-j2012-secondary"],
+      "evidence_quality": "standard_definition_secondary",
+      "verification_status": "generic_definition_only",
+      "confirmed_fault": null,
+      "generic_obd_access": "Chassis/ABS codes and wheel-speed data usually require enhanced/OEM diagnostics; generic OBD-II may not show C0040 on every vehicle."
+    }
+  ]
+}

@@ -1,0 +1,379 @@
+{
+  "schema_version": "1.0",
+  "workstream": "obd-ai-diagnostics-preparation",
+  "evidence_date": "2026-12-18",
+  "note": "Source register shared by Workstreams A-D. A source is listed only when it was read or is an existing in-repository record. 'accessed' means the URL was fetched in this workstream on the evidence date; it does not mean the source is complete, current or authoritative. No compatibility, acquisition or repair claim is made from a source that does not state it.",
+  "sources": [
+    {
+      "source_id": "src-wikipedia-obd",
+      "title": "On-board diagnostics — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/On-board_diagnostics",
+      "publisher": "Wikimedia Foundation",
+      "source_type": "tertiary_encyclopedia_article",
+      "accessed": "2026-12-18",
+      "used_by": ["workstream_b", "workstream_c", "workstream_d"],
+      "supports": [
+        "OBD-II connector J1962 pinout (pins 2/10 J1850, 6/14 CAN, 7/15 K/L-line, 4/5 grounds, 16 battery)",
+        "the five OBD-II signalling protocols and their nominal bit rates",
+        "SAE J1979 service/mode list (01-0A) and service 09 PIDs (VIN, CALID, CVN)",
+        "DTC first-character categories (P/C/B/U) and second-character 0-3 meaning",
+        "historical and regulatory context (OBD-II, EOBD, JOBD, ADR, GB 18352 cited)",
+        "SAE/ISO standards list (J1962, J1850, J1978, J1979, J2012, J2284, ISO 9141, ISO 14230, ISO 15031, ISO 15765)"
+      ],
+      "licence_note": "Wikipedia text is available under CC BY-SA; facts are used here with attribution to the article URL. No Wikipedia text is redistributed verbatim as a dataset.",
+      "evidence_quality": "tertiary_encyclopedia_with_citations",
+      "limitations": "Secondary compilation; not the official standards text. Some statements are uncited; exact manufacturer implementations and pin usage vary.",
+      "workstream_claims_using_it": [
+        "protocol standards are candidates to probe at runtime, not a per-vehicle support claim",
+        "DTC category layout is generic SAE layout, not a vehicle-specific definition"
+      ]
+    },
+    {
+      "source_id": "src-wikipedia-obd-pids",
+      "title": "OBD-II PIDs — Wikipedia (redirected from Table of OBD-II Codes)",
+      "url": "https://en.wikipedia.org/wiki/OBD-II_PIDs",
+      "publisher": "Wikimedia Foundation",
+      "source_type": "tertiary_encyclopedia_article",
+      "accessed": "2026-12-18",
+      "used_by": ["workstream_b", "workstream_c"],
+      "supports": [
+        "service/mode table 01-0A with short descriptions",
+        "standard PID names and units for service 01 (e.g. 05 coolant temperature, 0C engine speed, 10 MAF, 06/07 fuel trims, 0D vehicle speed, 42 control module voltage, 2F fuel level, 5C oil temperature)",
+        "service 09 PIDs 02 VIN, 04 CALID, 06 CVN, 0A ECU name",
+        "service 01 PID 1C enumerated OBD standards values (1-35)",
+        "service 01 PID 01 monitor status bit layout and service 03/07/0A DTC status semantics",
+        "DTC 2-byte encoding (category in top two bits, 14-bit number)",
+        "CAN 11-bit functional query ID 7DFh and response IDs 7E8h-7EFh"
+      ],
+      "licence_note": "Wikipedia text is available under CC BY-SA; facts are used with attribution to the article URL.",
+      "evidence_quality": "tertiary_encyclopedia_with_citations",
+      "limitations": "Secondary compilation; some table rows have known gaps or notes. Manufacturer-defined PIDs and OEM DTC descriptions are not covered and need OEM service data.",
+      "workstream_claims_using_it": [
+        "PID names and service numbers in diagnostic test steps",
+        "runtime ECU identification uses Mode 09 PIDs 02/04/06/0A and Mode 01 PID 1C, never a hardcoded vehicle compatibility table"
+      ]
+    },
+    {
+      "source_id": "src-sae-j2012-secondary",
+      "title": "SAE J2012 — Diagnostic Trouble Code Definitions (standard reference, cited by Wikipedia; standard text not accessed directly)",
+      "url": "https://www.sae.org/standards/content/j2012_201612/",
+      "publisher": "SAE International",
+      "source_type": "standard_reference_via_secondary_source",
+      "accessed": null,
+      "used_by": ["workstream_b"],
+      "supports": [
+        "existence of the generic DTC definition standard named by Wikipedia"
+      ],
+      "evidence_quality": "standard_reference_via_secondary_source",
+      "limitations": "The official standard document was not purchased or read. Generic code names in the knowledge base are the widely published generic names and must be checked against the current SAE J2012 digital annex before production use.",
+      "workstream_claims_using_it": [
+        "DTC descriptions are labelled generic definitions, not verified OEM definitions"
+      ]
+    },
+    {
+      "source_id": "src-sae-j1979-secondary",
+      "title": "SAE J1979 — E/E Diagnostic Test Modes (standard reference, cited by Wikipedia; standard text not accessed directly)",
+      "url": "https://www.sae.org/standards/content/j1979_201702/",
+      "publisher": "SAE International",
+      "source_type": "standard_reference_via_secondary_source",
+      "accessed": null,
+      "used_by": ["workstream_b", "workstream_c"],
+      "supports": [
+        "existence of the diagnostic test modes standard named by Wikipedia"
+      ],
+      "evidence_quality": "standard_reference_via_secondary_source",
+      "limitations": "The official standard document was not read directly; mode/PID semantics are taken from the Wikipedia secondary table.",
+      "workstream_claims_using_it": [
+        "the app must not assume every PID or service is supported on every vehicle"
+      ]
+    },
+    {
+      "source_id": "src-wikipedia-iran-khodro",
+      "title": "Iran Khodro — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Iran_Khodro",
+      "publisher": "Wikimedia Foundation",
+      "source_type": "tertiary_encyclopedia_article_with_maintenance_notice",
+      "accessed": "2026-12-18",
+      "used_by": ["workstream_d"],
+      "supports": [
+        "IKCO model timeline and production ranges (Samand 2001-2022, Soren 2007-2019, Runna 2012-2020, Dena 2014-2021, Arisun 2014-2020, Arisun 2 2021-, Dena+ 2016-, Dena+ turbo 2017-, Soren+ 2019-, Runna+ 2019-, Tara 2020-, Reera 2024-)",
+        "engine families used by IKCO models: PSA XU7, PSA TU3, PSA TU5, IKCO EF family, TU5-Plus, XU7-Plus, EF7-Plus, 3FX",
+        "IKCO product relationships incl. Peugeot 206/207i/405/Pars/407/ROA/RD, Renault Tondar 90 (Logan) and Captur, Suzuki Grand Vitara/Kizashi, Haima S7/S5/8S/7X",
+        "plants and joint ventures listed on the page"
+      ],
+      "licence_note": "Wikipedia text is CC BY-SA; facts are used with attribution to the article URL.",
+      "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "limitations": "The article carries multiple maintenance notices (unsourced statements, suspected LLM text). It documents models and engine families, not ECU part numbers, calibration IDs or OBD protocols. Treat every claim as secondary until checked against an IKCO service document or a vehicle read.",
+      "workstream_claims_using_it": [
+        "Iran-market model presence and engine-family candidates",
+        "never a claim that an engine or ECU is fitted to a specific trim without a source"
+      ]
+    },
+    {
+      "source_id": "src-wikipedia-ikco-samand",
+      "title": "IKCO Samand — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/IKCO_Samand",
+      "publisher": "Wikimedia Foundation",
+      "source_type": "tertiary_encyclopedia_article",
+      "accessed": "2026-12-18",
+      "used_by": ["workstream_d"],
+      "supports": [
+        "Samand production 2001-2022",
+        "Samand engines: 1.8 L XU7JP/L3, 1.8 L XU7JP4/L4, 1.6 L TU5JP4, 1.7 L EF7 (petrol and CNG variants)",
+        "Samand 5-speed manual transmission and Peugeot 405 platform"
+      ],
+      "licence_note": "Wikipedia text is CC BY-SA; facts are used with attribution to the article URL.",
+      "evidence_quality": "tertiary_encyclopedia_with_citations",
+      "limitations": "Some performance rows cite a Persian classifieds page and one engine note is uncited. Does not state ECU calibration, ECU part number or OBD protocol.",
+      "workstream_claims_using_it": [
+        "Samand engine-family candidates only; no ECU or protocol claim"
+      ]
+    },
+    {
+      "source_id": "src-wikipedia-ikco-ef-engines",
+      "title": "IKCO EF engines — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/IKCO_EF_engines",
+      "publisher": "Wikimedia Foundation",
+      "source_type": "tertiary_encyclopedia_article_with_maintenance_notice",
+      "accessed": "2026-12-18",
+      "used_by": ["workstream_d"],
+      "supports": [
+        "EF7 / EF7-TC / EF7P / EF4 / EFD engine family descriptions and production status",
+        "EF7-NA used on Samand, Soren ELX, Dena, Dena Plus; EF7-TC used on Soren ELX, Dena Plus; EF7P-NA/TC listed for Dena Plus, Reera, Tara",
+        "EF7 technical detail names ECU/calibration families: 'Bosch Calibration: ME 7.4.9NG - FC34ME' and 'Siemens Calibration: SIM2K-48VR'",
+        "EFD-NA described as installed on some Samands and Sorens"
+      ],
+      "licence_note": "Wikipedia text is CC BY-SA; facts are used with attribution to the article URL.",
+      "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "limitations": "The article needs updating and more citations. The ECU strings are described as calibrations, not as a verified ECU part number or OBD protocol. Sources cited include an IPCO PDF that was not opened here.",
+      "workstream_claims_using_it": [
+        "EF7 ECU calibration-family candidates for Samand/Soren/Dena records, explicitly marked not field-verified",
+        "no OBD protocol is derived from an ECU family name"
+      ]
+    },
+    {
+      "source_id": "src-wikipedia-saipa",
+      "title": "SAIPA — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/SAIPA",
+      "publisher": "Wikimedia Foundation",
+      "source_type": "tertiary_encyclopedia_article_with_maintenance_notice",
+      "accessed": "2026-12-18",
+      "used_by": ["workstream_d"],
+      "supports": [
+        "SAIPA current models: Saina (2016), Quik (2017), Shahin (2019), Aria (2022), Atlas (2022), Sahand (2023), Pride/Saba/151 pickup",
+        "SAIPA subsidiaries Pars Khodro and Zamyad",
+        "Pars Khodro models: Brilliance H230/H220/H330 Cross, Tondar/Tondar 90, Renault Sandero/Stepway, Pars Nova",
+        "Other models listed on the page: Kia Cerato, Kia Forte, Citroën C3-XR, Jinbei Haise, Dongfeng Rich, Zamyad Padra, Nissan Maxima/Teana/Roniz/Qashqai, Renault Koleos, Changan Eado, Citroën C3"
+      ],
+      "licence_note": "Wikipedia text is CC BY-SA; facts are used with attribution to the article URL.",
+      "evidence_quality": "tertiary_encyclopedia_with_maintenance_notice",
+      "limitations": "The Models section is explicitly unsourced. The page does not state engines, ECU variants or diagnostic protocols for these models.",
+      "workstream_claims_using_it": [
+        "Iran-market model presence for domestic/Chinese/imported records, marked as secondary"
+      ]
+    },
+    {
+      "source_id": "src-wikipedia-iran-automotive-industry",
+      "title": "Automotive industry in Iran — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Automotive_industry_in_Iran",
+      "publisher": "Wikimedia Foundation",
+      "source_type": "tertiary_encyclopedia_article",
+      "accessed": "2026-12-18",
+      "used_by": ["workstream_d"],
+      "supports": [
+        "Iran-market manufacturing landscape: IKCO and SAIPA as the two largest domestic producers",
+        "joint ventures and licensed relationships named on the page (Dongfeng, Peugeot, Citroën, Volkswagen, Nissan, Toyota, Kia, Proton, Chery, Renault, BMW, Mercedes-Benz, Daewoo, Hyundai)",
+        "market share, production and import context; second-hand import permission announced for July 2024",
+        "Iran has CNG vehicle distribution and local ECU/sensor production reported since 2020 (page cites, uncited)"
+      ],
+      "licence_note": "Wikipedia text is CC BY-SA; facts are used with attribution to the article URL.",
+      "evidence_quality": "tertiary_encyclopedia_with_citations",
+      "limitations": "Macro industry context only. It does not list diagnostic protocols, ECU part numbers or model-level fitment.",
+      "workstream_claims_using_it": [
+        "manufacturer-group classification (domestic / Chinese / imported) and market context only"
+      ]
+    },
+    {
+      "source_id": "src-repo-asset-manifest",
+      "title": "Existing repository asset records — ASSET_INDEX.json, data/components/* and per-asset metadata.json",
+      "url": "repository: ASSET_INDEX.json; data/components/*.json; 03_GENERIC_AUTOMOTIVE_COMPONENTS/*/*/metadata.json; 05_GLB_ASSETS/Complete_Vehicles/*/*/metadata.json",
+      "publisher": "Global Automotive 3D Assets repository",
+      "source_type": "in_repository_validated_manifest",
+      "accessed": "2026-12-18",
+      "used_by": ["workstream_a", "workstream_c"],
+      "supports": [
+        "asset ids, source URLs, authors, licence types, formats, dimensions, SHA-256, validation status and compatibility state for existing stored assets",
+        "category counts in README.md and data/components/*.json"
+      ],
+      "evidence_quality": "repository_manifest_verified_in_repo",
+      "limitations": "Verified as records in this repository; the original upstream source was not re-downloaded or re-hashed in this workstream. Existing metadata for SimReady assets warns that quantization-space bounds are not metres until dequantized.",
+      "workstream_claims_using_it": [
+        "all acquired asset entries in Workstream A point at existing metadata.json files; no new acquisition is claimed"
+      ]
+    },
+    {
+      "source_id": "src-repo-iran-records",
+      "title": "Existing repository Iran-market records — data/iran_vehicles/*.json and data/manufacturers/*.json",
+      "url": "repository: data/iran_vehicles/index.json; data/manufacturers/index.json",
+      "publisher": "Global Automotive 3D Assets repository",
+      "source_type": "in_repository_curated_records",
+      "accessed": "2026-12-18",
+      "used_by": ["workstream_d"],
+      "supports": [
+        "24 existing Iranian-market vehicle records and 47 manufacturer identity records",
+        "existing identity, market field, compatibility_state C and stored vehicle record pointers"
+      ],
+      "evidence_quality": "repository_manifest_verified_in_repo",
+      "limitations": "Most of these records deliberately hold null engine, generation, transmission and OEM data (state missing_evidence). Identity-only manufacturer entries carry no model, engine or ECU claim.",
+      "workstream_claims_using_it": [
+        "Workstream D preserves every existing id and upgrades only fields supported by a cited source"
+      ]
+    },
+    {
+      "source_id": "src-khronos-carconcept-readme",
+      "title": "KhronosGroup/glTF-Sample-Assets — Models/CarConcept/README.md",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/README.md",
+      "publisher": "Khronos Group",
+      "source_type": "official_repository_asset_readme",
+      "accessed": "2026-12-18",
+      "used_by": ["workstream_a"],
+      "supports": [
+        "CarConcept model licence: CC BY 4.0, © 2024 Darmstadt Graphics Group GmbH, model and textures by Eric Chadwick; Khronos logo mark notice",
+        "CarConcept named parts, pivots and material variants",
+        "source model starts from a CC0 concept car by Unity Fan on Sketchfab"
+      ],
+      "licence_note": "Model and textures CC BY 4.0; Khronos trademark/logo non-copyrightable mark.",
+      "evidence_quality": "official_repository_asset_readme",
+      "limitations": "The model is a fictional concept car without documented real-world dimensions; it is not a production-vehicle replica.",
+      "workstream_claims_using_it": [
+        "asset licence/creator and visual-only status; no vehicle compatibility claim"
+      ]
+    },
+    {
+      "source_id": "src-khronos-toycar-readme",
+      "title": "KhronosGroup/glTF-Sample-Assets — Models/ToyCar/README.md",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/README.md",
+      "publisher": "Khronos Group",
+      "source_type": "official_repository_asset_readme",
+      "accessed": "2026-12-18",
+      "used_by": ["workstream_a"],
+      "supports": [
+        "ToyCar licence: CC0 1.0, initial car model by Guido Odendahl, extension and scene composition by Eric Chadwick"
+      ],
+      "licence_note": "CC0 1.0 Universal.",
+      "evidence_quality": "official_repository_asset_readme",
+      "limitations": "Toy car model, not a production vehicle and not documented at real-world scale.",
+      "workstream_claims_using_it": [
+        "discovered candidate only; not downloaded by this workstream"
+      ]
+    },
+    {
+      "source_id": "src-khronos-sample-models-gearbox-readme",
+      "title": "KhronosGroup/glTF-Sample-Models — 2.0/GearboxAssy/README.md",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/GearboxAssy/README.md",
+      "publisher": "Khronos Group",
+      "source_type": "official_repository_asset_readme",
+      "accessed": "2026-12-18",
+      "used_by": ["workstream_a"],
+      "supports": [
+        "GearboxAssy model exists in the legacy glTF sample set; README credits Okino Computer Graphics for JT-to-COLLADA conversion"
+      ],
+      "licence_note": "The README states no licence for the model; only a conversion credit. Do not treat as CC0/CC BY until the legacy repository licence file is checked.",
+      "evidence_quality": "source_readme_no_licence_statement",
+      "limitations": "Legacy sample repository; README carries no licence statement. Therefore listed as a discovered candidate with licence_status unverified, not acquired.",
+      "workstream_claims_using_it": [
+        "discovered candidate only; no acquisition and no licence claim"
+      ]
+    },
+    {
+      "source_id": "src-khronos-sample-models-2cylinder-readme",
+      "title": "KhronosGroup/glTF-Sample-Models — 2.0/2CylinderEngine/README.md",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/2CylinderEngine/README.md",
+      "publisher": "Khronos Group",
+      "source_type": "official_repository_asset_readme",
+      "accessed": "2026-12-18",
+      "used_by": ["workstream_a"],
+      "supports": [
+        "2CylinderEngine model exists in the legacy glTF sample set; README credits Okino Computer Graphics for conversion"
+      ],
+      "licence_note": "The README states no licence for the model. Listed as discovered candidate with licence_status unverified.",
+      "evidence_quality": "source_readme_no_licence_statement",
+      "limitations": "No licence statement in README; original CAD source and redistribution terms need verification before any download is stored.",
+      "workstream_claims_using_it": [
+        "discovered candidate only; engine reference asset, not a vehicle-specific part"
+      ]
+    },
+    {
+      "source_id": "src-mint-catalog",
+      "title": "mintdotgg/free-3d-models — CC0 catalog snapshot",
+      "url": "https://github.com/mintdotgg/free-3d-models",
+      "publisher": "mintdotgg",
+      "source_type": "existing_source_registry_entry",
+      "accessed": null,
+      "used_by": ["workstream_a"],
+      "supports": [
+        "CC0 1.0 licence declaration for the catalog (already recorded in 07_TOOLS_AND_CONVERSION/Discovery/sources.json)"
+      ],
+      "licence_note": "CC0 1.0 as recorded in the repository source registry.",
+      "evidence_quality": "catalog_declaration_recorded_in_repo",
+      "limitations": "The catalog declaration was recorded by the existing repository; it was not re-fetched here.",
+      "workstream_claims_using_it": [
+        "licence fields copied from existing in-repo metadata only"
+      ]
+    },
+    {
+      "source_id": "src-kayquer-repo",
+      "title": "kayquer/car-parts-low-poly-3d-models",
+      "url": "https://github.com/kayquer/car-parts-low-poly-3d-models",
+      "publisher": "Kayque Rotondo (kkyqr / kayquer)",
+      "source_type": "existing_source_registry_entry",
+      "accessed": null,
+      "used_by": ["workstream_a"],
+      "supports": [
+        "CC0 1.0 licence recorded in existing in-repo metadata for the low-poly car parts pack"
+      ],
+      "licence_note": "CC0 1.0 as recorded in existing asset metadata.json files.",
+      "evidence_quality": "repository_manifest_verified_in_repo",
+      "limitations": "Low-poly game assets (accuracy class D), not real parts and not documented at real-world scale.",
+      "workstream_claims_using_it": [
+        "component examples for diagnostic visuals, explicitly labelled class D and compatibility state C"
+      ]
+    },
+    {
+      "source_id": "src-nvidia-simready-codepawl",
+      "title": "NVIDIA SimReady GLB mirror — codepawl/simready-glb (Hugging Face dataset)",
+      "url": "https://huggingface.co/datasets/codepawl/simready-glb",
+      "publisher": "NVIDIA SimReady; GLB conversion by CodePawl",
+      "source_type": "existing_source_registry_entry",
+      "accessed": null,
+      "used_by": ["workstream_a"],
+      "supports": [
+        "CC BY 4.0 attribution text and SimReady asset records already stored in the repository"
+      ],
+      "licence_note": "CC BY 4.0 per existing asset metadata; attribution text must be reproduced.",
+      "evidence_quality": "repository_manifest_verified_in_repo",
+      "limitations": "GLB conversion by a third party; accessor bounds are quantization-space integers until dequantized. Loader needs EXT_meshopt_compression and KHR_mesh_quantization.",
+      "workstream_claims_using_it": [
+        "accuracy class B measured generic parts; still compatibility state C (no OEM fitment)"
+      ]
+    },
+    {
+      "source_id": "src-sketchfab-search",
+      "title": "Sketchfab model search (link-only source)",
+      "url": "https://sketchfab.com/search?q={query}&type=models",
+      "publisher": "Sketchfab",
+      "source_type": "link_only_search_source",
+      "accessed": null,
+      "used_by": ["workstream_a"],
+      "supports": [
+        "search entry point for candidate models when a licence is verified on the individual model page"
+      ],
+      "licence_note": "Per-model licence; account is required to download; not redistributable until licence confirmed.",
+      "evidence_quality": "catalog_declaration_recorded_in_repo",
+      "limitations": "No candidate from Sketchfab was verified or downloaded. Search URLs are discovery links only.",
+      "workstream_claims_using_it": [
+        "discovery link candidates with sha256 null and acquisition_status discovered_only"
+      ]
+    }
+  ]
+}

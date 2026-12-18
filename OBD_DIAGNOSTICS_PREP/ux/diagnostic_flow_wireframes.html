@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBD-II AI Diagnostics — UX Visual References</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b1016; --panel: #121a24; --panel-2: #172231; --line: #263449;
+    --text: #e8eef7; --muted: #93a3b8; --accent: #3da5ff; --accent-soft: #12324d;
+    --ok: #41c98a; --warn: #f0b247; --danger: #ff6b6b; --info: #7aa7ff;
+    --radius: 14px; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header.top { padding: 20px 16px 8px; max-width: 1180px; margin: 0 auto; }
+  header.top h1 { font-size: 20px; margin: 0 0 4px; letter-spacing: .01em; }
+  header.top p { margin: 0; color: var(--muted); font-size: 13px; }
+  nav.tabs { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px; max-width: 1180px; margin: 0 auto; scrollbar-width: thin; }
+  nav.tabs button { flex: 0 0 auto; border: 1px solid var(--line); background: var(--panel); color: var(--muted); padding: 9px 12px; border-radius: 999px; font: inherit; cursor: pointer; }
+  nav.tabs button[aria-selected="true"] { background: var(--accent-soft); color: var(--text); border-color: var(--accent); }
+  main { max-width: 1180px; margin: 0 auto; padding: 0 16px 48px; }
+  section.screen { display: none; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 24px; align-items: start; }
+  section.screen.active { display: grid; }
+  @media (max-width: 860px) { section.screen.active { grid-template-columns: 1fr; } }
+  .phone { border: 1px solid var(--line); border-radius: 28px; background: #0e151f; padding: 10px; box-shadow: 0 18px 50px rgba(0,0,0,.35); position: sticky; top: 12px; }
+  .phone-inner { border-radius: 20px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; }
+  .statusbar { display: flex; justify-content: space-between; padding: 7px 14px; font-size: 11px; color: var(--muted); background: #0a0f15; border-bottom: 1px solid var(--line); }
+  .appbar { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .appbar .back { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--text); display: grid; place-items: center; font-size: 15px; }
+  .appbar .title { font-size: 13px; font-weight: 650; flex: 1; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+  .dot.on { background: var(--ok); box-shadow: 0 0 0 3px rgba(65,201,138,.15); }
+  .screen-body { padding: 12px; display: grid; gap: 10px; min-height: 520px; align-content: start; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 11px; }
+  .card.soft { background: var(--panel-2); }
+  .card h4 { margin: 0 0 6px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 650; }
+  .muted { color: var(--muted); }
+  .small { font-size: 11px; }
+  .mono { font-family: var(--mono); font-size: 11px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row.wrap { flex-wrap: wrap; }
+  .spread { justify-content: space-between; }
+  .grow { flex: 1; min-width: 0; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 10px; border: 1px solid var(--line); color: var(--muted); background: #0e1620; }
+  .badge.ok { color: var(--ok); border-color: rgba(65,201,138,.35); background: rgba(65,201,138,.08); }
+  .badge.warn { color: var(--warn); border-color: rgba(240,178,71,.4); background: rgba(240,178,71,.08); }
+  .badge.err { color: var(--danger); border-color: rgba(255,107,107,.4); background: rgba(255,107,107,.08); }
+  .badge.info { color: var(--info); border-color: rgba(122,167,255,.4); background: rgba(122,167,255,.08); }
+  .field { display: grid; gap: 4px; }
+  .input { border: 1px solid var(--line); background: #0d151f; border-radius: 10px; padding: 10px; color: var(--text); font: inherit; }
+  .input.mono { font-family: var(--mono); font-size: 12px; }
+  .btn { border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; background: var(--panel-2); color: var(--text); font: inherit; font-weight: 600; text-align: center; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #04111d; }
+  .btn.danger { background: rgba(255,107,107,.1); border-color: rgba(255,107,107,.45); color: #ffd6d6; }
+  .btn.small { padding: 7px 10px; font-size: 12px; }
+  .alert { border-radius: 11px; padding: 9px 10px; border: 1px solid rgba(240,178,71,.4); background: rgba(240,178,71,.08); color: #ffe1ad; font-size: 12px; }
+  .alert.err { border-color: rgba(255,107,107,.4); background: rgba(255,107,107,.08); color: #ffd6d6; }
+  .alert.info { border-color: rgba(122,167,255,.35); background: rgba(122,167,255,.07); color: #d9e5ff; }
+  .tabsmini { display: flex; gap: 5px; padding: 8px 12px; border-top: 1px solid var(--line); background: #0a1017; }
+  .tabsmini span { flex: 1; text-align: center; font-size: 10px; color: var(--muted); padding: 5px 2px; border-radius: 8px; }
+  .tabsmini span.on { color: var(--text); background: var(--accent-soft); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .metric { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 9px; }
+  .metric .label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .metric .value { font-size: 20px; font-weight: 700; margin-top: 2px; }
+  .metric .value small { font-size: 11px; font-weight: 500; color: var(--muted); }
+  .metric .age { font-size: 10px; color: var(--muted); margin-top: 4px; }
+  .spark { height: 26px; width: 100%; margin-top: 6px; display: block; }
+  .listitem { display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 9px; }
+  .listitem + .listitem { margin-top: 7px; }
+  .code { font-family: var(--mono); font-weight: 700; font-size: 13px; }
+  .stepper { display: grid; gap: 6px; }
+  .step { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .step .n { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 10px; color: var(--muted); }
+  .step.done .n { background: rgba(65,201,138,.14); color: var(--ok); border-color: rgba(65,201,138,.4); }
+  .step.now .n { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  .viewport { position: relative; height: 220px; border-radius: 12px; border: 1px solid var(--line); overflow: hidden;
+    background: radial-gradient(circle at 50% 40%, #203247, #0c131c 68%); }
+  .viewport .veh { position: absolute; inset: 22% 12% 26%; border: 1px dashed rgba(147,163,184,.35); border-radius: 18px 18px 28px 28px; }
+  .hotspot { position: absolute; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--accent); background: rgba(61,165,255,.18); color: var(--accent); display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+  .hotspot.warn { border-color: var(--warn); color: var(--warn); background: rgba(240,178,71,.16); }
+  .caption { font-size: 12px; color: var(--muted); line-height: 1.55; }
+  .caption h3 { color: var(--text); font-size: 16px; margin: 0 0 8px; }
+  .caption ul { padding-left: 18px; margin: 8px 0 0; }
+  .caption li { margin-bottom: 5px; }
+  .notes { border-left: 2px solid var(--accent); padding-left: 12px; margin-top: 14px; }
+  .tabpanel { display: none; }
+  .tabpanel.active { display: block; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>OBD-II AI Diagnostics — UX visual references</h1>
+  <p>Implementation-ready wireframes for the seven requested screens. Static reference only; no backend or existing viewer file is changed. Dark theme; mobile-first 360 px frame.</p>
+</header>
+<nav class="tabs" role="tablist" aria-label="Diagnostic screens">
+  <button role="tab" id="tab-vehicle" aria-controls="panel-vehicle" aria-selected="true" data-tab="vehicle">1 · Vehicle</button>
+  <button role="tab" id="tab-connect" aria-controls="panel-connect" aria-selected="false" data-tab="connect">2 · Connect</button>
+  <button role="tab" id="tab-live" aria-controls="panel-live" aria-selected="false" data-tab="live">3 · Live sensors</button>
+  <button role="tab" id="tab-codes" aria-controls="panel-codes" aria-selected="false" data-tab="codes">4 · DTC list</button>
+  <button role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false" data-tab="map">5 · Component map</button>
+  <button role="tab" id="tab-explain" aria-controls="panel-explain" aria-selected="false" data-tab="explain">6 · Fault explanation</button>
+  <button role="tab" id="tab-report" aria-controls="panel-report" aria-selected="false" data-tab="report">7 · Report</button>
+</nav>
+<main>
+  <div class="tabpanel active" id="panel-vehicle" role="tabpanel" aria-labelledby="tab-vehicle">
+    <section class="screen active">
+      <div class="phone" aria-label="Vehicle identification wireframe">
+        <div class="phone-inner">
+          <div class="statusbar"><span>9:41</span><span>Offline OK · Local</span></div>
+          <div class="appbar"><span class="back" aria-hidden="true">‹</span><span class="title">Vehicle identification</span><span class="dot" aria-hidden="true"></span></div>
+          <div class="screen-body">
+            <div class="card">
+              <h4>VIN</h4>
+              <div class="field">
+                <label for="vin-demo" class="small muted">17 characters</label>
+                <input id="vin-demo" class="input mono" value="NA00000000000000" aria-describedby="vin-hint">
+                <span id="vin-hint" class="small muted">VIN decoder not configured — showing raw VIN only.</span>
+              </div>
+              <div class="row" style="margin-top:8px">
+                <span class="btn small grow">Paste</span>
+                <span class="btn small grow muted">Read VIN from ECU (connect first)</span>
+              </div>
+            </div>
+            <div class="card soft">
+              <h4>Or choose a vehicle record</h4>
+              <div class="input muted">Search make or model…</div>
+              <div class="listitem" style="margin-top:8px">
+                <div class="grow"><strong>IKCO · Samand</strong><div class="small muted">Domestic · engine evidence: secondary source</div></div>
+                <span class="badge warn">Missing ECU</span>
+              </div>
+              <div class="listitem">
+                <div class="grow"><strong>SAIPA · Shahin</strong><div class="small muted">Domestic · identity-only evidence</div></div>
+                <span class="badge">Missing engine</span>
+              </div>
+              <div class="listitem">
+                <div class="grow"><strong>Unknown vehicle</strong><div class="small muted">Manual entry — not verified by VIN</div></div>
+                <span class="badge">No record</span>
+              </div>
+            </div>
+            <div class="card">
+              <h4>Evidence summary</h4>
+              <div class="row wrap"><span class="badge info">Selected by user</span><span class="badge warn">Protocol: missing evidence</span></div>
+              <p class="small muted" style="margin:7px 0 0">Generation, ECU and protocol stay “not recorded” until a source or a read supplies them.</p>
+            </div>
+            <div class="btn primary">Continue to OBD connection</div>
+          </div>
+          <div class="tabsmini"><span class="on">Vehicle</span><span>Live</span><span>Codes</span><span>Map</span><span>Report</span></div>
+        </div>
+      </div>
+      <div class="caption">
+        <h3>1 · Vehicle identification</h3>
+        <p>Establishes the session vehicle from a VIN, a Workstream D record or “Unknown vehicle”. Every field carries its evidence state.</p>
+        <ul>
+          <li>VIN field stays LTR in Persian RTL layout.</li>
+          <li>Read-VIN-from-ECU is disabled before connection and never blocks manual continuation.</li>
+          <li>No make/model is guessed from an empty or invalid VIN.</li>
+          <li>Missing engine, ECU, protocol and generation fields are shown as “Not recorded”, not placeholders.</li>
+        </ul>
+        <div class="notes small"><strong>Data:</strong> Workstream D <span class="mono">iran_vehicle_coverage.json</span>; runtime Mode 09 PID 02 when connected; existing read-only manufacturer records.</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="tabpanel" id="panel-connect" role="tabpanel" aria-labelledby="tab-connect">
+    <section class="screen active">
+      <div class="phone" aria-label="OBD connection wireframe">
+        <div class="phone-inner">
+          <div class="statusbar"><span>9:41</span><span>BLE</span></div>
+          <div class="appbar"><span class="back" aria-hidden="true">‹</span><span class="title">OBD connection</span><span class="dot on" aria-hidden="true"></span></div>
+          <div class="screen-body">
+            <div class="card soft">
+              <div class="row spread"><span class="small"><strong>IKCO · Samand</strong> · Selected by user</span><span class="badge warn">Not VIN-verified</span></div>
+            </div>
+            <div class="card">
+              <h4>Adapter</h4>
+              <div class="grid2">
+                <span class="btn small primary">Web Serial</span><span class="btn small muted">Web Bluetooth</span>
+                <span class="btn small muted">Native bridge</span><span class="btn small muted">Demo simulator</span>
+              </div>
+              <div class="btn primary" style="margin-top:9px">Connect adapter</div>
+              <p class="small muted" style="margin:7px 0 0">Read-only session. Keep the vehicle parked. Clearing codes is never automatic.</p>
+            </div>
+            <div class="card">
+              <h4>Connection steps</h4>
+              <div class="stepper">
+                <div class="step done"><span class="n">✓</span><span>Adapter opened</span></div>
+                <div class="step done"><span class="n">✓</span><span>Voltage checked</span></div>
+                <div class="step done"><span class="n">✓</span><span>Initialized</span></div>
+                <div class="step now"><span class="n">4</span><span>Detecting protocol…</span></div>
+                <div class="step"><span class="n">5</span><span>ECU responds</span></div>
+                <div class="step"><span class="n">6</span><span>Supported PIDs scanned</span></div>
+              </div>
+            </div>
+            <div class="card soft">
+              <h4>Status</h4>
+              <div class="row spread small"><span class="muted">Adapter</span><span class="mono">ELM327 v2.3</span></div>
+              <div class="row spread small"><span class="muted">Protocol</span><span class="mono">Not reported yet</span></div>
+              <div class="row spread small"><span class="muted">Voltage</span><span class="mono">12.4 V</span></div>
+              <div class="row spread small"><span class="muted">ECUs</span><span class="mono">—</span></div>
+            </div>
+            <div class="alert err">Ignition off? The adapter has power but the ECU did not answer. Turn ignition on and retry.</div>
+            <div class="btn primary muted">Open live dashboard</div>
+          </div>
+          <div class="tabsmini"><span>Vehicle</span><span class="on">Live</span><span>Codes</span><span>Map</span><span>Report</span></div>
+        </div>
+      </div>
+      <div class="caption">
+        <h3>2 · OBD connection</h3>
+        <p>Connect the adapter, auto-detect the signalling protocol and confirm the ECU answers, showing each step separately.</p>
+        <ul>
+          <li>Protocol shown is what the adapter reports, not a vehicle compatibility claim.</li>
+          <li>Permission denied, no adapter, ignition off, no response and low voltage are distinct error states with retry.</li>
+          <li>Demo simulator is labelled as sample data for UI review.</li>
+        </ul>
+        <div class="notes small"><strong>Data:</strong> Workstream B <span class="mono">protocol_claim_model</span> and Workstream D <span class="mono">protocol_research</span>; runtime service 01 PIDs 00/20/40/60/80/42 and service 09 PID 02.</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="tabpanel" id="panel-live" role="tabpanel" aria-labelledby="tab-live">
+    <section class="screen active">
+      <div class="phone" aria-label="Live sensor dashboard wireframe">
+        <div class="phone-inner">
+          <div class="statusbar"><span>9:41</span><span>CAN 500k · 12.4 V</span></div>
+          <div class="appbar"><span class="back" aria-hidden="true">‹</span><span class="title">Live sensors</span><span class="dot on" aria-hidden="true"></span></div>
+          <div class="screen-body">
+            <div class="row wrap"><span class="badge ok">ECU responding</span><span class="badge">PID 1C: EOBD + OBD II</span><span class="badge warn">Last sample 240 ms ago</span></div>
+            <div class="grid2">
+              <div class="metric"><div class="label">RPM · PID 0C</div><div class="value">812 <small>rpm</small></div><svg class="spark" viewBox="0 0 120 26" role="img" aria-label="RPM sparkline"><polyline fill="none" stroke="#3da5ff" stroke-width="2" points="0,18 12,17 24,19 36,16 48,18 60,12 72,14 84,13 96,15 108,11 120,12"/></svg><div class="age">0.2 s old</div></div>
+              <div class="metric"><div class="label">Coolant · PID 05</div><div class="value">89 <small>°C</small></div><svg class="spark" viewBox="0 0 120 26" role="img" aria-label="Coolant sparkline"><polyline fill="none" stroke="#41c98a" stroke-width="2" points="0,22 20,20 40,16 60,12 80,10 100,9 120,9"/></svg><div class="age">0.2 s old</div></div>
+              <div class="metric"><div class="label">Speed · PID 0D</div><div class="value">0 <small>km/h</small></div><div class="age">0.2 s old</div></div>
+              <div class="metric"><div class="label">MAF · PID 10</div><div class="value">3.4 <small>g/s</small></div><div class="age">0.3 s old</div></div>
+              <div class="metric"><div class="label">Throttle · PID 11</div><div class="value">14.1 <small>%</small></div><div class="age">0.2 s old</div></div>
+              <div class="metric"><div class="label">Control V · PID 42</div><div class="value">12.4 <small>V</small></div><div class="age">0.3 s old</div></div>
+            </div>
+            <div class="card">
+              <h4>All supported PIDs</h4>
+              <div class="row wrap"><span class="badge ok">05 · ECT</span><span class="badge ok">0C · RPM</span><span class="badge ok">0D · Speed</span><span class="badge ok">10 · MAF</span><span class="badge">0F · IAT: not supported</span><span class="badge">2F · Fuel level: not supported</span></div>
+            </div>
+            <div class="row"><span class="btn small grow">Pause logging</span><span class="btn small grow">Export CSV</span></div>
+            <p class="small muted" style="margin:0">Values are sensor observations, not a diagnosis. Stale or unsupported readings are never shown as 0.</p>
+          </div>
+          <div class="tabsmini"><span>Vehicle</span><span class="on">Live</span><span>Codes</span><span>Map</span><span>Report</span></div>
+        </div>
+      </div>
+      <div class="caption">
+        <h3>3 · Live sensor dashboard</h3>
+        <p>Shows live OBD-II readings with PID, unit, sample age and supported state, plus logging/export.</p>
+        <ul>
+          <li>Unsupported PIDs show “Not supported by this ECU”, never zero.</li>
+          <li>Stale cards turn grey and show their last timestamp.</li>
+          <li>Attention thresholds are labelled “not a diagnosis”.</li>
+          <li>CSV export includes raw bytes, decoded value and timestamp.</li>
+        </ul>
+        <div class="notes small"><strong>Data:</strong> runtime Mode 01 polling; Workstream B test PID references; verification model for observation vs diagnosis wording.</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="tabpanel" id="panel-codes" role="tabpanel" aria-labelledby="tab-codes">
+    <section class="screen active">
+      <div class="phone" aria-label="DTC fault list wireframe">
+        <div class="phone-inner">
+          <div class="statusbar"><span>9:41</span><span>Read-only</span></div>
+          <div class="appbar"><span class="back" aria-hidden="true">‹</span><span class="title">Fault codes</span><span class="dot on" aria-hidden="true"></span></div>
+          <div class="screen-body">
+            <div class="row wrap"><span class="badge ok">MIL off</span><span class="badge">1 stored</span><span class="badge">0 pending</span><span class="badge">0 permanent</span></div>
+            <div class="card soft">
+              <div class="row"><span class="badge info">All</span><span class="badge">Stored</span><span class="badge">Pending</span><span class="badge">Permanent</span></div>
+            </div>
+            <div class="listitem">
+              <div class="grow">
+                <div class="row wrap"><span class="code">P0171</span><span class="badge warn">Stored by ECU</span><span class="badge">Freeze frame saved</span></div>
+                <div class="small">System Too Lean (Bank 1)</div>
+                <div class="small muted">Powertrain · generic definition · secondary evidence</div>
+              </div>
+              <span class="btn small">Explain</span>
+            </div>
+            <div class="card">
+              <h4>Pending / permanent</h4>
+              <p class="small muted" style="margin:0">None returned by this ECU. A missing answer is shown as “not supported” where the mode did not answer — not treated as OK.</p>
+            </div>
+            <div class="card soft">
+              <h4>Clear codes</h4>
+              <p class="small muted" style="margin:0 0 8px">Mode 04 resets monitors and can erase freeze frames. Clearing is not a repair.</p>
+              <div class="btn danger">Clear DTCs (requires confirmation)</div>
+            </div>
+          </div>
+          <div class="tabsmini"><span>Vehicle</span><span>Live</span><span class="on">Codes</span><span>Map</span><span>Report</span></div>
+        </div>
+      </div>
+      <div class="caption">
+        <h3>4 · DTC fault list</h3>
+        <p>Lists stored, pending and permanent DTCs separately and links each to an explanation, freeze frame and component map.</p>
+        <ul>
+          <li>Stored, pending and permanent are ECU statuses, not confirmed faults.</li>
+          <li>Clearing (Mode 04) needs an explicit modal with consequences and pre-clear code list.</li>
+          <li>Unknown codes show raw code/status and “no generic KB record yet”.</li>
+          <li>Generic OBD may not read body/chassis/network codes — that limitation is shown.</li>
+        </ul>
+        <div class="notes small"><strong>Data:</strong> runtime services 03/07/0A; Workstream B knowledge base; verification model fault statuses.</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="tabpanel" id="panel-map" role="tabpanel" aria-labelledby="tab-map">
+    <section class="screen active">
+      <div class="phone" aria-label="Interactive component map wireframe">
+        <div class="phone-inner">
+          <div class="statusbar"><span>9:41</span><span>Visual reference only</span></div>
+          <div class="appbar"><span class="back" aria-hidden="true">‹</span><span class="title">Component map</span><span class="dot on" aria-hidden="true"></span></div>
+          <div class="screen-body">
+            <div class="row wrap"><span class="badge info">Generic sedan proxy · class D</span><span class="badge">Compatibility state C</span><span class="badge warn">Not a fitment claim</span></div>
+            <div class="viewport" aria-label="3D viewport placeholder with system hotspots">
+              <div class="veh"></div>
+              <span class="hotspot" style="left:44%;top:36%">E</span>
+              <span class="hotspot" style="left:56%;top:42%">T</span>
+              <span class="hotspot warn" style="left:36%;top:54%">F</span>
+              <span class="hotspot" style="left:62%;top:58%">B</span>
+              <span class="hotspot" style="left:47%;top:68%">S</span>
+              <span class="hotspot" style="left:52%;top:30%">⚡</span>
+            </div>
+            <div class="card">
+              <div class="row spread"><strong>Fuel system · P0171 marker</strong><span class="badge warn">Associated — not confirmed</span></div>
+              <p class="small muted" style="margin:6px 0">Stored asset: <span class="mono">G3D-SIMREADY-FUELSYSTEM-FUEL-INJECTOR-A01</span></p>
+              <div class="row wrap"><span class="badge">CC BY 4.0</span><span class="badge">Class B measured</span><span class="badge">State C</span></div>
+              <div class="row" style="margin-top:8px"><span class="btn small grow">Open fault P0171</span><span class="btn small grow">Asset preview</span></div>
+            </div>
+            <div class="card soft">
+              <h4>Hotspot with no stored asset</h4>
+              <p class="small muted" style="margin:0">“No stored visual asset for this component.” It still opens the system's fault list.</p>
+            </div>
+            <p class="small muted" style="margin:0">Hotspot positions are illustrative. Visual map only — not a wiring diagram or fitment guide.</p>
+          </div>
+          <div class="tabsmini"><span>Vehicle</span><span>Live</span><span>Codes</span><span class="on">Map</span><span>Report</span></div>
+        </div>
+      </div>
+      <div class="caption">
+        <h3>5 · Interactive vehicle component map</h3>
+        <p>Uses existing stored GLBs and the Workstream A index to show systems/components linked to the current session's DTCs.</p>
+        <ul>
+          <li>Discovered-only candidates are listed as “not in the library yet” and never loaded as acquired assets.</li>
+          <li>A DTC marker means the KB associates the system; it does not mean the part failed.</li>
+          <li>Shows licence, accuracy class and compatibility state for every asset.</li>
+          <li>Text fallback list is always available; no placeholder model when none is stored.</li>
+        </ul>
+        <div class="notes small"><strong>Data:</strong> Workstream A <span class="mono">asset_index.json</span>; existing <span class="mono">ASSET_INDEX.json</span> and metadata (read-only); Workstream B <span class="mono">related_components</span>.</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="tabpanel" id="panel-explain" role="tabpanel" aria-labelledby="tab-explain">
+    <section class="screen active">
+      <div class="phone" aria-label="Fault explanation wireframe">
+        <div class="phone-inner">
+          <div class="statusbar"><span>9:41</span><span>Possible ≠ confirmed</span></div>
+          <div class="appbar"><span class="back" aria-hidden="true">‹</span><span class="title">P0171 · explanation</span><span class="dot" aria-hidden="true"></span></div>
+          <div class="screen-body">
+            <div class="card">
+              <div class="row wrap"><span class="code">P0171</span><span class="badge warn">Stored by ECU</span><span class="badge">Generic definition · secondary</span></div>
+              <div style="margin-top:6px"><strong>System Too Lean (Bank 1)</strong></div>
+              <div class="alert" style="margin-top:8px">Possible causes are not a confirmed diagnosis.</div>
+            </div>
+            <div class="card soft">
+              <h4>What the ECU reports</h4>
+              <p class="small muted" style="margin:0">Stored DTC; freeze frame available (Mode 02). Freeze frame is evidence of conditions when the code set, not proof of a cause.</p>
+            </div>
+            <div class="card">
+              <h4>Possible causes</h4>
+              <div class="listitem"><div class="grow"><strong>Vacuum / intake leak</strong><div class="small muted">Possible cause — not confirmed</div></div><span class="btn small">Evidence</span></div>
+              <div class="listitem"><div class="grow"><strong>Dirty / under-reporting MAF</strong><div class="small muted">Possible cause — not confirmed</div></div><span class="btn small">Evidence</span></div>
+            </div>
+            <div class="card">
+              <h4>Recommended test</h4>
+              <p class="small" style="margin:0 0 6px">Record short- and long-term trims at idle, 1500 and 2500 rpm (PIDs 06, 07, 0C, 0B, 10).</p>
+              <div class="grid2"><span class="btn small">Pass</span><span class="btn small">Fail</span><span class="btn small">Inconclusive</span><span class="btn small">Not done</span></div>
+              <p class="small muted" style="margin:6px 0 0">Record measured value + service limit to make the test evidence usable.</p>
+            </div>
+            <div class="row"><span class="btn small grow">Locate on map</span><span class="btn small grow">Add to report</span></div>
+            <p class="small muted" style="margin:0">Sources: Wikipedia OBD / OBD-II PIDs (secondary). Verification: generic definition only.</p>
+          </div>
+          <div class="tabsmini"><span>Vehicle</span><span>Live</span><span class="on">Codes</span><span>Map</span><span>Report</span></div>
+        </div>
+      </div>
+      <div class="caption">
+        <h3>6 · Fault explanation</h3>
+        <p>Explains one DTC with possible causes, tests, related components and sources, and records vehicle-specific test evidence.</p>
+        <ul>
+          <li>Every cause defaults to “Possible cause — not confirmed”.</li>
+          <li>Only a recorded test/measurement with a service limit can support explicit confirmation.</li>
+          <li>Unknown code: no invented causes; point to OEM service data.</li>
+          <li>Generic KB confirmed_fault stays null; vehicle confirmations live in the session.</li>
+        </ul>
+        <div class="notes small"><strong>Data:</strong> Workstream B <span class="mono">dtc_knowledge_base.json</span> + <span class="mono">verification_model.json</span>; Workstream A assets (read-only).</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="tabpanel" id="panel-report" role="tabpanel" aria-labelledby="tab-report">
+    <section class="screen active">
+      <div class="phone" aria-label="Diagnostic report wireframe">
+        <div class="phone-inner">
+          <div class="statusbar"><span>9:41</span><span>Local report</span></div>
+          <div class="appbar"><span class="back" aria-hidden="true">‹</span><span class="title">Diagnostic report</span><span class="dot" aria-hidden="true"></span></div>
+          <div class="screen-body">
+            <div class="card">
+              <h4>Session</h4>
+              <div class="small">Report #DR-2026-1218-01 · 18 Dec 2026</div>
+              <div class="small muted">Vehicle: IKCO Samand · selected by user · VIN masked</div>
+              <div class="row wrap" style="margin-top:6px"><span class="badge warn">Engine: secondary source</span><span class="badge warn">ECU: missing evidence</span><span class="badge">Protocol: CAN 500k (detected)</span></div>
+            </div>
+            <div class="card">
+              <h4>Codes</h4>
+              <div class="listitem"><div class="grow"><span class="code">P0171</span><div class="small">System Too Lean (Bank 1) · Stored by ECU</div></div><span class="badge warn">Not confirmed</span></div>
+              <p class="small muted" style="margin:6px 0 0">0 vehicle-verified findings recorded.</p>
+            </div>
+            <div class="card soft">
+              <h4>Possible vs confirmed</h4>
+              <div class="grid2">
+                <div><div class="small muted">Possible causes</div><div class="small">Intake leak; MAF reading</div></div>
+                <div><div class="small muted">Vehicle-verified</div><div class="small">None recorded</div></div>
+              </div>
+            </div>
+            <div class="card">
+              <h4>Limitations</h4>
+              <p class="small muted" style="margin:0">Freeze frame read; pending/permanent not supported; body/chassis codes not read with this adapter.</p>
+            </div>
+            <div class="row wrap"><span class="badge info">VIN redacted</span><span class="badge">No location recorded</span></div>
+            <div class="grid2"><span class="btn small">Export JSON</span><span class="btn small">Export Markdown</span><span class="btn small">Print / PDF</span><span class="btn small">Copy summary</span></div>
+            <p class="small muted" style="margin:0">Diagnostic guidance only — not a substitute for OEM service information.</p>
+          </div>
+          <div class="tabsmini"><span>Vehicle</span><span>Live</span><span>Codes</span><span>Map</span><span class="on">Report</span></div>
+        </div>
+      </div>
+      <div class="caption">
+        <h3>7 · Diagnostic report</h3>
+        <p>A shareable, evidence-labelled summary of what was read, what is only possible and what is not known.</p>
+        <ul>
+          <li>Confirmed findings appear only from recorded vehicle-specific tests with a service limit.</li>
+          <li>Not-read/unsupported items are listed, never implied as OK.</li>
+          <li>VIN is masked in share text by default, with redaction toggle.</li>
+          <li>JSON export preserves raw bytes, timestamps and evidence refs.</li>
+        </ul>
+        <div class="notes small"><strong>Data:</strong> local session store; Workstream B evidence/confirmation model; Workstream A asset metadata.</div>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+  function select(id) {
+    tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
+    panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + id));
+  }
+  tabs.forEach(t => t.addEventListener('click', () => select(t.dataset.tab)));
+  select('vehicle');
+</script>
+</body>
+</html>
