@@ -220,6 +220,11 @@ def enrich(meta: dict[str, Any], feats: dict[str, Any]) -> dict[str, Any]:
 def write_reports(manifest: dict[str, Any]) -> None:
     retained = manifest.get("recordings") or []
     quarantined = manifest.get("quarantined") or []
+    RUN: dict[str, Any] | None = None
+    try:
+        RUN = json.loads((AUDIO_ROOT / "download_failures.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        RUN = None
     by_category: dict[str, int] = {}
     by_label: dict[str, int] = {}
     for rec in retained:
@@ -290,6 +295,28 @@ def write_reports(manifest: dict[str, Any]) -> None:
               "- No metadata, licence, author or source URL was recorded with them, and the Freesound API v2 answers HTTP 401 without a token.",
               "- They are NOT imported into the manifest; register them only after the Freesound API (with `FREESOUND_API_KEY`) returns each sound's licence and author."]
     (AUDIO_ROOT / "MISSING_DATA.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    lines = ["# OBD Automotive Audio — dataset report", "",
+             "Generated from the committed manifest and files by `OBD_AUTOMOTIVE_AUDIO/tools/audio_qa.py`.", "",
+             "| Measure | Value |", "| --- | ---: |",
+             f"| Stored recordings (valid files in the manifest) | {len(retained) + len(quarantined)} |",
+             f"| Validated recordings (`--check` + audio content screen) | {sum(1 for r in retained if (r.get('content_screen') or {}).get('screened'))} |",
+             f"| Accepted recordings (retained, licence verified) | {len(retained)} |",
+             f"| Quarantined recordings (not training-ready) | {len(quarantined)} |",
+             f"| Rejected candidates (last run) | {len((RUN or {}).get('rejections') or [])} |",
+             f"| Failed downloads (last run, transient) | {len((RUN or {}).get('failures') or [])} |",
+             f"| HTTP 429 retries (last run) | {(RUN or {}).get('http_429_retries', 0)} |",
+             f"| Pending human reviews | {sum(1 for r in retained + quarantined if r.get('human_review_required'))} |", "",
+             "## Rules", "",
+             "- A discovered candidate is never counted as an acquired recording.",
+             "- A quarantined file keeps its bytes and is not counted as training-ready.",
+             "- A transient download failure is recorded in `download_failures.json` and never stops QA or the tests.",
+             "- All figures are recomputed from the committed manifest; no Phase 1 figure is carried over."]
+    if RUN:
+        lines += ["", "## Last acquisition run", "",
+                  f"- acquired: {RUN.get('acquired')} · duplicates: {RUN.get('duplicates')} · rejected: {RUN.get('rejected')} · "
+                  f"failed downloads: {RUN.get('failed')} · pruned: {len(RUN.get('pruned') or [])}"]
+    (AUDIO_ROOT / "AUDIO_DATASET_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     lines = ["# OBD Automotive Audio — licence audit", "",
              "| Licence | Retained | Quarantined |", "| --- | ---: | ---: |"]

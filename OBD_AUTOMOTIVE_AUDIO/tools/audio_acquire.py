@@ -52,6 +52,7 @@ sys.path.insert(0, str(HERE))
 from audio_probe import AUDIO_EXTENSIONS, probe_file  # noqa: E402
 
 USER_AGENT = "OBD-Automotive-Audio/1.0 (dataset acquisition; https://github.com/elikhademi68-sketch)"
+RETRY_EVENTS: list[dict[str, Any]] = []
 MAX_FILE_BYTES = 6_000_000
 MAX_TOTAL_BYTES = 90_000_000
 PREVIEW_LIMIT = 60
@@ -149,6 +150,8 @@ def fetch(url: str, max_bytes: int = 8_000_000, timeout: int = 45, retries: int 
     if token and "api.github.com" in url:
         headers["Authorization"] = f"Bearer {token}"
     last: Exception | None = None
+    timeout = int(os.environ.get("AUDIO_HTTP_TIMEOUT", timeout))
+    retries = max(retries, 4)
     for attempt in range(retries + 1):
         request = urllib.request.Request(url, headers=headers)
         try:
@@ -157,10 +160,24 @@ def fetch(url: str, max_bytes: int = 8_000_000, timeout: int = 45, retries: int 
                 body = response.read(max_bytes + 1) if max_bytes else response.read()
                 return status, dict(response.headers), body
         except urllib.error.HTTPError as exc:
-            return exc.code, dict(exc.headers or {}), b""
+            headers_out = dict(exc.headers or {})
+            if exc.code in (429, 500, 502, 503, 504):
+                wait = None
+                raw_wait = str((exc.headers or {}).get("Retry-After") or "").strip()
+                if raw_wait.isdigit():
+                    wait = float(min(int(raw_wait), 30))
+                if wait is None:
+                    wait = float(min(2.0 ** attempt, 16.0))
+                RETRY_EVENTS.append({"url": url, "status": exc.code, "attempt": attempt + 1,
+                                      "wait_s": wait, "retry_after": raw_wait or None})
+                if attempt < retries:
+                    time.sleep(wait)
+                    continue
+            return exc.code, headers_out, b""
         except Exception as exc:  # noqa: BLE001
             last = exc
-            time.sleep(1.2 * (attempt + 1))
+            if attempt < retries:
+                time.sleep(float(min(1.5 * (attempt + 1), 16.0)))
     return 0, {}, b""
 
 
@@ -1028,6 +1045,8 @@ def main(argv: list[str] | None = None) -> int:
     seen_shas = {str(r["sha256"]): str(r["recording_id"]) for r in kept if r.get("sha256")}
     total = [0]
     acquired = duplicate = rejected = failed = 0
+    failure_records: list[dict[str, Any]] = []
+    rejection_records: list[dict[str, Any]] = []
     for item in candidates:
         if acquired >= args.max_files:
             break
@@ -1042,6 +1061,15 @@ def main(argv: list[str] | None = None) -> int:
             failed += 1
         else:
             rejected += 1
+        if status == "failed":
+            failure_records.append({"recording_id": outcome["recording_id"], "source": item["source"],
+                                    "url": item["download_url"], "source_url": item["source_url"],
+                                    "error": outcome.get("reason"), "retries": len([e for e in RETRY_EVENTS if e["url"] == item["download_url"]]),
+                                    "timestamp": now_iso()})
+        elif status == "rejected":
+            rejection_records.append({"recording_id": outcome["recording_id"], "source": item["source"],
+                                      "url": item["download_url"], "reason": outcome.get("reason"),
+                                      "timestamp": now_iso()})
         print(f"  {status}: {outcome['recording_id']}" + (f" ({outcome['reason']})" if outcome.get("reason") else ""))
 
     if not args.no_preview:
@@ -1059,9 +1087,22 @@ def main(argv: list[str] | None = None) -> int:
 
     recordings = index_existing() + legacy_entries()
     manifest = build_reports(recordings, ledger, pruned)
-    print(f"recording run: acquired {acquired}, duplicates {duplicate}, rejected {rejected}, failed {failed}; "
-          f"recordings in manifest {manifest['counts']['recordings_listed']}")
-    return 0 if failed == 0 else 1
+    run_record = {
+        "schema_version": "1.0",
+        "run_utc": now_iso(),
+        "acquired": acquired, "duplicates": duplicate, "rejected": rejected, "failed": failed,
+        "pruned": pruned,
+        "retry_events": RETRY_EVENTS,
+        "http_429_retries": len([e for e in RETRY_EVENTS if e.get("status") == 429]),
+        "failures": failure_records,
+        "rejections": rejection_records,
+        "note": "A transient download failure (HTTP 429/5xx or timeout, bounded retries) is recorded here and never "
+                "stops QA, validation or tests; invalid files, licence violations and test failures still fail CI.",
+    }
+    (AUDIO_ROOT / "download_failures.json").write_text(json.dumps(run_record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"recording run: acquired {acquired}, duplicates {duplicate}, rejected {rejected}, failed {failed}, "
+          f"429 retries {run_record['http_429_retries']}; recordings in manifest {manifest['counts']['recordings_listed']}")
+    return 0
 
 
 if __name__ == "__main__":

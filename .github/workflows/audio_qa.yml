@@ -1,0 +1,82 @@
+name: Audio QA (Phase 1.1)
+
+# Independent OBD_AUTOMOTIVE_AUDIO pipeline: discover/acquire (transient download
+# failures recorded, not fatal) -> verify -> screen + quarantine -> reports ->
+# audio tests -> commit audio files only. Its own concurrency group, its own
+# explicit paths; never git add ., reset, clean, stash or force-push.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "OBD_AUTOMOTIVE_AUDIO/tools/**"
+      - "tests/test_audio_phase11.py"
+      - ".github/workflows/audio_qa.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audio-qa-writer
+  cancel-in-progress: false
+
+jobs:
+  audio-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: A0. Check out repository
+        uses: actions/checkout@v4
+
+      - name: A0. Set up Python and ffmpeg
+        run: |
+          python3 --version
+        shell: bash
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg for decoding and previews
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: A-B. Discover and acquire recordings (HTTP 429/5xx retried; transient failures are recorded)
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
+          AUDIO_HTTP_TIMEOUT: "30"
+        run: python OBD_AUTOMOTIVE_AUDIO/tools/audio_acquire.py --max-files 8
+
+      - name: C. Verify every stored recording (probe, SHA-256, duplicates)
+        run: python OBD_AUTOMOTIVE_AUDIO/tools/audio_acquire.py --check
+
+      - name: D-E-F. Screen audio content, apply quarantine and write the reports
+        run: python OBD_AUTOMOTIVE_AUDIO/tools/audio_qa.py
+
+      - name: G. Run the audio dataset tests (probe, retry, quarantine, manifest)
+        run: python -m unittest tests.test_audio_phase11 -v
+
+      - name: C2. Re-verify the manifest after the QA screen
+        run: python OBD_AUTOMOTIVE_AUDIO/tools/audio_acquire.py --check
+
+      - name: H. Commit the audio files only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add OBD_AUTOMOTIVE_AUDIO
+          if git diff --cached --quiet; then
+            echo "No audio changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: audio phase 1.1 QA screen, quarantine and reports"
+          for attempt in 1 2 3 4; do
+            if git push; then exit 0; fi
+            git fetch origin main
+            git merge --no-edit origin/main || { git merge --abort; sleep 5; continue; }
+            git add OBD_AUTOMOTIVE_AUDIO
+            if git diff --cached --quiet; then
+              echo "origin/main already carries the audio tree"
+              exit 0
+            fi
+            git commit -m "chore: audio phase 1.1 QA screen, quarantine and reports" || true
+          done
+          echo "could not push the audio dataset after 4 attempts"
+          exit 1
