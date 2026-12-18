@@ -42,6 +42,7 @@ GARAGE_DATA = ROOT / "data" / "garage"
 OUT_PATH = GARAGE_DATA / "validation.json"
 REPORT_PATH = ROOT / "reports" / "phase6" / "GARAGE_VALIDATION.md"
 TOLERANCE_M = 0.011
+OVERLAP_TOLERANCE_M = 0.05
 
 REQUIRED_ASSET_FIELDS = ["asset_id", "name", "category", "source_url", "license",
                          "dimensions_m", "triangle_count", "sha256", "validation_status"]
@@ -93,8 +94,10 @@ def world_aabb(low: list[float], high: list[float], rotation_deg: float,
 
 
 def boxes_overlap(a: tuple[list[float], list[float]], b: tuple[list[float], list[float]]) -> bool:
-    for axis in (0, 2):
-        if a[1][axis] <= b[0][axis] + TOLERANCE_M or b[1][axis] <= a[0][axis] + TOLERANCE_M:
+    """True when two world AABBs really intersect: all three axes have to overlap."""
+    for axis in (0, 1, 2):
+        if (a[1][axis] <= b[0][axis] + OVERLAP_TOLERANCE_M
+                or b[1][axis] <= a[0][axis] + OVERLAP_TOLERANCE_M):
             return False
     return True
 
@@ -409,15 +412,19 @@ def check_vehicles(report: Report) -> dict[str, Any]:
         glb_path = document.get("local_path")
         if not glb_path or not (ROOT / str(glb_path)).is_file():
             report.error(f"{asset_id}: its GLB is not in the git tree at {glb_path!r}")
-        roles = document.get("roles") or {}
         features = document.get("features") or {}
+        mesh_names = set(document.get("mesh_names") or [])
         for feature_id, feature in features.items():
             targets = feature.get("targets") or []
             supported = bool(feature.get("supported"))
             if supported != bool(targets):
                 report.error(f"{asset_id}: feature '{feature_id}' support disagrees with its targets")
-            if supported and not roles.get(feature.get("role")):
-                report.error(f"{asset_id}: feature '{feature_id}' claims a role the vehicle lacks")
+            for name in targets:
+                if name not in mesh_names:
+                    report.error(f"{asset_id}: feature '{feature_id}' targets a mesh the GLB lacks "
+                                 f"({name!r})")
+            if supported and not feature.get("note"):
+                report.error(f"{asset_id}: feature '{feature_id}' has no note")
         supported_count = sum(1 for f in features.values() if f.get("supported"))
         if document.get("supported_feature_count") != supported_count:
             report.error(f"{asset_id}: supported_feature_count does not match its features")

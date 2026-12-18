@@ -66,6 +66,7 @@ ROLE_PRIORITY = ["mirror", "roof", "glass", "wheel", "tire", "headlight", "taill
 ROLE_EXCLUDE: dict[str, list[str]] = {
     "glass": ["wiper", "gasket", "mirror"],
     "roof": ["panelcolor", "interiorroof"],
+    "body": ["windshield", "window", "gasket"],
 }
 
 
@@ -92,6 +93,11 @@ def json_sha256(data: Any) -> str:
 
 def round3(values: list[float]) -> list[float]:
     return [round(float(v), 3) for v in values]
+
+
+def safe_name(asset_id: str) -> str:
+    """An asset id as a folder or file name: no path separator can slip in."""
+    return "".join(char if char not in '/\\:*?"<>|' else "_" for char in str(asset_id)).strip()
 
 
 # ----------------------------------------------------------------------- assets
@@ -435,7 +441,7 @@ def build_customization_options(assets: list[dict[str, Any]],
         for asset in select_options(assets, category):
             meta = asset_meta_cache.get(asset["asset_id"])
             record = option_record(asset, category, [rule["feature"]], meta)
-            folder = ENVIRONMENT_ROOT / "customization" / category / asset["asset_id"]
+            folder = ENVIRONMENT_ROOT / "customization" / category / safe_name(asset["asset_id"])
             write_json(folder / "metadata.json", record)
             records.append({
                 "asset_id": record["asset_id"],
@@ -475,8 +481,14 @@ def feature_assessment(roles: dict[str, list[str]]) -> dict[str, dict[str, Any]]
     for feature in spec.CUSTOMIZATION_FEATURES:
         role = feature["role"]
         targets = roles.get(role, [])
-        supported = bool(targets)
         note = feature["note"]
+        if not targets and role == "tire" and roles.get("wheel"):
+            # No vehicle GLB in the repository names a separate tyre mesh, so a
+            # tyre replacement swaps the whole wheel mesh with a wheel-and-tyre set.
+            targets = roles.get("wheel", [])
+            note = ("This vehicle's GLB has no separate tyre mesh, so a tyre replacement swaps "
+                    "the whole wheel mesh with the wheel-and-tyre set chosen from the library.")
+        supported = bool(targets)
         if not supported:
             note = f"This vehicle's GLB has no separate {role} mesh, so the feature has no target yet."
         features[feature["feature_id"]] = {
@@ -571,7 +583,7 @@ def build_vehicle_records(assets: list[dict[str, Any]],
             "supported_features": supported,
             "compatibility_score": score,
         }
-        write_json(GARAGE_DATA / "vehicles" / f"{asset['asset_id']}.json", document)
+        write_json(GARAGE_DATA / "vehicles" / f"{safe_name(asset['asset_id'])}.json", document)
         documents.append(document)
         summaries.append({
             "asset_id": asset["asset_id"],
@@ -583,7 +595,7 @@ def build_vehicle_records(assets: list[dict[str, Any]],
             "triangle_count": document["triangle_count"],
             "supported_feature_count": len(supported),
             "compatibility_score": score["score"],
-            "detail_path": rel(GARAGE_DATA / "vehicles" / f"{asset['asset_id']}.json"),
+            "detail_path": rel(GARAGE_DATA / "vehicles" / f"{safe_name(asset['asset_id'])}.json"),
         })
     summaries.sort(key=lambda row: (str(row["name"]), row["asset_id"]))
     return summaries, documents
