@@ -19,5 +19,5 @@ Audio recordings stay in the Git repository as normal blobs, bounded per file to
 
 ## Provenance
 
-- Originals are stored untouched; normalized and mono analysis copies are separate files under `17_PROCESSED_AUDIO/`, never replacements.
+- Originals are stored untouched; normalized and mono analysis copies are separate files under `17_PROCESSED_AUDIO/`, never replacements. The normalized listening copy is FLAC at 48 kHz (not WAV) to keep each file well under GitHub's 50 MB warning threshold; the mono 16 kHz analysis copy is a small WAV.
 - SHA-256 is recorded for every original once verified; per-file sizes are recorded in the manifest.

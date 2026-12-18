@@ -101,7 +101,7 @@ def render_derivatives(original: Path, asset_id: str, record: dict[str, Any]) ->
     processed = AUDIO_ROOT / "17_PROCESSED_AUDIO"
     wave_dir = AUDIO_ROOT / "18_WAVEFORMS"
     spec_dir = AUDIO_ROOT / "19_SPECTROGRAMS"
-    normalized = processed / f"{asset_id}_normalized.wav"
+    normalized = processed / f"{asset_id}_normalized.flac"
     mono = processed / f"{asset_id}_mono16k.wav"
     waveform = wave_dir / f"{asset_id}.png"
     spectrogram = spec_dir / f"{asset_id}.png"
@@ -110,7 +110,8 @@ def render_derivatives(original: Path, asset_id: str, record: dict[str, Any]) ->
             normalized.parent.mkdir(parents=True, exist_ok=True)
             result = subprocess.run(
                 ["ffmpeg", "-v", "error", "-y", "-i", str(original),
-                 "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "pcm_s16le", str(normalized)],
+                 "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000",
+                 "-c:a", "flac", str(normalized)],
                 capture_output=True, timeout=180, check=False,
             )
             if result.returncode != 0:
