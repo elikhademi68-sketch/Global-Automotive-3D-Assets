@@ -2055,6 +2055,8 @@ def acquire_github_discovered(catalog: dict[str, Any], ledger: dict[str, Any], d
             full_name = str(item.get("full_name") or "")
             if not full_name or full_name in seen_repos or full_name == GITHUB_OWN_REPO:
                 continue
+            if repos_scanned >= GITHUB_MAX_REPO_SCANS:
+                break
             seen_repos.add(full_name)
             stats["repositories"] += 1
             spdx = str(((item.get("license") or {}).get("spdx_id")) or "").lower()
@@ -2067,8 +2069,6 @@ def acquire_github_discovered(catalog: dict[str, Any], ledger: dict[str, Any], d
                     and cached_recently(cache_entry.get("checked"), date)):
                 stats["skipped_cached"] += 1
                 continue
-            if repos_scanned >= GITHUB_MAX_REPO_SCANS:
-                break
             repos_scanned += 1
             branch = str(item.get("default_branch") or "main")
             try:
