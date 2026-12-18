@@ -192,7 +192,11 @@ def main() -> int:
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(output, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"wrote {rel(args.output)}: {len(acq)} acquired existing assets, {len(discovered)} discovered candidates")
+    try:
+        out_display = rel(args.output)
+    except ValueError:
+        out_display = str(args.output)
+    print(f"wrote {out_display}: {len(acq)} acquired existing assets, {len(discovered)} discovered candidates")
     for warning in warnings:
         print(f"warning: {warning}")
     return 0

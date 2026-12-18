@@ -64,6 +64,7 @@
       "supports": [
         "existence of the generic DTC definition standard named by Wikipedia"
       ],
+      "licence_note": "Standard referenced via Wikipedia; the official SAE document was not accessed, purchased or redistributed. Facts are used with attribution to the standard name.",
       "evidence_quality": "standard_reference_via_secondary_source",
       "limitations": "The official standard document was not purchased or read. Generic code names in the knowledge base are the widely published generic names and must be checked against the current SAE J2012 digital annex before production use.",
       "workstream_claims_using_it": [
@@ -81,6 +82,7 @@
       "supports": [
         "existence of the diagnostic test modes standard named by Wikipedia"
       ],
+      "licence_note": "Standard referenced via Wikipedia; the official SAE document was not accessed, purchased or redistributed. Mode/PID facts are used with attribution to the secondary table.",
       "evidence_quality": "standard_reference_via_secondary_source",
       "limitations": "The official standard document was not read directly; mode/PID semantics are taken from the Wikipedia secondary table.",
       "workstream_claims_using_it": [
@@ -205,6 +207,7 @@
         "asset ids, source URLs, authors, licence types, formats, dimensions, SHA-256, validation status and compatibility state for existing stored assets",
         "category counts in README.md and data/components/*.json"
       ],
+      "licence_note": "Committed repository records; facts are used with attribution to this repository and each asset's own recorded licence.",
       "evidence_quality": "repository_manifest_verified_in_repo",
       "limitations": "Verified as records in this repository; the original upstream source was not re-downloaded or re-hashed in this workstream. Existing metadata for SimReady assets warns that quantization-space bounds are not metres until dequantized.",
       "workstream_claims_using_it": [
@@ -223,6 +226,7 @@
         "24 existing Iranian-market vehicle records and 47 manufacturer identity records",
         "existing identity, market field, compatibility_state C and stored vehicle record pointers"
       ],
+      "licence_note": "Committed repository records; curated identity data used with attribution to this repository, with no external licence claim beyond the recorded data.",
       "evidence_quality": "repository_manifest_verified_in_repo",
       "limitations": "Most of these records deliberately hold null engine, generation, transmission and OEM data (state missing_evidence). Identity-only manufacturer entries carry no model, engine or ECU claim.",
       "workstream_claims_using_it": [
@@ -427,6 +431,7 @@
         "AI overview states the Bosch ME7.4.9 ECU in the IKCO Samand EF7 communicates via ISO 14230-4 (KWP2000) over K-Line",
         "result snippets name a Scribd document '0101044-Fuel Injection System-Samand LX Petrol EF7 Bosch ME7.4.9'"
       ],
+      "licence_note": "Search-result AI overview and snippets; no licence is asserted for the generated overview, and the named Scribd document's licence was not verified.",
       "evidence_quality": "search_engine_generated_summary",
       "limitations": "The AI overview is generated text and the Scribd document was not opened; snippets only. Low-confidence lead, not a verified protocol or ECU part number.",
       "workstream_claims_using_it": [
@@ -446,6 +451,7 @@
         "snippets: trip-computer compatibility PDFs list Samand (except Siemens) 2006 1.8 under ISO 9141/ISO 14230 columns",
         "snippet: a forum discussion mentions Samand and KWP2000"
       ],
+      "licence_note": "Search-result snippets; the source pages/PDFs were not opened and their licences were not verified.",
       "evidence_quality": "search_result_snippet",
       "limitations": "Snippets not read on the source pages; PDF table column meaning and applicability to a specific model/year were not verified.",
       "workstream_claims_using_it": [
@@ -464,6 +470,7 @@
         "AI overview states most Peugeot Pars ECUs use K-Line (ISO 14230-4 / KWP2000) and some older/PSA-derived builds ISO 9141-2, not CAN on pins 6/14",
         "snippet names Bosch ME7.4.x or Valeo/Johnson J34P ECU families as examples"
       ],
+      "licence_note": "Search-result AI overview and snippets; no licence is asserted for the generated overview; source pages were not opened.",
       "evidence_quality": "search_engine_generated_summary",
       "limitations": "AI overview and snippets only; no primary source fetched. The overview itself notes protocol depends on the ECU fitted; low confidence and not model-year-specific.",
       "workstream_claims_using_it": [
@@ -482,6 +489,7 @@
         "AI overview states MVM X22 (also sold as Chery Tiggo 2 / Tiggo 3x) uses ISO 15765-4 CAN, 11-bit ID, 500 kbaud, with Bosch or UAES ECU and K-Line fallback",
         "result snippets state MVM X22 Pro is sold/assembled in Iran under the Chery brand and references a Chery Tiggo 2 Pro name"
       ],
+      "licence_note": "Search-result AI overview and seller/parts snippets; no licence is asserted for the overview; source pages were not opened.",
       "evidence_quality": "search_engine_generated_summary",
       "limitations": "AI overview and seller/parts snippets only; model equivalence and protocol not verified in a primary document. Low confidence; adapter detection required.",
       "workstream_claims_using_it": [
@@ -500,6 +508,7 @@
         "AI overview states Pride ECU variants include Siemens, Valeo, Sagem or locally produced units and that OBD-II support varies",
         "snippet: an Arduino forum thread asks how to read live data on a Kia Pride ECU"
       ],
+      "licence_note": "Search-result AI overview and forum snippet; no licence is asserted for the overview; source pages were not opened.",
       "evidence_quality": "search_engine_generated_summary",
       "limitations": "Overview is generated; the forum thread was not read; no specific ECU part number or protocol was confirmed.",
       "workstream_claims_using_it": [
@@ -517,6 +526,7 @@
       "supports": [
         "AI overview: older/base Iranian-market ECUs commonly rely on ISO 14230-4 KWP2000 on K-line and newer multiplex/CAN architectures on ISO 15765-4 CAN, with many manufacturer-specific modules"
       ],
+      "licence_note": "Search-result AI overview; general background only; no licence is asserted for the generated overview.",
       "evidence_quality": "search_engine_generated_summary",
       "limitations": "Generic overview, not a per-vehicle source; no specific model or ECU claim should be inferred from it.",
       "workstream_claims_using_it": [
