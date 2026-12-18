@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "G3D-PH-TEX-ASPHALT_02",
+  "name": "Asphalt 02",
+  "category": "garage_environment_material",
+  "subcategory": "floor",
+  "source_type": "acquired",
+  "source_url": "https://polyhaven.com/a/asphalt_02",
+  "creator": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "license_evidence_url": "https://polyhaven.com/license",
+  "attribution_required": false,
+  "attribution_text": "CC0 1.0 public domain dedication. Source: Poly Haven (https://polyhaven.com/a/asphalt_02). Poly Haven publishes all of its assets under CC0 (https://polyhaven.com/license); credit is not required.",
+  "dimensions_m": null,
+  "dimensions_note": "A tileable PBR texture set: it has no object size. The app sets the tile size in metres when it maps the texture onto the room.",
+  "triangle_count": 0,
+  "maps": {
+    "Diffuse": {
+      "path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-ASPHALT_02/diffuse_1k.jpg",
+      "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+      "bytes": 731707
+    },
+    "nor_gl": {
+      "path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-ASPHALT_02/nor_gl_1k.jpg",
+      "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3",
+      "bytes": 1240122
+    },
+    "arm": {
+      "path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-ASPHALT_02/arm_1k.jpg",
+      "sha256": "56bd8e591a3db579846fcb5185f60b0651e0bd4ea85c3529c339e6746243c9cf",
+      "bytes": 296770
+    }
+  },
+  "resolution": "1k",
+  "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+  "file_size_bytes": 2268599,
+  "validation_status": "valid",
+  "local_path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-ASPHALT_02/diffuse_1k.jpg",
+  "preview_path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-ASPHALT_02/diffuse_1k.jpg",
+  "metadata_path": "data/garage_environments/acquired/environments/materials/floor/G3D-PH-TEX-ASPHALT_02/metadata.json",
+  "accuracy_class": "C",
+  "accuracy_notes": "Poly Haven CC0 PBR texture set (1k maps: colour, OpenGL normal, AO/roughness/metal). A real scanned or authored material, not a measured building surface.",
+  "acquisition": {
+    "source_api": "https://api.polyhaven.com (public API)",
+    "polyhaven_asset_id": "asphalt_02",
+    "polyhaven_categories": [
+      "terrain",
+      "road",
+      "man made",
+      "outdoor",
+      "floor"
+    ],
+    "matched_keyword": "asphalt",
+    "maps_requested": [
+      "Diffuse",
+      "nor_gl",
+      "arm"
+    ],
+    "maps_stored": [
+      "Diffuse",
+      "arm",
+      "nor_gl"
+    ]
+  }
+}

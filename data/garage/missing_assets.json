@@ -1,0 +1,305 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Garage/report_missing_assets.py",
+  "note": "What the garage still lacks: a slot is 'placeholder_only' when only its generated class-D stand-in exists. A rejected candidate is not an asset.",
+  "real_equipment_assets": 8,
+  "real_material_sets": 7,
+  "placeholder_assets": 39,
+  "slots_with_real_assets": 6,
+  "slots_placeholder_only": 6,
+  "slots": [
+    {
+      "slot": "lifts_and_hoists",
+      "name": "Vehicle lifts and hoists",
+      "purpose": "A lift, hoist or crane that raises a vehicle or an engine in the bay.",
+      "placeholders": [
+        "engine_hoist",
+        "low_rise_scissor_lift",
+        "two_post_lift"
+      ],
+      "placeholder_count": 3,
+      "real_asset_count": 1,
+      "real_assets": [
+        "G3D-PH-OVERHEAD_CRANE"
+      ],
+      "status": "real_asset_acquired",
+      "note": "Real CC0 assets are stored for this slot.",
+      "rejected_candidates": []
+    },
+    {
+      "slot": "oil_service",
+      "name": "Oil and fluid service equipment",
+      "purpose": "Handling oil, fuel and other workshop fluids.",
+      "placeholders": [
+        "oil_dispensing_station",
+        "oil_filter_rack",
+        "oil_storage_tank"
+      ],
+      "placeholder_count": 3,
+      "real_asset_count": 2,
+      "real_assets": [
+        "G3D-PH-BARREL_01",
+        "G3D-PH-BARREL_02"
+      ],
+      "status": "real_asset_acquired",
+      "note": "Real CC0 assets are stored for this slot.",
+      "rejected_candidates": [
+        "wine_barrel_01: over the per-slot cap",
+        "barrel_03: over the per-slot cap",
+        "wooden_barrels_01: over the per-slot cap",
+        "small_oil_can_01: over the per-slot cap",
+        "lubricant_spray: over the per-slot cap",
+        "compost_bag_02: over the per-slot cap",
+        "small_lpg_tank: over the per-slot cap",
+        "metal_jerrycan: over the per-slot cap"
+      ]
+    },
+    {
+      "slot": "electrical_diagnostics",
+      "name": "Electrical diagnostic equipment",
+      "purpose": "Measuring electricity at the bench.",
+      "placeholders": [
+        "battery_tester",
+        "diagnostic_scanner",
+        "oscilloscope"
+      ],
+      "placeholder_count": 3,
+      "real_asset_count": 0,
+      "real_assets": [],
+      "status": "placeholder_only",
+      "note": "Only the generated class-D placeholder covers this slot. Poly Haven publishes no model of this equipment; a real asset needs a source that offers it under a redistribution-permitting licence.",
+      "rejected_candidates": [
+        "modular_electric_cables: duplicate SHA-256 of an asset already stored",
+        "retro_multimeter: duplicate SHA-256 of an asset already stored"
+      ]
+    },
+    {
+      "slot": "battery_service",
+      "name": "Battery service and charging",
+      "purpose": "Charging, testing and starting a battery.",
+      "placeholders": [
+        "battery_charger"
+      ],
+      "placeholder_count": 1,
+      "real_asset_count": 0,
+      "real_assets": [],
+      "status": "placeholder_only",
+      "note": "Only the generated class-D placeholder covers this slot. Poly Haven publishes no model of this equipment; a real asset needs a source that offers it under a redistribution-permitting licence.",
+      "rejected_candidates": []
+    },
+    {
+      "slot": "air_and_pneumatics",
+      "name": "Air compressors and pneumatic tools",
+      "purpose": "Compressed air for tools, tyre inflation and blowing down.",
+      "placeholders": [
+        "oil_dispensing_station"
+      ],
+      "placeholder_count": 1,
+      "real_asset_count": 1,
+      "real_assets": [
+        "G3D-PH-TIRE_PUMP"
+      ],
+      "status": "real_asset_acquired",
+      "note": "Real CC0 assets are stored for this slot.",
+      "rejected_candidates": [
+        "old_military_compressor: duplicate SHA-256 of an asset already stored"
+      ]
+    },
+    {
+      "slot": "tool_storage",
+      "name": "Tool cabinets, chests and boxes",
+      "purpose": "Storing hand tools in the workshop.",
+      "placeholders": [
+        "parts_rack",
+        "storage_cabinet",
+        "tool_cabinet"
+      ],
+      "placeholder_count": 3,
+      "real_asset_count": 1,
+      "real_assets": [
+        "G3D-PH-MEASURING_TAPE_01"
+      ],
+      "status": "real_asset_acquired",
+      "note": "Real CC0 assets are stored for this slot.",
+      "rejected_candidates": [
+        "pipe_wrench: over the per-slot cap",
+        "tool_cart: over the per-slot cap",
+        "metal_toolbox: over the per-slot cap",
+        "metal_tool_chest: duplicate SHA-256 of an asset already stored"
+      ]
+    },
+    {
+      "slot": "workbenches_and_tools",
+      "name": "Workbenches, vices and hand tools",
+      "purpose": "The bench and the hand tools used in the bay.",
+      "placeholders": [
+        "customization_bench",
+        "engine_stand",
+        "oil_filter_rack",
+        "workbench"
+      ],
+      "placeholder_count": 4,
+      "real_asset_count": 2,
+      "real_assets": [
+        "G3D-PH-CROWBAR_01",
+        "G3D-PH-WOODEN_HAMMER_01"
+      ],
+      "status": "real_asset_acquired",
+      "note": "Real CC0 assets are stored for this slot.",
+      "rejected_candidates": [
+        "bench_vice_01: over the per-slot cap",
+        "pipe_wrench: over the per-slot cap",
+        "flathead_screwdriver: over the per-slot cap",
+        "spinning_wheel_01: over the per-slot cap",
+        "sledgehammer_01: over the per-slot cap",
+        "ratchet_wrench: over the per-slot cap",
+        "cross_pein_hammer: over the per-slot cap",
+        "combination_wrench: over the per-slot cap"
+      ]
+    },
+    {
+      "slot": "tyre_service",
+      "name": "Tyre service equipment",
+      "purpose": "Inflating, changing and balancing tyres and wheels.",
+      "placeholders": [
+        "tyre_changer",
+        "tyre_stack",
+        "wheel_balancer"
+      ],
+      "placeholder_count": 3,
+      "real_asset_count": 0,
+      "real_assets": [],
+      "status": "placeholder_only",
+      "note": "Only the generated class-D placeholder covers this slot. Poly Haven publishes no model of this equipment; a real asset needs a source that offers it under a redistribution-permitting licence.",
+      "rejected_candidates": [
+        "wooden_axe_03: over the per-slot cap",
+        "tire_pump: over the per-slot cap"
+      ]
+    },
+    {
+      "slot": "dyno_and_tuning",
+      "name": "Dyno and tuning equipment",
+      "purpose": "Tuning and performance measurement.",
+      "placeholders": [
+        "dyno_console",
+        "ecu_tuning_station"
+      ],
+      "placeholder_count": 2,
+      "real_asset_count": 0,
+      "real_assets": [],
+      "status": "placeholder_only",
+      "note": "Only the generated class-D placeholder covers this slot. Poly Haven publishes no model of this equipment; a real asset needs a source that offers it under a redistribution-permitting licence.",
+      "rejected_candidates": []
+    },
+    {
+      "slot": "lighting",
+      "name": "Workshop lighting",
+      "purpose": "Lighting the bay and the bench.",
+      "placeholders": [
+        "inspection_lamp",
+        "led_ceiling_light"
+      ],
+      "placeholder_count": 2,
+      "real_asset_count": 1,
+      "real_assets": [
+        "G3D-PH-LANTERN_01"
+      ],
+      "status": "real_asset_acquired",
+      "note": "Real CC0 assets are stored for this slot.",
+      "rejected_candidates": [
+        "lightbulb_01: over the per-slot cap",
+        "desk_lamp_arm_01: over the per-slot cap",
+        "wooden_lantern_01: over the per-slot cap",
+        "brass_diya_lantern: over the per-slot cap",
+        "industrial_wall_lamp: over the per-slot cap",
+        "bench_vice_01: over the per-slot cap",
+        "spinning_wheel_01: over the per-slot cap",
+        "vintage_oil_lamp: over the per-slot cap"
+      ]
+    },
+    {
+      "slot": "furniture",
+      "name": "Industrial furniture",
+      "purpose": "Benches, shelves, stools and cabinets in the bay.",
+      "placeholders": [
+        "office_chair",
+        "stool",
+        "tyre_stack",
+        "wall_clock"
+      ],
+      "placeholder_count": 4,
+      "real_asset_count": 0,
+      "real_assets": [],
+      "status": "placeholder_only",
+      "note": "Only the generated class-D placeholder covers this slot. Poly Haven publishes no model of this equipment; a real asset needs a source that offers it under a redistribution-permitting licence.",
+      "rejected_candidates": [
+        "modern_arm_chair_01: over the per-slot cap",
+        "book_encyclopedia_set_01: over the per-slot cap",
+        "round_wooden_table_01: over the per-slot cap",
+        "GothicCabinet_01: over the per-slot cap",
+        "CoffeeCart_01: over the per-slot cap",
+        "outdoor_table_chair_set_01: over the per-slot cap",
+        "GreenChair_01: over the per-slot cap",
+        "ClassicConsole_01: over the per-slot cap"
+      ]
+    },
+    {
+      "slot": "ventilation",
+      "name": "Ventilation and extraction",
+      "purpose": "Moving air in the bay (fans, ducts).",
+      "placeholders": [],
+      "placeholder_count": 0,
+      "real_asset_count": 0,
+      "real_assets": [],
+      "status": "placeholder_only",
+      "note": "Only the generated class-D placeholder covers this slot. Poly Haven publishes no model of this equipment; a real asset needs a source that offers it under a redistribution-permitting licence.",
+      "rejected_candidates": [
+        "exterior_aircon_unit: over the per-slot cap",
+        "modular_airduct_rectangular_01: over the per-slot cap",
+        "modular_pipes: over the per-slot cap",
+        "modular_metal_gutter: over the per-slot cap",
+        "modular_airduct_circular_01: over the per-slot cap",
+        "modular_pipes_plastic_01: over the per-slot cap"
+      ]
+    }
+  ],
+  "texture_slots": [
+    {
+      "slot": "floor",
+      "name": "Workshop floor finish",
+      "purpose": "The floor of the bay: concrete, epoxy-look or tiled.",
+      "real_material_count": 3,
+      "real_materials": [
+        "G3D-PH-TEX-ASPHALT_02",
+        "G3D-PH-TEX-CONCRETE_FLOOR_WORN_001",
+        "G3D-PH-TEX-LAMINATE_FLOOR_02"
+      ],
+      "status": "real_material_acquired",
+      "note": "Real CC0 PBR material maps are stored for this slot."
+    },
+    {
+      "slot": "wall",
+      "name": "Workshop wall finish",
+      "purpose": "The walls of the bay: painted plaster, concrete blocks or metal cladding.",
+      "real_material_count": 3,
+      "real_materials": [
+        "G3D-PH-TEX-BEIGE_WALL_001",
+        "G3D-PH-TEX-PAINTED_PLASTER_WALL",
+        "G3D-PH-TEX-WOOD_CABINET_WORN_LONG"
+      ],
+      "status": "real_material_acquired",
+      "note": "Real CC0 PBR material maps are stored for this slot."
+    },
+    {
+      "slot": "ceiling",
+      "name": "Workshop ceiling finish",
+      "purpose": "The ceiling of the bay: corrugated or panelled metal.",
+      "real_material_count": 1,
+      "real_materials": [
+        "G3D-PH-TEX-FACTORY_WALL"
+      ],
+      "status": "real_material_acquired",
+      "note": "Real CC0 PBR material maps are stored for this slot."
+    }
+  ]
+}
