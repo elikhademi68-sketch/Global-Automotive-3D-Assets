@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/oem_discover.py",
+  "note": "Vehicle reference evidence from the public NHTSA vPIC API. A listed model/year confirms the vehicle identity only; vPIC publishes no OEM part number and no part-to-vehicle fitment, so no asset is promoted above compatibility state C.",
+  "source": {
+    "name": "NHTSA vPIC",
+    "url": "https://vpic.nhtsa.dot.gov/api/",
+    "licence": "U.S. Government work, not subject to copyright in the United States"
+  },
+  "count": 13,
+  "listed_count": 7,
+  "unlisted_count": 0,
+  "unqueried_count": 6,
+  "records": [
+    {
+      "vehicle_id": "BMW_X5_2024",
+      "make": "BMW",
+      "model": "X5",
+      "model_year": 2024,
+      "listed": true,
+      "http_status": 200,
+      "error": null,
+      "matches": [
+        {
+          "model_name": "X5",
+          "model_id": 1717,
+          "make_id": 452
+        }
+      ],
+      "source": "NHTSA vPIC (GetModelsForMakeYear)",
+      "source_url": "https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/BMW/modelyear/2024?format=json",
+      "retrieved_utc": "2026-12-18T09:55:04Z",
+      "licence": "U.S. Government work (NHTSA vPIC public API), not subject to copyright in the United States",
+      "state": "B (secondary source-supported vehicle reference) only if listed; never an OEM part number; assets stay compatibility state C"
+    },
+    {
+      "vehicle_id": "Dena",
+      "make": null,
+      "model": "Dena",
+      "model_year": null,
+      "listed": null,
+      "note": "No numeric model year or no vPIC make mapping; not queried.",
+      "source": "NHTSA vPIC",
+      "source_url": null,
+      "retrieved_utc": null
+    },
+    {
+      "vehicle_id": "Hyundai_Tucson_2024",
+      "make": "Hyundai",
+      "model": "Tucson",
+      "model_year": 2024,
+      "listed": true,
+      "http_status": 200,
+      "error": null,
+      "matches": [
+        {
+          "model_name": "Tucson",
+          "model_id": 2058,
+          "make_id": 498
+        }
+      ],
+      "source": "NHTSA vPIC (GetModelsForMakeYear)",
+      "source_url": "https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/Hyundai/modelyear/2024?format=json",
+      "retrieved_utc": "2026-12-18T09:55:05Z",
+      "licence": "U.S. Government work (NHTSA vPIC public API), not subject to copyright in the United States",
+      "state": "B (secondary source-supported vehicle reference) only if listed; never an OEM part number; assets stay compatibility state C"
+    },
+    {
+      "vehicle_id": "Kia_Sportage_2024",
+      "make": "Kia",
+      "model": "Sportage",
+      "model_year": 2024,
+      "listed": true,
+      "http_status": 200,
+      "error": null,
+      "matches": [
+        {
+          "model_name": "Sportage",
+          "model_id": 2770,
+          "make_id": 499
+        }
+      ],
+      "source": "NHTSA vPIC (GetModelsForMakeYear)",
+      "source_url": "https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/Kia/modelyear/2024?format=json",
+      "retrieved_utc": "2026-12-18T09:55:06Z",
+      "licence": "U.S. Government work (NHTSA vPIC public API), not subject to copyright in the United States",
+      "state": "B (secondary source-supported vehicle reference) only if listed; never an OEM part number; assets stay compatibility state C"
+    },
+    {
+      "vehicle_id": "Mercedes-Benz_E-Class_2024",
+      "make": "Mercedes-Benz",
+      "model": "E-Class",
+      "model_year": 2024,
+      "listed": true,
+      "http_status": 200,
+      "error": null,
+      "matches": [
+        {
+          "model_name": "E-Class",
+          "model_id": 2081,
+          "make_id": 449
+        }
+      ],
+      "source": "NHTSA vPIC (GetModelsForMakeYear)",
+      "source_url": "https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/Mercedes-Benz/modelyear/2024?format=json",
+      "retrieved_utc": "2026-12-18T09:55:08Z",
+      "licence": "U.S. Government work (NHTSA vPIC public API), not subject to copyright in the United States",
+      "state": "B (secondary source-supported vehicle reference) only if listed; never an OEM part number; assets stay compatibility state C"
+    },
+    {
+      "vehicle_id": "Peugeot_206",
+      "make": "Peugeot",
+      "model": "206",
+      "model_year": "1998-2012 (production range)",
+      "listed": null,
+      "note": "No numeric model year or no vPIC make mapping; not queried.",
+      "source": "NHTSA vPIC",
+      "source_url": null,
+      "retrieved_utc": null
+    },
+    {
+      "vehicle_id": "Peugeot_Pars",
+      "make": null,
+      "model": "Peugeot Pars",
+      "model_year": null,
+      "listed": null,
+      "note": "No numeric model year or no vPIC make mapping; not queried.",
+      "source": "NHTSA vPIC",
+      "source_url": null,
+      "retrieved_utc": null
+    },
+    {
+      "vehicle_id": "Porsche_Cayenne_2024",
+      "make": "Porsche",
+      "model": "Cayenne",
+      "model_year": 2024,
+      "listed": true,
+      "http_status": 200,
+      "error": null,
+      "matches": [
+        {
+          "model_name": "Cayenne",
+          "model_id": 7895,
+          "make_id": 584
+        }
+      ],
+      "source": "NHTSA vPIC (GetModelsForMakeYear)",
+      "source_url": "https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/Porsche/modelyear/2024?format=json",
+      "retrieved_utc": "2026-12-18T09:55:09Z",
+      "licence": "U.S. Government work (NHTSA vPIC public API), not subject to copyright in the United States",
+      "state": "B (secondary source-supported vehicle reference) only if listed; never an OEM part number; assets stay compatibility state C"
+    },
+    {
+      "vehicle_id": "Pride",
+      "make": null,
+      "model": "Pride",
+      "model_year": null,
+      "listed": null,
+      "note": "No numeric model year or no vPIC make mapping; not queried.",
+      "source": "NHTSA vPIC",
+      "source_url": null,
+      "retrieved_utc": null
+    },
+    {
+      "vehicle_id": "Samand",
+      "make": null,
+      "model": "Samand",
+      "model_year": null,
+      "listed": null,
+      "note": "No numeric model year or no vPIC make mapping; not queried.",
+      "source": "NHTSA vPIC",
+      "source_url": null,
+      "retrieved_utc": null
+    },
+    {
+      "vehicle_id": "Shahin",
+      "make": null,
+      "model": "Shahin",
+      "model_year": null,
+      "listed": null,
+      "note": "No numeric model year or no vPIC make mapping; not queried.",
+      "source": "NHTSA vPIC",
+      "source_url": null,
+      "retrieved_utc": null
+    },
+    {
+      "vehicle_id": "Tesla_Model_Y_2024",
+      "make": "Tesla",
+      "model": "Model Y",
+      "model_year": 2024,
+      "listed": true,
+      "http_status": 200,
+      "error": null,
+      "matches": [
+        {
+          "model_name": "Model Y",
+          "model_id": 27027,
+          "make_id": 441
+        }
+      ],
+      "source": "NHTSA vPIC (GetModelsForMakeYear)",
+      "source_url": "https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/Tesla/modelyear/2024?format=json",
+      "retrieved_utc": "2026-12-18T09:55:10Z",
+      "licence": "U.S. Government work (NHTSA vPIC public API), not subject to copyright in the United States",
+      "state": "B (secondary source-supported vehicle reference) only if listed; never an OEM part number; assets stay compatibility state C"
+    },
+    {
+      "vehicle_id": "Toyota_Camry_2024",
+      "make": "Toyota",
+      "model": "Camry",
+      "model_year": 2024,
+      "listed": true,
+      "http_status": 200,
+      "error": null,
+      "matches": [
+        {
+          "model_name": "Camry",
+          "model_id": 2469,
+          "make_id": 448
+        }
+      ],
+      "source": "NHTSA vPIC (GetModelsForMakeYear)",
+      "source_url": "https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/Toyota/modelyear/2024?format=json",
+      "retrieved_utc": "2026-12-18T09:55:11Z",
+      "licence": "U.S. Government work (NHTSA vPIC public API), not subject to copyright in the United States",
+      "state": "B (secondary source-supported vehicle reference) only if listed; never an OEM part number; assets stay compatibility state C"
+    }
+  ]
+}
