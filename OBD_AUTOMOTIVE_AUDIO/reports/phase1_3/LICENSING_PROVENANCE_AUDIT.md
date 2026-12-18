@@ -41,3 +41,9 @@ No NC, ND or unknown licence is in the eligible set. The 53 existing recordings 
 - Freesound previews are transcoded listening copies, not original uploads; original WAV/FLAC may require Freesound login/OAuth. The existing Phase 1.2 policy preserves the original bytes actually downloaded and records the preview status.
 - No fault is promoted to `confirmed_fault` from a title or description; the two new fault sounds remain `suspected_fault`.
 - SHA-256, duplicate checks (exact + perceptual), quarantine screen and previews are applied only during the acquisition phase, after approval.
+
+## Acquisition outcome (2026-12-18T15:07:13Z)
+
+- Candidates attempted: 11; retained/verified: 11; quarantined: 0; failed: 0.
+- Licence recheck outcomes: p13_fs_86234=verified, p13_wm_citroen_bx_suspension=verified, p13_wm_peugeot_406_turbo_blowoff=verified, p13_wm_fiat_coupe_turbo=verified, p13_wm_ford_mondeo_turbo=verified, p13_fs_431817=verified, p13_fs_431842=verified, p13_fs_50901=verified, p13_wm_renault_zoe_pedestrian=verified, p13_wm_bmw_i8_exhaust=verified, p13_fs_481675=verified
+- All retained files have commercial-use-compatible licences and recorded attribution text.

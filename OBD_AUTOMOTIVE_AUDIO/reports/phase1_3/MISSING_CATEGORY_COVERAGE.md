@@ -26,3 +26,8 @@ If all 10 missing-category candidates are acquired: **15 of 16 categories popula
 ## Coverage honesty
 
 No empty folder is counted as covered. The 53 protected recordings remain the baseline; planned counts are labelled “after planned acquisition” and are not counted until acquisition, hashing, validation and labels are complete. No original is modified, replaced or deleted by this plan.
+
+## Acquisition outcome (2026-12-18T15:07:13Z)
+
+- Actual retained additions by category: 07=2, 10=3, 11=3, 15=2, 05=0.
+- Manifest entries total: 64; retained: 64; categories populated: 15/16.

@@ -1,6 +1,6 @@
 # Fault-Category Coverage Matrix
 
-Generated: 2026-12-18T14:30:06Z
+Generated: 2026-12-18T15:07:14Z
 
 | Category | Taxonomy sound | Title | Kind | Fault type | Recordings | Status |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Generated: 2026-12-18T14:30:06Z
 | 04_TRANSMISSION | cvt_transmission | CVT transmission sounds | normal | — | 0 | missing |
 | 04_TRANSMISSION | dual_clutch_transmission | Dual-clutch transmission sounds | normal | — | 0 | missing |
 | 04_TRANSMISSION | gear_selection | Gear selection / selector movement | normal | — | 3 | covered |
-| 04_TRANSMISSION | gear_grinding | Gear grinding | fault | gear_grinding | 0 | missing |
+| 04_TRANSMISSION | gear_grinding | Gear grinding | fault | gear_grinding | 1 | covered (suspected only) |
 | 04_TRANSMISSION | gearbox_whining | Gearbox whining | fault | gearbox_whine | 0 | missing |
 | 04_TRANSMISSION | transmission_bearing_noise | Transmission bearing noise | fault | transmission_bearing_noise | 0 | missing |
 | 04_TRANSMISSION | clutch_slipping | Clutch slipping | fault | clutch_slipping | 0 | missing |
@@ -87,8 +87,9 @@ Generated: 2026-12-18T14:30:06Z
 | 07_SUSPENSION_STEERING | power_steering_pump_whine | Power steering pump whining | fault | power_steering_pump_whine | 0 | missing |
 | 07_SUSPENSION_STEERING | electric_power_steering_noise | Electric power steering noise | unknown | — | 0 | missing |
 | 07_SUSPENSION_STEERING | steering_column_vibration | Steering column vibration | fault | steering_column_vibration | 0 | missing |
-| 07_SUSPENSION_STEERING | suspension_creaking | Suspension creaking | fault | suspension_creaking | 0 | missing |
+| 07_SUSPENSION_STEERING | suspension_creaking | Suspension creaking | fault | suspension_creaking | 1 | covered (suspected only) |
 | 07_SUSPENSION_STEERING | spring_noise | Spring noise | fault | spring_noise | 0 | missing |
+| 07_SUSPENSION_STEERING | suspension_height_adjustment | Active suspension height adjustment | normal | — | 1 | covered |
 | 08_ELECTRICAL | starter_motor_operation | Starter motor operation | normal | — | 1 | covered |
 | 08_ELECTRICAL | starter_motor_failure | Starter motor failure | fault | starter_failure | 0 | missing |
 | 08_ELECTRICAL | weak_battery_starting | Weak battery starting | fault | weak_battery | 0 | missing |
@@ -119,10 +120,11 @@ Generated: 2026-12-18T14:30:06Z
 | 10_TURBO_INTAKE | compressor_noise | Turbo compressor noise | fault | compressor_noise | 0 | missing |
 | 10_TURBO_INTAKE | boost_leak | Boost leak | fault | boost_leak | 0 | missing |
 | 10_TURBO_INTAKE | wastegate_rattle | Wastegate rattle | fault | wastegate_rattle | 0 | missing |
-| 10_TURBO_INTAKE | blow_off_valve | Blow-off valve sounds | normal | — | 0 | missing |
+| 10_TURBO_INTAKE | blow_off_valve | Blow-off valve sounds | normal | — | 1 | covered |
 | 10_TURBO_INTAKE | intake_restriction | Intake restriction | unknown | — | 0 | missing |
 | 10_TURBO_INTAKE | air_filter_restriction | Air filter restriction | unknown | — | 0 | missing |
 | 10_TURBO_INTAKE | intercooler_leak | Intercooler leak | fault | intercooler_leak | 0 | missing |
+| 10_TURBO_INTAKE | turbocharged_engine_operation | Turbocharged engine operation | normal | — | 2 | covered |
 | 11_COOLING_HVAC | radiator_fan | Radiator fan | normal | — | 0 | missing |
 | 11_COOLING_HVAC | radiator_fan_failure | Radiator fan failure | fault | radiator_fan_failure | 0 | missing |
 | 11_COOLING_HVAC | water_pump | Water pump | unknown | — | 0 | missing |
@@ -130,8 +132,8 @@ Generated: 2026-12-18T14:30:06Z
 | 11_COOLING_HVAC | thermostat_abnormal | Thermostat-related abnormal sound | fault | thermostat_abnormal | 0 | missing |
 | 11_COOLING_HVAC | hvac_compressor | HVAC compressor | normal | — | 0 | missing |
 | 11_COOLING_HVAC | ac_clutch_engagement | AC clutch engagement | normal | — | 0 | missing |
-| 11_COOLING_HVAC | ac_blower | AC blower | normal | — | 0 | missing |
-| 11_COOLING_HVAC | cabin_ventilation | Cabin ventilation | normal | — | 0 | missing |
+| 11_COOLING_HVAC | ac_blower | AC blower | normal | — | 1 | covered |
+| 11_COOLING_HVAC | cabin_ventilation | Cabin ventilation | normal | — | 2 | covered |
 | 11_COOLING_HVAC | heater_fan_bearing_noise | Heater fan bearing noise | fault | heater_fan_bearing_noise | 0 | missing |
 | 12_TIRES_WHEELS | tire_road_noise | Tire road noise | normal | — | 0 | missing |
 | 12_TIRES_WHEELS | uneven_tire_wear_noise | Uneven tire wear noise | fault | uneven_tire_wear_noise | 0 | missing |
@@ -169,9 +171,10 @@ Generated: 2026-12-18T14:30:06Z
 | 15_HYBRID_EV | high_voltage_cooling_pump | High-voltage cooling pump | normal | — | 0 | missing |
 | 15_HYBRID_EV | battery_cooling_fan | Battery cooling fan | normal | — | 0 | missing |
 | 15_HYBRID_EV | ev_drivetrain_vibration | Electric drivetrain vibration | unknown | — | 0 | missing |
-| 15_HYBRID_EV | ev_pedestrian_warning | EV pedestrian warning sounds | normal | — | 0 | missing |
+| 15_HYBRID_EV | ev_pedestrian_warning | EV pedestrian warning sounds | normal | — | 1 | covered |
 | 15_HYBRID_EV | charging_system_sound | Charging system sounds | normal | — | 0 | missing |
 | 15_HYBRID_EV | charging_connector_alert | Charging connector alerts | normal | — | 0 | missing |
+| 15_HYBRID_EV | hybrid_engine_exhaust | Hybrid vehicle engine and exhaust | normal | — | 1 | covered |
 | 16_ENVIRONMENTAL | traffic_ambience | Road and urban traffic ambience | unknown | — | 1 | covered |
 | 16_ENVIRONMENTAL | vehicle_pass_by | Vehicle pass-by | normal | — | 0 | missing |
 | 16_ENVIRONMENTAL | highway_traffic | Highway traffic | unknown | — | 0 | missing |

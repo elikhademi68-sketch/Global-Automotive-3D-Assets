@@ -1,14 +1,14 @@
 # Licence Audit
 
-Generated: 2026-12-18T14:30:06Z
+Generated: 2026-12-18T15:07:14Z
 
 ## Stored recordings by licence
 
 | Licence | Recordings | Commercial use |
 | --- | --- | --- |
-| CC0-1.0 | 29 | yes |
+| CC0-1.0 | 34 | yes |
+| CC-BY-3.0 | 15 | yes |
 | CC-BY-4.0 | 11 | yes |
-| CC-BY-3.0 | 9 | yes |
 | Public-Domain | 2 | yes |
 | CC-BY-SA-4.0 | 2 | yes |
 
@@ -16,7 +16,7 @@ All stored originals are intended to be commercial-use compatible. The sources a
 
 ## Attribution
 
-- Recordings requiring attribution (CC BY / CC BY-SA): 22
+- Recordings requiring attribution (CC BY / CC BY-SA): 28
 - Missing attribution text: 0
 - Full attribution lines: `OBD_AUTOMOTIVE_AUDIO/reports/ATTRIBUTION.md`
 
@@ -71,6 +71,17 @@ All stored originals are intended to be commercial-use compatible. The sources a
 | aud_fs_614700 | E-type Jaguar, car engine, rev, idle ,mono.wav | Dan_AudioFile | CC-BY-4.0 | https://creativecommons.org/licenses/by/4.0/ | yes | https://freesound.org/people/Dan_AudioFile/sounds/614700 |
 | aud_fs_82321 | squeaky brakes dry.aif | IEDLabs | CC-BY-4.0 | https://creativecommons.org/licenses/by/4.0/ | yes | https://freesound.org/people/IEDLabs/sounds/82321 |
 | aud_fs_83914 | car starting.wav | cognito perceptu | CC0-1.0 | https://creativecommons.org/publicdomain/zero/1.0/ | yes | https://freesound.org/people/cognito%20perceptu/sounds/83914 |
+| aud_p13_fs_431817 | Car air conditioner | Audy_Leonard | CC0-1.0 | https://creativecommons.org/publicdomain/zero/1.0/ | yes | https://freesound.org/people/Audy_Leonard/sounds/431817 |
+| aud_p13_fs_431842 | Car air conditioner ventilation slot.wav | Audy_Leonard | CC0-1.0 | https://creativecommons.org/publicdomain/zero/1.0/ | yes | https://freesound.org/people/Audy_Leonard/sounds/431842 |
+| aud_p13_fs_481675 | R03-34-Large Old Car Starts and Stops with Brake Squeaks and Gears.wav | craigsmith | CC0-1.0 | https://creativecommons.org/publicdomain/zero/1.0/ | yes | https://freesound.org/people/craigsmith/sounds/481675 |
+| aud_p13_fs_50901 | Car Air Vent.wav | RutgerMuller | CC0-1.0 | https://creativecommons.org/publicdomain/zero/1.0/ | yes | https://freesound.org/people/RutgerMuller/sounds/50901 |
+| aud_p13_fs_86234 | Car_Suspension_Creak.aif | nmscher | CC0-1.0 | https://creativecommons.org/publicdomain/zero/1.0/ | yes | https://freesound.org/people/nmscher/sounds/86234 |
+| aud_p13_wm_bmw_i8_exhaust | BMW i8 - engine and exhaust sound (YouTube IzZtX5KCbvs).opus | Erwin Lindsen (YouTube) | CC-BY-3.0 | https://creativecommons.org/licenses/by/3.0 | yes | https://commons.wikimedia.org/wiki/File:BMW_i8_-_engine_and_exhaust_sound_(YouTube_IzZtX5KCbvs).opus |
+| aud_p13_wm_citroen_bx_suspension | Citroën BX - Suspension - Maximum to minimum-audio.ogg | LimoWreck | CC-BY-3.0 | https://creativecommons.org/licenses/by/3.0 | yes | https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_BX_-_Suspension_-_Maximum_to_minimum-audio.ogg |
+| aud_p13_wm_fiat_coupe_turbo | Fiat Coupé Turbo - engine and exhaust sound (YouTube S1IzD5dTWng).opus | Witu Tech (SimsonSBL) (YouTube) | CC-BY-3.0 | https://creativecommons.org/licenses/by/3.0 | yes | https://commons.wikimedia.org/wiki/File:Fiat_Coup%C3%A9_Turbo_-_engine_and_exhaust_sound_(YouTube_S1IzD5dTWng).opus |
+| aud_p13_wm_ford_mondeo_turbo | Ford Mondeo 2.5 Turbo - engine and exhaust sound (YouTube 5OO9TuVV7Yo).opus | ChiTheLLaa (YouTube) | CC-BY-3.0 | https://creativecommons.org/licenses/by/3.0 | yes | https://commons.wikimedia.org/wiki/File:Ford_Mondeo_2.5_Turbo_-_engine_and_exhaust_sound_(YouTube_5OO9TuVV7Yo).opus |
+| aud_p13_wm_peugeot_406_turbo_blowoff | Peugeot 406 Turbo (turbocharged, HKS blow-off valve) - engine and exhaust sound (YouTube kx0Tvu4 K04).opus | nick7100 (YouTube) | CC-BY-3.0 | https://creativecommons.org/licenses/by/3.0 | yes | https://commons.wikimedia.org/wiki/File:Peugeot_406_Turbo_(turbocharged,_HKS_blow-off_valve)_-_engine_and_exhaust_sound_(YouTube_kx0Tvu4_K04).opus |
+| aud_p13_wm_renault_zoe_pedestrian | Avertisseur piétons Renault Zoe.opus | Erwin Lindsen | CC-BY-3.0 | https://creativecommons.org/licenses/by/3.0 | yes | https://commons.wikimedia.org/wiki/File:Avertisseur_pi%C3%A9tons_Renault_Zoe.opus |
 | aud_p1_ia_aporee_71363_83256 | Khitrovskaya Square, Moscow, Russia - Small urban square | Pasha Lens | Public-Domain | https://creativecommons.org/publicdomain/mark/1.0/ | yes | https://archive.org/details/aporee_71363_83256 |
 | aud_p1_ia_aporee_71365_83258 | Sokolinaya Gora district, Moscow, Russia - Near railway station | Pasha Lens | Public-Domain | https://creativecommons.org/publicdomain/mark/1.0/ | yes | https://archive.org/details/aporee_71365_83258 |
 | aud_p1_ia_gold_tape_13_13_1_cars | GOLD TAPE: 13 13.1 Cars | — | CC0-1.0 | https://creativecommons.org/publicdomain/zero/1.0/ | yes | https://archive.org/details/GOLD_TAPE_13_13.1_Cars |

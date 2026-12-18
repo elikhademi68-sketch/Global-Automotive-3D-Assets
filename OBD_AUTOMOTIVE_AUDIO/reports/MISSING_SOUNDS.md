@@ -1,8 +1,8 @@
 # Missing Sounds Report
 
-Generated: 2026-12-18T14:30:06Z
+Generated: 2026-12-18T15:07:14Z
 
-Taxonomy sounds with no stored recording: 154 of 175.
+Taxonomy sounds with no stored recording: 148 of 178.
 
 ## 01_ENGINE_NORMAL — 7 missing
 
@@ -53,13 +53,12 @@ Taxonomy sounds with no stored recording: 154 of 175.
 - `engine_mount_noise` — Engine mount noise (component: Engine_Mounts; queries: engine mount noise, engine mount knock)
 - `serpentine_belt_noise` — Serpentine / accessory belt noise (component: Accessory_Drive; queries: serpentine belt noise, accessory belt squeal)
 
-## 04_TRANSMISSION — 10 missing
+## 04_TRANSMISSION — 9 missing
 
 - `manual_transmission_shifting` — Manual transmission shifting (component: Manual_Transmission; queries: manual transmission shifting, manual gear shift car)
 - `automatic_transmission_shifting` — Automatic transmission shifting (component: Automatic_Transmission; queries: automatic transmission shifting, automatic gear shift sound)
 - `cvt_transmission` — CVT transmission sounds (component: Automatic_Transmission; queries: CVT transmission sound, CVT whine car)
 - `dual_clutch_transmission` — Dual-clutch transmission sounds (component: Automatic_Transmission; queries: dual clutch transmission sound, DSG gear sound)
-- `gear_grinding` — Gear grinding (component: Manual_Transmission; queries: gear grinding, car gear grind)
 - `gearbox_whining` — Gearbox whining (component: Transmission_Fault; queries: gearbox whining, transmission whine)
 - `transmission_bearing_noise` — Transmission bearing noise (component: Transmission_Fault; queries: transmission bearing noise, gearbox bearing noise)
 - `clutch_slipping` — Clutch slipping (component: Clutch_Fault; queries: clutch slipping, slipping clutch sound)
@@ -85,7 +84,7 @@ Taxonomy sounds with no stored recording: 154 of 175.
 - `abs_activation` — ABS activation (component: ABS; queries: ABS activation, ABS braking sound)
 - `parking_brake` — Parking brake sounds (component: Parking_Brake; queries: parking brake sound, handbrake sound)
 
-## 07_SUSPENSION_STEERING — 12 missing
+## 07_SUSPENSION_STEERING — 11 missing
 
 - `shock_absorber_noise` — Shock absorber noise (component: Shock_Absorber; queries: shock absorber noise, shock absorber sound)
 - `strut_noise` — Strut noise (component: Struts; queries: strut noise, car strut sound)
@@ -97,7 +96,6 @@ Taxonomy sounds with no stored recording: 154 of 175.
 - `power_steering_pump_whine` — Power steering pump whining (component: Power_Steering; queries: power steering pump whine, power steering whining)
 - `electric_power_steering_noise` — Electric power steering noise (component: Power_Steering; queries: electric power steering noise, EPS steering sound)
 - `steering_column_vibration` — Steering column vibration (component: Steering_Column; queries: steering column vibration, steering column noise)
-- `suspension_creaking` — Suspension creaking (component: Suspension_General; queries: suspension creaking, car creaking suspension)
 - `spring_noise` — Spring noise (component: Springs; queries: spring noise car, coil spring creak)
 
 ## 08_ELECTRICAL — 11 missing
@@ -127,7 +125,7 @@ Taxonomy sounds with no stored recording: 154 of 175.
 - `resonator_noise` — Resonator noise (component: Exhaust_Components; queries: resonator noise, exhaust resonator drone)
 - `dpf_regeneration` — Diesel particulate filter regeneration (component: Emission_Control; queries: DPF regeneration, diesel particulate filter regeneration)
 
-## 10_TURBO_INTAKE — 10 missing
+## 10_TURBO_INTAKE — 9 missing
 
 - `turbo_spool` — Normal turbo spool (component: Turbo_Normal; queries: turbo spool, turbo spooling sound)
 - `turbo_whistle` — Turbo whistle (component: Turbo_Normal; queries: turbo whistle, turbo whistle sound)
@@ -135,12 +133,11 @@ Taxonomy sounds with no stored recording: 154 of 175.
 - `compressor_noise` — Turbo compressor noise (component: Turbo_Fault; queries: turbo compressor noise, compressor noise turbo)
 - `boost_leak` — Boost leak (component: Turbo_Fault; queries: boost leak, boost leak sound)
 - `wastegate_rattle` — Wastegate rattle (component: Turbo_Fault; queries: wastegate rattle, wastegate noise)
-- `blow_off_valve` — Blow-off valve sounds (component: Turbo_Normal; queries: blow off valve sound, BOV turbo sound)
 - `intake_restriction` — Intake restriction (component: Intake; queries: intake restriction, intake noise restricted)
 - `air_filter_restriction` — Air filter restriction (component: Intake; queries: air filter restriction, air filter noise)
 - `intercooler_leak` — Intercooler leak (component: Intake; queries: intercooler leak, intercooler hiss)
 
-## 11_COOLING_HVAC — 10 missing
+## 11_COOLING_HVAC — 8 missing
 
 - `radiator_fan` — Radiator fan (component: Cooling_Fan; queries: radiator fan sound, cooling fan car)
 - `radiator_fan_failure` — Radiator fan failure (component: Cooling_Fan; queries: radiator fan failure, cooling fan noise)
@@ -149,8 +146,6 @@ Taxonomy sounds with no stored recording: 154 of 175.
 - `thermostat_abnormal` — Thermostat-related abnormal sound (component: Coolant_System; queries: thermostat noise, thermostat abnormal sound)
 - `hvac_compressor` — HVAC compressor (component: HVAC; queries: AC compressor sound, HVAC compressor)
 - `ac_clutch_engagement` — AC clutch engagement (component: HVAC; queries: AC clutch engagement, AC clutch click)
-- `ac_blower` — AC blower (component: HVAC; queries: AC blower sound, HVAC blower noise)
-- `cabin_ventilation` — Cabin ventilation (component: HVAC; queries: cabin ventilation, car vent airflow)
 - `heater_fan_bearing_noise` — Heater fan bearing noise (component: HVAC; queries: heater fan bearing noise, heater blower whine)
 
 ## 12_TIRES_WHEELS — 3 missing
@@ -184,7 +179,7 @@ Taxonomy sounds with no stored recording: 154 of 175.
 - `hybrid_ev_warning` — Hybrid and EV warning sounds (component: Hybrid_EV_Warning; queries: hybrid warning sound, EV warning chime)
 - `instrument_cluster_startup` — Instrument cluster startup sounds (component: Chimes; queries: instrument cluster startup, car startup chime)
 
-## 15_HYBRID_EV — 10 missing
+## 15_HYBRID_EV — 9 missing
 
 - `electric_motor_startup` — Electric motor startup (component: Electric_Motor; queries: electric car startup, EV startup sound)
 - `electric_motor_acceleration` — Electric motor acceleration (component: Electric_Motor; queries: electric car acceleration, EV motor whine)
@@ -193,7 +188,6 @@ Taxonomy sounds with no stored recording: 154 of 175.
 - `high_voltage_cooling_pump` — High-voltage cooling pump (component: EV_Cooling; queries: high voltage cooling pump, EV coolant pump)
 - `battery_cooling_fan` — Battery cooling fan (component: EV_Cooling; queries: battery cooling fan, EV battery fan)
 - `ev_drivetrain_vibration` — Electric drivetrain vibration (component: EV_Drivetrain; queries: EV drivetrain vibration, electric drivetrain noise)
-- `ev_pedestrian_warning` — EV pedestrian warning sounds (component: Pedestrian_Warning; queries: EV pedestrian warning, electric car pedestrian alert)
 - `charging_system_sound` — Charging system sounds (component: Charging; queries: EV charging sound, electric car charging)
 - `charging_connector_alert` — Charging connector alerts (component: Charging; queries: charging connector alert, EV plug alert)
 

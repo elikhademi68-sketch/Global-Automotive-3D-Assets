@@ -37,3 +37,9 @@ The remaining 79 fault sounds have no discovered candidate in this pass. High-pr
 - Titles, tags and search descriptions are evidence of a symptom only, never proof of a mechanical diagnosis.
 - Both new fault candidates are `suspected_fault`; confirmation requires a documented source statement and an entry in `data/audio/confirmations.json`.
 - No label or licence is changed silently; the classification and provenance notes are stored in `manifests/phase1_3_candidates.json`.
+
+## Acquisition outcome (2026-12-18T15:07:13Z)
+
+- Retained new fault recordings: p13_fs_86234 (suspension_creaking), p13_fs_481675 (gear_grinding)
+- `confirmed_fault` remains 0; every new fault label is `suspected_fault`.
+- Taxonomy sound ids with a retained recording: 30.

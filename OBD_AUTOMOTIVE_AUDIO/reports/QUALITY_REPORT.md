@@ -1,19 +1,19 @@
 # Audio Quality Report
 
-Generated: 2026-12-18T14:30:06Z
+Generated: 2026-12-18T15:07:14Z
 
 | Metric | Value |
 | --- | --- |
-| Stored recordings | 53 |
-| Lossless originals (WAV/FLAC) | 2 (3.8%) |
-| Lossy originals (OGG/MP3 preview) | 51 (96.2%) |
-| SHA-256 verified | 53 |
+| Stored recordings | 64 |
+| Lossless originals (WAV/FLAC) | 2 (3.1%) |
+| Lossy originals (OGG/MP3 preview) | 62 (96.9%) |
+| SHA-256 verified | 64 |
 | SHA-256 pending | 0 |
-| Waveform previews | 53 |
-| Spectrogram previews | 53 |
-| Normalized listening copies | 53 |
-| Mono 16 kHz analysis copies | 53 |
-| Total original size | 36511843 bytes (34.82 MB) |
+| Waveform previews | 64 |
+| Spectrogram previews | 64 |
+| Normalized listening copies | 64 |
+| Mono 16 kHz analysis copies | 64 |
+| Total original size | 45039089 bytes (42.95 MB) |
 
 The current seed set was acquired from Openverse preview URLs, which are MP3 transcodes of the Freesound originals. The lossless originals remain available through Freesound OAuth / `--prefer-lossless` when `FREESOUND_ACCESS_TOKEN` is configured.
 
@@ -21,30 +21,31 @@ The current seed set was acquired from Openverse preview URLs, which are MP3 tra
 
 | Format | Recordings |
 | --- | --- |
-| mp3 | 45 |
-| ogg | 6 |
+| mp3 | 50 |
+| ogg | 12 |
 | wav | 2 |
 
 ## Sample rates (declared or probed)
 
 | Sample rate (Hz) | Recordings |
 | --- | --- |
-| 48000 | 35 |
-| 44100 | 17 |
+| 48000 | 44 |
+| 44100 | 18 |
 | 96000 | 1 |
+| 32000 | 1 |
 
 ## Channels
 
 | Channels | Recordings |
 | --- | --- |
-| 2 | 47 |
-| 1 | 6 |
+| 2 | 53 |
+| 1 | 11 |
 
 ## Bit depth
 
 | Bit depth | Recordings |
 | --- | --- |
-| None | 51 |
+| None | 62 |
 | 16 | 2 |
 
 ## Metadata completeness (null counts; unknown values must stay null)
@@ -55,22 +56,22 @@ The current seed set was acquired from Openverse preview URLs, which are MP3 tra
 | title | 0 | 100.0% |
 | sound_category | 0 | 100.0% |
 | component | 0 | 100.0% |
-| fault_type | 51 | 3.8% |
-| vehicle_make | 32 | 39.6% |
-| vehicle_model | 35 | 34.0% |
-| model_year | 53 | 0.0% |
-| engine_type | 44 | 17.0% |
+| fault_type | 60 | 6.2% |
+| vehicle_make | 43 | 32.8% |
+| vehicle_model | 46 | 28.1% |
+| model_year | 64 | 0.0% |
+| engine_type | 55 | 14.1% |
 | operating_condition | 0 | 100.0% |
-| rpm_range | 53 | 0.0% |
-| recording_environment | 33 | 37.7% |
-| microphone_distance | 53 | 0.0% |
+| rpm_range | 64 | 0.0% |
+| recording_environment | 44 | 31.2% |
+| microphone_distance | 64 | 0.0% |
 | audio_format | 0 | 100.0% |
 | sample_rate | 0 | 100.0% |
-| bit_depth | 51 | 3.8% |
+| bit_depth | 62 | 3.1% |
 | channels | 0 | 100.0% |
 | duration | 0 | 100.0% |
 | source_url | 0 | 100.0% |
-| creator | 1 | 98.1% |
+| creator | 1 | 98.4% |
 | license | 0 | 100.0% |
 | attribution | 0 | 100.0% |
 | sha256 | 0 | 100.0% |
