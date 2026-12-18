@@ -6,74 +6,85 @@
     "manufacturers": 74,
     "manufacturer_ids": 74,
     "brands": 74,
-    "models": 810,
-    "generations": 810,
-    "vehicles": 810,
-    "catalog_vehicles": 87,
-    "images": 303,
-    "glb_models": 145,
-    "vehicles_with_images": 135,
-    "vehicles_with_glb": 145,
-    "vehicles_with_both": 51,
-    "vehicles_with_neither": 581,
-    "complete_vehicles_verified": 145,
-    "rejected_incomplete_models": 17,
-    "image_bytes": 74435797,
-    "glb_bytes": 100794128
+    "models": 818,
+    "generations": 818,
+    "vehicles": 818,
+    "catalog_vehicles": 95,
+    "images": 336,
+    "glb_models": 157,
+    "vehicles_with_images": 154,
+    "vehicles_with_glb": 157,
+    "vehicles_with_both": 63,
+    "vehicles_with_neither": 570,
+    "complete_vehicles_verified": 157,
+    "rejected_incomplete_models": 0,
+    "resolved_rejections": 17,
+    "image_bytes": 80315510,
+    "glb_bytes": 125955440,
+    "real_photographs": 273,
+    "preview_images": 63,
+    "vehicles_with_real_photographs": 91,
+    "catalog_vehicles_with_photographs": 91,
+    "catalog_vehicles_with_glb": 0,
+    "catalog_vehicles_with_both": 0,
+    "catalog_vehicles_without_assets": 4,
+    "partial_models": 9
   },
   "sources": {
     "wikimedia_commons": {
-      "searched": 176,
-      "candidates": 269,
-      "acquired": 252,
-      "rejected_licence": 14,
+      "searched": 191,
+      "candidates": 293,
+      "acquired": 273,
+      "rejected_licence": 17,
       "rejected_format": 0,
       "rejected_irrelevant": 0,
       "rejected_duplicate": 3,
       "failed": 0,
-      "bytes": 73039023
+      "bytes": 78774516
     },
     "repository_complete_vehicles": {
-      "considered": 2936,
+      "considered": 3645,
       "copied": 95,
-      "skipped_existing": 436,
-      "skipped_too_large": 8,
+      "skipped_existing": 567,
+      "skipped_too_large": 10,
       "rejected_incomplete_model": 0,
       "bytes": 23660408
     },
     "mint_free_3d_models": {
-      "considered": 90,
-      "downloaded": 36,
+      "considered": 138,
+      "downloaded": 48,
       "failed": 0,
       "rejected_incomplete_model": 0,
-      "bytes": 69508812
+      "bytes": 94670124
     },
     "github_discovered_vehicles": {
-      "search_queries": 30,
-      "repositories": 20,
-      "considered": 39,
+      "search_queries": 52,
+      "repositories": 31,
+      "considered": 47,
       "downloaded": 14,
+      "partial_vehicles": 9,
       "converted_from_gltf": 0,
       "rejected_part": 273,
       "rejected_irrelevant": 8,
-      "rejected_licence": 2,
+      "rejected_licence": 4,
       "rejected_incomplete_model": 17,
       "skipped_existing": 0,
-      "skipped_duplicate": 8,
+      "skipped_duplicate": 16,
       "skipped_too_large": 0,
-      "skipped_cached": 7,
+      "skipped_cached": 15,
       "failed": 0,
-      "bytes": 7624908
+      "bytes": 8066900
     },
     "huggingface_datasets": {
-      "search_queries": 12,
-      "datasets": 14,
+      "search_queries": 20,
+      "datasets": 24,
       "considered": 0,
       "downloaded": 0,
+      "partial_vehicles": 0,
       "converted_from_gltf": 0,
       "rejected_part": 0,
       "rejected_irrelevant": 0,
-      "rejected_licence": 14,
+      "rejected_licence": 24,
       "rejected_incomplete_model": 0,
       "skipped_existing": 0,
       "skipped_duplicate": 0,
@@ -84,7 +95,7 @@
       "bytes": 0
     },
     "sketchfab_discovered": {
-      "search_queries": 6,
+      "search_queries": 9,
       "models_recorded": 20,
       "compatible_licence_models": 15,
       "downloaded": 0,
@@ -151,6 +162,20 @@
       "sketchfab_glbs": 0,
       "converted_from_gltf": 0,
       "bytes": 27644549
+    },
+    {
+      "run_id": "50265832594",
+      "date": "2026-12-18",
+      "images": 21,
+      "repository_glbs": 0,
+      "release_glbs": 12,
+      "github_glbs": 0,
+      "huggingface_glbs": 0,
+      "sketchfab_glbs": 0,
+      "partial_glbs": 9,
+      "recovered_glbs": 0,
+      "converted_from_gltf": 0,
+      "bytes": 31338797
     }
   ],
   "vehicles": {
@@ -11578,8 +11603,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Supercar/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Supercar/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "e38cf634f5097decf82e20a13c6c78a882a4bb8cfb8add62a7944c9c556e73bd",
+          "bytes": 8240,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/1990s-supercar",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1990s-supercar.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Supercar/unspecified/3d/mint-originals-1990s-Supercar.glb",
+        "sha256": "170328a40e3109fac63d3c4fd091433509b49fc271ebfdc2648b4ca68b8c6735",
+        "bytes": 1770180,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19984,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-1990S-SUPERCAR",
+        "source_url": "https://mint.gg/free-3d-models/1990s-supercar",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1990s-supercar.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/1990s_Supercar_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50265832594"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Supercar/unspecified/metadata.json"
     },
     "mint-originals-1990s-Tuner-Coupe": {
@@ -11598,8 +11655,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Tuner-Coupe/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Tuner-Coupe/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "7f0a6d431a49fad6a1ea17eead2110c1463018dc7282094141a03f769c5876dc",
+          "bytes": 14932,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/1990s-tuner-coupe",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1990s-tuner-coupe.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Tuner-Coupe/unspecified/3d/mint-originals-1990s-Tuner-Coupe.glb",
+        "sha256": "4f8795e45a4b268aa040fbe0890b4b78e14be8ec601c79cb5f366c64ff8f22b7",
+        "bytes": 1946996,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19472,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-1990S-TUNER-COUPE",
+        "source_url": "https://mint.gg/free-3d-models/1990s-tuner-coupe",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/1990s-tuner-coupe.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/1990s_Tuner_Coupe_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50265832594"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/1990s-Tuner-Coupe/unspecified/metadata.json"
     },
     "mint-originals-2000s-Sport-Compact-Car": {
@@ -11618,8 +11707,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/2000s-Sport-Compact-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/2000s-Sport-Compact-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "679f8eb2073cfac1c7a3c344088e99a394faf86410b48664bdc40311a578e104",
+          "bytes": 14068,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/2000s-sport-compact-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/2000s-sport-compact-car.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/2000s-Sport-Compact-Car/unspecified/3d/mint-originals-2000s-Sport-Compact-Car.glb",
+        "sha256": "a0896b7040964949be54f305f35a4e54882b3728325be04aa0de97b951b22e90",
+        "bytes": 2078568,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19054,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-2000S-SPORT-COMPACT-CAR",
+        "source_url": "https://mint.gg/free-3d-models/2000s-sport-compact-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/2000s-sport-compact-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/2000s_Sport_Compact_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50265832594"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/2000s-Sport-Compact-Car/unspecified/metadata.json"
     },
     "mint-originals-Adult-Kick-Scooter": {
@@ -11638,8 +11759,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Adult-Kick-Scooter/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Adult-Kick-Scooter/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "7c1bc7894d308dbc17e86d7058d0f2778b98051a01c526e20070200f43ac3a41",
+          "bytes": 5898,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/adult-kick-scooter",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/adult-kick-scooter.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Adult-Kick-Scooter/unspecified/3d/mint-originals-Adult-Kick-Scooter.glb",
+        "sha256": "82273acb655a13d893a359c8e6d5019856c75d1b9b2cdd3af32539e7559ae041",
+        "bytes": 1941404,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19308,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ADULT-KICK-SCOOTER",
+        "source_url": "https://mint.gg/free-3d-models/adult-kick-scooter",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/adult-kick-scooter.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Adult_Kick_Scooter_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50265832594"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Adult-Kick-Scooter/unspecified/metadata.json"
     },
     "mint-originals-Adventure-Touring-Motorcycle": {
@@ -11658,8 +11811,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Adventure-Touring-Motorcycle/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Adventure-Touring-Motorcycle/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "2433fed5a1b09f1fa2c02bc0f800f1cbd03d16e4f7f37c784f474ef33d025965",
+          "bytes": 10318,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/adventure-touring-motorcycle",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/adventure-touring-motorcycle.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Adventure-Touring-Motorcycle/unspecified/3d/mint-originals-Adventure-Touring-Motorcycle.glb",
+        "sha256": "81344f058d131dccead1d39bc3cce1d759178a2f69740a7ad67a4a8fb8282fef",
+        "bytes": 2163096,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18762,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ADVENTURE-TOURING-MOTORCYCLE",
+        "source_url": "https://mint.gg/free-3d-models/adventure-touring-motorcycle",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/adventure-touring-motorcycle.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Adventure_Touring_Motorcycle_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50265832594"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Adventure-Touring-Motorcycle/unspecified/metadata.json"
     },
     "mint-originals-Aerial-Ladder-Fire-Truck": {
@@ -11678,8 +11863,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Aerial-Ladder-Fire-Truck/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Aerial-Ladder-Fire-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "9f074702bc672089b83f2a7a10d2e45892f35503195dfec79c7f1d6777a19930",
+          "bytes": 15506,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/aerial-ladder-fire-truck",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/aerial-ladder-fire-truck.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Aerial-Ladder-Fire-Truck/unspecified/3d/mint-originals-Aerial-Ladder-Fire-Truck.glb",
+        "sha256": "9a0cfadbf575fde4bd058ce5e7454f551945bb40e0e8f9c29f6999ccc885463f",
+        "bytes": 3174284,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19480,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-AERIAL-LADDER-FIRE-TRUCK",
+        "source_url": "https://mint.gg/free-3d-models/aerial-ladder-fire-truck",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/aerial-ladder-fire-truck.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Aerial_Ladder_Fire_Truck_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50265832594"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Aerial-Ladder-Fire-Truck/unspecified/metadata.json"
     },
     "mint-originals-Airport-Fire-Truck": {
@@ -11698,8 +11915,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Airport-Fire-Truck/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Airport-Fire-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "a49e827fb28897b6155b073371a34e5751eb2a783c09f0e84fd1949cc64b9d96",
+          "bytes": 13470,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/airport-fire-truck",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/airport-fire-truck.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Airport-Fire-Truck/unspecified/3d/mint-originals-Airport-Fire-Truck.glb",
+        "sha256": "305c5c6eeeba59db09838bfad7a0508e07867b57b199b9e0103d949653d18aa8",
+        "bytes": 1923256,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19216,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-AIRPORT-FIRE-TRUCK",
+        "source_url": "https://mint.gg/free-3d-models/airport-fire-truck",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/airport-fire-truck.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Airport_Fire_Truck_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50265832594"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Airport-Fire-Truck/unspecified/metadata.json"
     },
     "mint-originals-Airport-Shuttle-Bus": {
@@ -11718,8 +11967,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Airport-Shuttle-Bus/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Airport-Shuttle-Bus/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "f1ac9fba23fd11cc914f9a30507a9e796264c843cee015d1582076021ea6d42e",
+          "bytes": 10558,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/airport-shuttle-bus",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/airport-shuttle-bus.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Airport-Shuttle-Bus/unspecified/3d/mint-originals-Airport-Shuttle-Bus.glb",
+        "sha256": "716e29cae5d15dbafdc5957edc25b5edb6d1f43466cf058819b2319bdeec6487",
+        "bytes": 2081280,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19832,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-AIRPORT-SHUTTLE-BUS",
+        "source_url": "https://mint.gg/free-3d-models/airport-shuttle-bus",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/airport-shuttle-bus.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Airport_Shuttle_Bus_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50265832594"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Airport-Shuttle-Bus/unspecified/metadata.json"
     },
     "mint-originals-All-Terrain-Station-Wagon": {
@@ -11738,8 +12019,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/All-Terrain-Station-Wagon/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/All-Terrain-Station-Wagon/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "50bfa62942579e67498313958802f2451220feba4135920bc1ec014e0d7ce999",
+          "bytes": 9230,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/all-terrain-station-wagon",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/all-terrain-station-wagon.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/All-Terrain-Station-Wagon/unspecified/3d/mint-originals-All-Terrain-Station-Wagon.glb",
+        "sha256": "093a788a24249fc8ca72e60e81be8aabcd70937c3ff66dca3c191ea395c9d899",
+        "bytes": 1872528,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19196,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ALL-TERRAIN-STATION-WAGON",
+        "source_url": "https://mint.gg/free-3d-models/all-terrain-station-wagon",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/all-terrain-station-wagon.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/All_Terrain_Station_Wagon_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50265832594"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/All-Terrain-Station-Wagon/unspecified/metadata.json"
     },
     "mint-originals-Amphibious-Car": {
@@ -11758,8 +12071,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Amphibious-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Amphibious-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "86403d4db078704780218136e6f6bf2db84e502ab3b5956f3471e918f74f3811",
+          "bytes": 8328,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/amphibious-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/amphibious-car.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Amphibious-Car/unspecified/3d/mint-originals-Amphibious-Car.glb",
+        "sha256": "4b7f36761cc4cfc028b8d0084d78aad0290565d71c424b0afcd89f3d7f484feb",
+        "bytes": 2138296,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19794,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-AMPHIBIOUS-CAR",
+        "source_url": "https://mint.gg/free-3d-models/amphibious-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/amphibious-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Amphibious_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50265832594"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Amphibious-Car/unspecified/metadata.json"
     },
     "mint-originals-Antique-Electric-Car": {
@@ -11778,8 +12123,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Antique-Electric-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Antique-Electric-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "0b95eba569c5f426486df534b966c59338d90747c2fc7715b068f00c4216748e",
+          "bytes": 15600,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/antique-electric-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/antique-electric-car.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Antique-Electric-Car/unspecified/3d/mint-originals-Antique-Electric-Car.glb",
+        "sha256": "8515d6edcc4d5fc7a3c50e6926d9b23a5a13e95e9dd7b0ecc7d2a402e3a5cad5",
+        "bytes": 2083652,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19852,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ANTIQUE-ELECTRIC-CAR",
+        "source_url": "https://mint.gg/free-3d-models/antique-electric-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/antique-electric-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Antique_Electric_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50265832594"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Antique-Electric-Car/unspecified/metadata.json"
     },
     "mint-originals-Antique-Horseless-Carriage": {
@@ -11798,8 +12175,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Antique-Horseless-Carriage/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Antique-Horseless-Carriage/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "c80e2f68eb3207f01149d1b0597b42df57c4132e31ff7c85db5720ad58230a02",
+          "bytes": 18072,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/antique-horseless-carriage",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/antique-horseless-carriage.glb",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Antique-Horseless-Carriage/unspecified/3d/mint-originals-Antique-Horseless-Carriage.glb",
+        "sha256": "5feef93c6fd2441d89dcb20bfbe70d53ca87b2d6cac81e59d2eee081bd61375b",
+        "bytes": 1987772,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19748,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ANTIQUE-HORSELESS-CARRIAGE",
+        "source_url": "https://mint.gg/free-3d-models/antique-horseless-carriage",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/antique-horseless-carriage.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Antique_Horseless_Carriage_MintAI/metadata.json",
+        "acquired_on": "2026-12-18",
+        "run_id": "50265832594"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Antique-Horseless-Carriage/unspecified/metadata.json"
     },
     "mint-originals-Armored-Black-SUV": {
@@ -23179,7 +23588,68 @@
         "origin": "catalog"
       },
       "directory": "assets/vehicles/Asia/Infiniti/Q50/V37",
-      "images": [],
+      "images": [
+        {
+          "file": "assets/vehicles/Asia/Infiniti/Q50/V37/images/unclassified-120014691.jpg",
+          "view": "unclassified",
+          "sha256": "32086dce77b2527c194caa2652950ee6025518b0275565452f737d761af71a53",
+          "bytes": 183670,
+          "width": 1280,
+          "height": 808,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Dinkun Chen",
+          "credit": "Own work",
+          "description": "INFINITI Q50 (V37) China",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AINFINITI_Q50_%28V37%29_China_%282%29.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/INFINITI_Q50_%28V37%29_China_%282%29.jpg/1280px-INFINITI_Q50_%28V37%29_China_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Infiniti Q50",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        },
+        {
+          "file": "assets/vehicles/Asia/Infiniti/Q50/V37/images/unclassified-126173067.jpg",
+          "view": "unclassified",
+          "sha256": "b47ab567680b8082f4a58bb79fe9fcd93bd973f422376752efde8a6e11944b56",
+          "bytes": 220866,
+          "width": 1280,
+          "height": 674,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Dinkun Chen",
+          "credit": "Own work",
+          "description": "INFINITI Q50 (V37) China",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AINFINITI_Q50_%28V37%29_China_%283%29.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/INFINITI_Q50_%28V37%29_China_%283%29.jpg/1280px-INFINITI_Q50_%28V37%29_China_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Infiniti Q50",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        },
+        {
+          "file": "assets/vehicles/Asia/Infiniti/Q50/V37/images/unclassified-128585989.jpg",
+          "view": "unclassified",
+          "sha256": "b944338c6499c4f150605a0dd0f819809e63ae4568af6fdb8ed2be2edc64aa03",
+          "bytes": 287825,
+          "width": 1280,
+          "height": 641,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Dinkun Chen",
+          "credit": "Own work",
+          "description": "INFINITI Q50 (V37) China",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AINFINITI_Q50_%28V37%29_China_%284%29.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/INFINITI_Q50_%28V37%29_China_%284%29.jpg/1280px-INFINITI_Q50_%28V37%29_China_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Infiniti Q50",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Asia/Infiniti/Q50/V37/metadata.json"
     },
@@ -23361,7 +23831,68 @@
         "origin": "catalog"
       },
       "directory": "assets/vehicles/North-America/Cadillac/Escalade/fifth-generation",
-      "images": [],
+      "images": [
+        {
+          "file": "assets/vehicles/North-America/Cadillac/Escalade/fifth-generation/images/front-102445343.jpg",
+          "view": "front",
+          "sha256": "c9bd84e8b06155dabbc3a42d088538a7915cd11bb2a86665c6655e073d5785ab",
+          "bytes": 248348,
+          "width": 1280,
+          "height": 841,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "author": "Mr.choppers",
+          "credit": "Own work",
+          "description": "2021 Cadillac Escalade ESV 4WD Premium Luxury in Satin Steel Metallic. The interior is Brandy with Very Dark Atmosphere accents, full leather seats w/ faceted quilting, and Fine Line Brandy wood trim. 6.2-liter 420hp V8 engine, 10-speed auto, and 3.23 ratio rear axle. 14 hwy/19 city mpg would be depressing even with imperial gallons.",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A2021_Cadillac_Escalade_ESV_4WD_Premium_Luxury_in_Satin_Steel_Metallic%2C_front_right.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/2021_Cadillac_Escalade_ESV_4WD_Premium_Luxury_in_Satin_Steel_Metallic%2C_front_right.jpg/1280px-2021_Cadillac_Escalade_ESV_4WD_Premium_Luxury_in_Satin_Steel_Metallic%2C_front_right.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Cadillac Escalade 2021",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        },
+        {
+          "file": "assets/vehicles/North-America/Cadillac/Escalade/fifth-generation/images/front-106846492.jpg",
+          "view": "front",
+          "sha256": "968f93b84c12e79ee51dc8c903ae429a660db97e06cfa358a8948253d8e2a17b",
+          "bytes": 288282,
+          "width": 1280,
+          "height": 729,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Kevauto",
+          "credit": "Own work",
+          "description": "A 2021 Cadillac Escalade ESV photographed somewhere in Long Island, New York, USA",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A2021_Cadillac_Escalade_ESV%2C_front_6.2.21.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/2021_Cadillac_Escalade_ESV%2C_front_6.2.21.jpg/1280px-2021_Cadillac_Escalade_ESV%2C_front_6.2.21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Cadillac Escalade 2021",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        },
+        {
+          "file": "assets/vehicles/North-America/Cadillac/Escalade/fifth-generation/images/rear-108331055.jpg",
+          "view": "rear",
+          "sha256": "80812e2e958255662be2de0838bdb221cf245e9b2259d1d35a48cc772fb5fbbb",
+          "bytes": 323071,
+          "width": 1280,
+          "height": 807,
+          "mime": "image/jpeg",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0",
+          "author": "Baron Maddock",
+          "credit": "Own work",
+          "description": "The rear of a 2021 Cadillac Escalade. This specific type pictured is the ESV. Captured in Reston, Virginia.",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3A2021_Cadillac_Escalade_rear.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/2021_Cadillac_Escalade_rear.jpg/1280px-2021_Cadillac_Escalade_rear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Cadillac Escalade 2021",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/North-America/Cadillac/Escalade/fifth-generation/metadata.json"
     },
@@ -23543,7 +24074,68 @@
         "origin": "catalog"
       },
       "directory": "assets/vehicles/Europe/Pagani/Huayra/first-generation",
-      "images": [],
+      "images": [
+        {
+          "file": "assets/vehicles/Europe/Pagani/Huayra/first-generation/images/unclassified-18192970.jpg",
+          "view": "unclassified",
+          "sha256": "f611051526a3535624dc35746b41d6683f10edd1f2a7f6f44e80dcd93d99d753",
+          "bytes": 124278,
+          "width": 1280,
+          "height": 853,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "author": "Andrew Basterfield",
+          "credit": "Pagani Huayra",
+          "description": "Pagani Huayra",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3APagani_Huayra_-_Flickr_-_andrewbasterfield.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Pagani_Huayra_-_Flickr_-_andrewbasterfield.jpg/1280px-Pagani_Huayra_-_Flickr_-_andrewbasterfield.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Pagani Huayra",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        },
+        {
+          "file": "assets/vehicles/Europe/Pagani/Huayra/first-generation/images/front-25039458.jpg",
+          "view": "front",
+          "sha256": "ef342a36a1cc4810d8b3e2b07f248b6f8617213c5bc07c9c9e28ab7eb739c4ce",
+          "bytes": 164848,
+          "width": 1280,
+          "height": 848,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "author": "Clément Bucco-Lechat",
+          "credit": "Own work",
+          "description": "Geneva MotorShow 2013 - Pagani Huayra blue front lights",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AGeneva_MotorShow_2013_-_Pagani_Huayra_blue_front_lights.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Geneva_MotorShow_2013_-_Pagani_Huayra_blue_front_lights.jpg/1280px-Geneva_MotorShow_2013_-_Pagani_Huayra_blue_front_lights.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Pagani Huayra",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        },
+        {
+          "file": "assets/vehicles/Europe/Pagani/Huayra/first-generation/images/unclassified-144432007.jpg",
+          "view": "unclassified",
+          "sha256": "d5d20f616642b169325b44a027782c9b91b91d7ba1aab3cacfe5257d2ba94e2e",
+          "bytes": 246315,
+          "width": 1280,
+          "height": 853,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Matti Blume",
+          "credit": "Own work",
+          "description": "Pagani Huayra Roadster BC at Brussels Auto Show 2024",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ABAS_24%2C_Brussels_%28P1170261-RR%29.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/BAS_24%2C_Brussels_%28P1170261-RR%29.jpg/1280px-BAS_24%2C_Brussels_%28P1170261-RR%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Pagani Huayra",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
       "glb": null,
       "metadata_path": "assets/vehicles/Europe/Pagani/Huayra/first-generation/metadata.json"
     },
@@ -24536,101 +25128,815 @@
         "run_id": "50264452231"
       },
       "metadata_path": "assets/vehicles/World/Kayquer-low-poly-3D-models/Caminhao-Bombeiros/unspecified/metadata.json"
+    },
+    "iran-khodro-tara": {
+      "vehicle_id": "iran-khodro-tara",
+      "identity": {
+        "manufacturer_id": "iran_khodro",
+        "brand": "Iran Khodro (IKCO)",
+        "model": "Tara",
+        "generation": "first generation",
+        "model_years": "2021-",
+        "body_style": "sedan",
+        "category": "passenger_car",
+        "fuel": "petrol",
+        "country": "Iran",
+        "region": "Middle East",
+        "origin": "catalog"
+      },
+      "directory": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Tara/first-generation",
+      "images": [
+        {
+          "file": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Tara/first-generation/images/interior-121174227.png",
+          "view": "interior",
+          "sha256": "4574d02c7b813a665353dc0822e494276056bf11c68819a0ab530fd8ecd32cb8",
+          "bytes": 1102054,
+          "width": 1280,
+          "height": 927,
+          "mime": "image/png",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Phoenixsimorgh",
+          "credit": "Own work",
+          "description": "Interior Design of Iran Khodro Tara",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AIKCO_Tara_cockpit.png",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/IKCO_Tara_cockpit.png/1280px-IKCO_Tara_cockpit.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Iran Khodro (IKCO) Tara",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        },
+        {
+          "file": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Tara/first-generation/images/unclassified-122501520.jpg",
+          "view": "unclassified",
+          "sha256": "9bee4676f95c2a0460fe36305eb187baa68f6b54d0e5078cc9fcff4841c20819",
+          "bytes": 378352,
+          "width": 1280,
+          "height": 960,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Parsa 2au",
+          "credit": "Own work",
+          "description": "Abyane, Iran, (2022) - 26",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AAbyane%2C_Iran%2C_%282022%29_-_26.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Abyane%2C_Iran%2C_%282022%29_-_26.jpg/1280px-Abyane%2C_Iran%2C_%282022%29_-_26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Iran Khodro (IKCO) Tara",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        },
+        {
+          "file": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Tara/first-generation/images/unclassified-147963741.jpg",
+          "view": "unclassified",
+          "sha256": "b3a22eeca78d3c015785dc8d6df21d6dfd6ad7f0eca273e3e4461c60f8e401e0",
+          "bytes": 106721,
+          "width": 1280,
+          "height": 576,
+          "mime": "image/jpeg",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0",
+          "author": "قندون",
+          "credit": "Own work",
+          "description": "تارا اتوماتیک با رینگ اچ۳۰ کراس",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AIKCO_Tara_AT_2024-05-02.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/IKCO_Tara_AT_2024-05-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "query": "Iran Khodro (IKCO) Tara",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
+      "glb": null,
+      "metadata_path": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Tara/first-generation/metadata.json"
+    },
+    "iran-khodro-rana": {
+      "vehicle_id": "iran-khodro-rana",
+      "identity": {
+        "manufacturer_id": "iran_khodro",
+        "brand": "Iran Khodro (IKCO)",
+        "model": "Rana",
+        "generation": "first generation",
+        "model_years": "2015-",
+        "body_style": "sedan",
+        "category": "passenger_car",
+        "fuel": "petrol",
+        "country": "Iran",
+        "region": "Middle East",
+        "origin": "catalog"
+      },
+      "directory": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Rana/first-generation",
+      "images": [],
+      "glb": null,
+      "metadata_path": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Rana/first-generation/metadata.json"
+    },
+    "iran-khodro-soren": {
+      "vehicle_id": "iran-khodro-soren",
+      "identity": {
+        "manufacturer_id": "iran_khodro",
+        "brand": "Iran Khodro (IKCO)",
+        "model": "Soren",
+        "generation": "first generation",
+        "model_years": "2011-",
+        "body_style": "sedan",
+        "category": "passenger_car",
+        "fuel": "petrol",
+        "country": "Iran",
+        "region": "Middle East",
+        "origin": "catalog"
+      },
+      "directory": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Soren/first-generation",
+      "images": [],
+      "glb": null,
+      "metadata_path": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Soren/first-generation/metadata.json"
+    },
+    "iran-khodro-peugeot-207": {
+      "vehicle_id": "iran-khodro-peugeot-207",
+      "identity": {
+        "manufacturer_id": "iran_khodro",
+        "brand": "Iran Khodro (IKCO)",
+        "model": "Peugeot 207",
+        "generation": "first generation",
+        "model_years": "2011-",
+        "body_style": "hatchback",
+        "category": "passenger_car",
+        "fuel": "petrol",
+        "country": "Iran",
+        "region": "Middle East",
+        "origin": "catalog"
+      },
+      "directory": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Peugeot-207/first-generation",
+      "images": [
+        {
+          "file": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Peugeot-207/first-generation/images/unclassified-2084260.jpg",
+          "view": "unclassified",
+          "sha256": "a6e64992f0e7fb5fe9e5fe90af024b6ee36e4ed9e3373d41d69313b6e3eecc39",
+          "bytes": 339523,
+          "width": 1280,
+          "height": 960,
+          "mime": "image/jpeg",
+          "licence": "Public domain",
+          "licence_url": null,
+          "author": "User:Arnaud 25",
+          "credit": "Own work",
+          "description": "Peugeot 207",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3APeugeot_207_02.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Peugeot_207_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "query": "Peugeot 207",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        },
+        {
+          "file": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Peugeot-207/first-generation/images/unclassified-3092979.jpg",
+          "view": "unclassified",
+          "sha256": "f3133e48c455da6cae3083eb8f89dcb0d3b3986128585cc6acb207700d2b6f73",
+          "bytes": 297309,
+          "width": 1280,
+          "height": 996,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "author": "Thomas doerfer",
+          "credit": "Own work",
+          "description": "Peugeot 207",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3APeugeot_207_Dreit%C3%BCrer.JPG",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Peugeot_207_Dreit%C3%BCrer.JPG/1280px-Peugeot_207_Dreit%C3%BCrer.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "Peugeot 207",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        },
+        {
+          "file": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Peugeot-207/first-generation/images/unclassified-101875132.jpg",
+          "view": "unclassified",
+          "sha256": "9fab42cc5019ff7b7c2809cf017173eea4584ac4514a00d1519a1e94bf3ede9a",
+          "bytes": 481779,
+          "width": 1280,
+          "height": 868,
+          "mime": "image/jpeg",
+          "licence": "CC BY 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by/2.0",
+          "author": "Rutger van der Maar",
+          "credit": "https://www.flickr.com/photos/rutgervandermaar/36638546543/",
+          "description": "Place: Gaozeng, Congjiang County, Qiandongnan Miao and Dong Autonomous Prefecture, Guizhou Province Chinese name: 标致207 (biāozhì 207) Year of launch: 2008 The Peugeot 207 for South America and China is merely a refreshed Peugeot 206. It came as a sedan and five-door hatchback, the latter one was known as Peugeot 206+ in Europe.",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3APeugeot_207_in_China.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Peugeot_207_in_China.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "query": "Peugeot 207",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
+      "glb": null,
+      "metadata_path": "assets/vehicles/Middle-East/Iran-Khodro-IKCO/Peugeot-207/first-generation/metadata.json"
+    },
+    "saipa-tiba": {
+      "vehicle_id": "saipa-tiba",
+      "identity": {
+        "manufacturer_id": "saipa",
+        "brand": "SAIPA",
+        "model": "Tiba",
+        "generation": "first generation",
+        "model_years": "2008-2020",
+        "body_style": "sedan",
+        "category": "passenger_car",
+        "fuel": "petrol",
+        "country": "Iran",
+        "region": "Middle East",
+        "origin": "catalog"
+      },
+      "directory": "assets/vehicles/Middle-East/SAIPA/Tiba/first-generation",
+      "images": [],
+      "glb": null,
+      "metadata_path": "assets/vehicles/Middle-East/SAIPA/Tiba/first-generation/metadata.json"
+    },
+    "saipa-saina": {
+      "vehicle_id": "saipa-saina",
+      "identity": {
+        "manufacturer_id": "saipa",
+        "brand": "SAIPA",
+        "model": "Saina",
+        "generation": "first generation",
+        "model_years": "2015-",
+        "body_style": "sedan",
+        "category": "passenger_car",
+        "fuel": "petrol",
+        "country": "Iran",
+        "region": "Middle East",
+        "origin": "catalog"
+      },
+      "directory": "assets/vehicles/Middle-East/SAIPA/Saina/first-generation",
+      "images": [
+        {
+          "file": "assets/vehicles/Middle-East/SAIPA/Saina/first-generation/images/unclassified-80248134.jpg",
+          "view": "unclassified",
+          "sha256": "c6918a037b44059526b83aaeec6eed183f15c2eae9c4ab26e31a114b4d572e11",
+          "bytes": 23368,
+          "width": 1280,
+          "height": 867,
+          "mime": "image/jpeg",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0",
+          "author": "Foad Ashtari",
+          "credit": "https://www.tasnimnews.ir/fa/media/1395/12/16/1347660/%D8%B1%D9%88%D9%86%D9%85%D8%A7%DB%8C%DB%8C-%D8%A7%D8%B2-%D8%AE%D9%88%D8%AF%D8%B1%D9%88%DB%8C-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%B3%D8%A7%DB%8C%D9%BE%D8%A7/photo/23",
+          "description": "Saipa Saina",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ASaipa_Saina_20170316.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Saipa_Saina_20170316.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "query": "SAIPA Saina",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        },
+        {
+          "file": "assets/vehicles/Middle-East/SAIPA/Saina/first-generation/images/side-84523425.jpg",
+          "view": "side",
+          "sha256": "c1162c205758a7442bccba4e2b4deec64bd7b8fff3730349ea1923c851939d91",
+          "bytes": 134590,
+          "width": 1280,
+          "height": 854,
+          "mime": "image/jpeg",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0",
+          "author": "Mohammad reza Abbasi",
+          "credit": "https://www.mehrnews.com/photo/3570130/%D8%B1%D9%88%D9%86%D9%85%D8%A7%DB%8C%DB%8C-%D8%A7%D8%B2-%D8%AF%D8%B3%D8%AA%D8%A7%D9%88%D8%B1%D8%AF%D9%87%D8%A7%DB%8C-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%B5%D9%86%D8%B9%D8%AA-%D8%AE%D9%88%D8%AF%D8%B1%D9%88-%D8%B3%D8%A7%D8%B2%DB%8C",
+          "description": "Iranian president, Hassan Rouhani, getting on a Saipa Saina",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ASaina-president.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Saina-president.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "query": "SAIPA Saina",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        },
+        {
+          "file": "assets/vehicles/Middle-East/SAIPA/Saina/first-generation/images/unclassified-133208559.jpg",
+          "view": "unclassified",
+          "sha256": "101d3925f3260efd1cfd1c2be3f1a6a83d8321bbb90b8a08155db1c463d6b2d2",
+          "bytes": 283760,
+          "width": 1280,
+          "height": 853,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "قندون",
+          "credit": "Own work",
+          "description": "Saipa Saina photographed in Sari , Mazandaran province, Iran",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ASaipa_Saina_02_2023-06-17.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Saipa_Saina_02_2023-06-17.jpg/1280px-Saipa_Saina_02_2023-06-17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "SAIPA Saina",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
+      "glb": null,
+      "metadata_path": "assets/vehicles/Middle-East/SAIPA/Saina/first-generation/metadata.json"
+    },
+    "saipa-quick": {
+      "vehicle_id": "saipa-quick",
+      "identity": {
+        "manufacturer_id": "saipa",
+        "brand": "SAIPA",
+        "model": "Quick",
+        "generation": "first generation",
+        "model_years": "2019-",
+        "body_style": "hatchback",
+        "category": "passenger_car",
+        "fuel": "petrol",
+        "country": "Iran",
+        "region": "Middle East",
+        "origin": "catalog"
+      },
+      "directory": "assets/vehicles/Middle-East/SAIPA/Quick/first-generation",
+      "images": [
+        {
+          "file": "assets/vehicles/Middle-East/SAIPA/Quick/first-generation/images/unclassified-66699025.jpg",
+          "view": "unclassified",
+          "sha256": "652f16adbb46a7db11ff50c3a2b709f3d0076ee222225562a090098bc68049b6",
+          "bytes": 58347,
+          "width": 1280,
+          "height": 1115,
+          "mime": "image/jpeg",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0",
+          "author": "Hamed Malek Pour",
+          "credit": "https://www.tasnimnews.ir/fa/media/1396/11/24/1656148/%D9%BE%D9%86%D8%AC%D9%85%DB%8C%D9%86-%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D8%A8%DB%8C%D9%86-%D8%A7%D9%84%D9%85%D9%84%D9%84%DB%8C-%D8%B5%D9%86%D8%B9%D8%AA-%D8%AE%D9%88%D8%AF%D8%B1%D9%88",
+          "description": "QUICK",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3AQUICK.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/QUICK.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "query": "SAIPA Quick",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        },
+        {
+          "file": "assets/vehicles/Middle-East/SAIPA/Quick/first-generation/images/unclassified-83784704.jpg",
+          "view": "unclassified",
+          "sha256": "6975b64ae0b2e3728e2f686ec6a1b56cd87c419a1670ff14171b4b62c28c8d67",
+          "bytes": 192997,
+          "width": 1280,
+          "height": 1114,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Telluride749",
+          "credit": "Own work",
+          "description": "Saipa Quick",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ASaipa_Quick.jpg",
+          "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Saipa_Quick.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "query": "SAIPA Quick",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        },
+        {
+          "file": "assets/vehicles/Middle-East/SAIPA/Quick/first-generation/images/unclassified-122578003.jpg",
+          "view": "unclassified",
+          "sha256": "7eadb27bb0d5ed8bfdbcc0d5eb44e5a565a0163b59e2c09c9045d56fd0bb817f",
+          "bytes": 249190,
+          "width": 1280,
+          "height": 960,
+          "mime": "image/jpeg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "قندون",
+          "credit": "Own work",
+          "description": "Saipa Quik R+",
+          "source": "wikimedia_commons",
+          "source_page": "https://commons.wikimedia.org/wiki/File%3ASaipa_Quik_001.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Saipa_Quik_001.jpg/1280px-Saipa_Quik_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "query": "SAIPA Quick",
+          "acquired_on": "2026-12-18",
+          "run_id": "50265832594"
+        }
+      ],
+      "glb": null,
+      "metadata_path": "assets/vehicles/Middle-East/SAIPA/Quick/first-generation/metadata.json"
+    },
+    "pars-khodro-tondar-90": {
+      "vehicle_id": "pars-khodro-tondar-90",
+      "identity": {
+        "manufacturer_id": "pars_khodro",
+        "brand": "Pars Khodro",
+        "model": "Tondar 90",
+        "generation": "first generation",
+        "model_years": "2007-2020",
+        "body_style": "sedan",
+        "category": "passenger_car",
+        "fuel": "petrol",
+        "country": "Iran",
+        "region": "Middle East",
+        "origin": "catalog"
+      },
+      "directory": "assets/vehicles/Middle-East/Pars-Khodro/Tondar-90/first-generation",
+      "images": [],
+      "glb": null,
+      "metadata_path": "assets/vehicles/Middle-East/Pars-Khodro/Tondar-90/first-generation/metadata.json"
     }
   },
+  "partial_models": [
+    {
+      "partial_id": "github-discovered-vehicles-kit-cidade-lowpoly-carro",
+      "file": "assets/vehicles_partial/github-discovered-vehicles/kit-cidade-lowpoly/carro.glb",
+      "sha256": "afa83ecff4816aa555eee328df47047e71816111bcb090a88502152341a481ca",
+      "bytes": 28332,
+      "classification": "partial_vehicle",
+      "triangles": 464,
+      "meshes": 1,
+      "nodes": 1,
+      "materials": 5,
+      "textures": 0,
+      "licence": "CC0-1.0",
+      "licence_basis": "repository licence file as reported by the GitHub API (cc0-1.0)",
+      "source": "github_discovered_vehicles",
+      "source_key": "kit-cidade-lowpoly",
+      "source_path": "models/veiculos/carro.glb",
+      "source_url": "https://raw.githubusercontent.com/kayquer/kit-cidade-lowpoly/main/models/veiculos/carro.glb",
+      "source_page": "https://github.com/kayquer/kit-cidade-lowpoly/blob/main/models/veiculos/carro.glb",
+      "evidence": "vehicle-like GLB with 1 mesh(es) and 464 triangles (under 1000)",
+      "acquired_on": "2026-12-18",
+      "run_id": "50265832594"
+    },
+    {
+      "partial_id": "github-discovered-vehicles-kit-cidade-lowpoly-carro-eletrico",
+      "file": "assets/vehicles_partial/github-discovered-vehicles/kit-cidade-lowpoly/carro-eletrico.glb",
+      "sha256": "575034a0b4cc5e44c63b7877ad45b0bc1c7647f41b3e79fdd599b5adc5391fdd",
+      "bytes": 31720,
+      "classification": "partial_vehicle",
+      "triangles": 488,
+      "meshes": 1,
+      "nodes": 1,
+      "materials": 8,
+      "textures": 0,
+      "licence": "CC0-1.0",
+      "licence_basis": "repository licence file as reported by the GitHub API (cc0-1.0)",
+      "source": "github_discovered_vehicles",
+      "source_key": "kit-cidade-lowpoly",
+      "source_path": "models/veiculos/carro_eletrico.glb",
+      "source_url": "https://raw.githubusercontent.com/kayquer/kit-cidade-lowpoly/main/models/veiculos/carro_eletrico.glb",
+      "source_page": "https://github.com/kayquer/kit-cidade-lowpoly/blob/main/models/veiculos/carro_eletrico.glb",
+      "evidence": "vehicle-like GLB with 1 mesh(es) and 488 triangles (under 1000)",
+      "acquired_on": "2026-12-18",
+      "run_id": "50265832594"
+    },
+    {
+      "partial_id": "github-discovered-vehicles-kit-cidade-lowpoly-taxi",
+      "file": "assets/vehicles_partial/github-discovered-vehicles/kit-cidade-lowpoly/taxi.glb",
+      "sha256": "9f6d0071b80a59fddd2bf38f9ec350b6ad745150136c9c94198c6fcbc4cae708",
+      "bytes": 33604,
+      "classification": "partial_vehicle",
+      "triangles": 520,
+      "meshes": 1,
+      "nodes": 1,
+      "materials": 8,
+      "textures": 0,
+      "licence": "CC0-1.0",
+      "licence_basis": "repository licence file as reported by the GitHub API (cc0-1.0)",
+      "source": "github_discovered_vehicles",
+      "source_key": "kit-cidade-lowpoly",
+      "source_path": "models/veiculos/taxi.glb",
+      "source_url": "https://raw.githubusercontent.com/kayquer/kit-cidade-lowpoly/main/models/veiculos/taxi.glb",
+      "source_page": "https://github.com/kayquer/kit-cidade-lowpoly/blob/main/models/veiculos/taxi.glb",
+      "evidence": "vehicle-like GLB with 1 mesh(es) and 520 triangles (under 1000)",
+      "acquired_on": "2026-12-18",
+      "run_id": "50265832594"
+    },
+    {
+      "partial_id": "github-discovered-vehicles-kit-cidade-lowpoly-caminhao-lixo",
+      "file": "assets/vehicles_partial/github-discovered-vehicles/kit-cidade-lowpoly/caminhao-lixo.glb",
+      "sha256": "7bb3f976c7b83c3f90e98add80bf3cb226d2611d1c6186960aa733152eda81c0",
+      "bytes": 39520,
+      "classification": "partial_vehicle",
+      "triangles": 616,
+      "meshes": 1,
+      "nodes": 1,
+      "materials": 10,
+      "textures": 0,
+      "licence": "CC0-1.0",
+      "licence_basis": "repository licence file as reported by the GitHub API (cc0-1.0)",
+      "source": "github_discovered_vehicles",
+      "source_key": "kit-cidade-lowpoly",
+      "source_path": "models/veiculos/caminhao_lixo.glb",
+      "source_url": "https://raw.githubusercontent.com/kayquer/kit-cidade-lowpoly/main/models/veiculos/caminhao_lixo.glb",
+      "source_page": "https://github.com/kayquer/kit-cidade-lowpoly/blob/main/models/veiculos/caminhao_lixo.glb",
+      "evidence": "vehicle-like GLB with 1 mesh(es) and 616 triangles (under 1000)",
+      "acquired_on": "2026-12-18",
+      "run_id": "50265832594"
+    },
+    {
+      "partial_id": "github-discovered-vehicles-kit-cidade-lowpoly-onibus",
+      "file": "assets/vehicles_partial/github-discovered-vehicles/kit-cidade-lowpoly/onibus.glb",
+      "sha256": "68e48d3d9a555033a0713ee2ce024ab55f66ddb88c672f7e56f84732c05a980e",
+      "bytes": 39956,
+      "classification": "partial_vehicle",
+      "triangles": 616,
+      "meshes": 1,
+      "nodes": 1,
+      "materials": 11,
+      "textures": 0,
+      "licence": "CC0-1.0",
+      "licence_basis": "repository licence file as reported by the GitHub API (cc0-1.0)",
+      "source": "github_discovered_vehicles",
+      "source_key": "kit-cidade-lowpoly",
+      "source_path": "models/veiculos/onibus.glb",
+      "source_url": "https://raw.githubusercontent.com/kayquer/kit-cidade-lowpoly/main/models/veiculos/onibus.glb",
+      "source_page": "https://github.com/kayquer/kit-cidade-lowpoly/blob/main/models/veiculos/onibus.glb",
+      "evidence": "vehicle-like GLB with 1 mesh(es) and 616 triangles (under 1000)",
+      "acquired_on": "2026-12-18",
+      "run_id": "50265832594"
+    },
+    {
+      "partial_id": "github-discovered-vehicles-kit-cidade-lowpoly-ambulancia",
+      "file": "assets/vehicles_partial/github-discovered-vehicles/kit-cidade-lowpoly/ambulancia.glb",
+      "sha256": "01bbf2d25b4ec2d8ba61f03cb0043886608add2390bf5f80a47b4307b83c6056",
+      "bytes": 40876,
+      "classification": "partial_vehicle",
+      "triangles": 624,
+      "meshes": 1,
+      "nodes": 1,
+      "materials": 10,
+      "textures": 0,
+      "licence": "CC0-1.0",
+      "licence_basis": "repository licence file as reported by the GitHub API (cc0-1.0)",
+      "source": "github_discovered_vehicles",
+      "source_key": "kit-cidade-lowpoly",
+      "source_path": "models/veiculos/ambulancia.glb",
+      "source_url": "https://raw.githubusercontent.com/kayquer/kit-cidade-lowpoly/main/models/veiculos/ambulancia.glb",
+      "source_page": "https://github.com/kayquer/kit-cidade-lowpoly/blob/main/models/veiculos/ambulancia.glb",
+      "evidence": "vehicle-like GLB with 1 mesh(es) and 624 triangles (under 1000)",
+      "acquired_on": "2026-12-18",
+      "run_id": "50265832594"
+    },
+    {
+      "partial_id": "github-discovered-vehicles-kit-cidade-lowpoly-caminhao",
+      "file": "assets/vehicles_partial/github-discovered-vehicles/kit-cidade-lowpoly/caminhao.glb",
+      "sha256": "2c6204ddbfd19dcc358622ded1405c4e575bd6725f252318055e2c183ebc9e2c",
+      "bytes": 41708,
+      "classification": "partial_vehicle",
+      "triangles": 676,
+      "meshes": 1,
+      "nodes": 1,
+      "materials": 9,
+      "textures": 0,
+      "licence": "CC0-1.0",
+      "licence_basis": "repository licence file as reported by the GitHub API (cc0-1.0)",
+      "source": "github_discovered_vehicles",
+      "source_key": "kit-cidade-lowpoly",
+      "source_path": "models/veiculos/caminhao.glb",
+      "source_url": "https://raw.githubusercontent.com/kayquer/kit-cidade-lowpoly/main/models/veiculos/caminhao.glb",
+      "source_page": "https://github.com/kayquer/kit-cidade-lowpoly/blob/main/models/veiculos/caminhao.glb",
+      "evidence": "vehicle-like GLB with 1 mesh(es) and 676 triangles (under 1000)",
+      "acquired_on": "2026-12-18",
+      "run_id": "50265832594"
+    },
+    {
+      "partial_id": "github-discovered-vehicles-kit-cidade-lowpoly-caminhao-pipa",
+      "file": "assets/vehicles_partial/github-discovered-vehicles/kit-cidade-lowpoly/caminhao-pipa.glb",
+      "sha256": "1b4ebe495e9f1029cf81f7aa4e98d940fca8f05c7820fa90c9036baa2005a24f",
+      "bytes": 48280,
+      "classification": "partial_vehicle",
+      "triangles": 856,
+      "meshes": 1,
+      "nodes": 1,
+      "materials": 8,
+      "textures": 0,
+      "licence": "CC0-1.0",
+      "licence_basis": "repository licence file as reported by the GitHub API (cc0-1.0)",
+      "source": "github_discovered_vehicles",
+      "source_key": "kit-cidade-lowpoly",
+      "source_path": "models/veiculos/caminhao_pipa.glb",
+      "source_url": "https://raw.githubusercontent.com/kayquer/kit-cidade-lowpoly/main/models/veiculos/caminhao_pipa.glb",
+      "source_page": "https://github.com/kayquer/kit-cidade-lowpoly/blob/main/models/veiculos/caminhao_pipa.glb",
+      "evidence": "vehicle-like GLB with 1 mesh(es) and 856 triangles (under 1000)",
+      "acquired_on": "2026-12-18",
+      "run_id": "50265832594"
+    },
+    {
+      "partial_id": "github-discovered-vehicles-brazil-farm-low-poly-legacy-carro-de-boi",
+      "file": "assets/vehicles_partial/github-discovered-vehicles/brazil-farm-low-poly-legacy/carro-de-boi.glb",
+      "sha256": "0d33f14415ca3e489a2ccc68021e616a402ec5bc249b3579e4015158482963d3",
+      "bytes": 137996,
+      "classification": "partial_vehicle",
+      "triangles": 996,
+      "meshes": 3,
+      "nodes": 4,
+      "materials": 3,
+      "textures": 2,
+      "licence": "CC0-1.0",
+      "licence_basis": "repository licence file as reported by the GitHub API (cc0-1.0)",
+      "source": "github_discovered_vehicles",
+      "source_key": "brazil-farm-low-poly-legacy",
+      "source_path": "modelos/carro_de_boi.glb",
+      "source_url": "https://raw.githubusercontent.com/kayquer/brazil-farm-low-poly-legacy/main/modelos/carro_de_boi.glb",
+      "source_page": "https://github.com/kayquer/brazil-farm-low-poly-legacy/blob/main/modelos/carro_de_boi.glb",
+      "evidence": "vehicle-like GLB with 3 mesh(es) and 996 triangles (under 1000)",
+      "acquired_on": "2026-12-18",
+      "run_id": "50265832594"
+    }
+  ],
   "rejections": [
     {
       "asset_id": "github:kayquer/kit-cidade-lowpoly:models/veiculos/carro.glb",
       "source": "github_discovered_vehicles",
-      "reason": "not a complete vehicle: 1 mesh(es), 464 triangles (under 1000)"
+      "reason": "not a complete vehicle: 1 mesh(es), 464 triangles (under 1000)",
+      "reclassified": {
+        "classification": "partial_vehicle",
+        "reason": "vehicle-like GLB with 1 mesh(es) and 464 triangles (under 1000)",
+        "checked_on": "2026-12-18"
+      },
+      "resolved": "stored_as_partial_model"
     },
     {
       "asset_id": "github:kayquer/kit-cidade-lowpoly:models/veiculos/carro_eletrico.glb",
       "source": "github_discovered_vehicles",
-      "reason": "not a complete vehicle: 1 mesh(es), 488 triangles (under 1000)"
+      "reason": "not a complete vehicle: 1 mesh(es), 488 triangles (under 1000)",
+      "reclassified": {
+        "classification": "partial_vehicle",
+        "reason": "vehicle-like GLB with 1 mesh(es) and 488 triangles (under 1000)",
+        "checked_on": "2026-12-18"
+      },
+      "resolved": "stored_as_partial_model"
     },
     {
       "asset_id": "github:kayquer/kit-cidade-lowpoly:models/veiculos/taxi.glb",
       "source": "github_discovered_vehicles",
-      "reason": "not a complete vehicle: 1 mesh(es), 520 triangles (under 1000)"
+      "reason": "not a complete vehicle: 1 mesh(es), 520 triangles (under 1000)",
+      "reclassified": {
+        "classification": "partial_vehicle",
+        "reason": "vehicle-like GLB with 1 mesh(es) and 520 triangles (under 1000)",
+        "checked_on": "2026-12-18"
+      },
+      "resolved": "stored_as_partial_model"
     },
     {
       "asset_id": "github:kayquer/kit-cidade-lowpoly:models/veiculos/caminhao_lixo.glb",
       "source": "github_discovered_vehicles",
-      "reason": "not a complete vehicle: 1 mesh(es), 616 triangles (under 1000)"
+      "reason": "not a complete vehicle: 1 mesh(es), 616 triangles (under 1000)",
+      "reclassified": {
+        "classification": "partial_vehicle",
+        "reason": "vehicle-like GLB with 1 mesh(es) and 616 triangles (under 1000)",
+        "checked_on": "2026-12-18"
+      },
+      "resolved": "stored_as_partial_model"
     },
     {
       "asset_id": "github:kayquer/kit-cidade-lowpoly:models/veiculos/onibus.glb",
       "source": "github_discovered_vehicles",
-      "reason": "not a complete vehicle: 1 mesh(es), 616 triangles (under 1000)"
+      "reason": "not a complete vehicle: 1 mesh(es), 616 triangles (under 1000)",
+      "reclassified": {
+        "classification": "partial_vehicle",
+        "reason": "vehicle-like GLB with 1 mesh(es) and 616 triangles (under 1000)",
+        "checked_on": "2026-12-18"
+      },
+      "resolved": "stored_as_partial_model"
     },
     {
       "asset_id": "github:kayquer/kit-cidade-lowpoly:models/veiculos/ambulancia.glb",
       "source": "github_discovered_vehicles",
-      "reason": "not a complete vehicle: 1 mesh(es), 624 triangles (under 1000)"
+      "reason": "not a complete vehicle: 1 mesh(es), 624 triangles (under 1000)",
+      "reclassified": {
+        "classification": "partial_vehicle",
+        "reason": "vehicle-like GLB with 1 mesh(es) and 624 triangles (under 1000)",
+        "checked_on": "2026-12-18"
+      },
+      "resolved": "stored_as_partial_model"
     },
     {
       "asset_id": "github:kayquer/kit-cidade-lowpoly:models/veiculos/caminhao.glb",
       "source": "github_discovered_vehicles",
-      "reason": "not a complete vehicle: 1 mesh(es), 676 triangles (under 1000)"
+      "reason": "not a complete vehicle: 1 mesh(es), 676 triangles (under 1000)",
+      "reclassified": {
+        "classification": "partial_vehicle",
+        "reason": "vehicle-like GLB with 1 mesh(es) and 676 triangles (under 1000)",
+        "checked_on": "2026-12-18"
+      },
+      "resolved": "stored_as_partial_model"
     },
     {
       "asset_id": "github:kayquer/kit-cidade-lowpoly:models/veiculos/caminhao_pipa.glb",
       "source": "github_discovered_vehicles",
-      "reason": "not a complete vehicle: 1 mesh(es), 856 triangles (under 1000)"
+      "reason": "not a complete vehicle: 1 mesh(es), 856 triangles (under 1000)",
+      "reclassified": {
+        "classification": "partial_vehicle",
+        "reason": "vehicle-like GLB with 1 mesh(es) and 856 triangles (under 1000)",
+        "checked_on": "2026-12-18"
+      },
+      "resolved": "stored_as_partial_model"
     },
     {
       "asset_id": "github:kayquer/brazil-farm-low-poly-legacy:modelos/carro_de_boi.glb",
       "source": "github_discovered_vehicles",
-      "reason": "not a complete vehicle: 3 mesh(es), 996 triangles (under 1000)"
+      "reason": "not a complete vehicle: 3 mesh(es), 996 triangles (under 1000)",
+      "reclassified": {
+        "classification": "partial_vehicle",
+        "reason": "vehicle-like GLB with 3 mesh(es) and 996 triangles (under 1000)",
+        "checked_on": "2026-12-18"
+      },
+      "resolved": "stored_as_partial_model"
     },
     {
       "asset_id": "github:kayquer/rally-cars-low-poly-3d-models:models/street_hatchback_rastilho.glb",
       "source": "github_discovered_vehicles",
       "classification": "individual_component",
-      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel"
+      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel",
+      "reclassified": {
+        "classification": "complete_vehicle",
+        "reason": null,
+        "checked_on": "2026-12-18"
+      },
+      "resolved": "duplicate_of_stored_complete_vehicle",
+      "stored_as": "kayquer-Street-hatchback-rastilho"
     },
     {
       "asset_id": "github:kayquer/rally-cars-low-poly-3d-models:models/street_hatchback_jujuba.glb",
       "source": "github_discovered_vehicles",
       "classification": "individual_component",
-      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel"
+      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel",
+      "reclassified": {
+        "classification": "complete_vehicle",
+        "reason": null,
+        "checked_on": "2026-12-18"
+      },
+      "resolved": "duplicate_of_stored_complete_vehicle",
+      "stored_as": "kayquer-Street-hatchback-jujuba"
     },
     {
       "asset_id": "github:kayquer/rally-cars-low-poly-3d-models:models/street_hatchback_brigadeiro.glb",
       "source": "github_discovered_vehicles",
       "classification": "individual_component",
-      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel"
+      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel",
+      "reclassified": {
+        "classification": "complete_vehicle",
+        "reason": null,
+        "checked_on": "2026-12-18"
+      },
+      "resolved": "duplicate_of_stored_complete_vehicle",
+      "stored_as": "kayquer-Street-hatchback-brigadeiro"
     },
     {
       "asset_id": "github:kayquer/rally-cars-low-poly-3d-models:models/street_hatchback_polvora.glb",
       "source": "github_discovered_vehicles",
       "classification": "individual_component",
-      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel"
+      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel",
+      "reclassified": {
+        "classification": "complete_vehicle",
+        "reason": null,
+        "checked_on": "2026-12-18"
+      },
+      "resolved": "duplicate_of_stored_complete_vehicle",
+      "stored_as": "kayquer-Street-hatchback-polvora"
     },
     {
       "asset_id": "github:kayquer/rally-cars-low-poly-3d-models:models/street_hatchback_pirulito.glb",
       "source": "github_discovered_vehicles",
       "classification": "individual_component",
-      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel"
+      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel",
+      "reclassified": {
+        "classification": "complete_vehicle",
+        "reason": null,
+        "checked_on": "2026-12-18"
+      },
+      "resolved": "duplicate_of_stored_complete_vehicle",
+      "stored_as": "kayquer-Street-hatchback-pirulito"
     },
     {
       "asset_id": "github:kayquer/rally-cars-low-poly-3d-models:models/rally_hatchback_xodo.glb",
       "source": "github_discovered_vehicles",
       "classification": "individual_component",
-      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel"
+      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel",
+      "reclassified": {
+        "classification": "complete_vehicle",
+        "reason": null,
+        "checked_on": "2026-12-18"
+      },
+      "resolved": "duplicate_of_stored_complete_vehicle",
+      "stored_as": "kayquer-Rally-hatchback-xodo"
     },
     {
       "asset_id": "github:kayquer/rally-cars-low-poly-3d-models:models/street_coupe_dengo.glb",
       "source": "github_discovered_vehicles",
       "classification": "individual_component",
-      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel"
+      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel",
+      "reclassified": {
+        "classification": "complete_vehicle",
+        "reason": null,
+        "checked_on": "2026-12-18"
+      },
+      "resolved": "duplicate_of_stored_complete_vehicle",
+      "stored_as": "kayquer-Street-coupe-dengo"
     },
     {
       "asset_id": "github:kayquer/rally-cars-low-poly-3d-models:models/rally_hatchback_miudo.glb",
       "source": "github_discovered_vehicles",
       "classification": "individual_component",
-      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel"
+      "reason": "the meshes name vehicle parts only: door, headlights, hood, taillights, wheel",
+      "reclassified": {
+        "classification": "complete_vehicle",
+        "reason": null,
+        "checked_on": "2026-12-18"
+      },
+      "resolved": "duplicate_of_stored_complete_vehicle",
+      "stored_as": "kayquer-Rally-hatchback-miudo"
     }
   ]
 }
