@@ -25,6 +25,7 @@ import struct
 import sys
 from collections import defaultdict
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
@@ -63,7 +64,8 @@ def classify(meta: dict[str, Any], report: Any | None, roots: int | None) -> dic
     tris = report.triangles if report.valid else None
     meshes = report.meshes
     evidence = [f"asset_type field: {asset_type or 'null'}",
-                f"GLB parse: valid={report.valid}, meshes={meshes}, triangles={tris}, nodes={report.nodes}",
+                f"geometry ({getattr(report, 'source_label', 'glb_parser on the git-tree GLB')}): "
+                f"valid={report.valid}, meshes={meshes}, triangles={tris}, nodes={report.nodes}",
                 f"scene roots: {roots}"]
     if not report.valid:
         return {"classification": "unclassified", "confidence": "low",
@@ -108,6 +110,14 @@ def main() -> int:
         elif asset.get("storage") == "github_release" or asset.get("asset_url"):
             inspected = "release_asset_metadata_only"
             recorded = meta.get("glb_report") or {}
+            if recorded.get("valid"):
+                report = SimpleNamespace(
+                    valid=True, triangles=recorded.get("triangles"), meshes=recorded.get("meshes"),
+                    nodes=recorded.get("nodes"), textures=recorded.get("textures"),
+                    images=recorded.get("images"), materials=recorded.get("materials"),
+                    extensions_used=recorded.get("extensions_used") or [],
+                    generator=recorded.get("generator"), bounds_min=None, bounds_max=None,
+                    source_label="recorded metadata.json glb_report, not re-inspected")
             notes.append("The GLB is a GitHub Release asset and was not downloaded for this pass; "
                          "the recorded glb_report from metadata.json is used without re-inspection.")
         classification = classify(meta, report, None)
@@ -117,6 +127,11 @@ def main() -> int:
             roots, root_evidence = scene_roots(path)
             if classification["classification"] != "unclassified":
                 classification["evidence"] = classification["evidence"][:-1] + root_evidence + [classification["evidence"][-1]]
+        if inspected == "release_asset_metadata_only" and size is None:
+            units = meta.get("units_and_dimensions") or {}
+            dims = units.get("documented_dimensions_m") or units.get("dimensions_m") or {}
+            if isinstance(dims, dict) and {"x", "y", "z"} <= set(dims):
+                size = {k: round(float(dims[k]), 4) for k in ("x", "y", "z")}
         size = None
         source_tris = None
         if report is not None:

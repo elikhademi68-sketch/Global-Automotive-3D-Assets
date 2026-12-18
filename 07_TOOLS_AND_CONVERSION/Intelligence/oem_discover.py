@@ -7,6 +7,7 @@ not subject to copyright in the United States, so the responses can be recorded 
 reference evidence. vPIC publishes makes, models, model years, engine and body
 class variables; it does NOT publish OEM part numbers or fitment of a part to a
 vehicle, so nothing here promotes an asset above compatibility state C.
+It is re-run whenever the vehicle records change (see the workflow paths).
 
 For every stored vehicle record with a numeric model year, this script asks vPIC
 whether that make and model/year is listed and records the exact answer with the

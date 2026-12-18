@@ -1907,6 +1907,7 @@ function selectVehicleRecord(id) {
   badge.className = 'badge' + (v.availability === 'images_and_glb' ? ' ok' : v.availability === 'neither' ? ' warn' : '');
   badge.textContent = label[v.availability] || v.availability;
   host.appendChild(badge);
+  const productionMatch = !!(v.glb && v.catalog_vehicle);
   host.appendChild(kv([
     ['Canonical vehicle id', v.vehicle_id],
     ['Manufacturer', v.manufacturer],
@@ -1920,7 +1921,12 @@ function selectVehicleRecord(id) {
     ['Country', v.country],
     ['Region', v.region],
     ['Photographs', (v.images || []).length],
+    ['Asset class', !v.glb ? 'no GLB yet' : productionMatch
+      ? 'production vehicle (catalog match)'
+      : 'generic vehicle (complete GLB; not a catalog production-car match)'],
     ['Complete GLB', v.glb ? `${v.glb.file} · ${v.glb.triangles} triangles · ${v.glb.licence}` : null],
+    ['GLB licence basis', v.glb ? (v.glb.licence_basis || 'not stated') : null],
+    ['GLB source', v.glb ? (v.glb.source_page || v.glb.source_url || v.glb.source) : null],
     ['Metadata', v.metadata_path],
   ]));
   for (const image of v.images || []) {

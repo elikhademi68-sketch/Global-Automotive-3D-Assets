@@ -403,14 +403,79 @@ class AcquisitionEngineTest(unittest.TestCase):
         self.assertEqual(vehicle["vehicle_id"], "iran-khodro-tara")
         vehicle, _ = engine.catalog_match(catalog, name_text="Fiat 500", path_text="")
         self.assertEqual(vehicle["vehicle_id"], "fiat-500-third")
-        # one weak word never matches
-        vehicle, evidence = engine.catalog_match(catalog, name_text="Tesla Model 3", path_text="")
-        self.assertIsNone(vehicle, "Tesla Model 3 matched on the word 'model' alone")
-        self.assertEqual(evidence, [])
-        vehicle, _ = engine.catalog_match(catalog, name_text="Random Car GLB", path_text="vehicles/car.glb")
+        # a brand and the full model phrase, with the model year inside the catalog years
+        vehicle, evidence = engine.catalog_match(catalog, name_text="tesla_2018_model_3",
+                                                 path_text="ahnuchen/auto-atlas public/models/tesla_2018_model_3.glb")
+        self.assertIsNotNone(vehicle)
+        self.assertEqual(vehicle["vehicle_id"], "tesla-model-3")
+        self.assertTrue(any("model phrase" in item for item in evidence))
+        self.assertTrue(any("model year 2018" in item for item in evidence))
+        # brand, model and generation code
+        vehicle, evidence = engine.catalog_match(catalog, name_text="free_bmw_m3_e30",
+                                                 path_text="ahnuchen/auto-atlas public/models/free_bmw_m3_e30.glb")
+        self.assertEqual(vehicle["vehicle_id"], "bmw-m3-e30")
+        self.assertTrue(any("generation tokens" in item for item in evidence))
+        # weak or ambiguous names never match
+        for weak in ("Tesla 3", "Corolla", "Random Car GLB", "Porsche 911", "BMW 3 Series", "Coupé"):
+            vehicle, evidence = engine.catalog_match(catalog, name_text=weak, path_text="")
+            self.assertIsNone(vehicle, f"{weak!r} matched {vehicle and vehicle.get('vehicle_id')}")
+            self.assertEqual(evidence, [])
+        # a model year outside the generation years never matches
+        vehicle, _ = engine.catalog_match(catalog, name_text="Tesla Model 3 2015", path_text="")
         self.assertIsNone(vehicle)
-        vehicle, _ = engine.catalog_match(catalog, name_text="Corolla", path_text="")
-        self.assertIsNone(vehicle, "Corolla matched without its brand")
+        # non-production words rule a catalog match out
+        vehicle, _ = engine.catalog_match(catalog, name_text="toy BMW M3 E30", path_text="")
+        self.assertIsNone(vehicle)
+
+    def test_the_readme_licence_statement_is_read_per_model(self) -> None:
+        readme = "\n".join([
+            "| Model | Parts | Triangles | Source | License |",
+            "|---|---|---|---|---|",
+            "| Chery Arrizo 8 290T (2023) | 102 | 332k | Sketchfab community | See model page |",
+            "| BMW M3 E30 (1986–1991) | 26 | 115k | Martin Trafas (TinoD2) | CC BY 4.0 |",
+            "| Tesla Model 3 (2018) | 162 | 684k | Ameer Studio (uchiha.321abc) | CC BY 4.0 |",
+        ])
+        self.assertEqual(engine.readme_licence_for(readme, "public/models/free_bmw_m3_e30.glb")[0], "CC-BY-4.0")
+        tesla_hit = engine.readme_licence_for(readme, "public/models/tesla_2018_model_3.glb")
+        self.assertEqual(tesla_hit[0], "CC-BY-4.0")
+        self.assertIn("Tesla Model 3 (2018)", tesla_hit[1])
+        self.assertEqual(engine.readme_licence_for(readme, "free_bmw_m3_e30.glb")[0], "CC-BY-4.0")
+        # the Chery row states no licence
+        self.assertIsNone(engine.readme_licence_for(readme, "2023_chery_arrizo_8_290t.glb"))
+        # another model of the same brand must not inherit a licence
+        self.assertIsNone(engine.readme_licence_for(readme, "tesla_2018_model_y.glb"))
+        self.assertIsNone(engine.readme_licence_for("", "free_bmw_m3_e30.glb"))
+
+    def test_objects_and_stl_are_converted_to_valid_glb(self) -> None:
+        obj = "\n".join([
+            "# simple quad",
+            "v 0 0 0",
+            "v 1 0 0",
+            "v 1 1 0",
+            "v 0 1 0",
+            "f 1 2 3 4",
+        ]).encode("utf-8")
+        converted = engine.obj_to_glb(obj, "quad")
+        report = parse_glb_bytes(converted, label="obj.glb")
+        self.assertTrue(report.valid, report.errors)
+        self.assertEqual(report.meshes, 1)
+        self.assertEqual(report.triangles, 2)
+        # binary STL with one triangle
+        header = b"solid test".ljust(80, b"\x00")
+        tri = struct.pack("<12fH", 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0)
+        stl = header + struct.pack("<I", 1) + tri
+        converted = engine.stl_to_glb(stl, "triangle")
+        report = parse_glb_bytes(converted, label="stl.glb")
+        self.assertTrue(report.valid, report.errors)
+        self.assertEqual(report.triangles, 1)
+        # ASCII STL
+        ascii_stl = ("solid t\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0\nvertex 1 0 0\n"
+                     "vertex 0 1 0\nendloop\nendfacet\nendsolid t\n").encode("utf-8")
+        with self.assertRaises(ValueError):
+            engine.obj_to_glb(b"v 0 0 0\n")  # no faces
+        report = parse_glb_bytes(engine.stl_to_glb(ascii_stl, "triangle"), label="ascii.glb")
+        self.assertTrue(report.valid, report.errors)
+        self.assertEqual(report.triangles, 1)
 
     def test_the_glb_classification_separates_complete_partial_and_parts(self) -> None:
         complete = engine.classify_glb_asset(build_glb("car body", 1000), "model.glb")
@@ -429,6 +494,24 @@ class AcquisitionEngineTest(unittest.TestCase):
             path = ROOT / str(stored[0]["glb"]["file"])
             verdict = engine.classify_glb_asset(path.read_bytes(), str(stored[0]["model"]))
             self.assertEqual(verdict["classification"], "complete_vehicle")
+
+    def test_the_mapping_audit_marks_production_vehicle_glbs(self) -> None:
+        mapping = load(DATA / "mapping.json") or {}
+        counts = mapping.get("counts") or {}
+        entries = mapping.get("entries") or []
+        matches = mapping.get("catalog_matches") or []
+        for entry in entries:
+            expected = "production_vehicle" if entry.get("catalog_vehicle") else "generic_vehicle"
+            self.assertEqual(entry.get("asset_class"), expected, entry.get("vehicle_id"))
+        self.assertEqual(counts.get("production_vehicle_glbs", 0), len(matches))
+        self.assertEqual(counts.get("catalog_glb_records", 0), len(matches))
+        self.assertEqual(counts.get("production_vehicle_glbs", 0) + counts.get("generic_vehicle_glbs", 0),
+                         counts.get("glb_records", 0))
+        for entry in matches:
+            self.assertEqual(entry.get("vehicle_id") in
+                             {v["vehicle_id"] for v in self.vehicles if v.get("glb")}, True)
+            self.assertIn(entry["match"]["basis"],
+                          {"catalog_identity", "source_name_brand_and_model_tokens"})
 
 
 if __name__ == "__main__":

@@ -12,8 +12,8 @@ Checks, without changing a source file:
     are run again, and the hashes are compared. Any changed file is reported.
 
 Writes data/reliability/results.json and
-reports/phase5_7/WORKFLOW_RELIABILITY_REPORT.md. Exit code 1 only when a
-workflow has no concurrency group.
+reports/phase5_7/WORKFLOW_RELIABILITY_REPORT.md, and the master report reads
+that result. Exit code 1 only when a workflow has no concurrency group.
 """
 from __future__ import annotations
 
