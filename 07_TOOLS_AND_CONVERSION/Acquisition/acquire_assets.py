@@ -459,7 +459,8 @@ POLYHAVEN_THUMB_URL = "https://cdn.polyhaven.com/asset_img/thumbs/{id}.png?width
 POLYHAVEN_LICENSE_URL = "https://polyhaven.com/license"
 
 
-def candidates_polyhaven(source: dict, stats: dict, existing_urls: set[str]) -> list[dict]:
+def candidates_polyhaven(source: dict, stats: dict, existing_urls: set[str],
+                         limits: dict | None = None) -> list[dict]:
     """Build candidates for the Poly Haven CC0 models named in the plan.
 
     The public API (api.polyhaven.com, used under its own API Terms) lists the
@@ -479,7 +480,7 @@ def candidates_polyhaven(source: dict, stats: dict, existing_urls: set[str]) -> 
     items = [item for item in (source.get("items") or []) if isinstance(item, dict)]
     named = {str(item.get("id") or "") for item in items}
     stats["skipped_unmapped"] += sum(1 for key in catalogue if key not in named)
-    max_bundle = int(source.get("max_file_bytes", 12582912))
+    max_bundle = int(source.get("max_file_bytes", (limits or {}).get("max_file_bytes", 12582912)))
     max_assets = int(source.get("max_assets", 100000))
     max_total = int(source.get("max_total_bytes", 10 ** 12))
     chosen: list[dict] = []
@@ -567,7 +568,8 @@ CANDIDATE_BUILDERS = {
     "mint_csv": candidates_mint,
     "hf_dataset": lambda source, stats, existing_urls, limits: candidates_hf_dataset(source, stats, existing_urls),
     "direct_list": lambda source, stats, existing_urls, limits: candidates_direct_list(source, stats, existing_urls),
-    "polyhaven_model": candidates_polyhaven,
+    "polyhaven_model": lambda source, stats, existing_urls, limits: candidates_polyhaven(
+        source, stats, existing_urls, limits),
 }
 
 
