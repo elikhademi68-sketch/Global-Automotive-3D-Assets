@@ -3,11 +3,11 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py",
   "note": "Verified asset-to-vehicle mapping of the complete GLB collection. Every complete GLB is listed once with the vehicle it belongs to and the basis of that match: 'catalog_identity' or 'source_name_brand_and_model_tokens' (a catalog vehicle matched on its brand and model tokens in the source's own name), or 'source_asset_identity' (a vehicle whose identity comes from the source asset itself, not from the curated catalog). A catalog match is a production vehicle; every other complete GLB is a generic vehicle. No GLB is assigned on one weak word.",
   "counts": {
-    "glb_records": 196,
+    "glb_records": 208,
     "catalog_glb_records": 3,
     "production_vehicle_glbs": 3,
-    "generic_vehicle_glbs": 193,
-    "unmatched_catalog_glbs": 193,
+    "generic_vehicle_glbs": 205,
+    "unmatched_catalog_glbs": 205,
     "catalog_vehicles": 96,
     "catalog_vehicles_with_glb": 3,
     "catalog_vehicles_without_glb": 93,
@@ -5360,6 +5360,366 @@
           "source url: https://mint.gg/free-3d-models/blue-hatchback-car",
           "asset: G3D-MINT-VEH-BLUE-HATCHBACK-CAR",
           "identity: Mint originals (AI-generated vehicles) Blue Hatchback Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Lowrider",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Lowrider",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Lowrider/unspecified/3d/mint-originals-Blue-Lowrider.glb",
+        "sha256": "de8571611f97138626baa99464d47842f7cdc07c9556504f3d273634aba16c27",
+        "bytes": 1996480,
+        "triangles": 19252,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-lowrider",
+        "asset_id": "G3D-MINT-VEH-BLUE-LOWRIDER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-lowrider",
+          "asset: G3D-MINT-VEH-BLUE-LOWRIDER",
+          "identity: Mint originals (AI-generated vehicles) Blue Lowrider (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Minivan",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Minivan",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Minivan/unspecified/3d/mint-originals-Blue-Minivan.glb",
+        "sha256": "e53370698be94407f0c55e4055ead81363d7bc7f4229938db46bcc8d4a2d2b90",
+        "bytes": 2100488,
+        "triangles": 19180,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-minivan",
+        "asset_id": "G3D-MINT-VEH-BLUE-MINIVAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-minivan",
+          "asset: G3D-MINT-VEH-BLUE-MINIVAN",
+          "identity: Mint originals (AI-generated vehicles) Blue Minivan (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Monster-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Monster Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Monster-Truck/unspecified/3d/mint-originals-Blue-Monster-Truck.glb",
+        "sha256": "8f77b70f2b47290690410c7c307730ee93a734fc79d5f9709d8aafd38b7c2787",
+        "bytes": 2409612,
+        "triangles": 19446,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-monster-truck",
+        "asset_id": "G3D-MINT-VEH-BLUE-MONSTER-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-monster-truck",
+          "asset: G3D-MINT-VEH-BLUE-MONSTER-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Blue Monster Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Motocross-Bike",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Motocross Bike",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Motocross-Bike/unspecified/3d/mint-originals-Blue-Motocross-Bike.glb",
+        "sha256": "b7ea054b3eb89e942884414e4d45ff3f7319c538de0d5b5ab0aacfbc56a86e85",
+        "bytes": 2779916,
+        "triangles": 19606,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-motocross-bike",
+        "asset_id": "G3D-MINT-VEH-BLUE-MOTOCROSS-BIKE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-motocross-bike",
+          "asset: G3D-MINT-VEH-BLUE-MOTOCROSS-BIKE",
+          "identity: Mint originals (AI-generated vehicles) Blue Motocross Bike (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Pickup-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Pickup Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Pickup-Truck/unspecified/3d/mint-originals-Blue-Pickup-Truck.glb",
+        "sha256": "fe3fa88437feb5ee4e4c6a86dec94c577562d29db6a7e4cdf8a2029da0969536",
+        "bytes": 1911972,
+        "triangles": 18960,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-pickup-truck",
+        "asset_id": "G3D-MINT-VEH-BLUE-PICKUP-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-pickup-truck",
+          "asset: G3D-MINT-VEH-BLUE-PICKUP-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Blue Pickup Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Rally-Hatchback",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Rally Hatchback",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Rally-Hatchback/unspecified/3d/mint-originals-Blue-Rally-Hatchback.glb",
+        "sha256": "2fe66039150f9ecd3d5d4d399ae1dd181fe3b05e5775837cf111936549ea3c7c",
+        "bytes": 1926460,
+        "triangles": 19638,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-rally-hatchback",
+        "asset_id": "G3D-MINT-VEH-BLUE-RALLY-HATCHBACK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-rally-hatchback",
+          "asset: G3D-MINT-VEH-BLUE-RALLY-HATCHBACK",
+          "identity: Mint originals (AI-generated vehicles) Blue Rally Hatchback (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Recycling-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Recycling Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Recycling-Truck/unspecified/3d/mint-originals-Blue-Recycling-Truck.glb",
+        "sha256": "93cb838b8139fa9fc042a57027dedfcb446ca97f62a8eeb59f87370436a298bf",
+        "bytes": 1833472,
+        "triangles": 19956,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-recycling-truck",
+        "asset_id": "G3D-MINT-VEH-BLUE-RECYCLING-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-recycling-truck",
+          "asset: G3D-MINT-VEH-BLUE-RECYCLING-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Blue Recycling Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Sedan-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Sedan Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Sedan-Car/unspecified/3d/mint-originals-Blue-Sedan-Car.glb",
+        "sha256": "f46e9d8edc394d70daa2f11095393fff79bd782887e1e35a2a1d007d3d2b9833",
+        "bytes": 1932136,
+        "triangles": 19858,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-sedan-car",
+        "asset_id": "G3D-MINT-VEH-BLUE-SEDAN-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-sedan-car",
+          "asset: G3D-MINT-VEH-BLUE-SEDAN-CAR",
+          "identity: Mint originals (AI-generated vehicles) Blue Sedan Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Sport-Bike-Motorcycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Sport Bike Motorcycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Sport-Bike-Motorcycle/unspecified/3d/mint-originals-Blue-Sport-Bike-Motorcycle.glb",
+        "sha256": "d895a2519d24cba8bff5a01d4affdb2efdac941e02e42c7a9dcd3dbc382edd4c",
+        "bytes": 2427304,
+        "triangles": 19064,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-sport-bike-motorcycle",
+        "asset_id": "G3D-MINT-VEH-BLUE-SPORT-BIKE-MOTORCYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-sport-bike-motorcycle",
+          "asset: G3D-MINT-VEH-BLUE-SPORT-BIKE-MOTORCYCLE",
+          "identity: Mint originals (AI-generated vehicles) Blue Sport Bike Motorcycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Sports-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Sports Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Sports-Car/unspecified/3d/mint-originals-Blue-Sports-Car.glb",
+        "sha256": "47f312f8a06a82506844c1f9ad25b364a7e03a82ee991ae32c5be4ac24657aed",
+        "bytes": 1820884,
+        "triangles": 19092,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-sports-car",
+        "asset_id": "G3D-MINT-VEH-BLUE-SPORTS-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-sports-car",
+          "asset: G3D-MINT-VEH-BLUE-SPORTS-CAR",
+          "identity: Mint originals (AI-generated vehicles) Blue Sports Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Street-Motorbike",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Street Motorbike",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Street-Motorbike/unspecified/3d/mint-originals-Blue-Street-Motorbike.glb",
+        "sha256": "130569c1966d8f468536f23c3573dd268201fb614fa98f294c4cd9304539b204",
+        "bytes": 2296156,
+        "triangles": 19336,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-street-motorbike",
+        "asset_id": "G3D-MINT-VEH-BLUE-STREET-MOTORBIKE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-street-motorbike",
+          "asset: G3D-MINT-VEH-BLUE-STREET-MOTORBIKE",
+          "identity: Mint originals (AI-generated vehicles) Blue Street Motorbike (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Burgundy-Coupe-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Burgundy Coupe Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Burgundy-Coupe-Car/unspecified/3d/mint-originals-Burgundy-Coupe-Car.glb",
+        "sha256": "324f457adf4609c87895ec9446f818d816ac2f1660f05d91701f3f59f83d54e5",
+        "bytes": 1715228,
+        "triangles": 19850,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/burgundy-coupe-car",
+        "asset_id": "G3D-MINT-VEH-BURGUNDY-COUPE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/burgundy-coupe-car",
+          "asset: G3D-MINT-VEH-BURGUNDY-COUPE-CAR",
+          "identity: Mint originals (AI-generated vehicles) Burgundy Coupe Car (from the source asset, not from the catalog)"
         ]
       }
     },
@@ -11290,6 +11650,366 @@
           "source url: https://mint.gg/free-3d-models/blue-hatchback-car",
           "asset: G3D-MINT-VEH-BLUE-HATCHBACK-CAR",
           "identity: Mint originals (AI-generated vehicles) Blue Hatchback Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Lowrider",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Lowrider",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Lowrider/unspecified/3d/mint-originals-Blue-Lowrider.glb",
+        "sha256": "de8571611f97138626baa99464d47842f7cdc07c9556504f3d273634aba16c27",
+        "bytes": 1996480,
+        "triangles": 19252,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-lowrider",
+        "asset_id": "G3D-MINT-VEH-BLUE-LOWRIDER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-lowrider",
+          "asset: G3D-MINT-VEH-BLUE-LOWRIDER",
+          "identity: Mint originals (AI-generated vehicles) Blue Lowrider (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Minivan",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Minivan",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Minivan/unspecified/3d/mint-originals-Blue-Minivan.glb",
+        "sha256": "e53370698be94407f0c55e4055ead81363d7bc7f4229938db46bcc8d4a2d2b90",
+        "bytes": 2100488,
+        "triangles": 19180,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-minivan",
+        "asset_id": "G3D-MINT-VEH-BLUE-MINIVAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-minivan",
+          "asset: G3D-MINT-VEH-BLUE-MINIVAN",
+          "identity: Mint originals (AI-generated vehicles) Blue Minivan (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Monster-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Monster Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Monster-Truck/unspecified/3d/mint-originals-Blue-Monster-Truck.glb",
+        "sha256": "8f77b70f2b47290690410c7c307730ee93a734fc79d5f9709d8aafd38b7c2787",
+        "bytes": 2409612,
+        "triangles": 19446,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-monster-truck",
+        "asset_id": "G3D-MINT-VEH-BLUE-MONSTER-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-monster-truck",
+          "asset: G3D-MINT-VEH-BLUE-MONSTER-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Blue Monster Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Motocross-Bike",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Motocross Bike",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Motocross-Bike/unspecified/3d/mint-originals-Blue-Motocross-Bike.glb",
+        "sha256": "b7ea054b3eb89e942884414e4d45ff3f7319c538de0d5b5ab0aacfbc56a86e85",
+        "bytes": 2779916,
+        "triangles": 19606,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-motocross-bike",
+        "asset_id": "G3D-MINT-VEH-BLUE-MOTOCROSS-BIKE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-motocross-bike",
+          "asset: G3D-MINT-VEH-BLUE-MOTOCROSS-BIKE",
+          "identity: Mint originals (AI-generated vehicles) Blue Motocross Bike (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Pickup-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Pickup Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Pickup-Truck/unspecified/3d/mint-originals-Blue-Pickup-Truck.glb",
+        "sha256": "fe3fa88437feb5ee4e4c6a86dec94c577562d29db6a7e4cdf8a2029da0969536",
+        "bytes": 1911972,
+        "triangles": 18960,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-pickup-truck",
+        "asset_id": "G3D-MINT-VEH-BLUE-PICKUP-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-pickup-truck",
+          "asset: G3D-MINT-VEH-BLUE-PICKUP-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Blue Pickup Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Rally-Hatchback",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Rally Hatchback",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Rally-Hatchback/unspecified/3d/mint-originals-Blue-Rally-Hatchback.glb",
+        "sha256": "2fe66039150f9ecd3d5d4d399ae1dd181fe3b05e5775837cf111936549ea3c7c",
+        "bytes": 1926460,
+        "triangles": 19638,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-rally-hatchback",
+        "asset_id": "G3D-MINT-VEH-BLUE-RALLY-HATCHBACK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-rally-hatchback",
+          "asset: G3D-MINT-VEH-BLUE-RALLY-HATCHBACK",
+          "identity: Mint originals (AI-generated vehicles) Blue Rally Hatchback (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Recycling-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Recycling Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Recycling-Truck/unspecified/3d/mint-originals-Blue-Recycling-Truck.glb",
+        "sha256": "93cb838b8139fa9fc042a57027dedfcb446ca97f62a8eeb59f87370436a298bf",
+        "bytes": 1833472,
+        "triangles": 19956,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-recycling-truck",
+        "asset_id": "G3D-MINT-VEH-BLUE-RECYCLING-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-recycling-truck",
+          "asset: G3D-MINT-VEH-BLUE-RECYCLING-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Blue Recycling Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Sedan-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Sedan Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Sedan-Car/unspecified/3d/mint-originals-Blue-Sedan-Car.glb",
+        "sha256": "f46e9d8edc394d70daa2f11095393fff79bd782887e1e35a2a1d007d3d2b9833",
+        "bytes": 1932136,
+        "triangles": 19858,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-sedan-car",
+        "asset_id": "G3D-MINT-VEH-BLUE-SEDAN-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-sedan-car",
+          "asset: G3D-MINT-VEH-BLUE-SEDAN-CAR",
+          "identity: Mint originals (AI-generated vehicles) Blue Sedan Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Sport-Bike-Motorcycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Sport Bike Motorcycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Sport-Bike-Motorcycle/unspecified/3d/mint-originals-Blue-Sport-Bike-Motorcycle.glb",
+        "sha256": "d895a2519d24cba8bff5a01d4affdb2efdac941e02e42c7a9dcd3dbc382edd4c",
+        "bytes": 2427304,
+        "triangles": 19064,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-sport-bike-motorcycle",
+        "asset_id": "G3D-MINT-VEH-BLUE-SPORT-BIKE-MOTORCYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-sport-bike-motorcycle",
+          "asset: G3D-MINT-VEH-BLUE-SPORT-BIKE-MOTORCYCLE",
+          "identity: Mint originals (AI-generated vehicles) Blue Sport Bike Motorcycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Sports-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Sports Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Sports-Car/unspecified/3d/mint-originals-Blue-Sports-Car.glb",
+        "sha256": "47f312f8a06a82506844c1f9ad25b364a7e03a82ee991ae32c5be4ac24657aed",
+        "bytes": 1820884,
+        "triangles": 19092,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-sports-car",
+        "asset_id": "G3D-MINT-VEH-BLUE-SPORTS-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-sports-car",
+          "asset: G3D-MINT-VEH-BLUE-SPORTS-CAR",
+          "identity: Mint originals (AI-generated vehicles) Blue Sports Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Street-Motorbike",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Street Motorbike",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Street-Motorbike/unspecified/3d/mint-originals-Blue-Street-Motorbike.glb",
+        "sha256": "130569c1966d8f468536f23c3573dd268201fb614fa98f294c4cd9304539b204",
+        "bytes": 2296156,
+        "triangles": 19336,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-street-motorbike",
+        "asset_id": "G3D-MINT-VEH-BLUE-STREET-MOTORBIKE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-street-motorbike",
+          "asset: G3D-MINT-VEH-BLUE-STREET-MOTORBIKE",
+          "identity: Mint originals (AI-generated vehicles) Blue Street Motorbike (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Burgundy-Coupe-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Burgundy Coupe Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Burgundy-Coupe-Car/unspecified/3d/mint-originals-Burgundy-Coupe-Car.glb",
+        "sha256": "324f457adf4609c87895ec9446f818d816ac2f1660f05d91701f3f59f83d54e5",
+        "bytes": 1715228,
+        "triangles": 19850,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/burgundy-coupe-car",
+        "asset_id": "G3D-MINT-VEH-BURGUNDY-COUPE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/burgundy-coupe-car",
+          "asset: G3D-MINT-VEH-BURGUNDY-COUPE-CAR",
+          "identity: Mint originals (AI-generated vehicles) Burgundy Coupe Car (from the source asset, not from the catalog)"
         ]
       }
     },
