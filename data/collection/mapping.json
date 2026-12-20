@@ -3,11 +3,11 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py",
   "note": "Verified asset-to-vehicle mapping of the complete GLB collection. Every complete GLB is listed once with the vehicle it belongs to and the basis of that match: 'catalog_identity' or 'source_name_brand_and_model_tokens' (a catalog vehicle matched on its brand and model tokens in the source's own name), or 'source_asset_identity' (a vehicle whose identity comes from the source asset itself, not from the curated catalog). A catalog match is a production vehicle; every other complete GLB is a generic vehicle. No GLB is assigned on one weak word.",
   "counts": {
-    "glb_records": 208,
+    "glb_records": 220,
     "catalog_glb_records": 3,
     "production_vehicle_glbs": 3,
-    "generic_vehicle_glbs": 205,
-    "unmatched_catalog_glbs": 205,
+    "generic_vehicle_glbs": 217,
+    "unmatched_catalog_glbs": 217,
     "catalog_vehicles": 96,
     "catalog_vehicles_with_glb": 3,
     "catalog_vehicles_without_glb": 93,
@@ -4494,6 +4494,36 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-BMX-Bike",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "BMX Bike",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/BMX-Bike/unspecified/3d/mint-originals-BMX-Bike.glb",
+        "sha256": "da08e90eefc914f555fdbb788e75c61a65ad6d14845deced055552c004e5e15a",
+        "bytes": 2172520,
+        "triangles": 19012,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/bmx-bike",
+        "asset_id": "G3D-MINT-VEH-BMX-BIKE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/bmx-bike",
+          "asset: G3D-MINT-VEH-BMX-BIKE",
+          "identity: Mint originals (AI-generated vehicles) BMX Bike (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-Baja-Trophy-Truck",
       "catalog_vehicle": false,
       "asset_class": "generic_vehicle",
@@ -5574,6 +5604,36 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-Blue-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-SUV/unspecified/3d/mint-originals-Blue-SUV.glb",
+        "sha256": "03946abd057ffb34d7ea4029908c938a8a9b0b878487e88735eee3a11e5e5e33",
+        "bytes": 2000320,
+        "triangles": 19090,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-suv",
+        "asset_id": "G3D-MINT-VEH-BLUE-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-suv",
+          "asset: G3D-MINT-VEH-BLUE-SUV",
+          "identity: Mint originals (AI-generated vehicles) Blue SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-Blue-Sedan-Car",
       "catalog_vehicle": false,
       "asset_class": "generic_vehicle",
@@ -5690,6 +5750,306 @@
           "source url: https://mint.gg/free-3d-models/blue-street-motorbike",
           "asset: G3D-MINT-VEH-BLUE-STREET-MOTORBIKE",
           "identity: Mint originals (AI-generated vehicles) Blue Street Motorbike (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Vintage-Panel-Van",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Vintage Panel Van",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Vintage-Panel-Van/unspecified/3d/mint-originals-Blue-Vintage-Panel-Van.glb",
+        "sha256": "9d1ca66584317d59a130e76765baaf0f6eb7494f3da56444d50029fe091f94f3",
+        "bytes": 1756720,
+        "triangles": 19392,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-vintage-panel-van",
+        "asset_id": "G3D-MINT-VEH-BLUE-VINTAGE-PANEL-VAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-vintage-panel-van",
+          "asset: G3D-MINT-VEH-BLUE-VINTAGE-PANEL-VAN",
+          "identity: Mint originals (AI-generated vehicles) Blue Vintage Panel Van (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Boat-Trailer",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Boat Trailer",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Boat-Trailer/unspecified/3d/mint-originals-Boat-Trailer.glb",
+        "sha256": "e3a60b881f7559a72a3959740c90c450f26dc433a4cc8733cdd67eb148a2ca17",
+        "bytes": 2396076,
+        "triangles": 19818,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/boat-trailer",
+        "asset_id": "G3D-MINT-VEH-BOAT-TRAILER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/boat-trailer",
+          "asset: G3D-MINT-VEH-BOAT-TRAILER",
+          "identity: Mint originals (AI-generated vehicles) Boat Trailer (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Bobber-Motorcycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Bobber Motorcycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Bobber-Motorcycle/unspecified/3d/mint-originals-Bobber-Motorcycle.glb",
+        "sha256": "bed231a1d1e3b2024960c69eb6424d75abb15ffa324c004cbb99bdd01f6a5627",
+        "bytes": 2011796,
+        "triangles": 18828,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/bobber-motorcycle",
+        "asset_id": "G3D-MINT-VEH-BOBBER-MOTORCYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/bobber-motorcycle",
+          "asset: G3D-MINT-VEH-BOBBER-MOTORCYCLE",
+          "identity: Mint originals (AI-generated vehicles) Bobber Motorcycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Box-Ambulance-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Box Ambulance Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Box-Ambulance-Truck/unspecified/3d/mint-originals-Box-Ambulance-Truck.glb",
+        "sha256": "e8507c1f6a1e1af7f8fa4d52f14fe89acb585cfc9d94b9c07203486ec58d870f",
+        "bytes": 2389164,
+        "triangles": 19864,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/box-ambulance-truck",
+        "asset_id": "G3D-MINT-VEH-BOX-AMBULANCE-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/box-ambulance-truck",
+          "asset: G3D-MINT-VEH-BOX-AMBULANCE-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Box Ambulance Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Bronze-Luxury-Sedan",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Bronze Luxury Sedan",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Bronze-Luxury-Sedan/unspecified/3d/mint-originals-Bronze-Luxury-Sedan.glb",
+        "sha256": "cc96985386637e07ca06fef13e640313c16c4a31f980fa76c8a1be21d2f3a4f1",
+        "bytes": 1976420,
+        "triangles": 19262,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/bronze-luxury-sedan",
+        "asset_id": "G3D-MINT-VEH-BRONZE-LUXURY-SEDAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/bronze-luxury-sedan",
+          "asset: G3D-MINT-VEH-BRONZE-LUXURY-SEDAN",
+          "identity: Mint originals (AI-generated vehicles) Bronze Luxury Sedan (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Bronze-Sedan-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Bronze Sedan Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Bronze-Sedan-Car/unspecified/3d/mint-originals-Bronze-Sedan-Car.glb",
+        "sha256": "623f569010ce0e5d405095c3f7328cb687101df8567fe3707b9f9e3bfac08380",
+        "bytes": 1936692,
+        "triangles": 19798,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/bronze-sedan-car",
+        "asset_id": "G3D-MINT-VEH-BRONZE-SEDAN-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/bronze-sedan-car",
+          "asset: G3D-MINT-VEH-BRONZE-SEDAN-CAR",
+          "identity: Mint originals (AI-generated vehicles) Bronze Sedan Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Brown-Hatchback-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Brown Hatchback Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Brown-Hatchback-Car/unspecified/3d/mint-originals-Brown-Hatchback-Car.glb",
+        "sha256": "65065b77d8a468c0bd66a58a0a6185ad1cd324e9dd84b47061a755397487f0f4",
+        "bytes": 1921120,
+        "triangles": 19124,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/brown-hatchback-car",
+        "asset_id": "G3D-MINT-VEH-BROWN-HATCHBACK-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/brown-hatchback-car",
+          "asset: G3D-MINT-VEH-BROWN-HATCHBACK-CAR",
+          "identity: Mint originals (AI-generated vehicles) Brown Hatchback Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Brown-Luxury-Sedan",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Brown Luxury Sedan",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Brown-Luxury-Sedan/unspecified/3d/mint-originals-Brown-Luxury-Sedan.glb",
+        "sha256": "eec3d8db0d22a04960ef4ecdd9a3f8a396160eadb1401d32d7c306d5867cf5e4",
+        "bytes": 1977488,
+        "triangles": 19616,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/brown-luxury-sedan",
+        "asset_id": "G3D-MINT-VEH-BROWN-LUXURY-SEDAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/brown-luxury-sedan",
+          "asset: G3D-MINT-VEH-BROWN-LUXURY-SEDAN",
+          "identity: Mint originals (AI-generated vehicles) Brown Luxury Sedan (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Brown-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Brown SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Brown-SUV/unspecified/3d/mint-originals-Brown-SUV.glb",
+        "sha256": "2972d9965adc6a7d2582246a4010262a804b8efb15aab1578d8e517e2abf3b7a",
+        "bytes": 1872908,
+        "triangles": 19916,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/brown-suv",
+        "asset_id": "G3D-MINT-VEH-BROWN-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/brown-suv",
+          "asset: G3D-MINT-VEH-BROWN-SUV",
+          "identity: Mint originals (AI-generated vehicles) Brown SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Brown-Sedan-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Brown Sedan Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Brown-Sedan-Car/unspecified/3d/mint-originals-Brown-Sedan-Car.glb",
+        "sha256": "f55bf9f8fb4058f46cd2a3ecf860d98453990fcbf4f3770015a94b806c0d6564",
+        "bytes": 1913556,
+        "triangles": 19968,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/brown-sedan-car",
+        "asset_id": "G3D-MINT-VEH-BROWN-SEDAN-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/brown-sedan-car",
+          "asset: G3D-MINT-VEH-BROWN-SEDAN-CAR",
+          "identity: Mint originals (AI-generated vehicles) Brown Sedan Car (from the source asset, not from the catalog)"
         ]
       }
     },
@@ -10784,6 +11144,36 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-BMX-Bike",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "BMX Bike",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/BMX-Bike/unspecified/3d/mint-originals-BMX-Bike.glb",
+        "sha256": "da08e90eefc914f555fdbb788e75c61a65ad6d14845deced055552c004e5e15a",
+        "bytes": 2172520,
+        "triangles": 19012,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/bmx-bike",
+        "asset_id": "G3D-MINT-VEH-BMX-BIKE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/bmx-bike",
+          "asset: G3D-MINT-VEH-BMX-BIKE",
+          "identity: Mint originals (AI-generated vehicles) BMX Bike (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-Baja-Trophy-Truck",
       "catalog_vehicle": false,
       "asset_class": "generic_vehicle",
@@ -11864,6 +12254,36 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-Blue-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-SUV/unspecified/3d/mint-originals-Blue-SUV.glb",
+        "sha256": "03946abd057ffb34d7ea4029908c938a8a9b0b878487e88735eee3a11e5e5e33",
+        "bytes": 2000320,
+        "triangles": 19090,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-suv",
+        "asset_id": "G3D-MINT-VEH-BLUE-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-suv",
+          "asset: G3D-MINT-VEH-BLUE-SUV",
+          "identity: Mint originals (AI-generated vehicles) Blue SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-Blue-Sedan-Car",
       "catalog_vehicle": false,
       "asset_class": "generic_vehicle",
@@ -11980,6 +12400,306 @@
           "source url: https://mint.gg/free-3d-models/blue-street-motorbike",
           "asset: G3D-MINT-VEH-BLUE-STREET-MOTORBIKE",
           "identity: Mint originals (AI-generated vehicles) Blue Street Motorbike (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Blue-Vintage-Panel-Van",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Blue Vintage Panel Van",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Blue-Vintage-Panel-Van/unspecified/3d/mint-originals-Blue-Vintage-Panel-Van.glb",
+        "sha256": "9d1ca66584317d59a130e76765baaf0f6eb7494f3da56444d50029fe091f94f3",
+        "bytes": 1756720,
+        "triangles": 19392,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/blue-vintage-panel-van",
+        "asset_id": "G3D-MINT-VEH-BLUE-VINTAGE-PANEL-VAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/blue-vintage-panel-van",
+          "asset: G3D-MINT-VEH-BLUE-VINTAGE-PANEL-VAN",
+          "identity: Mint originals (AI-generated vehicles) Blue Vintage Panel Van (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Boat-Trailer",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Boat Trailer",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Boat-Trailer/unspecified/3d/mint-originals-Boat-Trailer.glb",
+        "sha256": "e3a60b881f7559a72a3959740c90c450f26dc433a4cc8733cdd67eb148a2ca17",
+        "bytes": 2396076,
+        "triangles": 19818,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/boat-trailer",
+        "asset_id": "G3D-MINT-VEH-BOAT-TRAILER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/boat-trailer",
+          "asset: G3D-MINT-VEH-BOAT-TRAILER",
+          "identity: Mint originals (AI-generated vehicles) Boat Trailer (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Bobber-Motorcycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Bobber Motorcycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Bobber-Motorcycle/unspecified/3d/mint-originals-Bobber-Motorcycle.glb",
+        "sha256": "bed231a1d1e3b2024960c69eb6424d75abb15ffa324c004cbb99bdd01f6a5627",
+        "bytes": 2011796,
+        "triangles": 18828,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/bobber-motorcycle",
+        "asset_id": "G3D-MINT-VEH-BOBBER-MOTORCYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/bobber-motorcycle",
+          "asset: G3D-MINT-VEH-BOBBER-MOTORCYCLE",
+          "identity: Mint originals (AI-generated vehicles) Bobber Motorcycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Box-Ambulance-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Box Ambulance Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Box-Ambulance-Truck/unspecified/3d/mint-originals-Box-Ambulance-Truck.glb",
+        "sha256": "e8507c1f6a1e1af7f8fa4d52f14fe89acb585cfc9d94b9c07203486ec58d870f",
+        "bytes": 2389164,
+        "triangles": 19864,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/box-ambulance-truck",
+        "asset_id": "G3D-MINT-VEH-BOX-AMBULANCE-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/box-ambulance-truck",
+          "asset: G3D-MINT-VEH-BOX-AMBULANCE-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Box Ambulance Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Bronze-Luxury-Sedan",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Bronze Luxury Sedan",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Bronze-Luxury-Sedan/unspecified/3d/mint-originals-Bronze-Luxury-Sedan.glb",
+        "sha256": "cc96985386637e07ca06fef13e640313c16c4a31f980fa76c8a1be21d2f3a4f1",
+        "bytes": 1976420,
+        "triangles": 19262,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/bronze-luxury-sedan",
+        "asset_id": "G3D-MINT-VEH-BRONZE-LUXURY-SEDAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/bronze-luxury-sedan",
+          "asset: G3D-MINT-VEH-BRONZE-LUXURY-SEDAN",
+          "identity: Mint originals (AI-generated vehicles) Bronze Luxury Sedan (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Bronze-Sedan-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Bronze Sedan Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Bronze-Sedan-Car/unspecified/3d/mint-originals-Bronze-Sedan-Car.glb",
+        "sha256": "623f569010ce0e5d405095c3f7328cb687101df8567fe3707b9f9e3bfac08380",
+        "bytes": 1936692,
+        "triangles": 19798,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/bronze-sedan-car",
+        "asset_id": "G3D-MINT-VEH-BRONZE-SEDAN-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/bronze-sedan-car",
+          "asset: G3D-MINT-VEH-BRONZE-SEDAN-CAR",
+          "identity: Mint originals (AI-generated vehicles) Bronze Sedan Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Brown-Hatchback-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Brown Hatchback Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Brown-Hatchback-Car/unspecified/3d/mint-originals-Brown-Hatchback-Car.glb",
+        "sha256": "65065b77d8a468c0bd66a58a0a6185ad1cd324e9dd84b47061a755397487f0f4",
+        "bytes": 1921120,
+        "triangles": 19124,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/brown-hatchback-car",
+        "asset_id": "G3D-MINT-VEH-BROWN-HATCHBACK-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/brown-hatchback-car",
+          "asset: G3D-MINT-VEH-BROWN-HATCHBACK-CAR",
+          "identity: Mint originals (AI-generated vehicles) Brown Hatchback Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Brown-Luxury-Sedan",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Brown Luxury Sedan",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Brown-Luxury-Sedan/unspecified/3d/mint-originals-Brown-Luxury-Sedan.glb",
+        "sha256": "eec3d8db0d22a04960ef4ecdd9a3f8a396160eadb1401d32d7c306d5867cf5e4",
+        "bytes": 1977488,
+        "triangles": 19616,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/brown-luxury-sedan",
+        "asset_id": "G3D-MINT-VEH-BROWN-LUXURY-SEDAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/brown-luxury-sedan",
+          "asset: G3D-MINT-VEH-BROWN-LUXURY-SEDAN",
+          "identity: Mint originals (AI-generated vehicles) Brown Luxury Sedan (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Brown-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Brown SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Brown-SUV/unspecified/3d/mint-originals-Brown-SUV.glb",
+        "sha256": "2972d9965adc6a7d2582246a4010262a804b8efb15aab1578d8e517e2abf3b7a",
+        "bytes": 1872908,
+        "triangles": 19916,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/brown-suv",
+        "asset_id": "G3D-MINT-VEH-BROWN-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/brown-suv",
+          "asset: G3D-MINT-VEH-BROWN-SUV",
+          "identity: Mint originals (AI-generated vehicles) Brown SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Brown-Sedan-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Brown Sedan Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Brown-Sedan-Car/unspecified/3d/mint-originals-Brown-Sedan-Car.glb",
+        "sha256": "f55bf9f8fb4058f46cd2a3ecf860d98453990fcbf4f3770015a94b806c0d6564",
+        "bytes": 1913556,
+        "triangles": 19968,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/brown-sedan-car",
+        "asset_id": "G3D-MINT-VEH-BROWN-SEDAN-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/brown-sedan-car",
+          "asset: G3D-MINT-VEH-BROWN-SEDAN-CAR",
+          "identity: Mint originals (AI-generated vehicles) Brown Sedan Car (from the source asset, not from the catalog)"
         ]
       }
     },
