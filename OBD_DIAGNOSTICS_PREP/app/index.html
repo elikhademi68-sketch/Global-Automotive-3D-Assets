@@ -1802,11 +1802,11 @@ function renderReport() {
     wrap.append(card('Export',
       h('div', { class: 'row wrap no-print' },
         h('button', { type: 'button', class: 'btn small', onclick: function () {
-          downloadText(report.report_id + '.json', JSON.stringify(report, null, 2) + '\n', 'application/json');
+          downloadText(report.report_id + '.json', JSON.stringify(report, null, 2) + '\n', 'application/json;charset=utf-8');
           note.textContent = 'JSON export generated.';
         } }, 'Export JSON'),
         h('button', { type: 'button', class: 'btn small', onclick: function () {
-          downloadText(report.report_id + '.md', reportMarkdown(report), 'text/markdown');
+          downloadText(report.report_id + '.md', reportMarkdown(report), 'text/markdown;charset=utf-8');
           note.textContent = 'Markdown export generated.';
         } }, 'Export Markdown'),
         h('button', { type: 'button', class: 'btn small', onclick: function () { window.print(); } }, 'Print / Save PDF'),
