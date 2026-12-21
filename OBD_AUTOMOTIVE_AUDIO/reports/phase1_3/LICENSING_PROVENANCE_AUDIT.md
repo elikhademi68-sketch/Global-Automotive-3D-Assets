@@ -47,3 +47,9 @@ No NC, ND or unknown licence is in the eligible set. The 53 existing recordings 
 - Candidates attempted: 11; retained/verified: 11; quarantined: 0; failed: 0.
 - Licence recheck outcomes: p13_fs_86234=verified, p13_wm_citroen_bx_suspension=verified, p13_wm_peugeot_406_turbo_blowoff=verified, p13_wm_fiat_coupe_turbo=verified, p13_wm_ford_mondeo_turbo=verified, p13_fs_431817=verified, p13_fs_431842=verified, p13_fs_50901=verified, p13_wm_renault_zoe_pedestrian=verified, p13_wm_bmw_i8_exhaust=verified, p13_fs_481675=verified
 - All retained files have commercial-use-compatible licences and recorded attribution text.
+
+## Acquisition outcome (2026-12-21T18:44:04Z)
+
+- Candidates attempted: 11; retained/verified: 11; quarantined: 0; failed: 0.
+- Licence recheck outcomes: p13_fs_86234=None, p13_wm_citroen_bx_suspension=None, p13_wm_peugeot_406_turbo_blowoff=None, p13_wm_fiat_coupe_turbo=None, p13_wm_ford_mondeo_turbo=None, p13_fs_431817=None, p13_fs_431842=None, p13_fs_50901=None, p13_wm_renault_zoe_pedestrian=None, p13_wm_bmw_i8_exhaust=None, p13_fs_481675=None
+- All retained files have commercial-use-compatible licences and recorded attribution text.

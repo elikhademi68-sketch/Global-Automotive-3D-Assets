@@ -43,3 +43,9 @@ The remaining 79 fault sounds have no discovered candidate in this pass. High-pr
 - Retained new fault recordings: p13_fs_86234 (suspension_creaking), p13_fs_481675 (gear_grinding)
 - `confirmed_fault` remains 0; every new fault label is `suspected_fault`.
 - Taxonomy sound ids with a retained recording: 30.
+
+## Acquisition outcome (2026-12-21T18:44:04Z)
+
+- Retained new fault recordings: 
+- `confirmed_fault` remains 0; every new fault label is `suspected_fault`.
+- Taxonomy sound ids with a retained recording: 30.

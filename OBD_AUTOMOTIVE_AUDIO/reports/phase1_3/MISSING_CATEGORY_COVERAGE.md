@@ -31,3 +31,8 @@ No empty folder is counted as covered. The 53 protected recordings remain the ba
 
 - Actual retained additions by category: 07=2, 10=3, 11=3, 15=2, 05=0.
 - Manifest entries total: 64; retained: 64; categories populated: 15/16.
+
+## Acquisition outcome (2026-12-21T18:44:04Z)
+
+- Actual retained additions by category: 07=0, 10=0, 11=0, 15=0, 05=0.
+- Manifest entries total: 64; retained: 64; categories populated: 15/16.
