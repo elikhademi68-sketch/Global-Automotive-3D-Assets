@@ -331,11 +331,15 @@ Shareable filter links: `?brand=`, `?vehicle=`, `?year=`, `?category=`,
 ## Publishing the site
 
 `npm run build` writes a slim `dist/` (the home page, viewer, garage, diagnostics
-app, wireframes and every JSON data file) for the published site; it stays far
-under FreeMilk's 100 MB limit because GLBs, preview images, photographs and audio
-are loaded from this repository's `main` branch on raw.githubusercontent.com.
-The build script fails if `dist/` would ever exceed 100 MB. `dist/` is ignored
-by git; run `node scripts/build-site.js` locally to inspect it.
+app, wireframes and every JSON data file) for the published site; it is about
+46 MB, far under FreeMilk's 100 MB limit, because GLBs, preview images,
+photographs and audio are loaded from this repository's `main` branch on
+raw.githubusercontent.com. The build script fails if `dist/` would ever exceed
+100 MB. `dist/` is ignored by git; run `node scripts/build-site.js` locally to
+inspect it. The 64 generated audio spectrogram PNGs (32.4 MB) are also kept out of
+the git tree: they are rendered on demand by `acquire_sounds.py --verify-existing`
+(see `OBD_AUTOMOTIVE_AUDIO/19_SPECTROGRAMS/README.md`), so the files FreeMilk
+measures stay around 73 MB even before the build step.
 
 ## Next steps
 
