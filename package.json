@@ -1,0 +1,9 @@
+{
+  "name": "global-automotive-3d-assets-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Slim static site for the OBD-II diagnostics app, 3D asset viewer and garage simulator: npm run build writes dist/ with the HTML pages and JSON data only, so it stays under the 100 MB published-site limit (GLBs, preview images and photos load from the repository on main).",
+  "scripts": {
+    "build": "node scripts/build-site.js"
+  }
+}

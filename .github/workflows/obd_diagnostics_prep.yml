@@ -5,6 +5,9 @@ on:
     branches: [workstream/obd-ai-diagnostics-prep]
     paths:
       - "OBD_DIAGNOSTICS_PREP/**"
+      - "index.html"
+      - "package.json"
+      - "scripts/**"
       - ".github/workflows/obd_diagnostics_prep.yml"
   workflow_dispatch:
 
@@ -30,6 +33,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Set up Node for the slim published-site build
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
 
       - name: Install jsonschema
         run: python -m pip install --disable-pip-version-check "jsonschema>=4.22"
@@ -72,6 +80,10 @@ jobs:
         id: app
         run: python OBD_DIAGNOSTICS_PREP/tools/validate_app.py
 
+      - name: Build the slim published site (dist/) and enforce the 100 MB limit
+        id: site
+        run: node scripts/build-site.js
+
       - name: Commit generated Phase 2 reports and datasets
         if: always()
         run: |
@@ -93,5 +105,5 @@ jobs:
           exit 1
 
       - name: Fail when a validation or generation step failed
-        if: steps.phase1.outcome == 'failure' || steps.audit.outcome == 'failure' || steps.dtc.outcome == 'failure' || steps.matrix.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.app.outcome == 'failure'
+        if: steps.phase1.outcome == 'failure' || steps.audit.outcome == 'failure' || steps.dtc.outcome == 'failure' || steps.matrix.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.app.outcome == 'failure' || steps.site.outcome == 'failure'
         run: exit 1

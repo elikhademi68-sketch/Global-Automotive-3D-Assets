@@ -425,8 +425,13 @@ function repoPreviewMap() {
   }
   return previewMapCache;
 }
+// A stored preview image is a path in the git tree. The slim published site
+// keeps only HTML and JSON, so the preview is fetched from the repository's
+// main branch, exactly as viewer/index.html and garage/index.html load their
+// previews, GLBs and photographs.
+const RAW_BASE = 'https://raw.githubusercontent.com/elikhademi68-sketch/Global-Automotive-3D-Assets/main/';
 function repoFileUrl(path) {
-  return '../../' + String(path).split('/').map(encodeURIComponent).join('/');
+  return RAW_BASE + String(path).split('/').map(encodeURIComponent).join('/');
 }
 function kbRecords() {
   const d = ds('kb');

@@ -1,0 +1,97 @@
+#!/usr/bin/env node
+// Build the slim published site into dist/.
+//
+// FreeMilk publishes a site with a package.json "build" script from dist/,
+// build/ or out/, with a 100 MB limit. The repository's GLBs and audio are
+// hundreds of MB and are not needed in the upload: viewer/index.html and
+// garage/index.html already load every GLB, preview image and photograph from
+// raw.githubusercontent.com/<owner>/<repo>/main/..., and the diagnostics app
+// loads its preview images the same way.
+//
+// So dist/ carries only:
+//   - the HTML pages (home page, viewer, garage, diagnostics app, wireframes);
+//   - every .json file in the repository (the data/ documents the pages fetch
+//     and every metadata.json they resolve by metadata_path);
+//   - ASSET_INDEX.json (the repo index the viewer and diagnostics app read).
+//
+// The script fails if dist/ would exceed 100 MB, so a growing data set cannot
+// break the published site unnoticed.
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.resolve(__dirname, '..');
+const DIST = path.join(ROOT, 'dist');
+const MAX_MB = 100;
+
+const HTML_PAGES = [
+  'index.html',
+  'viewer/index.html',
+  'garage/index.html',
+  'OBD_DIAGNOSTICS_PREP/app/index.html',
+  'OBD_DIAGNOSTICS_PREP/ux/diagnostic_flow_wireframes.html',
+  'OBD_DIAGNOSTICS_PREP/app/README.md'
+];
+
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist']);
+
+function copyOne(rel) {
+  const src = path.join(ROOT, rel);
+  if (!fs.existsSync(src)) throw new Error('Missing site source file: ' + rel);
+  const dest = path.join(DIST, rel);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.copyFileSync(src, dest);
+  return fs.statSync(src).size;
+}
+
+function walk(dirRel, files) {
+  const dir = path.join(ROOT, dirRel);
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const rel = dirRel ? dirRel + '/' + entry.name : entry.name;
+    if (entry.isDirectory()) {
+      if (SKIP_DIRS.has(entry.name)) continue;
+      walk(rel, files);
+    } else if (entry.isFile()) {
+      files.push(rel);
+    }
+  }
+}
+
+function totalBytes(dir) {
+  let total = 0;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, entry.name);
+    if (entry.isDirectory()) total += totalBytes(p);
+    else if (entry.isFile()) total += fs.statSync(p).size;
+  }
+  return total;
+}
+
+fs.rmSync(DIST, { recursive: true, force: true });
+fs.mkdirSync(DIST, { recursive: true });
+
+let pages = 0;
+for (const rel of HTML_PAGES) {
+  copyOne(rel);
+  pages += 1;
+}
+
+const allFiles = [];
+walk('', allFiles);
+const jsonFiles = allFiles.filter((rel) => rel.toLowerCase().endsWith('.json'));
+for (const rel of jsonFiles) copyOne(rel);
+
+const bytes = totalBytes(DIST);
+const mb = bytes / 1048576;
+const summary = `Built dist/: ${pages} page files, ${jsonFiles.length} JSON files, ${mb.toFixed(1)} MB`;
+console.log(summary);
+if (mb > MAX_MB) {
+  console.error(
+    `The published site would be ${mb.toFixed(1)} MB, over the ${MAX_MB} MB limit. ` +
+    'Keep GLBs/audio out of dist/ (they load from raw.githubusercontent.com on main) ' +
+    'and trim unused JSON data before publishing.'
+  );
+  process.exit(1);
+}
+console.log('Under the 100 MB published-site limit.');

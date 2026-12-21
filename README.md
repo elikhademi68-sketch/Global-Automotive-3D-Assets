@@ -328,6 +328,15 @@ Shareable filter links: `?brand=`, `?vehicle=`, `?year=`, `?category=`,
 `?accuracy=`, `?licence=`, `?compat=`, `?part=`, `?asset=`, `?tab=`
 (they combine, and the URL updates as the filters change).
 
+## Publishing the site
+
+`npm run build` writes a slim `dist/` (the home page, viewer, garage, diagnostics
+app, wireframes and every JSON data file) for the published site; it stays far
+under FreeMilk's 100 MB limit because GLBs, preview images, photographs and audio
+are loaded from this repository's `main` branch on raw.githubusercontent.com.
+The build script fails if `dist/` would ever exceed 100 MB. `dist/` is ignored
+by git; run `node scripts/build-site.js` locally to inspect it.
+
 ## Next steps
 
 1. Obtain redistribution licences for the 13 initial vehicles (OEM press /

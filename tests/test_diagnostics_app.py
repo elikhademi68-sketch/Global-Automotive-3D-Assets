@@ -61,6 +61,30 @@ class DiagnosticsAppTest(unittest.TestCase):
         ):
             self.assertIn(label, self.html, f"missing evidence label {label!r}")
 
+    def test_the_app_reads_preview_images_from_the_repository_main(self) -> None:
+        self.assertIn(
+            "https://raw.githubusercontent.com/elikhademi68-sketch/Global-Automotive-3D-Assets/main/",
+            self.html,
+        )
+        self.assertIn("return RAW_BASE + String(path)", self.html)
+
+    def test_the_published_site_build_outputs_a_slim_under_100_mb_dist(self) -> None:
+        package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+        self.assertIn("build", package.get("scripts", {}), "package.json has no build script")
+        self.assertIn("scripts/build-site.js", package["scripts"]["build"])
+        self.assertNotIn("dependencies", package, "the site build needs no npm dependencies")
+        build = (ROOT / "scripts" / "build-site.js").read_text(encoding="utf-8")
+        for marker in (
+            "MAX_MB = 100", "dist/", "OBD_DIAGNOSTICS_PREP/app/index.html",
+            "OBD_DIAGNOSTICS_PREP/ux/diagnostic_flow_wireframes.html",
+            "viewer/index.html", "garage/index.html", "endsWith('.json')",
+            "process.exit(1)",
+        ):
+            self.assertIn(marker, build, f"site build script is missing {marker!r}")
+        gitignore = (ROOT / ".gitignore").read_text(encoding="utf-8")
+        self.assertIn("dist/", gitignore, "dist/ must stay out of git")
+        self.assertFalse((ROOT / "Dockerfile").exists(), "a site with a build step must not add a Dockerfile")
+
     def test_the_app_validator_passes(self) -> None:
         result = subprocess.run(
             [sys.executable, str(VALIDATOR)], cwd=ROOT, capture_output=True, text=True

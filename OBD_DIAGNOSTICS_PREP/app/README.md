@@ -7,10 +7,15 @@ static page with no build step, no adapter API and no remote script.
 
 ## Open it
 
+- In FreeMilk, tap **Run**: `npm run build` writes a slim `dist/` (the hub page,
+  viewer, garage, diagnostics app and every `.json` data file) and the preview
+  serves that, so the upload stays well under the 100 MB published-site limit.
+  Preview images, GLBs and photographs are loaded from the repository's `main`
+  branch on raw.githubusercontent.com (as in `viewer/index.html`).
 - Through raw.githack (same host used for the wireframe review):
   `https://raw.githack.com/elikhademi68-sketch/Global-Automotive-3D-Assets/workstream/obd-ai-diagnostics-prep/OBD_DIAGNOSTICS_PREP/app/index.html`
-- Through a GitHub Pages deployment or any static server that serves the
-  repository root: `/OBD_DIAGNOSTICS_PREP/app/index.html`.
+- Through any static server that serves the repository root:
+  `/OBD_DIAGNOSTICS_PREP/app/index.html`.
 - `file://` does not allow `fetch` of the JSON files; the app shows an explicit
   "Data load error" card with a Retry button instead of failing silently.
 
@@ -52,13 +57,16 @@ error state.
 ## Validation
 
 ```bash
+node scripts/build-site.js
 python3 OBD_DIAGNOSTICS_PREP/tools/validate_app.py
 python3 -m unittest tests.test_diagnostics_app
 ```
 
 `validate_app.py` uses only the Python standard library and runs in the
-dedicated `.github/workflows/obd_diagnostics_prep.yml` workflow. It does not
-render the page; open the URL above to check the browser behaviour.
+dedicated `.github/workflows/obd_diagnostics_prep.yml` workflow, which also runs
+`node scripts/build-site.js` and fails if `dist/` would exceed 100 MB. The
+validator does not render the page; open the URL above to check the browser
+behaviour.
 
 ## Not in Step 1
 

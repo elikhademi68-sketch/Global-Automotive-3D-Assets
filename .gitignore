@@ -5,6 +5,10 @@ __pycache__/
 venv/
 *.egg-info/
 
+# Published-site build output (npm run build writes the slim dist/ for FreeMilk)
+dist/
+node_modules/
+
 # OS / editors
 .DS_Store
 Thumbs.db
