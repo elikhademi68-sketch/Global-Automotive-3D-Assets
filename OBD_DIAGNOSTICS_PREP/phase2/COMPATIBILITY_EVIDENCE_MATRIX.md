@@ -1,6 +1,6 @@
 # Iran Vehicle Compatibility Evidence Matrix — Phase 2
 
-Generated: 2026-12-18. Evidence date: 2026-12-18.
+Generated: 2026-12-21. Evidence date: 2026-12-18.
 
 No compatibility is claimed from a vehicle or engine name alone. Every row has `compatibility_claimed: false`; ECU and protocol entries are evidence leads with explicit source confidence and applicability confidence.
 
