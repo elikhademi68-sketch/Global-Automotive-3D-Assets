@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automotive 3D Assets &amp; Diagnostics</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b1016; --panel: #121a24; --panel-2: #172231; --line: #263449;
+    --text: #e8eef7; --muted: #93a3b8; --accent: #3da5ff; --accent-soft: #12324d;
+    --ok: #41c98a; --warn: #f0b247; --info: #7aa7ff; --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  header.hero { padding: 26px 16px 10px; max-width: 900px; margin: 0 auto; }
+  header.hero .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin-bottom: 8px; }
+  header.hero h1 { font-size: 24px; line-height: 1.2; margin: 0 0 8px; letter-spacing: .01em; }
+  header.hero p { margin: 0; color: var(--muted); font-size: 13px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; border: 1px solid var(--line); color: var(--muted); background: #0e1620; }
+  .badge.ok { color: var(--ok); border-color: rgba(65,201,138,.35); background: rgba(65,201,138,.08); }
+  .badge.info { color: var(--info); border-color: rgba(122,167,255,.4); background: rgba(122,167,255,.08); }
+  .badge.warn { color: var(--warn); border-color: rgba(240,178,71,.4); background: rgba(240,178,71,.08); }
+  main { max-width: 900px; margin: 0 auto; padding: 10px 14px 40px; display: grid; gap: 12px; }
+  a.card { display: block; text-decoration: none; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px; }
+  a.card:hover, a.card:focus-visible { border-color: var(--accent); background: var(--panel-2); outline: none; }
+  a.card.primary { border-color: #2c5fa8; background: #102033; }
+  a.card.primary:hover, a.card.primary:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .card-title { font-size: 16px; font-weight: 700; }
+  .card-desc { color: var(--muted); font-size: 13px; }
+  .card-metrics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .arrow { color: var(--accent); font-weight: 700; font-size: 16px; flex: 0 0 auto; }
+  .step { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; }
+  .home-link { display: inline-block; margin: 0 0 4px; color: var(--muted); font-size: 12px; text-decoration: none; }
+  footer { max-width: 900px; margin: 0 auto; padding: 0 16px 40px; color: var(--muted); font-size: 11px; }
+  @media (min-width: 720px) {
+    main { grid-template-columns: 1fr 1fr; }
+    a.card.primary { grid-column: 1 / -1; }
+    header.hero h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">Global Automotive 3D Assets</div>
+  <h1>A verifiable 3D automotive library and read-only diagnostics workspace</h1>
+  <p>Every page below reads the repository's committed data. Nothing uploads, nothing requires an account, and every claim carries its evidence state.</p>
+  <div class="badges">
+    <span class="badge ok">1,446 stored 3D assets</span>
+    <span class="badge ok">37 Iran-market vehicle records</span>
+    <span class="badge ok">454 generic DTC records</span>
+    <span class="badge info">Local data · no adapter</span>
+  </div>
+</header>
+
+<main>
+  <a class="card primary" href="OBD_DIAGNOSTICS_PREP/app/index.html">
+    <div class="step">Step 1 · read-only data wiring</div>
+    <div class="card-top">
+      <span class="card-title">OBD-II Diagnostics</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </div>
+    <div class="card-desc">The seven diagnostic screens connected to the preparation JSON: vehicle identification with evidence badges, DTC list and fault explanation from the 454-record generic KB, stored-asset component map, honest "not read" live state, and a masked-VIN report export. No adapter is connected and no value is faked.</div>
+    <div class="card-metrics">
+      <span class="badge info">Possible ≠ confirmed</span>
+      <span class="badge info">Discovered only ≠ acquired</span>
+      <span class="badge info">Compatibility not claimed</span>
+      <span class="badge ok">Works offline</span>
+    </div>
+  </a>
+
+  <a class="card" href="viewer/index.html">
+    <div class="card-top">
+      <span class="card-title">3D Asset Viewer</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </div>
+    <div class="card-desc">Load every stored GLB, filter by manufacturer, vehicle, category, accuracy class, licence and compatibility state, inspect parts with X-Ray, slide the exploded view, compare two assets side by side, walk assemblies and search OEM part numbers.</div>
+    <div class="card-metrics">
+      <span class="badge">1,446 assets</span>
+      <span class="badge">X-Ray &amp; exploded view</span>
+      <span class="badge">Shareable filter links</span>
+    </div>
+  </a>
+
+  <a class="card" href="garage/index.html">
+    <div class="card-top">
+      <span class="card-title">Garage Simulator</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </div>
+    <div class="card-desc">An interactive garage on one standardised 12 × 18 × 6 m room: choose a vehicle and workshop configuration, swap stored wheels and parts, customise paint, lighting and suspension height, and save builds with shareable links.</div>
+    <div class="card-metrics">
+      <span class="badge">16 configurations</span>
+      <span class="badge">Stored component swaps</span>
+      <span class="badge">Saved builds</span>
+    </div>
+  </a>
+
+  <a class="card" href="OBD_DIAGNOSTICS_PREP/ux/diagnostic_flow_wireframes.html">
+    <div class="card-top">
+      <span class="card-title">Diagnostic UX Wireframes</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </div>
+    <div class="card-desc">The implementation-ready static reference for the seven diagnostic screens: layout, evidence vocabulary, error states and Persian RTL notes. It is the specification the diagnostics app above implements.</div>
+    <div class="card-metrics">
+      <span class="badge">Static reference</span>
+      <span class="badge">Phone + desktop</span>
+    </div>
+  </a>
+</main>
+
+<footer>
+  Diagnostic guidance only — not a substitute for OEM service information. Possible causes are not confirmed faults until verified on the vehicle. Asset compatibility is not claimed where the stored metadata records state C.
+</footer>
+</body>
+</html>
