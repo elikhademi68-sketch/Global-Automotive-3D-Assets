@@ -89,7 +89,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add OBD_DIAGNOSTICS_PREP/phase2 OBD_DIAGNOSTICS_PREP/data/phase2 \
+          git add -f OBD_DIAGNOSTICS_PREP/phase2 OBD_DIAGNOSTICS_PREP/data/phase2 \
             OBD_DIAGNOSTICS_PREP/data/workstream_b/dtc_knowledge_base_phase2.json
           if git diff --cached --quiet; then
             echo "No generated Phase 2 changes to commit."

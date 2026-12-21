@@ -22,3 +22,22 @@ Thumbs.db
 07_TOOLS_AND_CONVERSION/Collection/out/
 *.tmp
 *.part
+
+# Binary 3D, audio and preview payloads are loaded from raw.githubusercontent.com
+# on main, so FreeMilk does not upload them with the web app (100 MB site limit).
+# They stay tracked in git; asset workflows use `git add -f` so new downloads are
+# still committed.
+*.glb
+*.gltf
+*.bin
+*.fbx
+*.blend
+*.flac
+*.wav
+*.mp3
+*.ogg
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif

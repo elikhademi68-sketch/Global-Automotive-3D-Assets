@@ -336,10 +336,12 @@ app, wireframes and every JSON data file) for the published site; it is about
 photographs and audio are loaded from this repository's `main` branch on
 raw.githubusercontent.com. The build script fails if `dist/` would ever exceed
 100 MB. `dist/` is ignored by git; run `node scripts/build-site.js` locally to
-inspect it. The 64 generated audio spectrogram PNGs (32.4 MB) are also kept out of
-the git tree: they are rendered on demand by `acquire_sounds.py --verify-existing`
-(see `OBD_AUTOMOTIVE_AUDIO/19_SPECTROGRAMS/README.md`), so the files FreeMilk
-measures stay around 73 MB even before the build step.
+inspect it. Binary 3D, audio and preview payloads are also ignored by
+`.gitignore` and `export-ignore` in `.gitattributes` (they stay tracked in git;
+asset workflows use `git add -f`), so FreeMilk's source upload is around 50 MB
+even before the build step. The 64 generated audio spectrogram PNGs (32.4 MB) are
+not stored: they are rendered on demand by `acquire_sounds.py --verify-existing`
+(see `OBD_AUTOMOTIVE_AUDIO/19_SPECTROGRAMS/README.md`).
 
 ## Next steps
 
