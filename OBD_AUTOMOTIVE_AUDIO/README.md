@@ -33,7 +33,7 @@ shares the same audio tree:
 OBD_AUTOMOTIVE_AUDIO/
 ├── 01_ENGINE_NORMAL/ … 16_ENVIRONMENTAL/   numbered categories, Component/Condition/recording.mp3
 ├── 17_PROCESSED_AUDIO/                     normalized listening copies and mono 16 kHz analysis copies
-├── 18_WAVEFORMS/ 19_SPECTROGRAMS/          PNG previews (rendered in CI)
+├── 18_WAVEFORMS/ 19_SPECTROGRAMS/          PNG waveform previews; 19_ spectrogram PNGs are rendered on demand (not stored: they would push the published site over the 100 MB limit)
 ├── manifests/
 │   ├── taxonomy.json                       175 sounds in 16 categories, with search queries and folders
 │   ├── audio_manifest.json                 master manifest (schema in the report builder)
