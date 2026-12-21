@@ -68,6 +68,10 @@ jobs:
         continue-on-error: true
         run: python OBD_DIAGNOSTICS_PREP/tools/phase2_validate.py
 
+      - name: Validate the read-only diagnostics app wiring (Step 1)
+        id: app
+        run: python OBD_DIAGNOSTICS_PREP/tools/validate_app.py
+
       - name: Commit generated Phase 2 reports and datasets
         if: always()
         run: |
@@ -89,5 +93,5 @@ jobs:
           exit 1
 
       - name: Fail when a validation or generation step failed
-        if: steps.phase1.outcome == 'failure' || steps.audit.outcome == 'failure' || steps.dtc.outcome == 'failure' || steps.matrix.outcome == 'failure' || steps.validate.outcome == 'failure'
+        if: steps.phase1.outcome == 'failure' || steps.audit.outcome == 'failure' || steps.dtc.outcome == 'failure' || steps.matrix.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.app.outcome == 'failure'
         run: exit 1

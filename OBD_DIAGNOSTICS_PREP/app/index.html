@@ -1,0 +1,1919 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBD-II Diagnostics — read-only data wiring</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b1016; --panel: #121a24; --panel-2: #172231; --line: #263449;
+    --text: #e8eef7; --muted: #93a3b8; --accent: #3da5ff; --accent-soft: #12324d;
+    --ok: #41c98a; --warn: #f0b247; --danger: #ff6b6b; --info: #7aa7ff;
+    --radius: 14px; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  button, input, select { font: inherit; }
+  header.top { padding: 14px 12px 6px; max-width: 900px; margin: 0 auto; }
+  header.top h1 { font-size: 19px; margin: 0; letter-spacing: .01em; }
+  nav.tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0 4px; }
+  nav.tabs button { flex: 0 0 auto; border: 1px solid var(--line); background: var(--panel); color: var(--muted); padding: 8px 11px; border-radius: 999px; cursor: pointer; }
+  nav.tabs button[aria-selected="true"] { background: var(--accent-soft); color: var(--text); border-color: var(--accent); }
+  nav.tabs button:focus-visible, .btn:focus-visible, .item:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  main { max-width: 900px; margin: 0 auto; padding: 8px 12px 110px; }
+  footer.disclaimer { max-width: 900px; margin: 0 auto; padding: 0 12px 90px; color: var(--muted); font-size: 11px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  .mono { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+  .stack > * + * { margin-top: 10px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row.wrap { flex-wrap: wrap; }
+  .row.spread { justify-content: space-between; }
+  .grow { flex: 1; min-width: 0; }
+  .mt6 { margin-top: 6px; }
+  .mt8 { margin-top: 8px; }
+  .mb6 { margin-bottom: 6px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 11px; }
+  .card.soft { background: var(--panel-2); }
+  .card h4 { margin: 0 0 6px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 650; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 11px; border: 1px solid var(--line); color: var(--muted); background: #0e1620; }
+  .badge.ok { color: var(--ok); border-color: rgba(65,201,138,.35); background: rgba(65,201,138,.08); }
+  .badge.warn { color: var(--warn); border-color: rgba(240,178,71,.4); background: rgba(240,178,71,.08); }
+  .badge.err { color: var(--danger); border-color: rgba(255,107,107,.4); background: rgba(255,107,107,.08); }
+  .badge.info { color: var(--info); border-color: rgba(122,167,255,.4); background: rgba(122,167,255,.08); }
+  .btn { border: 1px solid var(--line); border-radius: 11px; padding: 9px 12px; background: var(--panel-2); color: var(--text); font-weight: 600; text-align: center; cursor: pointer; }
+  .btn.small { padding: 6px 9px; font-size: 12px; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #04111d; }
+  .btn.danger { background: rgba(255,107,107,.1); border-color: rgba(255,107,107,.45); color: #ffd6d6; }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .item { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%; text-align: left; padding: 8px 9px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); cursor: pointer; }
+  .item[aria-current="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .item.no-thumb { grid-template-columns: minmax(0, 1fr) auto; }
+  .listitem { display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 9px; }
+  .listitem + .listitem { margin-top: 7px; }
+  .input { width: 100%; border: 1px solid var(--line); background: #0d151f; border-radius: 10px; padding: 10px; color: var(--text); margin: 0 0 5px; }
+  select.input { padding: 9px; }
+  .input.mono { font-family: var(--mono); font-size: 13px; }
+  .field { display: grid; gap: 4px; }
+  .alert { border-radius: 11px; padding: 9px 10px; border: 1px solid rgba(240,178,71,.4); background: rgba(240,178,71,.08); color: #ffe1ad; font-size: 12px; }
+  .alert.err { border-color: rgba(255,107,107,.4); background: rgba(255,107,107,.08); color: #ffd6d6; }
+  .alert.info { border-color: rgba(122,167,255,.35); background: rgba(122,167,255,.07); color: #d9e5ff; }
+  .alert.ok { border-color: rgba(65,201,138,.35); background: rgba(65,201,138,.08); color: #d6f7e6; }
+  details { border: 1px solid var(--line); border-radius: 11px; padding: 8px 10px; background: #0d141d; }
+  summary { cursor: pointer; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0; }
+  .kv dt { color: var(--muted); font-size: 12px; }
+  .kv dd { margin: 0; overflow-wrap: anywhere; }
+  .code { font-family: var(--mono); font-weight: 700; font-size: 13px; }
+  .grid2 { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 640px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  .grid3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 640px) { .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .subcard { border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); padding: 9px; }
+  .subcard + .subcard { margin-top: 7px; }
+  .thumb { width: 100%; height: 110px; object-fit: contain; border-radius: 9px; background: #0a0f15; border: 1px solid var(--line); display: block; }
+  .thumb-sm { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; background: #0a0f15; border: 1px solid var(--line); }
+  .veh-name { font-weight: 650; overflow-wrap: anywhere; }
+  .table-wrap { overflow-x: auto; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.data caption { text-align: left; color: var(--muted); padding-bottom: 4px; }
+  table.data th, table.data td { border: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  table.data th { color: var(--muted); background: #0d131a; }
+  .steps { display: grid; gap: 5px; }
+  .step { display: flex; gap: 8px; align-items: center; font-size: 12px; }
+  .step .n { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 10px; color: var(--muted); flex: 0 0 auto; }
+  .step.done .n { background: rgba(65,201,138,.14); color: var(--ok); border-color: rgba(65,201,138,.4); }
+  nav.bottomNav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 4px; padding: 8px 10px; background: rgba(11,16,22,.96); border-top: 1px solid var(--line); z-index: 5; }
+  nav.bottomNav button { flex: 1; border: 1px solid transparent; background: transparent; color: var(--muted); padding: 9px 4px; border-radius: 10px; font-size: 12px; cursor: pointer; }
+  nav.bottomNav button[aria-current="page"] { color: var(--text); background: var(--accent-soft); border-color: var(--accent); }
+  #dataStatusBody .row { margin-top: 4px; }
+  .nowrap { white-space: nowrap; }
+  @media print {
+    body { background: #fff; color: #000; }
+    header.top, nav.bottomNav, .no-print, footer.disclaimer { display: none !important; }
+    main { max-width: none; padding: 0; }
+    .card, .subcard, .listitem { background: #fff; border: 1px solid #888; color: #000; }
+    .card h4, .muted, .small, table.data th { color: #333; }
+    table.data th, table.data td { border-color: #888; }
+    .badge { color: #000; border-color: #666; background: #fff; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row spread">
+    <div>
+      <h1>OBD-II Diagnostics</h1>
+      <div class="muted small">Read-only data wiring · no adapter connected · nothing sent off-device</div>
+    </div>
+    <span class="badge info" id="modeBadge">local data</span>
+  </div>
+  <nav class="tabs" id="mainTabs" role="tablist" aria-label="Diagnostic screens">
+    <button type="button" role="tab" data-screen="vehicle" aria-selected="true">1 · Vehicle</button>
+    <button type="button" role="tab" data-screen="connect" aria-selected="false">2 · Connect</button>
+    <button type="button" role="tab" data-screen="live" aria-selected="false">3 · Live sensors</button>
+    <button type="button" role="tab" data-screen="codes" aria-selected="false">4 · DTC list</button>
+    <button type="button" role="tab" data-screen="map" aria-selected="false">5 · Component map</button>
+    <button type="button" role="tab" data-screen="explain" aria-selected="false">6 · Fault explanation</button>
+    <button type="button" role="tab" data-screen="report" aria-selected="false">7 · Report</button>
+  </nav>
+  <details id="dataStatus" class="mt6">
+    <summary class="small" id="dataSummary">Data status: loading…</summary>
+    <div id="dataStatusBody" class="mt6"></div>
+  </details>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<footer class="disclaimer">
+  Diagnostic guidance only — not a substitute for OEM service information. Possible causes are not confirmed faults until verified on this vehicle.
+  Read-only preparation JSON; no account, no cloud and no adapter read.
+</footer>
+
+<nav class="bottomNav" id="bottomNav" aria-label="Session tabs">
+  <button type="button" data-bottom="vehicle">Vehicle</button>
+  <button type="button" data-bottom="live">Live</button>
+  <button type="button" data-bottom="codes">Codes</button>
+  <button type="button" data-bottom="map">Map</button>
+  <button type="button" data-bottom="report">Report</button>
+</nav>
+
+<script>
+'use strict';
+
+// Data paths are relative to this page (OBD_DIAGNOSTICS_PREP/app/index.html).
+// Every file is read-only preparation data; nothing is fetched from another host
+// by this app and no adapter or network service is used in Step 1.
+const DATA_PATHS = {
+  vehicles: '../data/workstream_d/iran_vehicle_coverage.json',
+  matrix: '../data/phase2/compatibility_evidence_matrix.json',
+  kb: '../data/workstream_b/dtc_knowledge_base_phase2.json',
+  assets: '../data/workstream_a/asset_index.json',
+  coverage: '../data/phase2/dtc_coverage_report.json',
+  audit: '../data/phase2/asset_intelligence_audit.json',
+  relationships: '../data/phase2/dtc_relationships.json',
+  specs: '../data/workstream_c/screen_specs.json',
+  verification: '../data/workstream_b/verification_model.json',
+  repoIndex: '../../ASSET_INDEX.json'
+};
+const CORE = ['vehicles', 'matrix', 'kb', 'assets', 'coverage'];
+const ROUTES = ['vehicle', 'connect', 'live', 'codes', 'map', 'explain', 'report'];
+const CODE_RE = /^[PCBU][0-9A-F]{4}$/;
+const SESSION_KEY = 'g3d.obd.diagnostics.session.v1';
+const APP_VERSION = '1.0.0-step1';
+
+let codesLimit = 60;
+let codesQuery = '';
+let codesCategory = '';
+
+function h(tag, attrs, ...kids) {
+  const node = document.createElement(tag);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === 'class') node.className = String(v);
+      else if (k === 'text') node.textContent = String(v);
+      else if (k === 'value') node.value = String(v);
+      else if (k === 'checked' || k === 'disabled' || k === 'selected') node[k] = Boolean(v);
+      else if (k === 'dataset') Object.assign(node.dataset, v);
+      else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
+      else node.setAttribute(k, v === true ? '' : String(v));
+    }
+  }
+  appendKids(node, kids);
+  return node;
+}
+function appendKids(node, kids) {
+  for (const kid of kids.flat(Infinity)) {
+    if (kid == null || kid === false) continue;
+    if (kid instanceof Node) node.append(kid);
+    else node.append(document.createTextNode(String(kid)));
+  }
+}
+function badge(text, tone) { return h('span', { class: 'badge' + (tone ? ' ' + tone : ''), text: String(text) }); }
+function card(title, ...children) {
+  const c = h('div', { class: 'card' });
+  if (title) c.append(h('h4', { text: title }));
+  appendKids(c, children);
+  return c;
+}
+function subcard(title, ...children) {
+  const c = h('div', { class: 'subcard' });
+  if (title) c.append(h('div', { class: 'small', style: 'font-weight:650;margin-bottom:4px', text: title }));
+  appendKids(c, children);
+  return c;
+}
+function kv(pairs) {
+  const dl = h('dl', { class: 'kv' });
+  for (const [k, v] of pairs) {
+    if (v == null || v === '') continue;
+    dl.append(h('dt', { text: k }), h('dd', {}, v instanceof Node ? v : document.createTextNode(String(v))));
+  }
+  return dl;
+}
+function joinBadges(items) {
+  const row = h('div', { class: 'row wrap' });
+  for (const item of items) if (item) row.append(item);
+  return row;
+}
+function safeText(value, fallback) { return value == null || value === '' ? (fallback || '—') : String(value); }
+function fmtPercent(fraction) {
+  const n = Number(fraction);
+  if (!Number.isFinite(n)) return '—';
+  return (n * 100).toFixed(2) + '%';
+}
+
+function defaultSession() {
+  const now = new Date();
+  return {
+    session_id: 'SES-' + now.getTime().toString(36).toUpperCase(),
+    created_at: now.toISOString(),
+    vehicle_id: null,
+    unknown_vehicle: false,
+    vin: '',
+    transport: null,
+    marked: {},
+    selected_code: null,
+    map_category: null,
+    redact_vin: true
+  };
+}
+function loadSession() {
+  try {
+    const raw = localStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    if (!data || typeof data !== 'object' || !data.session_id) return null;
+    const base = defaultSession();
+    const merged = Object.assign(base, data);
+    if (!merged.marked || typeof merged.marked !== 'object') merged.marked = {};
+    return merged;
+  } catch (err) {
+    return null;
+  }
+}
+function saveSession() {
+  try { localStorage.setItem(SESSION_KEY, JSON.stringify(state.session)); } catch (err) { /* local storage may be unavailable */ }
+}
+
+const state = {
+  datasets: {},
+  session: loadSession() || defaultSession(),
+  screen: 'vehicle'
+};
+
+window.__diagnosticsApp = {
+  state: state,
+  DATA_PATHS: DATA_PATHS,
+  APP_VERSION: APP_VERSION
+};
+
+// ---------------------------------------------------------------------------
+// Dataset loading and validation
+// ---------------------------------------------------------------------------
+function expect(cond, message) { if (!cond) throw new Error(message); }
+
+function validateDataset(id, data) {
+  expect(data && typeof data === 'object', 'top-level JSON value must be an object');
+  if (id === 'vehicles') {
+    expect(Array.isArray(data.vehicles), 'vehicles array missing');
+    expect(data.protocol_research && Array.isArray(data.protocol_research.generic_standards), 'protocol_research.generic_standards missing');
+    expect(Array.isArray(data.protocol_research.runtime_identification), 'protocol_research.runtime_identification missing');
+    expect(data.counts && data.counts.vehicles === data.vehicles.length, 'counts.vehicles does not match the vehicles array');
+  } else if (id === 'matrix') {
+    expect(Array.isArray(data.vehicles), 'matrix vehicles array missing');
+    expect(data.counts && data.counts.compatibility_claims === 0, 'compatibility claims must be 0');
+    for (const v of data.vehicles) {
+      expect(v.compatibility_claimed === false, 'vehicle ' + v.vehicle_id + ': compatibility_claimed must be false');
+    }
+  } else if (id === 'kb') {
+    expect(Array.isArray(data.records), 'records array missing');
+    expect(data.scope && data.scope.code_count === data.records.length, 'scope.code_count does not match records length');
+    for (const rec of data.records) {
+      expect(CODE_RE.test(String(rec.code || '')), 'invalid DTC code: ' + rec.code);
+      expect(rec.confirmed_fault === null, rec.code + ': confirmed_fault must be null');
+      for (const cause of rec.possible_causes || []) {
+        expect(cause.confirmed === false, rec.code + ': cause must have confirmed=false');
+      }
+    }
+  } else if (id === 'assets') {
+    expect(Array.isArray(data.acquired_assets), 'acquired_assets array missing');
+    expect(Array.isArray(data.discovered_candidates), 'discovered_candidates array missing');
+    expect(Array.isArray(data.diagnostic_groups), 'diagnostic_groups array missing');
+    for (const a of data.acquired_assets) {
+      expect(a.acquisition_status === 'acquired_existing_in_repo', a.asset_id + ': must be acquired_existing_in_repo');
+    }
+    for (const c of data.discovered_candidates) {
+      expect(c.acquisition_status === 'discovered_only', c.candidate_id + ': must be discovered_only');
+      expect(c.sha256 === null, c.candidate_id + ': sha256 must be null');
+      expect(c.validation_status === 'not_downloaded', c.candidate_id + ': validation_status must be not_downloaded');
+    }
+  } else if (id === 'coverage') {
+    expect(data.coverage && typeof data.coverage === 'object', 'coverage object missing');
+  } else if (id === 'audit') {
+    expect(data.counts && typeof data.counts === 'object', 'audit counts missing');
+    expect(Array.isArray(data.missing_components), 'audit missing_components array missing');
+    expect(Array.isArray(data.assets), 'audit assets array missing');
+    expect(data.counts.total_diagnostic_assets === data.assets.length, 'audit total does not match assets length');
+  } else if (id === 'relationships') {
+    expect(Array.isArray(data.relationships), 'relationships array missing');
+    expect(Array.isArray(data.procedures), 'procedures array missing');
+  } else if (id === 'specs') {
+    expect(Array.isArray(data.screens) && data.screens.length === 7, 'expected 7 screen contracts');
+    expect(Array.isArray(data.shared_components), 'shared_components array missing');
+  } else if (id === 'verification') {
+    expect(data.fault_confirmation_model && typeof data.fault_confirmation_model === 'object', 'fault_confirmation_model missing');
+  } else if (id === 'repoIndex') {
+    expect(Array.isArray(data.assets), 'repo asset index array missing');
+  }
+}
+
+async function fetchDataset(id) {
+  const path = DATA_PATHS[id];
+  state.datasets[id] = { status: 'loading', path: path };
+  try {
+    const response = await fetch(path, { cache: 'no-cache' });
+    if (!response.ok) throw new Error('HTTP ' + response.status + ' ' + response.statusText);
+    let data;
+    try { data = await response.json(); } catch (err) { throw new Error('invalid JSON: ' + err.message); }
+    validateDataset(id, data);
+    state.datasets[id] = { status: 'ready', path: path, data: data };
+  } catch (err) {
+    state.datasets[id] = { status: 'error', path: path, error: String((err && err.message) || err) };
+  }
+}
+function ensureLoaded(id) {
+  const d = state.datasets[id];
+  if (!d) {
+    state.datasets[id] = { status: 'loading', path: DATA_PATHS[id] };
+    fetchDataset(id).then(render);
+  } else if (d.status === 'idle') {
+    fetchDataset(id).then(render);
+  }
+}
+function reloadDataset(id) {
+  fetchDataset(id).then(render);
+  render();
+}
+async function loadAll() {
+  const ids = Object.keys(DATA_PATHS).filter(function (id) {
+    const d = state.datasets[id];
+    return !d || d.status === 'idle' || d.status === 'error';
+  });
+  for (const id of ids) state.datasets[id] = { status: 'loading', path: DATA_PATHS[id] };
+  render();
+  await Promise.all(ids.map(function (id) { return fetchDataset(id); }));
+  render();
+}
+function ds(id) {
+  const d = state.datasets[id];
+  return d && d.status === 'ready' ? d.data : null;
+}
+function loadingCard(id) {
+  return card('Loading', h('div', { class: 'muted small', text: 'Loading ' + id + ' (' + DATA_PATHS[id] + ')…' }));
+}
+function datasetErrorCard(id, d) {
+  return card('Data load error — ' + id,
+    h('div', { class: 'alert err', role: 'alert',
+      text: 'Could not load ' + d.path + ': ' + (d.error || 'unknown error') + '. Serve this page over HTTP (raw.githack or GitHub Pages) so the local JSON files can be read.' }),
+    h('button', { class: 'btn small mt6', type: 'button', onclick: function () { reloadDataset(id); } }, 'Retry'));
+}
+function readyAll(ids, fn) {
+  for (const id of ids) {
+    let d = state.datasets[id];
+    if (!d) {
+      state.datasets[id] = { status: 'loading', path: DATA_PATHS[id] };
+      fetchDataset(id).then(render);
+      d = state.datasets[id];
+    } else if (d.status === 'idle') {
+      fetchDataset(id).then(render);
+      d = state.datasets[id];
+    }
+    if (d.status === 'loading') return loadingCard(id);
+    if (d.status === 'error') return datasetErrorCard(id, d);
+  }
+  return fn();
+}
+
+// ---------------------------------------------------------------------------
+// Derived lookups (read-only)
+// ---------------------------------------------------------------------------
+let assetMapCache = null;
+let assetMapKey = null;
+function acquiredMap() {
+  const d = ds('assets');
+  if (!d) return new Map();
+  if (assetMapKey !== d) {
+    assetMapKey = d;
+    assetMapCache = new Map();
+    for (const a of d.acquired_assets || []) assetMapCache.set(a.asset_id, a);
+  }
+  return assetMapCache;
+}
+let previewMapCache = null;
+let previewMapKey = null;
+function repoPreviewMap() {
+  const d = ds('repoIndex');
+  if (!d) return null;
+  if (previewMapKey !== d) {
+    previewMapKey = d;
+    previewMapCache = new Map();
+    for (const a of d.assets || []) if (a.asset_id && a.preview_path) previewMapCache.set(a.asset_id, a.preview_path);
+  }
+  return previewMapCache;
+}
+function repoFileUrl(path) {
+  return '../../' + String(path).split('/').map(encodeURIComponent).join('/');
+}
+function kbRecords() {
+  const d = ds('kb');
+  return d && Array.isArray(d.records) ? d.records : [];
+}
+function kbRecordFor(code) {
+  const c = String(code || '').toUpperCase();
+  return kbRecords().find(function (r) { return r.code === c; }) || null;
+}
+function vehiclesDoc() { return ds('vehicles'); }
+function vehicleFor(id) {
+  const d = vehiclesDoc();
+  if (!d || !id) return null;
+  return (d.vehicles || []).find(function (v) { return v.vehicle_id === id; }) || null;
+}
+function matrixFor(id) {
+  const d = ds('matrix');
+  if (!d || !id) return null;
+  return (d.vehicles || []).find(function (v) { return v.vehicle_id === id; }) || null;
+}
+function sessionVehicle() { return state.session.vehicle_id ? vehicleFor(state.session.vehicle_id) : null; }
+
+function missingFieldsFor(vehicle) {
+  const miss = [];
+  if (!vehicle) return miss;
+  const gen = vehicle.generation || {};
+  if (gen.value == null) miss.push('generation');
+  if (!Array.isArray(vehicle.engines) || vehicle.engines.length === 0) miss.push('engine');
+  if (!Array.isArray(vehicle.ecu_variants) || vehicle.ecu_variants.length === 0) miss.push('ECU');
+  if (!Array.isArray(vehicle.supported_protocols) || vehicle.supported_protocols.length === 0) miss.push('protocol');
+  return miss;
+}
+function matrixEvidenceItems(mx) {
+  const items = [];
+  if (!mx) return items;
+  const groups = [['ecu_evidence', 'ECU evidence'], ['protocol_evidence', 'Protocol evidence'], ['model_equivalence_evidence', 'Model equivalence evidence']];
+  for (const g of groups) {
+    for (const ev of mx[g[0]] || []) items.push({ label: g[1], ev: ev });
+  }
+  return items;
+}
+function vehicleDisplayName(v) {
+  if (!v) return 'Unknown vehicle — manual entry (not verified by VIN)';
+  return safeText(v.make, '') + ' ' + safeText(v.model, '');
+}
+function transportLabel(key) {
+  const labels = { serial: 'Web Serial (USB/ELM327)', bluetooth: 'Web Bluetooth (BLE)', native: 'Native bridge', demo: 'Demo simulator' };
+  return labels[key] || key;
+}
+
+// ---------------------------------------------------------------------------
+// Navigation
+// ---------------------------------------------------------------------------
+function updateNav() {
+  document.querySelectorAll('#mainTabs [data-screen]').forEach(function (btn) {
+    btn.setAttribute('aria-selected', btn.dataset.screen === state.screen ? 'true' : 'false');
+  });
+  document.querySelectorAll('#bottomNav [data-bottom]').forEach(function (btn) {
+    const s = btn.dataset.bottom;
+    const on = s === state.screen || (state.screen === 'explain' && s === 'codes');
+    btn.setAttribute('aria-current', on ? 'page' : 'false');
+  });
+}
+function go(screen, opts) {
+  if (!ROUTES.includes(screen)) screen = 'vehicle';
+  if (opts && opts.code) state.session.selected_code = String(opts.code).toUpperCase();
+  if (screen !== 'vehicle' && !state.session.vehicle_id && !state.session.unknown_vehicle) screen = 'vehicle';
+  let hash = '#/' + screen;
+  if (screen === 'explain' && state.session.selected_code) hash = '#/explain/' + encodeURIComponent(state.session.selected_code);
+  saveSession();
+  if (location.hash !== hash) {
+    location.hash = hash;
+  } else {
+    state.screen = screen;
+    render();
+  }
+  window.scrollTo(0, 0);
+}
+function applyHash() {
+  const raw = location.hash.replace(/^#\/?/, '');
+  const parts = raw.split('/').filter(Boolean).map(function (p) {
+    try { return decodeURIComponent(p); } catch (err) { return p; }
+  });
+  let screen = parts[0] || 'vehicle';
+  if (!ROUTES.includes(screen)) screen = 'vehicle';
+  if (screen === 'explain' && parts[1]) {
+    state.session.selected_code = parts[1].toUpperCase();
+    saveSession();
+  }
+  if (screen !== 'vehicle' && !state.session.vehicle_id && !state.session.unknown_vehicle) {
+    screen = 'vehicle';
+    try { history.replaceState(null, '', '#/vehicle'); } catch (err) { /* ignore */ }
+  }
+  state.screen = screen;
+  render();
+  window.scrollTo(0, 0);
+}
+function openExplain(code) { go('explain', { code: code }); }
+function markCode(code) {
+  const c = String(code || '').toUpperCase();
+  if (!CODE_RE.test(c)) return;
+  if (!state.session.marked[c]) state.session.marked[c] = { added_at: new Date().toISOString() };
+  saveSession();
+}
+function unmarkCode(code) {
+  const c = String(code || '').toUpperCase();
+  delete state.session.marked[c];
+  saveSession();
+}
+function markedCodes() { return Object.keys(state.session.marked || {}).sort(); }
+
+// ---------------------------------------------------------------------------
+// 1 · Vehicle identification
+// ---------------------------------------------------------------------------
+function vinIssue(vin) {
+  const v = String(vin || '').trim().toUpperCase();
+  if (!v) return 'VIN decoder not configured — showing raw VIN only.';
+  if (v.length !== 17) return 'VIN must be 17 characters (currently ' + v.length + ').';
+  if (/[IOQ]/.test(v)) return 'VIN cannot contain I, O or Q.';
+  if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(v)) return 'VIN contains unsupported characters.';
+  return 'Raw VIN only — VIN decoder not configured; make/model is not inferred from the VIN.';
+}
+
+function evidenceTone(value) {
+  if (value === 'high') return 'ok';
+  if (value === 'medium') return 'info';
+  if (value === 'low') return 'warn';
+  return '';
+}
+function renderMatrixEvidence(mx) {
+  const items = matrixEvidenceItems(mx);
+  const wrap = h('div', {});
+  if (!items.length) {
+    wrap.append(h('div', { class: 'small muted', text: 'No ECU, protocol or model-equivalence evidence was found in the reviewed sources for this record — missing evidence.' }));
+  } else {
+    for (const item of items) {
+      const ev = item.ev;
+      wrap.append(subcard(item.label + ' · ' + safeText(ev.kind, 'evidence'),
+        h('div', { class: 'small', text: safeText(ev.claim, 'No claim recorded') }),
+        joinBadges([
+          badge('Source: ' + safeText(ev.source_confidence, 'none'), evidenceTone(ev.source_confidence)),
+          badge('Applicability: ' + safeText(ev.applicability_confidence, 'none'), evidenceTone(ev.applicability_confidence)),
+          badge(safeText(ev.verification_status, 'verification not recorded'))
+        ]),
+        h('div', { class: 'small muted mt6', text: 'Scope: ' + safeText(ev.scope, 'not recorded') + ' · Ref: ' + safeText(ev.evidence_ref, 'not recorded') }),
+        h('div', { class: 'small muted mt6', text: 'Limitations: ' + safeText(ev.limitations, 'not recorded') })
+      ));
+    }
+  }
+  return wrap;
+}
+
+function renderVehicleEvidence(v, mx) {
+  const miss = missingFieldsFor(v);
+  const wrap = h('div', { class: 'stack' });
+  const counts = (vehiclesDoc() && vehiclesDoc().counts) || {};
+  wrap.append(card('Evidence summary',
+    joinBadges([
+      badge('Selected by user — not verified by VIN', 'warn'),
+      badge('Visibility: ' + safeText(v.verification_status, 'not_verified')),
+      badge('Evidence quality: ' + safeText(v.evidence_quality, 'missing_evidence')),
+      badge('Compatibility: not claimed', 'info')
+    ]),
+    h('div', { class: 'small muted mt6', text: 'Evidence refs: ' + (v.evidence_refs || []).join(', ') }),
+    h('div', { class: 'small muted mt6', text: v.notes || '' }),
+    h('div', { class: 'small muted mt6', text: 'Compatibility claim: ' + safeText(v.compatibility_claim, 'none') + ' · Missing fields: ' + (miss.length ? miss.join(', ') : 'none recorded as missing') }),
+    h('div', { class: 'small muted mt6', text: 'Back-end counts: ' + counts.vehicles + ' Iran-market vehicle records · ' + counts.with_engine_evidence + ' with engine evidence · ' + counts.with_ecu_variant_evidence + ' with ECU family evidence · ' + counts.with_protocol_evidence + ' with protocol evidence.' })
+  ));
+  wrap.append(card('Engines (secondary-source candidates)',
+    (v.engines || []).length ? (v.engines || []).map(function (e) {
+      return subcard(safeText(e.name, 'Engine'),
+        joinBadges([badge(safeText(e.status, 'secondary_source_candidate'), 'warn'), badge('Ref: ' + safeText(e.evidence_ref, 'not recorded'))]));
+    }) : h('div', { class: 'small muted', text: 'No engine evidence recorded.' })
+  ));
+  wrap.append(card('ECU variants (calibration-family names, not part numbers)',
+    (v.ecu_variants || []).length ? (v.ecu_variants || []).map(function (e) {
+      return subcard(safeText(e.name, 'ECU variant'),
+        joinBadges([badge(safeText(e.status, 'secondary_calibration_family_not_field_verified'), 'warn'), badge('Applies to: ' + safeText(e.applies_to_engine, 'not recorded')), badge('Ref: ' + safeText(e.evidence_ref, 'not recorded'))]));
+    }) : h('div', { class: 'small muted', text: 'No ECU variant evidence recorded.' })
+  ));
+  wrap.append(card('Protocol & compatibility evidence (Workstream D + Phase 2 matrix)',
+    h('div', { class: 'small muted mb6', text: 'Protocol state: ' + safeText(v.protocol_state, 'missing_evidence') + ' · Supported protocols: ' + (v.supported_protocols || []).length + ' recorded. No compatibility is claimed from a vehicle or engine name.' }),
+    renderMatrixEvidence(mx),
+    mx ? h('div', { class: 'small muted mt6', text: 'Matrix: ' + mx.evidence_count + ' evidence item(s) · overall confidence: ' + safeText(mx.overall_evidence_confidence, 'none') + ' · compatibility_claimed: ' + String(mx.compatibility_claimed) }) : null,
+    mx && (mx.gaps || []).length ? h('div', { class: 'small muted mt6', text: 'Gaps: ' + (mx.gaps || []).join('; ') }) : null
+  ));
+  return wrap;
+}
+
+function renderVehicle() {
+  return readyAll(['vehicles', 'matrix'], function () {
+    const vd = vehiclesDoc();
+    const matrix = ds('matrix');
+    const wrap = h('div', { class: 'stack' });
+    wrap.append(h('div', { class: 'alert info', text: 'Step 1 read-only data wiring: this page reads the preparation JSON. No adapter is connected and nothing is sent off-device.' }));
+
+    // VIN card
+    const vinInput = h('input', {
+      id: 'vinInput', class: 'input mono', maxlength: '17', value: state.session.vin,
+      placeholder: '17-character VIN (optional)', dir: 'ltr', autocomplete: 'off', spellcheck: 'false', inputmode: 'text'
+    });
+    const vinNote = h('div', { class: 'small muted', id: 'vinNote', 'aria-live': 'polite' });
+    function paintVinNote() { vinNote.textContent = vinIssue(state.session.vin); }
+    vinInput.addEventListener('input', function () {
+      state.session.vin = vinInput.value.toUpperCase().replace(/\s+/g, '');
+      if (vinInput.value !== state.session.vin) vinInput.value = state.session.vin;
+      paintVinNote();
+      saveSession();
+    });
+    paintVinNote();
+    wrap.append(card('VIN',
+      h('div', { class: 'field' },
+        h('label', { for: 'vinInput', class: 'small muted', text: 'VIN (17 characters, no I/O/Q)' }),
+        vinInput,
+        vinNote
+      ),
+      joinBadges([badge('VIN decoder not configured'), badge('Raw VIN only — no make/model guessed')])
+    ));
+
+    // Unknown vehicle option
+    const unknownOn = Boolean(state.session.unknown_vehicle);
+    wrap.append(h('button', {
+      type: 'button', class: 'btn' + (unknownOn ? ' primary' : ''), 'aria-pressed': unknownOn ? 'true' : 'false',
+      onclick: function () {
+        state.session.unknown_vehicle = true;
+        state.session.vehicle_id = null;
+        saveSession();
+        render();
+      }
+    }, unknownOn ? 'Unknown vehicle selected — manual entry (not verified by VIN)' : 'Use Unknown vehicle — manual entry (not verified by VIN)'));
+
+    // Vehicle record list
+    const search = h('input', { id: 'vehicleSearch', class: 'input', placeholder: 'Search make or model' });
+    const listWrap = h('div', { id: 'vehicleList' });
+    function paintVehicleList() {
+      listWrap.textContent = '';
+      const q = search.value.trim().toLowerCase();
+      const items = (vd.vehicles || []).filter(function (v) {
+        if (!q) return true;
+        return [v.make, v.model, v.manufacturer, v.manufacturer_group, v.vehicle_id].join(' ').toLowerCase().includes(q);
+      });
+      if (!items.length) {
+        listWrap.append(h('div', { class: 'muted small', text: 'No vehicle record matches that search.' }));
+        return;
+      }
+      for (const v of items) {
+        const selected = state.session.vehicle_id === v.vehicle_id && !state.session.unknown_vehicle;
+        const hasEngine = (v.engines || []).length > 0;
+        const hasEcu = (v.ecu_variants || []).length > 0;
+        const hasProto = (v.supported_protocols || []).length > 0;
+        const genMissing = (v.generation || {}).value == null;
+        listWrap.append(h('button', {
+          type: 'button', class: 'item no-thumb mt6', 'aria-current': selected ? 'true' : 'false',
+          onclick: function () {
+            state.session.vehicle_id = v.vehicle_id;
+            state.session.unknown_vehicle = false;
+            saveSession();
+            render();
+          }
+        },
+          h('div', { class: 'grow' },
+            h('div', { class: 'veh-name', text: safeText(v.make, '') + ' · ' + safeText(v.model, '') }),
+            h('div', { class: 'small muted', text: safeText(v.manufacturer_group, 'group not recorded') + ' · ' + safeText(v.evidence_quality, 'evidence quality not recorded') }),
+            joinBadges([
+              badge(hasEngine ? 'Engine: secondary source' : 'Engine: missing evidence', hasEngine ? 'warn' : ''),
+              badge(hasEcu ? 'ECU: family evidence' : 'ECU: missing evidence', hasEcu ? 'warn' : ''),
+              badge(hasProto ? 'Protocol: evidence' : 'Protocol: missing evidence', hasProto ? 'warn' : ''),
+              genMissing ? badge('Generation: missing evidence') : badge('Generation: recorded')
+            ])
+          ),
+          selected ? badge('Selected', 'ok') : badge('Select')
+        ));
+      }
+      listWrap.append(h('div', { class: 'small muted mt6', text: items.length + ' of ' + (vd.vehicles || []).length + ' Workstream D vehicle records shown. Manual selection is labelled "Selected by user — not verified by VIN".' }));
+    }
+    search.addEventListener('input', paintVehicleList);
+    paintVehicleList();
+    wrap.append(card('Or choose a vehicle record (Workstream D)',
+      h('label', { for: 'vehicleSearch', class: 'small muted', text: 'Search Iran-market vehicle records' }),
+      search,
+      listWrap
+    ));
+
+    // Selected evidence summary
+    const vehicle = sessionVehicle();
+    if (vehicle) wrap.append(renderVehicleEvidence(vehicle, matrixFor(vehicle.vehicle_id)));
+    else if (state.session.unknown_vehicle) {
+      wrap.append(card('Vehicle context',
+        joinBadges([badge('Unknown vehicle — manual entry', 'warn'), badge('Selected by user — not verified by VIN', 'warn')]),
+        h('div', { class: 'small muted mt6', text: 'No vehicle record is selected. Identification evidence, engines, ECU variants and protocols stay "not recorded".' })
+      ));
+    } else {
+      wrap.append(h('div', { class: 'muted small', text: 'Choose a vehicle record or Unknown vehicle to continue. No make/model is guessed from the VIN.' }));
+    }
+
+    const canContinue = Boolean(state.session.vehicle_id || state.session.unknown_vehicle);
+    wrap.append(h('button', {
+      type: 'button', class: 'btn primary', disabled: !canContinue,
+      onclick: function () { go('connect'); }
+    }, 'Continue to OBD connection'));
+    if (!canContinue) wrap.append(h('div', { class: 'small muted', text: 'Choose a vehicle record or Unknown vehicle first.' }));
+    return wrap;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 2 · OBD connection shell (no adapter in Step 1)
+// ---------------------------------------------------------------------------
+function renderConnect() {
+  return readyAll(['vehicles'], function () {
+    const vd = vehiclesDoc();
+    const vehicle = sessionVehicle();
+    const protocol = (vd.protocol_research || {});
+    const wrap = h('div', { class: 'stack' });
+    const contextText = vehicle ? (safeText(vehicle.make, '') + ' ' + safeText(vehicle.model, '') + ' · Selected by user — not verified by VIN')
+      : (state.session.unknown_vehicle ? 'Unknown vehicle — manual entry · not verified by VIN' : 'No vehicle selected');
+    wrap.append(card('Session vehicle',
+      h('div', { class: 'small', text: contextText }),
+      joinBadges([badge('Not VIN-verified', 'warn'), badge('Compatibility: not claimed', 'info')])
+    ));
+    wrap.append(h('div', { class: 'alert info', text: 'Step 1 is a read-only shell. The adapter layer (ObdAdapter, Web Serial ELM327, DemoDriver) is roadmap Step 2, so no connection is attempted and no value is faked.' }));
+
+    const transports = ['serial', 'bluetooth', 'native', 'demo'];
+    const transportRow = h('div', { class: 'row wrap' });
+    for (const t of transports) {
+      const on = state.session.transport === t;
+      transportRow.append(h('button', {
+        type: 'button', class: 'btn small', 'aria-pressed': on ? 'true' : 'false',
+        onclick: function () { state.session.transport = on ? null : t; saveSession(); render(); }
+      }, transportLabel(t)));
+    }
+    wrap.append(card('Adapter', transportRow,
+      h('div', { class: 'small muted mt6', text: state.session.transport ? 'Transport chosen for the shell: ' + transportLabel(state.session.transport) + '. No adapter request is made yet.' : 'No adapter selected — the adapter layer is not built yet.' }),
+      h('div', { class: 'row wrap mt6 no-print' },
+        h('button', { type: 'button', class: 'btn primary', disabled: true, title: 'Adapter layer is roadmap Step 2' }, 'Connect adapter (Step 2 — not built yet)')
+      ),
+      h('div', { class: 'small muted mt6', text: 'Read-only session. Keep the vehicle parked. Clearing codes is never automatic.' })
+    ));
+
+    wrap.append(card('Connection steps',
+      h('div', { class: 'steps' },
+        ['Adapter opened', 'Voltage checked', 'Initialized', 'Protocol detected', 'ECU responded', 'Supported PIDs scanned'].map(function (label, i) {
+          return h('div', { class: 'step' }, h('span', { class: 'n', text: String(i + 1) }), h('span', { text: label + ' — not started (adapter layer is Step 2)' }));
+        })
+      )
+    ));
+
+    wrap.append(card('Status',
+      kv([
+        ['Adapter', 'Not connected'],
+        ['Protocol', 'Not reported — no adapter'],
+        ['Voltage', '— (not read)'],
+        ['ECUs', '— (not read)'],
+        ['VIN read', 'Not read'],
+        ['Source of values', 'None — adapter layer not built (Step 2)']
+      ]),
+      h('div', { class: 'small muted mt6', text: 'When the adapter lands, protocol shown will be what the adapter reports. If it does not report one, the app will show "Not reported by adapter" — never a guessed protocol or a compatibility claim.' })
+    ));
+
+    const standards = protocol.generic_standards || [];
+    const rows = standards.map(function (s) {
+      return h('tr', {},
+        h('td', { text: safeText(s.protocol) }),
+        h('td', { text: safeText(s.nominal_rate) }),
+        h('td', { text: safeText(s.pins) }),
+        h('td', { text: safeText(s.status) }),
+        h('td', { text: safeText(s.evidence_ref) })
+      );
+    });
+    wrap.append(card('Protocol candidates (generic standards the adapter must probe)',
+      h('div', { class: 'small muted mb6', text: 'Generic OBD-II signalling standards — not a claim that any vehicle supports one. Workstream D records zero vehicle-specific protocol evidence.' }),
+      h('div', { class: 'table-wrap' },
+        h('table', { class: 'data' },
+          h('caption', { text: 'Protocol research (read from data/workstream_d/iran_vehicle_coverage.json)' }),
+          h('thead', {}, h('tr', {}, ['Protocol', 'Nominal rate', 'Pins', 'Status', 'Evidence ref'].map(function (t) { return h('th', { scope: 'col', text: t }); }))),
+          h('tbody', {}, rows.length ? rows : h('tr', {}, h('td', { colspan: '5', text: 'No generic protocol standards recorded.' })))
+        )
+      ),
+      h('div', { class: 'small muted mt6', text: safeText(protocol.limitations, '') }),
+      h('div', { class: 'small muted mt6', text: 'Evidence quality: ' + safeText(protocol.evidence_quality, 'not recorded') })
+    ));
+
+    wrap.append(card('Runtime identification plan',
+      (protocol.runtime_identification || []).length
+        ? h('ul', { style: 'padding-left:18px;margin:0' }, (protocol.runtime_identification || []).map(function (s) { return h('li', { class: 'small', text: s }); }))
+        : h('div', { class: 'small muted', text: 'No runtime identification plan recorded.' })
+    ));
+
+    wrap.append(card('Adapter error states (specified, delivered with Step 2)',
+      joinBadges([
+        badge('permission_denied'), badge('no_adapter'), badge('ignition_off'), badge('no_response'),
+        badge('low_voltage'), badge('unsupported_protocol'), badge('timeout'), badge('malformed_response')
+      ]),
+      h('div', { class: 'small muted mt6', text: 'Each will surface a human message and a retry where sensible, and never a fabricated value.' })
+    ));
+
+    wrap.append(h('div', { class: 'row wrap no-print' },
+      h('button', { type: 'button', class: 'btn', onclick: function () { go('vehicle'); } }, 'Back to vehicle'),
+      h('button', { type: 'button', class: 'btn', onclick: function () { go('live'); } }, 'Open live sensors'),
+      h('button', { type: 'button', class: 'btn primary', onclick: function () { go('codes'); } }, 'Open DTC list')
+    ));
+    return wrap;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 3 · Live sensor dashboard (no adapter → honest empty state)
+// ---------------------------------------------------------------------------
+function pidLabelsFromRelationships() {
+  const map = new Map();
+  const rel = ds('relationships');
+  if (!rel) return map;
+  for (const item of rel.relationships || []) {
+    const pids = item.sensor_pids || [];
+    const labels = item.sensor_labels || [];
+    for (let i = 0; i < pids.length; i++) {
+      if (!map.has(pids[i]) && labels[i]) map.set(pids[i], labels[i]);
+    }
+  }
+  return map;
+}
+function defaultLivePids() {
+  const specs = ds('specs');
+  if (!specs) return [];
+  const screen = (specs.screens || []).find(function (s) { return s.screen_id === 'live_sensor_dashboard'; });
+  if (!screen) return [];
+  const binding = (screen.data_bindings || []).find(function (b) { return Array.isArray(b.pids); });
+  return binding ? binding.pids : [];
+}
+
+function renderLive() {
+  return readyAll(['relationships', 'specs'], function () {
+    const labels = pidLabelsFromRelationships();
+    const pids = defaultLivePids();
+    const wrap = h('div', { class: 'stack' });
+    wrap.append(h('div', { class: 'alert info', text: 'No adapter connected — there are no live samples yet. Every card shows "Not read" instead of a value; an unsupported PID will show "Not supported by this ECU", never 0.' }));
+    wrap.append(card('Connection strip',
+      joinBadges([
+        badge('No adapter connected', 'warn'),
+        badge('Protocol: not reported'),
+        badge('Voltage: —'),
+        badge('ECUs: —')
+      ]),
+      kv([['Protocol', 'Not reported — no adapter'], ['Voltage', '— (not read)'], ['ECU count', '— (not read)'], ['Last update', '— (no sample)']])
+    ));
+    if (!pids.length) {
+      wrap.append(card('Pinned PIDs', h('div', { class: 'small muted', text: 'No default PID list found in the UX screen spec.' })));
+    } else {
+      const grid = h('div', { class: 'grid3' });
+      for (const pid of pids) {
+        const label = labels.get(pid) || 'PID ' + pid;
+        grid.append(h('div', { class: 'subcard' },
+          h('div', { class: 'small muted', text: label + ' · PID ' + pid }),
+          h('div', { style: 'font-size:22px;font-weight:700;margin-top:2px', text: '—' }),
+          h('div', { class: 'small muted mt6', text: 'Not read — no adapter connected' }),
+          h('div', { class: 'small muted', text: 'Unsupported state: not yet probed' })
+        ));
+      }
+      wrap.append(card('Pinned metrics (defaults from the UX live screen spec)', grid));
+    }
+    wrap.append(card('Logging & export',
+      h('div', { class: 'row wrap' },
+        h('button', { type: 'button', class: 'btn small no-print', disabled: true, title: 'No adapter layer yet (Step 2)' }, 'Pause logging'),
+        h('button', { type: 'button', class: 'btn small no-print', disabled: true, title: 'No samples recorded yet' }, 'Export session log (CSV)')
+      ),
+      h('div', { class: 'small muted mt6', text: 'No samples have been recorded. Export will include timestamp, PID, raw bytes, decoded value and unit once the adapter layer exists (Step 2). Values are sensor observations, not a diagnosis.' })
+    ));
+    wrap.append(h('div', { class: 'row wrap no-print' },
+      h('button', { type: 'button', class: 'btn', onclick: function () { go('codes'); } }, 'Open DTC list'),
+      h('button', { type: 'button', class: 'btn', onclick: function () { go('report'); } }, 'Open report')
+    ));
+    return wrap;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 4 · DTC fault list
+// ---------------------------------------------------------------------------
+function renderDtcRow(rec) {
+  const marked = Boolean(state.session.marked[rec.code]);
+  return h('div', { class: 'listitem' },
+    h('div', { class: 'grow' },
+      h('div', { class: 'row wrap' }, h('span', { class: 'code', text: rec.code }), badge('Possible causes only', 'warn'), badge('confirmed_fault: null')),
+      h('div', { class: 'small mt6', text: safeText(rec.description, 'No generic description recorded') }),
+      h('div', { class: 'small muted mt6', text: safeText(rec.system, '—') + ' · ' + safeText(rec.subsystem, '—') + ' · ' + safeText(rec.verification_status, 'verification not recorded') })
+    ),
+    h('div', { style: 'display:grid;gap:5px' },
+      h('button', { type: 'button', class: 'btn small no-print', onclick: function () { openExplain(rec.code); } }, 'Explain'),
+      h('button', {
+        type: 'button', class: 'btn small no-print', 'aria-pressed': marked ? 'true' : 'false',
+        onclick: function () {
+          if (marked) unmarkCode(rec.code); else markCode(rec.code);
+          render();
+        }
+      }, marked ? 'Remove from report' : 'Add to report')
+    )
+  );
+}
+
+function renderCodes() {
+  return readyAll(['kb', 'coverage'], function () {
+    const cov = ds('coverage');
+    const coverage = cov.coverage || {};
+    const byCat = coverage.by_category || {};
+    const kbDoc = ds('kb');
+    const records = kbRecords().slice().sort(function (a, b) { return a.code < b.code ? -1 : a.code > b.code ? 1 : 0; });
+    const wrap = h('div', { class: 'stack' });
+    wrap.append(h('div', { class: 'alert info', text: 'No adapter is connected. Codes are marked from the generic knowledge base by the user and labelled "not read from an ECU". Stored, pending and permanent are ECU statuses — nothing here confirms which part failed.' }));
+    wrap.append(card('Coverage & evidence basis',
+      kv([
+        ['KB records shown', coverage.expanded_records + ' (base ' + coverage.base_records + ' + added ' + coverage.added_records + ')'],
+        ['OBDex reviewed generic codes', cov.obdex_database ? cov.obdex_database.reviewed_codes : '—'],
+        ['Coverage by category', ['P', 'B', 'C', 'U'].filter(function (k) { return byCat[k]; }).map(function (k) { return k + ' ' + byCat[k].kb_records + '/' + byCat[k].obdex_reviewed_codes + ' (' + fmtPercent(byCat[k].coverage_fraction) + ')'; }).join(' · ')],
+        ['Evidence date', kbDoc.evidence_date || '2026-12-18'],
+        ['Confirmed faults', '0 — every cause is possible (confirmed=false) and every confirmed_fault is null']
+      ]),
+      h('div', { class: 'small muted mt6', text: safeText(kbDoc.scope && kbDoc.scope.not_covered, '') })
+    ));
+
+    // Marked codes
+    const markedWrap = h('div', {});
+    function paintMarked() {
+      markedWrap.textContent = '';
+      const codes = markedCodes();
+      if (!codes.length) {
+        markedWrap.append(h('div', { class: 'small muted', text: 'No codes marked. Marking a code here labels it "added by user — not read from an ECU".' }));
+        return;
+      }
+      const row = h('div', { class: 'row wrap' });
+      for (const code of codes) {
+        row.append(h('span', { class: 'row', style: 'gap:4px' },
+          badge(code + ' · marked by user', 'info'),
+          h('button', { type: 'button', class: 'btn small no-print', title: 'Remove ' + code + ' from report', onclick: function () { unmarkCode(code); render(); } }, '×')
+        ));
+      }
+      markedWrap.append(row);
+      markedWrap.append(h('div', { class: 'small muted mt6', text: codes.length + ' code(s) marked for the report — none read from an ECU.' }));
+    }
+    paintMarked();
+    wrap.append(card('Marked for this report', markedWrap));
+
+    // Search and filters
+    const search = h('input', { class: 'input', id: 'codeSearch', value: codesQuery, placeholder: 'Search code or description (e.g. P0171)' });
+    const catSel = h('select', { class: 'input', 'aria-label': 'Filter by DTC category' });
+    for (const opt of [['', 'All categories (P/B/C/U)'], ['P', 'P — Powertrain'], ['B', 'B — Body'], ['C', 'C — Chassis'], ['U', 'U — Network']]) {
+      catSel.append(h('option', { value: opt[0], text: opt[1] }));
+    }
+    catSel.value = codesCategory;
+    const resultNote = h('div', { class: 'small muted', id: 'codeCountNote' });
+    const resultsWrap = h('div', { id: 'codeResults' });
+    const unknownWrap = h('div', { id: 'codeUnknown' });
+
+    function paintResults() {
+      resultsWrap.textContent = '';
+      const q = search.value.trim().toUpperCase();
+      const cat = catSel.value;
+      const matches = records.filter(function (r) {
+        if (cat && r.category !== cat) return false;
+        if (!q) return true;
+        return r.code.includes(q) || String(r.description || '').toUpperCase().includes(q);
+      });
+      resultNote.textContent = matches.length + ' record(s) match · showing ' + Math.min(codesLimit, matches.length) + ' of ' + matches.length + ' · generic curated KB, not all 9,533 OBDex codes.';
+      if (!matches.length) {
+        resultsWrap.append(h('div', { class: 'small muted', text: 'No knowledge-base record matches. If you typed a full DTC code, the unknown-code card below lets you open it raw without inventing causes.' }));
+      }
+      for (const rec of matches.slice(0, codesLimit)) resultsWrap.append(renderDtcRow(rec));
+      if (matches.length > codesLimit) {
+        resultsWrap.append(h('button', { type: 'button', class: 'btn small mt6 no-print', onclick: function () { codesLimit += 60; paintResults(); } }, 'Show more records (' + (matches.length - codesLimit) + ' remaining)'));
+      }
+    }
+    function paintUnknown() {
+      unknownWrap.textContent = '';
+      const q = search.value.trim().toUpperCase();
+      if (!CODE_RE.test(q) || kbRecordFor(q)) return;
+      unknownWrap.append(card('Unknown code — no generic KB record yet',
+        h('div', { class: 'row wrap' }, h('span', { class: 'code', text: q }), badge('No generic knowledge-base record', 'warn'), badge('No causes or tests invented')),
+        h('div', { class: 'small muted mt6', text: 'No generic explanation is recorded for this code. Check OEM service data. You can still open it or add the raw code to the report — labelled as marked by user, not read from an ECU.' }),
+        h('div', { class: 'row wrap mt6 no-print' },
+          h('button', { type: 'button', class: 'btn small', onclick: function () { openExplain(q); } }, 'Open explanation'),
+          h('button', { type: 'button', class: 'btn small', onclick: function () { markCode(q); render(); } }, 'Add raw code to report')
+        )
+      ));
+    }
+    search.addEventListener('input', function () { codesQuery = search.value; codesLimit = 60; paintResults(); paintUnknown(); });
+    catSel.addEventListener('change', function () { codesCategory = catSel.value; codesLimit = 60; paintResults(); paintUnknown(); });
+    paintResults();
+    paintUnknown();
+
+    wrap.append(card('DTC knowledge base (read-only)',
+      h('label', { for: 'codeSearch', class: 'small muted', text: 'Search the 454-record expanded generic KB' }),
+      search,
+      catSel,
+      resultNote,
+      resultsWrap,
+      unknownWrap
+    ));
+
+    wrap.append(card('Clear DTCs (Mode 04)',
+      h('button', { type: 'button', class: 'btn danger no-print', disabled: true, title: 'Requires a connected adapter (roadmap Steps 2 and 4)' }, 'Clear DTCs — needs a connected adapter'),
+      h('div', { class: 'small muted mt6', text: 'Mode 04 resets monitors, clears stored and pending codes and may clear freeze frames. Clearing is not a repair and can erase evidence. It is disabled until an adapter is connected and the confirmation modal exists (Steps 2 and 4).' })
+    ));
+
+    wrap.append(h('div', { class: 'row wrap no-print' },
+      h('button', { type: 'button', class: 'btn', onclick: function () { go('vehicle'); } }, 'Back to vehicle'),
+      h('button', { type: 'button', class: 'btn primary', onclick: function () { go('report'); } }, 'Open report')
+    ));
+    return wrap;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 5 · Component map (read-only library view; no placeholder model)
+// ---------------------------------------------------------------------------
+function renderAssetCard(asset, previewMap, previewNote) {
+  const cardEl = h('div', { class: 'subcard' });
+  if (previewMap && previewMap.get(asset.asset_id)) {
+    const img = h('img', {
+      class: 'thumb', loading: 'lazy', alt: 'Stored preview of ' + safeText(asset.name, asset.asset_id),
+      src: repoFileUrl(previewMap.get(asset.asset_id))
+    });
+    img.addEventListener('error', function () {
+      img.replaceWith(h('div', { class: 'alert info', text: 'Preview image unavailable (stored preview_path did not load). Metadata is still shown.' }));
+    });
+    cardEl.append(img);
+  } else if (previewNote) {
+    cardEl.append(h('div', { class: 'small muted mb6', text: previewNote }));
+  }
+  cardEl.append(
+    h('div', { class: 'small mt6', style: 'font-weight:650', text: safeText(asset.name, 'Asset name not recorded') }),
+    h('div', { class: 'mono mt6', text: asset.asset_id }),
+    joinBadges([
+      badge('Licence: ' + safeText(asset.licence, 'not recorded'), asset.licence === 'CC0-1.0' ? 'ok' : 'info'),
+      badge('Accuracy class: ' + safeText(asset.accuracy_class, 'not recorded')),
+      badge('Compatibility state: ' + safeText(asset.compatibility_state, 'C') + ' (no OEM fitment evidence)', 'warn'),
+      badge('Validation: ' + safeText(asset.validation_status, 'not recorded'), asset.validation_status === 'valid' ? 'ok' : '')
+    ]),
+    h('div', { class: 'small muted mt6', text: safeText(asset.notes, '') }),
+    kv([
+      ['Category', safeText(asset.category)],
+      ['Creator', safeText(asset.creator)],
+      ['Dimensions & scale', (asset.dimensions_and_scale && asset.dimensions_and_scale.note) ? asset.dimensions_and_scale.note : 'not recorded'],
+      ['Local path', h('span', { class: 'mono', text: safeText(asset.local_path) })],
+      ['Metadata path', h('span', { class: 'mono', text: safeText(asset.metadata_path) })],
+      ['Source', h('a', { href: safeText(asset.source_url, '#'), target: '_blank', rel: 'noopener', class: 'small', text: 'Open recorded source page' })]
+    ]),
+    h('a', {
+      class: 'btn small mt6', style: 'display:inline-block;text-decoration:none',
+      href: '../../viewer/index.html?asset=' + encodeURIComponent(asset.asset_id), target: '_blank', rel: 'noopener'
+    }, 'Open in existing viewer (read-only)')
+  );
+  return cardEl;
+}
+
+function renderMap() {
+  return readyAll(['assets', 'audit'], function () {
+    const assetsDoc = ds('assets');
+    const audit = ds('audit');
+    const repoIndexState = state.datasets.repoIndex || { status: 'idle' };
+    if (repoIndexState.status === 'idle') ensureLoaded('repoIndex');
+    let previewMap = null;
+    let previewNote = '';
+    if (repoIndexState.status === 'ready') previewMap = repoPreviewMap();
+    else if (repoIndexState.status === 'loading') previewNote = 'Preview index (ASSET_INDEX.json) is loading…';
+    else if (repoIndexState.status === 'error') previewNote = 'Preview index could not be loaded: ' + (repoIndexState.error || 'unknown error') + '. Metadata is shown without previews.';
+
+    const acquired = acquiredMap();
+    const auditCounts = audit.counts || {};
+    const groups = assetsDoc.diagnostic_groups || [];
+    const candidates = assetsDoc.discovered_candidates || [];
+    const wrap = h('div', { class: 'stack' });
+    wrap.append(h('div', { class: 'alert info', text: 'Visual reference only — not a fitment or wiring claim. Every stored asset is compatibility state C. No placeholder model is drawn; the interactive 3D viewport is roadmap Step 7.' }));
+    wrap.append(card('Stored library audit (read-only)',
+      joinBadges([
+        badge('Stored diagnostic assets: ' + (auditCounts.total_diagnostic_assets != null ? auditCounts.total_diagnostic_assets : '—')),
+        badge('Useful visual references: ' + (auditCounts.useful_for_diagnostics != null ? auditCounts.useful_for_diagnostics : '—')),
+        badge('Context only: ' + (auditCounts.context_only != null ? auditCounts.context_only : '—')),
+        badge('OEM part numbers: ' + (auditCounts.assets_with_oem_part_number != null ? auditCounts.assets_with_oem_part_number : '—')),
+        badge('Compatible-vehicle lists: ' + (auditCounts.assets_with_documented_compatible_vehicles != null ? auditCounts.assets_with_documented_compatible_vehicles : '—'))
+      ]),
+      h('div', { class: 'small muted mt6', text: 'This diagnostic index carries the ' + (assetsDoc.acquired_assets || []).length + ' priority acquired records and ' + candidates.length + ' discovered candidates from Workstream A; the full audit covers ' + (auditCounts.total_diagnostic_assets != null ? auditCounts.total_diagnostic_assets : '1,054') + ' stored assets in the existing viewer.' })
+    ));
+
+    // DTC association for the selected code
+    const selectedCode = state.session.selected_code;
+    const selectedRecord = selectedCode ? kbRecordFor(selectedCode) : null;
+    if (selectedCode && selectedRecord) {
+      const assoc = h('div', {});
+      for (const comp of selectedRecord.related_components || []) {
+        const ids = comp.example_asset_ids || [];
+        const found = ids.map(function (id) { return acquired.get(id); }).filter(Boolean);
+        assoc.append(subcard(safeText(comp.name, 'Component') + ' · ' + safeText(comp.component_category, 'category not recorded'),
+          joinBadges([badge('Associated system/component — not confirmed', 'warn'), badge('KB association for ' + selectedCode)]),
+          ids.length
+            ? h('div', { class: 'small muted mt6', text: 'Example stored asset ids: ' + ids.join(', ') })
+            : h('div', { class: 'small muted mt6', text: 'No stored visual asset for this component in the diagnostic index.' }),
+          found.length ? found.map(function (a) {
+            return h('div', { class: 'small mt6' },
+              badge('Stored asset', 'ok'),
+              ' ',
+              h('span', { class: 'mono', text: a.asset_id + ' · ' + a.name + ' · ' + a.licence + ' · class ' + a.accuracy_class + ' · state ' + a.compatibility_state })
+            );
+          }) : null
+        ));
+      }
+      wrap.append(card('Selected fault association — ' + selectedCode,
+        assoc,
+        h('div', { class: 'row wrap mt6 no-print' }, h('button', { type: 'button', class: 'btn small', onclick: function () { openExplain(selectedCode); } }, 'Open fault explanation'))
+      ));
+    }
+
+    // Controls
+    const groupSel = h('select', { class: 'input', id: 'groupSel', 'aria-label': 'Diagnostic group' });
+    groupSel.append(h('option', { value: '', text: 'All diagnostic groups (' + groups.length + ')' }));
+    for (const g of groups) groupSel.append(h('option', { value: g.group_id, text: safeText(g.title, g.group_id) }));
+    const search = h('input', { class: 'input', placeholder: 'Filter priority assets by name, asset id or category' });
+    const categoryNote = state.session.map_category ? badge('Category filter: ' + state.session.map_category, 'info') : null;
+    const groupWrap = h('div', {});
+    function paintGroups() {
+      groupWrap.textContent = '';
+      const q = search.value.trim().toLowerCase();
+      const chosen = groupSel.value;
+      let shown = 0;
+      for (const g of groups) {
+        if (chosen && g.group_id !== chosen) continue;
+        const cards = [];
+        for (const id of g.priority_asset_ids || []) {
+          const a = acquired.get(id);
+          if (!a) {
+            cards.push(h('div', { class: 'alert info', text: 'Priority asset id ' + id + ' is not present in the acquired index — no placeholder is shown.' }));
+            continue;
+          }
+          if (state.session.map_category && a.category !== state.session.map_category) continue;
+          const hay = [a.asset_id, a.name, a.category, a.notes].join(' ').toLowerCase();
+          if (q && !hay.includes(q)) continue;
+          shown += 1;
+          cards.push(renderAssetCard(a, previewMap, previewNote));
+        }
+        if ((state.session.map_category || q) && !cards.length) continue;
+        groupWrap.append(card(safeText(g.title, g.group_id),
+          h('div', { class: 'small muted', text: safeText(g.stored_asset_count, '0') + ' stored library assets in this group · ' + safeText(g.group_id) + ' · ' + safeText(g.canonical_root, '') }),
+          h('div', { class: 'small muted mt6', text: safeText(g.diagnostic_use, '') }),
+          h('div', { class: 'mt6' }, cards.length ? cards : h('div', { class: 'small muted', text: 'No priority asset matches this filter.' }))
+        ));
+      }
+      if (!groupWrap.childNodes.length) {
+        groupWrap.append(h('div', { class: 'card' }, h('div', { class: 'small muted', text: 'No priority asset matches the current group/category/search filter.' })));
+      }
+      groupWrap.append(h('div', { class: 'small muted mt6', text: shown + ' priority acquired record(s) shown. Discovered candidates are listed separately below and are never counted as acquired.' }));
+    }
+    search.addEventListener('input', paintGroups);
+    groupSel.addEventListener('change', paintGroups);
+    paintGroups();
+    wrap.append(card('Systems & priority acquired assets',
+      h('label', { for: 'groupSel', class: 'small muted', text: 'Diagnostic group' }),
+      groupSel,
+      search,
+      categoryNote ? h('div', { class: 'row wrap mt6' }, categoryNote, h('button', { type: 'button', class: 'btn small no-print', onclick: function () { state.session.map_category = null; saveSession(); render(); } }, 'Clear category filter')) : null,
+      groupWrap
+    ));
+
+    // Missing expected components
+    wrap.append(card('Expected diagnostic components with no stored asset',
+      (audit.missing_components || []).length
+        ? (audit.missing_components || []).map(function (c) {
+          return h('div', { class: 'listitem' },
+            h('div', { class: 'grow' },
+              h('div', { class: 'small', text: safeText(c.label, c.component_key) }),
+              h('div', { class: 'small muted', text: 'status: ' + safeText(c.status, 'missing') + ' · matched: ' + safeText(c.matched_count, '0') })
+            ),
+            badge('No stored visual asset', 'warn')
+          );
+        })
+        : h('div', { class: 'small muted', text: 'No missing expected components recorded.' })
+    ));
+
+    // Discovered candidates
+    const candWrap = h('div', {});
+    for (const c of candidates) {
+      candWrap.append(subcard(safeText(c.name, c.candidate_id),
+        joinBadges([
+          badge('Discovered only — not downloaded', 'warn'),
+          badge(c.licence ? 'Licence: ' + c.licence : 'Licence not verified', c.licence ? 'info' : 'warn'),
+          badge('sha256: ' + (c.sha256 === null ? 'null' : c.sha256)),
+          badge('validation: ' + safeText(c.validation_status, 'not_downloaded'))
+        ]),
+        kv([
+          ['Candidate id', h('span', { class: 'mono', text: c.candidate_id })],
+          ['Diagnostic group', safeText(c.diagnostic_group)],
+          ['Licence status', safeText(c.licence_status)],
+          ['Source', h('a', { href: safeText(c.source_url, '#'), target: '_blank', rel: 'noopener', class: 'small', text: 'Open recorded source page' })],
+          ['Creator', safeText(c.creator)],
+          ['Notes', safeText(c.notes)]
+        ]),
+        h('div', { class: 'small muted mt6', text: 'Not in the library yet — never counted as an acquired asset and never loaded as a model.' })
+      ));
+    }
+    wrap.append(card('Not in the library yet — discovered candidates (' + candidates.length + ')',
+      h('div', { class: 'small muted mb6', text: 'Each candidate was found in a public source but was not downloaded, hashed or validated. sha256 is null and validation_status is not_downloaded.' }),
+      candidates.length ? candWrap : h('div', { class: 'small muted', text: 'No discovered candidates recorded.' })
+    ));
+    return wrap;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 6 · Fault explanation
+// ---------------------------------------------------------------------------
+function renderExplain() {
+  const code = String(state.session.selected_code || '').toUpperCase();
+  if (!code) {
+    const input = h('input', { class: 'input mono', placeholder: 'Enter a DTC code (e.g. P0171)', dir: 'ltr', maxlength: '5' });
+    return h('div', { class: 'stack' },
+      card('Fault explanation',
+        h('div', { class: 'small muted mb6', text: 'Choose a code from the DTC list or enter one below. An unknown code keeps its raw value and shows no invented causes.' }),
+        input,
+        h('div', { class: 'row wrap mt6 no-print' },
+          h('button', { type: 'button', class: 'btn primary', onclick: function () {
+            const v = input.value.trim().toUpperCase();
+            if (CODE_RE.test(v)) openExplain(v);
+          } }, 'Open explanation'),
+          h('button', { type: 'button', class: 'btn', onclick: function () { go('codes'); } }, 'Back to codes')
+        )
+      )
+    );
+  }
+  return readyAll(['kb', 'relationships', 'verification'], function () {
+    const kbDoc = ds('kb');
+    const relDoc = ds('relationships');
+    const record = kbRecordFor(code);
+    const relationship = (relDoc.relationships || []).find(function (r) { return r.code === code; }) || null;
+    const procedureMap = new Map();
+    for (const p of relDoc.procedures || []) procedureMap.set(p.procedure_id, p);
+    const linkedProcedures = [];
+    for (const pid of relationship ? (relationship.procedure_ids || []) : []) {
+      if (procedureMap.has(pid) && !linkedProcedures.some(function (p) { return p.procedure_id === pid; })) linkedProcedures.push(procedureMap.get(pid));
+    }
+    const wrap = h('div', { class: 'stack' });
+    const isMarked = Boolean(state.session.marked[code]);
+
+    // Header card
+    wrap.append(card(record ? 'Fault explanation — ' + code : 'Unknown code — ' + code,
+      h('div', { class: 'row wrap' },
+        h('span', { class: 'code', text: code }),
+        badge('ECU status: not read — no adapter connected', 'warn'),
+        badge('MIL: not read'),
+        record ? badge('Generic definition · secondary', 'info') : badge('No generic knowledge-base record', 'warn')
+      ),
+      record ? h('div', { class: 'mt6', style: 'font-weight:650', text: record.description }) : h('div', { class: 'mt6 small', text: 'No generic explanation is recorded for this code. Check OEM service data.' }),
+      record ? h('div', { class: 'small muted mt6', text: 'Category ' + safeText(record.category) + ' · ' + safeText(record.system) + ' · ' + safeText(record.subsystem) }) : null,
+      record ? joinBadges([badge('Verification: ' + safeText(record.verification_status, 'generic_definition_only')), badge('Evidence quality: ' + safeText(record.evidence_quality, 'not recorded'))]) : null,
+      h('div', { class: 'alert mt6', text: 'Possible causes are not a confirmed diagnosis. The generic KB stores confirmed_fault: null for every record.' })
+    ));
+
+    // What the ECU reports
+    wrap.append(card('What the ECU reports',
+      kv([
+        ['ECU read', 'Not read — no adapter connected'],
+        ['Freeze frame (Mode 02)', 'No freeze frame stored — Mode 02 is read by the adapter layer (Step 4)'],
+        ['Code status', isMarked ? 'Marked by user — not read from an ECU' : 'Not read from an ECU'],
+        ['Read from ECU', 'No']
+      ]),
+      h('div', { class: 'small muted mt6', text: 'A stored DTC means the ECU set the code; it does not confirm which component failed. Freeze frame is evidence of conditions when the code set, not proof of a cause.' })
+    ));
+
+    if (record) {
+      // Possible causes
+      const causesWrap = h('div', {});
+      for (const cause of record.possible_causes || []) {
+        causesWrap.append(subcard(safeText(cause.cause, 'Cause not recorded'),
+          joinBadges([
+            badge('Possible cause — not confirmed', 'warn'),
+            badge('likelihood: ' + safeText(cause.likelihood, 'possible')),
+            cause.obdex_likelihood != null ? badge('OBDex likelihood: ' + cause.obdex_likelihood + ' (generic; not a vehicle check)') : null,
+            badge('confirmed: ' + String(cause.confirmed))
+          ]),
+          cause.note ? h('div', { class: 'small muted mt6', text: cause.note }) : null
+        ));
+      }
+      const confirmModel = (ds('verification') || {}).fault_confirmation_model || {};
+      wrap.append(card('Possible causes (' + (record.possible_causes || []).length + ')',
+        causesWrap,
+        h('div', { class: 'small muted mt6', text: 'Confirmation statuses: ' + (confirmModel.confirmation_statuses || []).join(', ') + '. A cause becomes confirmed only with vehicle-specific evidence (recorded measured value + service limit, or documented measurement/repair) and explicit user action — roadmap Step 6.' }),
+        h('button', { type: 'button', class: 'btn small mt6 no-print', disabled: true, title: 'Test recording is roadmap Step 6' }, 'Confirm cause (needs recorded test — Step 6)')
+      ));
+
+      // Recommended tests
+      const testsWrap = h('div', {});
+      for (const test of record.recommended_diagnostic_tests || []) {
+        const testBadges = [
+          badge('Generic test — not a completed result', 'info'),
+          test.obd_services && test.obd_services.length ? badge('OBD services: ' + test.obd_services.join(', ')) : badge('No OBD service required')
+        ];
+        if (test.pids && test.pids.length) testBadges.push(badge('PIDs: ' + test.pids.join(', ')));
+        testsWrap.append(subcard(safeText(test.test, 'Test not recorded'),
+          joinBadges(testBadges),
+          h('div', { class: 'small mt6', text: 'Expected: ' + safeText(test.expected, 'not recorded') }),
+          h('div', { class: 'small muted mt6', text: 'Expected result is a check to compare against, not a completed test result. OEM service limit required.' })
+        ));
+      }
+      wrap.append(card('Recommended diagnostic tests',
+        testsWrap,
+        h('div', { class: 'small muted mt6', text: 'Recording a measured value, service limit and outcome is roadmap Step 6.' })
+      ));
+
+      // Related components + stored assets
+      const compWrap = h('div', {});
+      const acquired = acquiredMap();
+      for (const comp of record.related_components || []) {
+        const ids = comp.example_asset_ids || [];
+        const found = ids.map(function (id) { return acquired.get(id); }).filter(Boolean);
+        const box = subcard(safeText(comp.name, 'Component'),
+          joinBadges([
+            badge('Category: ' + safeText(comp.component_category, 'not recorded')),
+            badge('Associated system/component — not confirmed', 'warn')
+          ])
+        );
+        if (found.length) {
+          for (const a of found) {
+            box.append(h('div', { class: 'small mt6' },
+              badge('Stored asset', 'ok'),
+              ' ',
+              h('span', { class: 'mono', text: a.asset_id + ' · ' + a.name + ' · ' + a.licence + ' · accuracy class ' + a.accuracy_class + ' · state ' + a.compatibility_state })
+            ));
+          }
+        } else if (ids.length) {
+          box.append(h('div', { class: 'small muted mt6', text: 'Recorded asset id(s) ' + ids.join(', ') + ' are not in the priority acquired index.' }));
+        } else {
+          box.append(h('div', { class: 'small muted mt6', text: 'No stored visual asset for this component in the diagnostic index.' }));
+        }
+        compWrap.append(box);
+      }
+      wrap.append(card('Related components — KB associations, not fault confirmation',
+        compWrap,
+        h('div', { class: 'row wrap mt6 no-print' },
+          h('button', { type: 'button', class: 'btn small', onclick: function () {
+            const first = (record.related_components || [])[0];
+            state.session.map_category = first ? first.component_category : null;
+            saveSession();
+            go('map');
+          } }, 'Locate on component map')
+        )
+      ));
+    } else {
+      wrap.append(card('Possible causes & tests',
+        h('div', { class: 'small muted', text: 'No causes or tests are invented for a code that is not in the generic knowledge base. Check OEM service data.' })
+      ));
+    }
+
+    // Relationships & procedures
+    if (relationship) {
+      const relWrap = h('div', {});
+      const pids = relationship.sensor_pids || [];
+      const labels = relationship.sensor_labels || [];
+      relWrap.append(subcard('Sensor / PID links',
+        pids.length
+          ? h('div', { class: 'small', text: pids.map(function (p, i) { return p + (labels[i] ? ' · ' + labels[i] : ''); }).join('  |  ') })
+          : h('div', { class: 'small muted', text: 'No sensor/PID links recorded.' })
+      ));
+      relWrap.append(subcard('Component links',
+        (relationship.component_names || []).length
+          ? h('div', { class: 'small', text: (relationship.component_names || []).join(' · ') })
+          : h('div', { class: 'small muted', text: 'No component names recorded.' }),
+        joinBadges((relationship.component_categories || []).map(function (c) { return badge('Category: ' + c); }))
+      ));
+      const missing = relationship.missing_relationships || [];
+      if (missing.length) {
+        const labelsMap = { component_asset_examples: 'no component asset example stored', obdex_related_codes: 'no related OBDex codes recorded' };
+        relWrap.append(subcard('Missing relationships',
+          joinBadges(missing.map(function (m) { return badge(labelsMap[m] || m, 'warn'); }))
+        ));
+      }
+      if ((relationship.related_codes || []).length) {
+        const codeRow = h('div', { class: 'row wrap' });
+        for (const rc of relationship.related_codes) {
+          codeRow.append(h('button', { type: 'button', class: 'btn small', onclick: function () { openExplain(rc); } }, rc));
+        }
+        relWrap.append(subcard('Related codes (generic OBDex links)', codeRow));
+      }
+      wrap.append(card('Relationships from the DTC relationship dataset', relWrap));
+    } else {
+      wrap.append(card('Relationships from the DTC relationship dataset',
+        h('div', { class: 'small muted', text: code ? 'No relationship record for this code.' : '' })
+      ));
+    }
+
+    if (linkedProcedures.length) {
+      const procWrap = h('div', {});
+      for (const proc of linkedProcedures) {
+        procWrap.append(subcard(safeText(proc.title, proc.procedure_id),
+          joinBadges([
+            badge('Generic procedure — OEM service limits required', 'warn'),
+            badge('ID: ' + safeText(proc.procedure_id)),
+            badge('System: ' + safeText(proc.system))
+          ]),
+          kv([
+            ['OBD services', (proc.services || []).length ? (proc.services || []).join(', ') : '—'],
+            ['PIDs', (proc.pids || []).length ? (proc.pids || []).join(', ') : '—'],
+            ['Evidence refs', (proc.evidence_refs || []).join(', ') || '—'],
+            ['Limitations', safeText(proc.limitations)]
+          ]),
+          (proc.steps || []).length ? h('ul', { style: 'padding-left:18px;margin:6px 0 0' }, (proc.steps || []).map(function (s) { return h('li', { class: 'small', text: s }); })) : null,
+          (proc.tests || []).length ? h('div', { class: 'mt6' }, (proc.tests || []).map(function (t) {
+            return subcard(safeText(t.test, 'Test'),
+              h('div', { class: 'small muted mt6', text: 'Expected: ' + safeText(t.expected) }),
+              joinBadges([
+                (t.obd_services || []).length ? badge('OBD services: ' + t.obd_services.join(', ')) : badge('No OBD service required'),
+                (t.pids || []).length ? badge('PIDs: ' + t.pids.join(', ')) : null
+              ])
+            );
+          })) : null
+        ));
+      }
+      wrap.append(card('Linked generic procedures', procWrap));
+    }
+
+    // Sources & evidence
+    wrap.append(card('Sources & evidence',
+      kv([
+        ['Source refs', record && (record.source_refs || []).length ? (record.source_refs || []).join(', ') : 'Not in the generic KB — no source refs recorded'],
+        ['Evidence quality', record ? safeText(record.evidence_quality) : 'not recorded'],
+        ['Verification status', record ? safeText(record.verification_status) : 'not recorded'],
+        ['Confirmation rule', safeText(kbDoc.confirmation_rule)],
+        ['Evidence date', safeText(kbDoc.evidence_date)]
+      ]),
+      h('div', { class: 'small muted mt6', text: 'Generic definitions come from secondary sources and can differ from OEM definitions. No OEM part number or fitment is claimed.' })
+    ));
+
+    wrap.append(h('div', { class: 'row wrap no-print' },
+      h('button', { type: 'button', class: 'btn', onclick: function () {
+        if (isMarked) unmarkCode(code); else markCode(code);
+        render();
+      } }, isMarked ? 'Remove from report' : 'Add to report'),
+      h('button', { type: 'button', class: 'btn primary', onclick: function () { go('codes'); } }, 'Back to codes'),
+      h('button', { type: 'button', class: 'btn', onclick: function () { go('report'); } }, 'Open report')
+    ));
+    return wrap;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 7 · Diagnostic report
+// ---------------------------------------------------------------------------
+function maskVin(vin, redact) {
+  const v = String(vin || '').trim().toUpperCase();
+  if (!v) return null;
+  if (!redact) return v;
+  if (v.length <= 4) return '••••';
+  return '•'.repeat(v.length - 4) + v.slice(-4);
+}
+function buildLimitations(vehicle) {
+  const lim = [
+    'No adapter is connected: no live PID samples, freeze frames, VIN/CALID/CVN/ECU name or PID 1C were read.',
+    'The DTCs listed were marked from the generic knowledge base by the user; no ECU returned them. Stored/pending/permanent status is not read.',
+    'No vehicle-specific test with a measured value and service limit was recorded, so no cause is confirmed.',
+    'Generic knowledge base definitions come from secondary sources and can differ from OEM definitions.',
+    'No compatibility is claimed: stored generic assets are compatibility state C, and Workstream D records zero vehicle-specific protocol evidence.'
+  ];
+  if (vehicle) {
+    const miss = missingFieldsFor(vehicle);
+    if (miss.length) lim.push('Selected vehicle record is missing evidence for: ' + miss.join(', ') + '.');
+  } else {
+    lim.push('No vehicle record was selected: only a VIN entry or "Unknown vehicle" manual context is recorded.');
+  }
+  return lim;
+}
+function buildReport() {
+  const kbDoc = ds('kb') || {};
+  const records = kbRecords();
+  const byCode = new Map();
+  for (const r of records) byCode.set(r.code, r);
+  const vehicle = sessionVehicle();
+  const redact = state.session.redact_vin !== false;
+  const marked = markedCodes();
+  const codes = marked.map(function (code) {
+    const rec = byCode.get(code) || null;
+    return {
+      code: code,
+      read_from_ecu: false,
+      status: 'marked_by_user_not_read_from_ecu',
+      kb_record_found: Boolean(rec),
+      description: rec ? rec.description : null,
+      category: rec ? rec.category : code.charAt(0),
+      system: rec ? rec.system : null,
+      subsystem: rec ? rec.subsystem : null,
+      possible_causes: rec ? (rec.possible_causes || []).map(function (c) {
+        return { cause: c.cause, likelihood: c.likelihood, confirmed: false, note: c.note || null, obdex_likelihood: c.obdex_likelihood != null ? c.obdex_likelihood : null };
+      }) : [],
+      recommended_diagnostic_tests: rec ? (rec.recommended_diagnostic_tests || []) : [],
+      related_components: rec ? (rec.related_components || []) : [],
+      source_refs: rec ? (rec.source_refs || []) : [],
+      evidence_quality: rec ? rec.evidence_quality : null,
+      verification_status: rec ? rec.verification_status : null,
+      added_at: state.session.marked[code] && state.session.marked[code].added_at ? state.session.marked[code].added_at : null
+    };
+  });
+  const possibleCauses = [];
+  for (const c of codes) {
+    for (const cause of c.possible_causes) {
+      possibleCauses.push({ code: c.code, cause: cause.cause, likelihood: cause.likelihood, confirmed: false, label: 'Possible cause — not confirmed' });
+    }
+  }
+  const sourceRefs = new Set();
+  for (const c of codes) for (const ref of c.source_refs) sourceRefs.add(ref);
+  if (vehicle) for (const ref of vehicle.evidence_refs || []) sourceRefs.add(ref);
+  const mx = vehicle ? matrixFor(vehicle.vehicle_id) : null;
+  return {
+    schema_version: '1.0',
+    report_id: 'DR-' + String(state.session.session_id || '').replace(/^SES-/, ''),
+    generated_at: new Date().toISOString(),
+    app: { name: 'OBD-II Diagnostics (read-only data wiring)', version: APP_VERSION, data_mode: 'preparation_json_read_only', adapter: 'not_built_step1' },
+    session_id: state.session.session_id,
+    session_created_at: state.session.created_at,
+    vehicle: {
+      selection: vehicle ? 'selected_by_user_not_vin_verified' : (state.session.unknown_vehicle ? 'unknown_manual_entry_not_vin_verified' : 'none'),
+      selection_label: vehicle ? 'Selected by user — not verified by VIN' : (state.session.unknown_vehicle ? 'Unknown vehicle — manual entry (not verified by VIN)' : 'No vehicle selected'),
+      record: vehicle ? {
+        vehicle_id: vehicle.vehicle_id, make: vehicle.make, model: vehicle.model,
+        manufacturer_group: vehicle.manufacturer_group, manufacturer: vehicle.manufacturer,
+        existing_record: vehicle.existing_record || null
+      } : null,
+      vin: maskVin(state.session.vin, redact),
+      vin_redacted: redact,
+      vin_recorded: Boolean(String(state.session.vin || '').trim()),
+      evidence_refs: vehicle ? (vehicle.evidence_refs || []) : [],
+      evidence_quality: vehicle ? vehicle.evidence_quality : null,
+      verification_status: vehicle ? vehicle.verification_status : null,
+      missing_fields: vehicle ? missingFieldsFor(vehicle) : ['vehicle_record_not_selected'],
+      compatibility_claimed: false,
+      compatibility_claims: 0,
+      matrix_evidence: matrixEvidenceItems(mx).map(function (item) {
+        return {
+          group: item.label, kind: item.ev.kind, claim: item.ev.claim,
+          evidence_ref: item.ev.evidence_ref,
+          source_confidence: item.ev.source_confidence,
+          applicability_confidence: item.ev.applicability_confidence,
+          verification_status: item.ev.verification_status,
+          limitations: item.ev.limitations
+        };
+      }),
+      matrix_gaps: mx ? (mx.gaps || []) : []
+    },
+    connection: {
+      adapter_connected: false, adapter: null, transport_selected: state.session.transport || null,
+      protocol_reported: null, voltage: null, ecu_count: null,
+      vin_read: false, supported_pids_scanned: false,
+      note: 'Adapter layer is roadmap Step 2.'
+    },
+    dtcs_read_from_ecu: false,
+    dtcs: codes,
+    possible_causes: possibleCauses,
+    confirmed_findings: [],
+    confirmed_findings_note: 'No vehicle-verified findings recorded.',
+    recorded_tests: [],
+    sensor_samples: [],
+    freeze_frames: [],
+    limitations: buildLimitations(vehicle),
+    source_refs: Array.from(sourceRefs),
+    evidence_date: kbDoc.evidence_date || '2026-12-18',
+    confirmation_rule: kbDoc.confirmation_rule || null,
+    disclaimer: 'Diagnostic guidance only. Not a substitute for OEM service information. Possible causes are not confirmed faults until verified on this vehicle.'
+  };
+}
+function reportMarkdown(report) {
+  const lines = [];
+  lines.push('# OBD-II Diagnostic Report — ' + report.report_id);
+  lines.push('');
+  lines.push('- Generated: ' + report.generated_at);
+  lines.push('- App: ' + report.app.name + ' ' + report.app.version + ' (' + report.app.data_mode + ')');
+  lines.push('- Session: ' + report.session_id);
+  lines.push('- Adapter: not connected — ' + report.connection.note);
+  lines.push('');
+  lines.push('## Vehicle');
+  lines.push('- Selection: ' + report.vehicle.selection_label);
+  if (report.vehicle.record) {
+    lines.push('- Record: ' + report.vehicle.record.make + ' ' + report.vehicle.record.model + ' (' + report.vehicle.record.vehicle_id + ')');
+    lines.push('- Existing repo record: ' + (report.vehicle.record.existing_record || 'none'));
+  }
+  lines.push('- VIN: ' + (report.vehicle.vin || 'not recorded') + (report.vehicle.vin_redacted ? ' (redacted)' : ''));
+  lines.push('- Evidence refs: ' + (report.vehicle.evidence_refs.join(', ') || 'none recorded'));
+  lines.push('- Missing fields: ' + (report.vehicle.missing_fields.join(', ') || 'none'));
+  lines.push('- Compatibility claimed: no (0 compatibility claims)');
+  lines.push('');
+  lines.push('## Connection');
+  lines.push('- Adapter connected: no');
+  lines.push('- Protocol reported: not reported by adapter');
+  lines.push('- Voltage: not read');
+  lines.push('- ECU count: not read');
+  lines.push('- Supported PIDs scanned: no');
+  lines.push('');
+  lines.push('## DTCs (marked by user — not read from an ECU)');
+  if (!report.dtcs.length) lines.push('- No codes marked.');
+  for (const dtc of report.dtcs) {
+    lines.push('- ' + dtc.code + (dtc.description ? ' — ' + dtc.description : ' — No generic KB record; check OEM service data') + ' · status: marked by user, not read from ECU' + (dtc.kb_record_found ? ' · confirmed_fault: null' : ''));
+  }
+  lines.push('');
+  lines.push('## Possible causes (not confirmed)');
+  if (!report.possible_causes.length) lines.push('- No possible causes listed.');
+  for (const pc of report.possible_causes) lines.push('- ' + pc.code + ' · ' + pc.cause + ' — Possible cause — not confirmed');
+  lines.push('');
+  lines.push('## Vehicle-verified findings');
+  lines.push('- 0 vehicle-verified findings recorded.');
+  lines.push('- No test results with a measured value and service limit were recorded (roadmap Step 6).');
+  lines.push('');
+  lines.push('## Limitations');
+  for (const lim of report.limitations) lines.push('- ' + lim);
+  lines.push('');
+  lines.push('## Sources');
+  for (const ref of report.source_refs) lines.push('- ' + ref);
+  if (!report.source_refs.length) lines.push('- No source refs recorded.');
+  lines.push('');
+  lines.push('Evidence date: ' + report.evidence_date + '.');
+  lines.push('');
+  lines.push(report.disclaimer);
+  lines.push('');
+  return lines.join('\n');
+}
+function reportSummaryText(report) {
+  const lines = [];
+  lines.push('OBD-II Diagnostic Report ' + report.report_id + ' (' + report.generated_at + ')');
+  lines.push('Vehicle: ' + report.vehicle.selection_label + (report.vehicle.record ? ' — ' + report.vehicle.record.make + ' ' + report.vehicle.record.model : ''));
+  lines.push('VIN: ' + (report.vehicle.vin || 'not recorded') + (report.vehicle.vin_redacted ? ' (redacted)' : ''));
+  lines.push('Adapter: not connected — DTCs marked by user, not read from an ECU.');
+  lines.push('Codes: ' + (report.dtcs.length ? report.dtcs.map(function (d) { return d.code; }).join(', ') : 'none marked'));
+  lines.push('Vehicle-verified findings: 0 recorded.');
+  lines.push('Possible causes are not confirmed faults. ' + report.disclaimer);
+  return lines.join('\n');
+}
+function downloadText(filename, text, mime) {
+  const blob = new Blob([text], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = h('a', { href: url, download: filename });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+function copyText(text, noteEl) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      noteEl.textContent = 'Summary copied (VIN masked as shown).';
+    }).catch(function (err) {
+      noteEl.textContent = 'Could not copy: ' + (err && err.message ? err.message : 'clipboard unavailable') + ' — use Export Markdown instead.';
+    });
+  } else {
+    noteEl.textContent = 'Clipboard unavailable — use Export Markdown instead.';
+  }
+}
+
+function renderReport() {
+  return readyAll(['kb', 'vehicles', 'matrix'], function () {
+    const vehicle = sessionVehicle();
+    const marked = markedCodes();
+    const anyContext = Boolean(vehicle || state.session.unknown_vehicle || marked.length);
+    const wrap = h('div', { class: 'stack' });
+    if (!anyContext) {
+      wrap.append(card('No diagnostics recorded yet',
+        h('div', { class: 'small muted', text: 'Choose a vehicle and mark codes from the DTC list to build a report. A report with only DTCs shows zero confirmed findings and all causes as possible.' }),
+        h('div', { class: 'row wrap mt6 no-print' }, h('button', { type: 'button', class: 'btn primary', onclick: function () { go('vehicle'); } }, 'Choose a vehicle'))
+      ));
+      return wrap;
+    }
+    const report = buildReport();
+    wrap.append(h('div', { class: 'alert info', text: 'This report records what was read. In this session no adapter was connected: DTCs were marked by the user, not read from an ECU. Missing/unsupported items are listed below and are not failures.' }));
+
+    // Header / session
+    wrap.append(card('Report header',
+      kv([
+        ['Report id', report.report_id], ['Generated', report.generated_at],
+        ['App', report.app.name + ' ' + report.app.version], ['Session', report.session_id],
+        ['Adapter', 'Not connected — ' + report.connection.note]
+      ])
+    ));
+
+    // Vehicle summary
+    wrap.append(card('Vehicle summary',
+      joinBadges([
+        badge(report.vehicle.selection_label, 'warn'),
+        badge('Compatibility: not claimed', 'info'),
+        badge('confirmed findings: 0', 'info')
+      ]),
+      kv([
+        ['Record', report.vehicle.record ? (report.vehicle.record.make + ' ' + report.vehicle.record.model + ' · ' + report.vehicle.record.vehicle_id) : (state.session.unknown_vehicle ? 'Unknown vehicle — manual entry' : 'No vehicle record selected')],
+        ['VIN', report.vehicle.vin ? report.vehicle.vin + (report.vehicle.vin_redacted ? ' (redacted)' : '') : 'Not recorded'],
+        ['Evidence refs', report.vehicle.evidence_refs.join(', ') || 'None recorded'],
+        ['Evidence quality', safeText(report.vehicle.evidence_quality, 'not recorded')],
+        ['Verification status', safeText(report.vehicle.verification_status, 'not recorded')],
+        ['Missing fields', report.vehicle.missing_fields.join(', ') || 'none recorded as missing']
+      ]),
+      h('label', { class: 'row small mt6 no-print', style: 'gap:6px' },
+        h('input', {
+          type: 'checkbox', checked: report.vehicle.vin_redacted,
+          onchange: function (ev) { state.session.redact_vin = ev.target.checked; saveSession(); render(); }
+        }),
+        h('span', { text: 'Redact VIN in exports (default on; VIN is stored locally only)' })
+      )
+    ));
+
+    // Connection summary
+    wrap.append(card('Connection summary',
+      kv([
+        ['Adapter', 'Not connected'], ['Protocol detected', 'Not reported — no adapter'],
+        ['Voltage', '— (not read)'], ['ECU count', '— (not read)'],
+        ['Supported PIDs', 'Not scanned'], ['Transport chosen', report.connection.transport_selected ? transportLabel(report.connection.transport_selected) : 'none']
+      ])
+    ));
+
+    // DTC table
+    if (report.dtcs.length) {
+      const rows = report.dtcs.map(function (d) {
+        return h('tr', {},
+          h('td', { class: 'code', text: d.code }),
+          h('td', { text: 'Marked by user — not read from ECU' }),
+          h('td', { text: d.description || 'No generic KB record — check OEM service data' }),
+          h('td', { text: 'Not read (no adapter)' }),
+          h('td', { text: 'Not confirmed' })
+        );
+      });
+      wrap.append(card('DTC summary',
+        h('div', { class: 'table-wrap' },
+          h('table', { class: 'data' },
+            h('caption', { text: 'Codes marked by the user from the generic knowledge base; no ECU read' }),
+            h('thead', {}, h('tr', {}, ['Code', 'Status', 'Description', 'Freeze frame', 'Vehicle confirmation'].map(function (t) { return h('th', { scope: 'col', text: t }); }))),
+            h('tbody', {}, rows)
+          )
+        ),
+        h('div', { class: 'row wrap mt6 no-print' }, h('button', { type: 'button', class: 'btn small', onclick: function () { go('codes'); } }, 'Edit codes'))
+      ));
+    } else {
+      wrap.append(card('DTC summary', h('div', { class: 'small muted', text: 'No DTCs marked for this session.' })));
+    }
+
+    // Possible vs confirmed
+    wrap.append(card('Possible vs vehicle-verified',
+      h('div', { class: 'grid2' },
+        subcard('Possible causes (not confirmed)',
+          report.possible_causes.length
+            ? report.possible_causes.map(function (pc) { return h('div', { class: 'small mt6', text: pc.code + ' · ' + pc.cause + ' — Possible cause — not confirmed' }); })
+            : h('div', { class: 'small muted', text: 'No possible causes listed.' })
+        ),
+        subcard('Vehicle-verified findings',
+          h('div', { class: 'small', text: 'No vehicle-verified findings recorded.' }),
+          h('div', { class: 'small muted mt6', text: 'Confirmed findings need a recorded test with a measured value and service limit (roadmap Step 6).' })
+        )
+      )
+    ));
+
+    // Tests / sensors
+    wrap.append(card('Sensor summary & recorded tests',
+      kv([
+        ['Live PID samples', 'None recorded — no adapter connected (roadmap Step 2)'],
+        ['Recorded tests', 'None recorded — test result recording is roadmap Step 6'],
+        ['Freeze frames', 'None recorded — Mode 02 belongs to the adapter layer (Step 4)']
+      ])
+    ));
+
+    // Limitations
+    wrap.append(card('Limitations — what was not read',
+      h('ul', { style: 'padding-left:18px;margin:0' }, report.limitations.map(function (lim) { return h('li', { class: 'small', text: lim }); })),
+      h('div', { class: 'small muted mt6', text: 'Not-read/unsupported items are listed explicitly and are never implied to be OK.' })
+    ));
+
+    // Sources
+    wrap.append(card('Sources & evidence',
+      kv([
+        ['Source refs', report.source_refs.join(', ') || 'None recorded'],
+        ['Evidence date', report.evidence_date],
+        ['KB confirmation rule', safeText(report.confirmation_rule)],
+        ['Privacy', (report.vehicle.vin_redacted ? 'VIN redacted in exports' : 'VIN included in exports') + ' · no location recorded · local only']
+      ])
+    ));
+
+    const note = h('div', { class: 'small muted', id: 'reportActionNote', 'aria-live': 'polite' });
+    wrap.append(card('Export',
+      h('div', { class: 'row wrap no-print' },
+        h('button', { type: 'button', class: 'btn small', onclick: function () {
+          downloadText(report.report_id + '.json', JSON.stringify(report, null, 2) + '\n', 'application/json');
+          note.textContent = 'JSON export generated.';
+        } }, 'Export JSON'),
+        h('button', { type: 'button', class: 'btn small', onclick: function () {
+          downloadText(report.report_id + '.md', reportMarkdown(report), 'text/markdown');
+          note.textContent = 'Markdown export generated.';
+        } }, 'Export Markdown'),
+        h('button', { type: 'button', class: 'btn small', onclick: function () { window.print(); } }, 'Print / Save PDF'),
+        h('button', { type: 'button', class: 'btn small', onclick: function () { copyText(reportSummaryText(report), note); } }, 'Copy summary')
+      ),
+      note,
+      h('div', { class: 'small muted mt6', text: 'Exports are deterministic from the local session. VIN is masked by default; location is not recorded.' })
+    ));
+    wrap.append(h('div', { class: 'small muted', text: report.disclaimer }));
+    return wrap;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// App shell
+// ---------------------------------------------------------------------------
+function render() {
+  const view = document.getElementById('view');
+  const renderers = {
+    vehicle: renderVehicle, connect: renderConnect, live: renderLive, codes: renderCodes,
+    map: renderMap, explain: renderExplain, report: renderReport
+  };
+  view.textContent = '';
+  try {
+    const node = (renderers[state.screen] || renderVehicle)();
+    if (node) view.append(node);
+  } catch (err) {
+    view.append(card('App error', h('div', { class: 'alert err', role: 'alert', text: String((err && err.message) || err) })));
+  }
+  updateNav();
+  updateDataStatus();
+}
+
+function updateDataStatus() {
+  const ids = Object.keys(DATA_PATHS);
+  const ready = ids.filter(function (id) { const d = state.datasets[id]; return d && d.status === 'ready'; });
+  const errors = ids.filter(function (id) { const d = state.datasets[id]; return d && d.status === 'error'; });
+  const summary = document.getElementById('dataSummary');
+  summary.textContent = 'Data status: ' + ready.length + '/' + ids.length + ' ready' + (errors.length ? ' · ' + errors.length + ' error' + (errors.length > 1 ? 's' : '') : '') + ' · local read-only JSON';
+  const body = document.getElementById('dataStatusBody');
+  body.textContent = '';
+  for (const id of ids) {
+    const d = state.datasets[id] || { status: 'idle', path: DATA_PATHS[id] };
+    const st = d.status;
+    const tone = st === 'ready' ? 'ok' : st === 'error' ? 'err' : st === 'loading' ? 'info' : '';
+    body.append(h('div', { class: 'row spread small' },
+      h('span', {}, h('strong', { text: id }), ' ', h('span', { class: 'mono', text: d.path })),
+      h('span', { class: 'badge ' + tone, text: st })
+    ));
+    if (st === 'error') {
+      body.append(h('div', { class: 'row spread small' },
+        h('span', { class: 'muted', text: 'Error: ' + (d.error || 'unknown') }),
+        h('button', { type: 'button', class: 'btn small', onclick: function () { reloadDataset(id); } }, 'Retry')
+      ));
+    } else if (st === 'idle') {
+      body.append(h('div', { class: 'small muted', text: 'Loaded on demand.' }));
+    }
+  }
+  const anyRetryable = ids.some(function (id) { const d = state.datasets[id]; return !d || d.status === 'idle' || d.status === 'error'; });
+  if (anyRetryable) {
+    body.append(h('button', { type: 'button', class: 'btn small mt6', onclick: function () { loadAll(); } }, 'Load all data files'));
+  }
+}
+
+function boot() {
+  document.querySelectorAll('#mainTabs [data-screen]').forEach(function (btn) {
+    btn.addEventListener('click', function () { go(btn.dataset.screen); });
+  });
+  document.querySelectorAll('#bottomNav [data-bottom]').forEach(function (btn) {
+    btn.addEventListener('click', function () { go(btn.dataset.bottom); });
+  });
+  document.getElementById('mainTabs').addEventListener('keydown', function (ev) {
+    if (['ArrowRight', 'ArrowLeft', 'Home', 'End'].indexOf(ev.key) === -1) return;
+    const tabs = Array.from(document.querySelectorAll('#mainTabs [data-screen]'));
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    ev.preventDefault();
+    let n = i;
+    if (ev.key === 'ArrowRight') n = (i + 1) % tabs.length;
+    if (ev.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+    if (ev.key === 'Home') n = 0;
+    if (ev.key === 'End') n = tabs.length - 1;
+    tabs[n].focus();
+  });
+  window.addEventListener('hashchange', applyHash);
+  for (const id of Object.keys(DATA_PATHS)) {
+    state.datasets[id] = { status: CORE.includes(id) ? 'loading' : 'idle', path: DATA_PATHS[id] };
+  }
+  applyHash();
+  render();
+  Promise.all(CORE.map(function (id) { return fetchDataset(id); })).then(render);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+
+// Expose helpers for manual verification (used only in the browser console).
+Object.assign(window.__diagnosticsApp, {
+  buildReport: buildReport,
+  reportMarkdown: reportMarkdown,
+  reportSummaryText: reportSummaryText,
+  maskVin: maskVin,
+  vinIssue: vinIssue,
+  go: go,
+  openExplain: openExplain,
+  markCode: markCode,
+  unmarkCode: unmarkCode
+});
+</script>
+</body>
+</html>

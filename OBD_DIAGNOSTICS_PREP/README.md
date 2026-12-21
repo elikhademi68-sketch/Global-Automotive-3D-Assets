@@ -9,8 +9,9 @@ under `OBD_DIAGNOSTICS_PREP/` plus one dedicated workflow
 
 Evidence date: 2026-12-18. Status: Phase 1 preparation and Phase 2 validation,
 asset intelligence, DTC expansion, compatibility evidence, architecture, roadmap
-and browser verification deliverables are complete. Production integration has
-not started; Phase 2 readiness review is the gate.
+and browser verification deliverables are complete. Roadmap Step 1 (read-only
+data wiring page in `OBD_DIAGNOSTICS_PREP/app/`) is implemented; the adapter
+layer (Step 2) and later production integration have not started.
 
 ## Read first
 
@@ -37,6 +38,11 @@ not started; Phase 2 readiness review is the gate.
 - [`ARCHITECTURE_INTEGRATION.md`](ARCHITECTURE_INTEGRATION.md) — integration-ready
   architecture: module map, data contracts, adapter/protocol design, evidence and
   diagnostic reasoning, asset integration, rollout phases and open questions.
+- [`app/index.html`](app/index.html) and [`app/README.md`](app/README.md) — the
+  read-only diagnostics page (roadmap Step 1 data wiring): the seven screens
+  connected to the committed Workstream A-D JSON, with per-file load status,
+  evidence badges and JSON/Markdown report export. No adapter and no remote
+  script; validate with `python3 OBD_DIAGNOSTICS_PREP/tools/validate_app.py`.
 - [`reports/EVIDENCE_REPORT.md`](reports/EVIDENCE_REPORT.md) — consolidated evidence
   register, what is verified/repository-record/secondary/missing, conflicts and
   limitations.
@@ -125,6 +131,10 @@ python3 OBD_DIAGNOSTICS_PREP/tools/phase2_audit_assets.py
 python3 OBD_DIAGNOSTICS_PREP/tools/phase2_expand_dtc.py --obdex .phase2_cache/obdex_generic.min.json
 python3 OBD_DIAGNOSTICS_PREP/tools/phase2_build_compatibility_matrix.py
 python3 OBD_DIAGNOSTICS_PREP/tools/phase2_validate.py
+
+# Step 1 app wiring (standard library only)
+python3 OBD_DIAGNOSTICS_PREP/tools/validate_app.py
+python3 -m unittest tests.test_diagnostics_app
 ```
 
 The Phase 2 validation run passed with 12/12 schema checks, 0 errors and 0 warnings

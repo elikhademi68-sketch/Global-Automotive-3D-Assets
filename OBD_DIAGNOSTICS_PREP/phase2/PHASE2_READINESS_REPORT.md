@@ -151,8 +151,10 @@ are in `BROWSER_VERIFICATION_REPORT.md`.
 5. **Iran vehicle evidence gaps:** 26 of 37 vehicles have no ECU/protocol
    evidence; evidence for the other 11 is low applicability; Peugeot table is
    global, not Iran-built ECU calibration; EF4/Runna conflict remains.
-6. **No production UI/adapter/session/report code yet.** Phase 2 architecture
-   and UX specs are implementation-ready, not implemented.
+6. **No adapter, live session or test-confirmation code yet.** Roadmap Step 1
+   read-only data wiring is implemented in `OBD_DIAGNOSTICS_PREP/app/index.html`
+   (the seven screens read the committed preparation JSON; no adapter, no live
+   values, no confirmation); Steps 2-10 are still future work.
 7. **Screenshot note:** phone heading first line appears blurred from the mobile
    capture overlay; DOM shows normal header layout, not a page bug.
 
