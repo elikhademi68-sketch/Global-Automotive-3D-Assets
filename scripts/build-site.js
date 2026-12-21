@@ -34,7 +34,7 @@ const HTML_PAGES = [
   'OBD_DIAGNOSTICS_PREP/app/README.md'
 ];
 
-const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist', '.phase2_cache']);
 
 function copyOne(rel) {
   const src = path.join(ROOT, rel);
