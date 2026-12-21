@@ -331,17 +331,19 @@ Shareable filter links: `?brand=`, `?vehicle=`, `?year=`, `?category=`,
 ## Publishing the site
 
 `npm run build` writes a slim `dist/` (the home page, viewer, garage, diagnostics
-app, wireframes and every JSON data file) for the published site; it is about
-46 MB, far under FreeMilk's 100 MB limit, because GLBs, preview images,
-photographs and audio are loaded from this repository's `main` branch on
+app, wireframes and the JSON data files the pages fetch) for the published site;
+it is about 40 MB, far under FreeMilk's 100 MB / 2,000-file published-site
+limits, because GLBs, preview images, photographs, audio and per-asset
+`metadata.json` files are loaded from this repository's `main` branch on
 raw.githubusercontent.com. The build script fails if `dist/` would ever exceed
 100 MB. `dist/` is ignored by git; run `node scripts/build-site.js` locally to
-inspect it. Binary 3D, audio and preview payloads are also ignored by
-`.gitignore` and `export-ignore` in `.gitattributes` (they stay tracked in git;
-asset workflows use `git add -f`), so FreeMilk's source upload is around 50 MB
-even before the build step. The 64 generated audio spectrogram PNGs (32.4 MB) are
-not stored: they are rendered on demand by `acquire_sounds.py --verify-existing`
-(see `OBD_AUTOMOTIVE_AUDIO/19_SPECTROGRAMS/README.md`).
+inspect it. Those binary payloads, `assets/`, `OBD_AUTOMOTIVE_AUDIO/` and
+`metadata.json` are also ignored by `.gitignore` and `export-ignore` in
+`.gitattributes` (they stay tracked in git; asset workflows use `git add -f`), so
+the source upload stays under 2,000 files and 50 MB even before the build step.
+The 64 generated audio spectrogram PNGs (32.4 MB) are not stored: they are
+rendered on demand by `acquire_sounds.py --verify-existing` (see
+`OBD_AUTOMOTIVE_AUDIO/19_SPECTROGRAMS/README.md`).
 
 ## Next steps
 

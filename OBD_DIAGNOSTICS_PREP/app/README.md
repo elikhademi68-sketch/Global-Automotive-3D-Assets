@@ -10,8 +10,9 @@ static page with no build step, no adapter API and no remote script.
 - In FreeMilk, tap **Run**: `npm run build` writes a slim `dist/` (the hub page,
   viewer, garage, diagnostics app and every `.json` data file) and the preview
   serves that, so the upload stays well under the 100 MB published-site limit.
-  Preview images, GLBs and photographs are loaded from the repository's `main`
-  branch on raw.githubusercontent.com (as in `viewer/index.html`).
+  Preview images, GLBs, photographs and per-asset `metadata.json` files are
+  loaded from the repository's `main` branch on raw.githubusercontent.com (as in
+  `viewer/index.html`).
 - Through raw.githack (same host used for the wireframe review):
   `https://raw.githack.com/elikhademi68-sketch/Global-Automotive-3D-Assets/workstream/obd-ai-diagnostics-prep/OBD_DIAGNOSTICS_PREP/app/index.html`
 - Through any static server that serves the repository root:

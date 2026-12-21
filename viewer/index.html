@@ -242,6 +242,15 @@ function previewUrl(entry) {
   if (!path) return null;
   return RAW_BASE + path.split('/').map(encodeURIComponent).join('/');
 }
+// Per-asset metadata.json files are not part of the slim published upload (they
+// would take the site over FreeMilk's 2,000-file limit), so they are read from
+// the repository's main branch, like previews and GLBs.
+function rawFileUrl(path) {
+  const value = String(path || '');
+  if (!value) return '';
+  if (/^https?:/.test(value)) return value;
+  return RAW_BASE + value.split('/').map(encodeURIComponent).join('/');
+}
 const state = window.__viewerState = {
   status: 'booting', meshoptReady: false, loaded: null, error: null,
   sizeMeters: null, meshes: null, materials: null, textures: null, picked: null,
@@ -1359,7 +1368,7 @@ async function loadMetadata(entry, record) {
   $('meta').textContent = '';
   if (!entry.metadata_path) return null;
   try {
-    const res = await fetch('../' + entry.metadata_path, { cache: 'no-store' });
+    const res = await fetch(rawFileUrl(entry.metadata_path), { cache: 'no-store' });
     if (!res.ok) return null;
     const meta = await res.json();
     const units = meta.units_and_dimensions || {};
@@ -1487,7 +1496,7 @@ async function measureAsset(entry) {
   let meta = null;
   if (entry.metadata_path) {
     try {
-      const res = await fetch('../' + entry.metadata_path, { cache: 'no-store' });
+      const res = await fetch(rawFileUrl(entry.metadata_path), { cache: 'no-store' });
       if (res.ok) meta = await res.json();
     } catch (err) { meta = null; }
   }

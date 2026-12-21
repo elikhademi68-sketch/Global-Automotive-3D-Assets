@@ -19,6 +19,9 @@
 
 # Published-site source archives only need HTML and JSON; the binary 3D, audio
 # and preview payloads load from raw.githubusercontent.com on main.
+assets/ export-ignore
+OBD_AUTOMOTIVE_AUDIO/ export-ignore
+metadata.json export-ignore
 *.glb export-ignore
 *.gltf export-ignore
 *.bin export-ignore
