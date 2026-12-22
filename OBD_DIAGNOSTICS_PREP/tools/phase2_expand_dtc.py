@@ -381,7 +381,7 @@ def build_added_record(obdex_entry: dict[str, Any]) -> dict[str, Any]:
                 "cause": label,
                 "likelihood": "possible",
                 "confirmed": False,
-                "obdex_likelihood": item.get("likelihood"),
+                "obdex_likelihood": item.get("likelihood") if item.get("likelihood") in ("high", "medium", "low") else None,
                 "source": "OBDex",
             })
     components = []
@@ -442,6 +442,29 @@ def main() -> int:
         extras = sorted(c for c, r in reviewed_obdex.items() if c.startswith(prefix) and c not in base_codes and c not in seed)
         seed.extend(extras[:20])
 
+    # Phase 4 expansion: every reviewed OBDex generic-range P0xx code with a
+    # stated cause (the KB schema requires at least one possible cause) is added.
+    # Base and earlier curated records are preserved unchanged.
+    p0_added_window = []
+    p0_skipped_no_cause = []
+    for code in sorted(reviewed_obdex):
+        if not (len(code) == 5 and code.startswith("P0")):
+            continue
+        if code in base_codes or code in seed:
+            continue
+        entry = reviewed_obdex[code]
+        causes_present = any(
+            isinstance(item, dict)
+            and isinstance(item.get("label"), dict)
+            and bool((item.get("label") or {}).get("en"))
+            for item in (entry.get("common_causes") or [])
+        )
+        if causes_present:
+            p0_added_window.append(code)
+        else:
+            p0_skipped_no_cause.append(code)
+    seed.extend(p0_added_window)
+
     added: list[dict[str, Any]] = []
     missing_seed: list[str] = []
     for code in seed:
@@ -462,8 +485,8 @@ def main() -> int:
         "generated_by": "OBD_DIAGNOSTICS_PREP/tools/phase2_expand_dtc.py",
         "generated_on": date.today().isoformat(),
         "evidence_date": "2026-12-18",
-        "title": "Expanded generic DTC knowledge base (base 36 + OBDex-reviewed records)",
-        "note": "Base records are preserved unchanged. Added records use reviewed OBDex generic entries with their cited sources and reviewed date. Every cause remains a possible cause (confirmed=false) and every confirmed_fault is null. Not vehicle-specific; exact OEM definitions can differ.",
+        "title": "Expanded generic DTC knowledge base (base 36 + OBDex-reviewed generic records)",
+        "note": "Base records are preserved unchanged. Added records use reviewed OBDex generic entries with their cited sources and reviewed date. Every cause remains a possible cause (confirmed=false) and every confirmed_fault is null. P0xx generic-range codes from the reviewed OBDex dataset are included when they have a stated cause. Not vehicle-specific; exact OEM definitions can differ.",
         "confirmation_rule": base.get("confirmation_rule"),
         "source_ids": sorted(set(base.get("source_ids") or []) | {"src-obdex-generic-database"}),
         "scope": {
@@ -473,7 +496,9 @@ def main() -> int:
             "seed_codes_missing_from_obdex": len(missing_seed),
             "obdex_total_codes": len(obdex_by_code),
             "obdex_reviewed_codes": len(reviewed_obdex),
-            "not_covered": "This expanded KB is a curated generic subset, not all 9,533 OBDex codes. B/C/U selection is the first 20 OBDex reviewed codes per B0/C0/U0 prefix plus the curated P list. No OEM-specific P1/P2/P3 codes are added beyond generic OBDex entries.",
+            "p0_generic_codes_with_stated_cause_added_in_phase4": len(p0_added_window),
+            "p0_generic_codes_without_stated_cause_skipped": len(p0_skipped_no_cause),
+            "not_covered": "This expanded KB is a curated generic subset, not all 9,533 OBDex codes. Phase 4 adds the reviewed OBDex P0xx generic-range codes that have a stated cause, plus the earlier curated P list and first 20 OBDex reviewed codes per B0/C0/U0 prefix. No OEM-specific P1/P2/P3 codes are added beyond generic OBDex entries.",
         },
         "records": records,
     }
@@ -612,7 +637,7 @@ def main() -> int:
         },
         "notes": [
             "Coverage is measured against all reviewed OBDex generic codes; it is not a claim of OEM completeness.",
-            "The expanded KB is a curated subset, not all 9,533 codes.",
+            "The expanded KB is a curated subset, not all 9,533 codes; Phase 4 adds the reviewed P0xx generic-range codes that state at least one possible cause.",
             "OBDex sources were not re-fetched; every record keeps its reviewed date and first three source URLs.",
             "Generic causes remain possible causes; no confirmed fault exists.",
         ],
@@ -625,9 +650,9 @@ def main() -> int:
         "",
         f"Generated: {cov_out['generated_on']}. Evidence date: 2026-12-18.",
         "",
-        f"Base KB: **{len(base_records)}** records. Expanded Phase 2 KB: **{len(records)}** records ({len(added)} added). OBDex reviewed generic codes available: **{len(reviewed_obdex)}**.",
+        f"Base KB: **{len(base_records)}** records. Expanded Phase 4 KB: **{len(records)}** records ({len(added)} added). OBDex reviewed generic codes available: **{len(reviewed_obdex)}**.",
         "",
-        "The expanded KB is a curated generic subset built from OBDex reviewed entries (CC0). Every added entry keeps `confirmed_fault: null` and `confirmed: false` on every possible cause. OBDex sources were not re-fetched by this workstream.",
+        "Phase 4 adds every reviewed OBDex P0xx generic-range code that states at least one possible cause; codes without a stated cause are skipped so the schema's possible-cause requirement is not filled with invented text. Every added entry keeps `confirmed_fault: null` and `confirmed: false` on every possible cause. OBDex sources were not re-fetched by this workstream.",
         "",
         "## Coverage by category against OBDex reviewed codes",
         "",
