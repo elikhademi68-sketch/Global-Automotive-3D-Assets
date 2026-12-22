@@ -154,7 +154,8 @@ test('ELM327 reports an ECU timeout explicitly and keeps malformed responses dis
   elm.detach();
   const partial = parseObdResponse('41 0C 0D\r\r>', { command: '010C' });
   assert.equal(partial.status, 'ok');
-  assert.equal(partial.payloads[0].bytes.length, 4);
+  assert.equal(partial.payloads[0].bytes.length, 3);
+  assert.equal(decodePid('0C', partial.payloads[0].bytes.slice(2)).value, null);
   const malformed = parseElmResponse('41 0C XY\r\r>', { command: '010C' });
   assert.ok(Array.isArray(malformed.dataLines));
   const unsupported = parseElmResponse('61 00\r\r>', { command: '0600' });

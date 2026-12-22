@@ -594,7 +594,10 @@ export function detectSourceConflicts(sources) {
         if (shared >= 2 && items[i].value !== items[j].value) overlaps = true;
       }
     }
-    if (overlaps) conflicts.push({ unit, values: distinct, sources: items.slice(0, 6), note: 'The returned snippets state different ' + unit + ' values in a similar context. Treat this as a potential conflict to verify in the cited pages, not a resolved fact.' });
+    if (overlaps) {
+      const displayUnit = items[0] && items[0].unit ? items[0].unit : unit;
+      conflicts.push({ unit: displayUnit, values: distinct, sources: items.slice(0, 6), note: 'The returned snippets state different ' + displayUnit + ' values in a similar context. Treat this as a potential conflict to verify in the cited pages, not a resolved fact.' });
+    }
   }
   return conflicts;
 }
