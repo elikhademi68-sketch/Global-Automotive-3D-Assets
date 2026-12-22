@@ -564,7 +564,7 @@ def process_global_candidate(cand: dict[str, Any], staging: Path, args: argparse
     filename = f"{base.slug(brand)}_{base.slug(model)}_{year_label}_{base.slug(variant)}.glb"
     if len(filename) > 180:
         filename = f"{base.slug(brand)}_{base.slug(model)[:90]}_{year_label}_{base.slug(variant)}.glb"
-    staging_path = staging / (base.lower_slug(asset_id) or "asset") + ".glb"
+    staging_path = staging / ((base.lower_slug(asset_id) or "asset") + ".glb")
     staging_path.write_bytes(data)
     groups = availability_groups(licence["licence"], licence["commercial_use_allowed"],
                                  licence["attribution_required"], licence["share_alike_required"])
@@ -1318,6 +1318,7 @@ def main() -> int:
         "by_availability_group": dict(sorted(by_availability.items())),
         "by_year": dict(sorted(by_year.items())), "by_generation": dict(sorted(by_generation.items())),
         "sources": src_entries, "source_discovery": sources_report,
+        "source_meta": source_meta,
         "vehicles": [{k: v for k, v in r.items() if not str(k).startswith("_")} for r in all_records],
         "rejected": rejections, "duplicates": duplicates,
         "catalog": {"entries": len(catalog), "covered": len(covered), "missing": len(missing), **catalog_meta},
