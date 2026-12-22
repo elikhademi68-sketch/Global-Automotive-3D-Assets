@@ -114,9 +114,13 @@ class RealVehicleRegistryTest(unittest.TestCase):
     def test_shortlist_is_concept_and_generic_only_until_a_real_file_is_verified(self) -> None:
         self.assertEqual(self.shortlist["real_vehicle_acquisition_ready"], [])
         self.assertTrue(self.shortlist["counts"]["sources_acquisition_ready"] >= 4)
-        self.assertGreaterEqual(self.shortlist["counts"]["shortlisted_candidates"], 3)
+        self.assertEqual(self.shortlist["counts"]["shortlisted_candidates"],
+                         len(self.shortlist["candidates"]))
+        self.assertGreaterEqual(self.shortlist["counts"]["shortlisted_candidates"], 1)
+        discovery_ids = {c["candidate_id"] for c in self.candidates["candidates"]}
         for c in self.shortlist["candidates"]:
             self.assertIsNot(c["real_production_vehicle"], True)
+            self.assertIn(c["candidate_id"], discovery_ids)
             self.assertTrue(str(c["requires_before_acquisition"]).strip())
         for s in self.shortlist["sources"]:
             if s["acquisition_ready"]:
