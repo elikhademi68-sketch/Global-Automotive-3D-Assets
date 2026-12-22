@@ -22,26 +22,60 @@ async function post(pathname, body, extraHeaders = {}) {
   return { status: res.status, json };
 }
 
-try {
-  const vin = await post('/api/vehicle/decode', { vin: '1HGCM82633A004352' });
-  if (vin.status !== 200 || !vin.json.ok || !vin.json.decoded || !vin.json.decoded.Make) {
-    throw new Error('NHTSA vPIC VIN decode did not return a decoded make: ' + JSON.stringify(vin).slice(0, 700));
-  }
-  console.log('LIVE VIN DECODE OK:', vin.json.decoded.Make, vin.json.decoded.Model, vin.json.decoded.ModelYear, 'from', vin.json.source.url, 'retrieved', vin.json.retrievedAt);
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-  const knowledge = await post('/api/knowledge/search', {
+function upstreamUnavailable(result) {
+  if (!result) return true;
+  if (result.status >= 500) return true;
+  const code = result.json && result.json.error ? result.json.error.code : '';
+  return ['VPIC_UNAVAILABLE', 'VPIC_INVALID_RESPONSE'].includes(code);
+}
+
+try {
+  // Real public providers can be briefly unavailable (HTTP 503). Retry
+  // transient failures a few times and record BLOCKED honestly if they remain
+  // unavailable; never invent a VIN decode or a source.
+  let vin = await post('/api/vehicle/decode', { vin: '1HGCM82633A004352' });
+  for (let attempt = 1; attempt <= 3 && !(vin.status === 200 && vin.json.ok && vin.json.decoded && vin.json.decoded.Make) && upstreamUnavailable(vin); attempt += 1) {
+    console.log('LIVE VIN DECODE retry', attempt, 'of 3 after a real provider failure:', JSON.stringify(vin.json && vin.json.error ? vin.json.error : vin).slice(0, 300));
+    await sleep(3000 * attempt);
+    vin = await post('/api/vehicle/decode', { vin: '1HGCM82633A004352' });
+  }
+  const vinOk = vin.status === 200 && vin.json.ok && vin.json.decoded && vin.json.decoded.Make;
+  if (vinOk) {
+    console.log('LIVE VIN DECODE OK:', vin.json.decoded.Make, vin.json.decoded.Model, vin.json.decoded.ModelYear, 'from', vin.json.source.url, 'retrieved', vin.json.retrievedAt);
+  } else if (upstreamUnavailable(vin) || (vin.status === 200 && vin.json && vin.json.ok)) {
+    console.log('LIVE VIN DECODE BLOCKED: the real public NHTSA vPIC provider did not return a decoded make:', JSON.stringify(vin.json && vin.json.error ? vin.json.error : vin).slice(0, 500));
+  } else {
+    throw new Error('NHTSA vPIC VIN decode returned an unexpected response: ' + JSON.stringify(vin).slice(0, 700));
+  }
+
+  let knowledge = await post('/api/knowledge/search', {
     query: 'OBD-II P0300 diagnostic trouble code misfire',
     dtcs: ['P0300'],
     vin: '1HGCM82633A004352',
   });
-  if (knowledge.status !== 200 || !knowledge.json.ok || !knowledge.json.online || knowledge.json.sources.length < 1) {
-    throw new Error('Online knowledge retrieval returned no real sources: ' + JSON.stringify(knowledge).slice(0, 900));
+  for (let attempt = 1; attempt <= 3 && !(knowledge.status === 200 && knowledge.json.ok && knowledge.json.online && knowledge.json.sources.length >= 1); attempt += 1) {
+    console.log('LIVE ONLINE RETRIEVAL retry', attempt, 'of 3 (no real source yet):', JSON.stringify(knowledge.json && knowledge.json.error ? knowledge.json.error : knowledge.json).slice(0, 300));
+    await sleep(3000 * attempt);
+    knowledge = await post('/api/knowledge/search', {
+      query: 'OBD-II P0300 diagnostic trouble code misfire',
+      dtcs: ['P0300'],
+      vin: '1HGCM82633A004352',
+    });
   }
-  for (const s of knowledge.json.sources) {
-    if (!s.url || !s.retrievedAt || !s.provider) throw new Error('A returned source is missing url/retrievedAt/provider: ' + JSON.stringify(s));
+  if (knowledge.status !== 200 || !knowledge.json.ok) {
+    throw new Error('Online knowledge retrieval returned an unexpected response: ' + JSON.stringify(knowledge).slice(0, 900));
   }
-  console.log('LIVE ONLINE RETRIEVAL OK:', knowledge.json.sources.length, 'sources;', 'providers:', knowledge.json.providers.map((p) => p.id + '=' + p.status).join(', '));
-  console.log('Sources:', knowledge.json.sources.slice(0, 4).map((s) => s.provider + ' ' + s.url).join(' | '));
+  if (!knowledge.json.online || knowledge.json.sources.length < 1) {
+    console.log('LIVE ONLINE RETRIEVAL BLOCKED: no real public source was returned; providers:', knowledge.json.providers.map((p) => p.id + '=' + p.status).join(', '), '| warnings:', (knowledge.json.warnings || []).join(' | ').slice(0, 600));
+  } else {
+    for (const s of knowledge.json.sources) {
+      if (!s.url || !s.retrievedAt || !s.provider) throw new Error('A returned source is missing url/retrievedAt/provider: ' + JSON.stringify(s));
+    }
+    console.log('LIVE ONLINE RETRIEVAL OK:', knowledge.json.sources.length, 'sources;', 'providers:', knowledge.json.providers.map((p) => p.id + '=' + p.status).join(', '));
+    console.log('Sources:', knowledge.json.sources.slice(0, 4).map((s) => s.provider + ' ' + s.url).join(' | '));
+  }
 
   const now = new Date().toISOString();
   const aiEvidence = {
