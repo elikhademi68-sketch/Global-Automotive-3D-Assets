@@ -1,6 +1,6 @@
 # Asset Intelligence Audit — Phase 2
 
-Generated: 2026-12-21. Evidence date: 2026-12-18.
+Generated: 2026-12-22. Evidence date: 2026-12-18.
 
 Reads `ASSET_INDEX.json` and the committed `data/components/*.json` records read-only. No GLB was downloaded, re-hashed or re-validated by this audit.
 
