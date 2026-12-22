@@ -10,9 +10,14 @@
 //
 // So dist/ carries only:
 //   - the HTML pages (home page, viewer, garage, diagnostics app, wireframes);
-//   - every .json file in the repository (the data/ documents the pages fetch
-//     and every metadata.json they resolve by metadata_path);
+//   - the JSON documents the pages actually fetch (data/, ASSET_INDEX.json,
+//     exploded-view records, REAL_VEHICLE_ASSETS index/garage details);
 //   - ASSET_INDEX.json (the repo index the viewer and diagnostics app read).
+//
+// Per-asset metadata.json files under assets/, 03_GENERIC_AUTOMOTIVE_COMPONENTS/,
+// 04_CAD_ASSETS/ and 05_GLB_ASSETS/ are loaded from raw.githubusercontent.com
+// on main by viewer/index.html, so they are kept out of dist/ to stay under
+// FreeMilk's 2,000-file published-site limit.
 //
 // The script fails if dist/ would exceed 100 MB, so a growing data set cannot
 // break the published site unnoticed.
@@ -24,6 +29,12 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const MAX_MB = 100;
+const DIST_JSON_SKIP_PREFIXES = [
+  'assets/',
+  '03_GENERIC_AUTOMOTIVE_COMPONENTS/',
+  '04_CAD_ASSETS/',
+  '05_GLB_ASSETS/',
+];
 
 const HTML_PAGES = [
   'index.html',
@@ -92,7 +103,10 @@ for (const rel of appFiles) {
 
 const allFiles = [];
 walk('', allFiles);
-const jsonFiles = allFiles.filter((rel) => rel.toLowerCase().endsWith('.json'));
+const jsonFiles = allFiles.filter((rel) => {
+  if (!rel.toLowerCase().endsWith('.json')) return false;
+  return !DIST_JSON_SKIP_PREFIXES.some((prefix) => rel.startsWith(prefix));
+});
 for (const rel of jsonFiles) copyOne(rel);
 
 const bytes = totalBytes(DIST);
@@ -102,7 +116,7 @@ console.log(summary);
 if (mb > MAX_MB) {
   console.error(
     `The published site would be ${mb.toFixed(1)} MB, over the ${MAX_MB} MB limit. ` +
-    'Keep GLBs/audio out of dist/ (they load from raw.githubusercontent.com on main) ' +
+    'Keep GLBs/audio and per-asset metadata out of dist/ (they load from raw.githubusercontent.com on main) ' +
     'and trim unused JSON data before publishing.'
   );
   process.exit(1);
