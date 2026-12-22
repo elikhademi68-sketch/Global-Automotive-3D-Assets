@@ -1,0 +1,155 @@
+name: Global vehicle GLB acquisition
+
+on:
+  push:
+    branches: [workstream/obd-ai-diagnostics-prep]
+    paths:
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles.py"
+      - "GLOBAL_VEHICLE_ASSETS/README.md"
+      - ".github/workflows/global_vehicle_acquisition.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: global-vehicle-acquisition-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: global-vehicle-glb-v1
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  GH_REPO: elikhademi68-sketch/Global-Automotive-3D-Assets
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out the workstream branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read existing global release asset names
+        run: |
+          mkdir -p /tmp/global_vehicle_staging
+          if gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' > /tmp/existing_global_release_assets.txt 2>/dev/null; then
+            echo "Existing global release assets: $(wc -l < /tmp/existing_global_release_assets.txt)"
+          else
+            : > /tmp/existing_global_release_assets.txt
+            echo "No existing release for $RELEASE_TAG"
+          fi
+
+      - name: Run multi-source global discovery and acquisition
+        id: acquire
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python 07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles.py \
+            --release-tag "$RELEASE_TAG" \
+            --existing-release-assets-file /tmp/existing_global_release_assets.txt \
+            --staging-dir /tmp/global_vehicle_staging \
+            --workers 4
+
+      - name: Ensure the global GitHub Release exists
+        id: release
+        run: |
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" \
+              --title "Global vehicle GLB assets" \
+              --notes "Multi-source real and licensed global vehicle GLBs. See GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_ACQUISITION_REPORT.md. No model is X-Ray Ready." \
+              --target "$GITHUB_SHA"
+          fi
+
+      - name: Upload new GLB assets to the global GitHub Release
+        id: upload
+        run: |
+          python - <<'PY'
+          import json
+          import shutil
+          from pathlib import Path
+          doc = json.loads(Path("GLOBAL_VEHICLE_ASSETS/REPORTS/global_release_upload_files.json").read_text(encoding="utf-8"))
+          outdir = Path("/tmp/global_vehicle_upload")
+          if outdir.exists():
+              shutil.rmtree(outdir)
+          outdir.mkdir(parents=True, exist_ok=True)
+          paths = []
+          for item in doc.get("uploads", []):
+              src = Path(str(item.get("path") or ""))
+              name = str(item.get("asset_name") or "")
+              if src.is_file() and name:
+                  dst = outdir / name
+                  shutil.copyfile(src, dst)
+                  paths.append(str(dst))
+          Path("/tmp/global_upload_paths.txt").write_text("\n".join(paths), encoding="utf-8")
+          print(f"{len(paths)} global release asset file(s) to upload")
+          PY
+          if [ -s /tmp/global_upload_paths.txt ]; then
+            mapfile -t all < /tmp/global_upload_paths.txt
+            for ((i = 0; i < ${#all[@]}; i += 20)); do
+              chunk=("${all[@]:i:20}")
+              gh release upload "$RELEASE_TAG" "${chunk[@]}" --clobber
+            done
+          fi
+
+      - name: Verify every global manifest Release asset exists
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+          doc = json.loads(Path("GLOBAL_VEHICLE_ASSETS/REPORTS/global_release_asset_manifest.json").read_text(encoding="utf-8"))
+          keep = sorted({str(a.get("asset_name")) for a in doc.get("assets", []) if a.get("asset_name")})
+          release = set(subprocess.check_output(
+              ["gh", "release", "view", os.environ["RELEASE_TAG"], "--json", "assets", "--jq", ".assets[].name"],
+              text=True,
+          ).splitlines())
+          missing = [name for name in keep if name not in release]
+          print(f"Global release assets: {len(keep)} expected, {len(release)} present, {len(missing)} missing.")
+          if missing:
+              for name in missing[:30]:
+                  print("MISSING: " + name)
+              raise SystemExit(1)
+          PY
+
+      - name: Upload the global acquisition outputs as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-vehicle-acquisition-${{ github.run_id }}
+          path: |
+            GLOBAL_VEHICLE_ASSETS
+          if-no-files-found: warn
+
+      - name: Commit the global manifests, reports and index
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/workstream/obd-ai-diagnostics-prep'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A GLOBAL_VEHICLE_ASSETS 07_TOOLS_AND_CONVERSION/Real_Vehicles \
+            viewer/index.html garage/index.html tests/test_global_vehicle_acquisition.py \
+            .github/workflows/global_vehicle_acquisition.yml
+          if git diff --cached --quiet; then
+            echo "No global vehicle acquisition changes to commit."
+            exit 0
+          fi
+          git commit -m "feat(global-vehicles): expand multi-source vehicle GLB database and reports [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:workstream/obd-ai-diagnostics-prep; then exit 0; fi
+            git fetch origin workstream/obd-ai-diagnostics-prep
+            git rebase origin/workstream/obd-ai-diagnostics-prep || exit 1
+          done
+          echo "could not push the global vehicle acquisition commit after 5 attempts"
+          exit 1
+
+      - name: Fail when a global acquisition step failed
+        if: steps.acquire.outcome == 'failure' || steps.release.outcome == 'failure' || steps.upload.outcome == 'failure'
+        run: exit 1
