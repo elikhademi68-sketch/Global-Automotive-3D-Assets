@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "phase": "real_automotive_glb_master_collection",
   "milestone": "1",
-  "generated_on": "2026-12-22T11:02:13Z",
+  "generated_on": "2026-12-22T12:03:20Z",
   "evidence_date": "2026-12-21",
   "verification_mode": "remote API/HEAD/page metadata checks only; no 3D asset file downloaded",
   "project_vehicle_records": 852,
@@ -23,7 +23,7 @@
     "real_complete_vehicles_verified": 0,
     "real_x_ray_ready_vehicles": 0,
     "vehicles_without_real_model": 852,
-    "remote_errors": 4
+    "remote_errors": 7
   },
   "sources": [
     {
@@ -58,7 +58,7 @@
       "discovery_check": {
         "source_id": "khronos-gltf-sample-assets",
         "checked_url": "https://github.com/KhronosGroup/glTF-Sample-Assets",
-        "checked_on": "2026-12-22T11:01:53Z",
+        "checked_on": "2026-12-22T12:02:16Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -107,7 +107,7 @@
       "discovery_check": {
         "source_id": "khronos-gltf-sample-models-legacy",
         "checked_url": "https://github.com/KhronosGroup/glTF-Sample-Models",
-        "checked_on": "2026-12-22T11:01:54Z",
+        "checked_on": "2026-12-22T12:02:17Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -146,7 +146,7 @@
       "discovery_check": {
         "source_id": "nvidia-simready-parts",
         "checked_url": "https://github.com/codepawl/simready-glb",
-        "checked_on": "2026-12-22T11:01:54Z",
+        "checked_on": "2026-12-22T12:02:18Z",
         "ok": false,
         "http_status": 404,
         "error": "HTTP 404",
@@ -185,7 +185,7 @@
       "discovery_check": {
         "source_id": "kayquer-car-parts",
         "checked_url": "https://github.com/kayquer/car-parts-low-poly-3d-models",
-        "checked_on": "2026-12-22T11:01:55Z",
+        "checked_on": "2026-12-22T12:02:18Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -224,7 +224,7 @@
       "discovery_check": {
         "source_id": "kayquer-wheels-tires",
         "checked_url": "https://github.com/kayquer/car-wheels-tires-low-poly-3d-models",
-        "checked_on": "2026-12-22T11:01:55Z",
+        "checked_on": "2026-12-22T12:02:18Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -263,7 +263,7 @@
       "discovery_check": {
         "source_id": "mint-originals-ai",
         "checked_url": "https://mint.gg/free-3d-models/category/cars/vehicles",
-        "checked_on": "2026-12-22T11:01:56Z",
+        "checked_on": "2026-12-22T12:02:19Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -307,7 +307,7 @@
       "discovery_check": {
         "source_id": "polyhaven-models",
         "checked_url": "https://polyhaven.com/models",
-        "checked_on": "2026-12-22T11:01:56Z",
+        "checked_on": "2026-12-22T12:02:20Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -449,14 +449,14 @@
       "discovery_check": {
         "source_id": "ambientcg-catalogue",
         "checked_url": "https://ambientcg.com",
-        "checked_on": "2026-12-22T11:01:56Z",
-        "ok": true,
-        "http_status": 200,
-        "error": null,
-        "content_type": "text/html; charset=UTF-8",
+        "checked_on": "2026-12-22T12:02:20Z",
+        "ok": false,
+        "http_status": null,
+        "error": "<urlopen error timed out>",
+        "content_type": "",
         "final_url": "https://ambientcg.com",
-        "api_checked": true,
-        "assets_scanned": 50,
+        "api_checked": false,
+        "assets_scanned": 0,
         "car_named_assets": [],
         "match_count": 0
       }
@@ -490,7 +490,7 @@
       "discovery_check": {
         "source_id": "github-repository-search",
         "checked_url": "https://github.com/search",
-        "checked_on": "2026-12-22T11:01:58Z",
+        "checked_on": "2026-12-22T12:03:05Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -499,7 +499,12 @@
         "queries_run": 14,
         "api_checked": true,
         "candidates_found": 0,
-        "errors": []
+        "errors": [
+          {
+            "query": "real car engine gearbox 3d model glb",
+            "error": "HTTP 403"
+          }
+        ]
       }
     },
     {
@@ -531,7 +536,7 @@
       "discovery_check": {
         "source_id": "huggingface-dataset-search",
         "checked_url": "https://huggingface.co/datasets",
-        "checked_on": "2026-12-22T11:02:01Z",
+        "checked_on": "2026-12-22T12:03:09Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -576,7 +581,7 @@
       "discovery_check": {
         "source_id": "wikimedia-commons-3d",
         "checked_url": "https://commons.wikimedia.org",
-        "checked_on": "2026-12-22T11:02:02Z",
+        "checked_on": "2026-12-22T12:03:10Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -592,6 +597,10 @@
           },
           {
             "query": "filemime:application/sla automobile",
+            "error": "Search is currently too busy. Please try again later."
+          },
+          {
+            "query": "filemime:model/gltf-binary car",
             "error": "Search is currently too busy. Please try again later."
           },
           {
@@ -635,7 +644,7 @@
       "discovery_check": {
         "source_id": "opengameart",
         "checked_url": "https://opengameart.org",
-        "checked_on": "2026-12-22T11:02:02Z",
+        "checked_on": "2026-12-22T12:03:11Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -675,7 +684,7 @@
       "discovery_check": {
         "source_id": "blendswap",
         "checked_url": "https://blendswap.com",
-        "checked_on": "2026-12-22T11:02:03Z",
+        "checked_on": "2026-12-22T12:03:11Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -719,7 +728,7 @@
       "discovery_check": {
         "source_id": "sketchfab",
         "checked_url": "https://sketchfab.com",
-        "checked_on": "2026-12-22T11:02:03Z",
+        "checked_on": "2026-12-22T12:03:11Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -762,11 +771,11 @@
       "discovery_check": {
         "source_id": "free3d",
         "checked_url": "https://free3d.com",
-        "checked_on": "2026-12-22T11:02:04Z",
-        "ok": true,
-        "http_status": 200,
-        "error": null,
-        "content_type": "text/html; charset=UTF-8",
+        "checked_on": "2026-12-22T12:03:12Z",
+        "ok": false,
+        "http_status": 403,
+        "error": "HTTP 403",
+        "content_type": "",
         "final_url": "https://free3d.com"
       }
     },
@@ -806,11 +815,11 @@
       "discovery_check": {
         "source_id": "turbosquid",
         "checked_url": "https://www.turbosquid.com",
-        "checked_on": "2026-12-22T11:02:05Z",
-        "ok": true,
-        "http_status": 200,
-        "error": null,
-        "content_type": "text/html; charset=utf-8",
+        "checked_on": "2026-12-22T12:03:12Z",
+        "ok": false,
+        "http_status": 403,
+        "error": "HTTP 403",
+        "content_type": "",
         "final_url": "https://www.turbosquid.com"
       }
     },
@@ -850,7 +859,7 @@
       "discovery_check": {
         "source_id": "cgtrader",
         "checked_url": "https://www.cgtrader.com",
-        "checked_on": "2026-12-22T11:02:05Z",
+        "checked_on": "2026-12-22T12:03:12Z",
         "ok": true,
         "http_status": 202,
         "error": null,
@@ -894,7 +903,7 @@
       "discovery_check": {
         "source_id": "hum3d",
         "checked_url": "https://hum3d.com",
-        "checked_on": "2026-12-22T11:02:05Z",
+        "checked_on": "2026-12-22T12:03:12Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -936,7 +945,7 @@
       "discovery_check": {
         "source_id": "grabcad",
         "checked_url": "https://grabcad.com",
-        "checked_on": "2026-12-22T11:02:06Z",
+        "checked_on": "2026-12-22T12:03:13Z",
         "ok": false,
         "http_status": 403,
         "error": "HTTP 403",
@@ -976,7 +985,7 @@
       "discovery_check": {
         "source_id": "traceparts",
         "checked_url": "https://www.traceparts.com",
-        "checked_on": "2026-12-22T11:02:06Z",
+        "checked_on": "2026-12-22T12:03:13Z",
         "ok": false,
         "http_status": 403,
         "error": "HTTP 403",
@@ -1017,7 +1026,7 @@
       "discovery_check": {
         "source_id": "3dfindit",
         "checked_url": "https://www.3dfindit.com",
-        "checked_on": "2026-12-22T11:02:06Z",
+        "checked_on": "2026-12-22T12:03:13Z",
         "ok": false,
         "http_status": 403,
         "error": "HTTP 403",
@@ -1057,7 +1066,7 @@
       "discovery_check": {
         "source_id": "3dwarehouse",
         "checked_url": "https://3dwarehouse.sketchup.com",
-        "checked_on": "2026-12-22T11:02:06Z",
+        "checked_on": "2026-12-22T12:03:13Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -1093,7 +1102,7 @@
       "discovery_check": {
         "source_id": "oem-press-portals",
         "checked_url": "https://www.press.bmwgroup.com/global",
-        "checked_on": "2026-12-22T11:02:07Z",
+        "checked_on": "2026-12-22T12:03:13Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -1124,7 +1133,12 @@
         "real car engine gearbox 3d model glb"
       ],
       "repositories": [],
-      "errors": []
+      "errors": [
+        {
+          "query": "real car engine gearbox 3d model glb",
+          "error": "HTTP 403"
+        }
+      ]
     },
     "huggingface": {
       "queries": [
@@ -1155,6 +1169,10 @@
           "error": "Search is currently too busy. Please try again later."
         },
         {
+          "query": "filemime:model/gltf-binary car",
+          "error": "Search is currently too busy. Please try again later."
+        },
+        {
           "query": "filemime:application/octet-stream car 3d",
           "error": "Search is currently too busy. Please try again later."
         }
@@ -1166,7 +1184,7 @@
         "ok": true,
         "status": 200,
         "error": null,
-        "bytes_read": 65277,
+        "bytes_read": 65376,
         "term_counts": {
           "3d model": 0,
           "glb": 0,
@@ -1182,7 +1200,7 @@
         "ok": true,
         "status": 200,
         "error": null,
-        "bytes_read": 242198,
+        "bytes_read": 242265,
         "term_counts": {
           "3d model": 0,
           "glb": 0,
@@ -1198,7 +1216,7 @@
         "ok": true,
         "status": 200,
         "error": null,
-        "bytes_read": 18994,
+        "bytes_read": 18991,
         "term_counts": {
           "3d model": 0,
           "glb": 0,
@@ -1214,7 +1232,7 @@
         "ok": true,
         "status": 200,
         "error": null,
-        "bytes_read": 368896,
+        "bytes_read": 369465,
         "term_counts": {
           "3d model": 0,
           "glb": 0,
@@ -1259,10 +1277,10 @@
       },
       {
         "url": "https://press.kia.com",
-        "ok": true,
-        "status": 200,
-        "error": null,
-        "bytes_read": 1273,
+        "ok": false,
+        "status": 403,
+        "error": "HTTP 403",
+        "bytes_read": 0,
         "term_counts": {
           "3d model": 0,
           "glb": 0,
@@ -1890,6 +1908,21 @@
       "source_id": "nvidia-simready-parts",
       "url": "https://github.com/codepawl/simready-glb",
       "error": "HTTP 404"
+    },
+    {
+      "source_id": "ambientcg-catalogue",
+      "url": "https://ambientcg.com",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "source_id": "free3d",
+      "url": "https://free3d.com",
+      "error": "HTTP 403"
+    },
+    {
+      "source_id": "turbosquid",
+      "url": "https://www.turbosquid.com",
+      "error": "HTTP 403"
     },
     {
       "source_id": "grabcad",
