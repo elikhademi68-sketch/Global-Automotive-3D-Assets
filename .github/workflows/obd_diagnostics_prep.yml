@@ -110,6 +110,10 @@ jobs:
             node --check "$f"
           done
 
+      - name: Verify live public online retrieval and VIN decode
+        id: live_online
+        run: node OBD_DIAGNOSTICS_PREP/tools/live_online_check.mjs
+
       - name: Build the slim published site (dist/) and enforce the 100 MB limit
         id: site
         run: node scripts/build-site.js
@@ -135,5 +139,5 @@ jobs:
           exit 1
 
       - name: Fail when a validation or generation step failed
-        if: steps.phase1.outcome == 'failure' || steps.audit.outcome == 'failure' || steps.dtc.outcome == 'failure' || steps.matrix.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.app_architecture.outcome == 'failure' || steps.app_python_tests.outcome == 'failure' || steps.product_tests.outcome == 'failure' || steps.app_syntax.outcome == 'failure' || steps.site.outcome == 'failure'
+        if: steps.phase1.outcome == 'failure' || steps.audit.outcome == 'failure' || steps.dtc.outcome == 'failure' || steps.matrix.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.app_architecture.outcome == 'failure' || steps.app_python_tests.outcome == 'failure' || steps.product_tests.outcome == 'failure' || steps.app_syntax.outcome == 'failure' || steps.live_online.outcome == 'failure' || steps.site.outcome == 'failure'
         run: exit 1
