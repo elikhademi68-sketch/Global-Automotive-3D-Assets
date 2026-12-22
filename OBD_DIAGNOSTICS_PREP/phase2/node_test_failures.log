@@ -1,0 +1,246 @@
+TAP version 13
+# Subtest: PID decoders use the public OBD-II formulas and do not invent values
+ok 1 - PID decoders use the public OBD-II formulas and do not invent values
+  ---
+  duration_ms: 2.897608
+  type: 'test'
+  ...
+# Subtest: supported PID bitmaps round-trip and use the documented bit order
+not ok 2 - supported PID bitmaps round-trip and use the documented bit order
+  ---
+  duration_ms: 1.503245
+  type: 'test'
+  location: '/home/runner/work/Global-Automotive-3D-Assets/Global-Automotive-3D-Assets/tests/obd_product/protocol.test.mjs:33:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        '01',
+        '0C',
+        '0D',
+    -   '2F',
+    -   '4B'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '01'
+    1: '0C'
+    2: '0D'
+    3: '2F'
+    4: '4B'
+  actual:
+    0: '01'
+    1: '0C'
+    2: '0D'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/Global-Automotive-3D-Assets/Global-Automotive-3D-Assets/tests/obd_product/protocol.test.mjs:37:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: ELM327 text parser distinguishes data, NO DATA, errors and protocol metadata
+not ok 3 - ELM327 text parser distinguishes data, NO DATA, errors and protocol metadata
+  ---
+  duration_ms: 1.532389
+  type: 'test'
+  location: '/home/runner/work/Global-Automotive-3D-Assets/Global-Automotive-3D-Assets/tests/obd_product/protocol.test.mjs:40:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '41 0C 0D 48'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '41 0C 0D 48'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/Global-Automotive-3D-Assets/Global-Automotive-3D-Assets/tests/obd_product/protocol.test.mjs:43:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: multi-frame Mode 09 VIN and CAN framed payloads reassemble without inventing bytes
+not ok 4 - multi-frame Mode 09 VIN and CAN framed payloads reassemble without inventing bytes
+  ---
+  duration_ms: 325.894802
+  type: 'test'
+  location: '/home/runner/work/Global-Automotive-3D-Assets/Global-Automotive-3D-Assets/tests/obd_product/protocol.test.mjs:57:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'bytes')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/Global-Automotive-3D-Assets/Global-Automotive-3D-Assets/tests/obd_product/protocol.test.mjs:63:38)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ISO-TP / UDS codecs encode and decode single and multi-frame payloads
+ok 5 - ISO-TP / UDS codecs encode and decode single and multi-frame payloads
+  ---
+  duration_ms: 0.77213
+  type: 'test'
+  ...
+# Subtest: simulator adapter speaks ELM327 and OBD-II end to end
+not ok 6 - simulator adapter speaks ELM327 and OBD-II end to end
+  ---
+  duration_ms: 59.276258
+  type: 'test'
+  location: '/home/runner/work/Global-Automotive-3D-Assets/Global-Automotive-3D-Assets/tests/obd_product/protocol.test.mjs:96:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + null
+    - 'S1MULAT0R00000017'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'S1MULAT0R00000017'
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/Global-Automotive-3D-Assets/Global-Automotive-3D-Assets/tests/obd_product/protocol.test.mjs:123:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: clear guard blocks low voltage, missing confirmation and empty DTC lists
+ok 7 - clear guard blocks low voltage, missing confirmation and empty DTC lists
+  ---
+  duration_ms: 0.931789
+  type: 'test'
+  ...
+# Subtest: health reports real server capability state without exposing a key
+ok 8 - health reports real server capability state without exposing a key
+  ---
+  duration_ms: 49.370146
+  type: 'test'
+  ...
+# Subtest: static files, security headers and path traversal are handled
+ok 9 - static files, security headers and path traversal are handled
+  ---
+  duration_ms: 36.888168
+  type: 'test'
+  ...
+# Subtest: VIN decode calls NHTSA vPIC and validates the VIN
+ok 10 - VIN decode calls NHTSA vPIC and validates the VIN
+  ---
+  duration_ms: 18.168622
+  type: 'test'
+  ...
+# Subtest: online knowledge retrieval returns provider, URL and retrieval time, and reports failure honestly
+ok 11 - online knowledge retrieval returns provider, URL and retrieval time, and reports failure honestly
+  ---
+  duration_ms: 32.615706
+  type: 'test'
+  ...
+# Subtest: online AI uses the server key, never echoes it and enforces provider output shape
+ok 12 - online AI uses the server key, never echoes it and enforces provider output shape
+  ---
+  duration_ms: 20.130677
+  type: 'test'
+  ...
+# Subtest: online AI reports invalid upstream JSON, upstream HTTP errors and oversized bodies
+ok 13 - online AI reports invalid upstream JSON, upstream HTTP errors and oversized bodies
+  ---
+  duration_ms: 27.177568
+  type: 'test'
+  ...
+# Subtest: server reads AI_API_KEY from the environment and reports it in health
+ok 14 - server reads AI_API_KEY from the environment and reports it in health
+  ---
+  duration_ms: 7.564366
+  type: 'test'
+  ...
+# file:///home/runner/work/Global-Automotive-3D-Assets/Global-Automotive-3D-Assets/OBD_DIAGNOSTICS_PREP/app/core/session.mjs:334
+#       try { saved = this saveCurrentSession({ auto: true }); } catch (err) { this._log('Auto-save failed: ' + (err && err.message ? err.message : String(err))); }
+#                          ^^^^^^^^^^^^^^^^^^
+# SyntaxError: Unexpected identifier 'saveCurrentSession'
+#     at compileSourceTextModule (node:internal/modules/esm/utils:346:16)
+#     at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:110:18)
+#     at \#translate (node:internal/modules/esm/loader:559:20)
+#     at afterLoad (node:internal/modules/esm/loader:612:29)
+#     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:617:12)
+#     at \#createModuleJob (node:internal/modules/esm/loader:640:36)
+#     at \#getJobFromResolveResult (node:internal/modules/esm/loader:353:34)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:321:41)
+# Node.js v22.24.0
+# Subtest: tests/obd_product/session.test.mjs
+not ok 3 - tests/obd_product/session.test.mjs
+  ---
+  duration_ms: 59.888866
+  type: 'test'
+  location: '/home/runner/work/Global-Automotive-3D-Assets/Global-Automotive-3D-Assets/tests/obd_product/session.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: adapter discovery advertises real transports and a clearly labelled simulator
+ok 16 - adapter discovery advertises real transports and a clearly labelled simulator
+  ---
+  duration_ms: 30.253327
+  type: 'test'
+  ...
+# Subtest: Web Serial transport reports an honest unsupported error when the browser API is absent
+ok 17 - Web Serial transport reports an honest unsupported error when the browser API is absent
+  ---
+  duration_ms: 0.742105
+  type: 'test'
+  ...
+# Subtest: Web Serial transport connects, writes a command, receives a prompt and disconnects
+ok 18 - Web Serial transport connects, writes a command, receives a prompt and disconnects
+  ---
+  duration_ms: 12.012497
+  type: 'test'
+  ...
+# Subtest: Web Bluetooth transport is honest when unsupported and gives a clear error for a missing bridge URL
+ok 19 - Web Bluetooth transport is honest when unsupported and gives a clear error for a missing bridge URL
+  ---
+  duration_ms: 1.244662
+  type: 'test'
+  ...
+# Subtest: WebSocket bridge rejects ws:// on an HTTPS page as mixed content
+ok 20 - WebSocket bridge rejects ws:// on an HTTPS page as mixed content
+  ---
+  duration_ms: 0.393384
+  type: 'test'
+  ...
+# Subtest: simulator is deterministic enough for integration tests and is not a hardware claim
+ok 21 - simulator is deterministic enough for integration tests and is not a hardware claim
+  ---
+  duration_ms: 31.501577
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 16
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 472.335202
