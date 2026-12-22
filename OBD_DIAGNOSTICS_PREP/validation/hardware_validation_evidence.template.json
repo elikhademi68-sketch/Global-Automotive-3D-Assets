@@ -1,0 +1,31 @@
+{
+  "note": "TEMPLATE ONLY — not a test result. Copy to hardware_validation_evidence.json only after a real adapter/vehicle run and replace every null with recorded evidence. A simulator run is not hardware validation.",
+  "status": "not_run",
+  "performed": false,
+  "performed_at": null,
+  "tester": null,
+  "browser": null,
+  "transport": null,
+  "adapter_identity": null,
+  "protocol_raw": null,
+  "protocol_name": null,
+  "battery_voltage_v": null,
+  "vin_from_ecu": null,
+  "vin_decode_source_url": null,
+  "vin_decode_retrieved_at": null,
+  "dtc_modes": {
+    "stored": { "status": null, "codes": [] },
+    "pending": { "status": null, "codes": [] },
+    "permanent": { "status": null, "codes": [] }
+  },
+  "freeze_frame_returned": null,
+  "live_samples": null,
+  "online_retrieval": { "status": null, "providers": [], "sources": [] },
+  "online_ai": { "status": null, "provider": null, "model": null, "confirmed_causes": 0 },
+  "clear": { "executed": false, "pre_clear_codes": [], "post_clear_stored": [], "post_clear_permanent": [] },
+  "recheck": { "run": false, "returned_codes": [], "new_codes": [] },
+  "user_confirmation_tests": [],
+  "report_files": [],
+  "gaps": [],
+  "is_simulator": false
+}

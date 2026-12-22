@@ -427,6 +427,9 @@ export class SimulatorTransport extends TransportBase {
       this._emitLines([bytesLine([0x41, parseInt(pid, 16), ...data])]);
       return;
     }
+    this._emitLines(['NO DATA']);
+  }
+  #mode02(command) {
     if (command.startsWith('0202')) { this._emitLines([bytesLine([0x42, 0x02, 0x00, 0x03, 0x00])]); return; }
     if (command.startsWith('0200')) {
       const freezePids = ['04', '05', '0B', '0C', '0D', '0F', '10', '11', '1F'];

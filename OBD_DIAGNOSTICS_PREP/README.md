@@ -7,11 +7,18 @@ under `OBD_DIAGNOSTICS_PREP/` plus one dedicated workflow
 `.github/workflows/obd_diagnostics_prep.yml` on the dedicated branch
 `workstream/obd-ai-diagnostics-prep`. No existing shared CI workflow was modified.
 
-Evidence date: 2026-12-18. Status: Phase 1 preparation and Phase 2 validation,
-asset intelligence, DTC expansion, compatibility evidence, architecture, roadmap
-and browser verification deliverables are complete. Roadmap Step 1 (read-only
-data wiring page in `OBD_DIAGNOSTICS_PREP/app/`) is implemented; the adapter
-layer (Step 2) and later production integration have not started.
+Evidence date: 2026-12-18. Status: the product architecture is now the online
+OBD-II AI diagnostics app in `OBD_DIAGNOSTICS_PREP/app/` plus the Node product
+server in `OBD_DIAGNOSTICS_PREP/app/server.mjs`. The Phase 1/2 preparation data
+and reports below remain as generic reference evidence. The old Step 1
+read-only vehicle-profile page was replaced; no fixed vehicle database is
+loaded by the app. Automated tests cover protocol, transports, session and
+server behaviour. Real-hardware validation is **not yet performed**: no OBD
+adapter or vehicle was available in this build environment; see
+[`validation/REAL_HARDWARE_TEST_RUNBOOK.md`](validation/REAL_HARDWARE_TEST_RUNBOOK.md).
+Online AI needs a provider key (Settings for this tab or `AI_API_KEY` on the
+server); online retrieval needs network and the product server. Neither was a
+live provider test in this environment unless explicitly recorded.
 
 ## Read first
 
@@ -39,10 +46,21 @@ layer (Step 2) and later production integration have not started.
   architecture: module map, data contracts, adapter/protocol design, evidence and
   diagnostic reasoning, asset integration, rollout phases and open questions.
 - [`app/index.html`](app/index.html) and [`app/README.md`](app/README.md) — the
-  read-only diagnostics page (roadmap Step 1 data wiring): the seven screens
-  connected to the committed Workstream A-D JSON, with per-file load status,
-  evidence badges and JSON/Markdown report export. No adapter and no remote
-  script; validate with `python3 OBD_DIAGNOSTICS_PREP/tools/validate_app.py`.
+  online AI OBD diagnostics product: adapter discovery/connection (Web Serial,
+  Web Bluetooth, WebSocket bridge, labelled simulator), ECU/protocol/VIN
+  identification, live PID stream, DTC/freeze-frame reads, guarded Mode 04
+  clear, local evidence triage, online AI reasoning and online technical
+  retrieval, 10 responsive UI screens, reports and consent-only local history.
+  No fixed vehicle database; vehicle identity comes from the connected ECU.
+  Validate with `python3 OBD_DIAGNOSTICS_PREP/tools/validate_app.py`,
+  `python3 -m unittest tests.test_diagnostics_app` and
+  `node --test tests/obd_product/*.test.mjs`.
+- [`validation/REAL_HARDWARE_TEST_RUNBOOK.md`](validation/REAL_HARDWARE_TEST_RUNBOOK.md)
+  — real adapter/vehicle test procedure, pass criteria and an evidence
+  template. Hardware validation has not yet been performed in this environment.
+- [`PRODUCT_DELIVERY_REPORT.md`](PRODUCT_DELIVERY_REPORT.md) — final product
+  re-architecture report: what changed, what was tested, what is blocked and
+  whether the product is ready to release.
 - [`reports/EVIDENCE_REPORT.md`](reports/EVIDENCE_REPORT.md) — consolidated evidence
   register, what is verified/repository-record/secondary/missing, conflicts and
   limitations.

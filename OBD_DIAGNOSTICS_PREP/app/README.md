@@ -1,76 +1,155 @@
-# OBD-II diagnostics app — read-only Step 1 data wiring
+# OBD-II Online AI Diagnostics — product app
 
-`index.html` is the standalone diagnostics page from
-`OBD_DIAGNOSTICS_PREP/phase2/IMPLEMENTATION_ROADMAP.md` Step 1: it wires the
-Workstream C wireframe screens to the Workstream A-D preparation JSON. It is a
-static page with no build step, no adapter API and no remote script.
+This is the full product app under `OBD_DIAGNOSTICS_PREP/app/`. It replaced the
+old Step 1 read-only preparation page. It is a modular browser app plus a small
+Node server; it does not load a fixed vehicle database and it does not display
+simulator data as a real vehicle read.
 
-## Open it
+## What is implemented
 
-- In FreeMilk, tap **Run**: `npm run build` writes a slim `dist/` (the hub page,
-  viewer, garage, diagnostics app and every `.json` data file) and the preview
-  serves that, so the upload stays well under the 100 MB published-site limit.
-  Preview images, GLBs, photographs and per-asset `metadata.json` files are
-  loaded from the repository's `main` branch on raw.githubusercontent.com (as in
-  `viewer/index.html`).
-- Through raw.githack (same host used for the wireframe review):
-  `https://raw.githack.com/elikhademi68-sketch/Global-Automotive-3D-Assets/workstream/obd-ai-diagnostics-prep/OBD_DIAGNOSTICS_PREP/app/index.html`
-- Through any static server that serves the repository root:
-  `/OBD_DIAGNOSTICS_PREP/app/index.html`.
-- `file://` does not allow `fetch` of the JSON files; the app shows an explicit
-  "Data load error" card with a Retry button instead of failing silently.
+- **Native OBD communication layer** — `core/elm327.mjs` (command queue, prompt
+  detection, timeouts, ELM327 init, `ATI`/`ATRV`/`ATDPN`, `NO DATA` and error
+  classes, ISO-TP/CAN frame reassembly) and `core/obd2.mjs` (Mode 01 support
+  bitmaps and PID reads, Mode 03/07/0A DTCs, Mode 02 freeze frames, Mode 09
+  identity, guarded Mode 04 clear).
+- **Adapter abstraction** — `core/transports.mjs`: Web Serial (USB serial),
+  Web Bluetooth LE (ELM327 BLE), a WebSocket bridge for ELM327 WiFi adapters,
+  and an explicitly labelled simulator. Discovery reports what the browser
+  actually supports. The simulator label is `Simulator (not a vehicle)` and is
+  never counted as hardware validation.
+- **ECU discovery and identity** — protocol detection from `ATDPN`, adapter
+  identity, voltage, supported PIDs, Mode 09 VIN/CALID/CVN/ECU name. Vehicle
+  identity is only what the ECU returns; an online VIN decode is a separate
+  request to NHTSA vPIC with its source and retrieval time.
+- **Live data stream** — supported default PIDs are polled; values, unit, age,
+  staleness and sparkline are shown; `NO DATA` / unsupported is never 0.
+- **Diagnostic engine** — `core/analysis.mjs`: local rule-based evidence
+  triage, attention thresholds (not diagnoses), ranked possible hypotheses,
+  missing evidence, next tests and generic repair guidance. Every cause is
+  `possible` until a user records a measured value and service limit. Clearing
+  a DTC never marks a mechanical fault repaired.
+- **Online AI reasoning** — `core/online.mjs` + `server.mjs` `/api/ai/analyze`:
+  OpenAI-compatible Chat Completions proxy. The AI receives only the session
+  evidence and source list; the server validates the provider output shape;
+  the browser validates evidence references and forces `confirmed` back to
+  false unless a user-recorded test exists. Missing key / missing server is
+  reported as `AI_KEY_MISSING` / unreachable, never fabricated.
+- **Online technical knowledge retrieval** — `server.mjs`
+  `/api/knowledge/search`: real calls to NHTSA vPIC (VIN decode), NHTSA recalls,
+  Wikipedia search, DuckDuckGo Instant Answer and optional Tavily / Brave when
+  their keys are configured. Every returned source carries a title, URL,
+  provider and `retrievedAt`; failures are returned as warnings with an empty
+  source list, not invented sources.
+- **Safe command execution** — `core/obd2.mjs` allows read requests plus Mode
+  04 clear only. Clear requires connected adapter, voltage >= 12.0 V, stored or
+  pending codes present, explicit user confirmation (type `CLEAR`), records a
+  pre-clear snapshot and re-reads afterwards. No actuator, Mode 08, coding or
+  programming command is sent. UDS read-only codec (`core/uds.mjs`) is present;
+  a UDS probe is optional and not auto-sent.
+- **Product UI** — 10 responsive screens: Connect & Overview, Vehicle & ECU
+  Identity, Live Sensors, AI Analysis, Root Cause, 3D Component View, Repair
+  Guide, OBD Commands, Post-Repair Recheck, Session Report. Dark responsive
+  layout with desktop rail and mobile bottom navigation; no inline data; all
+  user-facing text uses DOM text nodes.
+- **Session and privacy** — `core/session.mjs`: vehicle identity, DTCs,
+  freeze frames and live samples are in memory for the session. Disconnect
+  clears ephemeral data. Local save/history happens only with explicit consent
+  (`Allow this browser to save…`) and never includes an AI key. The AI key is
+  entered in Settings for this tab only, sent in a request header to the app
+  server, and never written to saved sessions or reports.
 
-## What is wired (front-end → back-end)
+## Run it
 
-| Screen | Read-only back-end file(s) |
+### Product server (recommended; needed for online AI and online retrieval)
+
+From the repository root:
+
+```bash
+npm run build
+node OBD_DIAGNOSTICS_PREP/app/server.mjs
+```
+
+Open `http://localhost:8080/OBD_DIAGNOSTICS_PREP/app/`. On FreeMilk, Run builds
+the top-level `Dockerfile` and serves the same server from `dist/`.
+
+Environment for the server:
+
+| Variable | Purpose |
 | --- | --- |
-| 1 · Vehicle identification | `data/workstream_d/iran_vehicle_coverage.json` (37 records, evidence badges, protocol research), `data/phase2/compatibility_evidence_matrix.json` (37 records, evidence items and gaps, `compatibility_claimed: false`) |
-| 2 · OBD connection | `data/workstream_d/iran_vehicle_coverage.json#protocol_research` (generic standards and runtime identification plan); adapter status is honestly "not built" (Step 2) |
-| 3 · Live sensors | `data/workstream_c/screen_specs.json` (default PID list), `data/phase2/dtc_relationships.json` (PID labels from `sensor_pids`/`sensor_labels`); no samples, every value "—" |
-| 4 · DTC list | `data/workstream_b/dtc_knowledge_base_phase2.json` (454 generic records), `data/phase2/dtc_coverage_report.json` (coverage basis and counts) |
-| 5 · Component map | `data/workstream_a/asset_index.json` (priority acquired assets and discovered-only candidates), `data/phase2/asset_intelligence_audit.json` (1,054-asset audit, 16 missing expected components), `ASSET_INDEX.json` (preview paths, read-only) |
-| 6 · Fault explanation | `data/workstream_b/dtc_knowledge_base_phase2.json`, `data/phase2/dtc_relationships.json` (sensor/PID, component and procedure links), `data/workstream_b/verification_model.json` (confirmation vocabulary) |
-| 7 · Report | the local session plus the KB and vehicle records; JSON / Markdown / Print / Copy summary export |
+| `PORT` | Listen port; default `8080`; server binds `0.0.0.0`. |
+| `AI_API_KEY` | Optional OpenAI-compatible key for `/api/ai/analyze`. |
+| `AI_BASE_URL` | Optional OpenAI-compatible base URL; default `https://api.openai.com/v1`. |
+| `AI_MODEL` | Optional model; default `gpt-4o-mini`. |
+| `ALLOW_CUSTOM_AI_BASE` | Set `1` only if a custom HTTPS AI host must be allowed. |
+| `AI_ALLOWED_HOSTS` | Optional comma list of extra allowed AI hosts. |
+| `TAVILY_API_KEY` | Optional online search provider. |
+| `BRAVE_SEARCH_API_KEY` | Optional online search provider. |
 
-The page also shows a per-file **Data status** list; a failed file produces an
-explicit error card with a Retry button, and screens that need it stay in the
-error state.
+The user can also enter an AI key in **Settings**; it stays in tab memory and
+is sent only to this server. Keys are never committed to the repository.
+
+### Static preview limitation
+
+A static-only preview (for example raw.githack or a plain file server) shows
+the UI and reads the generic reference JSON, but `/api/*` is absent. Online AI
+and online retrieval then report that the product server is unreachable; the
+local triage and the labelled simulator still work. Web Serial and Web
+Bluetooth also require a browser that exposes those APIs (Chrome, Edge or
+Android Chrome for Web Serial; Android Chrome, Edge or Bluefy for Web
+Bluetooth); iOS Safari needs a WebSocket bridge or another browser.
+
+## Generic reference data (not a vehicle database)
+
+`core/datasets.mjs` loads only:
+
+- `../data/workstream_b/dtc_knowledge_base_phase2.json` — 454 generic DTC
+  records, every possible cause unconfirmed.
+- `../data/phase2/dtc_relationships.json` — generic DTC/sensor/component and
+  procedure links.
+- `../data/source_manifest.json` — source register for generic references.
+- `../data/workstream_a/asset_index.json` and `../../ASSET_INDEX.json` — stored
+  visual assets for the 3D component view (visual reference only).
+
+There is no `vehicles`, `matrix` or `coverage` preparation dependency in the
+app: no 37-car fixed vehicle profile is loaded as current vehicle data.
 
 ## Evidence rules kept visible
 
-- Every code marked in the session is labelled "Marked by user — not read from
-  an ECU"; the adapter layer is roadmap Step 2.
-- Every cause is "Possible cause — not confirmed"; `confirmed_fault` is null in
-  the generic KB and no confirmation is offered before Step 6 (recorded test with
-  measured value and service limit).
-- A discovered candidate is listed under "Not in the library yet" as "Discovered
-  only — not downloaded" (`sha256: null`, `validation_status: not_downloaded`)
-  and is never counted as acquired.
-- Compatibility is never claimed: the matrix reports 0 claims and stored assets
-  stay compatibility state C. The component map is labelled "Visual reference
-  only — not a fitment or wiring claim".
-- An unknown DTC shows the raw code and "No generic explanation is recorded for
-  this code" without invented causes or tests.
-- VIN is not decoded (decoder not configured), manual selection says "Selected
-  by user — not verified by VIN", and report VIN is masked by default.
-- No adapter, demo reading or placeholder 3D model is faked in Step 1.
+- Vehicle identity comes from the ECU; no preloaded make/model/year.
+- `Possible cause — not confirmed` is shown on every hypothesis until a user
+  records a measured test with a service limit.
+- `Not supported by this ECU` / `NO DATA` is not zero; stale values are marked.
+- `Visual reference only — not a fitment or wiring claim` is always shown in
+  the 3D view.
+- `Simulator — not a vehicle` is shown for a simulator session; it is never
+  counted as hardware validation.
+- `Clearing a DTC is not a repair`; permanent codes may remain; a recheck does
+  not by itself mark a repair.
+- Online sources show provider, URL and retrieval time; failures say so.
+- Online AI shows provider, model, time and limitations; key missing is
+  explicit; AI cannot self-confirm a cause.
 
 ## Validation
 
 ```bash
-node scripts/build-site.js
 python3 OBD_DIAGNOSTICS_PREP/tools/validate_app.py
 python3 -m unittest tests.test_diagnostics_app
+node --test tests/obd_product/*.test.mjs
+node scripts/build-site.js
 ```
 
-`validate_app.py` uses only the Python standard library and runs in the
-dedicated `.github/workflows/obd_diagnostics_prep.yml` workflow, which also runs
-`node scripts/build-site.js` and fails if `dist/` would exceed 100 MB. The
-validator does not render the page; open the URL above to check the browser
-behaviour.
+`validate_app.py` checks architecture wiring and generic reference files.
+`tests/obd_product/` covers protocol decoding, transports, session lifecycle,
+consent/clear/recheck and server endpoint behaviour with deterministic stubs;
+`tests/test_diagnostics_app.py` checks the source wiring. Server tests use a
+mock upstream and are not live provider tests. Real hardware validation needs
+a real OBD adapter and vehicle; see
+[`../validation/REAL_HARDWARE_TEST_RUNBOOK.md`](../validation/REAL_HARDWARE_TEST_RUNBOOK.md).
 
-## Not in Step 1
+## Real-hardware state
 
-Adapter discovery/connection (Web Serial/Web Bluetooth/DemoDriver), live PID
-polling, Mode 02/03/07/0A/04 reads, recorded test confirmation, the 3D
-component map and IndexedDB session storage remain roadmap Steps 2-8.
+No real OBD adapter or vehicle was available in this build environment. The
+product was validated with automated tests and the labelled simulator, not a
+real hardware read. A real-hardware test must be performed on a device with a
+real adapter before hardware validation can be marked complete. Do not replace
+that test with a simulator run.

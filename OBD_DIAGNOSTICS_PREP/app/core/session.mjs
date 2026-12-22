@@ -333,6 +333,7 @@ export class DiagnosticSession {
     if (this.state.consent.persist && wasConnected) {
       try { saved = this saveCurrentSession({ auto: true }); } catch (err) { this._log('Auto-save failed: ' + (err && err.message ? err.message : String(err))); }
     }
+    this.state.status = 'disconnecting';
     try { this.elm.detach(); } catch (err) { /* ignore */ }
     try { if (this.transport) await this.transport.disconnect(); } catch (err) { /* ignore */ }
     this.transport = null;
