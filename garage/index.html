@@ -174,7 +174,7 @@ function glbUrl(entry) {
 function dataUrl(path) {
   const value = String(path || '');
   if (!value) return value;
-  return value.startsWith('data/') || value.startsWith('assets/') || value.startsWith('REAL_VEHICLE_ASSETS/')
+  return value.startsWith('data/') || value.startsWith('assets/') || value.startsWith('REAL_VEHICLE_ASSETS/') || value.startsWith('GLOBAL_VEHICLE_ASSETS/')
     ? `../${value}` : value;
 }
 
@@ -1252,8 +1252,8 @@ function renderVehicleInfo() {
     ['triangles', String(detail.triangle_count)],
     ['mesh count', String(detail.mesh_count)],
     ['compatibility', `${detail.compatibility_score.score} / ${detail.compatibility_score.maximum}`],
-    ['features', `${detail.supported_feature_count} supported`],
-    ['roles', Object.keys(detail.roles).join(', ') || 'none'],
+    ['features', `${detail.supported_feature_count ?? 0} supported`],
+    ['roles', Object.keys(detail.roles || {}).join(', ') || 'none'],
   ];
   console$('vehicleInfo').innerHTML = `<dl class="kv">${rows.map(([k, v]) =>
     `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
@@ -1273,8 +1273,8 @@ function updateInfo() {
   }
   if (state.vehicleDetail) {
     const detail = state.vehicleDetail;
-    lines.push(`vehicle: ${detail.name} · ${detail.mesh_count} meshes · `
-      + `${detail.supported_feature_count} customizable features · compatibility `
+    lines.push(`vehicle: ${detail.name} · ${detail.mesh_count ?? summary.mesh_count ?? 0} meshes · `
+      + `${detail.supported_feature_count ?? 0} customizable features · compatibility `
       + `${detail.compatibility_score.score}/${detail.compatibility_score.maximum}`);
     const parts = Object.entries(detail.roles || {})
       .map(([role, names]) => `${role} (${names.length})`).join(', ');
@@ -1376,8 +1376,14 @@ async function selectVehicle(assetId) {
   if (!summary) return false;
   setStatus(`loading vehicle ${summary.name}…`);
   try {
-    const detail = await fetchJson(dataUrl(summary.detail_path));
-    const gltf = await loadGlb(glbUrl({ local_path: detail.local_path, asset_url: detail.asset_url }));
+    const detail = summary.detail_path
+      ? await fetchJson(dataUrl(summary.detail_path))
+      : summary;
+    const gltf = await loadGlb(glbUrl({
+      local_path: detail.local_path || summary.local_path,
+      asset_url: detail.asset_url || summary.asset_url,
+      glb: detail.glb && typeof detail.glb === 'string' ? detail.glb : null,
+    }));
     disposeGroup(vehicleAnchor);
     vehicleAnchor.remove(vehicleGroup);
     vehicleGroup = gltf.scene;
@@ -1645,7 +1651,7 @@ window.__garageApi = {
 async function boot() {
   try {
     const [index, equipmentDoc, customizationDoc, vehicleIndex, presets, acquiredEquipmentDoc,
-           acquiredMaterialsDoc, functionsDoc, realVehicleIndex] = await Promise.all([
+           acquiredMaterialsDoc, functionsDoc, realVehicleIndex, globalVehicleIndex] = await Promise.all([
       fetchJson('../data/garage/index.json'),
       fetchJson('../data/garage/equipment.json').catch(() => null),
       fetchJson('../data/garage/customization.json').catch(() => null),
@@ -1656,16 +1662,19 @@ async function boot() {
       fetchJson('../data/garage/acquired/materials.json').catch(() => null),
       fetchJson('../data/garage/equipment_functions.json').catch(() => null),
       fetchJson('../REAL_VEHICLE_ASSETS/MANIFESTS/real_vehicle_index.json').catch(() => null),
+      fetchJson('../GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_vehicle_index.json').catch(() => null),
     ]);
     state.index = index;
     state.room = index.room;
     state.equipmentDoc = equipmentDoc || { equipment: [] };
     state.customizationDoc = customizationDoc || { features: [], libraries: [] };
-    state.vehicles = (vehicleIndex && vehicleIndex.vehicles ? vehicleIndex.vehicles : [])
-      .concat(realVehicleIndex && realVehicleIndex.vehicles ? realVehicleIndex.vehicles : []);
+    state.vehicles = (globalVehicleIndex && globalVehicleIndex.vehicles
+      ? globalVehicleIndex.vehicles
+      : ((vehicleIndex && vehicleIndex.vehicles ? vehicleIndex.vehicles : [])
+        .concat(realVehicleIndex && realVehicleIndex.vehicles ? realVehicleIndex.vehicles : [])));
     state.presets = presets || { paint_colours: [], paint_finishes: [], window_tints: [] };
     state.vehicleIndex = vehicleIndex;
-    state.realVehicleIndex = realVehicleIndex;
+    state.realVehicleIndex = globalVehicleIndex || realVehicleIndex;
     // Phase 6.1: real acquired assets, kept apart from the generated placeholders.
     state.acquiredEquipment = (acquiredEquipmentDoc && acquiredEquipmentDoc.equipment) || [];
     state.acquiredMaterials = (acquiredMaterialsDoc && acquiredMaterialsDoc.materials) || [];
@@ -1697,7 +1706,7 @@ async function boot() {
     state.dataFiles.index = true;
     state.dataFiles.equipment = !!equipmentDoc;
     state.dataFiles.customization = !!customizationDoc;
-    state.dataFiles.vehicles = !!(vehicleIndex || realVehicleIndex);
+    state.dataFiles.vehicles = !!(vehicleIndex || realVehicleIndex || globalVehicleIndex);
     state.dataFiles.presets = !!presets;
     state.designs = (index.designs || []).length;
     state.categories = (index.categories || []).length;
