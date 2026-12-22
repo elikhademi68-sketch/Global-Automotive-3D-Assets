@@ -1,5 +1,17 @@
 # Real Hardware Validation
 
+## Phase 4 update (2026-12-22)
+
+Version **4.0.0**. Software/protocol compatibility **PASS**; real
+ELM327/vehicle/ECU validation remains **BLOCKED** (no physical adapter or
+vehicle). CI job `158028912702` passed Node **55/55** (parser, CAN/ISO-TP/UDS
+codecs, transports, simulator), and Docker job `158028912451` passed the
+container health check on the runner. The live-AI result is also BLOCKED
+(provider-side). The Phase 4 ELM327/hardware report and the exact physical
+validation steps are in
+[PHASE_4_ELM327_HARDWARE_REPORT.md](PHASE_4_ELM327_HARDWARE_REPORT.md).
+No simulator or mock result is promoted to hardware validation.
+
 ## Mobile PWA browser validation (2026-12-22)
 
 Latest implementation commit: `c19d7b4`; CI run `51101772688`, job

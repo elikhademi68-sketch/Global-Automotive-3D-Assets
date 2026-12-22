@@ -7,6 +7,25 @@ under `OBD_DIAGNOSTICS_PREP/` plus one dedicated workflow
 `.github/workflows/obd_diagnostics_prep.yml` on the dedicated branch
 `workstream/obd-ai-diagnostics-prep`. No existing shared CI workflow was modified.
 
+## Phase 4 — production activation (latest, 2026-12-22)
+
+Version **4.0.0**. Status: **IMPLEMENTATION COMPLETE / MISSION BLOCKED**.
+Phase 4 added multi-provider keyed AI (OpenAI, Google Gemini, Anthropic, Groq,
+OpenRouter, custom), API access-token auth, evidence-separated diagnostic
+results (confirmed facts / probable causes / unverified hypotheses), bounded
+live polling, a 3,768-record DTC KB (36 base preserved; +3,732 reviewed P0xx
+generic-range OBDex records), Render/Docker deployment artifacts and a Phase 4
+container health workflow. CI job `158028912702`
+(run `51167619465`) passed **55 Node tests, 12 Python tests**, architecture/
+data validators, live public VIN decode/retrieval and a **94.7 MB** build;
+Docker job `158028912451` built and health-checked the container (`4.0.0`).
+Public HTTPS deployment, a real keyed/live AI result, physical ELM327/vehicle
+reads and physical Android/iPhone validation remain **BLOCKED**. See
+[`PHASE_4_FINAL_ACCEPTANCE_REPORT.md`](PHASE_4_FINAL_ACCEPTANCE_REPORT.md),
+[`PHASE_4_PRODUCTION_ACTIVATION_REPORT.md`](PHASE_4_PRODUCTION_ACTIVATION_REPORT.md)
+and [`phase4/acceptance.json`](phase4/acceptance.json). Earlier Phase 2/3
+numbers below remain historical.
+
 Evidence date: 2026-12-22. Status: **IMPLEMENTATION COMPLETE / MISSION
 BLOCKED**. The Phase 3 product is the online OBD-II AI diagnostics app in
 `OBD_DIAGNOSTICS_PREP/app/` plus the Node product server in

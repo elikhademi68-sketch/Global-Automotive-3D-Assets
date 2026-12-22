@@ -1,5 +1,22 @@
 # Phase 3 Security Audit
 
+> **Phase 4 security update (2026-12-22, version 4.0.0):** a new Phase 4 audit
+> was performed for the multi-provider AI runtime, API-token auth, evidence
+> diagnostics, KB expansion and container/deployment files, at commit
+> `879b89db149fd920c1336fadd240863b13ed187b` (CI job `158028912702`). Verdict:
+> **PASS for the reviewed software scope — no critical/high finding**; no
+> new critical/high residual. New residuals include in-memory provider/rate
+> state (no server DB), optional `API_ACCESS_TOKEN` (open `/api/*` if unset),
+> tab-memory API token/key, provider error bodies clamped in messages,
+> custom-host redirects not allowlist-restricted, `window.__obdApp` debug
+> surface, shared bearer token (no user accounts), runner-only container
+> check, provider privacy, curated KB, localStorage consent, and no
+> independent penetration test. Exact details and automated coverage are in
+> [PHASE_4_SECURITY_AUDIT.md](PHASE_4_SECURITY_AUDIT.md). The Phase 3 audit
+> below remains historical; note that its item 6 ("Authentication is not added
+> for the product server") is superseded by the optional Phase 4
+> `API_ACCESS_TOKEN`/`OBD_API_TOKEN` shared bearer token.
+
 Scope: `OBD_DIAGNOSTICS_PREP/app/` (browser app and Node product server), the
 dedicated workflow, and committed OBD files as of the mobile PWA implementation
 commit `c19d7b4` (the Phase 3 audit snapshot was `7cc589d`/`b738b84`; the

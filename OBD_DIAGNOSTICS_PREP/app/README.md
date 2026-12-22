@@ -4,6 +4,34 @@ This is the full product app under `OBD_DIAGNOSTICS_PREP/app/`. It is a modular
 browser app plus a small Node server; it does not load a fixed vehicle database
 and it never displays simulator data as a real vehicle read.
 
+## Phase 4 updates (latest, version 4.0.0)
+
+- Multi-provider AI: external keys in `core/providers.mjs`/`server.mjs`
+  (OpenAI, Google Gemini, Anthropic, Groq, OpenRouter, custom HTTPS host),
+  keyed failover/backoff/circuit breaker/usage/provider-health probes, and
+  `x-ai-provider: auto`. Keyless providers remain Pollinations Classic and
+  LLM7 with no key.
+- Optional product-server API token: set `API_ACCESS_TOKEN`/`OBD_API_TOKEN` on
+  the server; enter it in Settings (memory only). It is sent as `x-obd-token`
+  or `Authorization: Bearer`; `/api/health` stays public.
+- Diagnostic engine: `core/diagnostics.mjs` adds classification, triage
+  severity, evidence confidence, related-code correlation, freeze-frame
+  interpretation, generic plausibility checks and decision trees. Confirmed
+  facts need a user-recorded measured test; AI claims never invent sensor
+  readings or confirm a cause without one.
+- Live polling is guarded (`_pollBusy`) so cycles cannot overlap; abrupt loss
+  clears stale ephemeral data.
+- The generic DTC KB is now **3,768 records** (36 base preserved + 3,732
+  reviewed OBDex P0xx generic-range codes with stated causes). All causes stay
+  `confirmed:false`; every `confirmed_fault` is null.
+- Self-check and Testing Dashboard provider-health buttons probe `all`, show
+  keyed providers and `auth_error` in error styling.
+- After the settings screens were fixed, browser checks at `b1fd3ae` passed on
+  raw.githack phone 440×956 and desktop 1280×800 (overflow 0, 8 mobile-nav
+  destinations, 7 provider options, memory-only token field). The static
+  preview still has no `/api`. Physical device validation and a public backend
+  remain **BLOCKED**. See `../PHASE_4_FINAL_ACCEPTANCE_REPORT.md`.
+
 ## Mobile PWA additions (latest)
 
 - `manifest.webmanifest`, `sw.js`, `theme-init.js`, `icons/` and

@@ -1,5 +1,22 @@
 # Real AI Validation — Phase 3
 
+## Phase 4 AI update (2026-12-22)
+
+Version **4.0.0**; implementation commit
+`182596688969f02e244b1f36ad8c70a85922b3c6` (+ fixes
+`0398235ccc0ec44c1b07342a6e84175c159cdaaf`). CI job `158028912702`
+(run `51167619465`) **PASS** for the software tests, live public VIN decode
+and online retrieval; **live AI remains BLOCKED**:
+`LIVE AI BLOCKED` — LLM7 HTTP 429 `quota_exceeded` (`retryAfterSeconds:
+3600`), Pollinations Classic HTTP 400; direct probe HTTP 403 `Missing Turnstile
+token`; no keyed provider key configured. Provider health:
+`pollinations-classic=error HTTP 400, llm7=rate_limited HTTP 429`.
+Keyed providers now include OpenAI, Google Gemini, Anthropic, Groq, OpenRouter
+and a custom OpenAI-compatible host, with ordered failover, exponential
+backoff, circuit breakers, usage/token counters, structured JSON and provider
+health probes. Mock-upstream tests remain **MOCK PASS**; no live AI diagnosis
+is claimed. See [PHASE_4_AI_VALIDATION_REPORT.md](PHASE_4_AI_VALIDATION_REPORT.md).
+
 ## Mobile PWA provider update (2026-12-22)
 
 Latest implementation commit: `c19d7b4`; CI run `51101772688`, job

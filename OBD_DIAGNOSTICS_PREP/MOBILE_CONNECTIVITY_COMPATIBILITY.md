@@ -1,5 +1,16 @@
 # Real Connectivity Compatibility Report
 
+> **Phase 4 update (2026-12-22, version 4.0.0):** compatibility rows are
+> unchanged; Phase 4 adds a memory-only product server API access token and
+> keyed AI provider settings. The static preview
+> (raw.githack at `b1fd3aef`) still has no `/api` (404); a same-origin
+> backend needs the prepared Dockerfile/Render blueprint published. Phone
+> 440×956 and desktop 1280×800 shell checks passed; physical Android/iPhone
+> and real ELM327/vehicle validation remain **BLOCKED** (no real hardware).
+> See [PHASE_4_MOBILE_VALIDATION_REPORT.md](PHASE_4_MOBILE_VALIDATION_REPORT.md)
+> and [PHASE_4_DEPLOYMENT_REPORT.md](PHASE_4_DEPLOYMENT_REPORT.md). Rows
+> below remain the Phase 3 compatibility evidence.
+
 Date: 2026-12-22.
 Implementation commit: `c19d7b4`; delivery report commit is in the final
 response. This report records what each browser/transport actually exposes; an

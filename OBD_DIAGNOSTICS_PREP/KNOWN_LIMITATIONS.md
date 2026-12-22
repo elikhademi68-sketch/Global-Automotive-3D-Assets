@@ -1,5 +1,21 @@
 # Known Limitations
 
+> **Phase 4 update (2026-12-22, version 4.0.0):** the generic DTC KB is now
+> **3,768 records** (36 base preserved + 3,732 reviewed OBDex P0xx
+> generic-range codes with a stated cause; 1 code without a stated cause was
+> skipped). It is still a curated generic subset of 9,533 OBDex reviewed
+> codes (P 3,704/7,355, B 20/323, C 22/626, U 22/1,229) and the KB JSON is
+> 17.65 MB; the published site is 94.7 MB, under the 100 MB limit. Phase 4
+> adds multi-provider keyed AI, API-token auth and evidence diagnostics; the
+> public backend deployment, live keyed AI result, physical ELM327/vehicle and
+> physical Android/iPhone validations remain **BLOCKED**. Residual risks
+> (in-memory provider runtime/rate limits, optional API token, tab-memory
+> keys, provider error bodies, runner-only container check, no independent
+> penetration test) are in
+> [PHASE_4_SECURITY_AUDIT.md](PHASE_4_SECURITY_AUDIT.md). Overall status:
+> **IMPLEMENTATION COMPLETE / MISSION BLOCKED**. Later limitation items below
+> from Phase 3 remain; the "454" figure in item 16 is now historical.
+
 Verified implementation commit: `7cc589d`; merge/browser commit: `b738b84`.
 Final CI job (PASS, all steps):
 https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51051099537/job/157623130829

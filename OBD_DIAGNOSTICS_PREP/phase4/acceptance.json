@@ -1,0 +1,250 @@
+{
+  "schema": "obd-phase4-acceptance-v1",
+  "phase": "Phase 4 — real-world production activation",
+  "product": "OBD-II Online AI Diagnostics",
+  "version": "4.0.0",
+  "evidenceDate": "2026-12-22",
+  "overallStatus": "IMPLEMENTATION COMPLETE / MISSION BLOCKED",
+  "branch": {
+    "workBranch": "workstream/obd-ai-diagnostics-prep",
+    "phase4Branch": "phase4/obd-production-activation",
+    "phase4BranchNote": "Created locally at 4a8c635d19df2b31230e9d2e212fd603f070348f; switching the shared working tree was blocked by unrelated concurrent global-vehicles edits. All Phase 4 commits are on workstream/obd-ai-diagnostics-prep and the final Phase 4 commit is also pushed to phase4/obd-production-activation. No unrelated concurrent file was committed by this work."
+  },
+  "commits": {
+    "phase4RuntimeAndDiagnostics": "182596688969f02e244b1f36ad8c70a85922b3c6",
+    "phase4FixesAndDeployment": "0398235ccc0ec44c1b07342a6e84175c159cdaaf",
+    "phase4DtcExpansionScript": "879b89db149fd920c1336fadd240863b13ed187b",
+    "phase4GeneratedKnowledgeBase": "b1fd3aef3c7e8b46f0c75e49ebdfe430c991047a",
+    "phase4ReportsCommit": "the commit that adds this acceptance file and the Phase 4 reports; see git log and the final response"
+  },
+  "ci": {
+    "validate": {
+      "runUrl": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51167619465/job/158028912702",
+      "jobId": "158028912702",
+      "commit": "879b89db149fd920c1336fadd240863b13ed187b",
+      "generatedDataCommit": "b1fd3aef3c7e8b46f0c75e49ebdfe430c991047a",
+      "conclusion": "success",
+      "durationSeconds": 144,
+      "nodeTests": { "total": 55, "pass": 55, "fail": 0 },
+      "pythonTests": { "suite": "tests.test_diagnostics_app", "methods": 12, "status": "PASS" },
+      "architectureValidator": "PASS",
+      "schemaValidators": "PASS",
+      "jsSyntax": "PASS",
+      "liveVinDecode": {
+        "status": "PASS",
+        "result": "HONDA Accord 2003",
+        "retrievedAt": "2026-12-22T20:56:59.004Z",
+        "source": "https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValuesExtended/1HGCM82633A004352?format=json"
+      },
+      "liveOnlineRetrieval": {
+        "status": "PASS",
+        "sources": 2,
+        "providers": "wikipedia=ok, duckduckgo=ok, nhtsa-vpic=ok, nhtsa-recalls=ok, tavily=skipped, brave=skipped"
+      },
+      "liveKeylessAi": {
+        "status": "BLOCKED",
+        "evidence": "LIVE AI BLOCKED: LLM7 HTTP 429 quota_exceeded retryAfterSeconds 3600; Pollinations Classic HTTP 400; direct probe HTTP 403 Missing Turnstile token; LIVE AI STATUS: BLOCKED"
+      },
+      "liveKeyedAi": {
+        "status": "BLOCKED",
+        "evidence": "No provider API key configured in this environment"
+      },
+      "providerHealth": {
+        "status": "real probes reported honestly",
+        "result": "pollinations-classic=error HTTP 400, llm7=rate_limited HTTP 429; knowledge: nhtsa-vpic=ok, nhtsa-recalls=ok, wikipedia=ok, duckduckgo=ok, tavily=not_configured, brave=not_configured"
+      },
+      "build": {
+        "status": "PASS",
+        "summary": "Built dist/: 6 page files, 28 app module/style assets, 1256 JSON files, 94.7 MB",
+        "limitMB": 100,
+        "underLimit": true
+      }
+    },
+    "docker": {
+      "runUrl": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51167619466/job/158028912451",
+      "jobId": "158028912451",
+      "commit": "879b89db149fd920c1336fadd240863b13ed187b",
+      "conclusion": "success",
+      "durationSeconds": 49,
+      "evidence": [
+        "docker build -t obd-ai-diagnostics:ci .",
+        "CONTAINER HEALTH OK: 4.0.0 apiAuthConfigured=false",
+        "HTTP 200 for /OBD_DIAGNOSTICS_PREP/app/index.html",
+        "HTTP 200 for /OBD_DIAGNOSTICS_PREP/app/manifest.webmanifest",
+        "HTTP 200 for /OBD_DIAGNOSTICS_PREP/app/sw.js",
+        "OBD-II diagnostics server listening on http://0.0.0.0:8080"
+      ]
+    },
+    "earlierFixes": {
+      "validateJob": "158022747208",
+      "dockerJob": "158022746096",
+      "commit": "0398235ccc0ec44c1b07342a6e84175c159cdaaf",
+      "conclusion": "success"
+    }
+  },
+  "gates": [
+    {
+      "id": "production_backend_deployment",
+      "requirement": "Real production backend deployment: public HTTPS URL, CORS, WebSocket, health checks, restart/recovery, persistent storage where required",
+      "status": "BLOCKED",
+      "evidence": [
+        "Dockerfile: node:22-slim, npm run build, 0.0.0.0:8080, STOPSIGNAL SIGTERM, HEALTHCHECK /api/health, USER node",
+        "render.yaml Render Blueprint prepared (healthCheckPath /api/health, autoDeployTrigger off, secret prompts sync:false)",
+        ".github/workflows/obd_phase4_container.yml CI job 158028912451 PASS",
+        "Container health returned version 4.0.0 and static app/manifest/SW HTTP 200 on the CI runner"
+      ],
+      "blocker": "No hosting account/Publish/Render deploy action was available from this environment; no public backend URL exists. Static raw.githack preview has no /api (404).",
+      "persistentStorage": "Not required by current design: browser localStorage (preferences and explicit consent saved session) and in-memory server provider runtime/rate-limit state; no server database."
+    },
+    {
+      "id": "multi_provider_ai",
+      "requirement": "Real multi-provider AI infrastructure: OpenAI, Gemini, Anthropic, Groq, OpenRouter, custom; priority/failover/exponential backoff/circuit breakers/health/usage/structured JSON; keys backend-only and never frontend/storage/git/logs",
+      "status": "PASS",
+      "evidence": [
+        "OBD_DIAGNOSTICS_PREP/app/core/providers.mjs and app/server.mjs",
+        "tests/obd_product/phase4.test.mjs provider catalogue, Gemini/Anthropic adapters, keyed failover/circuit/usage, provider-health, AI validation shape",
+        "API keys read only from server env or memory-only x-ai-key header; tests assert key is absent from registry response and saved session"
+      ]
+    },
+    {
+      "id": "diagnostic_ai_structured_results",
+      "requirement": "Diagnostic AI structured results distinguish confirmed facts, probable causes and unverified hypotheses; never invent sensor readings",
+      "status": "PASS",
+      "evidence": [
+        "OBD_DIAGNOSTICS_PREP/app/core/diagnostics.mjs and analysis.mjs",
+        "confirmedFacts, probableCauses, unverifiedHypotheses; confidenceScore/severity/correlation/freeze-frame/plausibility/decisionTree",
+        "phase4.test.mjs classification/severity/confidence and correlation/freeze/plausibility/decision-tree tests",
+        "confirmed=true requires a user-recorded measured test; unsupported/missing PIDs are not treated as zero"
+      ]
+    },
+    {
+      "id": "elm327_hardware_compatibility",
+      "requirement": "Real ELM327/hardware/transport compatibility and validation",
+      "status": "PARTIAL",
+      "softwareStatus": "PASS",
+      "hardwareStatus": "BLOCKED",
+      "evidence": [
+        "ELM327 parser, Mode 01/02/03/04/06/07/09/0A services, CAN/ISO-TP/UDS 0x19/0x22 codecs, multiple ECU headers, timeout/malformed/partial handling tested",
+        "Web Serial/Web Bluetooth/WebSocket bridge/simulator transports tested with mocks/simulator",
+        "No physical ELM327 adapter, vehicle or ECU was connected; hardware_validation_evidence is not_run"
+      ]
+    },
+    {
+      "id": "dtc_knowledge_base",
+      "requirement": "Preserve 454+ DTC KB and expand from reliable sources; classification/correlation/severity/decision trees/confidence scoring",
+      "status": "PASS",
+      "evidence": [
+        "Base 36 records preserved; 3,768 total records (3,732 added) from reviewed OBDex P0xx generic-range codes with a stated cause; 1 code without a stated cause skipped",
+        "P coverage 3,704/7,355 = 50.36%; B 20/323, C 22/626, U 22/1,229",
+        "phase2_validate.py PASS; every confirmed_fault null and every possible cause confirmed=false",
+        "KB size 17,651,798 bytes; published dist 94.7 MB under 100 MB"
+      ],
+      "limitation": "Curated generic subset of 9,533 reviewed OBDex codes, not OEM data; OBDex sources were not re-fetched; B/C/U coverage remains limited."
+    },
+    {
+      "id": "realtime_monitoring",
+      "requirement": "Real-time monitoring without overlapping requests or stale values shown as live",
+      "status": "PARTIAL",
+      "softwareStatus": "PASS",
+      "realEcuStatus": "BLOCKED",
+      "evidence": [
+        "_pollBusy guard in session.mjs; generation/abort and stale cleanup on abrupt loss",
+        "session.test.mjs bounded live polling and abrupt-loss test",
+        "No real ECU live stream or physical adapter session"
+      ]
+    },
+    {
+      "id": "mobile_validation",
+      "requirement": "Physical Android/iPhone validation where available; otherwise automated browser validation and honest BLOCKED",
+      "status": "PARTIAL",
+      "browserStatus": "PASS",
+      "physicalDeviceStatus": "BLOCKED",
+      "evidence": [
+        "FreeMilk in-app browser at b1fd3aef: raw.githack external-content notice dismissed; phone 440x956 and desktop 1280x800 loaded OBD-II Online AI Diagnostics shell",
+        "Phone: overflow 0, 8 mobile-nav destinations, 4 dashboard cards, Settings provider options keyless/openai/gemini/anthropic/groq/openrouter/custom, memory-only product API token field, no visible error text",
+        "Desktop: overflow 0, rail visible, 8 mobile-nav buttons, Settings button visible, no visible error text",
+        "No physical Android Chrome or iPhone Safari device install/validation; raw.githack has no /api"
+      ]
+    },
+    {
+      "id": "security_audit",
+      "requirement": "New security audit",
+      "status": "PASS",
+      "evidence": [
+        "OBD_DIAGNOSTICS_PREP/PHASE_4_SECURITY_AUDIT.md",
+        "PASS for reviewed software scope; no critical/high finding",
+        "Residuals documented: in-memory runtime, X-Forwarded-For rate limit, optional API token, tab-memory keys/token, provider error body clamping, custom-host redirects, debug object, shared bearer token/no accounts, runner-only container check, provider privacy, curated KB, localStorage consent, no independent penetration test"
+      ]
+    },
+    {
+      "id": "parallel_workstreams_a_f",
+      "requirement": "Parallel agents A–F deliverables",
+      "status": "PASS",
+      "evidence": [
+        "A deployment: Dockerfile, render.yaml, container workflow and PHASE_4_DEPLOYMENT_REPORT.md",
+        "B AI: providers/runtime/adapters/failover/health/usage and PHASE_4_AI_VALIDATION_REPORT.md",
+        "C diagnostics: diagnostics.mjs/evidence engine and phase4 tests",
+        "D ELM327/hardware: protocol/transport/simulator evidence and PHASE_4_ELM327_HARDWARE_REPORT.md",
+        "E mobile: PWA/browser checks and PHASE_4_MOBILE_VALIDATION_REPORT.md",
+        "F security: PHASE_4_SECURITY_AUDIT.md",
+        "Automated and browser checks executed inside this single agent session; no separate agent identities or transcripts are claimed"
+      ]
+    },
+    {
+      "id": "automated_tests",
+      "requirement": "All existing tests plus new tests pass",
+      "status": "PASS",
+      "evidence": [
+        "CI job 158028912702: Node 55 PASS / 0 FAIL",
+        "Python tests.test_diagnostics_app: PASS (12 test methods)",
+        "validate_app.py, validate_workstream.py, phase2_validate.py: PASS",
+        "node --check on every OBD_DIAGNOSTICS_PREP/app/**/*.mjs: PASS",
+        "Docker build + container health/PWA/WebSocket/static checks: PASS"
+      ]
+    },
+    {
+      "id": "live_ai_result",
+      "requirement": "Real live AI diagnostic result",
+      "status": "BLOCKED",
+      "evidence": [
+        "Keyless Pollinations Classic: real HTTP 400; direct probe HTTP 403 Missing Turnstile token",
+        "Keyless LLM7: real HTTP 429 quota_exceeded, retryAfterSeconds 3600",
+        "No keyed provider key configured",
+        "CI printed LIVE AI STATUS: BLOCKED; no AI result fabricated"
+      ]
+    },
+    {
+      "id": "live_public_vin_retrieval",
+      "requirement": "Live public VIN decode and online knowledge retrieval",
+      "status": "PASS",
+      "evidence": [
+        "LIVE VIN DECODE OK: HONDA Accord 2003 retrieved 2026-12-22T20:56:59.004Z from NHTSA vPIC",
+        "LIVE ONLINE RETRIEVAL OK: 2 sources (NHTSA vPIC, NHTSA recalls); Wikipedia/DuckDuckGo answered"
+      ]
+    }
+  ],
+  "urls": {
+    "staticPreview": "https://raw.githack.com/elikhademi68-sketch/Global-Automotive-3D-Assets/b1fd3aef/OBD_DIAGNOSTICS_PREP/app/index.html",
+    "staticPreviewNote": "Static preview only; /api and /ws/health return 404 there; raw.githack shows an External Content Notice interstitial that must be dismissed.",
+    "publicBackend": null,
+    "publicBackendNote": "BLOCKED until the prepared Dockerfile/Render blueprint is published by the user."
+  },
+  "reports": {
+    "productionActivation": "OBD_DIAGNOSTICS_PREP/PHASE_4_PRODUCTION_ACTIVATION_REPORT.md",
+    "deployment": "OBD_DIAGNOSTICS_PREP/PHASE_4_DEPLOYMENT_REPORT.md",
+    "aiValidation": "OBD_DIAGNOSTICS_PREP/PHASE_4_AI_VALIDATION_REPORT.md",
+    "elm327Hardware": "OBD_DIAGNOSTICS_PREP/PHASE_4_ELM327_HARDWARE_REPORT.md",
+    "mobileValidation": "OBD_DIAGNOSTICS_PREP/PHASE_4_MOBILE_VALIDATION_REPORT.md",
+    "securityAudit": "OBD_DIAGNOSTICS_PREP/PHASE_4_SECURITY_AUDIT.md",
+    "finalAcceptance": "OBD_DIAGNOSTICS_PREP/PHASE_4_FINAL_ACCEPTANCE_REPORT.md",
+    "machineReadableAcceptance": "OBD_DIAGNOSTICS_PREP/phase4/acceptance.json"
+  },
+  "remainingBlockers": [
+    "Publish a public HTTPS backend (FreeMilk Publish or Render Blueprint) and set API_ACCESS_TOKEN plus provider keys in the host secret UI; record the public URL.",
+    "Make one real keyed AI call (or successful free-provider call when allowance is available) and record provider/model/time/JSON.",
+    "Run physical ELM327 adapter/vehicle validation using validation/REAL_HARDWARE_TEST_RUNBOOK.md and store real evidence.",
+    "Install and validate on physical Android Chrome and iPhone Safari devices.",
+    "Only after all gates pass may the verdict change from IMPLEMENTATION COMPLETE / MISSION BLOCKED to MISSION COMPLETE."
+  ],
+  "honesty": "No simulator, mock, fixture or static preview result is counted as real hardware, physical-device or live-AI validation. The mission is not declared complete."
+}

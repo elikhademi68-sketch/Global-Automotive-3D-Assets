@@ -1,5 +1,19 @@
 # Mobile PWA Delivery — OBD-II AI Diagnostics
 
+> **Phase 4 update (2026-12-22, version 4.0.0):** Phase 4 adds keyed
+> providers (OpenAI, Google Gemini, Anthropic, Groq, OpenRouter, custom), a
+> memory-only product server API access token field, evidence diagnostics and
+> the expanded 3,768-record KB. CI job `158028912702` passed Node **55 PASS /
+> 0 FAIL**, Python **12 PASS**, validators, live VIN/retrieval and a 94.7 MB
+> build. Browser checks at `b1fd3aef` passed on raw.githack phone 440×956 and
+> desktop 1280×800 (overflow 0, 8 mobile-nav destinations, 7 provider
+> options, no visible errors). Physical Android/iPhone install, a public
+> same-origin backend and a live keyed AI result remain **BLOCKED**. See
+> [PHASE_4_FINAL_ACCEPTANCE_REPORT.md](PHASE_4_FINAL_ACCEPTANCE_REPORT.md),
+> [PHASE_4_MOBILE_VALIDATION_REPORT.md](PHASE_4_MOBILE_VALIDATION_REPORT.md)
+> and [PHASE_4_DEPLOYMENT_REPORT.md](PHASE_4_DEPLOYMENT_REPORT.md). The
+> mobile delivery details below remain historical.
+
 Mission date: 2026-12-22.
 Previous delivery-report commit at the start of this mission:
 `becbd39ec79090f05bc7e6278adafa7b9cefb8f6`.

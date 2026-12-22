@@ -1,5 +1,18 @@
 # Mobile PWA Test Report
 
+> **Phase 4 update (2026-12-22, version 4.0.0):** CI job `158028912702` (run
+> `51167619465`) passed **55 Node tests / 0 fail**, **12 Python tests**,
+> validators, live public VIN decode/retrieval and a **94.7 MB** build (1256
+> JSON files, 28 app assets); Docker job `158028912451` passed the container
+> health check (`4.0.0`). Browser checks at `b1fd3aef` on raw.githack passed
+> phone 440×956 and desktop 1280×800 (overflow 0, 8 mobile-nav destinations,
+> Settings with 7 provider options and a memory-only token field, no visible
+> errors). Live keyed AI, a public same-origin backend, physical Android/
+> iPhone and physical ELM327 remain **BLOCKED**. See
+> [PHASE_4_FINAL_ACCEPTANCE_REPORT.md](PHASE_4_FINAL_ACCEPTANCE_REPORT.md)
+> and [PHASE_4_MOBILE_VALIDATION_REPORT.md](PHASE_4_MOBILE_VALIDATION_REPORT.md).
+> The 47-test mobile PWA snapshot below remains historical evidence.
+
 Mission date: 2026-12-22.
 Verified app implementation commit: `c19d7b4aeabdcf0b07e86e0db62e68a81359f4e5`.
 Final tool/docs commit on which the exact CI log below was captured:

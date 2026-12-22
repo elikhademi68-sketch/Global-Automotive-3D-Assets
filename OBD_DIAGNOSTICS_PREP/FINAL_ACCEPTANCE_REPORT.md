@@ -1,5 +1,22 @@
 # Final Acceptance Report — Phase 3
 
+> **Phase 4 production-activation update (2026-12-22):** version **4.0.0**;
+> Phase 4 code/data commits `182596688969f02e244b1f36ad8c70a85922b3c6`,
+> `0398235ccc0ec44c1b07342a6e84175c159cdaaf`,
+> `879b89db149fd920c1336fadd240863b13ed187b` and CI-generated
+> `b1fd3aef3c7e8b46f0c75e49ebdfe430c991047a`. CI job `158028912702`
+> (run `51167619465`) **PASS**: Node **55 PASS / 0 FAIL**, Python **12 PASS**,
+> architecture/data validators, live VIN decode/retrieval, build **94.7 MB**.
+> Docker job `158028912451` **PASS** (`CONTAINER HEALTH OK: 4.0.0`). The DTC
+> KB is **3,768** records (36 base + 3,732 added). Browser checks passed at
+> `b1fd3aef` on phone 440×956 and desktop 1280×800. Real public backend
+> deployment, a live keyed AI result, physical ELM327/vehicle reads and
+> physical Android/iPhone validation remain **BLOCKED**. Overall status:
+> **IMPLEMENTATION COMPLETE / MISSION BLOCKED**. See
+> [PHASE_4_FINAL_ACCEPTANCE_REPORT.md](PHASE_4_FINAL_ACCEPTANCE_REPORT.md)
+> and [phase4/acceptance.json](phase4/acceptance.json). The Phase 3 table
+> below remains historical evidence.
+
 > **Mobile PWA mission update (2026-12-22):** the product now also includes an
 > installable mobile-first PWA (manifest, Service Worker, generated PNG icons,
 > dark/light themes with persistent preferences, 8-item mobile navigation,
