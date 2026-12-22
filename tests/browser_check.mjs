@@ -49,6 +49,29 @@ function loadCandidates() {
   return { total: vehicles.length, phase4_real: phase4.length, candidates };
 }
 
+// GitHub release download URLs redirect to objects.githubusercontent.com without a CORS
+// header, so a page on http://127.0.0.1:8765 cannot read the GLB directly. This route
+// fetches the REAL release asset over the network (Playwright's request context is not
+// subject to CORS) and returns the same bytes to the page with the CORS header added.
+// No GLB is mocked or replaced: bytes, size and SHA-256 are the release asset's own.
+const RELEASE_ROUTE = '**/releases/download/**';
+
+async function installReleaseRoute(page) {
+  await page.route(RELEASE_ROUTE, async (route) => {
+    try {
+      const response = await route.fetch({ maxRedirects: 20 });
+      const headers = { ...response.headers(), 'access-control-allow-origin': '*' };
+      delete headers['content-encoding'];
+      delete headers['content-length'];
+      delete headers['transfer-encoding'];
+      await route.fulfill({ status: response.status(), headers, body: await response.body() });
+    } catch (err) {
+      console.log('release route fetch failed (' + String((err && err.message) || err) + '); continuing the request.');
+      await route.continue();
+    }
+  });
+}
+
 function ignoredConsole(text) {
   // Missing source thumbnails / favicons are expected in the local static server; they are
   // not rendering failures. Real page errors still fail the check.
@@ -65,6 +88,7 @@ async function testViewer(browser, vehicle) {
     if (!ignoredConsole(text)) errors.push('console: ' + text);
   });
   try {
+    await installReleaseRoute(page);
     await page.goto(`${BASE}/viewer/index.html?tab=vehicles`, { waitUntil: 'domcontentloaded', timeout: 120000 });
     await page.waitForFunction(
       () => Boolean(window.__viewerApi) && window.__viewerApi.getState().status === 'index-ready',
@@ -113,6 +137,7 @@ async function testGarage(browser, vehicle) {
     if (!ignoredConsole(text)) errors.push('console: ' + text);
   });
   try {
+    await installReleaseRoute(page);
     await page.goto(`${BASE}/garage/index.html?nav=vehicles`, { waitUntil: 'domcontentloaded', timeout: 120000 });
     await page.waitForFunction(
       () => Boolean(window.__garageApi) && Boolean(window.__garageState) && window.__garageState.status === 'ready',
@@ -210,6 +235,7 @@ async function main() {
     phase4_real_glb_count: selection.phase4_real,
     viewer_screenshot: VIEWER_SHOT,
     garage_screenshot: GARAGE_SHOT,
+    release_fetch: 'The GLB bytes were fetched over the network from the vehicle\'s real GitHub Release download URL by the browser route (route.fetch follows GitHub\'s redirect to objects.githubusercontent.com) and returned to the page with Access-Control-Allow-Origin: * because GitHub release redirects send no CORS header for the local http://127.0.0.1:8765 origin. No GLB is mocked or substituted.',
     attempts,
   };
   if (!chosen || !viewerStats || !garageStats) {
