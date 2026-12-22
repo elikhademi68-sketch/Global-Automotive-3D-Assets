@@ -332,8 +332,11 @@ export class SimulatorTransport extends TransportBase {
     return { ...this.describe(), deviceName: 'ELM327 simulator (not a real vehicle)' };
   }
   _later(fn, ms = 2) {
-    const timer = setTimeout(() => { this._timers.delete(timer); fn(); }, ms);
-    this._timers.add(timer);
+    // A microtask answers immediately even in a background/throttled tab, where
+    // browsers clamp setTimeout to about one second. The simulator is only for
+    // deterministic wiring and tests, so it needs no artificial delay.
+    if (typeof queueMicrotask === 'function') queueMicrotask(fn);
+    else Promise.resolve().then(fn);
   }
   _emitLines(lines) {
     this._emitData(lines.join('\r') + '\r\r>');
