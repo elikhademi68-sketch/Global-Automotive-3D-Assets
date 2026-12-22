@@ -85,7 +85,17 @@
       <h2>Vehicles in this repository</h2>
       <div class="muted">A vehicle is listed only with a GLB stored in the git tree. The part names in
         its GLB decide which customizations are available.</div>
-      <input id="vehicleSearch" placeholder="Search vehicle, brand or asset id">
+      <input id="vehicleSearch" placeholder="Search vehicle, brand, model, generation, year or asset id">
+      <div class="row">
+        <select id="gBrand"><option value="">All brands</option></select>
+        <select id="gClass"><option value="">All classes</option><option value="COMPLETE_REAL_VEHICLE">Complete real</option><option value="PARTIAL_REAL_VEHICLE">Partial real</option><option value="GENERIC_VEHICLE">Generic</option><option value="CONCEPT_VEHICLE">Concept</option></select>
+      </div>
+      <div class="row">
+        <select id="gLicenseGroup"><option value="">All strict licence groups</option><option value="COMMERCIAL_ALLOWED">Commercial allowed</option><option value="NON_COMMERCIAL_ONLY">Non-commercial only</option><option value="UNKNOWN_OR_UNVERIFIED">Unknown / unverified</option></select>
+        <select id="gPoly"><option value="">Any polygon count</option><option value="0-20000">≤ 20,000 triangles</option><option value="20000-100000">20,000–100,000 triangles</option><option value="100000-1000000">100,000–1,000,000 triangles</option><option value="1000000-999999999">Over 1,000,000 triangles</option></select>
+      </div>
+      <select id="gQuality"><option value="">Any quality grade</option><option value="excellent">Excellent</option><option value="good">Good</option><option value="fair">Fair</option><option value="low">Low</option><option value="not_scored_legacy">Not scored (legacy)</option></select>
+      <div class="muted" id="garageVehicleStatus"></div>
       <div id="vehicleList"></div>
     </section>
 
@@ -1091,12 +1101,12 @@ function renderCustomizePanel() {
       + "the vehicle's own GLB has the part it needs.";
     return;
   }
-  console$('customizeHint').textContent = `${detail.name}: ${detail.supported_feature_count} of `
+  console$('customizeHint').textContent = `${detail.name}: ${detail.supported_feature_count ?? 0} of `
     + `${(state.customizationDoc.features || []).length} customizations have a target mesh in this GLB. `
     + 'A disabled control means the vehicle has no separate part of that kind.';
 
   for (const [key, spec] of Object.entries(CONTROL_SPEC)) {
-    const feature = detail.features[spec.feature];
+    const feature = (detail.features || {})[spec.feature];
     const supported = !!(feature && feature.supported);
     const wrap = document.createElement('div');
     wrap.className = 'control';
@@ -1245,18 +1255,30 @@ function renderVehicleInfo() {
     console$('vehicleInfo').textContent = 'No vehicle loaded.';
     return;
   }
+  const score = detail.compatibility_score && typeof detail.compatibility_score === 'object'
+    ? `${detail.compatibility_score.score} / ${detail.compatibility_score.maximum}`
+    : String(detail.compatibility_score ?? 'n/a');
   const rows = [
     ['vehicle', detail.name],
     ['asset', detail.asset_id],
-    ['licence', String(detail.license || 'unknown')],
-    ['triangles', String(detail.triangle_count)],
-    ['mesh count', String(detail.mesh_count)],
-    ['compatibility', `${detail.compatibility_score.score} / ${detail.compatibility_score.maximum}`],
+    ['brand', detail.brand],
+    ['model', detail.model],
+    ['generation', detail.generation],
+    ['model years', detail.model_years],
+    ['body style', detail.body_style],
+    ['stored licence', String(detail.licence || detail.license || 'UNKNOWN')],
+    ['strict licence group', detail.license_group || (detail.licence === 'UNKNOWN' ? 'UNKNOWN_OR_UNVERIFIED' : 'unknown')],
+    ['quality grade', detail.quality_grade || 'not scored (legacy)'],
+    ['triangles', String(detail.triangle_count ?? detail.polygon_count ?? 'n/a')],
+    ['mesh count', String(detail.mesh_count ?? 'n/a')],
+    ['compatibility', score],
     ['features', `${detail.supported_feature_count ?? 0} supported`],
+    ['strict Complete validation', detail.complete_validation ? String(detail.complete_validation.all_checks_passed) : 'not scored (legacy)'],
     ['roles', Object.keys(detail.roles || {}).join(', ') || 'none'],
+    ['source', detail.source_url || (detail.glb && detail.glb.source_url) || null],
   ];
   console$('vehicleInfo').innerHTML = `<dl class="kv">${rows.map(([k, v]) =>
-    `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+    `<dt>${k}</dt><dd>${v === null || v === undefined || v === '' ? 'null' : String(v)}</dd>`).join('')}</dl>`;
 }
 
 // ------------------------------------------------------------- selection
@@ -1273,9 +1295,11 @@ function updateInfo() {
   }
   if (state.vehicleDetail) {
     const detail = state.vehicleDetail;
-    lines.push(`vehicle: ${detail.name} · ${detail.mesh_count ?? summary.mesh_count ?? 0} meshes · `
-      + `${detail.supported_feature_count ?? 0} customizable features · compatibility `
-      + `${detail.compatibility_score.score}/${detail.compatibility_score.maximum}`);
+    const score = detail.compatibility_score && typeof detail.compatibility_score === 'object'
+      ? `${detail.compatibility_score.score}/${detail.compatibility_score.maximum}`
+      : String(detail.compatibility_score ?? 'n/a');
+    lines.push(`vehicle: ${detail.name} · ${detail.mesh_count ?? 0} meshes · `
+      + `${detail.supported_feature_count ?? 0} customizable features · compatibility ${score}`);
     const parts = Object.entries(detail.roles || {})
       .map(([role, names]) => `${role} (${names.length})`).join(', ');
     lines.push(`separable parts in this GLB: ${parts || 'none'}`);
@@ -1345,30 +1369,59 @@ async function selectConfig(configId) {
 function renderVehicleList() {
   const list = console$('vehicleList');
   const query = console$('vehicleSearch').value.trim().toLowerCase();
+  const brand = console$('gBrand').value;
+  const classification = console$('gClass').value;
+  const licenseGroup = console$('gLicenseGroup').value;
+  const polygon = console$('gPoly').value;
+  const quality = console$('gQuality').value;
   list.innerHTML = '';
-  let shown = 0;
-  for (const vehicle of state.vehicles) {
-    const haystack = `${vehicle.name} ${vehicle.brand} ${vehicle.asset_id}`.toLowerCase();
-    if (query && !haystack.includes(query)) continue;
-    shown += 1;
-    if (shown > 60) break;
+  const filtered = state.vehicles.filter((vehicle) => {
+    if (brand && String(vehicle.brand || '') !== brand) return false;
+    if (classification && !(vehicle.classifications || [vehicle.global_classification || '']).includes(classification)) return false;
+    if (licenseGroup) {
+      const group = vehicle.license_group || (vehicle.licence === 'UNKNOWN' ? 'UNKNOWN_OR_UNVERIFIED'
+        : (vehicle.commercial_use_allowed === false ? 'NON_COMMERCIAL_ONLY' : 'COMMERCIAL_ALLOWED'));
+      if (group !== licenseGroup) return false;
+    }
+    if (quality && String(vehicle.quality_grade || 'not_scored_legacy') !== quality) return false;
+    if (polygon) {
+      const [lo, hi] = polygon.split('-').map(Number);
+      const count = Number(vehicle.polygon_count ?? vehicle.triangle_count ?? (vehicle.glb && vehicle.glb.triangles) ?? 0);
+      if (!Number.isFinite(count) || count < lo || count > hi) return false;
+    }
+    if (!query) return true;
+    const haystack = `${vehicle.name || ''} ${vehicle.brand || ''} ${vehicle.manufacturer || ''} ${vehicle.model || ''} `
+      + `${vehicle.generation || ''} ${vehicle.model_years || ''} ${vehicle.year || ''} ${vehicle.asset_id || ''} `
+      + `${vehicle.country || ''} ${vehicle.category || ''} ${vehicle.body_style || ''} ${vehicle.license_group || ''}`.toLowerCase();
+    return haystack.includes(query);
+  });
+  const limit = state.vehicleListLimit || 60;
+  console$('garageVehicleStatus').textContent = `${filtered.length} of ${state.vehicles.length} vehicle(s) · showing ${Math.min(limit, filtered.length)} · lazy loads use one cached URL per thumbnail`;
+  for (const vehicle of filtered.slice(0, limit)) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'card';
     button.setAttribute('aria-selected', String(vehicle.asset_id === state.selectedVehicle));
+    const group = vehicle.license_group || (vehicle.licence === 'UNKNOWN' ? 'UNKNOWN_OR_UNVERIFIED' : 'known/legacy');
     button.innerHTML = `${vehicle.name}<small>${vehicle.brand || 'unbranded'} · `
-      + `${vehicle.supported_feature_count} customizations · score ${vehicle.compatibility_score} · `
-      + `${vehicle.license}</small>`;
+      + `${vehicle.global_classification || vehicle.classification || ''} · ${group} · `
+      + `${vehicle.quality_grade || 'not scored'} · ${vehicle.triangle_count ?? vehicle.polygon_count ?? 0} tri · `
+      + `${vehicle.license || vehicle.licence || 'UNKNOWN'}${vehicle.body_style ? ' · ' + vehicle.body_style : ''}</small>`;
     button.addEventListener('click', () => { selectVehicle(vehicle.asset_id); });
     list.appendChild(button);
   }
-  if (!shown) list.innerHTML = '<div class="muted">No vehicle matches this search.</div>';
-  else if (shown > 60) {
-    const note = document.createElement('div');
-    note.className = 'muted';
-    note.textContent = 'Showing the first 60 matches; refine the search to narrow the list.';
-    list.appendChild(note);
+  if (filtered.length > limit) {
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'btn';
+    more.textContent = `Show more (${filtered.length - limit} remaining)`;
+    more.addEventListener('click', () => {
+      state.vehicleListLimit = limit + 60;
+      renderVehicleList();
+    });
+    list.appendChild(more);
   }
+  if (!filtered.length) list.innerHTML = '<div class="muted">No vehicle matches these filters.</div>';
 }
 
 async function selectVehicle(assetId) {
@@ -1416,7 +1469,7 @@ async function selectVehicle(assetId) {
       state.fitment = null;
     }
     applyVehicleLift();
-    console$('vehicleBadge').textContent = `${detail.name} · ${detail.supported_feature_count} features`;
+    console$('vehicleBadge').textContent = `${detail.name} · ${detail.supported_feature_count ?? 0} features`;
     renderVehicleInfo();
     renderCustomizePanel();
     renderVehicleList();
@@ -1599,6 +1652,9 @@ console$('doorToggle').addEventListener('click', () => {
   applyShutter();
 });
 console$('vehicleSearch').addEventListener('input', renderVehicleList);
+for (const elementId of ['gBrand', 'gClass', 'gLicenseGroup', 'gPoly', 'gQuality']) {
+  console$(elementId).addEventListener('change', renderVehicleList);
+}
 console$('saveBuild').addEventListener('click', saveBuild);
 console$('exportBuilds').addEventListener('click', exportBuilds);
 
@@ -1672,6 +1728,26 @@ async function boot() {
       ? globalVehicleIndex.vehicles
       : ((vehicleIndex && vehicleIndex.vehicles ? vehicleIndex.vehicles : [])
         .concat(realVehicleIndex && realVehicleIndex.vehicles ? realVehicleIndex.vehicles : [])));
+    state.vehicleListLimit = 60;
+    // Phase 2 filters: manufacturer, class, strict licence group, polygon count and quality.
+    if (!globalVehicleIndex) {
+      const facet = (elementId, getter) => {
+        const sel = console$(elementId);
+        const first = sel.options[0];
+        sel.replaceChildren(first);
+        const values = [...new Set(state.vehicles.map(getter).filter((value) => value !== null && value !== undefined && value !== ''))].sort();
+        for (const value of values) {
+          const opt = document.createElement('option');
+          opt.value = String(value);
+          opt.textContent = String(value);
+          sel.appendChild(opt);
+        }
+      };
+      facet('gBrand', (v) => v.brand);
+      facet('gClass', (v) => v.global_classification || v.classification);
+      facet('gLicenseGroup', (v) => v.license_group);
+      facet('gQuality', (v) => v.quality_grade);
+    }
     state.presets = presets || { paint_colours: [], paint_finishes: [], window_tints: [] };
     state.vehicleIndex = vehicleIndex;
     state.realVehicleIndex = globalVehicleIndex || realVehicleIndex;

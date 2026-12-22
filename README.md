@@ -359,21 +359,33 @@ no model is marked X-Ray Ready yet. See
 [`REAL_VEHICLE_ASSETS/README.md`](REAL_VEHICLE_ASSETS/README.md) and
 [`REAL_VEHICLE_ASSETS/REPORTS/MILESTONE_2_REPORT.md`](REAL_VEHICLE_ASSETS/REPORTS/MILESTONE_2_REPORT.md).
 
-## Global vehicle GLB expansion
+## Global vehicle GLB expansion — Phase 2
 
-[`GLOBAL_VEHICLE_ASSETS/`](GLOBAL_VEHICLE_ASSETS/README.md) expands the real
-vehicle collection from multiple licensed sources while preserving the 175
-Milestone 2 records. The combined index drives the Viewer and Garage filters
-(manufacturer, model, generation, year, category, class and licence group);
-new GLBs are Release assets with verified URLs and SHA-256. The weekly workflow
-`.github/workflows/global_vehicle_acquisition.yml` reuses existing records,
-validates the registry and publishes the required reports:
+[`GLOBAL_VEHICLE_ASSETS/`](GLOBAL_VEHICLE_ASSETS/README.md) expands the vehicle
+collection from multiple licensed and unverified sources while preserving the
+175 Milestone 2 records and the previous `global-vehicle-glb-v1` release. Phase 2
+uses a staged pipeline (`discover → identify → license → acquire → convert →
+dedupe → validate → classify → index → release → report`) in
+[`acquire_global_vehicles_phase2.py`](07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles_phase2.py).
+New assets go to the NEW Release `global-vehicle-glb-v2`; old releases are not
+overwritten. Only downloaded and validated GLBs are counted; Complete is claimed
+only after strict geometry/part/texture checks. Unknown licensing is kept in the
+strict `UNKNOWN_OR_UNVERIFIED` group and never assumed permitted. The combined
+index drives the Viewer and Garage Phase 2 filters (body style, polygon range,
+quality grade, strict licence group, plus manufacturer/model/generation/year).
+The weekly workflow `.github/workflows/global_vehicle_acquisition.yml` runs the
+pipeline, verifies Release assets, validates the registry, runs tests and
+records the required reports:
+[discovery](GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_VEHICLE_DISCOVERY_REPORT.md),
 [coverage](GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_VEHICLE_COVERAGE_REPORT.md),
 [missing models](GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_VEHICLE_MISSING_MODELS.md),
 [sources](GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_ASSET_SOURCE_REPORT.md),
 [GLB quality](GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_GLB_QUALITY_REPORT.md),
-[licences](GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_LICENSE_REPORT.md) and
-[acquisition](GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_ACQUISITION_REPORT.md).
+[licences](GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_LICENSE_REPORT.md),
+[acquisition](GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_ACQUISITION_REPORT.md),
+[duplicates](GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_DUPLICATE_REPORT.md),
+[source health](GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_SOURCE_HEALTH_REPORT.md) and
+[Phase 2 final](GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_VEHICLE_PHASE2_FINAL_REPORT.md).
 
 ## Next steps
 

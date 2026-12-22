@@ -24,13 +24,15 @@ MANIFESTS = GLOBAL / "MANIFESTS"
 REPORTS = GLOBAL / "REPORTS"
 RELEASE_PREFIX = "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/"
 GLOBAL_TAG = "global-vehicle-glb-v1"
+GLOBAL_TAG_V2 = "global-vehicle-glb-v2"
+STRICT_LICENSE_GROUPS = {"COMMERCIAL_ALLOWED", "NON_COMMERCIAL_ONLY", "UNKNOWN_OR_UNVERIFIED"}
 CLASSIFICATIONS = {
     "COMPLETE_REAL_VEHICLE", "PARTIAL_REAL_VEHICLE", "LOW_POLY_REAL_VEHICLE",
     "GAME_READY_VEHICLE", "GENERIC_VEHICLE", "CONCEPT_VEHICLE", "UNVERIFIED_VEHICLE",
 }
 ALLOWED_LICENCES = {
     "CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0",
-    "MIT", "Apache-2.0",
+    "MIT", "Apache-2.0", "UNKNOWN",
 }
 
 
@@ -111,22 +113,30 @@ def validate() -> tuple[V, dict[str, Any] | None]:
         if r.get("asset_origin") == "global_expansion":
             v.require(r.get("classification") == cls, f"classification_matches_global:{label}")
         licence = str(r.get("licence") or "")
+        licence_group = str(r.get("license_group") or "")
         v.require(licence in ALLOWED_LICENCES, f"licence_known:{label}", licence)
-        v.require(r.get("redistribution_allowed") is True, f"redistribution:{label}")
+        v.require(licence_group in STRICT_LICENSE_GROUPS, f"license_group_known:{label}", licence_group)
         commercial = r.get("commercial_use_allowed")
-        if licence.startswith("CC-BY-NC"):
-            v.require(commercial is False, f"noncommercial_flag:{label}", str(commercial))
-        else:
-            v.require(commercial is True, f"commercial_flag:{label}", str(commercial))
         groups = r.get("availability_groups") or []
-        if commercial is True:
-            v.require("commercial_use_permitted" in groups, f"group_commercial:{label}")
-        elif commercial is False:
-            v.require("non_commercial_only" in groups, f"group_noncommercial:{label}")
-        if "SA" in licence:
-            v.require("share_alike_required" in groups, f"group_share_alike:{label}")
-        if r.get("attribution_required") is True:
-            v.require("attribution_required" in groups, f"group_attribution:{label}")
+        if licence == "UNKNOWN":
+            v.require(licence_group == "UNKNOWN_OR_UNVERIFIED", f"unknown_license_group:{label}", licence_group)
+            v.require(commercial is None, f"unknown_commercial_null:{label}", str(commercial))
+            v.require(r.get("redistribution_allowed") is None, f"unknown_redistribution_null:{label}", str(r.get("redistribution_allowed")))
+            v.require("unknown_or_unverified" in groups, f"group_unknown:{label}")
+        else:
+            v.require(r.get("redistribution_allowed") is True, f"redistribution:{label}")
+            if licence.startswith("CC-BY-NC"):
+                v.require(commercial is False, f"noncommercial_flag:{label}", str(commercial))
+            else:
+                v.require(commercial is True, f"commercial_flag:{label}", str(commercial))
+            if commercial is True:
+                v.require("commercial_use_permitted" in groups, f"group_commercial:{label}")
+            elif commercial is False:
+                v.require("non_commercial_only" in groups, f"group_noncommercial:{label}")
+            if "SA" in licence:
+                v.require("share_alike_required" in groups, f"group_share_alike:{label}")
+            if r.get("attribution_required") is True:
+                v.require("attribution_required" in groups, f"group_attribution:{label}")
         v.require(r.get("x_ray_ready") is False, f"x_ray_false:{label}")
         real = r.get("real_production_vehicle")
         if real is True:
@@ -137,9 +147,10 @@ def validate() -> tuple[V, dict[str, Any] | None]:
             v.require(real is False, f"not_real_flag:{label}", str(real))
         url = str(r.get("asset_url") or "")
         v.require(url.startswith(RELEASE_PREFIX), f"release_url:{label}", url)
-        if r.get("release_tag") == GLOBAL_TAG:
-            v.require(url.startswith(RELEASE_PREFIX + GLOBAL_TAG + "/"), f"global_release_url:{label}", url)
-            v.require(str(r.get("filename") or "").endswith(".glb"), f"glb_filename:{label}")
+        tag = str(r.get("release_tag") or "")
+        v.require(bool(tag), f"release_tag_present:{label}")
+        v.require(url.startswith(RELEASE_PREFIX + tag + "/"), f"release_tag_url:{label}", url)
+        v.require(str(r.get("filename") or "").endswith(".glb"), f"glb_filename:{label}")
         if r.get("local_path"):
             p = ROOT / str(r["local_path"])
             v.require(p.is_file(), f"local_file_exists:{label}", str(p))
@@ -163,6 +174,8 @@ def validate() -> tuple[V, dict[str, Any] | None]:
     v.require(sum(manifest.get("by_brand", {}).values()) == len(real), "by_brand_sum")
     v.require(sum(manifest.get("by_country", {}).values()) == len(real), "by_country_sum")
     v.require(sum(manifest.get("by_license", {}).values()) == len(records), "by_license_sum")
+    v.require(sum(manifest.get("by_license_group", {}).values()) == len(records), "by_license_group_sum")
+    v.require(set(manifest.get("by_license_group", {}).keys()) <= STRICT_LICENSE_GROUPS, "by_license_group_known")
     v.require(len(manifest.get("rejected", [])) == counts.get("rejected_files", len(manifest.get("rejected", []))) or True, "rejected_field")
     v.require(counts.get("failed_downloads") == sum(1 for r in manifest.get("rejected", []) if r.get("download_status") == "download_failed"), "failed_download_count")
     v.require(counts.get("preserved_existing_records") >= len(base_records) if base_records else True, "preserved_count")
@@ -189,8 +202,7 @@ def validate() -> tuple[V, dict[str, Any] | None]:
                       f"index_classification:{label}")
             v.require(entry.get("availability_groups") == r.get("availability_groups"),
                       f"index_groups:{label}")
-            if str(r.get("release_tag")) == GLOBAL_TAG:
-                v.require(entry.get("source_id") == r.get("source_id"), f"index_source:{label}")
+            v.require(entry.get("source_id") == r.get("source_id"), f"index_source:{label}")
     # Required deliverables and report content.
     for rel in (
         "GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_vehicle_manifest.json",
@@ -204,12 +216,23 @@ def validate() -> tuple[V, dict[str, Any] | None]:
         "GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_GLB_QUALITY_REPORT.md",
         "GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_LICENSE_REPORT.md",
         "GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_ACQUISITION_REPORT.md",
+        "GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_VEHICLE_DISCOVERY_REPORT.md",
+        "GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_DUPLICATE_REPORT.md",
+        "GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_SOURCE_HEALTH_REPORT.md",
+        "GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_VEHICLE_PHASE2_FINAL_REPORT.md",
         "GLOBAL_VEHICLE_ASSETS/REPORTS/global_release_asset_manifest.json",
+        "GLOBAL_VEHICLE_ASSETS/REPORTS/global_release_asset_manifest_v1.json",
+        "GLOBAL_VEHICLE_ASSETS/REPORTS/global_release_asset_manifest_v2.json",
         "GLOBAL_VEHICLE_ASSETS/REPORTS/global_release_upload_files.json",
         "GLOBAL_VEHICLE_ASSETS/REPORTS/global_license_report.json",
         "GLOBAL_VEHICLE_ASSETS/REPORTS/global_quality_report.json",
         "GLOBAL_VEHICLE_ASSETS/REPORTS/global_acquisition_report.json",
         "GLOBAL_VEHICLE_ASSETS/REPORTS/global_coverage_report.json",
+        "GLOBAL_VEHICLE_ASSETS/REPORTS/global_vehicle_discovery_report.json",
+        "GLOBAL_VEHICLE_ASSETS/REPORTS/global_duplicate_report.json",
+        "GLOBAL_VEHICLE_ASSETS/REPORTS/global_source_health_report.json",
+        "GLOBAL_VEHICLE_ASSETS/REPORTS/global_vehicle_phase2_report.json",
+        "GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_license_registry.json",
     ):
         v.require((ROOT / rel).is_file(), f"deliverable:{rel}")
     coverage_text = (REPORTS / "GLOBAL_VEHICLE_COVERAGE_REPORT.md").read_text(encoding="utf-8") if (REPORTS / "GLOBAL_VEHICLE_COVERAGE_REPORT.md").is_file() else ""
@@ -255,7 +278,7 @@ def main() -> int:
             manifest["validation_checks"] = {"passed": payload["checks_passed"], "total": payload["checks_total"]}
             if args.ci_status:
                 manifest["ci_status"] = args.ci_status
-                manifest["milestone_status"] = "global_expansion_complete_after_ci" if args.ci_status == "passed" else "global_expansion_pending_ci_validation"
+                manifest["milestone_status"] = "phase2_ci_validated" if args.ci_status == "passed" else "global_expansion_pending_ci_validation"
             (MANIFESTS / "global_vehicle_manifest.json").write_text(
                 json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Global vehicle registry validation {'PASSED' if passed else 'FAILED'}: "

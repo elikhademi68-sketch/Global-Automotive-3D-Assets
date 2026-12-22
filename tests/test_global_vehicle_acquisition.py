@@ -19,7 +19,8 @@ BASE = ROOT / "REAL_VEHICLE_ASSETS"
 VALIDATOR = ROOT / "07_TOOLS_AND_CONVERSION" / "Real_Vehicles" / "validate_global_registry.py"
 RELEASE_PREFIX = "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/"
 GLOBAL_TAG = "global-vehicle-glb-v1"
-ALLOWED = {"CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0", "MIT", "Apache-2.0"}
+GLOBAL_TAG_V2 = "global-vehicle-glb-v2"
+ALLOWED = {"CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0", "MIT", "Apache-2.0", "UNKNOWN"}
 CLASSIFICATIONS = {
     "COMPLETE_REAL_VEHICLE", "PARTIAL_REAL_VEHICLE", "LOW_POLY_REAL_VEHICLE",
     "GAME_READY_VEHICLE", "GENERIC_VEHICLE", "CONCEPT_VEHICLE", "UNVERIFIED_VEHICLE",
@@ -91,13 +92,22 @@ class GlobalVehicleAcquisitionTest(unittest.TestCase):
     def test_licences_and_availability_groups_are_recorded(self) -> None:
         for r in self.records:
             self.assertIn(r["licence"], ALLOWED)
-            self.assertIs(r["redistribution_allowed"], True)
+            self.assertIn(r["license_group"], {"COMMERCIAL_ALLOWED", "NON_COMMERCIAL_ONLY", "UNKNOWN_OR_UNVERIFIED"})
             self.assertTrue(str(r["licence_evidence"]).strip())
             self.assertTrue(str(r["source_url"]).startswith("https://"))
             groups = r["availability_groups"]
+            if r["licence"] == "UNKNOWN":
+                self.assertIsNone(r["commercial_use_allowed"])
+                self.assertIsNone(r["redistribution_allowed"])
+                self.assertEqual(r["license_group"], "UNKNOWN_OR_UNVERIFIED")
+                self.assertIn("unknown_or_unverified", groups)
+                continue
+            self.assertIs(r["redistribution_allowed"], True)
             if r["commercial_use_allowed"] is True:
+                self.assertEqual(r["license_group"], "COMMERCIAL_ALLOWED")
                 self.assertIn("commercial_use_permitted", groups)
             else:
+                self.assertEqual(r["license_group"], "NON_COMMERCIAL_ONLY")
                 self.assertIn("non_commercial_only", groups)
             if "SA" in r["licence"]:
                 self.assertIn("share_alike_required", groups)
@@ -106,20 +116,28 @@ class GlobalVehicleAcquisitionTest(unittest.TestCase):
         self.assertGreater(self.counts["commercially_usable_assets"], 0)
         self.assertGreater(self.counts["non_commercial_assets"], 0)
         self.assertEqual(sum(self.manifest["by_license"].values()), len(self.records))
+        self.assertEqual(sum(self.manifest["by_license_group"].values()), len(self.records))
 
     def test_new_assets_have_release_urls_and_verified_manifest(self) -> None:
-        global_records = [r for r in self.records if r.get("release_tag") == GLOBAL_TAG]
-        self.assertGreater(len(global_records), 0)
-        release_manifest = load(REPORTS / "global_release_asset_manifest.json")
-        names = {a["asset_name"] for a in release_manifest["assets"]}
-        self.assertEqual(len(names), len(global_records))
-        for r in global_records:
-            self.assertTrue(r["asset_url"].startswith(RELEASE_PREFIX + GLOBAL_TAG + "/"), r["vehicle_id"])
-            self.assertTrue(r["release_asset_name"].endswith(".glb"), r["vehicle_id"])
-            self.assertIn(r["release_asset_name"], names)
-            self.assertEqual(r["storage"], "github_release")
+        v1_records = [r for r in self.records if r.get("release_tag") == GLOBAL_TAG]
+        v2_records = [r for r in self.records if r.get("release_tag") == GLOBAL_TAG_V2]
+        self.assertGreater(len(v1_records), 0)
+        self.assertGreater(len(v2_records), 0)
+        release_v1 = load(REPORTS / "global_release_asset_manifest_v1.json")
+        release_v2 = load(REPORTS / "global_release_asset_manifest_v2.json")
+        v1_names = {a["asset_name"] for a in release_v1["assets"]}
+        v2_names = {a["asset_name"] for a in release_v2["assets"]}
+        self.assertEqual(v1_names, {r["release_asset_name"] for r in v1_records})
+        self.assertEqual(v2_names, {r["release_asset_name"] for r in v2_records})
         for r in self.records:
-            self.assertTrue(str(r["asset_url"]).startswith(RELEASE_PREFIX))
+            tag = r["release_tag"]
+            self.assertTrue(r["asset_url"].startswith(RELEASE_PREFIX + tag + "/"), r["vehicle_id"])
+            self.assertTrue(str(r.get("release_asset_name") or r.get("filename")).endswith(".glb"), r["vehicle_id"])
+            if tag in (GLOBAL_TAG, GLOBAL_TAG_V2):
+                self.assertEqual(r["storage"], "github_release")
+        for r in v2_records:
+            self.assertIn(r["release_asset_name"], v2_names)
+        self.assertEqual(len(release_v2["assets"]), len(v2_records))
         self.assertEqual(self.counts["broken_asset_urls"], 0)
 
     def test_duplicates_are_detected_and_not_counted(self) -> None:
@@ -155,10 +173,12 @@ class GlobalVehicleAcquisitionTest(unittest.TestCase):
             for field in ("brand", "model", "generation", "year", "category", "source_id"):
                 self.assertIn(field, entry)
         viewer = (ROOT / "viewer" / "index.html").read_text(encoding="utf-8")
-        for control in ("vModel", "vGeneration", "vClass", "vLicenceGroup"):
+        for control in ("vModel", "vGeneration", "vClass", "vLicenceGroup", "vBody", "vPoly", "vQuality", "vehicleSearch"):
             self.assertIn(control, viewer)
         garage = (ROOT / "garage" / "index.html").read_text(encoding="utf-8")
         self.assertIn("GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_vehicle_index.json", garage)
+        for control in ("gBrand", "gClass", "gLicenceGroup", "gPoly", "gQuality"):
+            self.assertIn(control, garage)
 
     def test_required_reports_exist_with_counts(self) -> None:
         for name in ("GLOBAL_VEHICLE_COVERAGE_REPORT.md", "GLOBAL_VEHICLE_MISSING_MODELS.md",

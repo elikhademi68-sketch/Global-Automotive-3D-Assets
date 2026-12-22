@@ -142,9 +142,18 @@
       </div>
       <div class="row">
         <select id="vClass"><option value="">All real/generic classes</option><option value="COMPLETE_REAL_VEHICLE">Complete real vehicle</option><option value="PARTIAL_REAL_VEHICLE">Partial real vehicle</option><option value="LOW_POLY_REAL_VEHICLE">Low-poly real vehicle</option><option value="GAME_READY_VEHICLE">Game-ready vehicle</option><option value="GENERIC_VEHICLE">Generic vehicle</option><option value="CONCEPT_VEHICLE">Concept / fictional vehicle</option><option value="UNVERIFIED_VEHICLE">Unverified vehicle</option></select>
-        <select id="vLicenceGroup"><option value="">All licence groups</option><option value="commercial_use_permitted">Commercial use permitted</option><option value="non_commercial_only">Non-commercial only</option><option value="attribution_required">Attribution required</option><option value="share_alike_required">Share-alike required</option><option value="permission_required">Permission required</option><option value="unknown_rejected">Unknown / rejected</option></select>
+        <select id="vLicenceGroup"><option value="">All licence groups</option><option value="commercial_use_permitted">Commercial use permitted</option><option value="non_commercial_only">Non-commercial only</option><option value="attribution_required">Attribution required</option><option value="share_alike_required">Share-alike required</option><option value="permission_required">Permission required</option><option value="unknown_rejected">Unknown / rejected</option><option value="unknown_or_unverified">Unknown / unverified (Phase 2)</option></select>
+      </div>
+      <div class="row">
+        <select id="vBody"><option value="">All body styles</option></select>
+        <select id="vPoly"><option value="">Any polygon count</option><option value="0-20000">≤ 20,000 triangles</option><option value="20000-100000">20,000–100,000 triangles</option><option value="100000-1000000">100,000–1,000,000 triangles</option><option value="1000000-999999999">Over 1,000,000 triangles</option></select>
+      </div>
+      <div class="row">
+        <select id="vQuality"><option value="">Any quality grade</option><option value="excellent">Excellent</option><option value="good">Good</option><option value="fair">Fair</option><option value="low">Low</option><option value="not_scored_legacy">Not scored (legacy)</option></select>
+        <select id="vLicenseGroup"><option value="">All strict licence groups</option><option value="COMMERCIAL_ALLOWED">Commercial allowed</option><option value="NON_COMMERCIAL_ONLY">Non-commercial only</option><option value="UNKNOWN_OR_UNVERIFIED">Unknown / unverified</option></select>
       </div>
       <div class="muted" id="vehicleCountNote"></div>
+      <div class="muted" id="vehicleLoadStatus"></div>
       <div id="vehicleList"></div>
     </section>
 
@@ -341,7 +350,8 @@ let currentParser = null;
 let collectionDoc = null;
 // Milestone 2: real-brand vehicle GLBs from REAL_VEHICLE_ASSETS/MANIFESTS/real_vehicle_index.json.
 let realVehicleDoc = null;
-const vehicleFilters = { q: '', brand: '', country: '', category: '', fuel: '', year: '', availability: '', model: '', generation: '', classification: '', licenceGroup: '' };
+const vehicleFilters = { q: '', brand: '', country: '', category: '', fuel: '', year: '', availability: '', model: '', generation: '', classification: '', licenceGroup: '', licenseGroup: '', body: '', polygon: '', quality: '' };
+const vehicleThumbCache = new Map();
 // Every mesh's own transform at load, so an exploded offset or a reset never
 // accumulates: the original position / rotation / scale is restored exactly.
 const originalTransforms = new Map();
@@ -1853,6 +1863,18 @@ function renderVehicleList() {
     if (vehicleFilters.generation && !`${v.generation || ''} ${v.model_years || ''} ${v.year || ''}`.toLowerCase().includes(vehicleFilters.generation.toLowerCase())) return false;
     if (vehicleFilters.classification && !(v.classifications || [v.global_classification || v.classification || '']).includes(vehicleFilters.classification)) return false;
     if (vehicleFilters.licenceGroup && !(v.availability_groups || []).includes(vehicleFilters.licenceGroup)) return false;
+    if (vehicleFilters.licenseGroup) {
+      const group = v.license_group || (v.licence === 'UNKNOWN' ? 'UNKNOWN_OR_UNVERIFIED'
+        : ((v.commercial_use_allowed === false) ? 'NON_COMMERCIAL_ONLY' : 'COMMERCIAL_ALLOWED'));
+      if (group !== vehicleFilters.licenseGroup) return false;
+    }
+    if (vehicleFilters.body && String(v.body_style || '').toLowerCase() !== vehicleFilters.body.toLowerCase()) return false;
+    if (vehicleFilters.quality && String(v.quality_grade || 'not_scored_legacy') !== vehicleFilters.quality) return false;
+    if (vehicleFilters.polygon) {
+      const [lo, hi] = vehicleFilters.polygon.split('-').map(Number);
+      const poly = Number(v.polygon_count ?? v.triangle_count ?? v.glb?.triangles ?? 0);
+      if (!Number.isFinite(poly) || poly < lo || poly > hi) return false;
+    }
     if (vehicleFilters.year) {
       const years = String(v.model_years || '');
       const start = (years.match(/(\d{4})/) || [])[1];
@@ -1876,6 +1898,7 @@ function renderVehicleList() {
     ? ` · catalog: ${countDoc.catalog_vehicles_with_photographs ?? 0} of ${countDoc.catalog_vehicles} with photographs, ${countDoc.catalog_vehicles_with_glb ?? 0} with a GLB`
     : '';
   $('vehicleCountNote').textContent = `${filtered.length} of ${all.length} vehicle(s) — real photographs ${realPhotos}, model preview images ${previewPhotos}, complete GLB ${countDoc.glb_models ?? 0}${catalogNote} · real-vehicle GLBs ${realCountDoc.vehicles ?? 0}`;
+  $('vehicleLoadStatus').textContent = `${filtered.length} result(s) · showing ${Math.min(limit, filtered.length)} · lazy-loaded thumbnails`;
   const label = { images_and_glb: 'images + GLB', images_only: 'images only', glb_only: 'GLB only', neither: 'neither' };
   for (const v of filtered.slice(0, limit)) {
     const button = document.createElement('button');
@@ -1883,9 +1906,15 @@ function renderVehicleList() {
     button.className = 'item';
     const thumb = v.thumbnail_url || (v.thumbnail_path ? rawFileUrl(v.thumbnail_path) : '');
     const thumbHtml = thumb ? `<img class="thumb" loading="lazy" src="${String(thumb).replace(/"/g, '&quot;')}" alt="" style="width:64px;height:44px;object-fit:cover;border-radius:4px;margin-right:6px;vertical-align:middle">` : '';
-    button.innerHTML = `${thumbHtml}${String(v.brand || 'Unbranded').replace(/</g, '&lt;')} ${String(v.model || '').replace(/</g, '&lt;')} ${String(v.generation || '').replace(/</g, '&lt;')}<small>${v.global_classification || v.classification || ''} · ${v.category || ''} · ${v.fuel || ''} · ${v.country || ''} · ${label[v.availability] || v.availability} · ${(v.images || []).length} image(s)${v.glb ? ' · GLB' : ''}</small>`;
+    const group = v.license_group || (v.licence === 'UNKNOWN' ? 'UNKNOWN_OR_UNVERIFIED'
+      : ((v.commercial_use_allowed === false) ? 'NON_COMMERCIAL_ONLY' : 'COMMERCIAL_ALLOWED'));
+    button.innerHTML = `${thumbHtml}${String(v.brand || 'Unbranded').replace(/</g, '&lt;')} ${String(v.model || '').replace(/</g, '&lt;')} ${String(v.generation || '').replace(/</g, '&lt;')}<small>${v.global_classification || v.classification || ''} · ${v.category || ''} · ${v.body_style || ''} · ${v.quality_grade || 'not scored'} · ${group} · ${v.polygon_count ?? v.triangle_count ?? v.glb?.triangles ?? 0} tri · ${v.category || ''} · ${v.fuel || ''} · ${v.country || ''} · ${label[v.availability] || v.availability} · ${(v.images || []).length} image(s)${v.glb ? ' · GLB' : ''}</small>`;
     const thumbEl = button.querySelector('img');
-    if (thumbEl) thumbEl.addEventListener('error', () => { thumbEl.style.display = 'none'; });
+    if (thumbEl) {
+      if (vehicleThumbCache.has(thumb)) thumbEl.src = vehicleThumbCache.get(thumb);
+      else vehicleThumbCache.set(thumb, thumb);
+      thumbEl.addEventListener('error', () => { thumbEl.style.display = 'none'; });
+    }
     button.addEventListener('click', () => selectVehicleRecord(v.vehicle_id));
     host.appendChild(button);
   }
@@ -1917,6 +1946,10 @@ function readVehicleFilters() {
   vehicleFilters.generation = $('vGeneration').value.trim();
   vehicleFilters.classification = $('vClass').value;
   vehicleFilters.licenceGroup = $('vLicenceGroup').value;
+  vehicleFilters.licenseGroup = $('vLicenseGroup').value;
+  vehicleFilters.body = $('vBody').value;
+  vehicleFilters.polygon = $('vPoly').value;
+  vehicleFilters.quality = $('vQuality').value;
 }
 
 function vehicleRecordByCanonical(id) {
@@ -1971,6 +2004,12 @@ function selectVehicleRecord(id) {
     ['Region', v.region],
     ['Photographs', (v.images || []).length],
     ['Asset class', assetClass],
+    ['Strict licence group', v.license_group || (v.licence === 'UNKNOWN' ? 'UNKNOWN_OR_UNVERIFIED' : (v.commercial_use_allowed === false ? 'NON_COMMERCIAL_ONLY' : 'COMMERCIAL_ALLOWED'))],
+    ['Quality grade', v.quality_grade || 'not scored (legacy)'],
+    ['Polygon count', v.polygon_count ?? v.triangle_count ?? (v.glb ? v.glb.triangles : null)],
+    ['Body style', v.body_style],
+    ['Strict Complete validation', v.complete_validation ? `${v.complete_validation.all_checks_passed}${v.complete_validation.note ? ' — ' + v.complete_validation.note : ''}` : 'not scored (legacy)'],
+    ['Strict checks missing', v.strict_complete_checks ? Object.entries(v.strict_complete_checks).filter(([, ok]) => ok === false).map(([k]) => k).join(', ') || 'none' : null],
     ['Complete GLB', v.glb ? `${v.glb.file} · ${v.glb.triangles} triangles · ${v.glb.licence}` : null],
     ['GLB licence basis', v.glb ? (v.glb.licence_basis || 'not stated') : null],
     ['GLB source', v.glb ? (v.glb.source_page || v.glb.source_url || v.glb.source) : null],
@@ -2064,7 +2103,7 @@ function fullscreenCanvas() {
 }
 
 $('vehicleSearch').addEventListener('input', () => { readVehicleFilters(); renderVehicleList(); });
-for (const elementId of ['vBrand', 'vCountry', 'vCategory', 'vFuel', 'vYear', 'vAvail', 'vClass', 'vLicenceGroup']) {
+for (const elementId of ['vBrand', 'vCountry', 'vCategory', 'vFuel', 'vYear', 'vAvail', 'vClass', 'vLicenceGroup', 'vLicenseGroup', 'vBody', 'vPoly', 'vQuality']) {
   $(elementId).addEventListener('change', () => { readVehicleFilters(); renderVehicleList(); });
 }
 for (const elementId of ['vModel', 'vGeneration']) {
@@ -2257,6 +2296,9 @@ try {
     fillFacet('vCategory', 'All vehicle categories', (v) => v.category);
     fillFacet('vFuel', 'All fuels', (v) => v.fuel);
     fillFacet('vYear', 'Any model year', (v) => v.year ? String(v.year) : ((String(v.model_years || '').match(/\d{4}/) || [])[0] || ''));
+    fillFacet('vBody', 'All body styles', (v) => v.body_style);
+    fillFacet('vQuality', 'Any quality grade', (v) => v.quality_grade || 'not_scored_legacy');
+    fillFacet('vLicenseGroup', 'All strict licence groups', (v) => v.license_group || (v.licence === 'UNKNOWN' ? 'UNKNOWN_OR_UNVERIFIED' : (v.commercial_use_allowed === false ? 'NON_COMMERCIAL_ONLY' : 'COMMERCIAL_ALLOWED')));
   }
   renderVehicleList();
   buildTree();

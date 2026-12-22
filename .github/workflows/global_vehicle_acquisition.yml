@@ -1,12 +1,16 @@
-name: Global vehicle GLB acquisition
+name: Global vehicle GLB acquisition — Phase 2
 
 on:
   push:
     branches: [workstream/obd-ai-diagnostics-prep]
     paths:
-      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles.py"
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles_phase2.py"
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/phase2_engine.py"
       - "07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_registry.py"
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_phase2_registry.py"
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/source_registry.json"
       - "tests/test_global_vehicle_acquisition.py"
+      - "tests/test_global_vehicle_phase2.py"
       - "viewer/index.html"
       - "garage/index.html"
       - "GLOBAL_VEHICLE_ASSETS/README.md"
@@ -19,18 +23,21 @@ permissions:
   contents: write
 
 concurrency:
-  group: global-vehicle-acquisition-${{ github.ref }}
+  group: global-vehicle-phase2-${{ github.ref }}
   cancel-in-progress: false
 
 env:
-  RELEASE_TAG: global-vehicle-glb-v1
+  RELEASE_TAG: global-vehicle-glb-v2
+  PREVIOUS_GLOBAL_TAG: global-vehicle-glb-v1
+  MILESTONE_2_TAG: real-vehicle-glb-v1
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   GH_REPO: elikhademi68-sketch/Global-Automotive-3D-Assets
+  STAGING_DIR: /tmp/global_vehicle_phase2_staging
 
 jobs:
   acquire:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - name: Check out the workstream branch
         uses: actions/checkout@v4
@@ -43,38 +50,29 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Read existing global release asset names
-        run: |
-          mkdir -p /tmp/global_vehicle_staging
-          if gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' > /tmp/existing_global_release_assets.txt 2>/dev/null; then
-            echo "Existing global release assets: $(wc -l < /tmp/existing_global_release_assets.txt)"
-          else
-            : > /tmp/existing_global_release_assets.txt
-            echo "No existing release for $RELEASE_TAG"
-          fi
-
-      - name: Run multi-source global discovery and acquisition
+      - name: Run the Phase 2 discovery, acquisition, conversion and reports
         id: acquire
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python 07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles.py \
+          python 07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles_phase2.py \
             --release-tag "$RELEASE_TAG" \
-            --existing-release-assets-file /tmp/existing_global_release_assets.txt \
-            --staging-dir /tmp/global_vehicle_staging \
-            --workers 4
+            --staging-dir "$STAGING_DIR" \
+            --workers 4 \
+            --batch-size 8 \
+            --stage all
 
-      - name: Ensure the global GitHub Release exists
+      - name: Ensure the NEW Phase 2 GitHub Release exists
         id: release
         run: |
           if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release create "$RELEASE_TAG" \
-              --title "Global vehicle GLB assets" \
-              --notes "Multi-source real and licensed global vehicle GLBs. See GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_ACQUISITION_REPORT.md. No model is X-Ray Ready." \
+              --title "Global vehicle GLB assets — Phase 2" \
+              --notes "Phase 2 multi-source global vehicle GLBs, including new versioned release assets. Previous releases $MILESTONE_2_TAG and $PREVIOUS_GLOBAL_TAG are preserved and not overwritten. See GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_VEHICLE_PHASE2_FINAL_REPORT.md. No model is X-Ray Ready." \
               --target "$GITHUB_SHA"
           fi
 
-      - name: Upload new GLB assets to the global GitHub Release
+      - name: Upload new Phase 2 GLB assets to the NEW GitHub Release
         id: upload
         run: |
           python - <<'PY'
@@ -82,7 +80,7 @@ jobs:
           import shutil
           from pathlib import Path
           doc = json.loads(Path("GLOBAL_VEHICLE_ASSETS/REPORTS/global_release_upload_files.json").read_text(encoding="utf-8"))
-          outdir = Path("/tmp/global_vehicle_upload")
+          outdir = Path("/tmp/global_vehicle_phase2_upload")
           if outdir.exists():
               shutil.rmtree(outdir)
           outdir.mkdir(parents=True, exist_ok=True)
@@ -94,81 +92,115 @@ jobs:
                   dst = outdir / name
                   shutil.copyfile(src, dst)
                   paths.append(str(dst))
-          Path("/tmp/global_upload_paths.txt").write_text("\n".join(paths), encoding="utf-8")
-          print(f"{len(paths)} global release asset file(s) to upload")
+          Path("/tmp/global_phase2_upload_paths.txt").write_text("\n".join(paths), encoding="utf-8")
+          print(f"{len(paths)} Phase 2 release asset file(s) to upload")
           PY
-          if [ -s /tmp/global_upload_paths.txt ]; then
-            mapfile -t all < /tmp/global_upload_paths.txt
+          if [ -s /tmp/global_phase2_upload_paths.txt ]; then
+            mapfile -t all < /tmp/global_phase2_upload_paths.txt
             for ((i = 0; i < ${#all[@]}; i += 20)); do
               chunk=("${all[@]:i:20}")
               gh release upload "$RELEASE_TAG" "${chunk[@]}" --clobber
             done
           fi
 
-      - name: Verify every global manifest Release asset exists
+      - name: Verify every Phase 2 manifest asset and previous release names exist
+        id: verify_release
         run: |
           python - <<'PY'
           import json
           import os
           import subprocess
           from pathlib import Path
+
+          def names(tag: str) -> set[str]:
+              return set(subprocess.check_output(
+                  ["gh", "release", "view", tag, "--json", "assets", "--jq", ".assets[].name"],
+                  text=True).splitlines())
+
+          current = names(os.environ["RELEASE_TAG"])
           doc = json.loads(Path("GLOBAL_VEHICLE_ASSETS/REPORTS/global_release_asset_manifest.json").read_text(encoding="utf-8"))
-          keep = sorted({str(a.get("asset_name")) for a in doc.get("assets", []) if a.get("asset_name")})
-          release = set(subprocess.check_output(
-              ["gh", "release", "view", os.environ["RELEASE_TAG"], "--json", "assets", "--jq", ".assets[].name"],
-              text=True,
-          ).splitlines())
-          missing = [name for name in keep if name not in release]
-          print(f"Global release assets: {len(keep)} expected, {len(release)} present, {len(missing)} missing.")
+          expected = sorted({str(a.get("asset_name")) for a in doc.get("assets", []) if a.get("asset_name")})
+          missing = [name for name in expected if name not in current]
+          print(f"Phase 2 release {os.environ['RELEASE_TAG']}: {len(expected)} expected, {len(current)} present, {len(missing)} missing.")
           if missing:
               for name in missing[:30]:
-                  print("MISSING: " + name)
+                  print("MISSING PHASE 2 ASSET: " + name)
               raise SystemExit(1)
+
+          v1 = names(os.environ["PREVIOUS_GLOBAL_TAG"])
+          v1_doc = json.loads(Path("GLOBAL_VEHICLE_ASSETS/REPORTS/global_release_asset_manifest_v1.json").read_text(encoding="utf-8"))
+          v1_expected = sorted({str(a.get("asset_name")) for a in v1_doc.get("assets", []) if a.get("asset_name")})
+          v1_missing = [name for name in v1_expected if name not in v1]
+          print(f"Previous release {os.environ['PREVIOUS_GLOBAL_TAG']}: {len(v1_expected)} expected, {len(v1)} present, {len(v1_missing)} missing.")
+          if v1_missing:
+              for name in v1_missing[:30]:
+                  print("MISSING PREVIOUS ASSET: " + name)
+              raise SystemExit(1)
+
+          m2 = names(os.environ["MILESTONE_2_TAG"])
+          print(f"Milestone 2 release {os.environ['MILESTONE_2_TAG']}: {len(m2)} present (preserved).")
           PY
 
-      - name: Validate the global vehicle registry and deliverables
+      - name: Validate the global registry and all required reports
         id: validate
         run: python 07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_registry.py --write
 
-      - name: Run the global acquisition tests
+      - name: Run the global acquisition and Phase 2 tests
         id: tests
-        run: python -m unittest tests.test_global_vehicle_acquisition -v
+        run: python -m unittest tests.test_global_vehicle_acquisition tests.test_global_vehicle_phase2 -v
 
-      - name: Finalize the global CI status
+      - name: Finalize the Phase 2 report with CI evidence
+        id: finalize_phase2
+        run: |
+          python 07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles_phase2.py \
+            --release-tag "$RELEASE_TAG" \
+            --stage finalize \
+            --ci-status passed \
+            --ci-run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --commit-sha "$GITHUB_SHA"
+
+      - name: Validate the Phase 2 registry and strict licence/quality evidence
+        id: validate_phase2
+        run: |
+          python 07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_phase2_registry.py \
+            --release-tag "$RELEASE_TAG" \
+            --staging-dir "$STAGING_DIR" \
+            --write \
+            --ci-status passed
+
+      - name: Finalize the global registry CI status (no premature phase completion claim)
         id: finalize
         if: success()
         run: python 07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_registry.py --write --ci-status passed
 
-      - name: Upload the global acquisition outputs as an artifact
+      - name: Upload the Phase 2 acquisition outputs as an artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: global-vehicle-acquisition-${{ github.run_id }}
+          name: global-vehicle-phase2-${{ github.run_id }}
           path: |
             GLOBAL_VEHICLE_ASSETS
           if-no-files-found: warn
 
-      - name: Commit the global manifests, reports and index
+      - name: Commit the Phase 2 manifests, reports, index and source registry
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/workstream/obd-ai-diagnostics-prep'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A GLOBAL_VEHICLE_ASSETS 07_TOOLS_AND_CONVERSION/Real_Vehicles \
-            viewer/index.html garage/index.html tests/test_global_vehicle_acquisition.py \
-            .github/workflows/global_vehicle_acquisition.yml
+          git add -A GLOBAL_VEHICLE_ASSETS 07_TOOLS_AND_CONVERSION/Real_Vehicles/source_registry.json
           if git diff --cached --quiet; then
-            echo "No global vehicle acquisition changes to commit."
+            echo "No Phase 2 global vehicle changes to commit."
             exit 0
           fi
-          git commit -m "feat(global-vehicles): expand multi-source vehicle GLB database and reports [skip ci]"
+          git commit -m "feat(global-vehicles): record Phase 2 global GLB acquisition, strict licences and reports [skip ci]"
           for attempt in 1 2 3 4 5; do
             if git push origin HEAD:workstream/obd-ai-diagnostics-prep; then exit 0; fi
             git fetch origin workstream/obd-ai-diagnostics-prep
             git rebase origin/workstream/obd-ai-diagnostics-prep || exit 1
           done
-          echo "could not push the global vehicle acquisition commit after 5 attempts"
+          echo "could not push the Phase 2 global vehicle commit after 5 attempts"
           exit 1
 
-      - name: Fail when a global acquisition step failed
-        if: steps.acquire.outcome == 'failure' || steps.release.outcome == 'failure' || steps.upload.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.tests.outcome == 'failure'
+      - name: Fail when a Phase 2 step failed
+        if: steps.acquire.outcome == 'failure' || steps.release.outcome == 'failure' || steps.upload.outcome == 'failure' || steps.verify_release.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.tests.outcome == 'failure' || steps.finalize_phase2.outcome == 'failure' || steps.validate_phase2.outcome == 'failure' || steps.finalize.outcome == 'failure'
         run: exit 1
