@@ -470,9 +470,15 @@ def fetch_sketchfab(source_url: str) -> dict[str, Any]:
     uid = ""
     if source_url:
         parsed = urllib.parse.urlparse(source_url)
-        tail = parsed.path.rstrip("/").split("/")[-1]
-        if re.fullmatch(r"[0-9a-fA-F]{16,40}", tail):
-            uid = tail
+        path = parsed.path.rstrip("/")
+        # Sketchfab URLs end in <slug>-<32-hex-uid>; the uid is not the whole slug.
+        matches = re.findall(r"[0-9a-fA-F]{32}", path)
+        if matches:
+            uid = matches[-1]
+        else:
+            tail = path.split("/")[-1]
+            if re.fullmatch(r"[0-9a-fA-F]{16,40}", tail):
+                uid = tail
     if not uid:
         return {"api_checked": False, "api_error": "no Sketchfab model uid in source URL", "data": None}
     data, error = request_json(SKETCHFAB_API + uid)
@@ -1235,10 +1241,16 @@ def acquire(args: argparse.Namespace) -> int:
     rejected: list[dict[str, Any]] = []
     reused_ids: set[str] = set()
     to_process: list[tuple[int, dict[str, Any]]] = []
+    # A manifest written before the Sketchfab UID parser fix has almost no API
+    # checks; refresh it once by re-acquiring, then future runs reuse records.
+    force_run = bool(args.force)
+    if not force_run and len(existing_records) > 20 and int(existing_manifest.get("counts", {}).get("sketchfab_api_checked", 0)) <= 1:
+        force_run = True
+        print("Manifest has too few Sketchfab API checks; forcing one metadata refresh run.")
     for index, candidate in enumerate(models):
         cid = str(candidate.get("id") or "").strip()
         existing = existing_by_cid.get(cid)
-        if existing and not args.force and existing_record_usable(existing):
+        if existing and not force_run and existing_record_usable(existing):
             rec = json.loads(json.dumps(existing))
             rec["_reused"] = True
             rec["download_status"] = "skipped_existing"
@@ -1402,6 +1414,26 @@ def acquire(args: argparse.Namespace) -> int:
         else:
             record["thumbnail_asset_name"] = None
             record["thumbnail_url"] = None
+
+    # Remove stale inline GLBs/thumbnails from an earlier selection so every
+    # file under REAL_VEHICLE_ASSETS is accounted for by the manifest.
+    expected_glbs = {(ROOT / str(r["local_path"])).resolve() for r in valid_records if r.get("local_path")}
+    for stale in list(REAL.rglob("*.glb")):
+        if stale.resolve() not in expected_glbs:
+            try:
+                stale.unlink()
+                print(f"Removed stale inline GLB: {stale.relative_to(ROOT)}")
+            except OSError:
+                pass
+    expected_thumbs = {(ROOT / str(r["thumbnail_path"])).resolve() for r in valid_records if r.get("thumbnail_path")}
+    if THUMBS.is_dir():
+        for stale in list(THUMBS.iterdir()):
+            if stale.is_file() and stale.resolve() not in expected_thumbs:
+                try:
+                    stale.unlink()
+                    print(f"Removed stale thumbnail: {stale.relative_to(ROOT)}")
+                except OSError:
+                    pass
 
     # Build Release upload list (new assets and any asset name not already on the Release).
     uploads: list[dict[str, Any]] = []

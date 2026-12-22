@@ -73,13 +73,21 @@ jobs:
         run: |
           python - <<'PY'
           import json
+          import shutil
           from pathlib import Path
           doc = json.loads(Path("REAL_VEHICLE_ASSETS/REPORTS/release_upload_files.json").read_text(encoding="utf-8"))
+          outdir = Path("/tmp/real_vehicle_upload")
+          if outdir.exists():
+              shutil.rmtree(outdir)
+          outdir.mkdir(parents=True, exist_ok=True)
           paths = []
           for item in doc.get("uploads", []):
-              path = Path(str(item.get("path") or ""))
-              if path.is_file():
-                  paths.append(str(path))
+              src = Path(str(item.get("path") or ""))
+              name = str(item.get("asset_name") or "")
+              if src.is_file() and name:
+                  dst = outdir / name
+                  shutil.copyfile(src, dst)
+                  paths.append(str(dst))
           Path("/tmp/upload_paths.txt").write_text("\n".join(paths), encoding="utf-8")
           print(f"{len(paths)} release asset file(s) to upload")
           PY
@@ -104,6 +112,28 @@ jobs:
         run: |
           python 07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_real_vehicles.py \
             --finalize --ci-status passed
+
+      - name: Remove obsolete Release assets not referenced by the manifest
+        run: |
+          python - <<'PY' > /tmp/orphan_release_assets.txt
+          import json
+          import subprocess
+          from pathlib import Path
+          doc = json.loads(Path("REAL_VEHICLE_ASSETS/REPORTS/release_asset_manifest.json").read_text(encoding="utf-8"))
+          keep = {str(a.get("asset_name")) for a in doc.get("assets", []) if a.get("asset_name")}
+          release = subprocess.check_output(
+              ["gh", "release", "view", "real-vehicle-glb-v1", "--json", "assets", "--jq", ".assets[].name"],
+              text=True,
+          )
+          for name in sorted(set(release.splitlines()) - keep):
+              if name.strip():
+                  print(name.strip())
+          PY
+          while IFS= read -r name; do
+            if [ -n "$name" ]; then
+              gh release delete-asset "$RELEASE_TAG" "$name" -y || true
+            fi
+          done < /tmp/orphan_release_assets.txt
 
       - name: Upload the real vehicle outputs as an artifact
         if: always()
