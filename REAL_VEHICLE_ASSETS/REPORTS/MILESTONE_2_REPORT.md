@@ -1,6 +1,6 @@
 # Milestone 2 — Real Vehicle GLB Acquisition & GitHub Integration
 
-Generated: 2026-12-22T09:11:06Z · evidence date: 2026-12-22
+Generated: 2026-12-22T09:16:02Z · evidence date: 2026-12-22
 
 This report is generated from the committed manifest and the files in the repository. A model is **Complete Vehicle Model** only when its downloaded bytes passed SHA-256 verification, parsed as a valid GLB with usable geometry, and have a plausible car bounding box. **X-Ray Ready** is still **not claimed**: the internal parts were not separated in this milestone.
 
@@ -9,7 +9,7 @@ This report is generated from the committed manifest and the files in the reposi
 - Acquisition catalogue checked: **1** (`cadusr/obd-car-models`).
 - Upstream catalogue entries: **176**.
 - Entries with a licence in the selected CC BY / CC BY-SA / CC0 set: **111**.
-- Sketchfab model pages checked through the public API: **1**.
+- Sketchfab model pages checked through the public API: **111**.
 - Milestone 1 registry sources already reviewed: **23** (see `07_TOOLS_AND_CONVERSION/Real_Vehicles/data/source_discovery.json`).
 
 ## 2. Real vehicles discovered
@@ -98,15 +98,15 @@ This report is generated from the committed manifest and the files in the reposi
 
 | Category | Valid GLBs |
 | --- | ---: |
-| Classic car | 10 |
+| Classic car | 13 |
 | Commercial vehicle | 11 |
 | Electric / Hybrid | 3 |
 | Hatchback | 21 |
 | Heavy vehicle | 1 |
 | Iran-market imported vehicle | 14 |
-| SUV / Off-road | 27 |
-| Sedan / Coupe | 17 |
-| Sports car | 7 |
+| SUV / Off-road | 26 |
+| Sedan / Coupe | 16 |
+| Sports car | 6 |
 
 ## 13. Viewer and Garage connection
 
@@ -118,7 +118,7 @@ This report is generated from the committed manifest and the files in the reposi
 ## 14. CI status
 
 - CI status: **passed**.
-- Registry validation: **passed** (8153/8153 checks, 0 errors).
+- Registry validation: **passed** (8373/8373 checks, 0 errors).
 
 ## 15. Real download sources
 
