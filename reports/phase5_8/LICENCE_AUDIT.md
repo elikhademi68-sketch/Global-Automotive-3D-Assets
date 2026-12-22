@@ -16,7 +16,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | Licence | Complete GLBs |
 | --- | --- |
 | CC-BY-4.0 | 4 |
-| CC0-1.0 | 228 |
+| CC0-1.0 | 240 |
 
 ## Rejected on licence
 
@@ -29,6 +29,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | Brazenproducts/jlcovers.com | no licence file | not in the allowed licence set |
 | GitHub repository | Brazenproducts/jlscrambler.com | no licence file | not in the allowed licence set |
 | GitHub repository | Brazenproducts/jlseatcover.com | no licence file | not in the allowed licence set |
+| GitHub repository | Brazenproducts/lightninginterior.com | no licence file | not in the allowed licence set |
 | GitHub repository | Chris-Karampagias/corolla | no licence file | not in the allowed licence set |
 | GitHub repository | CommodoreCanadia64/Ionlink | noassertion | not in the allowed licence set |
 | GitHub repository | CorsairCat/mhi2-pcm4-carplay-alt-cluster | gpl-3.0 | not in the allowed licence set |
@@ -75,6 +76,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | Steve524/hood-hilux | no licence file | not in the allowed licence set |
 | GitHub repository | SzymonStach19/horology-cluster | noassertion | not in the allowed licence set |
 | GitHub repository | ThanawatSSS/web-model-gallery | no licence file | not in the allowed licence set |
+| GitHub repository | Toy-Chang/Smart451-OS | no licence file | not in the allowed licence set |
 | GitHub repository | YavorAtanasov/ioniq5-monitor | no licence file | not in the allowed licence set |
 | GitHub repository | Yedtro/Generasi_Toyota_Hilux | no licence file | not in the allowed licence set |
 | GitHub repository | YkcBUGATTI/Veyron | no licence file | not in the allowed licence set |
@@ -102,10 +104,13 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | dianakoeki/e208-trajets | no licence file | not in the allowed licence set |
 | GitHub repository | edmundcmchan/forza-horizon-5-fan-pages | no licence file | not in the allowed licence set |
 | GitHub repository | elrioesrio/AllGenFree | no licence file | not in the allowed licence set |
+| GitHub repository | enesthedev/porsche-digital-cluster | noassertion | not in the allowed licence set |
 | GitHub repository | fesilvajacquier/practica-examen-manejo | no licence file | not in the allowed licence set |
 | GitHub repository | flobz/psa_car_controller | gpl-3.0 | not in the allowed licence set |
 | GitHub repository | gabrik/nd-gauges | gpl-3.0 | not in the allowed licence set |
+| GitHub repository | hibbes/Sternwarte-451 | gpl-3.0 | not in the allowed licence set |
 | GitHub repository | hungvietdo/lexus-rx | no licence file | not in the allowed licence set |
+| GitHub repository | j-necas/ioniq-calc | no licence file | not in the allowed licence set |
 | GitHub repository | jedbenslama/halaland | no licence file | not in the allowed licence set |
 | GitHub repository | junoh-moon/mazda-nd-cluster-fuel-unit-kml | noassertion | not in the allowed licence set |
 | GitHub repository | kairosimports01-beep/garagem-3d-customizer | no licence file | not in the allowed licence set |
@@ -127,12 +132,14 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | phummy1337/svr-watch | no licence file | not in the allowed licence set |
 | GitHub repository | pzn9527/q50-dash | no licence file | not in the allowed licence set |
 | GitHub repository | raja-yami/intent-clarifier | no licence file | not in the allowed licence set |
+| GitHub repository | rithin-0769/bugatti-chiron-teardown | no licence file | not in the allowed licence set |
 | GitHub repository | rootBrz/SagaTweaks | gpl-3.0 | not in the allowed licence set |
 | GitHub repository | rstellhorn/jeep-jl-powernet-scripts | no licence file | not in the allowed licence set |
 | GitHub repository | rudreshhr09-sys/aura-full-webpage | no licence file | not in the allowed licence set |
 | GitHub repository | s1deline70/carplay-activator-camry70 | noassertion | not in the allowed licence set |
 | GitHub repository | samuelpasierb/chick-hatchery-mini-jame-gam-47 | no licence file | not in the allowed licence set |
 | GitHub repository | saritmishiev-design/ariel-charger-game | no licence file | not in the allowed licence set |
+| GitHub repository | sebcorse/peugeot-e208-telemetry | gpl-3.0 | not in the allowed licence set |
 | GitHub repository | shams-in/bmw-g05-coding | no licence file | not in the allowed licence set |
 | GitHub repository | siigna/leaf-gw | noassertion | not in the allowed licence set |
 | GitHub repository | smcameron/twid | unlicense | not in the allowed licence set |
