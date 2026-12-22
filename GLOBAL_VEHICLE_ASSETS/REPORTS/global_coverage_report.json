@@ -1,27 +1,27 @@
 {
   "schema_version": "1.0",
-  "generated_on": "2026-12-22T10:16:00Z",
+  "generated_on": "2026-12-22T10:27:23Z",
   "counts": {
-    "total_records": 175,
+    "total_records": 265,
     "preserved_existing_records": 175,
-    "new_acquired_records": 0,
-    "total_real_vehicle_models": 175,
+    "new_acquired_records": 90,
+    "total_real_vehicle_models": 176,
     "complete_real_vehicle_models": 102,
-    "partial_real_vehicle_models": 73,
+    "partial_real_vehicle_models": 74,
     "generic_vehicle_models": 0,
-    "concept_vehicle_models": 0,
-    "unique_manufacturers": 23,
+    "concept_vehicle_models": 89,
+    "unique_manufacturers": 24,
     "unique_generations": 8,
     "unique_model_years": 37,
-    "commercially_usable_assets": 111,
+    "commercially_usable_assets": 201,
     "non_commercial_assets": 64,
-    "missing_vehicles": 3807,
-    "catalog_vehicles": 3958,
+    "missing_vehicles": 3534,
+    "catalog_vehicles": 3686,
     "failed_downloads": 0,
     "broken_asset_urls": 0,
-    "verified_glb_bytes": 285138792,
-    "verified_glb_bytes_mb": 271.93,
-    "valid_glb_files": 175,
+    "verified_glb_bytes": 305650656,
+    "verified_glb_bytes_mb": 291.49,
+    "valid_glb_files": 265,
     "low_poly_real_vehicles": 6,
     "game_ready_vehicles": 0
   },
@@ -47,6 +47,7 @@
     "Peugeot": 8,
     "Porsche": 5,
     "Renault": 9,
+    "Tesla": 1,
     "Volkswagen": 18,
     "Volvo": 5
   },
@@ -59,12 +60,12 @@
     "South Korea": 18,
     "Sweden": 5,
     "United Kingdom": 13,
-    "United States": 33
+    "United States": 34
   },
   "by_category": {
     "Classic car": 15,
     "Commercial vehicle": 12,
-    "Electric / Hybrid": 11,
+    "Electric / Hybrid": 12,
     "Hatchback": 30,
     "Heavy vehicle": 1,
     "Iran-market imported vehicle": 17,
@@ -74,7 +75,8 @@
   },
   "by_classification": {
     "COMPLETE_REAL_VEHICLE": 102,
-    "PARTIAL_REAL_VEHICLE": 73
+    "CONCEPT_VEHICLE": 89,
+    "PARTIAL_REAL_VEHICLE": 74
   },
   "by_year": {
     "1963": 1,
@@ -105,7 +107,7 @@
     "2015": 3,
     "2016": 3,
     "2017": 4,
-    "2018": 4,
+    "2018": 5,
     "2019": 7,
     "2020": 13,
     "2021": 9,
@@ -126,29 +128,29 @@
     "W212": 1
   },
   "catalog_counts": {
-    "entries": 3958,
+    "entries": 3686,
     "nhtsa_makes": 195,
     "nhtsa_errors": [
-      "GULLWING INTERNATIONAL MOTORS, LTD.: invalid JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
-      "BBC: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/BBC?format=json",
-      "PHOENIX SPORTS CARS, INC.: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/PHOENIX%20SPORTS%20CARS%2C%20INC.?format=json",
-      "VECTOR AEROMOTIVE CORPORATION: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/VECTOR%20AEROMOTIVE%20CORPORATION?format=json",
-      "CARBODIES: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CARBODIES?format=json",
-      "CREATIVE COACHWORKS INC.: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CREATIVE%20COACHWORKS%20INC.?format=json",
-      "WESTFALL MOTORS CORP.: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/WESTFALL%20MOTORS%20CORP.?format=json",
-      "CLENET: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CLENET?format=json",
-      "CX AUTOMOTIVE: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CX%20AUTOMOTIVE?format=json",
-      "ELECTRIC CAR COMPANY: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/ELECTRIC%20CAR%20COMPANY?format=json",
-      "CLASSIC SPORTS CARS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CLASSIC%20SPORTS%20CARS?format=json",
-      "LA EXOTICS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/LA%20EXOTICS?format=json",
-      "SF MOTORS INC.: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/SF%20MOTORS%20INC.?format=json",
-      "SCUDERIA CAMERON GLICKENHAUS (SCG): HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/SCUDERIA%20CAMERON%20GLICKENHAUS%20%28SCG%29?format=json",
-      "VINTAGE CRUISER: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/VINTAGE%20CRUISER?format=json",
-      "VINTAGE MICROBUS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/VINTAGE%20MICROBUS?format=json",
-      "VINTAGE ROVER: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/VINTAGE%20ROVER?format=json",
-      "LITE CAR: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/LITE%20CAR?format=json",
-      "CZINGER: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CZINGER?format=json",
-      "POLESTAR: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/POLESTAR?format=json"
+      "YESTER YEAR AUTO: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/YESTER%20YEAR%20AUTO?format=json",
+      "ENGINE CONNECTION: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/ENGINE%20CONNECTION?format=json",
+      "BLUECAR: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/BLUECAR?format=json",
+      "PAGANI: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/PAGANI?format=json",
+      "MOSLER: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/MOSLER?format=json",
+      "REVOLOGY: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/REVOLOGY?format=json",
+      "COSTIN SPORTS CAR: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/COSTIN%20SPORTS%20CAR?format=json",
+      "EMA: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/EMA?format=json",
+      "KARMA: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/KARMA?format=json",
+      "GENESIS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/GENESIS?format=json",
+      "ARMBRUSTER STAGEWAY: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/ARMBRUSTER%20STAGEWAY?format=json",
+      "MATRIX MOTOR COMPANY: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/MATRIX%20MOTOR%20COMPANY?format=json",
+      "ASUNA: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/ASUNA?format=json",
+      "LUMEN: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/LUMEN?format=json",
+      "AVANTI: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/AVANTI?format=json",
+      "YUGO: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/YUGO?format=json",
+      "PEUGEOT: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/PEUGEOT?format=json",
+      "STERLING MOTOR CAR: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/STERLING%20MOTOR%20CAR?format=json",
+      "DATSUN: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/DATSUN?format=json",
+      "MERKUR: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/MERKUR?format=json"
     ],
     "sources": [
       "project_collection",
@@ -157,5 +159,5 @@
       "nhtsa_vpic"
     ]
   },
-  "missing_count": 3807
+  "missing_count": 3534
 }
