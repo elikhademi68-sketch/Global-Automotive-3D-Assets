@@ -177,7 +177,7 @@ class GlobalVehicleAcquisitionTest(unittest.TestCase):
             self.assertIn(control, viewer)
         garage = (ROOT / "garage" / "index.html").read_text(encoding="utf-8")
         self.assertIn("GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_vehicle_index.json", garage)
-        for control in ("gBrand", "gClass", "gLicenceGroup", "gPoly", "gQuality"):
+        for control in ("gBrand", "gClass", "gLicenseGroup", "gPoly", "gQuality"):
             self.assertIn(control, garage)
 
     def test_required_reports_exist_with_counts(self) -> None:
