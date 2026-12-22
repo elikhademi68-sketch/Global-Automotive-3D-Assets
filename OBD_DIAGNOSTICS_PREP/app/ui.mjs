@@ -781,7 +781,14 @@ export function mountUi(session, roots = {}) {
       } else if (preview) {
         viewer.append(h('img', { class: 'preview-fallback', src: preview, alt: 'Preview of ' + (selectedAsset.name || selectedAsset.asset_id), loading: 'lazy' }));
       } else viewer.append(emptyState('No preview image stored', 'The GLB can still be loaded in the 3D viewer when the model-viewer library is available.'));
-      viewer.append(h('div', { class: 'viewer-note', text: ui.modelViewerState === 'ready' ? '3D model from a stored asset · Visual reference only — not a fitment, wiring or physical fault-location claim.' : (ui.modelViewerState === 'loading' ? 'Loading the 3D viewer library…' : ui.modelViewerState === 'failed' ? '3D viewer library unavailable — preview image shown. Visual reference only.' : 'Visual reference only — not a fitment, wiring or physical fault-location claim.')));
+      const viewerNoteText = ui.modelViewerState === 'ready'
+        ? '3D model from a stored asset · Visual reference only — not a fitment, wiring or physical fault-location claim.'
+        : ui.modelViewerState === 'loading'
+          ? 'Loading the 3D viewer library…'
+          : ui.modelViewerState === 'failed'
+            ? '3D viewer library unavailable — preview image shown. Visual reference only.'
+            : 'Visual reference only — not a fitment, wiring or physical fault-location claim.';
+      viewer.append(h('div', { class: 'viewer-note', text: viewerNoteText }));
     } else viewer.append(emptyState('No stored visual asset for this selection', 'No asset is shown rather than a placeholder model.'));
     const selectControls = h('div', { class: 'screen-body' },
       uniqueOptions.length ? subcard('Components named by the current DTC evidence', h('div', { class: 'pill-list' }, ...uniqueOptions.map((o) => h('button', { type: 'button', class: 'btn small' + (selected && selected.code + '|' + selected.name === o.code + '|' + o.name ? ' primary' : ''), onclick: () => { ui.selectedDtcCode = o.code + '|' + o.name; ui.selectedAssetId = null; render(); } }, o.code + ' · ' + o.name)))) : subcard('No DTC-named component', h('div', { class: 'small muted', text: 'Connect and read a DTC, or browse the generic category below. No fault location is claimed.' })),
