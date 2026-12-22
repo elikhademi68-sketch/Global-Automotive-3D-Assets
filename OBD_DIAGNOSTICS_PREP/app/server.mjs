@@ -22,11 +22,15 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import {
+  KEYED_PROVIDERS, KEYED_PROVIDER_IDS, providerById, providerPriority,
+  providerKeyFor, providerModelFor, providerConfigured, providerRegistry,
+} from './core/providers.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
-const PRODUCT_VERSION = '3.0.0';
+const PRODUCT_VERSION = '4.0.0';
 const MAX_BODY_BYTES = 262144;
 const DEFAULT_AI_BASE = 'https://api.openai.com/v1';
 const DEFAULT_AI_MODEL = 'gpt-4o-mini';
@@ -66,12 +70,16 @@ Return ONLY a valid JSON object (no markdown fences, no commentary) with this sh
 {
   "summary": "short evidence-based summary",
   "abnormalities": [{"id":"...","title":"...","detail":"...","attention":"info|caution|high","evidenceIds":["ev-..."],"threshold":"..."}],
-  "hypotheses": [{"rank":1,"title":"...","dtcCode":"P0300 or null","system":"...","component":"...","cause":"...","likelihood":"possible|likely|unlikely","classification":"CONFIRMED|STRONGLY_SUPPORTED|POSSIBLE|INSUFFICIENT_EVIDENCE","supportingEvidence":["ev-..."],"contradictingEvidence":["ev-... or empty"],"confirmingTest":"...","evidenceGaps":["..."],"confirmed":false}],
+  "hypotheses": [{"rank":1,"title":"...","dtcCode":"P0300 or null","system":"...","component":"...","cause":"...","severity":"info|caution|high","likelihood":"possible|likely|unlikely","classification":"CONFIRMED|STRONGLY_SUPPORTED|POSSIBLE|INSUFFICIENT_EVIDENCE","supportingEvidence":["ev-..."],"contradictingEvidence":["ev-... or empty"],"confirmingTest":"...","evidenceGaps":["..."],"confirmed":false,"professionalInspectionRequired":false,"safetyWarnings":["..."],"relatedComponents":["..."],"repairRecommendations":[{"title":"...","component":"...","requiresVerification":true,"safetyWarning":"..."}]}],
   "nextTests": [{"id":"...","title":"...","how":"...","obdRequest":"...","expected":"...","safety":"...","requiresConfirmation":false,"dtcCode":"P0300 or null"}],
   "repairPlan": [{"forHypothesis":[1],"title":"...","component":"...","evidence":["ev-..."],"confirmingTest":"...","toolsSkills":["..."],"repairMethod":"...","steps":["..."],"drivingRisk":"low|medium|high|unknown","drivingRiskReason":"...","expectedResult":"...","requiresConfirmation":true}],
   "knowledgeGaps": ["..."],
   "sourcesUsed": [{"id":"source id from supplied sources","url":"https://..."}],
-  "limitations": ["..."]
+  "limitations": ["..."],
+  "confirmedFacts": ["..."],
+  "safetyWarnings": ["..."],
+  "relatedComponents": ["..."],
+  "professionalInspectionRequired": false
 }
 
 Rules:
@@ -82,12 +90,12 @@ Rules:
 5. Only cite sources supplied in knowledgeSources, with their source id or URL. If no online sources were supplied, say so and list it in knowledgeGaps; do not make up a source.
 6. Respect the simulator label: if transport.isSimulator is true, the data are from a simulator, not a real vehicle. Do not call it hardware validation.
 7. Only recommend OBD commands that the evidence says are supported (protocol, supported PIDs, mode read status, adapter). Mode 04 clear requires explicit user confirmation and voltage >= 12.0 V.
-8. If the evidence is insufficient, say what is missing instead of guessing.`;
+8. Analyze only the actual supplied vehicle/ECU evidence: make, model, year, engine/VIN where present, DTC codes, freeze frames, live sensor values and operating conditions. Never invent a sensor reading, a vehicle, an engine, a VIN, a DTC, a service limit or a source. Distinguish confirmed facts (only from a user-recorded measured test with a service limit), probable causes and unverified hypotheses. A severity (info/caution/high), confidenceScore (0–1), relatedComponents, safetyWarnings, professionalInspectionRequired and repairRecommendations are triage/hypothesis aids; they do not confirm a failure. Recommend replacing an expensive part only after a confirming measured test. If the evidence is insufficient, say what is missing instead of guessing.`;
 
 // Pollinations Classic has a free text API with a 16,000-character prompt
 // limit. Keep the evidence compact (summary fields, no large raw streams) so a
 // real online analysis still fits when the free keyless provider is selected.
-const KEYLESS_SYSTEM_PROMPT = `You are the online reasoning stage of an OBD-II diagnostics product. Use ONLY the supplied evidence JSON and knowledgeSources. Never invent a vehicle, measurement, DTC, service limit, URL or confirmation. A stored/pending/permanent DTC is an ECU status, not a confirmed fault. Every hypothesis starts confirmed:false and only a user-recorded measured value with a service limit in evidence.confirmations can confirm one. Clearing is not a repair. Rank possible causes with supportingEvidence, contradictingEvidence, an evidence classification (CONFIRMED|STRONGLY_SUPPORTED|POSSIBLE|INSUFFICIENT_EVIDENCE), a confirming test and gaps; do not use a numerical confidence percentage. Respect transport.isSimulator and never call it hardware validation. Recommend only supported read/OBD commands; Mode 04 needs explicit user confirmation and voltage >=12.0 V. If evidence is insufficient, state what is missing. Return ONLY JSON with: summary, abnormalities, hypotheses, nextTests, repairPlan, knowledgeGaps, sourcesUsed, limitations.`;
+const KEYLESS_SYSTEM_PROMPT = `You are the online reasoning stage of an OBD-II diagnostics product. Use ONLY the supplied evidence JSON and knowledgeSources. Never invent a vehicle, measurement, sensor reading, DTC, service limit, URL or confirmation. A stored/pending/permanent DTC is an ECU status, not a confirmed fault. Every hypothesis starts confirmed:false and only a user-recorded measured value with a service limit in evidence.confirmations can confirm one. Clearing is not a repair. Analyze actual supplied vehicle make/model/year/engine/VIN (where present), DTCs, freeze-frame data, live sensor values and operating conditions. Rank possible causes with supportingEvidence, contradictingEvidence, an evidence classification (CONFIRMED|STRONGLY_SUPPORTED|POSSIBLE|INSUFFICIENT_EVIDENCE), a confirming test and gaps. Add triage severity (info|caution|high), professionalInspectionRequired, safetyWarnings, relatedComponents and repairRecommendations (only recommend an expensive part after a confirming measured test), but do not use an AI numerical confidence percentage as a substitute for evidence: the browser derives a deterministic evidence-weighted confidenceScore. Respect transport.isSimulator and never call it hardware validation. Recommend only supported read/OBD commands; Mode 04 needs explicit user confirmation and voltage >=12.0 V. Distinguish confirmed facts, probable causes and unverified hypotheses; if evidence is insufficient, state what is missing. Return ONLY JSON with: summary, abnormalities, hypotheses, nextTests, repairPlan, knowledgeGaps, sourcesUsed, limitations, confirmedFacts, safetyWarnings, relatedComponents, professionalInspectionRequired.`;
 
 class HttpError extends Error {
   constructor(status, code, message, detail) {
@@ -174,7 +182,7 @@ export function corsHeaders(req, env = process.env) {
   return {
     'Access-Control-Allow-Origin': allowedOrigin,
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Accept, x-ai-key, x-ai-base-url, x-ai-model, x-ai-provider',
+    'Access-Control-Allow-Headers': 'Content-Type, Accept, Authorization, x-obd-token, x-ai-key, x-ai-base-url, x-ai-model, x-ai-provider',
     'Access-Control-Max-Age': '600',
     Vary: 'Origin',
   };
@@ -256,6 +264,31 @@ function clientKey(req) {
   return xff || req.socket.remoteAddress || 'unknown';
 }
 
+function safeTokenEqual(a, b) {
+  if (!a || !b) return false;
+  const ha = crypto.createHash('sha256').update(String(a)).digest();
+  const hb = crypto.createHash('sha256').update(String(b)).digest();
+  try { return crypto.timingSafeEqual(ha, hb); } catch (err) { return false; }
+}
+
+function apiAuthToken(env = process.env) {
+  return String(env.API_ACCESS_TOKEN || env.OBD_API_TOKEN || '').trim();
+}
+
+function requestApiToken(req) {
+  const header = String(req.headers['x-obd-token'] || '').trim();
+  if (header) return header;
+  const auth = String(req.headers.authorization || '').trim();
+  const m = /^Bearer\s+(.+)$/i.exec(auth);
+  return m ? m[1].trim() : '';
+}
+
+function apiAuthorized(req, env = process.env) {
+  const required = apiAuthToken(env);
+  if (!required) return true;
+  return safeTokenEqual(required, requestApiToken(req));
+}
+
 async function fetchWithTimeout(fetchImpl, url, options = {}, timeoutMs = 12000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -307,8 +340,18 @@ function validateAiObject(obj) {
   if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { ok: false, error: 'AI response must be a JSON object.' };
   if (typeof obj.summary !== 'string' || !obj.summary.trim()) return { ok: false, error: 'AI response has no summary string.' };
   if (!Array.isArray(obj.hypotheses)) return { ok: false, error: 'AI response has no hypotheses array.' };
-  for (const key of ['abnormalities', 'nextTests', 'repairPlan', 'knowledgeGaps', 'sourcesUsed', 'limitations']) {
+  for (const key of ['abnormalities', 'nextTests', 'repairPlan', 'knowledgeGaps', 'sourcesUsed', 'limitations', 'safetyWarnings', 'relatedComponents', 'repairRecommendations', 'confirmedFacts']) {
     if (obj[key] != null && !Array.isArray(obj[key])) return { ok: false, error: 'AI response field ' + key + ' must be an array.' };
+  }
+  if (obj.professionalInspectionRequired != null && typeof obj.professionalInspectionRequired !== 'boolean') return { ok: false, error: 'AI response field professionalInspectionRequired must be a boolean.' };
+  if (obj.severity != null && !['info', 'caution', 'high'].includes(obj.severity)) return { ok: false, error: 'AI response severity must be info, caution or high.' };
+  for (const h of obj.hypotheses) {
+    if (!h || typeof h !== 'object' || Array.isArray(h)) return { ok: false, error: 'AI hypothesis must be a JSON object.' };
+    if (h.severity != null && !['info', 'caution', 'high'].includes(h.severity)) return { ok: false, error: 'AI hypothesis severity must be info, caution or high.' };
+    if (h.professionalInspectionRequired != null && typeof h.professionalInspectionRequired !== 'boolean') return { ok: false, error: 'AI hypothesis professionalInspectionRequired must be a boolean.' };
+    for (const key of ['safetyWarnings', 'relatedComponents', 'repairRecommendations']) {
+      if (h[key] != null && !Array.isArray(h[key])) return { ok: false, error: 'AI hypothesis field ' + key + ' must be an array.' };
+    }
   }
   return { ok: true };
 }
@@ -321,7 +364,197 @@ function parseJsonFromModel(text) {
   return JSON.parse(candidate);
 }
 
-async function callAi({ evidence, apiKey, baseUrl, model, fetchImpl, env, timeoutMs = 50000 }) {
+function createProviderRuntime(env = process.env) {
+  const circuits = new Map();
+  const usage = new Map();
+  const threshold = Math.max(1, Math.min(10, Number(env.AI_CIRCUIT_THRESHOLD) || 2));
+  const cooldownMs = Math.max(100, Math.min(3600000, Number(env.AI_CIRCUIT_COOLDOWN_MS) || 30000));
+  function circuit(id) {
+    if (!circuits.has(id)) circuits.set(id, { id, state: 'closed', failures: 0, openedAt: null, openUntil: null, lastError: null, lastStatus: null, lastLatencyMs: null, lastSuccessAt: null, lastCheckedAt: null });
+    return circuits.get(id);
+  }
+  function usageFor(id) {
+    if (!usage.has(id)) usage.set(id, { id, requests: 0, successes: 0, failures: 0, rateLimited: 0, blocked: 0, timeouts: 0, invalidResponses: 0, inputTokens: 0, outputTokens: 0, totalTokens: 0, lastStatus: null, lastDurationMs: null, lastAt: null });
+    return usage.get(id);
+  }
+  function canTry(id) {
+    const c = circuit(id);
+    const now = Date.now();
+    if (c.state === 'open') {
+      if (c.openUntil && now >= c.openUntil) { c.state = 'half-open'; c.lastCheckedAt = new Date().toISOString(); return true; }
+      return false;
+    }
+    return true;
+  }
+  function noteTokens(id, tokens) {
+    if (!tokens || typeof tokens !== 'object') return;
+    const u = usageFor(id);
+    const inTok = Number(tokens.prompt_tokens ?? tokens.input_tokens ?? tokens.inputTokens ?? tokens.promptTokenCount ?? 0);
+    const outTok = Number(tokens.completion_tokens ?? tokens.output_tokens ?? tokens.outputTokens ?? tokens.candidatesTokenCount ?? 0);
+    const totalTok = Number(tokens.total_tokens ?? tokens.totalTokenCount ?? NaN);
+    if (Number.isFinite(inTok)) u.inputTokens += inTok;
+    if (Number.isFinite(outTok)) u.outputTokens += outTok;
+    if (Number.isFinite(totalTok)) u.totalTokens += totalTok;
+    else if (Number.isFinite(inTok) || Number.isFinite(outTok)) u.totalTokens += (inTok || 0) + (outTok || 0);
+  }
+  function recordSuccess(id, { latencyMs = null, tokens = null } = {}) {
+    const c = circuit(id);
+    const u = usageFor(id);
+    const now = new Date().toISOString();
+    c.state = 'closed'; c.failures = 0; c.openUntil = null; c.openedAt = null; c.lastError = null; c.lastStatus = 'ok'; c.lastLatencyMs = latencyMs; c.lastSuccessAt = now; c.lastCheckedAt = now;
+    u.requests += 1; u.successes += 1; u.lastStatus = 'ok'; u.lastDurationMs = latencyMs; u.lastAt = now;
+    noteTokens(id, tokens);
+  }
+  function recordFailure(id, { kind = 'provider_error', code = 'AI_UPSTREAM_ERROR', httpStatus = null, retryAfterSeconds = null, latencyMs = null, message = null } = {}) {
+    const c = circuit(id);
+    const u = usageFor(id);
+    const now = new Date().toISOString();
+    c.lastStatus = kind; c.lastLatencyMs = latencyMs; c.lastCheckedAt = now;
+    c.lastError = { at: now, code, status: httpStatus, message: message ? cleanText(message, 220) : null };
+    u.requests += 1; u.failures += 1; u.lastStatus = kind; u.lastDurationMs = latencyMs; u.lastAt = now;
+    if (kind === 'rate_limited') u.rateLimited += 1;
+    else if (kind === 'blocked') u.blocked += 1;
+    else if (kind === 'timeout') u.timeouts += 1;
+    else if (kind === 'invalid_response') u.invalidResponses += 1;
+    if (kind === 'rate_limited' || kind === 'blocked') {
+      c.state = 'open'; c.failures = threshold; c.openedAt = now;
+      c.openUntil = Date.now() + Math.min(3600000, retryAfterSeconds ? retryAfterSeconds * 1000 : cooldownMs);
+    } else if (kind === 'timeout' || kind === 'provider_error' || kind === 'auth_error' || kind === 'network_error') {
+      c.failures += 1;
+      if (c.failures >= threshold) { c.state = 'open'; c.openedAt = now; c.openUntil = Date.now() + cooldownMs; }
+    }
+  }
+  function snapshot() {
+    return {
+      circuits: [...circuits.values()].map((c) => ({ ...c })),
+      usage: [...usage.values()].map((u) => ({ ...u })),
+      circuit: { threshold, cooldownMs },
+      note: 'In-memory provider health/circuit/usage for this server process only; no vehicle or API-key data is stored.',
+    };
+  }
+  return { circuit, usageFor, canTry, recordSuccess, recordFailure, snapshot };
+}
+
+function providerBaseFor(provider, env, headerBase) {
+  if (provider.id === 'openai' || provider.id === 'custom') return configuredAiBase(env, headerBase);
+  return provider.baseUrl;
+}
+
+function providerMode(provider) { return 'keyed-' + provider.id; }
+
+function providerFailureKind(status) {
+  if (status === 429 || status === 402) return 'rate_limited';
+  if (status === 401 || status === 403) return 'auth_error';
+  if (status >= 500) return 'provider_error';
+  return 'provider_error';
+}
+
+function retryAfterFromProvider(res, text) {
+  let header = null;
+  try { header = res.headers && typeof res.headers.get === 'function' ? res.headers.get('retry-after') : (res.headers ? res.headers['retry-after'] : null); } catch (err) { header = null; }
+  let body = null;
+  try { const p = JSON.parse(text); body = p && p.error ? (p.error.retry_after ?? p.error.retryAfter) : null; } catch (err) { body = null; }
+  return Number(header ?? body) || null;
+}
+
+function providerContentFromPayload(protocol, payload) {
+  if (protocol === 'gemini') {
+    const parts = payload && payload.candidates && payload.candidates[0] && payload.candidates[0].content && payload.candidates[0].content.parts;
+    return Array.isArray(parts) ? parts.map((p) => (p && typeof p.text === 'string' ? p.text : '')).join('') : (typeof payload?.text === 'string' ? payload.text : null);
+  }
+  if (protocol === 'anthropic') {
+    const content = payload && Array.isArray(payload.content) ? payload.content : null;
+    if (content) return content.map((p) => (p && typeof p.text === 'string' ? p.text : '')).join('');
+    return typeof payload?.completion === 'string' ? payload.completion : null;
+  }
+  return payload && payload.choices && payload.choices[0] && payload.choices[0].message ? payload.choices[0].message.content : null;
+}
+
+async function callGeminiOrAnthropic({ provider, evidence, apiKey, baseUrl, model, fetchImpl, timeoutMs, messages }) {
+  const url = provider.protocol === 'gemini'
+    ? baseUrl + '/models/' + encodeURIComponent(model) + ':generateContent'
+    : baseUrl + '/messages';
+  const body = provider.protocol === 'gemini'
+    ? {
+        systemInstruction: { parts: [{ text: AI_SYSTEM_PROMPT }] },
+        contents: [{ role: 'user', parts: [{ text: 'EVIDENCE_JSON:\n' + JSON.stringify(evidence) }] }],
+        generationConfig: { temperature: 0.2, responseMimeType: 'application/json' },
+      }
+    : {
+        model, max_tokens: 2400, temperature: 0.2, system: AI_SYSTEM_PROMPT,
+        messages: [{ role: 'user', content: 'EVIDENCE_JSON:\n' + JSON.stringify(evidence) }],
+      };
+  const headers = provider.protocol === 'gemini'
+    ? { 'Content-Type': 'application/json', Accept: 'application/json', 'x-goog-api-key': apiKey }
+    : { 'Content-Type': 'application/json', Accept: 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' };
+  let res;
+  try {
+    res = await fetchWithTimeout(fetchImpl, url, { method: 'POST', headers, body: JSON.stringify(body) }, timeoutMs);
+  } catch (err) {
+    if (err && err.name === 'AbortError') throw new HttpError(504, 'AI_TIMEOUT', 'The AI provider did not answer within ' + Math.round(timeoutMs / 1000) + ' s.');
+    throw new HttpError(502, 'AI_UPSTREAM_ERROR', 'Could not reach the AI provider.', { message: cleanText(err && err.message ? err.message : String(err), 300) });
+  }
+  const text = await res.text().catch(() => '');
+  if (!res.ok) {
+    const retryAfterSeconds = retryAfterFromProvider(res, text);
+    const kind = providerFailureKind(res.status);
+    if (kind === 'rate_limited') throw new HttpError(429, 'AI_RATE_LIMITED', 'The AI provider is rate-limited. Retry after ' + (retryAfterSeconds || 'the provider window') + ' s or use another provider.', { provider: provider.id, status: res.status, retryAfterSeconds, message: cleanText(text, 300) });
+    if (res.status === 401 || res.status === 403) throw new HttpError(502, 'AI_UPSTREAM_ERROR', 'The AI provider rejected the API key (HTTP ' + res.status + ').', { provider: provider.id, status: res.status, message: cleanText(text, 300) });
+    throw new HttpError(502, 'AI_UPSTREAM_ERROR', 'The AI provider returned HTTP ' + res.status + '.', { provider: provider.id, status: res.status, message: cleanText(text, 300) });
+  }
+  let payload;
+  try { payload = JSON.parse(text); } catch (err) { throw new HttpError(502, 'AI_INVALID_RESPONSE', 'The AI provider response was not JSON.', { provider: provider.id }); }
+  const content = providerContentFromPayload(provider.protocol, payload);
+  let analysis;
+  try { analysis = parseJsonFromModel(content); } catch (err) {
+    throw new HttpError(502, 'AI_INVALID_RESPONSE', 'The AI provider did not return a valid JSON object.', { provider: provider.id, message: cleanText(err && err.message ? err.message : String(err), 200) });
+  }
+  const shape = validateAiObject(analysis);
+  if (!shape.ok) throw new HttpError(502, 'AI_INVALID_RESPONSE', shape.error, { provider: provider.id });
+  return {
+    ok: true, source: 'online_ai', analysis,
+    provider: { mode: providerMode(provider), id: provider.id, host: new URL(baseUrl).hostname, model, note: provider.note },
+    model, generatedAt: new Date().toISOString(), usage: payload.usage || payload.usageMetadata || null,
+    note: 'Model output is a hypothesis aid. The browser enforces that confirmed=true requires a user-recorded measured test and service limit.',
+  };
+}
+
+async function callKeyedProvider({ provider, evidence, headerKey, headerBase, headerModel, env, fetchImpl, timeoutMs, runtime }) {
+  const baseUrl = providerBaseFor(provider, env, headerBase);
+  const apiKey = providerKeyFor(provider, env, headerKey);
+  const model = cleanText(headerModel || providerModelFor(provider, env), 80) || provider.defaultModel;
+  if (!apiKey) throw new HttpError(503, 'AI_KEY_MISSING', 'Online AI is not configured for the ' + provider.name + ' provider. Enter an AI API key in Settings, set ' + provider.keyEnv + ' on the server, or choose the keyless provider.');
+  if (!runtime.canTry(provider.id)) {
+    const c = runtime.circuit(provider.id);
+    throw new HttpError(503, 'AI_CIRCUIT_OPEN', 'The ' + provider.name + ' provider circuit is open after recent failures. Retry after ' + (c.openUntil ? new Date(c.openUntil).toISOString() : 'the cooldown') + ' or use another provider.', { provider: provider.id, openUntil: c.openUntil });
+  }
+  const startedAt = Date.now();
+  try {
+    let result;
+    if (provider.protocol === 'openai') {
+      result = await callAi({ evidence, apiKey, baseUrl, model, fetchImpl, env, timeoutMs, providerId: provider.id, providerNote: provider.note });
+    } else {
+      result = await callGeminiOrAnthropic({ provider, evidence, apiKey, baseUrl, model, fetchImpl, timeoutMs });
+    }
+    runtime.recordSuccess(provider.id, { latencyMs: Date.now() - startedAt, tokens: result.usage || null });
+    return result;
+  } catch (err) {
+    const status = err instanceof HttpError ? err.status : 502;
+    const code = err instanceof HttpError ? err.code : 'AI_UPSTREAM_ERROR';
+    const detail = err instanceof HttpError ? err.detail : null;
+    let kind = 'provider_error';
+    if (code === 'AI_TIMEOUT') kind = 'timeout';
+    else if (code === 'AI_RATE_LIMITED') kind = 'rate_limited';
+    else if (code === 'AI_KEY_MISSING') kind = 'auth_error';
+    else if (code === 'AI_INVALID_RESPONSE') kind = 'invalid_response';
+    else if (code === 'AI_UPSTREAM_ERROR' && status === 502) kind = 'provider_error';
+    const retryAfterSeconds = detail && detail.retryAfterSeconds ? Number(detail.retryAfterSeconds) || null : null;
+    runtime.recordFailure(provider.id, { kind, code, httpStatus: detail && detail.status ? detail.status : null, retryAfterSeconds, latencyMs: Date.now() - startedAt, message: err && err.message ? err.message : String(err) });
+    throw err;
+  }
+}
+
+async function callAi({ evidence, apiKey, baseUrl, model, fetchImpl, env, timeoutMs = 50000, providerId = 'openai', providerNote = '' }) {
   if (!apiKey) throw new HttpError(503, 'AI_KEY_MISSING', 'Online AI is not configured. Enter an AI API key in Settings or set AI_API_KEY on the server.');
   const url = baseUrl + '/chat/completions';
   const messages = [
@@ -367,7 +600,7 @@ async function callAi({ evidence, apiKey, baseUrl, model, fetchImpl, env, timeou
   return {
     ok: true,
     source: 'online_ai',
-    provider: { mode: 'openai-compatible', host: new URL(baseUrl).hostname, model },
+    provider: { mode: 'keyed-' + providerId, id: providerId, host: new URL(baseUrl).hostname, model, note: providerNote || 'OpenAI-compatible keyed provider.' },
     model,
     generatedAt: new Date().toISOString(),
     analysis,
@@ -411,8 +644,23 @@ function compactKeylessEvidence(evidence) {
     vehicle: evidence.vehicle ? {
       vin: evidence.vehicle.vin || null, vinSource: evidence.vehicle.vinSource || null,
       calid: evidence.vehicle.calid || null, cvn: evidence.vehicle.cvn || null, ecuName: evidence.vehicle.ecuName || null,
-      vinDecoded: evidence.vehicle.vinDecoded ? { Make: evidence.vehicle.vinDecoded.Make, Model: evidence.vehicle.vinDecoded.Model, ModelYear: evidence.vehicle.vinDecoded.ModelYear } : null,
+      vinDecoded: evidence.vehicle.vinDecoded ? {
+        Make: evidence.vehicle.vinDecoded.Make, Model: evidence.vehicle.vinDecoded.Model, ModelYear: evidence.vehicle.vinDecoded.ModelYear,
+        Series: evidence.vehicle.vinDecoded.Series || null, Trim: evidence.vehicle.vinDecoded.Trim || null,
+        BodyClass: evidence.vehicle.vinDecoded.BodyClass || null, EngineCylinders: evidence.vehicle.vinDecoded.EngineCylinders || null,
+        DisplacementL: evidence.vehicle.vinDecoded.DisplacementL || null, EngineHP: evidence.vehicle.vinDecoded.EngineHP || null,
+        FuelTypePrimary: evidence.vehicle.vinDecoded.FuelTypePrimary || null, PlantCountry: evidence.vehicle.vinDecoded.PlantCountry || null,
+      } : null,
     } : null,
+    operatingConditions: {
+      connectionStatus: evidence.connection && evidence.connection.status ? evidence.connection.status : null,
+      voltage: evidence.connection ? evidence.connection.voltage : null,
+      protocol: evidence.connection && evidence.connection.protocol ? cleanText(evidence.connection.protocol.name, 80) : null,
+      transportIsSimulator: Boolean(evidence.transport && evidence.transport.isSimulator),
+      livePolling: Boolean(evidence.liveMeta && evidence.liveMeta.polling),
+      liveSequence: evidence.liveMeta && Number.isFinite(Number(evidence.liveMeta.sequence)) ? Number(evidence.liveMeta.sequence) : null,
+      note: 'Operating conditions are only the ECU/adapter evidence supplied in this session; simulator evidence is labelled and is not vehicle data.',
+    },
     supportedPids: (evidence.supportedPids || []).slice(0, 40),
     dtcs: evidence.dtcs ? { readAt: evidence.dtcs.readAt, stored: dtcMode(evidence.dtcs.stored), pending: dtcMode(evidence.dtcs.pending), permanent: dtcMode(evidence.dtcs.permanent) } : null,
     freezeFrames: { frames },
@@ -1020,6 +1268,68 @@ export async function probeAiProviders({ fetchImpl = globalThis.fetch, env = pro
   return [...results, ...disabled];
 }
 
+async function tinyProviderRequest(provider, { apiKey, model, baseUrl, fetchImpl, timeoutMs }) {
+  const started = Date.now();
+  const checkedAt = new Date().toISOString();
+  const base = { id: provider.id, name: provider.name, model, host: providerHost(baseUrl), checkedAt };
+  const url = provider.protocol === 'gemini' ? baseUrl + '/models/' + encodeURIComponent(model) + ':generateContent' : baseUrl + (provider.protocol === 'anthropic' ? '/messages' : '/chat/completions');
+  const healthSystem = 'Return ONLY a JSON object: {"ok":true}. No commentary.';
+  const body = provider.protocol === 'gemini'
+    ? { systemInstruction: { parts: [{ text: healthSystem }] }, contents: [{ role: 'user', parts: [{ text: 'Health probe. Reply with JSON {"ok":true}.' }] }], generationConfig: { temperature: 0, maxOutputTokens: 32, responseMimeType: 'application/json' } }
+    : provider.protocol === 'anthropic'
+      ? { model, max_tokens: 32, temperature: 0, system: healthSystem, messages: [{ role: 'user', content: 'Health probe. Reply with JSON {"ok":true}.' }] }
+      : { model, messages: [{ role: 'system', content: healthSystem }, { role: 'user', content: 'Health probe. Reply with JSON {"ok":true}.' }], temperature: 0, max_tokens: 32 };
+  const headers = provider.protocol === 'gemini'
+    ? { 'Content-Type': 'application/json', Accept: 'application/json', 'x-goog-api-key': apiKey }
+    : provider.protocol === 'anthropic'
+      ? { 'Content-Type': 'application/json', Accept: 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' }
+      : { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: 'Bearer ' + apiKey };
+  try {
+    const res = await fetchWithTimeout(fetchImpl, url, { method: 'POST', headers, body: JSON.stringify(body) }, timeoutMs);
+    const text = await res.text().catch(() => '');
+    const retryAfterSeconds = retryAfterFromProvider(res, text);
+    const common = { ...base, httpStatus: res.status, retryAfterSeconds, durationMs: Date.now() - started, message: cleanText(text, 220) };
+    if (res.status === 402 || res.status === 429) return { ...common, ok: false, status: 'rate_limited', code: 'AI_RATE_LIMITED' };
+    if (res.status === 401 || res.status === 403) return { ...common, ok: false, status: 'auth_error', code: 'AI_PROVIDER_AUTH_ERROR', message: 'The provider rejected the key (HTTP ' + res.status + ').' };
+    if (!res.ok) return { ...common, ok: false, status: 'error', code: 'AI_UPSTREAM_ERROR' };
+    let payload;
+    try { payload = JSON.parse(text); payload = payload && typeof payload === 'object' ? payload : null; } catch (err) { payload = null; }
+    if (!payload) return { ...common, ok: false, status: 'degraded', code: 'AI_INVALID_RESPONSE', message: 'The provider answered HTTP 200 but not a valid JSON object.' };
+    const content = providerContentFromPayload(provider.protocol, payload);
+    let parsed = null;
+    try { parsed = parseJsonFromModel(content); } catch (err) { parsed = null; }
+    return { ...common, ok: Boolean(parsed && typeof parsed === 'object'), status: parsed && typeof parsed === 'object' ? 'ok' : 'degraded', code: parsed && typeof parsed === 'object' ? 'AI_PROVIDER_OK' : 'AI_INVALID_RESPONSE', message: parsed && typeof parsed === 'object' ? 'Provider returned a valid JSON object.' : 'The provider content was not a valid JSON object.' };
+  } catch (err) {
+    const timedOut = err && err.name === 'AbortError';
+    return { ...base, ok: false, status: timedOut ? 'timeout' : 'error', code: timedOut ? 'AI_TIMEOUT' : 'AI_UPSTREAM_ERROR', durationMs: Date.now() - started, message: cleanText(err && err.message ? err.message : String(err), 220) };
+  }
+}
+
+// Keyed provider health is explicit: configured_not_probed entries do not spend
+// a key. With probe=true, a tiny real request is sent and actual status is
+// reported; a rate-limit/auth error is never hidden or called PASS.
+export async function probeKeyedProviders({ fetchImpl = globalThis.fetch, env = process.env, timeoutMs = 8000, probe = false } = {}) {
+  const results = [];
+  for (const entry of providerRegistry(env)) {
+    const provider = providerById(entry.id);
+    if (!provider) continue;
+    if (!entry.configured) {
+      results.push({ ...entry, ok: false, status: 'not_configured', code: 'AI_PROVIDER_NOT_CONFIGURED', message: 'No key is configured for this provider (env ' + provider.keyEnv + ' or a tab key for the selected provider). It was not probed.' });
+      continue;
+    }
+    if (!probe) {
+      results.push({ ...entry, ok: null, status: 'configured_not_probed', code: 'AI_PROVIDER_CONFIGURED', message: 'A key is configured; this health check did not spend it. Use provider health with probe=all or ?probe=keyed to send a tiny real request.' });
+      continue;
+    }
+    const apiKey = providerKeyFor(provider, env);
+    const model = providerModelFor(provider, env) || provider.defaultModel;
+    const baseUrl = provider.id === 'openai' || provider.id === 'custom' ? configuredAiBase(env, '') : provider.baseUrl;
+    const result = await tinyProviderRequest(provider, { apiKey, model, baseUrl, fetchImpl, timeoutMs });
+    results.push(result);
+  }
+  return results;
+}
+
 export async function probeKnowledgeSources({ fetchImpl = globalThis.fetch, env = process.env, timeoutMs = 8000 } = {}) {
   const results = [];
   for (const probe of KNOWLEDGE_HEALTH_PROBES) {
@@ -1216,6 +1526,8 @@ export function createApp(options = {}) {
   const aiModelDefault = env.AI_MODEL || DEFAULT_AI_MODEL;
   const aiTimeoutMs = Math.max(10, Number(env.AI_TIMEOUT_MS) || 50000);
   const keylessProviders = selectKeylessProviders(env);
+  const providerRuntime = createProviderRuntime(env);
+  const apiTokenConfigured = Boolean(apiAuthToken(env));
   let requestSeq = 0;
   let keylessQueue = Promise.resolve();
   const enqueueKeyless = (task) => {
@@ -1244,7 +1556,7 @@ export function createApp(options = {}) {
         return;
       }
       if (pathname === '/api/health' && req.method === 'GET') {
-        const hasEnvKey = Boolean(env.AI_API_KEY);
+        const hasEnvKey = Boolean(env.AI_API_KEY || KEYED_PROVIDER_IDS.some((id) => providerConfigured(KEYED_PROVIDERS[id], env)));
         const corsList = String(env.CORS_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
         json(200, {
           ok: true,
@@ -1253,11 +1565,12 @@ export function createApp(options = {}) {
           time: new Date().toISOString(),
           ai: {
             configuredOnServer: hasEnvKey,
-            mode: 'openai-compatible',
+            mode: 'multi-provider',
             defaultModel: aiModelDefault,
             baseHost: (() => { try { return new URL(aiBaseDefault).hostname; } catch (err) { return null; } })(),
-            keyEntry: 'Default: keyless Pollinations Classic (no key). Enter a provider key in Settings or set AI_API_KEY on the server.',
+            keyEntry: 'Default: keyless Pollinations Classic (no key). Enter a provider key in Settings or set the provider-specific environment key on the server.',
             keylessAvailable: keylessProviders.length > 0,
+            keyedProviders: providerRegistry(env),
             keyless: {
               provider: keylessProviders.map((p) => p.name).join(' / ') || 'none enabled',
               host: keylessProviders.map((p) => { try { return new URL(p.url).hostname; } catch (err) { return ''; } }).filter(Boolean).join(', ') || null,
@@ -1297,24 +1610,43 @@ export function createApp(options = {}) {
             credentials: false,
           },
           providerHealthPath: '/api/health/providers',
+          providerRuntime: providerRuntime.snapshot(),
+          apiAuthConfigured: apiTokenConfigured,
+          apiAuthNote: apiTokenConfigured ? 'Send x-obd-token or Authorization: Bearer for all /api routes except this health endpoint.' : 'No API access token is configured on the server; do not deploy a high-value AI key without an edge limiter or API_ACCESS_TOKEN.',
           hardwareValidation: 'Client-side: a real adapter session is required to record hardware validation. The server cannot create one.',
           staticRoot: path.basename(staticRoot),
         });
         return;
       }
+      if (pathname.startsWith('/api/') && !apiAuthorized(req, env)) {
+        json(401, { ok: false, error: { code: 'API_AUTH_REQUIRED', message: 'Send the API access token in x-obd-token or Authorization: Bearer.' } }, { 'WWW-Authenticate': 'Bearer' });
+        return;
+      }
       if (pathname === '/api/health/providers' && req.method === 'GET') {
         rateLimit('providers:' + clientKey(req), 12, 60000);
+        const probeKeyed = ['all', 'keyed'].includes(String(url.searchParams.get('probe') || '').toLowerCase());
+        let keyed = [];
+        let keyedError = null;
         const [ai, knowledge] = await Promise.all([
           probeAiProviders({ fetchImpl, env }),
           probeKnowledgeSources({ fetchImpl, env }),
         ]);
+        try { keyed = await probeKeyedProviders({ fetchImpl, env, probe: probeKeyed }); }
+        catch (err) { keyedError = { code: err && err.code ? err.code : 'PROVIDER_HEALTH_FAILED', message: err && err.message ? err.message : String(err) }; }
+        for (const p of keyed) {
+          if (p.status === 'ok' || p.status === 'degraded') providerRuntime.recordSuccess(p.id, { latencyMs: p.durationMs || null });
+          else if (['rate_limited', 'blocked', 'auth_error', 'timeout', 'error'].includes(p.status)) providerRuntime.recordFailure(p.id, { kind: p.status === 'auth_error' ? 'auth_error' : p.status === 'error' ? 'provider_error' : p.status, code: p.code || 'AI_UPSTREAM_ERROR', httpStatus: p.httpStatus || null, retryAfterSeconds: p.retryAfterSeconds || null, latencyMs: p.durationMs || null, message: p.message || null });
+        }
         const checkedAt = new Date().toISOString();
         const aiStatus = (status) => ai.filter((p) => p.status === status).length;
         const knowledgeStatus = (status) => knowledge.filter((p) => p.status === status).length;
+        const keyedStatus = (status) => keyed.filter((p) => p.status === status).length;
         json(200, {
           ok: true,
           checkedAt,
           ai,
+          keyed,
+          keyedError,
           knowledge,
           summary: {
             ai: {
@@ -1326,6 +1658,17 @@ export function createApp(options = {}) {
               errors: aiStatus('error') + aiStatus('timeout'),
               notSelected: aiStatus('not_selected'),
             },
+            keyed: {
+              total: keyed.length,
+              checked: keyed.filter((p) => !['not_configured', 'configured_not_probed'].includes(p.status)).length,
+              ok: keyedStatus('ok'),
+              degraded: keyedStatus('degraded'),
+              rateLimited: keyedStatus('rate_limited'),
+              errors: keyedStatus('error') + keyedStatus('timeout') + keyedStatus('auth_error'),
+              notConfigured: keyedStatus('not_configured'),
+              configuredNotProbed: keyedStatus('configured_not_probed'),
+              probed: probeKeyed,
+            },
             knowledge: {
               checked: knowledge.filter((p) => p.status !== 'not_configured' && p.status !== 'configured_not_probed').length,
               ok: knowledgeStatus('ok'),
@@ -1336,7 +1679,8 @@ export function createApp(options = {}) {
               configuredNotProbed: knowledgeStatus('configured_not_probed'),
             },
           },
-          note: 'The server sent real tiny requests to the configured free AI providers and public knowledge endpoints. A rate-limited, Turnstile-blocked or errored provider is reported as such; no AI diagnosis or source list is invented. These checks do not consume a keyed provider key.',
+          providerRuntime: providerRuntime.snapshot(),
+          note: 'The server sent real tiny requests to the configured free AI providers and public knowledge endpoints. Keyed providers are listed as configured_not_probed unless probe=all or probe=keyed; a token-spending real probe sends a tiny request and reports rate-limit/auth/error honestly. No AI diagnosis or source list is invented.',
         });
         return;
       }
@@ -1369,14 +1713,37 @@ export function createApp(options = {}) {
           return;
         }
         const headerKey = String(req.headers['x-ai-key'] || '').trim();
-        const apiKey = headerKey || String(env.AI_API_KEY || '').trim();
         const headerBase = String(req.headers['x-ai-base-url'] || '').trim();
-        const baseUrl = configuredAiBase(env, headerBase);
-        const model = cleanText(String(req.headers['x-ai-model'] || '').trim() || aiModelDefault, 80) || aiModelDefault;
-        if (!apiKey) throw new HttpError(503, 'AI_KEY_MISSING', 'Online AI is not configured for the keyed provider. Enter an AI API key in Settings, set AI_API_KEY on the server, or choose the keyless provider.');
-        const result = await callAi({ evidence, apiKey, baseUrl, model, fetchImpl, env, timeoutMs: aiTimeoutMs });
-        json(200, result);
-        return;
+        const headerModel = String(req.headers['x-ai-model'] || '').trim();
+        let candidates = [];
+        if (provider === 'auto' || (!provider && String(env.AI_PROVIDER_PRIORITY || '').trim())) {
+          candidates = providerPriority(env).map((id) => KEYED_PROVIDERS[id]).filter((p) => p && (providerConfigured(p, env) || (p.id === 'openai' && headerKey)));
+          if (!candidates.length) throw new HttpError(503, 'AI_KEY_MISSING', 'No keyed AI provider is configured for failover. Set a provider-specific environment key (for example OPENAI_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY, GROQ_API_KEY or OPENROUTER_API_KEY) or choose a provider and enter its key in Settings.');
+        } else if (provider) {
+          const chosen = providerById(provider);
+          if (!chosen) throw new HttpError(400, 'AI_PROVIDER_UNKNOWN', 'Unknown AI provider: ' + provider + '. Use openai, gemini, anthropic, groq, openrouter, custom, auto or keyless.');
+          candidates = [chosen];
+        } else {
+          candidates = [KEYED_PROVIDERS.openai];
+        }
+        let lastError = null;
+        let rateLimitedError = null;
+        let circuitError = null;
+        for (const candidate of candidates) {
+          try {
+            const result = await callKeyedProvider({ provider: candidate, evidence, headerKey, headerBase, headerModel, env, fetchImpl, timeoutMs: aiTimeoutMs, runtime: providerRuntime });
+            json(200, result);
+            return;
+          } catch (err) {
+            lastError = err;
+            if (err instanceof HttpError && err.code === 'AI_RATE_LIMITED') rateLimitedError = err;
+            if (err instanceof HttpError && err.code === 'AI_CIRCUIT_OPEN') circuitError = err;
+            if (candidates.length === 1) throw err;
+          }
+        }
+        if (rateLimitedError) throw rateLimitedError;
+        if (circuitError) throw circuitError;
+        throw lastError || new HttpError(502, 'AI_UPSTREAM_ERROR', 'No keyed AI provider returned a valid analysis.');
       }
       if (pathname.startsWith('/api/')) {
         json(404, { ok: false, error: { code: 'NOT_FOUND', message: 'Unknown API path.' } });

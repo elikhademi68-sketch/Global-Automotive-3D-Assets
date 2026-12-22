@@ -238,7 +238,7 @@ export const PID_DEFS = Object.fromEntries(defs.map((d) => [d.pid, d]));
 // Default live dashboard PIDs, in display order. Each is only requested when
 // its support bitmap bit says the ECU supports it.
 export const DEFAULT_LIVE_PIDS = [
-  '0C', '0D', '04', '05', '0B', '0F', '10', '11', '06', '07', '0E', '1F', '42', '2F', '5C', '14', '15', '16', '17',
+  '0C', '0D', '04', '05', '0B', '0F', '10', '11', '03', '06', '07', '0E', '1F', '42', '2F', '5C', '14', '15', '16', '17',
 ];
 
 export function decodePid(pid, dataBytes) {

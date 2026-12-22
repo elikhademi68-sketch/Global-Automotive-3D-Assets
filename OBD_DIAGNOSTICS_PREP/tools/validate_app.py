@@ -37,6 +37,8 @@ REQUIRED_FILES = [
     CORE / "online.mjs",
     CORE / "preferences.mjs",
     CORE / "pwa.mjs",
+    CORE / "providers.mjs",
+    CORE / "diagnostics.mjs",
     CORE / "report.mjs",
     CORE / "session.mjs",
     ROOT / "Dockerfile",
@@ -79,6 +81,12 @@ UI_MARKERS = [
     "cached app shell",
     "persistent preferences",
     "automatic reconnect",
+    "Google Gemini",
+    "Anthropic",
+    "API access token",
+    "confidenceScore",
+    "severity",
+    "plausibilityChecks",
 ]
 
 SERVER_MARKERS = [
@@ -87,6 +95,8 @@ SERVER_MARKERS = [
     "wikipedia", "duckduckgo", "tavily", "brave",
     "/api/health/providers", "CORS_ORIGINS", "Access-Control-Allow-Origin",
     "/ws/health", "WebSocket", "probeAiProviders", "probeKnowledgeSources",
+    "API_ACCESS_TOKEN", "AI_PROVIDER_PRIORITY", "AI_CIRCUIT_OPEN",
+    "probeKeyedProviders", "x-obd-token", "gemini",
 ]
 
 TRANSPORT_MARKERS = [

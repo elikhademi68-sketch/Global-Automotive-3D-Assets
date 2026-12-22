@@ -83,7 +83,7 @@ test('health advertises the PWA, WebSocket health endpoint and CORS configuratio
   try {
     const health = await call(ctx.base, '/api/health');
     assert.equal(health.status, 200);
-    assert.equal(health.json.version, '3.0.0');
+    assert.equal(health.json.version, '4.0.0');
     assert.equal(health.json.features.pwa.manifest, './manifest.webmanifest');
     assert.equal(health.json.features.pwa.serviceWorker, './sw.js');
     assert.equal(health.json.features.pwa.offlineShell, true);
@@ -116,7 +116,7 @@ test('WebSocket /ws/health sends a real health frame and answers ping', async ()
           if (message.type === 'health') {
             sawHealth = true;
             assert.equal(message.ok, true);
-            assert.equal(message.version, '3.0.0');
+            assert.equal(message.version, '4.0.0');
             ws.send(JSON.stringify({ type: 'ping' }));
             return;
           }

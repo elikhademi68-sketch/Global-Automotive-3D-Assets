@@ -11,6 +11,12 @@ import { liveSummary } from './core/analysis.mjs';
 import { reportToMarkdown } from './core/report.mjs';
 import { loadPreferences, savePreferences as persistPreferences, normalizePreferences, defaultPreferences, normalizeApiBase, normalizeAiBaseUrl, applyTheme, resolveTheme, THEME_VALUES } from './core/preferences.mjs';
 import { detectPlatform, detectCapabilities, compatibilityRows, describeDevice, wsHealthUrl, testWebSocketHealth, setupInstallPrompt } from './core/pwa.mjs';
+import { KEYED_PROVIDER_OPTIONS } from './core/providers.mjs';
+
+const AI_PROVIDER_CHOICES = [
+  ['keyless', 'Keyless — free providers (no key)'],
+  ...KEYED_PROVIDER_OPTIONS.map((p) => [p.id, p.name + ' (key required)']),
+];
 
 export const MOBILE_NAV = [
   { id: 'dashboard', label: 'Dashboard' },
@@ -273,12 +279,8 @@ export function mountUi(session, roots = {}, runtime = {}) {
 
   function openSettings() {
     const current = session.getAiSettings ? session.getAiSettings() : { apiKey: '', baseUrl: '', model: '', provider: 'keyless' };
-    const provider = h('select', { class: 'input' }, ...[
-      ['keyless', 'Keyless — Pollinations Classic (real, free, rate-limited)'],
-      ['openai', 'OpenAI (key required)'], ['openrouter', 'OpenRouter (key required)'],
-      ['groq', 'Groq (key required)'], ['custom', 'Custom (key + server allowlist)'],
-    ].map(([v, t]) => h('option', { value: v, text: t })));
-    provider.value = ['keyless', 'openai', 'openrouter', 'groq', 'custom'].includes(current.provider) ? current.provider : 'keyless';
+    const provider = h('select', { class: 'input' }, ...AI_PROVIDER_CHOICES.map(([v, t]) => h('option', { value: v, text: t })));
+    provider.value = AI_PROVIDER_CHOICES.some(([v]) => v === current.provider) ? current.provider : 'keyless';
     const key = h('input', { class: 'input', type: 'password', autocomplete: 'off', spellcheck: 'false', placeholder: current.apiKey ? 'Key is loaded in this tab; edit to replace' : 'Paste an AI provider API key' });
     key.value = current.apiKey || '';
     const model = h('input', { class: 'input', type: 'text', autocomplete: 'off', placeholder: 'openai-fast' });
@@ -293,15 +295,16 @@ export function mountUi(session, roots = {}, runtime = {}) {
         model.placeholder = 'openai-fast';
         base.placeholder = 'Not used in keyless mode';
       } else {
-        providerNote.textContent = 'The key is required for this provider. You can leave it empty only if AI_API_KEY is set on the product server. A key entered here overrides it for this tab only.';
+        const providerDef = KEYED_PROVIDER_OPTIONS.find((p) => p.id === provider.value);
+        providerNote.textContent = 'The key is required for this provider. You can leave it empty only if ' + ((providerDef && providerDef.keyEnv) || 'AI_API_KEY') + ' is set on the product server. A key entered here overrides it for this tab only; it is never persisted.';
         key.placeholder = 'Paste an AI provider API key';
-        model.placeholder = 'gpt-4o-mini';
-        base.placeholder = 'https://api.openai.com/v1';
+        model.placeholder = (providerDef && providerDef.defaultModel) || 'gpt-4o-mini';
+        base.placeholder = provider.value === 'custom' ? 'https://api.example.com/v1' : 'Provider default base URL';
       }
     }
     provider.addEventListener('change', syncProviderNote);
     syncProviderNote();
-    const hostNote = h('div', { class: 'small muted', text: 'Allowed keyed provider hosts: api.openai.com, openrouter.ai, api.groq.com, api.together.xyz, api.deepseek.com, api.mistral.ai. A custom host needs ALLOW_CUSTOM_AI_BASE=1 on the server.' });
+    const hostNote = h('div', { class: 'small muted', text: 'Keyed providers: OpenAI, Google Gemini, Anthropic, Groq, OpenRouter and a custom OpenAI-compatible HTTPS host. Provider-specific keys are read from the server environment or the tab key; a custom host needs ALLOW_CUSTOM_AI_BASE=1 on the server.' });
     const server = session.state.server;
     const health = h('div', { class: 'small muted', text: server.status === 'unreachable' ? 'Product server is not reachable from this page. Online AI and retrieval need the Node server (Docker / Run).' : 'Server health: ' + server.status + (server.aiConfiguredOnServer ? ' · AI_API_KEY is set on the server' : ' · no AI_API_KEY on the server (keyless AI still available)') });
     openModal('Online AI settings', [
@@ -811,7 +814,9 @@ export function mountUi(session, roots = {}, runtime = {}) {
     if (ph.status === 'error') {
       return [h('div', { class: 'alert err' }, 'Provider health check failed: ' + ((ph.error && ph.error.code) || 'PROVIDER_HEALTH_FAILED') + ' — ' + ((ph.error && ph.error.message) || 'the product server could not be reached or did not answer.'))];
     }
-    const list = kind === 'ai' ? (Array.isArray(ph.ai) ? ph.ai : []) : (Array.isArray(ph.knowledge) ? ph.knowledge : []);
+    const list = kind === 'ai'
+      ? [...(Array.isArray(ph.ai) ? ph.ai : []), ...(Array.isArray(ph.keyed) ? ph.keyed : [])]
+      : (Array.isArray(ph.knowledge) ? ph.knowledge : []);
     if (!list.length) return [h('div', { class: 'small muted', text: 'No ' + kind + ' provider entries were returned.' })];
     return [
       h('div', { class: 'small muted mb8', text: 'Checked ' + formatTime(ph.checkedAt) + ' by the product server. These are real provider responses; no AI diagnosis or source content is invented.' }),
@@ -859,11 +864,12 @@ export function mountUi(session, roots = {}, runtime = {}) {
     const attemptsInput = h('input', { class: 'input', type: 'number', inputmode: 'numeric', min: '1', max: '5', value: String(prefs.reconnectAttempts), 'aria-label': 'Reconnect attempts' });
     const delayInput = h('input', { class: 'input', type: 'number', inputmode: 'numeric', min: '0', max: '5000', value: String(prefs.reconnectDelayMs), 'aria-label': 'Reconnect delay in milliseconds' });
     const apiBaseInput = h('input', { class: 'input', type: 'url', autocomplete: 'off', placeholder: 'https://api.example.com', value: prefs.apiBase, 'aria-label': 'Product server HTTPS base URL' });
+    const apiTokenInput = h('input', { class: 'input', type: 'password', autocomplete: 'off', spellcheck: 'false', placeholder: session.hasApiToken && session.hasApiToken() ? 'Access token loaded in this tab; edit to replace' : 'Optional server API access token (tab memory only)', 'aria-label': 'Product server API access token' });
 
     const aiProvider = h('select', { class: 'input', id: 'prefAiProvider', 'aria-label': 'AI provider' },
-      ...[['keyless', 'Keyless — free providers (no key)'], ['openai', 'OpenAI (key required)'], ['openrouter', 'OpenRouter (key required)'], ['groq', 'Groq (key required)'], ['custom', 'Custom HTTPS host (key + server allowlist)']].map(([v, t]) => h('option', { value: v, text: t }))
+      ...AI_PROVIDER_CHOICES.map(([v, t]) => h('option', { value: v, text: t }))
     );
-    aiProvider.value = ['keyless', 'openai', 'openrouter', 'groq', 'custom'].includes(prefs.aiProvider) ? prefs.aiProvider : 'keyless';
+    aiProvider.value = AI_PROVIDER_CHOICES.some(([v]) => v === prefs.aiProvider) ? prefs.aiProvider : 'keyless';
     const aiModel = h('input', { class: 'input', type: 'text', autocomplete: 'off', placeholder: 'openai-fast', value: prefs.aiModel, 'aria-label': 'AI model' });
     const aiBase = h('input', { class: 'input', type: 'url', autocomplete: 'off', placeholder: 'https://api.openai.com/v1', value: prefs.aiBaseUrl, 'aria-label': 'AI base URL' });
     const aiKey = h('input', { class: 'input', type: 'password', autocomplete: 'off', spellcheck: 'false', placeholder: aiSettings.apiKey ? 'Key loaded in this tab; edit to replace' : 'Paste an AI provider API key (kept in this tab only)', 'aria-label': 'AI provider API key' });
@@ -879,8 +885,10 @@ export function mountUi(session, roots = {}, runtime = {}) {
       });
       session.setAutoReconnect({ enabled: ui.preferences.autoReconnect, attempts: ui.preferences.reconnectAttempts, delayMs: ui.preferences.reconnectDelayMs });
       const applied = session.setApiBase(ui.preferences.apiBase);
+      session.setApiToken(apiTokenInput.value.trim());
+      apiTokenInput.value = '';
       const invalidApi = Boolean(rawApi && !normalized);
-      toast('Connection preferences saved on this device. Product server API base: ' + (applied || 'same-origin') + '.' + (invalidApi ? ' The API base must be HTTPS without credentials/search/hash; same-origin was kept instead.' : ''), invalidApi ? 'warn' : 'ok');
+      toast('Connection preferences saved on this device. Product server API base: ' + (applied || 'same-origin') + '. API access token: ' + (session.hasApiToken && session.hasApiToken() ? 'loaded in this tab only' : 'not set') + '.' + (invalidApi ? ' The API base must be HTTPS without credentials/search/hash; same-origin was kept instead.' : ''), invalidApi ? 'warn' : 'ok');
       render();
     };
 
@@ -912,7 +920,8 @@ export function mountUi(session, roots = {}, runtime = {}) {
           h('div', { class: 'field' }, h('label', { text: 'Delay in ms (0–5000)' }), delayInput)
         ),
         h('div', { class: 'field mt12' }, h('label', { text: 'Product server API base (HTTPS)' }), apiBaseInput),
-        h('div', { class: 'small muted mt4', text: 'Leave empty to use the same origin as this page. For a static preview with a separately deployed backend, enter its HTTPS base URL; the backend must allow this page origin in CORS_ORIGINS. An explicit user disconnect clears the reconnect target.' }),
+        h('div', { class: 'field' }, h('label', { text: 'Product server API access token (memory only)' }), apiTokenInput),
+        h('div', { class: 'small muted mt4', text: 'Leave the base empty to use the same origin as this page. For a static preview with a separately deployed backend, enter its HTTPS base URL; the backend must allow this page origin in CORS_ORIGINS. The access token is required only when API_ACCESS_TOKEN is set on the server; it stays in this tab memory, is sent in x-obd-token and is never persisted. An explicit user disconnect clears the reconnect target.' }),
         h('div', { class: 'row wrap mt12' }, h('button', { type: 'button', class: 'btn primary', onclick: saveConnection }, 'Save connection preferences'))
       ),
       card('Online AI',
@@ -921,7 +930,7 @@ export function mountUi(session, roots = {}, runtime = {}) {
         h('div', { class: 'field' }, h('label', { text: 'Base URL (keyed modes only)' }), aiBase),
         h('div', { class: 'field' }, h('label', { text: 'API key (memory only)' }), aiKey),
         h('div', { class: 'small muted', text: aiSettings.apiKey ? 'A key is loaded in this tab\'s JavaScript memory. It is sent only to this product server in a request header, never echoed and never saved in preferences or reports.' : 'No key is loaded in this tab. Keyless mode needs no key; a keyed provider needs a key here or AI_API_KEY on the server. Provider/model/base persist on this device; the key never does.' }),
-        h('div', { class: 'alert info mt8' }, 'Free keyless providers are tried in order: Pollinations Classic (current catalog model openai-fast) then LLM7.io (gpt-oss:20b). Either can be rate-limited or blocked; the app reports the real failure instead of inventing a diagnosis. The tab can spend the quota of a key pasted here or the server AI_API_KEY.'),
+        h('div', { class: 'alert info mt8' }, 'Free keyless providers are tried in order: Pollinations Classic (current catalog model openai-fast) then LLM7.io (gpt-3.5 is not assumed; model gpt-oss:20b). Keyed providers (OpenAI, Gemini, Anthropic, Groq, OpenRouter or a custom HTTPS host) use the provider-specific server key or the tab key and fail over only when the server is configured with AI_PROVIDER_PRIORITY. A provider failure is reported; no diagnosis is invented. The tab can spend the quota of a key pasted here or the server provider key.'),
         h('div', { class: 'row wrap mt12' },
           h('button', { type: 'button', class: 'btn primary', onclick: () => saveAi(false) }, 'Save AI preferences'),
           h('button', { type: 'button', class: 'btn ghost', onclick: () => saveAi(true) }, 'Clear key'),
@@ -1058,7 +1067,7 @@ export function mountUi(session, roots = {}, runtime = {}) {
 
       // AI + online knowledge provider health (real tiny provider requests).
       try {
-        const ph = await session.refreshProviderHealth();
+        const ph = await session.refreshProviderHealth({ probe: 'all' });
         ui.providerHealth = ph;
         if (ph.status !== 'checked') {
           const why = (ph.error && (ph.error.code ? ph.error.code + ' — ' : '') + (ph.error.message || 'provider health check unavailable')) || 'the product server could not be reached';
@@ -1147,7 +1156,7 @@ export function mountUi(session, roots = {}, runtime = {}) {
         h('p', { text: 'Unsupported APIs are marked UNSUPPORTED, not PASS. Real provider health checks are tiny real requests; no AI diagnosis, vehicle reading or source is invented. Browser emulation is not a physical-device validation.' }),
         h('div', { class: 'row wrap mt12' },
           h('button', { type: 'button', class: 'btn primary', disabled: ui.selfTestRunning, onclick: () => runSelfCheck() }, ui.selfTestRunning ? 'Running self-check…' : 'Run self-check'),
-          h('button', { type: 'button', class: 'btn', disabled: ui.selfTestRunning, onclick: () => runAction('Checking provider health', async () => { ui.providerHealth = await session.refreshProviderHealth(); render(); return ui.providerHealth; }) }, 'Check provider health')
+          h('button', { type: 'button', class: 'btn', disabled: ui.selfTestRunning, onclick: () => runAction('Checking provider health', async () => { ui.providerHealth = await session.refreshProviderHealth({ probe: 'all' }); render(); return ui.providerHealth; }) }, 'Check provider health')
         )
       ),
       card('Device & browser information', kv([
@@ -1195,7 +1204,7 @@ export function mountUi(session, roots = {}, runtime = {}) {
         h('button', { type: 'button', class: 'btn small', onclick: () => runAction('Refreshing server health', () => session.refreshServerHealth(), { quiet: true }) }, 'Refresh backend health'),
         h('button', { type: 'button', class: 'btn small', disabled: !caps.webSocket.supported || ui.selfTestRunning, onclick: () => runAction('Testing WebSocket health', async () => { ui.wsHealthResult = await testWebSocketHealth({ url: wsHealthUrl(location), WebSocketImpl: typeof WebSocket === 'function' ? WebSocket : null, timeoutMs: 6000 }); render(); return ui.wsHealthResult; }) }, 'Test WebSocket')
       ), h('div', { class: 'small muted mt8', text: 'This WebSocket endpoint reports server health frames only; it is not an OBD adapter bridge. Cross-origin WebSocket use requires the page origin in CORS_ORIGINS and wss:// on HTTPS.' })),
-      card('AI provider health', ...providerHealthNodes('ai'), h('div', { class: 'row wrap mt12' }, h('button', { type: 'button', class: 'btn small', disabled: ui.selfTestRunning, onclick: () => runAction('Checking AI provider health', async () => { ui.providerHealth = await session.refreshProviderHealth(); render(); return ui.providerHealth; }) }, 'Check AI provider health'))),
+      card('AI provider health', ...providerHealthNodes('ai'), h('div', { class: 'row wrap mt12' }, h('button', { type: 'button', class: 'btn small', disabled: ui.selfTestRunning, onclick: () => runAction('Checking AI provider health', async () => { ui.providerHealth = await session.refreshProviderHealth({ probe: 'all' }); render(); return ui.providerHealth; }) }, 'Check AI provider health'))),
       card('Online knowledge source health', ...providerHealthNodes('knowledge'), h('div', { class: 'small muted mt8', text: 'Real public endpoints are probed by the product server; a rate-limit/error is reported. Optional keyed search providers are listed without spending their keys.' })),
       card('Adapter connection & last ECU communication', kv([
         ['Adapter connection', badge(st.status, toneForStatus(st.status))],

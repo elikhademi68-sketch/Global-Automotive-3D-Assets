@@ -19,14 +19,20 @@ async function readJsonResponse(res) {
 }
 
 export class OnlineClient {
-  constructor({ apiBase = '', timeoutMs = 30000 } = {}) {
+  constructor({ apiBase = '', timeoutMs = 30000, apiToken = '' } = {}) {
     this.apiBase = String(apiBase || '').replace(/\/$/, '');
     this.timeoutMs = timeoutMs;
+    this.apiToken = String(apiToken || '').trim();
+  }
+
+  setApiToken(token = '') {
+    this.apiToken = String(token || '').trim();
   }
 
   async request(path, { method = 'GET', body = null, token = '', signal = null, timeoutMs = this.timeoutMs } = {}) {
     const headers = { accept: 'application/json' };
     if (body != null) headers['content-type'] = 'application/json';
+    if (this.apiToken) headers['x-obd-token'] = this.apiToken;
     if (token && token.apiKey) headers['x-ai-key'] = token.apiKey;
     if (token && token.baseUrl) headers['x-ai-base-url'] = token.baseUrl;
     if (token && token.model) headers['x-ai-model'] = token.model;
@@ -67,8 +73,9 @@ export class OnlineClient {
     return this.request('/api/health', { timeoutMs: 8000 });
   }
 
-  async providerHealth() {
-    return this.request('/api/health/providers', { timeoutMs: 25000 });
+  async providerHealth({ probe = '' } = {}) {
+    const suffix = probe ? '?probe=' + encodeURIComponent(String(probe)) : '';
+    return this.request('/api/health/providers' + suffix, { timeoutMs: 35000 });
   }
 
   async decodeVin(vin) {

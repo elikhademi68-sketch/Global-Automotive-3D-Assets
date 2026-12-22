@@ -23,6 +23,7 @@ PRODUCT_FILES = [
     "core/pids.mjs", "core/elm327.mjs", "core/obd2.mjs", "core/uds.mjs",
     "core/transports.mjs", "core/datasets.mjs", "core/analysis.mjs",
     "core/online.mjs", "core/preferences.mjs", "core/pwa.mjs",
+    "core/providers.mjs", "core/diagnostics.mjs",
     "core/report.mjs", "core/session.mjs",
 ]
 
@@ -154,8 +155,14 @@ class DiagnosticsAppTest(unittest.TestCase):
         prefs = (CORE / "preferences.mjs").read_text(encoding="utf-8")
         self.assertIn("delete out.apiKey", prefs)
         self.assertIn("data-theme", prefs)
-        for token in ("/api/health/providers", "CORS_ORIGINS", "Access-Control-Allow-Origin", "/ws/health", "probeAiProviders", "probeKnowledgeSources"):
+        for token in ("/api/health/providers", "CORS_ORIGINS", "Access-Control-Allow-Origin", "/ws/health", "probeAiProviders", "probeKnowledgeSources", "API_ACCESS_TOKEN", "AI_PROVIDER_PRIORITY", "AI_CIRCUIT_OPEN", "probeKeyedProviders", "x-obd-token"):
             self.assertIn(token, self.server)
+        diagnostics = (CORE / "diagnostics.mjs").read_text(encoding="utf-8")
+        for token in ("CONFIRMED", "STRONGLY_SUPPORTED", "POSSIBLE", "INSUFFICIENT_EVIDENCE", "confidenceScore", "severity", "plausibilityChecks", "codeCorrelation", "decisionTree"):
+            self.assertIn(token, diagnostics)
+        providers = (CORE / "providers.mjs").read_text(encoding="utf-8")
+        for token in ("openai", "gemini", "anthropic", "groq", "openrouter", "custom", "AI_PROVIDER_PRIORITY"):
+            self.assertIn(token, providers)
         self.assertIn("Testing Dashboard", self.ui)
         self.assertIn("Unsupported in this browser", (CORE / "pwa.mjs").read_text(encoding="utf-8"))
 

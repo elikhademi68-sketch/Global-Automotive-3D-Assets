@@ -39,6 +39,7 @@ export class DiagnosticSession {
     this._aiToken = { apiKey: '', baseUrl: '', model: '', provider: 'keyless' };
     this._pollTimer = null;
     this._polling = false;
+    this._pollBusy = false;
     this._generation = 0;
     this._closed = false;
     this._lastConnection = null;
@@ -192,6 +193,15 @@ export class DiagnosticSession {
     return this.online.apiBase;
   }
 
+  setApiToken(apiToken = '') {
+    this.online.setApiToken(apiToken);
+    this._log('Product server API access token updated for this tab (memory only; never in saved history).');
+    this._emit('settings');
+    return Boolean(this.online.apiToken);
+  }
+
+  hasApiToken() { return Boolean(this.online.apiToken); }
+
   setAutoReconnect({ enabled, attempts, delayMs } = {}) {
     const current = this._autoReconnectConfig;
     const next = {
@@ -214,14 +224,16 @@ export class DiagnosticSession {
     return { ...next };
   }
 
-  async refreshProviderHealth() {
+  async refreshProviderHealth({ probe = '' } = {}) {
     try {
-      const health = await this.online.providerHealth();
+      const health = await this.online.providerHealth({ probe });
       this.state.providerHealth = {
         status: health && health.ok ? 'checked' : 'error',
         checkedAt: health && health.checkedAt ? health.checkedAt : nowIso(),
         ai: health && health.ai ? health.ai : [],
+        keyed: health && health.keyed ? health.keyed : [],
         knowledge: health && health.knowledge ? health.knowledge : [],
+        summary: health && health.summary ? health.summary : null,
         warning: health && health.warning ? health.warning : null,
         error: null,
         raw: health || null,
@@ -234,7 +246,9 @@ export class DiagnosticSession {
         status: 'error',
         checkedAt: nowIso(),
         ai: null,
+        keyed: null,
         knowledge: null,
+        summary: null,
         error: { code: err && err.code ? err.code : 'PROVIDER_HEALTH_FAILED', message: err && err.message ? err.message : String(err) },
       };
       this._emit('providers');
@@ -647,6 +661,14 @@ export class DiagnosticSession {
   }
 
   async pollOnce() {
+    if (this.state.status !== 'connected' || !this.transport) return [];
+    if (this._pollBusy) return [];
+    this._pollBusy = true;
+    try { return await this._pollOnceCore(); }
+    finally { this._pollBusy = false; }
+  }
+
+  async _pollOnceCore() {
     if (this.state.status !== 'connected' || !this.transport) return [];
     const gen = this._generation;
     const pids = this._activeLivePids();

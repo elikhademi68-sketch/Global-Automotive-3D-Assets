@@ -4,6 +4,7 @@
 // confirmation test with a measured value and service limit.
 
 import { DEFAULT_LIVE_PIDS, PID_DEFS, pidName } from './pids.mjs';
+import { enhanceLocalAnalysis, evidenceConfidence, assessDtcSeverity, buildDecisionTree } from './diagnostics.mjs';
 
 function round(n, places = 2) {
   if (!Number.isFinite(n)) return n;
@@ -189,7 +190,7 @@ function procedureTests(rel, procedures) {
   return tests;
 }
 
-export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buildEvidence(session)) {
+function runLocalAnalysisCore(session, knowledge, assetIndex, evidence = buildEvidence(session)) {
   const live = evidence.live || {};
   const picPid = live['01'];
   const pic = picPid && picPid.samples > 0 ? { mil: Boolean(picPid.extra && picPid.extra.mil), dtcCount: picPid.extra ? picPid.extra.dtcCount : null } : null;
@@ -455,7 +456,7 @@ const ALLOWED_RISK = new Set(['low', 'medium', 'high', 'unknown']);
 function asStringArray(value) { return Array.isArray(value) ? value.filter((x) => typeof x === 'string' && x.trim()).map((x) => x.trim()) : []; }
 function asText(value, fallback = '') { return typeof value === 'string' && value.trim() ? value.trim() : fallback; }
 
-export function validateAiAnalysis(raw, evidence) {
+function validateAiAnalysisCore(raw, evidence) {
   const warnings = [];
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ok: false, error: 'AI response was not a JSON object', warnings };
   const evidenceIds = new Set(flattenEvidenceIndex(evidence).map((e) => e.id));
@@ -517,6 +518,16 @@ export function validateAiAnalysis(raw, evidence) {
       evidenceGaps: asStringArray(h.evidenceGaps),
       confirmed,
       confirmationNote: confirmed ? 'Confirmed by a user-recorded test in this session.' : 'Possible cause — not confirmed.',
+      severity: ['info', 'caution', 'high'].includes(h.severity) ? h.severity : null,
+      severityBasis: asText(h.severityBasis, '') || null,
+      professionalInspectionRequired: h.professionalInspectionRequired === true,
+      safetyWarnings: asStringArray(h.safetyWarnings).slice(0, 8),
+      relatedComponents: asStringArray(h.relatedComponents).slice(0, 12),
+      repairRecommendations: (Array.isArray(h.repairRecommendations) ? h.repairRecommendations : []).slice(0, 4).map((r, i) => {
+        if (typeof r === 'string') return { title: asText(r, 'Repair recommendation ' + (i + 1)), component: null, requiresVerification: true, safetyWarning: null, source: 'online AI' };
+        if (!r || typeof r !== 'object') return null;
+        return { title: asText(r.title || r.action, 'Repair recommendation ' + (i + 1)), component: asText(r.component, '') || null, requiresVerification: r.requiresVerification !== false, safetyWarning: asText(r.safetyWarning, '') || null, source: 'online AI' };
+      }).filter(Boolean),
       source: 'online AI',
     });
   }
@@ -583,4 +594,98 @@ export function validateAiAnalysis(raw, evidence) {
     possibleCausePolicy: 'All unconfirmed hypotheses remain possible causes; confirmed=true requires a user-recorded measured test and service limit.',
   };
   return { ok: true, analysis: result, warnings };
+}
+
+export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buildEvidence(session)) {
+  const base = runLocalAnalysisCore(session, knowledge, assetIndex, evidence);
+  return enhanceLocalAnalysis(base, evidence, knowledge);
+}
+
+export function validateAiAnalysis(raw, evidence) {
+  const base = validateAiAnalysisCore(raw, evidence);
+  if (!base || !base.ok || !base.analysis) return base;
+  const analysis = base.analysis;
+  const warnings = Array.isArray(base.warnings) ? base.warnings.slice() : [];
+  const evidenceIds = new Set(flattenEvidenceIndex(evidence).map((e) => e.id));
+  const liveSamples = Object.values(evidence.live || {}).reduce((n, s) => n + (Array.isArray(s && s.samples) ? s.samples.length : 0), 0);
+  const hasFreezeFrame = Boolean(((evidence.freezeFrames && evidence.freezeFrames.frames) || []).some((f) => f && f.ok));
+  const anomalies = ((evidence.localTriage && evidence.localTriage.abnormalities) || []).length;
+  const severityOrder = { info: 0, caution: 1, high: 2 };
+  const normalizeRepair = (list) => (Array.isArray(list) ? list : []).slice(0, 6).map((r, i) => {
+    if (typeof r === 'string') return { title: asText(r, 'Repair recommendation ' + (i + 1)), component: null, requiresVerification: true, safetyWarning: null, source: 'online AI' };
+    if (!r || typeof r !== 'object') return null;
+    return { title: asText(r.title || r.action || r.recommendation, 'Repair recommendation ' + (i + 1)), component: asText(r.component, '') || null, requiresVerification: r.requiresVerification !== false, safetyWarning: asText(r.safetyWarning, '') || null, source: 'online AI' };
+  }).filter(Boolean);
+  const hypotheses = (analysis.hypotheses || []).map((h) => {
+    const supporting = h.supportingEvidence || h.evidence || [];
+    const contradicting = h.contradictingEvidence || [];
+    const confidence = evidenceConfidence({
+      classification: h.classification,
+      supportingEvidence: supporting,
+      contradictingEvidence: contradicting,
+      confirmed: Boolean(h.confirmed),
+      freezeFrame: hasFreezeFrame,
+      liveSamples,
+      anomalies,
+    });
+    const derivedSeverity = assessDtcSeverity(h.dtcCode || '', { attention: null, multipleCodes: (analysis.hypotheses || []).length > 1 });
+    const severity = ['info', 'caution', 'high'].includes(h.severity) ? h.severity : derivedSeverity.severity;
+    const severityBasis = h.severityBasis || (['info', 'caution', 'high'].includes(h.severity)
+      ? 'Severity was supplied by the online AI; it is a triage aid, not an OEM rating.'
+      : 'Severity was derived by generic DTC triage because the AI supplied no valid severity.');
+    const safetyWarnings = [...new Set([...(h.safetyWarnings || []), ...(h.severity ? [] : derivedSeverity.safetyWarnings)])];
+    const professionalInspectionRequired = h.professionalInspectionRequired === true || severity === 'high' || derivedSeverity.professionalInspectionRecommended;
+    const repairRecommendations = normalizeRepair(h.repairRecommendations);
+    const relatedComponents = Array.isArray(h.relatedComponents) ? h.relatedComponents.slice(0, 12) : [];
+    if (h.severity == null) warnings.push('AI hypothesis has no valid triage severity; a generic DTC severity was derived and labelled.');
+    const enriched = {
+      ...h,
+      confidenceScore: confidence.score,
+      confidenceModel: confidence.model,
+      confidenceBasis: confidence.basis,
+      severity,
+      severityBasis,
+      safetyWarnings,
+      professionalInspectionRequired,
+      relatedComponents,
+      repairRecommendations,
+      decisionTree: buildDecisionTree({ ...h, severity, safetyWarnings }),
+    };
+    return enriched;
+  });
+  const confirmedFacts = hypotheses.filter((h) => h.confirmed).map((h) => ({ dtcCode: h.dtcCode || null, title: h.title, confirmingTest: h.confirmingTest || null, basis: 'user-recorded measured test and service limit in this session' }));
+  const probableCauses = hypotheses.filter((h) => h.classification === 'STRONGLY_SUPPORTED' || h.classification === 'POSSIBLE').map((h) => ({ dtcCode: h.dtcCode || null, title: h.title, classification: h.classification, confidenceScore: h.confidenceScore }));
+  const unverifiedHypotheses = hypotheses.filter((h) => h.classification === 'INSUFFICIENT_EVIDENCE' || h.classification === 'CONFIRMED' && !h.confirmed).map((h) => ({ dtcCode: h.dtcCode || null, title: h.title, classification: h.classification, confidenceScore: h.confidenceScore }));
+  const maxSeverity = [...hypotheses.map((h) => h.severity || 'info')].sort((a, b) => severityOrder[b] - severityOrder[a])[0] || 'info';
+  const bestConfidence = hypotheses.reduce((n, h) => Math.max(n, Number(h.confidenceScore) || 0), 0);
+  const topSafety = [...new Set([...asStringArray(raw.safetyWarnings).slice(0, 8), ...hypotheses.flatMap((h) => h.safetyWarnings || [])])];
+  const topRelated = [...new Set([...asStringArray(raw.relatedComponents).slice(0, 12), ...hypotheses.flatMap((h) => h.relatedComponents || [])])];
+  const topRepair = normalizeRepair(raw.repairRecommendations);
+  const enrichedAnalysis = {
+    ...analysis,
+    hypotheses,
+    confidenceModel: 'evidence-weighted-v1',
+    confidenceScore: bestConfidence,
+    confidenceBasis: {
+      method: 'derived from supplied evidence IDs and user confirmation, not from an AI score',
+      supportingEvidenceCount: hypotheses.reduce((n, h) => n + (h.supportingEvidence || []).length, 0),
+      contradictingEvidenceCount: hypotheses.reduce((n, h) => n + (h.contradictingEvidence || []).length, 0),
+      confirmedHypotheses: confirmedFacts.length,
+      liveSampleCount: liveSamples,
+      freezeFrameAvailable: hasFreezeFrame,
+    },
+    severity: maxSeverity,
+    severityModel: 'triage-severity-v1',
+    professionalInspectionRequired: topSafety.length > 0 || hypotheses.some((h) => h.professionalInspectionRequired) || maxSeverity === 'high',
+    safetyWarnings: topSafety,
+    confirmedFacts,
+    probableCauses,
+    unverifiedHypotheses,
+    relatedComponents: topRelated,
+    repairRecommendations: topRepair,
+    aiAssertedFacts: asStringArray(raw.confirmedFacts).slice(0, 6),
+    confidencePolicy: 'Numeric confidence is evidence-weighted and derived by the app; a hypothesis with an AI-claimed confirmed=true but no user-recorded measured test is kept possible.',
+    validationWarnings: warnings,
+  };
+  return { ...base, analysis: enrichedAnalysis, warnings };
 }
