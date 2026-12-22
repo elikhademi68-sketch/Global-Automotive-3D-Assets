@@ -1,8 +1,8 @@
 # Global Duplicate Report
 
-Generated: 2026-12-22T12:25:47Z
+Generated: 2026-12-22T12:31:51Z
 
-- Duplicate records rejected: **2**
+- Duplicate records rejected: **1**
 - Rejected records (download/conversion/validation): **48**
 
 ## Why duplicates are rejected
@@ -13,7 +13,6 @@ different geometry can both be kept as variants.
 
 | Source | Candidate | Duplicate of | Reason |
 | --- | --- | --- | --- |
-| github-jeanpx-glb-cars | 2025_chevrolet_corvette_zr1-v1 | real-github-jeanpx-glb-cars-2025-chevrolet-corvette-zr1 | near_identical_geometry_and_identity |
 | github-jeanpx-glb-cars | 2025_chevrolet_corvette_zr1 | real-github-jeanpx-glb-cars-2025-chevrolet-corvette-zr1-v1 | near_identical_geometry_and_identity |
 
 ## Rejections

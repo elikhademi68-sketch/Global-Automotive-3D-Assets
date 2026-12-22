@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "generated_by": "07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles_phase2.py",
-  "generated_on": "2026-12-22T12:25:47Z",
+  "generated_on": "2026-12-22T12:31:51Z",
   "evidence_date": "2026-12-22",
   "title": "Global Vehicle GLB Acquisition — Phase 2 global expansion",
   "phase": "phase2",
@@ -47,7 +47,7 @@
     ],
     "phase2_new_generations_list": [],
     "phase2_rejected": 48,
-    "phase2_duplicates": 2,
+    "phase2_duplicates": 1,
     "phase2_failed_downloads": 48,
     "phase2_commercial_allowed": 28,
     "phase2_non_commercial_only": 0,
@@ -57,7 +57,7 @@
     "previous_total_records": 342,
     "previous_verified_glb_bytes": 332398412,
     "previous_new_global_v1_records": 167,
-    "duplicate_files": 2
+    "duplicate_files": 1
   },
   "by_brand": {
     "Adiputro": 1,
@@ -490,7 +490,7 @@
     }
   ],
   "source_discovery": {
-    "generated_on": "2026-12-22T12:25:19Z",
+    "generated_on": "2026-12-22T12:31:22Z",
     "queries": [
       {
         "query": "car glb model",
@@ -1114,7 +1114,7 @@
         "kind": "existing_vehicle_pack",
         "license_status": "per_model_known",
         "license_evidence": "CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded.",
-        "checked_on": "2026-12-22T12:25:19Z",
+        "checked_on": "2026-12-22T12:31:22Z",
         "candidates": 37,
         "error": null,
         "rows": 60
@@ -1126,7 +1126,7 @@
         "kind": "existing_vehicle_pack",
         "license_status": "per_model_known",
         "license_evidence": "CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded.",
-        "checked_on": "2026-12-22T12:25:19Z",
+        "checked_on": "2026-12-22T12:31:23Z",
         "candidates": 40,
         "error": null,
         "rows": 46
@@ -1138,7 +1138,7 @@
         "kind": "existing_single_asset",
         "license_status": "known",
         "license_evidence": "ahnuchen/auto-atlas src/data/models.ts declares the Tesla Model 3 2018 model CC BY 4.0 and links the Sketchfab source; repository README lists the same model.",
-        "checked_on": "2026-12-22T12:25:20Z",
+        "checked_on": "2026-12-22T12:31:23Z",
         "candidates": 1
       },
       {
@@ -1148,7 +1148,7 @@
         "kind": "fictional_low_poly_pack",
         "license_status": "known",
         "license_evidence": "All 89 are fictional low-poly rally cars; classified CONCEPT_VEHICLE, never counted as real production vehicles.",
-        "checked_on": "2026-12-22T12:25:20Z",
+        "checked_on": "2026-12-22T12:31:23Z",
         "candidates": 89,
         "error": null
       },
@@ -1165,7 +1165,7 @@
         "repo_meta_error": null,
         "license_files": [],
         "candidates": 4,
-        "checked_on": "2026-12-22T12:25:20Z"
+        "checked_on": "2026-12-22T12:31:23Z"
       },
       {
         "source_id": "github-harmasctl-3dmodel-car",
@@ -1180,7 +1180,7 @@
         "repo_meta_error": null,
         "license_files": [],
         "candidates": 2,
-        "checked_on": "2026-12-22T12:25:21Z"
+        "checked_on": "2026-12-22T12:31:24Z"
       },
       {
         "source_id": "github-sebastianvasquezechavarria1234-car-showcase-3d-three-js",
@@ -1195,7 +1195,7 @@
         "repo_meta_error": null,
         "license_files": [],
         "candidates": 1,
-        "checked_on": "2026-12-22T12:25:21Z"
+        "checked_on": "2026-12-22T12:31:25Z"
       },
       {
         "source_id": "github-moizahmad418-aventador-3d-configurator",
@@ -1212,7 +1212,7 @@
           "LICENSE"
         ],
         "candidates": 1,
-        "checked_on": "2026-12-22T12:25:22Z"
+        "checked_on": "2026-12-22T12:31:25Z"
       },
       {
         "source_id": "github-guoxk-me-car-model",
@@ -1227,7 +1227,7 @@
         "repo_meta_error": null,
         "license_files": [],
         "candidates": 1,
-        "checked_on": "2026-12-22T12:25:23Z"
+        "checked_on": "2026-12-22T12:31:26Z"
       },
       {
         "source_id": "github-adambit27-3d-ferrari-spyder-car-model-glb",
@@ -1242,7 +1242,7 @@
         "repo_meta_error": null,
         "license_files": [],
         "candidates": 1,
-        "checked_on": "2026-12-22T12:25:23Z"
+        "checked_on": "2026-12-22T12:31:26Z"
       },
       {
         "source_id": "arnayg-redline",
@@ -1258,7 +1258,7 @@
           "vendor/mediapipe/tasks-vision-0.10.35/LICENSE"
         ],
         "candidate_note": "53 real manufacturer names as JS shape definitions (not GLB); conversion needs executing JS geometry builders, so no GLB counted yet.",
-        "checked_on": "2026-12-22T12:25:24Z"
+        "checked_on": "2026-12-22T12:31:27Z"
       },
       {
         "source_id": "touhid-shooter-asset-library",
@@ -1275,7 +1275,7 @@
         ],
         "candidates": 24,
         "candidate_note": "202 GLB paths matched a vehicle keyword; generic only, not counted as real.",
-        "checked_on": "2026-12-22T12:25:25Z"
+        "checked_on": "2026-12-22T12:31:28Z"
       },
       {
         "source_id": "tevy-dev",
@@ -1283,7 +1283,7 @@
         "kind": "cc0_generic_vehicles",
         "license_status": "known",
         "license_evidence": "tevy.dev README: Models CC0 1.0 for any use.",
-        "checked_on": "2026-12-22T12:25:25Z",
+        "checked_on": "2026-12-22T12:31:28Z",
         "candidates": 50,
         "error": null
       },
@@ -1293,7 +1293,7 @@
         "kind": "cc0_gltf_sample_asset",
         "license_status": "known",
         "license_evidence": "Models/ToyCar/LICENSE.md: all model files are CC0-1.0; metadocumentation is CC-BY-4.0; this model is a Toy Car, generic, not a real production vehicle.",
-        "checked_on": "2026-12-22T12:25:25Z",
+        "checked_on": "2026-12-22T12:31:28Z",
         "candidates": 1
       },
       {
@@ -1305,7 +1305,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:25:26Z",
+        "checked_on": "2026-12-22T12:31:29Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -1317,7 +1317,7 @@
         "license_status": "known",
         "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:25:27Z",
+        "checked_on": "2026-12-22T12:31:30Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -1329,7 +1329,7 @@
         "license_status": "known",
         "license_evidence": "GitHub API reports repository license Apache-2.0; tree contains LICENSE-APACHE, LICENSE-MIT. Repository-level license is used as per-file evidence for this discovered GLB.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:25:27Z",
+        "checked_on": "2026-12-22T12:31:30Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -1341,7 +1341,7 @@
         "license_status": "known",
         "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:25:28Z",
+        "checked_on": "2026-12-22T12:31:31Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -1353,7 +1353,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:25:29Z",
+        "checked_on": "2026-12-22T12:31:32Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -1370,7 +1370,7 @@
           "LICENSE"
         ],
         "candidates": 1,
-        "checked_on": "2026-12-22T12:25:29Z"
+        "checked_on": "2026-12-22T12:31:32Z"
       },
       {
         "source_id": "github-lingziyu186-coder-tidal-drive",
@@ -1381,7 +1381,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE.md, LICENSE_SCOPE.md. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:25:30Z",
+        "checked_on": "2026-12-22T12:31:33Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -1398,7 +1398,7 @@
           "LICENSE"
         ],
         "candidates": 3,
-        "checked_on": "2026-12-22T12:25:30Z"
+        "checked_on": "2026-12-22T12:31:34Z"
       },
       {
         "source_id": "github-lincheoll-3d-card-generator",
@@ -1409,7 +1409,7 @@
         "license_status": "known",
         "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:25:31Z",
+        "checked_on": "2026-12-22T12:31:34Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -1421,7 +1421,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: none; LICENSE files in tree: advanced/ferrari/Purosangue-2023/license.txt, advanced/lamborghini/lanzador-2023/license.txt, advanced/mclaren/elva-2021/license.txt, basic/bmw/m2/license.txt, basic/bmw/m3/license.txt, basic/bmw/m4/license.txt, basic/bmw/m5/license.txt, basic/ferrari/F1-2019/license.txt, basic/ferrari/P45/license.txt, basic/ferrari/Purosangue-2023/license.txt, basic/ferrari/SF90-2023/license.txt, basic/ferrari/cilindri/license.txt, basic/ferrari/f40/license.txt, basic/ferrari/f430/license.txt, basic/ferrari/f488/license.txt, basic/ferrari/f812/license.txt, basic/ferrari/laferrari/license.txt, basic/ferrari/roma-2020/license.txt, basic/ferrari/sf90/license.txt, basic/ferrari/sp38/license.txt, basic/lamborghini/aventador/license.txt, basic/lamborghini/estoque-2008/license.txt, basic/lamborghini/ferzor/license.txt, basic/lamborghini/gallardo/license.txt, basic/lamborghini/huracan/license.txt, basic/lamborghini/lanzador-2023/license.txt, basic/lamborghini/revuelto/license.txt, basic/lamborghini/temerario/license.txt, basic/lamborghini/urus-2019/license.txt, basic/lamborghini/urus-2025/license.txt, basic/mclaren/570s-2016/license.txt, basic/mclaren/artura-2023/license.txt, basic/mclaren/elva-2021/license.txt, basic/mclaren/f1lm/license.txt, basic/mclaren/gt-2020/license.txt, basic/porsche/nine11/license.txt. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:25:32Z",
+        "checked_on": "2026-12-22T12:31:35Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -1433,7 +1433,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:25:33Z",
+        "checked_on": "2026-12-22T12:31:36Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -1445,7 +1445,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:25:33Z",
+        "checked_on": "2026-12-22T12:31:36Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -1457,7 +1457,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:25:34Z",
+        "checked_on": "2026-12-22T12:31:37Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -1469,7 +1469,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:25:35Z",
+        "checked_on": "2026-12-22T12:31:38Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -1481,7 +1481,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:25:35Z",
+        "checked_on": "2026-12-22T12:31:39Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -1493,7 +1493,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:25:36Z",
+        "checked_on": "2026-12-22T12:31:39Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -1505,7 +1505,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:25:36Z",
+        "checked_on": "2026-12-22T12:31:40Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -1520,7 +1520,7 @@
         "repo_license_api": null,
         "license_files": [],
         "candidates": 1,
-        "checked_on": "2026-12-22T12:25:37Z"
+        "checked_on": "2026-12-22T12:31:41Z"
       }
     ]
   },
@@ -1532,7 +1532,7 @@
       "kind": "existing_vehicle_pack",
       "license_status": "per_model_known",
       "license_evidence": "CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded.",
-      "checked_on": "2026-12-22T12:25:19Z",
+      "checked_on": "2026-12-22T12:31:22Z",
       "candidates": 37,
       "error": null,
       "rows": 60
@@ -1544,7 +1544,7 @@
       "kind": "existing_vehicle_pack",
       "license_status": "per_model_known",
       "license_evidence": "CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded.",
-      "checked_on": "2026-12-22T12:25:19Z",
+      "checked_on": "2026-12-22T12:31:23Z",
       "candidates": 40,
       "error": null,
       "rows": 46
@@ -1556,7 +1556,7 @@
       "kind": "existing_single_asset",
       "license_status": "known",
       "license_evidence": "ahnuchen/auto-atlas src/data/models.ts declares the Tesla Model 3 2018 model CC BY 4.0 and links the Sketchfab source; repository README lists the same model.",
-      "checked_on": "2026-12-22T12:25:20Z",
+      "checked_on": "2026-12-22T12:31:23Z",
       "candidates": 1
     },
     {
@@ -1566,7 +1566,7 @@
       "kind": "fictional_low_poly_pack",
       "license_status": "known",
       "license_evidence": "All 89 are fictional low-poly rally cars; classified CONCEPT_VEHICLE, never counted as real production vehicles.",
-      "checked_on": "2026-12-22T12:25:20Z",
+      "checked_on": "2026-12-22T12:31:23Z",
       "candidates": 89,
       "error": null
     },
@@ -1583,7 +1583,7 @@
       "repo_meta_error": null,
       "license_files": [],
       "candidates": 4,
-      "checked_on": "2026-12-22T12:25:20Z"
+      "checked_on": "2026-12-22T12:31:23Z"
     },
     {
       "source_id": "github-harmasctl-3dmodel-car",
@@ -1598,7 +1598,7 @@
       "repo_meta_error": null,
       "license_files": [],
       "candidates": 2,
-      "checked_on": "2026-12-22T12:25:21Z"
+      "checked_on": "2026-12-22T12:31:24Z"
     },
     {
       "source_id": "github-sebastianvasquezechavarria1234-car-showcase-3d-three-js",
@@ -1613,7 +1613,7 @@
       "repo_meta_error": null,
       "license_files": [],
       "candidates": 1,
-      "checked_on": "2026-12-22T12:25:21Z"
+      "checked_on": "2026-12-22T12:31:25Z"
     },
     {
       "source_id": "github-moizahmad418-aventador-3d-configurator",
@@ -1630,7 +1630,7 @@
         "LICENSE"
       ],
       "candidates": 1,
-      "checked_on": "2026-12-22T12:25:22Z"
+      "checked_on": "2026-12-22T12:31:25Z"
     },
     {
       "source_id": "github-guoxk-me-car-model",
@@ -1645,7 +1645,7 @@
       "repo_meta_error": null,
       "license_files": [],
       "candidates": 1,
-      "checked_on": "2026-12-22T12:25:23Z"
+      "checked_on": "2026-12-22T12:31:26Z"
     },
     {
       "source_id": "github-adambit27-3d-ferrari-spyder-car-model-glb",
@@ -1660,7 +1660,7 @@
       "repo_meta_error": null,
       "license_files": [],
       "candidates": 1,
-      "checked_on": "2026-12-22T12:25:23Z"
+      "checked_on": "2026-12-22T12:31:26Z"
     },
     {
       "source_id": "arnayg-redline",
@@ -1676,7 +1676,7 @@
         "vendor/mediapipe/tasks-vision-0.10.35/LICENSE"
       ],
       "candidate_note": "53 real manufacturer names as JS shape definitions (not GLB); conversion needs executing JS geometry builders, so no GLB counted yet.",
-      "checked_on": "2026-12-22T12:25:24Z"
+      "checked_on": "2026-12-22T12:31:27Z"
     },
     {
       "source_id": "touhid-shooter-asset-library",
@@ -1693,7 +1693,7 @@
       ],
       "candidates": 24,
       "candidate_note": "202 GLB paths matched a vehicle keyword; generic only, not counted as real.",
-      "checked_on": "2026-12-22T12:25:25Z"
+      "checked_on": "2026-12-22T12:31:28Z"
     },
     {
       "source_id": "tevy-dev",
@@ -1701,7 +1701,7 @@
       "kind": "cc0_generic_vehicles",
       "license_status": "known",
       "license_evidence": "tevy.dev README: Models CC0 1.0 for any use.",
-      "checked_on": "2026-12-22T12:25:25Z",
+      "checked_on": "2026-12-22T12:31:28Z",
       "candidates": 50,
       "error": null
     },
@@ -1711,7 +1711,7 @@
       "kind": "cc0_gltf_sample_asset",
       "license_status": "known",
       "license_evidence": "Models/ToyCar/LICENSE.md: all model files are CC0-1.0; metadocumentation is CC-BY-4.0; this model is a Toy Car, generic, not a real production vehicle.",
-      "checked_on": "2026-12-22T12:25:25Z",
+      "checked_on": "2026-12-22T12:31:28Z",
       "candidates": 1
     },
     {
@@ -1723,7 +1723,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:25:26Z",
+      "checked_on": "2026-12-22T12:31:29Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1735,7 +1735,7 @@
       "license_status": "known",
       "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:25:27Z",
+      "checked_on": "2026-12-22T12:31:30Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1747,7 +1747,7 @@
       "license_status": "known",
       "license_evidence": "GitHub API reports repository license Apache-2.0; tree contains LICENSE-APACHE, LICENSE-MIT. Repository-level license is used as per-file evidence for this discovered GLB.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:25:27Z",
+      "checked_on": "2026-12-22T12:31:30Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1759,7 +1759,7 @@
       "license_status": "known",
       "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:25:28Z",
+      "checked_on": "2026-12-22T12:31:31Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1771,7 +1771,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:25:29Z",
+      "checked_on": "2026-12-22T12:31:32Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1788,7 +1788,7 @@
         "LICENSE"
       ],
       "candidates": 1,
-      "checked_on": "2026-12-22T12:25:29Z"
+      "checked_on": "2026-12-22T12:31:32Z"
     },
     {
       "source_id": "github-lingziyu186-coder-tidal-drive",
@@ -1799,7 +1799,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE.md, LICENSE_SCOPE.md. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:25:30Z",
+      "checked_on": "2026-12-22T12:31:33Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1816,7 +1816,7 @@
         "LICENSE"
       ],
       "candidates": 3,
-      "checked_on": "2026-12-22T12:25:30Z"
+      "checked_on": "2026-12-22T12:31:34Z"
     },
     {
       "source_id": "github-lincheoll-3d-card-generator",
@@ -1827,7 +1827,7 @@
       "license_status": "known",
       "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:25:31Z",
+      "checked_on": "2026-12-22T12:31:34Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1839,7 +1839,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: none; LICENSE files in tree: advanced/ferrari/Purosangue-2023/license.txt, advanced/lamborghini/lanzador-2023/license.txt, advanced/mclaren/elva-2021/license.txt, basic/bmw/m2/license.txt, basic/bmw/m3/license.txt, basic/bmw/m4/license.txt, basic/bmw/m5/license.txt, basic/ferrari/F1-2019/license.txt, basic/ferrari/P45/license.txt, basic/ferrari/Purosangue-2023/license.txt, basic/ferrari/SF90-2023/license.txt, basic/ferrari/cilindri/license.txt, basic/ferrari/f40/license.txt, basic/ferrari/f430/license.txt, basic/ferrari/f488/license.txt, basic/ferrari/f812/license.txt, basic/ferrari/laferrari/license.txt, basic/ferrari/roma-2020/license.txt, basic/ferrari/sf90/license.txt, basic/ferrari/sp38/license.txt, basic/lamborghini/aventador/license.txt, basic/lamborghini/estoque-2008/license.txt, basic/lamborghini/ferzor/license.txt, basic/lamborghini/gallardo/license.txt, basic/lamborghini/huracan/license.txt, basic/lamborghini/lanzador-2023/license.txt, basic/lamborghini/revuelto/license.txt, basic/lamborghini/temerario/license.txt, basic/lamborghini/urus-2019/license.txt, basic/lamborghini/urus-2025/license.txt, basic/mclaren/570s-2016/license.txt, basic/mclaren/artura-2023/license.txt, basic/mclaren/elva-2021/license.txt, basic/mclaren/f1lm/license.txt, basic/mclaren/gt-2020/license.txt, basic/porsche/nine11/license.txt. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:25:32Z",
+      "checked_on": "2026-12-22T12:31:35Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1851,7 +1851,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:25:33Z",
+      "checked_on": "2026-12-22T12:31:36Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1863,7 +1863,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:25:33Z",
+      "checked_on": "2026-12-22T12:31:36Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1875,7 +1875,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:25:34Z",
+      "checked_on": "2026-12-22T12:31:37Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1887,7 +1887,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:25:35Z",
+      "checked_on": "2026-12-22T12:31:38Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1899,7 +1899,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:25:35Z",
+      "checked_on": "2026-12-22T12:31:39Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1911,7 +1911,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:25:36Z",
+      "checked_on": "2026-12-22T12:31:39Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1923,7 +1923,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:25:36Z",
+      "checked_on": "2026-12-22T12:31:40Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1938,7 +1938,7 @@
       "repo_license_api": null,
       "license_files": [],
       "candidates": 1,
-      "checked_on": "2026-12-22T12:25:37Z"
+      "checked_on": "2026-12-22T12:31:41Z"
     }
   ],
   "source_meta": [],
@@ -1957,7 +1957,7 @@
       "candidates_found": 37,
       "acquired_models": 37,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:19Z",
+      "checked_on": "2026-12-22T12:31:22Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -1974,7 +1974,7 @@
       "candidates_found": 40,
       "acquired_models": 40,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:19Z",
+      "checked_on": "2026-12-22T12:31:23Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -1991,7 +1991,7 @@
       "candidates_found": 1,
       "acquired_models": 1,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:20Z",
+      "checked_on": "2026-12-22T12:31:23Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2008,7 +2008,7 @@
       "candidates_found": 89,
       "acquired_models": 89,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:20Z",
+      "checked_on": "2026-12-22T12:31:23Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2025,7 +2025,7 @@
       "candidates_found": 4,
       "acquired_models": 3,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:20Z",
+      "checked_on": "2026-12-22T12:31:23Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2042,7 +2042,7 @@
       "candidates_found": 2,
       "acquired_models": 2,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:21Z",
+      "checked_on": "2026-12-22T12:31:24Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2059,7 +2059,7 @@
       "candidates_found": 1,
       "acquired_models": 1,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:21Z",
+      "checked_on": "2026-12-22T12:31:25Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2076,7 +2076,7 @@
       "candidates_found": 1,
       "acquired_models": 1,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:22Z",
+      "checked_on": "2026-12-22T12:31:25Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2093,7 +2093,7 @@
       "candidates_found": 1,
       "acquired_models": 1,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:23Z",
+      "checked_on": "2026-12-22T12:31:26Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2110,7 +2110,7 @@
       "candidates_found": 1,
       "acquired_models": 1,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:23Z",
+      "checked_on": "2026-12-22T12:31:26Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2127,7 +2127,7 @@
       "candidates_found": 0,
       "acquired_models": 0,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:24Z",
+      "checked_on": "2026-12-22T12:31:27Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2144,7 +2144,7 @@
       "candidates_found": 24,
       "acquired_models": 24,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:25Z",
+      "checked_on": "2026-12-22T12:31:28Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2161,7 +2161,7 @@
       "candidates_found": 50,
       "acquired_models": 2,
       "rejected": 48,
-      "checked_on": "2026-12-22T12:25:25Z",
+      "checked_on": "2026-12-22T12:31:28Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2178,7 +2178,7 @@
       "candidates_found": 1,
       "acquired_models": 1,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:25Z",
+      "checked_on": "2026-12-22T12:31:28Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2195,7 +2195,7 @@
       "candidates_found": 0,
       "acquired_models": 0,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:26Z",
+      "checked_on": "2026-12-22T12:31:29Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2212,7 +2212,7 @@
       "candidates_found": 0,
       "acquired_models": 0,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:27Z",
+      "checked_on": "2026-12-22T12:31:30Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2229,7 +2229,7 @@
       "candidates_found": 0,
       "acquired_models": 0,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:27Z",
+      "checked_on": "2026-12-22T12:31:30Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2246,7 +2246,7 @@
       "candidates_found": 0,
       "acquired_models": 0,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:28Z",
+      "checked_on": "2026-12-22T12:31:31Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2263,7 +2263,7 @@
       "candidates_found": 0,
       "acquired_models": 0,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:29Z",
+      "checked_on": "2026-12-22T12:31:32Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2280,7 +2280,7 @@
       "candidates_found": 1,
       "acquired_models": 1,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:29Z",
+      "checked_on": "2026-12-22T12:31:32Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2297,7 +2297,7 @@
       "candidates_found": 0,
       "acquired_models": 0,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:30Z",
+      "checked_on": "2026-12-22T12:31:33Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2314,7 +2314,7 @@
       "candidates_found": 3,
       "acquired_models": 3,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:30Z",
+      "checked_on": "2026-12-22T12:31:34Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2331,7 +2331,7 @@
       "candidates_found": 0,
       "acquired_models": 0,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:31Z",
+      "checked_on": "2026-12-22T12:31:34Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2348,7 +2348,7 @@
       "candidates_found": 0,
       "acquired_models": 0,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:32Z",
+      "checked_on": "2026-12-22T12:31:35Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2365,7 +2365,7 @@
       "candidates_found": 0,
       "acquired_models": 0,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:33Z",
+      "checked_on": "2026-12-22T12:31:36Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2382,7 +2382,7 @@
       "candidates_found": 0,
       "acquired_models": 0,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:33Z",
+      "checked_on": "2026-12-22T12:31:36Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2399,7 +2399,7 @@
       "candidates_found": 0,
       "acquired_models": 0,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:34Z",
+      "checked_on": "2026-12-22T12:31:37Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2416,7 +2416,7 @@
       "candidates_found": 0,
       "acquired_models": 0,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:35Z",
+      "checked_on": "2026-12-22T12:31:38Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2433,7 +2433,7 @@
       "candidates_found": 0,
       "acquired_models": 0,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:35Z",
+      "checked_on": "2026-12-22T12:31:39Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2450,7 +2450,7 @@
       "candidates_found": 0,
       "acquired_models": 0,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:36Z",
+      "checked_on": "2026-12-22T12:31:39Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2467,7 +2467,7 @@
       "candidates_found": 0,
       "acquired_models": 0,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:36Z",
+      "checked_on": "2026-12-22T12:31:40Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2484,7 +2484,7 @@
       "candidates_found": 1,
       "acquired_models": 1,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:37Z",
+      "checked_on": "2026-12-22T12:31:41Z",
       "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
     },
     {
@@ -2533,7 +2533,7 @@
       "candidates_found": 4138,
       "acquired_models": 0,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:47Z",
+      "checked_on": "2026-12-22T12:31:51Z",
       "rate_limit_policy": "persistent response cache, retries and backoff; 403 never treated as missing vehicle evidence",
       "cache_stats": {
         "hits": 1,
@@ -2556,7 +2556,7 @@
       "candidates_found": 175,
       "acquired_models": 175,
       "rejected": 0,
-      "checked_on": "2026-12-22T12:25:47Z",
+      "checked_on": "2026-12-22T12:31:51Z",
       "rate_limit_policy": "not applicable (already acquired)"
     }
   ],
@@ -76833,248 +76833,6 @@
       "source_id": "github-jeanpx-glb-cars",
       "source_repo": "jeanpx/glb-cars",
       "source_branch": "main",
-      "source_candidate_id": "2025_chevrolet_corvette_zr1-v1",
-      "source_name": "Chevrolet Corvette ZR1 2025 v1",
-      "source_kind": "github_manual_unknown_license",
-      "vehicle_id": "real-github-jeanpx-glb-cars-2025-chevrolet-corvette-zr1-v1",
-      "asset_id": "GLOBAL-GITHUB_JEANPX_GLB_CARS-2025_CHEVROLET_CORVETTE_ZR1_V1",
-      "coverage_id": "chevrolet-corvette-zr1-2025",
-      "brand": "Chevrolet",
-      "model": "Corvette ZR1",
-      "vehicle_name": "Chevrolet Corvette ZR1 2025",
-      "year": 2025,
-      "model_year": 2025,
-      "year_label": "2025",
-      "model_years": "2025",
-      "year_basis": "source_metadata",
-      "generation": null,
-      "variant": "v1",
-      "body_type": null,
-      "body_style": "Sports car",
-      "vehicle_category": "Sports car",
-      "category_folder": "SPORTS_CARS",
-      "country": "United States",
-      "country_basis": "data/manufacturers/index.json",
-      "markets": [
-        "global"
-      ],
-      "source_url": "https://github.com/jeanpx/glb-cars/blob/main/2025_chevrolet_corvette_zr1-v1.glb",
-      "source_page": "https://github.com/jeanpx/glb-cars",
-      "download_url": "https://raw.githubusercontent.com/jeanpx/glb-cars/main/2025_chevrolet_corvette_zr1-v1.glb",
-      "original_file": "2025_chevrolet_corvette_zr1-v1.glb",
-      "original_filename": "2025_chevrolet_corvette_zr1-v1.glb",
-      "author": "jeanpx",
-      "credit": "jeanpx/glb-cars — per-asset licence not established (UNKNOWN_OR_UNVERIFIED)",
-      "license": "UNKNOWN",
-      "licence": "UNKNOWN",
-      "license_id": null,
-      "licence_url": "https://github.com/jeanpx/glb-cars/blob/main/2025_chevrolet_corvette_zr1-v1.glb",
-      "license_raw_text": "UNKNOWN",
-      "commercial_use_allowed": null,
-      "redistribution_allowed": null,
-      "attribution_required": null,
-      "share_alike_required": null,
-      "license_group": "UNKNOWN_OR_UNVERIFIED",
-      "strict_license_group": "UNKNOWN_OR_UNVERIFIED",
-      "availability_groups": [
-        "permission_required",
-        "unknown_rejected",
-        "unknown_or_unverified"
-      ],
-      "licence_evidence": "Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none. File path: 2025_chevrolet_corvette_zr1-v1.glb.",
-      "licence_evidence_date": "2026-12-22",
-      "classification": "PARTIAL_REAL_VEHICLE",
-      "global_classification": "PARTIAL_REAL_VEHICLE",
-      "classifications": [
-        "PARTIAL_REAL_VEHICLE"
-      ],
-      "partial_reasons": [
-        "body_parts"
-      ],
-      "validation_status": "valid",
-      "geometry_valid": true,
-      "glb_errors": [],
-      "glb_warnings": [],
-      "glb_report": {
-        "valid": true,
-        "gltf_version": "2.0",
-        "generator": "glTF-Transform v4.2.1",
-        "extensions_used": [
-          "KHR_draco_mesh_compression",
-          "KHR_materials_clearcoat",
-          "KHR_materials_specular",
-          "KHR_materials_transmission"
-        ],
-        "extensions_required": [
-          "KHR_draco_mesh_compression"
-        ],
-        "scenes": 1,
-        "nodes": 1979,
-        "meshes": 978,
-        "primitives": 978,
-        "materials": 29,
-        "textures": 48,
-        "images": 48,
-        "vertices": 260629,
-        "triangles": 372660,
-        "embedded_binary_chunk": true
-      },
-      "size_bytes": 5277424,
-      "sha256": "fb3fee9785d5bd4f33962104297bde80ed8b72f2ed43821d48933fee6fcd2b1b",
-      "vertex_count": 260629,
-      "triangle_count": 372660,
-      "mesh_count": 978,
-      "primitive_count": 978,
-      "node_count": 1979,
-      "material_count": 29,
-      "texture_count": 48,
-      "image_count": 48,
-      "texture_available": true,
-      "mesh_names_sample": [
-        "c:Badge_Geo_lodA_Badge_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024BadgeA_Material_c:Chevrolet_CorvetteC8ZR1_2024BadgeA_Material1_0",
-        "c:Base_Geo_lodA_Base_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024Base_Material_c:Chevrolet_CorvetteC8ZR1_2024Base_Material1_0",
-        "c:Carbon1_Geo_lodA_Carbon1_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024Carbon1_Material_c:Chevrolet_CorvetteC8ZR1_2024Carbon1_Material1_0",
-        "c:Coloured_Geo_lodA_Coloured_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024Coloured_Material_c:Chevrolet_CorvetteC8ZR1_2024Coloured_Material1_0",
-        "c:Engine_Geo_lodA_Engine_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024EngineA_Material_c:Chevrolet_CorvetteC8ZR1_2024EngineA_Material1_0",
-        "c:GrilleAlpha1_Geo_lodA_GrilleAlpha1_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024GrilleAlpha1A_Material_c:Chevrolet_CorvetteC8ZR1_2024GrilleAlpha1A_Material1_0",
-        "c:GrilleAlpha5_Geo_lodA_GrilleAlpha5_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024GrilleAlpha5A_Material_c:Chevrolet_CorvetteC8ZR1_2024GrilleAlpha5A_Material1_0",
-        "c:GrilleAlpha6_Geo_lodA_GrilleAlpha6_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024GrilleAlpha6A_Material_c:Chevrolet_CorvetteC8ZR1_2024GrilleAlpha6A_Material1_0",
-        "c:GrilleNoAlpha2_Geo_lodA_GrilleNoAlpha2_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024GrilleNoAlpha2A_Material_c:Chevrolet_CorvetteC8ZR1_2024GrilleNoAlpha2A_Material1_0",
-        "c:GrilleNoAlpha3_Geo_lodA_GrilleNoAlpha3_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024GrilleNoAlpha3A_Material_c:Chevrolet_CorvetteC8ZR1_2024GrilleNoAlpha3A_Material1_0",
-        "c:GrilleNoAlpha4_Geo_lodA_GrilleNoAlpha4_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024GrilleNoAlpha4A_Material_c:Chevrolet_CorvetteC8ZR1_2024GrilleNoAlpha4A_Material1_0",
-        "c:GrilleNoAlpha7_Geo_lodA_GrilleNoAlpha7_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024GrilleNoAlpha7A_Material_c:Chevrolet_CorvetteC8ZR1_2024GrilleNoAlpha7A_Material1_0",
-        "c:GrilleNoAlpha8_Geo_lodA_GrilleNoAlpha8_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024GrilleNoAlpha8A_Material_c:Chevrolet_CorvetteC8ZR1_2024GrilleNoAlpha8A_Material1_0",
-        "c:GrilleNoAlpha9_Geo_lodA_GrilleNoAlpha9_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024GrilleNoAlpha9A_Material_c:Chevrolet_CorvetteC8ZR1_2024GrilleNoAlpha9A_Material1_0",
-        "c:InteriorTilling_Geo_lodA_InteriorTilling_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024InteriorTillingA_Material_c:Chevrolet_CorvetteC8ZR1_2024InteriorTillingA_Material1_0",
-        "c:Interior_Geo_lodA_Interior_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024InteriorA_Material_c:Chevrolet_CorvetteC8ZR1_2024InteriorA_Material1_0",
-        "c:Interior_Geo_lodA_Interior_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024InteriorA_Material_emis_0",
-        "c:Light_Geo_lodA_Light_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024LightA_Material_c:Chevrolet_CorvetteC8ZR1_2024LightA_Material1_0",
-        "c:ManufacturerPlate_Geo_lodA_ManufacturerPlate_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024ManufacturerPlateA_Material_c:Chevrolet_CorvetteC8ZR1_2024ManufacturerPlateA_Material1_0",
-        "c:Paint_Geo_lodA_Paint_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024Paint_Material_c:Chevrolet_CorvetteC8ZR1_2024Paint_Material1_0",
-        "c:SeatBelt_Geo_lodA_SeatBelt_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024SeatBelt_Material_c:Chevrolet_CorvetteC8ZR1_2024Coloured_Material1_0",
-        "c:SpecularTint_Geo_lodA_SpecularTint_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024SpecularTintA_Material_c:Chevrolet_CorvetteC8ZR1_2024SpecularTintA_Material1_0",
-        "c:Textured_Geo_lodA_Textured_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024TexturedA_Material_c:Chevrolet_CorvetteC8ZR1_2024TexturedA_Material1_0",
-        "c:WindowInside_Geo_lodA_WindowInside_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024WindowInside_Material_c:Chevrolet_CorvetteC8ZR1_2024Window_Material1_0",
-        "c:Window_Geo_lodA_Window_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024Window_Material_c:Chevrolet_CorvetteC8ZR1_2024Window_Material1_0",
-        "c:Window_Geo_lodA_Window_Geo_lodA_Chevrolet_CorvetteC8ZR1_2024Window_Material_red_glass_0",
-        "c:polySurface668_c:Chevrolet_CorvetteC8ZR1_2024Carbon1_Material1_0",
-        "c:polySurface667_c:Chevrolet_CorvetteC8ZR1_2024Carbon1_Material1_0",
-        "c:polySurface666_c:Chevrolet_CorvetteC8ZR1_2024Carbon1_Material1_0",
-        "c:polySurface665_c:Chevrolet_CorvetteC8ZR1_2024Carbon1_Material1_0",
-        "c:polySurface664_c:Chevrolet_CorvetteC8ZR1_2024Carbon1_Material1_0",
-        "c:polySurface663_c:Chevrolet_CorvetteC8ZR1_2024Carbon1_Material1_0",
-        "c:polySurface662_c:Chevrolet_CorvetteC8ZR1_2024Carbon1_Material1_0",
-        "c:polySurface661_c:Chevrolet_CorvetteC8ZR1_2024Carbon1_Material1_0",
-        "c:polySurface660_c:Chevrolet_CorvetteC8ZR1_2024Carbon1_Material1_0",
-        "c:polySurface659_c:Chevrolet_CorvetteC8ZR1_2024Carbon1_Material1_0",
-        "c:polySurface658_c:Chevrolet_CorvetteC8ZR1_2024Carbon1_Material1_0",
-        "c:polySurface657_c:Chevrolet_CorvetteC8ZR1_2024Carbon1_Material1_0",
-        "Carbon2 Front L_Chevrolet_CorvetteC8ZR1_2024_Wheel1A_3DCarbon2_Material_0",
-        "c:polySurface165_c:Chevrolet_CorvetteC8ZR1_2024_Wheel1A_3D_3DWheel1A_Material1_0"
-      ],
-      "part_groups_present": [
-        "cabin_dashboard",
-        "engine",
-        "wheels",
-        "interior_parts_separable"
-      ],
-      "strict_complete_checks": {
-        "glb_container_valid": true,
-        "geometry_valid": true,
-        "triangles_minimum": true,
-        "bounding_box_plausible_car_size": true,
-        "vehicle_scale_meters": true,
-        "geometry_dimensions_positive": true,
-        "body_parts": false,
-        "wheels_tires": true,
-        "major_exterior_parts": true,
-        "textures_or_materials": true,
-        "render_performance_budget": true
-      },
-      "complete_validation": {
-        "applicable": true,
-        "all_checks_passed": false,
-        "checks": {
-          "glb_container_valid": true,
-          "geometry_valid": true,
-          "triangles_minimum": true,
-          "bounding_box_plausible_car_size": true,
-          "vehicle_scale_meters": true,
-          "geometry_dimensions_positive": true,
-          "body_parts": false,
-          "wheels_tires": true,
-          "major_exterior_parts": true,
-          "textures_or_materials": true,
-          "render_performance_budget": true
-        },
-        "note": "Complete is only claimed for real production vehicles after every strict geometry/part/texture check passes."
-      },
-      "quality_grade": "good",
-      "visual_quality": {
-        "grade": "good",
-        "textures": 48,
-        "images": 48,
-        "materials": 29,
-        "missing_or_weak_checks": [
-          "body_parts"
-        ]
-      },
-      "x_ray_ready": false,
-      "x_ray_status": "not_ready: interior/mechanical parts are not separated in Phase 2",
-      "bounding_box": {
-        "dimensions_m": [
-          2.1468,
-          1.5645,
-          4.8948
-        ],
-        "max_dimension": 4.8948,
-        "unit_guess": "meters",
-        "plausible_car_size": true,
-        "bounds_min": [
-          -1.073380947113037,
-          -0.3529370129108429,
-          -2.5109870433807373
-        ],
-        "bounds_max": [
-          1.073380947113037,
-          1.2115809917449951,
-          2.383815050125122
-        ]
-      },
-      "bounding_box_m": [
-        2.1468,
-        1.5645,
-        4.8948
-      ],
-      "conversion_status": "none_needed_glb",
-      "download_status": "downloaded",
-      "model_verified": true,
-      "real_production_vehicle": true,
-      "authenticity_evidence": "File name and repository README state 'Chevrolet Corvette ZR1 2025 v1'; model is a real production vehicle, uploaded as a GLB in jeanpx/glb-cars.",
-      "requires_before_x_ray": "Separate real interior, engine, gearbox, chassis, suspension, brakes, wheels, cooling, exhaust, battery/electrical and body meshes and record their rig evidence.",
-      "storage": "github_release",
-      "local_path": null,
-      "repository_path": null,
-      "release_asset_name": "CHEVROLET_CORVETTE_ZR1_2025_V1.glb",
-      "release_tag": "global-vehicle-glb-v2",
-      "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/global-vehicle-glb-v2/CHEVROLET_CORVETTE_ZR1_2025_V1.glb",
-      "expected_local_path": "GLOBAL_VEHICLE_ASSETS/SPORTS_CARS/CHEVROLET/CORVETTE_ZR1/CHEVROLET_CORVETTE_ZR1_2025_V1.glb",
-      "filename": "CHEVROLET_CORVETTE_ZR1_2025_V1.glb",
-      "thumbnail_url": null,
-      "thumbnail_status": "not_available",
-      "thumbnail_source": null,
-      "metadata_path": null,
-      "garage_detail_path": null,
-      "asset_origin": "global_expansion_phase2",
-      "publication_status": "acquired_release_asset",
-      "duplicate_of": "real-github-jeanpx-glb-cars-2025-chevrolet-corvette-zr1",
-      "duplicate_reason": "near_identical_geometry_and_identity",
-      "duplicate_detected_in": "phase2"
-    },
-    {
-      "source_id": "github-jeanpx-glb-cars",
-      "source_repo": "jeanpx/glb-cars",
-      "source_branch": "main",
       "source_candidate_id": "2025_chevrolet_corvette_zr1",
       "source_name": "Chevrolet Corvette ZR1 2025",
       "source_kind": "github_manual_unknown_license",
@@ -77404,8 +77162,8 @@
   "phase_complete": true,
   "phase2_status": "complete_with_documented_gaps",
   "ci_status": "passed",
-  "ci_run_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51056759939",
-  "commit_sha": "7cc5b2a8aef8c448f494b12dcde6ea56287d2bf5",
+  "ci_run_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51057934204",
+  "commit_sha": "f5084e0f2f8c02a67517a7efede3f9fc4bfbb2c9",
   "remaining_gaps": [
     "3965 catalog vehicle entries still have no acquired real GLB (catalog size 4138).",
     "13 Phase 2 asset(s) remain UNKNOWN_OR_UNVERIFIED; commercial use and redistribution are not assumed.",

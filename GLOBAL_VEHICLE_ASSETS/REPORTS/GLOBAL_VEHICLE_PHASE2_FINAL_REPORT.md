@@ -1,11 +1,11 @@
 # Global Vehicle Phase 2 Final Report
 
-Generated: 2026-12-22T12:25:47Z
+Generated: 2026-12-22T12:31:51Z
 
 - Release URL: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v2
 - Release tag: `global-vehicle-glb-v2`
-- Commit SHA: `7cc5b2a8aef8c448f494b12dcde6ea56287d2bf5`
-- CI run: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51056759939
+- Commit SHA: `f5084e0f2f8c02a67517a7efede3f9fc4bfbb2c9`
+- CI run: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51057934204
 - CI status: `passed`
 - Phase complete: **True**; status: `complete_with_documented_gaps`
 
@@ -27,7 +27,7 @@ Generated: 2026-12-22T12:25:47Z
 
 ## Quality / failures
 
-- Failed downloads: **48**; Rejected: **48**; Duplicates: **2**
+- Failed downloads: **48**; Rejected: **48**; Duplicates: **1**
 - Verified GLB size: **535915624** bytes (511.09 MiB); Phase 2 new: **203517212** bytes
 - Total valid GLB files: **383**; catalog vehicles: **4138**; missing catalog vehicles: **3965**
 

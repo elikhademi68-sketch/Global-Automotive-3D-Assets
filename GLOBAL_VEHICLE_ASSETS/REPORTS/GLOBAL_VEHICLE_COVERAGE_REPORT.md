@@ -1,6 +1,6 @@
 # Global Vehicle Coverage Report
 
-Generated: 2026-12-22T12:25:47Z · evidence date: 2026-12-22
+Generated: 2026-12-22T12:31:51Z · evidence date: 2026-12-22
 
 - Total real vehicle models: **239**
 - Complete real vehicle models: **139**

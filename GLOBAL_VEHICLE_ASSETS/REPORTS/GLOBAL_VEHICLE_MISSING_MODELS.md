@@ -1,6 +1,6 @@
 # Global Vehicle Missing Models
 
-Generated: 2026-12-22T12:25:47Z
+Generated: 2026-12-22T12:31:51Z
 
 The discovery catalog contains **4138** vehicle entries; **3965** have no acquired real GLB yet.
 A missing entry is not claimed as covered. Catalog sources: project_collection, project_vehicles, project_iran_vehicles, nhtsa_vpic
@@ -808,205 +808,8 @@ HTTP 403 from NHTSA vPIC is recorded in source health and is not treated as miss
 | KMC (Kerman Motor) | J7 |  | Iran-market vehicle | Iran | project_iran_vehicles |
 | Haima | S7 |  | Iran-market vehicle | Iran | project_iran_vehicles |
 | BYD | BYD models available in Iran |  | Iran-market vehicle | Iran | project_iran_vehicles |
-| Jaguar | XJ |  | Car | United Kingdom | nhtsa_vpic |
-| Jaguar | XF |  | Car | United Kingdom | nhtsa_vpic |
-| Jaguar | XK |  | Car | United Kingdom | nhtsa_vpic |
-| Jaguar | X-Type |  | Car | United Kingdom | nhtsa_vpic |
-| Jaguar | S-Type |  | Car | United Kingdom | nhtsa_vpic |
-| Jaguar | Vanden Plas |  | Car | United Kingdom | nhtsa_vpic |
-| Jaguar | XK8 |  | Car | United Kingdom | nhtsa_vpic |
-| Jaguar | XJR |  | Car | United Kingdom | nhtsa_vpic |
-| Jaguar | XE |  | Car | United Kingdom | nhtsa_vpic |
-| Jaguar | F-PACE |  | Car | United Kingdom | nhtsa_vpic |
-| Jaguar | XJ8 |  | Car | United Kingdom | nhtsa_vpic |
-| Jaguar | XJ6 |  | Car | United Kingdom | nhtsa_vpic |
-| Jaguar | XJS |  | Car | United Kingdom | nhtsa_vpic |
-| Jaguar | E-PACE |  | Car | United Kingdom | nhtsa_vpic |
-| Jaguar | I-PACE |  | Car | United Kingdom | nhtsa_vpic |
-| Jaguar | XJ12 |  | Car | United Kingdom | nhtsa_vpic |
-| Jaguar | Black Jaguar |  | Car | United Kingdom | nhtsa_vpic |
-| Jaguar | Type 01 |  | Car | United Kingdom | nhtsa_vpic |
-| Suzuki | Marauder 250 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Bandit 650 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Bandit 650S |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Intruder 800 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Bandit 1250S |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Boulevard C90/C90T |  | Car | Japan | nhtsa_vpic |
-| Suzuki | QuadSport Z250 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | QuadRunner 500 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | QuadMaster 500 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Aerio |  | Car | Japan | nhtsa_vpic |
-| Suzuki | XL7 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | SX4 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Equator |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Kizashi |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DR-Z70 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DR-Z125L |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DR-Z250 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | RM85 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | RM-Z450L |  | Car | Japan | nhtsa_vpic |
-| Suzuki | KingQuad 450 Axi |  | Car | Japan | nhtsa_vpic |
-| Suzuki | JR80 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Boulevard C109R/C109RT |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Gladius 650 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX650F |  | Car | Japan | nhtsa_vpic |
-| Suzuki | B-King |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Boulevard M109 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Swift |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Forenza |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Reno |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Esteem |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Vitara |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Sidekick |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Sidekick Sport |  | Car | Japan | nhtsa_vpic |
-| Suzuki | X-90 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | TL1000R |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DR350S |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Bandit 600S |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Savage |  | Car | Japan | nhtsa_vpic |
-| Suzuki | RF900R |  | Car | Japan | nhtsa_vpic |
-| Suzuki | TL1000S |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Boulevard C90/C90T, C90 B.O.S.S./C90T B.O.S.S. |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GW250 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX-S1000 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX-S1000F |  | Car | Japan | nhtsa_vpic |
-| Suzuki | QuadMaster 50 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | QuadSport 80 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | QuadRunner 160 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Ozark 250 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | QuadRunner 250 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | KingQuad 300 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GS500 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Katana 600 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Bandit 600 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Katana 750 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Boulevard C50 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Intruder 1400 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Intruder 1500 LC |  | Car | Japan | nhtsa_vpic |
-| Suzuki | JR50 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DR-Z400 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | RM125 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | RM250 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DR-Z110 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | RM60 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | RM65 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | RM100 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Grand Vitara |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Grand Vitara XL-7 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Bandit 1200S |  | Car | Japan | nhtsa_vpic |
-| Suzuki | SV650 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Verona |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Samurai |  | Car | Japan | nhtsa_vpic |
-| Suzuki | VanVan 200 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX-R1000R |  | Car | Japan | nhtsa_vpic |
-| Suzuki | KingQuad 500 Axi |  | Car | Japan | nhtsa_vpic |
-| Suzuki | QuadRacer 450 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | QuadSport Z400 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | RM-Z250 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | RM-Z450 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DR-Z400S |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DR-Z125 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | RMX450 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX-R600 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX-R750 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Bandit 1250F |  | Car | Japan | nhtsa_vpic |
-| Suzuki | TU250X |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Boulevard M109R |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Address V125 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX-R1000 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Boulevard S83 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Marauder 800 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | SV1000S |  | Car | Japan | nhtsa_vpic |
-| Suzuki | KingQuad 400 Fsi |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Bandit 1200 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | KingQuad 400 Asi |  | Car | Japan | nhtsa_vpic |
-| Suzuki | QUV620F |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Twin Peaks 700 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Boulevard M95 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GS500F |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Eiger 400 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Vinson 500 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Marauder 1600 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | RM80 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DS80 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DR350 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GN125 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | RMX250 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | KingQuad 280 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | RF600R |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DR125S |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DR250S |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Low Speed Vehicle |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Bandit 400 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX1100G |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DR650S |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Forsa |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX-R1100 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GS550L |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GS700E |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GS1150 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | SP600 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Madura |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Business |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Family |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Touring |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Leisure |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Enduro |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Off Road Play |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Mini-Leisure |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Moto-Cross |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX250R |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Boulevard C90 B.O.S.S. |  | Car | Japan | nhtsa_vpic |
-| Suzuki | V-Strom 650XT |  | Car | Japan | nhtsa_vpic |
-| Suzuki | V-Strom 1000 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Burgman 650 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Boulevard M90 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Boulevard M50 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Boulevard C90 B.O.S.S./Boulevard C90T |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Boulevard C50/C50T |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Boulevard S40 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | RMX450Z |  | Car | Japan | nhtsa_vpic |
-| Suzuki | QuadSport Z90 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | QuadSport Z50 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | V-Strom 1000XT |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Boulevard C50T |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Burgman 400 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Burgman 200 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Cavalcade |  | Car | Japan | nhtsa_vpic |
-| Suzuki | VS700 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Intruder 750 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX1100 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GS750 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | SP200 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GS450 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DR-Z400SM |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DR200S |  | Car | Japan | nhtsa_vpic |
-| Suzuki | V-Strom 1050 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | V-Strom 1050XT |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Boulevard M109R B.O.S.S. |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX-S750 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | V-Strom 650 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Boulevard |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DR250F |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DR-Z50 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Hayabusa |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Katana 1000 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DL1050 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | V-Strom 800DE |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX-8S |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX-S1000GT/GSX-S1000GT+ |  | Car | Japan | nhtsa_vpic |
-| Suzuki | V-Strom 800 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX-8R |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX-8T |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX-8TT |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX-S1000GT |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DR-Z4S |  | Car | Japan | nhtsa_vpic |
-| Suzuki | KingQuad 750 Axi |  | Car | Japan | nhtsa_vpic |
-| Suzuki | KingQuad 700 Axi |  | Car | Japan | nhtsa_vpic |
-| Suzuki | QuadSport 50 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | Boulevard S50 |  | Car | Japan | nhtsa_vpic |
-| Suzuki | DR-Z4SM |  | Car | Japan | nhtsa_vpic |
-| Suzuki | GSX-S1000GX |  | Car | Japan | nhtsa_vpic |
+| Rocket Sled Motors | Roadster ZR |  | Car |  | nhtsa_vpic |
+| Rocket Sled Motors | GTM Coupe |  | Car |  | nhtsa_vpic |
 | Ferrari | 612 Scaglietti |  | Car | Italy | nhtsa_vpic |
 | Ferrari | 599 |  | Car | Italy | nhtsa_vpic |
 | Ferrari | 599 GTB Fiorano |  | Car | Italy | nhtsa_vpic |
@@ -1070,143 +873,7 @@ HTTP 403 from NHTSA vPIC is recorded in source health and is not treated as miss
 | Ferrari | 296 Speciale A |  | Car | Italy | nhtsa_vpic |
 | Ferrari | Luce |  | Car | Italy | nhtsa_vpic |
 | Ferrari | Amalfi |  | Car | Italy | nhtsa_vpic |
-| Volkswagen | Routan |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | Phaeton |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | GTI |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | R32 |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | Rabbit |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | Eos |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | Corrado |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | EuroVan |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | Beetle |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | CC |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | Cabrio |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | CABRIOLET |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | Quantum |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | Scirocco |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | Vanagon |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | Dasher |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | Atlas |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | Arteon |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | GLI |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | Atlas Cross Sport |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | ID.4 |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | Taos |  | Car | Germany | nhtsa_vpic |
-| Volkswagen | ID. Buzz |  | Car | Germany | nhtsa_vpic |
-| Morgan | Roadster |  | Car |  | nhtsa_vpic |
-| Morgan | Aero 8 |  | Car |  | nhtsa_vpic |
-| Morgan | Morgan Trailers |  | Car |  | nhtsa_vpic |
-| Morgan | 3 Wheeler |  | Car |  | nhtsa_vpic |
-| Morgan | Morgan Machine |  | Car |  | nhtsa_vpic |
-| Morgan | Morgan Industries Inc |  | Car |  | nhtsa_vpic |
-| Morgan | Debra H Morgan Co Trailer |  | Car |  | nhtsa_vpic |
-| Morgan | Dave Morgan Trailers |  | Car |  | nhtsa_vpic |
-| Morgan | Plus 8 |  | Car |  | nhtsa_vpic |
-| Morgan | Super 3 |  | Car |  | nhtsa_vpic |
-| Morgan | Plus Four |  | Car |  | nhtsa_vpic |
-| Morgan | Morgan Hatfield |  | Car |  | nhtsa_vpic |
-| Morgan | Aero Supersports |  | Car |  | nhtsa_vpic |
-| Morgan | SuperSport |  | Car |  | nhtsa_vpic |
-| Mitsubishi | Raider |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Galant |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Endeavor |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FE83D |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FE84D |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FE85D |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FE84DW |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FG84D |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FK61F |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FM61F |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FM64F |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FM65F |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FK62F |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FK65F |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FEC52S |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FEC72S |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FEC72W |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FEC92S |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FGB72S |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FECX2S |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Montero |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | RVR |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | i-MiEV |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Mirage |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FH100 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FM557 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FE439 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FE449 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FK417 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FK457 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FE639 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FE649 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FH211 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FK617 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FM617 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FM657 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Expo |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | 3000GT |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Diamante |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Truck |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FG639 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FE640 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Montero Sport |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FG649 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FH210 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Sterling 360 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FE640DW |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Mirage G4 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FG439 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Precis |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FK415 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FK455 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FM555 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FE434 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FE444 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FG434 |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Space Wagon |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Wagon |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Sigma |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Starion |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Van |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Tredia |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Cordia |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Mighty Max |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | SPX |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | SP |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FEC7US / eCanter |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FE140 (FECZTS) |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FE160 (FEC7TS) |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FE180 (FEC9TS) |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | FE160 (FEC7TW) |  | Car | Japan | nhtsa_vpic |
-| Mitsubishi | Low Speed Vehicle |  | Car | Japan | nhtsa_vpic |
-| Mercury | Grand Marquis |  | Car |  | nhtsa_vpic |
-| Mercury | Milan |  | Car |  | nhtsa_vpic |
-| Mercury | Mariner |  | Car |  | nhtsa_vpic |
-| Mercury | Mountaineer |  | Car |  | nhtsa_vpic |
-| Mercury | Sable |  | Car |  | nhtsa_vpic |
-| Mercury | Montego |  | Car |  | nhtsa_vpic |
-| Mercury | Monterey |  | Car |  | nhtsa_vpic |
-| Mercury | Cougar |  | Car |  | nhtsa_vpic |
-| Mercury | Villager |  | Car |  | nhtsa_vpic |
-| Mercury | Tracer |  | Car |  | nhtsa_vpic |
-| Mercury | Mystique |  | Car |  | nhtsa_vpic |
-| Mercury | Capri |  | Car |  | nhtsa_vpic |
-| Mercury | Topaz |  | Car |  | nhtsa_vpic |
-| Mercury | Lynx |  | Car |  | nhtsa_vpic |
-| Mercury | MARQUIS |  | Car |  | nhtsa_vpic |
-| Mercury | Zephyr |  | Car |  | nhtsa_vpic |
-| Mercury | Marauder |  | Car |  | nhtsa_vpic |
-| Aston Martin | Rapide |  | Car | United Kingdom | nhtsa_vpic |
-| Aston Martin | Virage |  | Car | United Kingdom | nhtsa_vpic |
-| Aston Martin | Vanquish |  | Car | United Kingdom | nhtsa_vpic |
-| Aston Martin | Lagonda |  | Car | United Kingdom | nhtsa_vpic |
-| Aston Martin | V8 |  | Car | United Kingdom | nhtsa_vpic |
-| Aston Martin | Vanquish Zagato |  | Car | United Kingdom | nhtsa_vpic |
-| Aston Martin | DB12 |  | Car | United Kingdom | nhtsa_vpic |
-| Aston Martin | Valour |  | Car | United Kingdom | nhtsa_vpic |
-| Aston Martin | DB7 |  | Car | United Kingdom | nhtsa_vpic |
-| Aston Martin | Valiant |  | Car | United Kingdom | nhtsa_vpic |
-| Aston Martin | Valhalla |  | Car | United Kingdom | nhtsa_vpic |
+| Phoenix Motorcars | Phoenix Motorcars |  | Car |  | nhtsa_vpic |
 | Honda | Accord |  | Car | Japan | nhtsa_vpic |
 | Honda | Pilot |  | Car | Japan | nhtsa_vpic |
 | Honda | CR-V |  | Car | Japan | nhtsa_vpic |
@@ -1570,55 +1237,7 @@ HTTP 403 from NHTSA vPIC is recorded in source health and is not treated as miss
 | Porsche | 924 |  | Car | Germany | nhtsa_vpic |
 | Porsche | 968 |  | Car | Germany | nhtsa_vpic |
 | Porsche | 718 Spyder |  | Car | Germany | nhtsa_vpic |
-| Smart | smart |  | Car |  | nhtsa_vpic |
-| Smart | SMART MANUFACTURING |  | Car |  | nhtsa_vpic |
-| Smart | SMART TRANSPORT SOLUTIONS |  | Car |  | nhtsa_vpic |
-| Smart | Street Smart Performance |  | Car |  | nhtsa_vpic |
-| Smart | Smart Trailers |  | Car |  | nhtsa_vpic |
-| Smart | Smart Trailer |  | Car |  | nhtsa_vpic |
-| Smart | SMART TRAILERS, INC. |  | Car |  | nhtsa_vpic |
-| Smart | Tiny SMART House |  | Car |  | nhtsa_vpic |
-| Smart | EQ Fortwo |  | Car |  | nhtsa_vpic |
-| Smart | Beverage Industry |  | Car |  | nhtsa_vpic |
-| Smart | Catering / Food Industry |  | Car |  | nhtsa_vpic |
-| Smart | Construction Industry |  | Car |  | nhtsa_vpic |
-| Smart | Open Platform |  | Car |  | nhtsa_vpic |
-| Smart | Elyx Smart |  | Car |  | nhtsa_vpic |
-| Smart | SmartFeed |  | Car |  | nhtsa_vpic |
-| Smart | Tow Smart |  | Car |  | nhtsa_vpic |
-| Infiniti | QX50 |  | Car |  | nhtsa_vpic |
-| Infiniti | Q40 |  | Car |  | nhtsa_vpic |
-| Infiniti | Q60 |  | Car |  | nhtsa_vpic |
-| Infiniti | Q70 |  | Car |  | nhtsa_vpic |
-| Infiniti | QX70 |  | Car |  | nhtsa_vpic |
-| Infiniti | QX80 |  | Car |  | nhtsa_vpic |
-| Infiniti | QX60 |  | Car |  | nhtsa_vpic |
-| Infiniti | Q70L |  | Car |  | nhtsa_vpic |
-| Infiniti | Q45 |  | Car |  | nhtsa_vpic |
-| Infiniti | G35 |  | Car |  | nhtsa_vpic |
-| Infiniti | M35 |  | Car |  | nhtsa_vpic |
-| Infiniti | M45 |  | Car |  | nhtsa_vpic |
-| Infiniti | FX35 |  | Car |  | nhtsa_vpic |
-| Infiniti | FX45 |  | Car |  | nhtsa_vpic |
-| Infiniti | QX56 |  | Car |  | nhtsa_vpic |
-| Infiniti | G37 |  | Car |  | nhtsa_vpic |
-| Infiniti | EX35 |  | Car |  | nhtsa_vpic |
-| Infiniti | FX50 |  | Car |  | nhtsa_vpic |
-| Infiniti | M56 |  | Car |  | nhtsa_vpic |
-| Infiniti | M37 |  | Car |  | nhtsa_vpic |
-| Infiniti | G25 |  | Car |  | nhtsa_vpic |
-| Infiniti | M35h |  | Car |  | nhtsa_vpic |
-| Infiniti | FX37 |  | Car |  | nhtsa_vpic |
-| Infiniti | JX35 |  | Car |  | nhtsa_vpic |
-| Infiniti | J30 |  | Car |  | nhtsa_vpic |
-| Infiniti | G20 |  | Car |  | nhtsa_vpic |
-| Infiniti | I35 |  | Car |  | nhtsa_vpic |
-| Infiniti | I30 |  | Car |  | nhtsa_vpic |
-| Infiniti | QX4 |  | Car |  | nhtsa_vpic |
-| Infiniti | M30 |  | Car |  | nhtsa_vpic |
-| Infiniti | QX30 |  | Car |  | nhtsa_vpic |
-| Infiniti | QX55 |  | Car |  | nhtsa_vpic |
-| Infiniti | QX65 |  | Car |  | nhtsa_vpic |
+| Njd Automotive Llc | R32 |  | Car |  | nhtsa_vpic |
 | Cadillac | ATS |  | Car |  | nhtsa_vpic |
 | Cadillac | CTS |  | Car |  | nhtsa_vpic |
 | Cadillac | ELR |  | Car |  | nhtsa_vpic |
@@ -1655,164 +1274,860 @@ HTTP 403 from NHTSA vPIC is recorded in source health and is not treated as miss
 | Cadillac | Optiq |  | Car |  | nhtsa_vpic |
 | Cadillac | Vistiq |  | Car |  | nhtsa_vpic |
 | Cadillac | Escalade IQL |  | Car |  | nhtsa_vpic |
-| Volvo | S60 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | S80 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | V60 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | XC70 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | VHD |  | Car | Sweden | nhtsa_vpic |
-| Volvo | VNM |  | Car | Sweden | nhtsa_vpic |
-| Volvo | VNL |  | Car | Sweden | nhtsa_vpic |
-| Volvo | VAH |  | Car | Sweden | nhtsa_vpic |
-| Volvo | VNX |  | Car | Sweden | nhtsa_vpic |
-| Volvo | VT |  | Car | Sweden | nhtsa_vpic |
-| Volvo | FM10 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | S40 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | V50 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | C70 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | V70 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | C30 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | 9700 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | 940 Series |  | Car | Sweden | nhtsa_vpic |
-| Volvo | 960 Series |  | Car | Sweden | nhtsa_vpic |
-| Volvo | 850 Series |  | Car | Sweden | nhtsa_vpic |
-| Volvo | WX |  | Car | Sweden | nhtsa_vpic |
-| Volvo | WHL |  | Car | Sweden | nhtsa_vpic |
-| Volvo | WXLL |  | Car | Sweden | nhtsa_vpic |
-| Volvo | WG |  | Car | Sweden | nhtsa_vpic |
-| Volvo | WHR |  | Car | Sweden | nhtsa_vpic |
-| Volvo | WHLB |  | Car | Sweden | nhtsa_vpic |
-| Volvo | WHEB |  | Car | Sweden | nhtsa_vpic |
-| Volvo | WAH |  | Car | Sweden | nhtsa_vpic |
-| Volvo | ACL |  | Car | Sweden | nhtsa_vpic |
-| Volvo | WXLM |  | Car | Sweden | nhtsa_vpic |
-| Volvo | WCA |  | Car | Sweden | nhtsa_vpic |
-| Volvo | WIA |  | Car | Sweden | nhtsa_vpic |
-| Volvo | CACL |  | Car | Sweden | nhtsa_vpic |
-| Volvo | FE |  | Car | Sweden | nhtsa_vpic |
-| Volvo | CWG |  | Car | Sweden | nhtsa_vpic |
-| Volvo | NE64 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | NR64 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | VN |  | Car | Sweden | nhtsa_vpic |
-| Volvo | NE42 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | VNC |  | Car | Sweden | nhtsa_vpic |
-| Volvo | FML |  | Car | Sweden | nhtsa_vpic |
-| Volvo | WXR |  | Car | Sweden | nhtsa_vpic |
-| Volvo | V60CC |  | Car | Sweden | nhtsa_vpic |
-| Volvo | S60CC |  | Car | Sweden | nhtsa_vpic |
-| Volvo | V90 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | V90CC |  | Car | Sweden | nhtsa_vpic |
-| Volvo | CNE |  | Car | Sweden | nhtsa_vpic |
-| Volvo | NE |  | Car | Sweden | nhtsa_vpic |
-| Volvo | NR |  | Car | Sweden | nhtsa_vpic |
-| Volvo | CNR |  | Car | Sweden | nhtsa_vpic |
-| Volvo | 240 Series |  | Car | Sweden | nhtsa_vpic |
-| Volvo | 740 Series |  | Car | Sweden | nhtsa_vpic |
-| Volvo | 780 Series |  | Car | Sweden | nhtsa_vpic |
-| Volvo | 760 Series |  | Car | Sweden | nhtsa_vpic |
-| Volvo | B10M |  | Car | Sweden | nhtsa_vpic |
-| Volvo | S70 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | Cab Over Engine HT |  | Car | Sweden | nhtsa_vpic |
-| Volvo | Cab Over Engine LT |  | Car | Sweden | nhtsa_vpic |
-| Volvo | F12 w/F7 Cab |  | Car | Sweden | nhtsa_vpic |
-| Volvo | F6 w/F7 Cab |  | Car | Sweden | nhtsa_vpic |
-| Volvo | Cab Behind Engine |  | Car | Sweden | nhtsa_vpic |
-| Volvo | Volvo Trailers |  | Car | Sweden | nhtsa_vpic |
-| Volvo | 260 Series |  | Car | Sweden | nhtsa_vpic |
-| Volvo | VNR |  | Car | Sweden | nhtsa_vpic |
-| Volvo | VS |  | Car | Sweden | nhtsa_vpic |
-| Volvo | C70 / C30 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | B12R |  | Car | Sweden | nhtsa_vpic |
-| Volvo | B7R |  | Car | Sweden | nhtsa_vpic |
-| Volvo | B12B |  | Car | Sweden | nhtsa_vpic |
-| Volvo | B12M |  | Car | Sweden | nhtsa_vpic |
-| Volvo | B9TL |  | Car | Sweden | nhtsa_vpic |
-| Volvo | B9R |  | Car | Sweden | nhtsa_vpic |
-| Volvo | B9S |  | Car | Sweden | nhtsa_vpic |
-| Volvo | B9L |  | Car | Sweden | nhtsa_vpic |
-| Volvo | BXR |  | Car | Sweden | nhtsa_vpic |
-| Volvo | B5R |  | Car | Sweden | nhtsa_vpic |
-| Volvo | BRLH |  | Car | Sweden | nhtsa_vpic |
-| Volvo | BXXR |  | Car | Sweden | nhtsa_vpic |
-| Volvo | BFE |  | Car | Sweden | nhtsa_vpic |
-| Volvo | BXRB |  | Car | Sweden | nhtsa_vpic |
-| Volvo | B8R |  | Car | Sweden | nhtsa_vpic |
-| Volvo | BRH |  | Car | Sweden | nhtsa_vpic |
-| Volvo | B5TL |  | Car | Sweden | nhtsa_vpic |
-| Volvo | BE |  | Car | Sweden | nhtsa_vpic |
-| Volvo | B8L |  | Car | Sweden | nhtsa_vpic |
-| Volvo | B13R |  | Car | Sweden | nhtsa_vpic |
-| Volvo | VNL (4) |  | Car | Sweden | nhtsa_vpic |
-| Volvo | EX90 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | EC40 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | EX40 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | VNR (4) |  | Car | Sweden | nhtsa_vpic |
-| Volvo | EX30 CC |  | Car | Sweden | nhtsa_vpic |
-| Volvo | EX60 |  | Car | Sweden | nhtsa_vpic |
-| Volvo | VNX (4) |  | Car | Sweden | nhtsa_vpic |
-| Pontiac | Vibe |  | Car |  | nhtsa_vpic |
-| Pontiac | G5 |  | Car |  | nhtsa_vpic |
-| Pontiac | Solstice |  | Car |  | nhtsa_vpic |
-| Pontiac | Wave |  | Car |  | nhtsa_vpic |
-| Pontiac | Grand Prix |  | Car |  | nhtsa_vpic |
-| Pontiac | G6 |  | Car |  | nhtsa_vpic |
-| Pontiac | G8 |  | Car |  | nhtsa_vpic |
-| Pontiac | G3 |  | Car |  | nhtsa_vpic |
-| Pontiac | Montana SV6 |  | Car |  | nhtsa_vpic |
-| Pontiac | Torrent |  | Car |  | nhtsa_vpic |
-| Pontiac | Pursuit |  | Car |  | nhtsa_vpic |
-| Pontiac | GTO |  | Car |  | nhtsa_vpic |
-| Pontiac | Matiz |  | Car |  | nhtsa_vpic |
-| Pontiac | Bonneville |  | Car |  | nhtsa_vpic |
-| Pontiac | Sunfire |  | Car |  | nhtsa_vpic |
-| Pontiac | Grand AM |  | Car |  | nhtsa_vpic |
-| Pontiac | Aztek |  | Car |  | nhtsa_vpic |
-| Pontiac | Firebird |  | Car |  | nhtsa_vpic |
-| Pontiac | Sunbird |  | Car |  | nhtsa_vpic |
-| Pontiac | Trans Sport |  | Car |  | nhtsa_vpic |
-| Pontiac | Firefly |  | Car |  | nhtsa_vpic |
-| Pontiac | Lemans |  | Car |  | nhtsa_vpic |
-| Pontiac | 6000 |  | Car |  | nhtsa_vpic |
-| Pontiac | Parisienne |  | Car |  | nhtsa_vpic |
-| Pontiac | Fiero |  | Car |  | nhtsa_vpic |
-| Pontiac | T1000 |  | Car |  | nhtsa_vpic |
-| Pontiac | Sunbird 2000 |  | Car |  | nhtsa_vpic |
-| Pontiac | Phoenix |  | Car |  | nhtsa_vpic |
-| Pontiac | Grand Lemans |  | Car |  | nhtsa_vpic |
-| Pontiac | Catalina |  | Car |  | nhtsa_vpic |
-| Pontiac | J2000 |  | Car |  | nhtsa_vpic |
-| Pontiac | Safari |  | Car |  | nhtsa_vpic |
-| Pontiac | Tempest |  | Car |  | nhtsa_vpic |
-| Pontiac | Acadian |  | Car |  | nhtsa_vpic |
-| Pontiac | Sunburst |  | Car |  | nhtsa_vpic |
-| Pontiac | Laurentian |  | Car |  | nhtsa_vpic |
-| Pontiac | Montana |  | Car |  | nhtsa_vpic |
-| Mazda | Tribute |  | Car | Japan | nhtsa_vpic |
-| Mazda | RX-8 |  | Car | Japan | nhtsa_vpic |
-| Mazda | Mazda3 |  | Car | Japan | nhtsa_vpic |
-| Mazda | Mazda5 |  | Car | Japan | nhtsa_vpic |
-| Mazda | CX-7 |  | Car | Japan | nhtsa_vpic |
-| Mazda | CX-9 |  | Car | Japan | nhtsa_vpic |
-| Mazda | Mazda6 |  | Car | Japan | nhtsa_vpic |
-| Mazda | Mazda2 |  | Car | Japan | nhtsa_vpic |
-| Mazda | MPV |  | Car | Japan | nhtsa_vpic |
-| Mazda | CX-5 |  | Car | Japan | nhtsa_vpic |
-| Mazda | B-Series |  | Car | Japan | nhtsa_vpic |
-| Mazda | Protege |  | Car | Japan | nhtsa_vpic |
-| Mazda | Millenia |  | Car | Japan | nhtsa_vpic |
-| Mazda | 626 |  | Car | Japan | nhtsa_vpic |
-| Mazda | 323 |  | Car | Japan | nhtsa_vpic |
-| Mazda | MX-3 |  | Car | Japan | nhtsa_vpic |
-| Mazda | 929 |  | Car | Japan | nhtsa_vpic |
-| Mazda | RX-7 |  | Car | Japan | nhtsa_vpic |
-| Mazda | MX-6 |  | Car | Japan | nhtsa_vpic |
-| Mazda | CX-3 |  | Car | Japan | nhtsa_vpic |
-| Mazda | GLC |  | Car | Japan | nhtsa_vpic |
-| Mazda | Navajo |  | Car | Japan | nhtsa_vpic |
-| Mazda | CX-30 |  | Car | Japan | nhtsa_vpic |
-| Mazda | MX-30 |  | Car | Japan | nhtsa_vpic |
-| Mazda | CX-50 |  | Car | Japan | nhtsa_vpic |
-| Mazda | CX-90 |  | Car | Japan | nhtsa_vpic |
-| Mazda | CX-70 |  | Car | Japan | nhtsa_vpic |
+| GMC | Acadia |  | Car | United States | nhtsa_vpic |
+| GMC | Savana |  | Car | United States | nhtsa_vpic |
+| GMC | Sierra |  | Car | United States | nhtsa_vpic |
+| GMC | Terrain |  | Car | United States | nhtsa_vpic |
+| GMC | Yukon |  | Car | United States | nhtsa_vpic |
+| GMC | Canyon |  | Car | United States | nhtsa_vpic |
+| GMC | Envoy |  | Car | United States | nhtsa_vpic |
+| GMC | Yukon XL |  | Car | United States | nhtsa_vpic |
+| GMC | W4 |  | Car | United States | nhtsa_vpic |
+| GMC | Safari |  | Car | United States | nhtsa_vpic |
+| GMC | Electric Vehicle |  | Car | United States | nhtsa_vpic |
+| GMC | GMT-400 |  | Car | United States | nhtsa_vpic |
+| GMC | Sonoma |  | Car | United States | nhtsa_vpic |
+| GMC | Suburban |  | Car | United States | nhtsa_vpic |
+| GMC | C/K Pickup |  | Car | United States | nhtsa_vpic |
+| GMC | Jimmy Utility |  | Car | United States | nhtsa_vpic |
+| GMC | T-Series |  | Car | United States | nhtsa_vpic |
+| GMC | C4 |  | Car | United States | nhtsa_vpic |
+| GMC | C5 |  | Car | United States | nhtsa_vpic |
+| GMC | C6 |  | Car | United States | nhtsa_vpic |
+| GMC | C7 |  | Car | United States | nhtsa_vpic |
+| GMC | C8 |  | Car | United States | nhtsa_vpic |
+| GMC | W5 |  | Car | United States | nhtsa_vpic |
+| GMC | W7 |  | Car | United States | nhtsa_vpic |
+| GMC | WCS |  | Car | United States | nhtsa_vpic |
+| GMC | WCM |  | Car | United States | nhtsa_vpic |
+| GMC | WCL |  | Car | United States | nhtsa_vpic |
+| GMC | WHS |  | Car | United States | nhtsa_vpic |
+| GMC | WHM |  | Car | United States | nhtsa_vpic |
+| GMC | WHL |  | Car | United States | nhtsa_vpic |
+| GMC | WB |  | Car | United States | nhtsa_vpic |
+| GMC | DS |  | Car | United States | nhtsa_vpic |
+| GMC | ACM |  | Car | United States | nhtsa_vpic |
+| GMC | ACL |  | Car | United States | nhtsa_vpic |
+| GMC | AT |  | Car | United States | nhtsa_vpic |
+| GMC | DK |  | Car | United States | nhtsa_vpic |
+| GMC | WCA |  | Car | United States | nhtsa_vpic |
+| GMC | WIA |  | Car | United States | nhtsa_vpic |
+| GMC | WIS |  | Car | United States | nhtsa_vpic |
+| GMC | WIM |  | Car | United States | nhtsa_vpic |
+| GMC | WIL |  | Car | United States | nhtsa_vpic |
+| GMC | WHR |  | Car | United States | nhtsa_vpic |
+| GMC | WHLB |  | Car | United States | nhtsa_vpic |
+| GMC | CACL |  | Car | United States | nhtsa_vpic |
+| GMC | FE |  | Car | United States | nhtsa_vpic |
+| GMC | CWG |  | Car | United States | nhtsa_vpic |
+| GMC | NE |  | Car | United States | nhtsa_vpic |
+| GMC | NR |  | Car | United States | nhtsa_vpic |
+| GMC | CNR |  | Car | United States | nhtsa_vpic |
+| GMC | WHEB |  | Car | United States | nhtsa_vpic |
+| GMC | W3 |  | Car | United States | nhtsa_vpic |
+| GMC | B7 |  | Car | United States | nhtsa_vpic |
+| GMC | W6 |  | Car | United States | nhtsa_vpic |
+| GMC | P6S |  | Car | United States | nhtsa_vpic |
+| GMC | D7 |  | Car | United States | nhtsa_vpic |
+| GMC | P Truck Forward |  | Car | United States | nhtsa_vpic |
+| GMC | Motorhome Chassis |  | Car | United States | nhtsa_vpic |
+| GMC | Cutaway Chassis |  | Car | United States | nhtsa_vpic |
+| GMC | S15 Utility |  | Car | United States | nhtsa_vpic |
+| GMC | Vandura |  | Car | United States | nhtsa_vpic |
+| GMC | Cutaway Van |  | Car | United States | nhtsa_vpic |
+| GMC | Rally |  | Car | United States | nhtsa_vpic |
+| GMC | Magna Van |  | Car | United States | nhtsa_vpic |
+| GMC | Typhoon |  | Car | United States | nhtsa_vpic |
+| GMC | Value Van |  | Car | United States | nhtsa_vpic |
+| GMC | Hi-Cube |  | Car | United States | nhtsa_vpic |
+| GMC | S7 |  | Car | United States | nhtsa_vpic |
+| GMC | Geo Tracker |  | Car | United States | nhtsa_vpic |
+| GMC | S6 |  | Car | United States | nhtsa_vpic |
+| GMC | Jimmy |  | Car | United States | nhtsa_vpic |
+| GMC | R Conventional |  | Car | United States | nhtsa_vpic |
+| GMC | V Conventional |  | Car | United States | nhtsa_vpic |
+| GMC | S15 Pickup |  | Car | United States | nhtsa_vpic |
+| GMC | Forward Control |  | Car | United States | nhtsa_vpic |
+| GMC | Aluminum Tilt |  | Car | United States | nhtsa_vpic |
+| GMC | Heavy Conventional |  | Car | United States | nhtsa_vpic |
+| GMC | Bus Chassis |  | Car | United States | nhtsa_vpic |
+| GMC | Caballero |  | Car | United States | nhtsa_vpic |
+| GMC | Transit Coach |  | Car | United States | nhtsa_vpic |
+| GMC | Articulated Coach |  | Car | United States | nhtsa_vpic |
+| GMC | Sierra HD |  | Car | United States | nhtsa_vpic |
+| GMC | Sierra Limited |  | Car | United States | nhtsa_vpic |
+| GMC | W3500/W4500 |  | Car | United States | nhtsa_vpic |
+| GMC | W5500/W5500 HD |  | Car | United States | nhtsa_vpic |
+| GMC | Hummer EV SUV |  | Car | United States | nhtsa_vpic |
+| GMC | Cruise Origin AV |  | Car | United States | nhtsa_vpic |
+| GMC | Hummer EV Pickup |  | Car | United States | nhtsa_vpic |
+| Bentley | Bentley Trailers & Custom Coaches |  | Car | United Kingdom | nhtsa_vpic |
+| Bentley | Brooklands |  | Car | United Kingdom | nhtsa_vpic |
+| Bentley | Azure |  | Car | United Kingdom | nhtsa_vpic |
+| Bentley | Turbo |  | Car | United Kingdom | nhtsa_vpic |
+| Bentley | Mulsanne |  | Car | United Kingdom | nhtsa_vpic |
+| Bentley | Eight |  | Car | United Kingdom | nhtsa_vpic |
+| Bentley | Arnage |  | Car | United Kingdom | nhtsa_vpic |
+| Bentley | ARMOURED ARNAGE |  | Car | United Kingdom | nhtsa_vpic |
+| Bentley | Roll Royce Silver Seraph |  | Car | United Kingdom | nhtsa_vpic |
+| Bentley | Rolls-Royce Park Ward |  | Car | United Kingdom | nhtsa_vpic |
+| Bentley | A Smith GT Bentley |  | Car | United Kingdom | nhtsa_vpic |
+| Bentley | Bentley Industries, LLC |  | Car | United Kingdom | nhtsa_vpic |
+| Bentley | Supersports |  | Car | United Kingdom | nhtsa_vpic |
+| Plymouth | Neon |  | Car |  | nhtsa_vpic |
+| Plymouth | Breeze |  | Car |  | nhtsa_vpic |
+| Plymouth | Prowler |  | Car |  | nhtsa_vpic |
+| Plymouth | Acclaim |  | Car |  | nhtsa_vpic |
+| Plymouth | Colt |  | Car |  | nhtsa_vpic |
+| Plymouth | Sundance |  | Car |  | nhtsa_vpic |
+| Plymouth | Laser |  | Car |  | nhtsa_vpic |
+| Plymouth | HORIZON |  | Car |  | nhtsa_vpic |
+| Plymouth | TURISMO |  | Car |  | nhtsa_vpic |
+| Plymouth | Reliant |  | Car |  | nhtsa_vpic |
+| Plymouth | CARAVELLE |  | Car |  | nhtsa_vpic |
+| Plymouth | GRAN FURY |  | Car |  | nhtsa_vpic |
+| Plymouth | Conquest |  | Car |  | nhtsa_vpic |
+| Plymouth | Sapporo |  | Car |  | nhtsa_vpic |
+| Plymouth | Champ |  | Car |  | nhtsa_vpic |
+| Plymouth | Voyager |  | Car |  | nhtsa_vpic |
+| Plymouth | Grand Voyager |  | Car |  | nhtsa_vpic |
+| Plymouth | Scamp |  | Car |  | nhtsa_vpic |
+| Plymouth | Arrow |  | Car |  | nhtsa_vpic |
+| Plymouth | Trailduster |  | Car |  | nhtsa_vpic |
+| Eagle | Eagle Welding & Machine |  | Car |  | nhtsa_vpic |
+| Eagle | Eagle Craft, INC. |  | Car |  | nhtsa_vpic |
+| Eagle | Eagle Erectors INC. |  | Car |  | nhtsa_vpic |
+| Eagle | Eagle Ford Tanks & Trailers LLC |  | Car |  | nhtsa_vpic |
+| Eagle | Eagle Head Lifts |  | Car |  | nhtsa_vpic |
+| Eagle | Eagle Trailer CO., INC |  | Car |  | nhtsa_vpic |
+| Eagle | Eagle Trailer Manufacturing |  | Car |  | nhtsa_vpic |
+| Eagle | Eagle Trailer Sales |  | Car |  | nhtsa_vpic |
+| Eagle | American Eagle Trailers, Inc. |  | Car |  | nhtsa_vpic |
+| Eagle | Summit |  | Car |  | nhtsa_vpic |
+| Eagle | Talon |  | Car |  | nhtsa_vpic |
+| Eagle | Vision |  | Car |  | nhtsa_vpic |
+| Eagle | Suzhou Eagle Electric Vehicle |  | Car |  | nhtsa_vpic |
+| Eagle | War Eagle Motorcycles |  | Car |  | nhtsa_vpic |
+| Eagle | SILVER EAGLE BUS MANUFACTURING |  | Car |  | nhtsa_vpic |
+| Eagle | SILVER EAGLE MANUFACTURING |  | Car |  | nhtsa_vpic |
+| Eagle | SILVER EAGLE MANUFACTURING COMPANY |  | Car |  | nhtsa_vpic |
+| Eagle | Iron Eagle Motorcycles |  | Car |  | nhtsa_vpic |
+| Eagle | Iron Eagle Trailers, Inc. |  | Car |  | nhtsa_vpic |
+| Eagle | Double Eagle USA |  | Car |  | nhtsa_vpic |
+| Eagle | Eagle Trailers |  | Car |  | nhtsa_vpic |
+| Eagle | Chariot Eagle West |  | Car |  | nhtsa_vpic |
+| Eagle | Eagle Trailers LLC |  | Car |  | nhtsa_vpic |
+| Eagle | 2000 GTX |  | Car |  | nhtsa_vpic |
+| Eagle | PREMIER |  | Car |  | nhtsa_vpic |
+| Eagle | VISTA |  | Car |  | nhtsa_vpic |
+| Eagle | Hawkeye Eagle |  | Car |  | nhtsa_vpic |
+| Eagle | Eagle Trailers Inc |  | Car |  | nhtsa_vpic |
+| Eagle | SILVER EAGLE COACH, INC. |  | Car |  | nhtsa_vpic |
+| Eagle | Predator Eagle |  | Car |  | nhtsa_vpic |
+| Eagle | Predator |  | Car |  | nhtsa_vpic |
+| Eagle | MEDALLION |  | Car |  | nhtsa_vpic |
+| Eagle | EAGLE BRIDGE |  | Car |  | nhtsa_vpic |
+| Eagle | PELICAN HOPPER |  | Car |  | nhtsa_vpic |
+| Eagle | Eagle Car Carriers |  | Car |  | nhtsa_vpic |
+| Eagle | Spirit |  | Car |  | nhtsa_vpic |
+| Eagle | Special Edition |  | Car |  | nhtsa_vpic |
+| Eagle | Marlin |  | Car |  | nhtsa_vpic |
+| Eagle | Motorcyle |  | Car |  | nhtsa_vpic |
+| Eagle | Model 15 |  | Car |  | nhtsa_vpic |
+| Eagle | Model 20 |  | Car |  | nhtsa_vpic |
+| Eagle | Port -O-John Trailer |  | Car |  | nhtsa_vpic |
+| Eagle | EAGLE INDUSTRIES TRAILER |  | Car |  | nhtsa_vpic |
+| Eagle | Model 10 |  | Car |  | nhtsa_vpic |
+| Eagle | Model 15S |  | Car |  | nhtsa_vpic |
+| Eagle | Model 20S |  | Car |  | nhtsa_vpic |
+| Eagle | Model 35 |  | Car |  | nhtsa_vpic |
+| Eagle | Model 45 |  | Car |  | nhtsa_vpic |
+| Eagle | American Eagle |  | Car |  | nhtsa_vpic |
+| Eagle | Eagle Trailers Mfg |  | Car |  | nhtsa_vpic |
+| Eagle | Eaglerock Trailers, Inc. |  | Car |  | nhtsa_vpic |
+| Eagle | Eagle Iron Metal Works |  | Car |  | nhtsa_vpic |
+| Eagle | Golden Eagle Trailer Manufacturing & Welding Works |  | Car |  | nhtsa_vpic |
+| Eagle | YONGKANG EAGLE MOTOR CO., LTD |  | Car |  | nhtsa_vpic |
+| Eagle | Fearless Eagle Trailers |  | Car |  | nhtsa_vpic |
+| Eagle | 284BHOK |  | Car |  | nhtsa_vpic |
+| Eagle | 280RSOK |  | Car |  | nhtsa_vpic |
+| Eagle | 312BHOK |  | Car |  | nhtsa_vpic |
+| Eagle | 294CKBS |  | Car |  | nhtsa_vpic |
+| Eagle | 320FBOK |  | Car |  | nhtsa_vpic |
+| Eagle | 330RSTS |  | Car |  | nhtsa_vpic |
+| Eagle | 332CBOK |  | Car |  | nhtsa_vpic |
+| Eagle | 30.5CKTS |  | Car |  | nhtsa_vpic |
+| Eagle | 24RE |  | Car |  | nhtsa_vpic |
+| Eagle | 27RS |  | Car |  | nhtsa_vpic |
+| Eagle | 27RL |  | Car |  | nhtsa_vpic |
+| Eagle | 31MB |  | Car |  | nhtsa_vpic |
+| Eagle | 30.5RSOK |  | Car |  | nhtsa_vpic |
+| Eagle | 26RU |  | Car |  | nhtsa_vpic |
+| Eagle | 29.5BHDS |  | Car |  | nhtsa_vpic |
+| Eagle | 28.5RSTS |  | Car |  | nhtsa_vpic |
+| Eagle | 29.5BHOK |  | Car |  | nhtsa_vpic |
+| Eagle | 355MBQS |  | Car |  | nhtsa_vpic |
+| Eagle | 370FB |  | Car |  | nhtsa_vpic |
+| Eagle | 321RSTS |  | Car |  | nhtsa_vpic |
+| Eagle | 317RLOK |  | Car |  | nhtsa_vpic |
+| Eagle | 319MLOK |  | Car |  | nhtsa_vpic |
+| Eagle | 335RDOK |  | Car |  | nhtsa_vpic |
+| Eagle | 26REC |  | Car |  | nhtsa_vpic |
+| Eagle | 29 RLC |  | Car |  | nhtsa_vpic |
+| Eagle | 25RUC |  | Car |  | nhtsa_vpic |
+| Eagle | 29 DDB |  | Car |  | nhtsa_vpic |
+| Eagle | 370FBTS |  | Car |  | nhtsa_vpic |
+| Eagle | 360DBOK |  | Car |  | nhtsa_vpic |
+| Eagle | 2 GOLDEN EAGLES |  | Car |  | nhtsa_vpic |
+| Eagle | Elite |  | Car |  | nhtsa_vpic |
+| Eagle | Proview |  | Car |  | nhtsa_vpic |
+| Eagle | 230 MLCS |  | Car |  | nhtsa_vpic |
+| Eagle | 275 RBCS |  | Car |  | nhtsa_vpic |
+| Eagle | 295 RUCD |  | Car |  | nhtsa_vpic |
+| Eagle | 274 FKDS |  | Car |  | nhtsa_vpic |
+| Eagle | 27 MLC |  | Car |  | nhtsa_vpic |
+| Eagle | 31 MBT |  | Car |  | nhtsa_vpic |
+| Eagle | 29 CBD |  | Car |  | nhtsa_vpic |
+| Eagle | 28 CRT |  | Car |  | nhtsa_vpic |
+| Eagle | 30 CRT |  | Car |  | nhtsa_vpic |
+| Eagle | 31 QCD |  | Car |  | nhtsa_vpic |
+| Eagle | 320 MKTS |  | Car |  | nhtsa_vpic |
+| Eagle | 265 FKDS |  | Car |  | nhtsa_vpic |
+| Eagle | 364 UKTS |  | Car |  | nhtsa_vpic |
+| Eagle | 335 STS |  | Car |  | nhtsa_vpic |
+| Eagle | 325 MKTS |  | Car |  | nhtsa_vpic |
+| Eagle | 24 MLE |  | Car |  | nhtsa_vpic |
+| Eagle | 28 BHU |  | Car |  | nhtsa_vpic |
+| Eagle | 365 TBTS |  | Car |  | nhtsa_vpic |
+| Eagle | 28 RKS |  | Car |  | nhtsa_vpic |
+| Eagle | 30 RLT |  | Car |  | nhtsa_vpic |
+| Eagle | Eagle Mobile Offices |  | Car |  | nhtsa_vpic |
+| Eagle | 250RLCS |  | Car |  | nhtsa_vpic |
+| Eagle | 325 BROK |  | Car |  | nhtsa_vpic |
+| Eagle | 270 DBR |  | Car |  | nhtsa_vpic |
+| Eagle | 28 RLT |  | Car |  | nhtsa_vpic |
+| Eagle | 31 RLT |  | Car |  | nhtsa_vpic |
+| Eagle | 31 QBH |  | Car |  | nhtsa_vpic |
+| Eagle | 25 RRKC |  | Car |  | nhtsa_vpic |
+| Eagle | Twin Eagle Trailers |  | Car |  | nhtsa_vpic |
+| Opel | Ampera |  | Car |  | nhtsa_vpic |
+| Opel | Roadster |  | Car |  | nhtsa_vpic |
+| Opel | Opel |  | Car |  | nhtsa_vpic |
+| Opel | Sintra |  | Car |  | nhtsa_vpic |
+| Opel | Ampera-e |  | Car |  | nhtsa_vpic |
+| Opel | Ampera-e EV |  | Car |  | nhtsa_vpic |
+| Opel | PROPEL |  | Car |  | nhtsa_vpic |
+| Opel | Propell |  | Car |  | nhtsa_vpic |
+| Audi | S4 |  | Car | Germany | nhtsa_vpic |
+| Audi | RS 6 |  | Car | Germany | nhtsa_vpic |
+| Audi | allroad |  | Car | Germany | nhtsa_vpic |
+| Audi | A8 |  | Car | Germany | nhtsa_vpic |
+| Audi | RS 4 |  | Car | Germany | nhtsa_vpic |
+| Audi | S8 |  | Car | Germany | nhtsa_vpic |
+| Audi | S5 |  | Car | Germany | nhtsa_vpic |
+| Audi | RS 5 |  | Car | Germany | nhtsa_vpic |
+| Audi | A7 |  | Car | Germany | nhtsa_vpic |
+| Audi | 90 |  | Car | Germany | nhtsa_vpic |
+| Audi | 100 |  | Car | Germany | nhtsa_vpic |
+| Audi | V8 |  | Car | Germany | nhtsa_vpic |
+| Audi | Cabriolet |  | Car | Germany | nhtsa_vpic |
+| Audi | S3 |  | Car | Germany | nhtsa_vpic |
+| Audi | S7 |  | Car | Germany | nhtsa_vpic |
+| Audi | RS 7 |  | Car | Germany | nhtsa_vpic |
+| Audi | 5000 |  | Car | Germany | nhtsa_vpic |
+| Audi | 4000 |  | Car | Germany | nhtsa_vpic |
+| Audi | 80 |  | Car | Germany | nhtsa_vpic |
+| Audi | 200 |  | Car | Germany | nhtsa_vpic |
+| Audi | Coupe |  | Car | Germany | nhtsa_vpic |
+| Audi | RS 3 |  | Car | Germany | nhtsa_vpic |
+| Audi | Q8 |  | Car | Germany | nhtsa_vpic |
+| Audi | e-tron |  | Car | Germany | nhtsa_vpic |
+| Audi | A8 e |  | Car | Germany | nhtsa_vpic |
+| Audi | SQ8 |  | Car | Germany | nhtsa_vpic |
+| Audi | RS Q8 |  | Car | Germany | nhtsa_vpic |
+| Audi | e-tron Sportback |  | Car | Germany | nhtsa_vpic |
+| Audi | RS e-tron GT |  | Car | Germany | nhtsa_vpic |
+| Audi | Q4 |  | Car | Germany | nhtsa_vpic |
+| Audi | A8 L |  | Car | Germany | nhtsa_vpic |
+| Audi | e-tron GT |  | Car | Germany | nhtsa_vpic |
+| Audi | A7 e |  | Car | Germany | nhtsa_vpic |
+| Audi | A8 L e |  | Car | Germany | nhtsa_vpic |
+| Audi | Q6 |  | Car | Germany | nhtsa_vpic |
+| Audi | SQ6 |  | Car | Germany | nhtsa_vpic |
+| Audi | RS 6 Avant |  | Car | Germany | nhtsa_vpic |
+| Audi | S e-tron GT |  | Car | Germany | nhtsa_vpic |
+| Audi | SQ9 |  | Car | Germany | nhtsa_vpic |
+| Audi | Q9 |  | Car | Germany | nhtsa_vpic |
+| Lotus | Evora |  | Car |  | nhtsa_vpic |
+| Lotus | Elise |  | Car |  | nhtsa_vpic |
+| Lotus | Eleven |  | Car |  | nhtsa_vpic |
+| Lotus | Esprit |  | Car |  | nhtsa_vpic |
+| Lotus | Eagle |  | Car |  | nhtsa_vpic |
+| Lotus | Europa |  | Car |  | nhtsa_vpic |
+| Lotus | Monaco |  | Car |  | nhtsa_vpic |
+| Lotus | MEL |  | Car |  | nhtsa_vpic |
+| Lotus | Elite |  | Car |  | nhtsa_vpic |
+| Lotus | Eclat |  | Car |  | nhtsa_vpic |
+| Lotus | Elan |  | Car |  | nhtsa_vpic |
+| Lotus | Exige |  | Car |  | nhtsa_vpic |
+| Lotus | Spa |  | Car |  | nhtsa_vpic |
+| Lotus | 340R |  | Car |  | nhtsa_vpic |
+| Lotus | Monza |  | Car |  | nhtsa_vpic |
+| Lotus | 2-Eleven |  | Car |  | nhtsa_vpic |
+| Lotus | Turbo Esprit |  | Car |  | nhtsa_vpic |
+| Lotus | Emira |  | Car |  | nhtsa_vpic |
+| Lotus | ELETRE |  | Car |  | nhtsa_vpic |
+| Mycar | CV .2 |  | Car |  | nhtsa_vpic |
+| Holden | Volt |  | Car |  | nhtsa_vpic |
+| Holden | Equinox |  | Car |  | nhtsa_vpic |
+| Holden | Holden Trailers |  | Car |  | nhtsa_vpic |
+| Holden | Acadia |  | Car |  | nhtsa_vpic |
+| Saab | 9-3 |  | Car |  | nhtsa_vpic |
+| Saab | 9-5 |  | Car |  | nhtsa_vpic |
+| Saab | 9-4x |  | Car |  | nhtsa_vpic |
+| Saab | 9-7X |  | Car |  | nhtsa_vpic |
+| Saab | 900 |  | Car |  | nhtsa_vpic |
+| Saab | 9000 |  | Car |  | nhtsa_vpic |
+| Saab | 9-2X |  | Car |  | nhtsa_vpic |
+| McLaren | MP4-12C |  | Car | United Kingdom | nhtsa_vpic |
+| McLaren | P1 |  | Car | United Kingdom | nhtsa_vpic |
+| McLaren | Luggage Trailer |  | Car | United Kingdom | nhtsa_vpic |
+| McLaren | 625C |  | Car | United Kingdom | nhtsa_vpic |
+| McLaren | 650S |  | Car | United Kingdom | nhtsa_vpic |
+| McLaren | 675LT |  | Car | United Kingdom | nhtsa_vpic |
+| McLaren | 540C |  | Car | United Kingdom | nhtsa_vpic |
+| McLaren | 570S |  | Car | United Kingdom | nhtsa_vpic |
+| McLaren | 570GT |  | Car | United Kingdom | nhtsa_vpic |
+| McLaren | 600LT |  | Car | United Kingdom | nhtsa_vpic |
+| McLaren | SENNA |  | Car | United Kingdom | nhtsa_vpic |
+| McLaren | SENNA GTR |  | Car | United Kingdom | nhtsa_vpic |
+| McLaren | GT |  | Car | United Kingdom | nhtsa_vpic |
+| McLaren | 620R |  | Car | United Kingdom | nhtsa_vpic |
+| McLaren | 765LT |  | Car | United Kingdom | nhtsa_vpic |
+| McLaren | ELVA |  | Car | United Kingdom | nhtsa_vpic |
+| McLaren | Artura |  | Car | United Kingdom | nhtsa_vpic |
+| McLaren | 750S |  | Car | United Kingdom | nhtsa_vpic |
+| McLaren | GTS |  | Car | United Kingdom | nhtsa_vpic |
+| Triumph | Trophy |  | Car |  | nhtsa_vpic |
+| Triumph | Daytona 675 R |  | Car |  | nhtsa_vpic |
+| Triumph | Trident |  | Car |  | nhtsa_vpic |
+| Triumph | Sprint |  | Car |  | nhtsa_vpic |
+| Triumph | Tiger |  | Car |  | nhtsa_vpic |
+| Triumph | Adventurer |  | Car |  | nhtsa_vpic |
+| Triumph | Thunderbird |  | Car |  | nhtsa_vpic |
+| Triumph | Speed Four |  | Car |  | nhtsa_vpic |
+| Triumph | America |  | Car |  | nhtsa_vpic |
+| Triumph | Bonneville |  | Car |  | nhtsa_vpic |
+| Triumph | SpeedMaster |  | Car |  | nhtsa_vpic |
+| Triumph | Scrambler |  | Car |  | nhtsa_vpic |
+| Triumph | Thruxton |  | Car |  | nhtsa_vpic |
+| Triumph | Rocket III |  | Car |  | nhtsa_vpic |
+| Triumph | Street Triple |  | Car |  | nhtsa_vpic |
+| Triumph | TT600 |  | Car |  | nhtsa_vpic |
+| Triumph | Street Twin |  | Car |  | nhtsa_vpic |
+| Triumph | Street Cup |  | Car |  | nhtsa_vpic |
+| Triumph | TR7 |  | Car |  | nhtsa_vpic |
+| Triumph | TR8 |  | Car |  | nhtsa_vpic |
+| Triumph | Street Scrambler |  | Car |  | nhtsa_vpic |
+| Triumph | Speed Twin |  | Car |  | nhtsa_vpic |
+| Triumph | Explorer |  | Car |  | nhtsa_vpic |
+| Triumph | Speed Triple |  | Car |  | nhtsa_vpic |
+| Triumph | Rocket 3 R/GT |  | Car |  | nhtsa_vpic |
+| Triumph | Daytona |  | Car |  | nhtsa_vpic |
+| Triumph | TRIUMPH TRAILERS |  | Car |  | nhtsa_vpic |
+| Triumph | Daytona 660 |  | Car |  | nhtsa_vpic |
+| Triumph | Rocket 3 Storm R/GT |  | Car |  | nhtsa_vpic |
+| Triumph | Tiger Sport |  | Car |  | nhtsa_vpic |
+| Triumph | Bobber TFC |  | Car |  | nhtsa_vpic |
+| Triumph | TF250-X |  | Car |  | nhtsa_vpic |
+| Triumph | TF450-RC Edition |  | Car |  | nhtsa_vpic |
+| Triumph | Tiger 900 |  | Car |  | nhtsa_vpic |
+| Triumph | Tiger 1200 |  | Car |  | nhtsa_vpic |
+| Triumph | Tiger Sport 660 |  | Car |  | nhtsa_vpic |
+| Triumph | Tiger Sport 800 |  | Car |  | nhtsa_vpic |
+| Triumph | Tiger 850 Sport |  | Car |  | nhtsa_vpic |
+| Triumph | Trident 660 |  | Car |  | nhtsa_vpic |
+| Triumph | Trident 800 |  | Car |  | nhtsa_vpic |
+| Triumph | Speed Twin 1200 |  | Car |  | nhtsa_vpic |
+| Triumph | Speed Twin 900 |  | Car |  | nhtsa_vpic |
+| Triumph | Speed Triple 1200 |  | Car |  | nhtsa_vpic |
+| Triumph | Speed 400 |  | Car |  | nhtsa_vpic |
+| Triumph | Scrambler 400 X |  | Car |  | nhtsa_vpic |
+| Triumph | Scrambler 400XC |  | Car |  | nhtsa_vpic |
+| Triumph | Scrambler 1200 X |  | Car |  | nhtsa_vpic |
+| Triumph | Scrambler 1200 XE |  | Car |  | nhtsa_vpic |
+| Triumph | Scrambler 900 |  | Car |  | nhtsa_vpic |
+| Triumph | Street Triple R |  | Car |  | nhtsa_vpic |
+| Triumph | Street Triple RS |  | Car |  | nhtsa_vpic |
+| Triumph | Street Triple Moto2TM Edition |  | Car |  | nhtsa_vpic |
+| Triumph | Bonneville T100 |  | Car |  | nhtsa_vpic |
+| Triumph | Bonneville T120 |  | Car |  | nhtsa_vpic |
+| Triumph | Bonneville Speedmaster |  | Car |  | nhtsa_vpic |
+| Triumph | Bonneville Bobber |  | Car |  | nhtsa_vpic |
+| Triumph | Thruxton 400 |  | Car |  | nhtsa_vpic |
+| Triumph | Tracker 400 |  | Car |  | nhtsa_vpic |
+| Triumph | Thruxton RS |  | Car |  | nhtsa_vpic |
+| Triumph | Speed Triple 1200 RS |  | Car |  | nhtsa_vpic |
+| Triumph | Speed Triple 1200 RR |  | Car |  | nhtsa_vpic |
+| Triumph | Speed Triple 1200 RX |  | Car |  | nhtsa_vpic |
+| Triumph | Tiger 1200 GT |  | Car |  | nhtsa_vpic |
+| Triumph | Tiger 900 GT |  | Car |  | nhtsa_vpic |
+| Triumph | Tiger 900 Rally |  | Car |  | nhtsa_vpic |
+| Triumph | Tiger 1200 Rally |  | Car |  | nhtsa_vpic |
+| Triumph | Street Triple Moto2 Edition |  | Car |  | nhtsa_vpic |
+| Triumph | Rocket 3 GT |  | Car |  | nhtsa_vpic |
+| Triumph | Rocket 3 R |  | Car |  | nhtsa_vpic |
+| Triumph | Scrambler 1200 XC |  | Car |  | nhtsa_vpic |
+| Triumph | Rocket 3 |  | Car |  | nhtsa_vpic |
+| Triumph | Daytona Moto2 765 |  | Car |  | nhtsa_vpic |
+| Triumph | Street Triple S |  | Car |  | nhtsa_vpic |
+| Triumph | Thunderbird Storm |  | Car |  | nhtsa_vpic |
+| Triumph | Thunderbird Commander |  | Car |  | nhtsa_vpic |
+| Triumph | Thunderbird LT |  | Car |  | nhtsa_vpic |
+| Triumph | Thruxton R |  | Car |  | nhtsa_vpic |
+| Triumph | Tiger 800 |  | Car |  | nhtsa_vpic |
+| Triumph | Speed Triple S |  | Car |  | nhtsa_vpic |
+| Triumph | Speed Triple R |  | Car |  | nhtsa_vpic |
+| Triumph | Speed Triple RS |  | Car |  | nhtsa_vpic |
+| Triumph | Daytona 675 |  | Car |  | nhtsa_vpic |
+| Triumph | Trophy 900 |  | Car |  | nhtsa_vpic |
+| Triumph | Trophy 1200 |  | Car |  | nhtsa_vpic |
+| Triumph | Daytona 900 |  | Car |  | nhtsa_vpic |
+| Triumph | Daytona 1200 |  | Car |  | nhtsa_vpic |
+| Triumph | Daytona Super III |  | Car |  | nhtsa_vpic |
+| Triumph | Trident 900 |  | Car |  | nhtsa_vpic |
+| Triumph | Trident 750 |  | Car |  | nhtsa_vpic |
+| Triumph | Legend 750 |  | Car |  | nhtsa_vpic |
+| Triumph | Legend TT |  | Car |  | nhtsa_vpic |
+| Triumph | Sprint ST |  | Car |  | nhtsa_vpic |
+| Triumph | Sprint RS |  | Car |  | nhtsa_vpic |
+| Triumph | Daytona 600 |  | Car |  | nhtsa_vpic |
+| Triumph | Daytona 650 |  | Car |  | nhtsa_vpic |
+| Triumph | Thruxton 1200 |  | Car |  | nhtsa_vpic |
+| Triumph | Thruxton 1200R |  | Car |  | nhtsa_vpic |
+| Triumph | Street Twin 900 |  | Car |  | nhtsa_vpic |
+| Triumph | Speed Triple 1050 |  | Car |  | nhtsa_vpic |
+| Triumph | Speed Triple 1050R |  | Car |  | nhtsa_vpic |
+| Triumph | Speedmaster 900 |  | Car |  | nhtsa_vpic |
+| Buick | LaCrosse |  | Car |  | nhtsa_vpic |
+| Buick | Regal |  | Car |  | nhtsa_vpic |
+| Buick | Verano |  | Car |  | nhtsa_vpic |
+| Buick | Enclave |  | Car |  | nhtsa_vpic |
+| Buick | Encore |  | Car |  | nhtsa_vpic |
+| Buick | Lucerne |  | Car |  | nhtsa_vpic |
+| Buick | Allure |  | Car |  | nhtsa_vpic |
+| Buick | Terraza |  | Car |  | nhtsa_vpic |
+| Buick | Rainier |  | Car |  | nhtsa_vpic |
+| Buick | Rendezvous |  | Car |  | nhtsa_vpic |
+| Buick | Park Avenue |  | Car |  | nhtsa_vpic |
+| Buick | LeSabre |  | Car |  | nhtsa_vpic |
+| Buick | Century |  | Car |  | nhtsa_vpic |
+| Buick | Incomplete |  | Car |  | nhtsa_vpic |
+| Buick | Riviera |  | Car |  | nhtsa_vpic |
+| Buick | Skylark |  | Car |  | nhtsa_vpic |
+| Buick | Coachbuilder |  | Car |  | nhtsa_vpic |
+| Buick | Roadmaster |  | Car |  | nhtsa_vpic |
+| Buick | Cascada |  | Car |  | nhtsa_vpic |
+| Buick | Envision |  | Car |  | nhtsa_vpic |
+| Buick | Reatta |  | Car |  | nhtsa_vpic |
+| Buick | Electra |  | Car |  | nhtsa_vpic |
+| Buick | Skyhawk |  | Car |  | nhtsa_vpic |
+| Buick | Somerset |  | Car |  | nhtsa_vpic |
+| Buick | Regal TourX |  | Car |  | nhtsa_vpic |
+| Buick | Encore GX |  | Car |  | nhtsa_vpic |
+| Buick | Envista |  | Car |  | nhtsa_vpic |
+| Making You Mobile | Mizer G4 |  | Car |  | nhtsa_vpic |
+| Ford | Crown Victoria |  | Car | United States | nhtsa_vpic |
+| Ford | Taurus |  | Car | United States | nhtsa_vpic |
+| Ford | E-150 |  | Car | United States | nhtsa_vpic |
+| Ford | Escape |  | Car | United States | nhtsa_vpic |
+| Ford | Expedition |  | Car | United States | nhtsa_vpic |
+| Ford | Explorer |  | Car | United States | nhtsa_vpic |
+| Ford | Flex |  | Car | United States | nhtsa_vpic |
+| Ford | Explorer Sport Trac |  | Car | United States | nhtsa_vpic |
+| Ford | F-250 |  | Car | United States | nhtsa_vpic |
+| Ford | F-350 |  | Car | United States | nhtsa_vpic |
+| Ford | F-450 |  | Car | United States | nhtsa_vpic |
+| Ford | F-550 |  | Car | United States | nhtsa_vpic |
+| Ford | F-650 |  | Car | United States | nhtsa_vpic |
+| Ford | F-750 |  | Car | United States | nhtsa_vpic |
+| Ford | Transit Connect |  | Car | United States | nhtsa_vpic |
+| Ford | E-250 |  | Car | United States | nhtsa_vpic |
+| Ford | E-350 |  | Car | United States | nhtsa_vpic |
+| Ford | E-450 |  | Car | United States | nhtsa_vpic |
+| Ford | Expedition MAX |  | Car | United States | nhtsa_vpic |
+| Ford | Thunderbird |  | Car | United States | nhtsa_vpic |
+| Ford | Five Hundred |  | Car | United States | nhtsa_vpic |
+| Ford | Excursion |  | Car | United States | nhtsa_vpic |
+| Ford | Freestyle |  | Car | United States | nhtsa_vpic |
+| Ford | Freestar |  | Car | United States | nhtsa_vpic |
+| Ford | Motorhome Chassis |  | Car | United States | nhtsa_vpic |
+| Ford | Taurus X |  | Car | United States | nhtsa_vpic |
+| Ford | Commercial Chassis |  | Car | United States | nhtsa_vpic |
+| Ford | C-Max |  | Car | United States | nhtsa_vpic |
+| Ford | Transit |  | Car | United States | nhtsa_vpic |
+| Ford | Affordable Aluminum |  | Car | United States | nhtsa_vpic |
+| Ford | Eagle Ford Tanks & Trailers LLC |  | Car | United States | nhtsa_vpic |
+| Ford | ZX2 |  | Car | United States | nhtsa_vpic |
+| Ford | Windstar |  | Car | United States | nhtsa_vpic |
+| Ford | E-550 |  | Car | United States | nhtsa_vpic |
+| Ford | B-750 |  | Car | United States | nhtsa_vpic |
+| Ford | F-800 |  | Car | United States | nhtsa_vpic |
+| Ford | Explorer Sport |  | Car | United States | nhtsa_vpic |
+| Ford | Milford Welding & Manufacturing Inc. |  | Car | United States | nhtsa_vpic |
+| Ford | Aspire |  | Car | United States | nhtsa_vpic |
+| Ford | Probe |  | Car | United States | nhtsa_vpic |
+| Ford | Contour |  | Car | United States | nhtsa_vpic |
+| Ford | Aerostar |  | Car | United States | nhtsa_vpic |
+| Ford | F-150 Heritage |  | Car | United States | nhtsa_vpic |
+| Ford | Waterford Tank and Fabrication, LTD |  | Car | United States | nhtsa_vpic |
+| Ford | Milford Pipe & Supply |  | Car | United States | nhtsa_vpic |
+| Ford | L8501 |  | Car | United States | nhtsa_vpic |
+| Ford | LT8501 |  | Car | United States | nhtsa_vpic |
+| Ford | L9501 |  | Car | United States | nhtsa_vpic |
+| Ford | LT9501 |  | Car | United States | nhtsa_vpic |
+| Ford | L8511 |  | Car | United States | nhtsa_vpic |
+| Ford | LT8511 |  | Car | United States | nhtsa_vpic |
+| Ford | L9511 |  | Car | United States | nhtsa_vpic |
+| Ford | LT9511 |  | Car | United States | nhtsa_vpic |
+| Ford | L8513 |  | Car | United States | nhtsa_vpic |
+| Ford | LT8513 |  | Car | United States | nhtsa_vpic |
+| Ford | L9513 |  | Car | United States | nhtsa_vpic |
+| Ford | LT9513 |  | Car | United States | nhtsa_vpic |
+| Ford | L9522 |  | Car | United States | nhtsa_vpic |
+| Ford | LT9522 |  | Car | United States | nhtsa_vpic |
+| Ford | A8513 |  | Car | United States | nhtsa_vpic |
+| Ford | AT8513 |  | Car | United States | nhtsa_vpic |
+| Ford | A9513 |  | Car | United States | nhtsa_vpic |
+| Ford | AT9513 |  | Car | United States | nhtsa_vpic |
+| Ford | A9522 |  | Car | United States | nhtsa_vpic |
+| Ford | AT9522 |  | Car | United States | nhtsa_vpic |
+| Ford | B800 |  | Car | United States | nhtsa_vpic |
+| Ford | F-Super Duty |  | Car | United States | nhtsa_vpic |
+| Ford | F-700 |  | Car | United States | nhtsa_vpic |
+| Ford | P700 |  | Car | United States | nhtsa_vpic |
+| Ford | P800 |  | Car | United States | nhtsa_vpic |
+| Ford | FT900 |  | Car | United States | nhtsa_vpic |
+| Ford | L8000 |  | Car | United States | nhtsa_vpic |
+| Ford | L9000 |  | Car | United States | nhtsa_vpic |
+| Ford | LL9000 |  | Car | United States | nhtsa_vpic |
+| Ford | LLA9000 |  | Car | United States | nhtsa_vpic |
+| Ford | LLS9000 |  | Car | United States | nhtsa_vpic |
+| Ford | LS8000 |  | Car | United States | nhtsa_vpic |
+| Ford | LS9000 |  | Car | United States | nhtsa_vpic |
+| Ford | LT8000 |  | Car | United States | nhtsa_vpic |
+| Ford | LT9000 |  | Car | United States | nhtsa_vpic |
+| Ford | LTS8000 |  | Car | United States | nhtsa_vpic |
+| Ford | LTS9000 |  | Car | United States | nhtsa_vpic |
+| Ford | LTL9000 |  | Car | United States | nhtsa_vpic |
+| Ford | LTLA9000 |  | Car | United States | nhtsa_vpic |
+| Ford | LTLS9000 |  | Car | United States | nhtsa_vpic |
+| Ford | LA8000 |  | Car | United States | nhtsa_vpic |
+| Ford | LA9000 |  | Car | United States | nhtsa_vpic |
+| Ford | LTA9000 |  | Car | United States | nhtsa_vpic |
+| Ford | LN7000 |  | Car | United States | nhtsa_vpic |
+| Ford | LN8000 |  | Car | United States | nhtsa_vpic |
+| Ford | LN9000 |  | Car | United States | nhtsa_vpic |
+| Ford | LNT8000 |  | Car | United States | nhtsa_vpic |
+| Ford | LNT9000 |  | Car | United States | nhtsa_vpic |
+| Ford | CF8000 |  | Car | United States | nhtsa_vpic |
+| Ford | CFT8000 |  | Car | United States | nhtsa_vpic |
+| Ford | CF7000 |  | Car | United States | nhtsa_vpic |
+| Ford | Fords Trailer Sales |  | Car | United States | nhtsa_vpic |
+| Ford | Festiva |  | Car | United States | nhtsa_vpic |
+| Ford | Low Cab Forward |  | Car | United States | nhtsa_vpic |
+| Ford | Tempo |  | Car | United States | nhtsa_vpic |
+| Ford | B600 |  | Car | United States | nhtsa_vpic |
+| Ford | B700 |  | Car | United States | nhtsa_vpic |
+| Ford | F-600 |  | Car | United States | nhtsa_vpic |
+| Ford | Recreational Vehicle |  | Car | United States | nhtsa_vpic |
+| Ford | F-590 |  | Car | United States | nhtsa_vpic |
+| Ford | P600 |  | Car | United States | nhtsa_vpic |
+| Ford | CL9000 |  | Car | United States | nhtsa_vpic |
+| Ford | CLT9000 |  | Car | United States | nhtsa_vpic |
+| Ford | FT800 |  | Car | United States | nhtsa_vpic |
+| Ford | CT8000 |  | Car | United States | nhtsa_vpic |
+| Ford | C800 |  | Car | United States | nhtsa_vpic |
+| Ford | C8000 |  | Car | United States | nhtsa_vpic |
+| Ford | Laser |  | Car | United States | nhtsa_vpic |
+| Ford | LTD |  | Car | United States | nhtsa_vpic |
+| Ford | Fairmont |  | Car | United States | nhtsa_vpic |
+| Ford | Granada |  | Car | United States | nhtsa_vpic |
+| Ford | Travel Park |  | Car | United States | nhtsa_vpic |
+| Ford | '34 |  | Car | United States | nhtsa_vpic |
+| Ford | CF6000 |  | Car | United States | nhtsa_vpic |
+| Ford | 1500 Foldaway |  | Car | United States | nhtsa_vpic |
+| Ford | B7000 |  | Car | United States | nhtsa_vpic |
+| Ford | C7000 |  | Car | United States | nhtsa_vpic |
+| Ford | F7000 |  | Car | United States | nhtsa_vpic |
+| Ford | F8000 |  | Car | United States | nhtsa_vpic |
+| Ford | FT8000 |  | Car | United States | nhtsa_vpic |
+| Ford | B6000 |  | Car | United States | nhtsa_vpic |
+| Ford | C600 |  | Car | United States | nhtsa_vpic |
+| Ford | C700 |  | Car | United States | nhtsa_vpic |
+| Ford | F6000 |  | Car | United States | nhtsa_vpic |
+| Ford | LN600 |  | Car | United States | nhtsa_vpic |
+| Ford | LN700 |  | Car | United States | nhtsa_vpic |
+| Ford | L800 |  | Car | United States | nhtsa_vpic |
+| Ford | LT800 |  | Car | United States | nhtsa_vpic |
+| Ford | LN800 |  | Car | United States | nhtsa_vpic |
+| Ford | LNT800 |  | Car | United States | nhtsa_vpic |
+| Ford | E-100 |  | Car | United States | nhtsa_vpic |
+| Ford | F-100 |  | Car | United States | nhtsa_vpic |
+| Ford | CT800 |  | Car | United States | nhtsa_vpic |
+| Ford | Swinford Mfg |  | Car | United States | nhtsa_vpic |
+| Ford | CRANFORD RADIATOR INC. |  | Car | United States | nhtsa_vpic |
+| Ford | Bradford Built |  | Car | United States | nhtsa_vpic |
+| Ford | Malibu Sedan |  | Car | United States | nhtsa_vpic |
+| Ford | Cordova Sedan |  | Car | United States | nhtsa_vpic |
+| Ford | Classic Sedan |  | Car | United States | nhtsa_vpic |
+| Ford | Bradford #1 |  | Car | United States | nhtsa_vpic |
+| Ford | Stafford's Trailers |  | Car | United States | nhtsa_vpic |
+| Ford | Medford Steel |  | Car | United States | nhtsa_vpic |
+| Ford | Expedition EL |  | Car | United States | nhtsa_vpic |
+| Ford | Affordable Trailers |  | Car | United States | nhtsa_vpic |
+| Ford | Maverick |  | Car | United States | nhtsa_vpic |
+| Ford | GT MKII |  | Car | United States | nhtsa_vpic |
+| Ford | Lyford Overland |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Aveo |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Caprice Police Vehicle |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Impala |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Malibu |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Sonic |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Spark |  | Car | United States | nhtsa_vpic |
+| Chevrolet | SS |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Volt |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Express |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Orlando |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Silverado |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Suburban |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Tahoe |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Traverse |  | Car | United States | nhtsa_vpic |
+| Chevrolet | City Express |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Geo Prizm |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Avalanche |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Matiz |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Colorado |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Optra |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Kalos |  | Car | United States | nhtsa_vpic |
+| Chevrolet | HHR |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Uplander |  | Car | United States | nhtsa_vpic |
+| Chevrolet | W4 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | W5 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Monte Carlo |  | Car | United States | nhtsa_vpic |
+| Chevrolet | SSR |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Epica |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Cavalier |  | Car | United States | nhtsa_vpic |
+| Chevrolet | U100 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | 3 ton |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Astro Van |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Venture |  | Car | United States | nhtsa_vpic |
+| Chevrolet | B7 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Lumina |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Alero |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Caprice |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Corsica |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Beretta |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Hearse/Limo |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Metro |  | Car | United States | nhtsa_vpic |
+| Chevrolet | GMT-400 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Military Truck |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Forward Control |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Trax |  | Car | United States | nhtsa_vpic |
+| Chevrolet | S-10 Pickup |  | Car | United States | nhtsa_vpic |
+| Chevrolet | C/K Pickup |  | Car | United States | nhtsa_vpic |
+| Chevrolet | P - Series |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Lumina APV |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Impala Limited |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Bolt EV |  | Car | United States | nhtsa_vpic |
+| Chevrolet | 3500HD |  | Car | United States | nhtsa_vpic |
+| Chevrolet | 5500HD |  | Car | United States | nhtsa_vpic |
+| Chevrolet | 3500/4500 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | 4500HD |  | Car | United States | nhtsa_vpic |
+| Chevrolet | 4500XD |  | Car | United States | nhtsa_vpic |
+| Chevrolet | 5500XD |  | Car | United States | nhtsa_vpic |
+| Chevrolet | T-Series |  | Car | United States | nhtsa_vpic |
+| Chevrolet | C4 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | C5 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | C6 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | C7 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | C8 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | W7 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Hearse/Limo Commercial Chassis |  | Car | United States | nhtsa_vpic |
+| Chevrolet | W3 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | W6 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | D7 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | P6S |  | Car | United States | nhtsa_vpic |
+| Chevrolet | P Truck Forward |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Celebrity |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Geo Spectrum |  | Car | United States | nhtsa_vpic |
+| Chevrolet | G-Series |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Cutaway Chassis |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Motorhome Chassis |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Hi-Cube |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Cutaway Van |  | Car | United States | nhtsa_vpic |
+| Chevrolet | S7 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Geo Sprint |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Nova |  | Car | United States | nhtsa_vpic |
+| Chevrolet | S6 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | R Conventional |  | Car | United States | nhtsa_vpic |
+| Chevrolet | V Conventional |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Citation |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Bus Chassis |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Heavy Conventional |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Aluminum Tilt |  | Car | United States | nhtsa_vpic |
+| Chevrolet | El Camino |  | Car | United States | nhtsa_vpic |
+| Chevrolet | LUV |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Malibu Classic |  | Car | United States | nhtsa_vpic |
+| Chevrolet | 3500 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | 4500 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Bolt Incomplete |  | Car | United States | nhtsa_vpic |
+| Chevrolet | FTR |  | Car | United States | nhtsa_vpic |
+| Chevrolet | 6500XD |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Silverado HD |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Silverado LD |  | Car | United States | nhtsa_vpic |
+| Chevrolet | 7500XD |  | Car | United States | nhtsa_vpic |
+| Chevrolet | W3500/W4500 |  | Car | United States | nhtsa_vpic |
+| Chevrolet | W5500/W5500 HD |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Silverado LTD |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Bolt EUV |  | Car | United States | nhtsa_vpic |
+| Chevrolet | 3500HG |  | Car | United States | nhtsa_vpic |
+| Chevrolet | 4500HG |  | Car | United States | nhtsa_vpic |
+| Chevrolet | 5500HG |  | Car | United States | nhtsa_vpic |
+| Chevrolet | 5500XG |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Traverse Limited |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Malibu Limited |  | Car | United States | nhtsa_vpic |
+| Chevrolet | BrightDrop |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Suburban HD |  | Car | United States | nhtsa_vpic |
+| Chevrolet | Bolt |  | Car | United States | nhtsa_vpic |
+| Kepler Motors | Motion |  | Car |  | nhtsa_vpic |
+| Isuzu | Trooper |  | Car |  | nhtsa_vpic |
+| Isuzu | Rodeo |  | Car |  | nhtsa_vpic |
+| Isuzu | VehiCross |  | Car |  | nhtsa_vpic |
+| Isuzu | NPR/NPR-HD |  | Car |  | nhtsa_vpic |
+| Isuzu | NQR/NRR |  | Car |  | nhtsa_vpic |
+| Isuzu | Ascender |  | Car |  | nhtsa_vpic |
+| Isuzu | Oasis |  | Car |  | nhtsa_vpic |
+| Isuzu | Pickup |  | Car |  | nhtsa_vpic |
+| Isuzu | Axiom |  | Car |  | nhtsa_vpic |
+| Isuzu | Rodeo/Amigo |  | Car |  | nhtsa_vpic |
+| Isuzu | i-280 |  | Car |  | nhtsa_vpic |
+| Isuzu | Hombre |  | Car |  | nhtsa_vpic |
+| Isuzu | T6F |  | Car |  | nhtsa_vpic |
+| Isuzu | T7F |  | Car |  | nhtsa_vpic |
+| Isuzu | T8F |  | Car |  | nhtsa_vpic |
+| Isuzu | FRR |  | Car |  | nhtsa_vpic |
+| Isuzu | NQR |  | Car |  | nhtsa_vpic |
+| Isuzu | 6000 Series Medium Duty |  | Car |  | nhtsa_vpic |
+| Isuzu | 7000 Series Medium Duty |  | Car |  | nhtsa_vpic |
+| Isuzu | NPR |  | Car |  | nhtsa_vpic |
+| Isuzu | H-Series |  | Car |  | nhtsa_vpic |
+| Isuzu | F6 |  | Car |  | nhtsa_vpic |
+| Isuzu | F7 |  | Car |  | nhtsa_vpic |
+| Isuzu | IMPULSE |  | Car |  | nhtsa_vpic |
+| Isuzu | I-Mark |  | Car |  | nhtsa_vpic |
+| Isuzu | FSR |  | Car |  | nhtsa_vpic |
+| Isuzu | FTR/FVR |  | Car |  | nhtsa_vpic |
+| Isuzu | FTR/FVR/EVR |  | Car |  | nhtsa_vpic |
+| Isuzu | Stylus |  | Car |  | nhtsa_vpic |
+| Isuzu | Trooper II |  | Car |  | nhtsa_vpic |
+| Isuzu | Amigo |  | Car |  | nhtsa_vpic |
+| Isuzu | NRR |  | Car |  | nhtsa_vpic |
+| Isuzu | Forward Control |  | Car |  | nhtsa_vpic |
+| Isuzu | Forward Control (for walk-in van) |  | Car |  | nhtsa_vpic |
+| Isuzu | 5000 Series Medium Duty |  | Car |  | nhtsa_vpic |
+| Isuzu | 4000 Series Medium Duty |  | Car |  | nhtsa_vpic |
+| Isuzu | Medium Front Engine Bus |  | Car |  | nhtsa_vpic |
+| Isuzu | Medium Rear Engine Bus |  | Car |  | nhtsa_vpic |
+| Isuzu | FTR |  | Car |  | nhtsa_vpic |
+| Isuzu | NPR-HD |  | Car |  | nhtsa_vpic |
+| Isuzu | NPR-XD |  | Car |  | nhtsa_vpic |
+| Isuzu | FVR |  | Car |  | nhtsa_vpic |
+| Isuzu | i-350 |  | Car |  | nhtsa_vpic |
+| Isuzu | i-290 |  | Car |  | nhtsa_vpic |
+| Isuzu | i-370 |  | Car |  | nhtsa_vpic |
+| Isuzu | REACH |  | Car |  | nhtsa_vpic |
+| Kandi | Kandi Steel LLC dba Kandi Steel |  | Car |  | nhtsa_vpic |
+| Kandi | K10 Roadster |  | Car |  | nhtsa_vpic |
+| Kandi | K11 Panda |  | Car |  | nhtsa_vpic |
+| Kandi | K12 City Beauty |  | Car |  | nhtsa_vpic |
+| Kandi | K13 Urban Cowboy |  | Car |  | nhtsa_vpic |
+| Kandi | K17A |  | Car |  | nhtsa_vpic |
+| Kandi | K28 |  | Car |  | nhtsa_vpic |
+| Kandi | K23-300 |  | Car |  | nhtsa_vpic |
+| Kandi | K27-300 |  | Car |  | nhtsa_vpic |
+| Kandi | K28-300 |  | Car |  | nhtsa_vpic |
+| Kandi | K30 |  | Car |  | nhtsa_vpic |
+| Kandi | K22 |  | Car |  | nhtsa_vpic |
+| Kandi | Single-row Passenger Cab |  | Car |  | nhtsa_vpic |
+| Kandi | Double-row Passenger Cab |  | Car |  | nhtsa_vpic |
+| Kandi | KD08 |  | Car |  | nhtsa_vpic |
+| Kandi | Closed Body |  | Car |  | nhtsa_vpic |
+| Kandi | Convertible Vehicles |  | Car |  | nhtsa_vpic |
+| Kandi | KANDI |  | Car |  | nhtsa_vpic |
+| Morgan | Roadster |  | Car |  | nhtsa_vpic |
+| Morgan | Aero 8 |  | Car |  | nhtsa_vpic |
+| Morgan | Morgan Trailers |  | Car |  | nhtsa_vpic |
+| Morgan | 3 Wheeler |  | Car |  | nhtsa_vpic |
+| Morgan | Morgan Machine |  | Car |  | nhtsa_vpic |
+| Morgan | Morgan Industries Inc |  | Car |  | nhtsa_vpic |
+| Morgan | Debra H Morgan Co Trailer |  | Car |  | nhtsa_vpic |
+| Morgan | Dave Morgan Trailers |  | Car |  | nhtsa_vpic |
+| Morgan | Plus 8 |  | Car |  | nhtsa_vpic |
+| Morgan | Super 3 |  | Car |  | nhtsa_vpic |
+| Morgan | Plus Four |  | Car |  | nhtsa_vpic |
+| Morgan | Morgan Hatfield |  | Car |  | nhtsa_vpic |
+| Morgan | Aero Supersports |  | Car |  | nhtsa_vpic |
+| Morgan | SuperSport |  | Car |  | nhtsa_vpic |
+| Mercury | Grand Marquis |  | Car |  | nhtsa_vpic |
+| Mercury | Milan |  | Car |  | nhtsa_vpic |
+| Mercury | Mariner |  | Car |  | nhtsa_vpic |
+| Mercury | Mountaineer |  | Car |  | nhtsa_vpic |
+| Mercury | Sable |  | Car |  | nhtsa_vpic |
+| Mercury | Montego |  | Car |  | nhtsa_vpic |
+| Mercury | Monterey |  | Car |  | nhtsa_vpic |
+| Mercury | Cougar |  | Car |  | nhtsa_vpic |
+| Mercury | Villager |  | Car |  | nhtsa_vpic |
+| Mercury | Tracer |  | Car |  | nhtsa_vpic |
+| Mercury | Mystique |  | Car |  | nhtsa_vpic |
+| Mercury | Capri |  | Car |  | nhtsa_vpic |
+| Mercury | Topaz |  | Car |  | nhtsa_vpic |
+| Mercury | Lynx |  | Car |  | nhtsa_vpic |
+| Mercury | MARQUIS |  | Car |  | nhtsa_vpic |
+| Mercury | Zephyr |  | Car |  | nhtsa_vpic |
+| Mercury | Marauder |  | Car |  | nhtsa_vpic |
+| BYD | e6 |  | Car | China | nhtsa_vpic |
+| BYD | eBUS |  | Car | China | nhtsa_vpic |
+| BYD | Electric Bus |  | Car | China | nhtsa_vpic |
+| BYD | Electric Truck |  | Car | China | nhtsa_vpic |
+| BYD | Electric Truck Chassis |  | Car | China | nhtsa_vpic |
+| BYD | Fuel Cell Truck |  | Car | China | nhtsa_vpic |
+| BYD | Fuel Cell Truck Chassis |  | Car | China | nhtsa_vpic |
+| BYD | Electric Bus Chassis |  | Car | China | nhtsa_vpic |
+| BYD | Fuel Cell Bus |  | Car | China | nhtsa_vpic |
+| BYD | Fuel Cell Bus Chassis |  | Car | China | nhtsa_vpic |
+| BYD | Electric Truck Tractor |  | Car | China | nhtsa_vpic |
+| BYD | Fuel Cell Truck Tractor |  | Car | China | nhtsa_vpic |
+| BYD | K7M |  | Car | China | nhtsa_vpic |
+| BYD | K7MER |  | Car | China | nhtsa_vpic |
+| BYD | K8M |  | Car | China | nhtsa_vpic |
+| BYD | K9M |  | Car | China | nhtsa_vpic |
+| BYD | K9MD |  | Car | China | nhtsa_vpic |
+| BYD | K11M |  | Car | China | nhtsa_vpic |
+| BYD | C8M |  | Car | China | nhtsa_vpic |
+| BYD | C8MS |  | Car | China | nhtsa_vpic |
+| BYD | C10M |  | Car | China | nhtsa_vpic |
+| BYD | C10MS |  | Car | China | nhtsa_vpic |
+| BYD | Type-A Electric School Bus |  | Car | China | nhtsa_vpic |
+| BYD | Type-C Electric School Bus |  | Car | China | nhtsa_vpic |
+| BYD | Type-D Electric School Bus |  | Car | China | nhtsa_vpic |
+| BYD | 6F/6R |  | Car | China | nhtsa_vpic |
+| BYD | 8TT |  | Car | China | nhtsa_vpic |
+| BYD | 8Y |  | Car | China | nhtsa_vpic |
+| BYD | Achiever |  | Car | China | nhtsa_vpic |
+| BYD | Creator |  | Car | China | nhtsa_vpic |
+| BYD | Dreamer |  | Car | China | nhtsa_vpic |
+| BYD | 8R |  | Car | China | nhtsa_vpic |
 | BMW | 128i |  | Car | Germany | nhtsa_vpic |
 | BMW | 135i |  | Car | Germany | nhtsa_vpic |
 | BMW | 328i |  | Car | Germany | nhtsa_vpic |
@@ -2062,19 +2377,59 @@ HTTP 403 from NHTSA vPIC is recorded in source health and is not treated as miss
 | BMW | M 1000 RS |  | Car | Germany | nhtsa_vpic |
 | BMW | 740 |  | Car | Germany | nhtsa_vpic |
 | BMW | iX4 |  | Car | Germany | nhtsa_vpic |
-| Bentley | Bentley Trailers & Custom Coaches |  | Car | United Kingdom | nhtsa_vpic |
-| Bentley | Brooklands |  | Car | United Kingdom | nhtsa_vpic |
-| Bentley | Azure |  | Car | United Kingdom | nhtsa_vpic |
-| Bentley | Turbo |  | Car | United Kingdom | nhtsa_vpic |
-| Bentley | Mulsanne |  | Car | United Kingdom | nhtsa_vpic |
-| Bentley | Eight |  | Car | United Kingdom | nhtsa_vpic |
-| Bentley | Arnage |  | Car | United Kingdom | nhtsa_vpic |
-| Bentley | ARMOURED ARNAGE |  | Car | United Kingdom | nhtsa_vpic |
-| Bentley | Roll Royce Silver Seraph |  | Car | United Kingdom | nhtsa_vpic |
-| Bentley | Rolls-Royce Park Ward |  | Car | United Kingdom | nhtsa_vpic |
-| Bentley | A Smith GT Bentley |  | Car | United Kingdom | nhtsa_vpic |
-| Bentley | Bentley Industries, LLC |  | Car | United Kingdom | nhtsa_vpic |
-| Bentley | Supersports |  | Car | United Kingdom | nhtsa_vpic |
+| Aston Martin | Rapide |  | Car | United Kingdom | nhtsa_vpic |
+| Aston Martin | Virage |  | Car | United Kingdom | nhtsa_vpic |
+| Aston Martin | Vanquish |  | Car | United Kingdom | nhtsa_vpic |
+| Aston Martin | Lagonda |  | Car | United Kingdom | nhtsa_vpic |
+| Aston Martin | V8 |  | Car | United Kingdom | nhtsa_vpic |
+| Aston Martin | Vanquish Zagato |  | Car | United Kingdom | nhtsa_vpic |
+| Aston Martin | DB12 |  | Car | United Kingdom | nhtsa_vpic |
+| Aston Martin | Valour |  | Car | United Kingdom | nhtsa_vpic |
+| Aston Martin | DB7 |  | Car | United Kingdom | nhtsa_vpic |
+| Aston Martin | Valiant |  | Car | United Kingdom | nhtsa_vpic |
+| Aston Martin | Valhalla |  | Car | United Kingdom | nhtsa_vpic |
+| Pontiac | Vibe |  | Car |  | nhtsa_vpic |
+| Pontiac | G5 |  | Car |  | nhtsa_vpic |
+| Pontiac | Solstice |  | Car |  | nhtsa_vpic |
+| Pontiac | Wave |  | Car |  | nhtsa_vpic |
+| Pontiac | Grand Prix |  | Car |  | nhtsa_vpic |
+| Pontiac | G6 |  | Car |  | nhtsa_vpic |
+| Pontiac | G8 |  | Car |  | nhtsa_vpic |
+| Pontiac | G3 |  | Car |  | nhtsa_vpic |
+| Pontiac | Montana SV6 |  | Car |  | nhtsa_vpic |
+| Pontiac | Torrent |  | Car |  | nhtsa_vpic |
+| Pontiac | Pursuit |  | Car |  | nhtsa_vpic |
+| Pontiac | GTO |  | Car |  | nhtsa_vpic |
+| Pontiac | Matiz |  | Car |  | nhtsa_vpic |
+| Pontiac | Bonneville |  | Car |  | nhtsa_vpic |
+| Pontiac | Sunfire |  | Car |  | nhtsa_vpic |
+| Pontiac | Grand AM |  | Car |  | nhtsa_vpic |
+| Pontiac | Aztek |  | Car |  | nhtsa_vpic |
+| Pontiac | Firebird |  | Car |  | nhtsa_vpic |
+| Pontiac | Sunbird |  | Car |  | nhtsa_vpic |
+| Pontiac | Trans Sport |  | Car |  | nhtsa_vpic |
+| Pontiac | Firefly |  | Car |  | nhtsa_vpic |
+| Pontiac | Lemans |  | Car |  | nhtsa_vpic |
+| Pontiac | 6000 |  | Car |  | nhtsa_vpic |
+| Pontiac | Parisienne |  | Car |  | nhtsa_vpic |
+| Pontiac | Fiero |  | Car |  | nhtsa_vpic |
+| Pontiac | T1000 |  | Car |  | nhtsa_vpic |
+| Pontiac | Sunbird 2000 |  | Car |  | nhtsa_vpic |
+| Pontiac | Phoenix |  | Car |  | nhtsa_vpic |
+| Pontiac | Grand Lemans |  | Car |  | nhtsa_vpic |
+| Pontiac | Catalina |  | Car |  | nhtsa_vpic |
+| Pontiac | J2000 |  | Car |  | nhtsa_vpic |
+| Pontiac | Safari |  | Car |  | nhtsa_vpic |
+| Pontiac | Tempest |  | Car |  | nhtsa_vpic |
+| Pontiac | Acadian |  | Car |  | nhtsa_vpic |
+| Pontiac | Sunburst |  | Car |  | nhtsa_vpic |
+| Pontiac | Laurentian |  | Car |  | nhtsa_vpic |
+| Pontiac | Montana |  | Car |  | nhtsa_vpic |
+| Koenigsegg | Koenigsegg Automotive |  | Car |  | nhtsa_vpic |
+| Koenigsegg | One:1 |  | Car |  | nhtsa_vpic |
+| Koenigsegg | Regera |  | Car |  | nhtsa_vpic |
+| Koenigsegg | Jesko |  | Car |  | nhtsa_vpic |
+| Koenigsegg | CC850 |  | Car |  | nhtsa_vpic |
 | Lincoln | MKZ |  | Car |  | nhtsa_vpic |
 | Lincoln | Town Car |  | Car |  | nhtsa_vpic |
 | Lincoln | MKS |  | Car |  | nhtsa_vpic |
@@ -2092,51 +2447,23 @@ HTTP 403 from NHTSA vPIC is recorded in source health and is not treated as miss
 | Lincoln | Nautilus |  | Car |  | nhtsa_vpic |
 | Lincoln | Corsair |  | Car |  | nhtsa_vpic |
 | Lincoln | Navigator L |  | Car |  | nhtsa_vpic |
-| Tesla | Model S |  | Car | United States | nhtsa_vpic |
-| Tesla | Roadster |  | Car | United States | nhtsa_vpic |
-| Tesla | Model X |  | Car | United States | nhtsa_vpic |
-| Tesla | Semi |  | Car | United States | nhtsa_vpic |
-| Tesla | Cybertruck |  | Car | United States | nhtsa_vpic |
-| Tesla | Cybercab |  | Car | United States | nhtsa_vpic |
-| Lamborghini | Murcielago |  | Car | Italy | nhtsa_vpic |
-| Lamborghini | Diablo |  | Car | Italy | nhtsa_vpic |
-| Lamborghini | 147 |  | Car | Italy | nhtsa_vpic |
-| Lamborghini | URUS |  | Car | Italy | nhtsa_vpic |
-| Lamborghini | Roadster |  | Car | Italy | nhtsa_vpic |
-| Lamborghini | Revuelto |  | Car | Italy | nhtsa_vpic |
-| Lamborghini | Temerario |  | Car | Italy | nhtsa_vpic |
-| Nissan | Altima |  | Car | Japan | nhtsa_vpic |
-| Nissan | 370Z |  | Car | Japan | nhtsa_vpic |
-| Nissan | Pathfinder |  | Car | Japan | nhtsa_vpic |
-| Nissan | Juke |  | Car | Japan | nhtsa_vpic |
-| Nissan | Rogue |  | Car | Japan | nhtsa_vpic |
-| Nissan | Murano |  | Car | Japan | nhtsa_vpic |
-| Nissan | Armada |  | Car | Japan | nhtsa_vpic |
-| Nissan | Xterra |  | Car | Japan | nhtsa_vpic |
-| Nissan | Quest |  | Car | Japan | nhtsa_vpic |
-| Nissan | NV200 |  | Car | Japan | nhtsa_vpic |
-| Nissan | Titan |  | Car | Japan | nhtsa_vpic |
-| Nissan | NV |  | Car | Japan | nhtsa_vpic |
-| Nissan | Maxima |  | Car | Japan | nhtsa_vpic |
-| Nissan | Cube |  | Car | Japan | nhtsa_vpic |
-| Nissan | 240SX |  | Car | Japan | nhtsa_vpic |
-| Nissan | 300ZX |  | Car | Japan | nhtsa_vpic |
-| Nissan | Pickup |  | Car | Japan | nhtsa_vpic |
-| Nissan | Altra-EV |  | Car | Japan | nhtsa_vpic |
-| Nissan | NX |  | Car | Japan | nhtsa_vpic |
-| Nissan | Stanza |  | Car | Japan | nhtsa_vpic |
-| Nissan | Axxess |  | Car | Japan | nhtsa_vpic |
-| Nissan | PULSAR |  | Car | Japan | nhtsa_vpic |
-| Nissan | Van |  | Car | Japan | nhtsa_vpic |
-| Nissan | Stanza Wagon |  | Car | Japan | nhtsa_vpic |
-| Nissan | 200SX |  | Car | Japan | nhtsa_vpic |
-| Nissan | Rogue Sport |  | Car | Japan | nhtsa_vpic |
-| Nissan | Altra |  | Car | Japan | nhtsa_vpic |
-| Nissan | Micra |  | Car | Japan | nhtsa_vpic |
-| Nissan | Rogue Select |  | Car | Japan | nhtsa_vpic |
-| Nissan | Nissan Z |  | Car | Japan | nhtsa_vpic |
-| Nissan | Ariya Hatchback |  | Car | Japan | nhtsa_vpic |
-| Nissan | Ariya MPV |  | Car | Japan | nhtsa_vpic |
+| Armbruster Stageway | Cadillac Funeral Car |  | Car |  | nhtsa_vpic |
+| Armbruster Stageway | Cadillac First Call |  | Car |  | nhtsa_vpic |
+| Armbruster Stageway | Cadillac Limousine |  | Car |  | nhtsa_vpic |
+| Armbruster Stageway | Cadillac Ski Cruiser |  | Car |  | nhtsa_vpic |
+| Armbruster Stageway | Buick Funeral Car |  | Car |  | nhtsa_vpic |
+| Armbruster Stageway | Buick First Call |  | Car |  | nhtsa_vpic |
+| Armbruster Stageway | Buick Limousine |  | Car |  | nhtsa_vpic |
+| Armbruster Stageway | Buick Ski Cruiser |  | Car |  | nhtsa_vpic |
+| Armbruster Stageway | Mercedes Limousine |  | Car |  | nhtsa_vpic |
+| Armbruster Stageway | Mercedes Ski Cruiser |  | Car |  | nhtsa_vpic |
+| Armbruster Stageway | Mercedes Funeral Car |  | Car |  | nhtsa_vpic |
+| Armbruster Stageway | Mercedes First Call |  | Car |  | nhtsa_vpic |
+| Armbruster Stageway | Lincoln Ski Cruiser |  | Car |  | nhtsa_vpic |
+| Armbruster Stageway | Lincoln Funeral Car |  | Car |  | nhtsa_vpic |
+| Armbruster Stageway | Lincoln First Call |  | Car |  | nhtsa_vpic |
+| Armbruster Stageway | Lincoln Limousine |  | Car |  | nhtsa_vpic |
+| Contemporary Classic Cars (Ccc) | Ravenhawk |  | Car |  | nhtsa_vpic |
 | MINI | Cooper |  | Car | United Kingdom | nhtsa_vpic |
 | MINI | Clubman |  | Car | United Kingdom | nhtsa_vpic |
 | MINI | Cooper Convertible |  | Car | United Kingdom | nhtsa_vpic |
@@ -2167,140 +2494,10 @@ HTTP 403 from NHTSA vPIC is recorded in source health and is not treated as miss
 | MINI | R.V. Mini Mart, Inc. |  | Car | United Kingdom | nhtsa_vpic |
 | MINI | MINI MONSOON |  | Car | United Kingdom | nhtsa_vpic |
 | MINI | Brockway Mini Homes |  | Car | United Kingdom | nhtsa_vpic |
-| Chrysler | Cirrus |  | Car |  | nhtsa_vpic |
-| Chrysler | Sebring |  | Car |  | nhtsa_vpic |
-| Chrysler | 300 |  | Car |  | nhtsa_vpic |
-| Chrysler | Town and Country |  | Car |  | nhtsa_vpic |
-| Chrysler | Grand Voyager |  | Car |  | nhtsa_vpic |
-| Chrysler | 200 |  | Car |  | nhtsa_vpic |
-| Chrysler | PT Cruiser |  | Car |  | nhtsa_vpic |
-| Chrysler | Crossfire |  | Car |  | nhtsa_vpic |
-| Chrysler | Pacifica |  | Car |  | nhtsa_vpic |
-| Chrysler | Aspen |  | Car |  | nhtsa_vpic |
-| Chrysler | Concorde |  | Car |  | nhtsa_vpic |
-| Chrysler | Intrepid |  | Car |  | nhtsa_vpic |
-| Chrysler | New Yorker |  | Car |  | nhtsa_vpic |
-| Chrysler | LHS |  | Car |  | nhtsa_vpic |
-| Chrysler | Vision |  | Car |  | nhtsa_vpic |
-| Chrysler | Stratus |  | Car |  | nhtsa_vpic |
-| Chrysler | Viper |  | Car |  | nhtsa_vpic |
-| Chrysler | Neon |  | Car |  | nhtsa_vpic |
-| Chrysler | Shadow |  | Car |  | nhtsa_vpic |
-| Chrysler | Prowler |  | Car |  | nhtsa_vpic |
-| Chrysler | Caravan |  | Car |  | nhtsa_vpic |
-| Chrysler | TC |  | Car |  | nhtsa_vpic |
-| Chrysler | LeBaron |  | Car |  | nhtsa_vpic |
-| Chrysler | Concorde/LHS |  | Car |  | nhtsa_vpic |
-| Chrysler | Daytona |  | Car |  | nhtsa_vpic |
-| Chrysler | Dynasty |  | Car |  | nhtsa_vpic |
-| Chrysler | Imperial |  | Car |  | nhtsa_vpic |
-| Chrysler | SALON |  | Car |  | nhtsa_vpic |
-| Chrysler | Laser |  | Car |  | nhtsa_vpic |
-| Chrysler | NEWPORT |  | Car |  | nhtsa_vpic |
-| Chrysler | FIFTH AVENUE |  | Car |  | nhtsa_vpic |
-| Chrysler | Conquest |  | Car |  | nhtsa_vpic |
-| Chrysler | EXECUTIVE |  | Car |  | nhtsa_vpic |
-| Chrysler | E-CLASS |  | Car |  | nhtsa_vpic |
-| Chrysler | Cordoba |  | Car |  | nhtsa_vpic |
-| Chrysler | Voyager |  | Car |  | nhtsa_vpic |
-| Chrysler | 300C |  | Car |  | nhtsa_vpic |
-| Chrysler | Grand Caravan |  | Car |  | nhtsa_vpic |
-| Kia | Borrego |  | Car | South Korea | nhtsa_vpic |
-| Kia | Forte |  | Car | South Korea | nhtsa_vpic |
-| Kia | Rondo |  | Car | South Korea | nhtsa_vpic |
-| Kia | Optima |  | Car | South Korea | nhtsa_vpic |
-| Kia | Sedona |  | Car | South Korea | nhtsa_vpic |
-| Kia | Cadenza |  | Car | South Korea | nhtsa_vpic |
-| Kia | K900 |  | Car | South Korea | nhtsa_vpic |
-| Kia | Sephia |  | Car | South Korea | nhtsa_vpic |
-| Kia | Spectra |  | Car | South Korea | nhtsa_vpic |
-| Kia | Amanti |  | Car | South Korea | nhtsa_vpic |
-| Kia | Forte Koup |  | Car | South Korea | nhtsa_vpic |
-| Kia | Miami |  | Car | South Korea | nhtsa_vpic |
-| Kia | Telluride |  | Car | South Korea | nhtsa_vpic |
-| Kia | Seltos |  | Car | South Korea | nhtsa_vpic |
-| Kia | K5 |  | Car | South Korea | nhtsa_vpic |
-| Kia | EV9 |  | Car | South Korea | nhtsa_vpic |
-| Kia | Tekiar |  | Car | South Korea | nhtsa_vpic |
-| Kia | K4 |  | Car | South Korea | nhtsa_vpic |
-| Kia | EV3 |  | Car | South Korea | nhtsa_vpic |
-| Audi | S4 |  | Car | Germany | nhtsa_vpic |
-| Audi | RS 6 |  | Car | Germany | nhtsa_vpic |
-| Audi | allroad |  | Car | Germany | nhtsa_vpic |
-| Audi | A8 |  | Car | Germany | nhtsa_vpic |
-| Audi | RS 4 |  | Car | Germany | nhtsa_vpic |
-| Audi | S8 |  | Car | Germany | nhtsa_vpic |
-| Audi | S5 |  | Car | Germany | nhtsa_vpic |
-| Audi | RS 5 |  | Car | Germany | nhtsa_vpic |
-| Audi | A7 |  | Car | Germany | nhtsa_vpic |
-| Audi | 90 |  | Car | Germany | nhtsa_vpic |
-| Audi | 100 |  | Car | Germany | nhtsa_vpic |
-| Audi | V8 |  | Car | Germany | nhtsa_vpic |
-| Audi | Cabriolet |  | Car | Germany | nhtsa_vpic |
-| Audi | S3 |  | Car | Germany | nhtsa_vpic |
-| Audi | S7 |  | Car | Germany | nhtsa_vpic |
-| Audi | RS 7 |  | Car | Germany | nhtsa_vpic |
-| Audi | 5000 |  | Car | Germany | nhtsa_vpic |
-| Audi | 4000 |  | Car | Germany | nhtsa_vpic |
-| Audi | 80 |  | Car | Germany | nhtsa_vpic |
-| Audi | 200 |  | Car | Germany | nhtsa_vpic |
-| Audi | Coupe |  | Car | Germany | nhtsa_vpic |
-| Audi | RS 3 |  | Car | Germany | nhtsa_vpic |
-| Audi | Q8 |  | Car | Germany | nhtsa_vpic |
-| Audi | e-tron |  | Car | Germany | nhtsa_vpic |
-| Audi | A8 e |  | Car | Germany | nhtsa_vpic |
-| Audi | SQ8 |  | Car | Germany | nhtsa_vpic |
-| Audi | RS Q8 |  | Car | Germany | nhtsa_vpic |
-| Audi | e-tron Sportback |  | Car | Germany | nhtsa_vpic |
-| Audi | RS e-tron GT |  | Car | Germany | nhtsa_vpic |
-| Audi | Q4 |  | Car | Germany | nhtsa_vpic |
-| Audi | A8 L |  | Car | Germany | nhtsa_vpic |
-| Audi | e-tron GT |  | Car | Germany | nhtsa_vpic |
-| Audi | A7 e |  | Car | Germany | nhtsa_vpic |
-| Audi | A8 L e |  | Car | Germany | nhtsa_vpic |
-| Audi | Q6 |  | Car | Germany | nhtsa_vpic |
-| Audi | SQ6 |  | Car | Germany | nhtsa_vpic |
-| Audi | RS 6 Avant |  | Car | Germany | nhtsa_vpic |
-| Audi | S e-tron GT |  | Car | Germany | nhtsa_vpic |
-| Audi | SQ9 |  | Car | Germany | nhtsa_vpic |
-| Audi | Q9 |  | Car | Germany | nhtsa_vpic |
+| Matrix Motor Company | Matrix Motor Company |  | Car |  | nhtsa_vpic |
 | Maybach | 62 |  | Car |  | nhtsa_vpic |
 | Maybach | 57 |  | Car |  | nhtsa_vpic |
-| Opel | Ampera |  | Car |  | nhtsa_vpic |
-| Opel | Roadster |  | Car |  | nhtsa_vpic |
-| Opel | Opel |  | Car |  | nhtsa_vpic |
-| Opel | Sintra |  | Car |  | nhtsa_vpic |
-| Opel | Ampera-e |  | Car |  | nhtsa_vpic |
-| Opel | Ampera-e EV |  | Car |  | nhtsa_vpic |
-| Opel | PROPEL |  | Car |  | nhtsa_vpic |
-| Opel | Propell |  | Car |  | nhtsa_vpic |
-| Hyundai | Equus |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Genesis Coupe |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Sonata |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Entourage |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Veracruz |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Accent |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Genesis |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Tiburon |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | XG350 |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Excel |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Scoupe |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | XG300 |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Hyundai Translead Trailers |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Hyundai Steel Industries, Inc. |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Pony |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Stellar |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Kona |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Nexo |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Palisade |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Venue |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Santa Cruz |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Xcient |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Ioniq 6 |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Kona N |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Ioniq 5 N |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Ioniq 9 |  | Car | South Korea | nhtsa_vpic |
-| Hyundai | Ioniq 6 N |  | Car | South Korea | nhtsa_vpic |
+| Coda | CODA |  | Car |  | nhtsa_vpic |
 | Mercedes-Benz | SL-Class |  | Car | Germany | nhtsa_vpic |
 | Mercedes-Benz | SLK-Class |  | Car | Germany | nhtsa_vpic |
 | Mercedes-Benz | CLS-Class |  | Car | Germany | nhtsa_vpic |
@@ -2356,45 +2553,33 @@ HTTP 403 from NHTSA vPIC is recorded in source health and is not treated as miss
 | Mercedes-Benz | CLE |  | Car | Germany | nhtsa_vpic |
 | Mercedes-Benz | Tourrider Business |  | Car | Germany | nhtsa_vpic |
 | Mercedes-Benz | Tourrider Premium |  | Car | Germany | nhtsa_vpic |
-| Acura | ZDX |  | Car |  | nhtsa_vpic |
-| Acura | RDX |  | Car |  | nhtsa_vpic |
-| Acura | RL |  | Car |  | nhtsa_vpic |
-| Acura | TL |  | Car |  | nhtsa_vpic |
-| Acura | TSX |  | Car |  | nhtsa_vpic |
-| Acura | MDX |  | Car |  | nhtsa_vpic |
-| Acura | RLX |  | Car |  | nhtsa_vpic |
-| Acura | ILX |  | Car |  | nhtsa_vpic |
-| Acura | RSX |  | Car |  | nhtsa_vpic |
-| Acura | Integra |  | Car |  | nhtsa_vpic |
-| Acura | CL |  | Car |  | nhtsa_vpic |
-| Acura | Legend |  | Car |  | nhtsa_vpic |
-| Acura | TLX |  | Car |  | nhtsa_vpic |
-| Acura | SLX |  | Car |  | nhtsa_vpic |
-| Acura | Vigor |  | Car |  | nhtsa_vpic |
-| Acura | ADX |  | Car |  | nhtsa_vpic |
-| Lotus | Evora |  | Car |  | nhtsa_vpic |
-| Lotus | Elise |  | Car |  | nhtsa_vpic |
-| Lotus | Eleven |  | Car |  | nhtsa_vpic |
-| Lotus | Esprit |  | Car |  | nhtsa_vpic |
-| Lotus | Eagle |  | Car |  | nhtsa_vpic |
-| Lotus | Europa |  | Car |  | nhtsa_vpic |
-| Lotus | Monaco |  | Car |  | nhtsa_vpic |
-| Lotus | MEL |  | Car |  | nhtsa_vpic |
-| Lotus | Elite |  | Car |  | nhtsa_vpic |
-| Lotus | Eclat |  | Car |  | nhtsa_vpic |
-| Lotus | Elan |  | Car |  | nhtsa_vpic |
-| Lotus | Exige |  | Car |  | nhtsa_vpic |
-| Lotus | Spa |  | Car |  | nhtsa_vpic |
-| Lotus | 340R |  | Car |  | nhtsa_vpic |
-| Lotus | Monza |  | Car |  | nhtsa_vpic |
-| Lotus | 2-Eleven |  | Car |  | nhtsa_vpic |
-| Lotus | Turbo Esprit |  | Car |  | nhtsa_vpic |
-| Lotus | Emira |  | Car |  | nhtsa_vpic |
-| Lotus | ELETRE |  | Car |  | nhtsa_vpic |
-| Holden | Volt |  | Car |  | nhtsa_vpic |
-| Holden | Equinox |  | Car |  | nhtsa_vpic |
-| Holden | Holden Trailers |  | Car |  | nhtsa_vpic |
-| Holden | Acadia |  | Car |  | nhtsa_vpic |
+| Karma | Karma |  | Car |  | nhtsa_vpic |
+| Karma | Atlantic |  | Car |  | nhtsa_vpic |
+| Karma | Revero |  | Car |  | nhtsa_vpic |
+| Karma | Revero GT |  | Car |  | nhtsa_vpic |
+| Karma | GS-6 |  | Car |  | nhtsa_vpic |
+| Karma | Kaveya |  | Car |  | nhtsa_vpic |
+| Karma | Gyesera |  | Car |  | nhtsa_vpic |
+| Bugatti | Veyron |  | Car |  | nhtsa_vpic |
+| Bugatti | EB110 |  | Car |  | nhtsa_vpic |
+| Bugatti | Chiron Pur Sport |  | Car |  | nhtsa_vpic |
+| Bugatti | Chiron Supersport |  | Car |  | nhtsa_vpic |
+| Bugatti | Mistral |  | Car |  | nhtsa_vpic |
+| Rolls-Royce | Phantom |  | Car | United Kingdom | nhtsa_vpic |
+| Rolls-Royce | Ghost |  | Car | United Kingdom | nhtsa_vpic |
+| Rolls-Royce | Wraith |  | Car | United Kingdom | nhtsa_vpic |
+| Rolls-Royce | Silver Dawn |  | Car | United Kingdom | nhtsa_vpic |
+| Rolls-Royce | Silver Spur |  | Car | United Kingdom | nhtsa_vpic |
+| Rolls-Royce | Silver Spirit |  | Car | United Kingdom | nhtsa_vpic |
+| Rolls-Royce | Touring Limousine |  | Car | United Kingdom | nhtsa_vpic |
+| Rolls-Royce | Corniche |  | Car | United Kingdom | nhtsa_vpic |
+| Rolls-Royce | Park Ward |  | Car | United Kingdom | nhtsa_vpic |
+| Rolls-Royce | Silver Seraph |  | Car | United Kingdom | nhtsa_vpic |
+| Rolls-Royce | Dawn |  | Car | United Kingdom | nhtsa_vpic |
+| Rolls-Royce | Camargue |  | Car | United Kingdom | nhtsa_vpic |
+| Rolls-Royce | Cullinan |  | Car | United Kingdom | nhtsa_vpic |
+| Rolls-Royce | Flying Spur |  | Car | United Kingdom | nhtsa_vpic |
+| Rolls-Royce | Spectre |  | Car | United Kingdom | nhtsa_vpic |
 | Subaru | Legacy |  | Car | Japan | nhtsa_vpic |
 | Subaru | Outback |  | Car | Japan | nhtsa_vpic |
 | Subaru | Forester |  | Car | Japan | nhtsa_vpic |
@@ -2420,38 +2605,23 @@ HTTP 403 from NHTSA vPIC is recorded in source health and is not treated as miss
 | Subaru | Solterra |  | Car | Japan | nhtsa_vpic |
 | Subaru | Trailseeker |  | Car | Japan | nhtsa_vpic |
 | Subaru | Uncharted |  | Car | Japan | nhtsa_vpic |
-| Saab | 9-3 |  | Car |  | nhtsa_vpic |
-| Saab | 9-5 |  | Car |  | nhtsa_vpic |
-| Saab | 9-4x |  | Car |  | nhtsa_vpic |
-| Saab | 9-7X |  | Car |  | nhtsa_vpic |
-| Saab | 900 |  | Car |  | nhtsa_vpic |
-| Saab | 9000 |  | Car |  | nhtsa_vpic |
-| Saab | 9-2X |  | Car |  | nhtsa_vpic |
-| Bugatti | Veyron |  | Car |  | nhtsa_vpic |
-| Bugatti | EB110 |  | Car |  | nhtsa_vpic |
-| Bugatti | Chiron Pur Sport |  | Car |  | nhtsa_vpic |
-| Bugatti | Chiron Supersport |  | Car |  | nhtsa_vpic |
-| Bugatti | Mistral |  | Car |  | nhtsa_vpic |
-| Lancia | Thema |  | Car |  | nhtsa_vpic |
-| Lancia | Flavia |  | Car |  | nhtsa_vpic |
-| Lancia | RTL53 |  | Car |  | nhtsa_vpic |
-| Rolls-Royce | Phantom |  | Car | United Kingdom | nhtsa_vpic |
-| Rolls-Royce | Ghost |  | Car | United Kingdom | nhtsa_vpic |
-| Rolls-Royce | Wraith |  | Car | United Kingdom | nhtsa_vpic |
-| Rolls-Royce | Silver Dawn |  | Car | United Kingdom | nhtsa_vpic |
-| Rolls-Royce | Silver Spur |  | Car | United Kingdom | nhtsa_vpic |
-| Rolls-Royce | Silver Spirit |  | Car | United Kingdom | nhtsa_vpic |
-| Rolls-Royce | Touring Limousine |  | Car | United Kingdom | nhtsa_vpic |
-| Rolls-Royce | Corniche |  | Car | United Kingdom | nhtsa_vpic |
-| Rolls-Royce | Park Ward |  | Car | United Kingdom | nhtsa_vpic |
-| Rolls-Royce | Silver Seraph |  | Car | United Kingdom | nhtsa_vpic |
-| Rolls-Royce | Dawn |  | Car | United Kingdom | nhtsa_vpic |
-| Rolls-Royce | Camargue |  | Car | United Kingdom | nhtsa_vpic |
-| Rolls-Royce | Cullinan |  | Car | United Kingdom | nhtsa_vpic |
-| Rolls-Royce | Flying Spur |  | Car | United Kingdom | nhtsa_vpic |
-| Rolls-Royce | Spectre |  | Car | United Kingdom | nhtsa_vpic |
-| Ac Propulsion | eBox |  | Car |  | nhtsa_vpic |
-| Ac Propulsion | tZero |  | Car |  | nhtsa_vpic |
+| Th!Nk | Neighbor |  | Car |  | nhtsa_vpic |
+| Th!Nk | City |  | Car |  | nhtsa_vpic |
+| Genesis | G80 |  | Car |  | nhtsa_vpic |
+| Genesis | G90 |  | Car |  | nhtsa_vpic |
+| Genesis | Genesis Supreme |  | Car |  | nhtsa_vpic |
+| Genesis | Envy |  | Car |  | nhtsa_vpic |
+| Genesis | Vortex |  | Car |  | nhtsa_vpic |
+| Genesis | Supreme |  | Car |  | nhtsa_vpic |
+| Genesis | Genesis |  | Car |  | nhtsa_vpic |
+| Genesis | Tahoe |  | Car |  | nhtsa_vpic |
+| Genesis | Genesis Trailers Inc. |  | Car |  | nhtsa_vpic |
+| Genesis | G70 |  | Car |  | nhtsa_vpic |
+| Genesis | GV70 |  | Car |  | nhtsa_vpic |
+| Genesis | GV60 |  | Car |  | nhtsa_vpic |
+| Genesis | GV60 Magma |  | Car |  | nhtsa_vpic |
+| Genesis | Genesis Lowering Technology |  | Car |  | nhtsa_vpic |
+| Genesis | GV90 |  | Car |  | nhtsa_vpic |
 | Maserati | Quattroporte |  | Car |  | nhtsa_vpic |
 | Maserati | Granturismo |  | Car |  | nhtsa_vpic |
 | Maserati | Coupe |  | Car |  | nhtsa_vpic |
@@ -2466,145 +2636,9 @@ HTTP 403 from NHTSA vPIC is recorded in source health and is not treated as miss
 | Maserati | Grecale |  | Car |  | nhtsa_vpic |
 | Maserati | Grancabrio |  | Car |  | nhtsa_vpic |
 | Maserati | MCPura |  | Car |  | nhtsa_vpic |
-| Alfa Romeo | 4C |  | Car |  | nhtsa_vpic |
-| Alfa Romeo | 8C Competizione Spider |  | Car |  | nhtsa_vpic |
-| Alfa Romeo | 164 |  | Car |  | nhtsa_vpic |
-| Alfa Romeo | Giulia (952) |  | Car |  | nhtsa_vpic |
-| Alfa Romeo | Spider |  | Car |  | nhtsa_vpic |
-| Alfa Romeo | Milano |  | Car |  | nhtsa_vpic |
-| Alfa Romeo | GTV6 |  | Car |  | nhtsa_vpic |
-| Alfa Romeo | Stelvio |  | Car |  | nhtsa_vpic |
-| Alfa Romeo | Tonale |  | Car |  | nhtsa_vpic |
-| Triumph | Trophy |  | Car |  | nhtsa_vpic |
-| Triumph | Daytona 675 R |  | Car |  | nhtsa_vpic |
-| Triumph | Trident |  | Car |  | nhtsa_vpic |
-| Triumph | Sprint |  | Car |  | nhtsa_vpic |
-| Triumph | Tiger |  | Car |  | nhtsa_vpic |
-| Triumph | Adventurer |  | Car |  | nhtsa_vpic |
-| Triumph | Thunderbird |  | Car |  | nhtsa_vpic |
-| Triumph | Speed Four |  | Car |  | nhtsa_vpic |
-| Triumph | America |  | Car |  | nhtsa_vpic |
-| Triumph | Bonneville |  | Car |  | nhtsa_vpic |
-| Triumph | SpeedMaster |  | Car |  | nhtsa_vpic |
-| Triumph | Scrambler |  | Car |  | nhtsa_vpic |
-| Triumph | Thruxton |  | Car |  | nhtsa_vpic |
-| Triumph | Rocket III |  | Car |  | nhtsa_vpic |
-| Triumph | Street Triple |  | Car |  | nhtsa_vpic |
-| Triumph | TT600 |  | Car |  | nhtsa_vpic |
-| Triumph | Street Twin |  | Car |  | nhtsa_vpic |
-| Triumph | Street Cup |  | Car |  | nhtsa_vpic |
-| Triumph | TR7 |  | Car |  | nhtsa_vpic |
-| Triumph | TR8 |  | Car |  | nhtsa_vpic |
-| Triumph | Street Scrambler |  | Car |  | nhtsa_vpic |
-| Triumph | Speed Twin |  | Car |  | nhtsa_vpic |
-| Triumph | Explorer |  | Car |  | nhtsa_vpic |
-| Triumph | Speed Triple |  | Car |  | nhtsa_vpic |
-| Triumph | Rocket 3 R/GT |  | Car |  | nhtsa_vpic |
-| Triumph | Daytona |  | Car |  | nhtsa_vpic |
-| Triumph | TRIUMPH TRAILERS |  | Car |  | nhtsa_vpic |
-| Triumph | Daytona 660 |  | Car |  | nhtsa_vpic |
-| Triumph | Rocket 3 Storm R/GT |  | Car |  | nhtsa_vpic |
-| Triumph | Tiger Sport |  | Car |  | nhtsa_vpic |
-| Triumph | Bobber TFC |  | Car |  | nhtsa_vpic |
-| Triumph | TF250-X |  | Car |  | nhtsa_vpic |
-| Triumph | TF450-RC Edition |  | Car |  | nhtsa_vpic |
-| Triumph | Tiger 900 |  | Car |  | nhtsa_vpic |
-| Triumph | Tiger 1200 |  | Car |  | nhtsa_vpic |
-| Triumph | Tiger Sport 660 |  | Car |  | nhtsa_vpic |
-| Triumph | Tiger Sport 800 |  | Car |  | nhtsa_vpic |
-| Triumph | Tiger 850 Sport |  | Car |  | nhtsa_vpic |
-| Triumph | Trident 660 |  | Car |  | nhtsa_vpic |
-| Triumph | Trident 800 |  | Car |  | nhtsa_vpic |
-| Triumph | Speed Twin 1200 |  | Car |  | nhtsa_vpic |
-| Triumph | Speed Twin 900 |  | Car |  | nhtsa_vpic |
-| Triumph | Speed Triple 1200 |  | Car |  | nhtsa_vpic |
-| Triumph | Speed 400 |  | Car |  | nhtsa_vpic |
-| Triumph | Scrambler 400 X |  | Car |  | nhtsa_vpic |
-| Triumph | Scrambler 400XC |  | Car |  | nhtsa_vpic |
-| Triumph | Scrambler 1200 X |  | Car |  | nhtsa_vpic |
-| Triumph | Scrambler 1200 XE |  | Car |  | nhtsa_vpic |
-| Triumph | Scrambler 900 |  | Car |  | nhtsa_vpic |
-| Triumph | Street Triple R |  | Car |  | nhtsa_vpic |
-| Triumph | Street Triple RS |  | Car |  | nhtsa_vpic |
-| Triumph | Street Triple Moto2TM Edition |  | Car |  | nhtsa_vpic |
-| Triumph | Bonneville T100 |  | Car |  | nhtsa_vpic |
-| Triumph | Bonneville T120 |  | Car |  | nhtsa_vpic |
-| Triumph | Bonneville Speedmaster |  | Car |  | nhtsa_vpic |
-| Triumph | Bonneville Bobber |  | Car |  | nhtsa_vpic |
-| Triumph | Thruxton 400 |  | Car |  | nhtsa_vpic |
-| Triumph | Tracker 400 |  | Car |  | nhtsa_vpic |
-| Triumph | Thruxton RS |  | Car |  | nhtsa_vpic |
-| Triumph | Speed Triple 1200 RS |  | Car |  | nhtsa_vpic |
-| Triumph | Speed Triple 1200 RR |  | Car |  | nhtsa_vpic |
-| Triumph | Speed Triple 1200 RX |  | Car |  | nhtsa_vpic |
-| Triumph | Tiger 1200 GT |  | Car |  | nhtsa_vpic |
-| Triumph | Tiger 900 GT |  | Car |  | nhtsa_vpic |
-| Triumph | Tiger 900 Rally |  | Car |  | nhtsa_vpic |
-| Triumph | Tiger 1200 Rally |  | Car |  | nhtsa_vpic |
-| Triumph | Street Triple Moto2 Edition |  | Car |  | nhtsa_vpic |
-| Triumph | Rocket 3 GT |  | Car |  | nhtsa_vpic |
-| Triumph | Rocket 3 R |  | Car |  | nhtsa_vpic |
-| Triumph | Scrambler 1200 XC |  | Car |  | nhtsa_vpic |
-| Triumph | Rocket 3 |  | Car |  | nhtsa_vpic |
-| Triumph | Daytona Moto2 765 |  | Car |  | nhtsa_vpic |
-| Triumph | Street Triple S |  | Car |  | nhtsa_vpic |
-| Triumph | Thunderbird Storm |  | Car |  | nhtsa_vpic |
-| Triumph | Thunderbird Commander |  | Car |  | nhtsa_vpic |
-| Triumph | Thunderbird LT |  | Car |  | nhtsa_vpic |
-| Triumph | Thruxton R |  | Car |  | nhtsa_vpic |
-| Triumph | Tiger 800 |  | Car |  | nhtsa_vpic |
-| Triumph | Speed Triple S |  | Car |  | nhtsa_vpic |
-| Triumph | Speed Triple R |  | Car |  | nhtsa_vpic |
-| Triumph | Speed Triple RS |  | Car |  | nhtsa_vpic |
-| Triumph | Daytona 675 |  | Car |  | nhtsa_vpic |
-| Triumph | Trophy 900 |  | Car |  | nhtsa_vpic |
-| Triumph | Trophy 1200 |  | Car |  | nhtsa_vpic |
-| Triumph | Daytona 900 |  | Car |  | nhtsa_vpic |
-| Triumph | Daytona 1200 |  | Car |  | nhtsa_vpic |
-| Triumph | Daytona Super III |  | Car |  | nhtsa_vpic |
-| Triumph | Trident 900 |  | Car |  | nhtsa_vpic |
-| Triumph | Trident 750 |  | Car |  | nhtsa_vpic |
-| Triumph | Legend 750 |  | Car |  | nhtsa_vpic |
-| Triumph | Legend TT |  | Car |  | nhtsa_vpic |
-| Triumph | Sprint ST |  | Car |  | nhtsa_vpic |
-| Triumph | Sprint RS |  | Car |  | nhtsa_vpic |
-| Triumph | Daytona 600 |  | Car |  | nhtsa_vpic |
-| Triumph | Daytona 650 |  | Car |  | nhtsa_vpic |
-| Triumph | Thruxton 1200 |  | Car |  | nhtsa_vpic |
-| Triumph | Thruxton 1200R |  | Car |  | nhtsa_vpic |
-| Triumph | Street Twin 900 |  | Car |  | nhtsa_vpic |
-| Triumph | Speed Triple 1050 |  | Car |  | nhtsa_vpic |
-| Triumph | Speed Triple 1050R |  | Car |  | nhtsa_vpic |
-| Triumph | Speedmaster 900 |  | Car |  | nhtsa_vpic |
-| Creative Coachworks | Creative Coachworks |  | Car |  | nhtsa_vpic |
-| Creative Coachworks | Baron Automobile Line |  | Car |  | nhtsa_vpic |
-| Buick | LaCrosse |  | Car |  | nhtsa_vpic |
-| Buick | Regal |  | Car |  | nhtsa_vpic |
-| Buick | Verano |  | Car |  | nhtsa_vpic |
-| Buick | Enclave |  | Car |  | nhtsa_vpic |
-| Buick | Encore |  | Car |  | nhtsa_vpic |
-| Buick | Lucerne |  | Car |  | nhtsa_vpic |
-| Buick | Allure |  | Car |  | nhtsa_vpic |
-| Buick | Terraza |  | Car |  | nhtsa_vpic |
-| Buick | Rainier |  | Car |  | nhtsa_vpic |
-| Buick | Rendezvous |  | Car |  | nhtsa_vpic |
-| Buick | Park Avenue |  | Car |  | nhtsa_vpic |
-| Buick | LeSabre |  | Car |  | nhtsa_vpic |
-| Buick | Century |  | Car |  | nhtsa_vpic |
-| Buick | Incomplete |  | Car |  | nhtsa_vpic |
-| Buick | Riviera |  | Car |  | nhtsa_vpic |
-| Buick | Skylark |  | Car |  | nhtsa_vpic |
-| Buick | Coachbuilder |  | Car |  | nhtsa_vpic |
-| Buick | Roadmaster |  | Car |  | nhtsa_vpic |
-| Buick | Cascada |  | Car |  | nhtsa_vpic |
-| Buick | Envision |  | Car |  | nhtsa_vpic |
-| Buick | Reatta |  | Car |  | nhtsa_vpic |
-| Buick | Electra |  | Car |  | nhtsa_vpic |
-| Buick | Skyhawk |  | Car |  | nhtsa_vpic |
-| Buick | Somerset |  | Car |  | nhtsa_vpic |
-| Buick | Regal TourX |  | Car |  | nhtsa_vpic |
-| Buick | Encore GX |  | Car |  | nhtsa_vpic |
-| Buick | Envista |  | Car |  | nhtsa_vpic |
+| Bakkura Mobility | Bakkura Mobility |  | Car |  | nhtsa_vpic |
+| Costin Sports Car | Sports car |  | Car |  | nhtsa_vpic |
+| Costin Sports Car | Racing Car |  | Car |  | nhtsa_vpic |
 | Lexus | GS |  | Car | Japan | nhtsa_vpic |
 | Lexus | LS |  | Car | Japan | nhtsa_vpic |
 | Lexus | SC |  | Car | Japan | nhtsa_vpic |
@@ -2622,300 +2656,6 @@ HTTP 403 from NHTSA vPIC is recorded in source health and is not treated as miss
 | Lexus | RZ |  | Car | Japan | nhtsa_vpic |
 | Lexus | TX |  | Car | Japan | nhtsa_vpic |
 | Lexus | TZ |  | Car | Japan | nhtsa_vpic |
-| Fiat | 500L |  | Car | Italy | nhtsa_vpic |
-| Fiat | Freemont |  | Car | Italy | nhtsa_vpic |
-| Fiat | 500X |  | Car | Italy | nhtsa_vpic |
-| Fiat | 124 Spider |  | Car | Italy | nhtsa_vpic |
-| Fiat | Spider 2000 |  | Car | Italy | nhtsa_vpic |
-| Fiat | X 1/9 |  | Car | Italy | nhtsa_vpic |
-| Fiat | Brava |  | Car | Italy | nhtsa_vpic |
-| Fiat | 500e |  | Car | Italy | nhtsa_vpic |
-| Fiat | Topolino |  | Car | Italy | nhtsa_vpic |
-| GMC | Acadia |  | Car | United States | nhtsa_vpic |
-| GMC | Savana |  | Car | United States | nhtsa_vpic |
-| GMC | Sierra |  | Car | United States | nhtsa_vpic |
-| GMC | Terrain |  | Car | United States | nhtsa_vpic |
-| GMC | Yukon |  | Car | United States | nhtsa_vpic |
-| GMC | Canyon |  | Car | United States | nhtsa_vpic |
-| GMC | Envoy |  | Car | United States | nhtsa_vpic |
-| GMC | Yukon XL |  | Car | United States | nhtsa_vpic |
-| GMC | W4 |  | Car | United States | nhtsa_vpic |
-| GMC | Safari |  | Car | United States | nhtsa_vpic |
-| GMC | Electric Vehicle |  | Car | United States | nhtsa_vpic |
-| GMC | GMT-400 |  | Car | United States | nhtsa_vpic |
-| GMC | Sonoma |  | Car | United States | nhtsa_vpic |
-| GMC | Suburban |  | Car | United States | nhtsa_vpic |
-| GMC | C/K Pickup |  | Car | United States | nhtsa_vpic |
-| GMC | Jimmy Utility |  | Car | United States | nhtsa_vpic |
-| GMC | T-Series |  | Car | United States | nhtsa_vpic |
-| GMC | C4 |  | Car | United States | nhtsa_vpic |
-| GMC | C5 |  | Car | United States | nhtsa_vpic |
-| GMC | C6 |  | Car | United States | nhtsa_vpic |
-| GMC | C7 |  | Car | United States | nhtsa_vpic |
-| GMC | C8 |  | Car | United States | nhtsa_vpic |
-| GMC | W5 |  | Car | United States | nhtsa_vpic |
-| GMC | W7 |  | Car | United States | nhtsa_vpic |
-| GMC | WCS |  | Car | United States | nhtsa_vpic |
-| GMC | WCM |  | Car | United States | nhtsa_vpic |
-| GMC | WCL |  | Car | United States | nhtsa_vpic |
-| GMC | WHS |  | Car | United States | nhtsa_vpic |
-| GMC | WHM |  | Car | United States | nhtsa_vpic |
-| GMC | WHL |  | Car | United States | nhtsa_vpic |
-| GMC | WB |  | Car | United States | nhtsa_vpic |
-| GMC | DS |  | Car | United States | nhtsa_vpic |
-| GMC | ACM |  | Car | United States | nhtsa_vpic |
-| GMC | ACL |  | Car | United States | nhtsa_vpic |
-| GMC | AT |  | Car | United States | nhtsa_vpic |
-| GMC | DK |  | Car | United States | nhtsa_vpic |
-| GMC | WCA |  | Car | United States | nhtsa_vpic |
-| GMC | WIA |  | Car | United States | nhtsa_vpic |
-| GMC | WIS |  | Car | United States | nhtsa_vpic |
-| GMC | WIM |  | Car | United States | nhtsa_vpic |
-| GMC | WIL |  | Car | United States | nhtsa_vpic |
-| GMC | WHR |  | Car | United States | nhtsa_vpic |
-| GMC | WHLB |  | Car | United States | nhtsa_vpic |
-| GMC | CACL |  | Car | United States | nhtsa_vpic |
-| GMC | FE |  | Car | United States | nhtsa_vpic |
-| GMC | CWG |  | Car | United States | nhtsa_vpic |
-| GMC | NE |  | Car | United States | nhtsa_vpic |
-| GMC | NR |  | Car | United States | nhtsa_vpic |
-| GMC | CNR |  | Car | United States | nhtsa_vpic |
-| GMC | WHEB |  | Car | United States | nhtsa_vpic |
-| GMC | W3 |  | Car | United States | nhtsa_vpic |
-| GMC | B7 |  | Car | United States | nhtsa_vpic |
-| GMC | W6 |  | Car | United States | nhtsa_vpic |
-| GMC | P6S |  | Car | United States | nhtsa_vpic |
-| GMC | D7 |  | Car | United States | nhtsa_vpic |
-| GMC | P Truck Forward |  | Car | United States | nhtsa_vpic |
-| GMC | Motorhome Chassis |  | Car | United States | nhtsa_vpic |
-| GMC | Cutaway Chassis |  | Car | United States | nhtsa_vpic |
-| GMC | S15 Utility |  | Car | United States | nhtsa_vpic |
-| GMC | Vandura |  | Car | United States | nhtsa_vpic |
-| GMC | Cutaway Van |  | Car | United States | nhtsa_vpic |
-| GMC | Rally |  | Car | United States | nhtsa_vpic |
-| GMC | Magna Van |  | Car | United States | nhtsa_vpic |
-| GMC | Typhoon |  | Car | United States | nhtsa_vpic |
-| GMC | Value Van |  | Car | United States | nhtsa_vpic |
-| GMC | Hi-Cube |  | Car | United States | nhtsa_vpic |
-| GMC | S7 |  | Car | United States | nhtsa_vpic |
-| GMC | Geo Tracker |  | Car | United States | nhtsa_vpic |
-| GMC | S6 |  | Car | United States | nhtsa_vpic |
-| GMC | Jimmy |  | Car | United States | nhtsa_vpic |
-| GMC | R Conventional |  | Car | United States | nhtsa_vpic |
-| GMC | V Conventional |  | Car | United States | nhtsa_vpic |
-| GMC | S15 Pickup |  | Car | United States | nhtsa_vpic |
-| GMC | Forward Control |  | Car | United States | nhtsa_vpic |
-| GMC | Aluminum Tilt |  | Car | United States | nhtsa_vpic |
-| GMC | Heavy Conventional |  | Car | United States | nhtsa_vpic |
-| GMC | Bus Chassis |  | Car | United States | nhtsa_vpic |
-| GMC | Caballero |  | Car | United States | nhtsa_vpic |
-| GMC | Transit Coach |  | Car | United States | nhtsa_vpic |
-| GMC | Articulated Coach |  | Car | United States | nhtsa_vpic |
-| GMC | Sierra HD |  | Car | United States | nhtsa_vpic |
-| GMC | Sierra Limited |  | Car | United States | nhtsa_vpic |
-| GMC | W3500/W4500 |  | Car | United States | nhtsa_vpic |
-| GMC | W5500/W5500 HD |  | Car | United States | nhtsa_vpic |
-| GMC | Hummer EV SUV |  | Car | United States | nhtsa_vpic |
-| GMC | Cruise Origin AV |  | Car | United States | nhtsa_vpic |
-| GMC | Hummer EV Pickup |  | Car | United States | nhtsa_vpic |
-| Ford | Crown Victoria |  | Car | United States | nhtsa_vpic |
-| Ford | Taurus |  | Car | United States | nhtsa_vpic |
-| Ford | E-150 |  | Car | United States | nhtsa_vpic |
-| Ford | Escape |  | Car | United States | nhtsa_vpic |
-| Ford | Expedition |  | Car | United States | nhtsa_vpic |
-| Ford | Explorer |  | Car | United States | nhtsa_vpic |
-| Ford | Flex |  | Car | United States | nhtsa_vpic |
-| Ford | Explorer Sport Trac |  | Car | United States | nhtsa_vpic |
-| Ford | F-250 |  | Car | United States | nhtsa_vpic |
-| Ford | F-350 |  | Car | United States | nhtsa_vpic |
-| Ford | F-450 |  | Car | United States | nhtsa_vpic |
-| Ford | F-550 |  | Car | United States | nhtsa_vpic |
-| Ford | F-650 |  | Car | United States | nhtsa_vpic |
-| Ford | F-750 |  | Car | United States | nhtsa_vpic |
-| Ford | Transit Connect |  | Car | United States | nhtsa_vpic |
-| Ford | E-250 |  | Car | United States | nhtsa_vpic |
-| Ford | E-350 |  | Car | United States | nhtsa_vpic |
-| Ford | E-450 |  | Car | United States | nhtsa_vpic |
-| Ford | Expedition MAX |  | Car | United States | nhtsa_vpic |
-| Ford | Thunderbird |  | Car | United States | nhtsa_vpic |
-| Ford | Five Hundred |  | Car | United States | nhtsa_vpic |
-| Ford | Excursion |  | Car | United States | nhtsa_vpic |
-| Ford | Freestyle |  | Car | United States | nhtsa_vpic |
-| Ford | Freestar |  | Car | United States | nhtsa_vpic |
-| Ford | Motorhome Chassis |  | Car | United States | nhtsa_vpic |
-| Ford | Taurus X |  | Car | United States | nhtsa_vpic |
-| Ford | Commercial Chassis |  | Car | United States | nhtsa_vpic |
-| Ford | C-Max |  | Car | United States | nhtsa_vpic |
-| Ford | Transit |  | Car | United States | nhtsa_vpic |
-| Ford | Affordable Aluminum |  | Car | United States | nhtsa_vpic |
-| Ford | Eagle Ford Tanks & Trailers LLC |  | Car | United States | nhtsa_vpic |
-| Ford | ZX2 |  | Car | United States | nhtsa_vpic |
-| Ford | Windstar |  | Car | United States | nhtsa_vpic |
-| Ford | E-550 |  | Car | United States | nhtsa_vpic |
-| Ford | B-750 |  | Car | United States | nhtsa_vpic |
-| Ford | F-800 |  | Car | United States | nhtsa_vpic |
-| Ford | Explorer Sport |  | Car | United States | nhtsa_vpic |
-| Ford | Milford Welding & Manufacturing Inc. |  | Car | United States | nhtsa_vpic |
-| Ford | Aspire |  | Car | United States | nhtsa_vpic |
-| Ford | Probe |  | Car | United States | nhtsa_vpic |
-| Ford | Contour |  | Car | United States | nhtsa_vpic |
-| Ford | Aerostar |  | Car | United States | nhtsa_vpic |
-| Ford | F-150 Heritage |  | Car | United States | nhtsa_vpic |
-| Ford | Waterford Tank and Fabrication, LTD |  | Car | United States | nhtsa_vpic |
-| Ford | Milford Pipe & Supply |  | Car | United States | nhtsa_vpic |
-| Ford | L8501 |  | Car | United States | nhtsa_vpic |
-| Ford | LT8501 |  | Car | United States | nhtsa_vpic |
-| Ford | L9501 |  | Car | United States | nhtsa_vpic |
-| Ford | LT9501 |  | Car | United States | nhtsa_vpic |
-| Ford | L8511 |  | Car | United States | nhtsa_vpic |
-| Ford | LT8511 |  | Car | United States | nhtsa_vpic |
-| Ford | L9511 |  | Car | United States | nhtsa_vpic |
-| Ford | LT9511 |  | Car | United States | nhtsa_vpic |
-| Ford | L8513 |  | Car | United States | nhtsa_vpic |
-| Ford | LT8513 |  | Car | United States | nhtsa_vpic |
-| Ford | L9513 |  | Car | United States | nhtsa_vpic |
-| Ford | LT9513 |  | Car | United States | nhtsa_vpic |
-| Ford | L9522 |  | Car | United States | nhtsa_vpic |
-| Ford | LT9522 |  | Car | United States | nhtsa_vpic |
-| Ford | A8513 |  | Car | United States | nhtsa_vpic |
-| Ford | AT8513 |  | Car | United States | nhtsa_vpic |
-| Ford | A9513 |  | Car | United States | nhtsa_vpic |
-| Ford | AT9513 |  | Car | United States | nhtsa_vpic |
-| Ford | A9522 |  | Car | United States | nhtsa_vpic |
-| Ford | AT9522 |  | Car | United States | nhtsa_vpic |
-| Ford | B800 |  | Car | United States | nhtsa_vpic |
-| Ford | F-Super Duty |  | Car | United States | nhtsa_vpic |
-| Ford | F-700 |  | Car | United States | nhtsa_vpic |
-| Ford | P700 |  | Car | United States | nhtsa_vpic |
-| Ford | P800 |  | Car | United States | nhtsa_vpic |
-| Ford | FT900 |  | Car | United States | nhtsa_vpic |
-| Ford | L8000 |  | Car | United States | nhtsa_vpic |
-| Ford | L9000 |  | Car | United States | nhtsa_vpic |
-| Ford | LL9000 |  | Car | United States | nhtsa_vpic |
-| Ford | LLA9000 |  | Car | United States | nhtsa_vpic |
-| Ford | LLS9000 |  | Car | United States | nhtsa_vpic |
-| Ford | LS8000 |  | Car | United States | nhtsa_vpic |
-| Ford | LS9000 |  | Car | United States | nhtsa_vpic |
-| Ford | LT8000 |  | Car | United States | nhtsa_vpic |
-| Ford | LT9000 |  | Car | United States | nhtsa_vpic |
-| Ford | LTS8000 |  | Car | United States | nhtsa_vpic |
-| Ford | LTS9000 |  | Car | United States | nhtsa_vpic |
-| Ford | LTL9000 |  | Car | United States | nhtsa_vpic |
-| Ford | LTLA9000 |  | Car | United States | nhtsa_vpic |
-| Ford | LTLS9000 |  | Car | United States | nhtsa_vpic |
-| Ford | LA8000 |  | Car | United States | nhtsa_vpic |
-| Ford | LA9000 |  | Car | United States | nhtsa_vpic |
-| Ford | LTA9000 |  | Car | United States | nhtsa_vpic |
-| Ford | LN7000 |  | Car | United States | nhtsa_vpic |
-| Ford | LN8000 |  | Car | United States | nhtsa_vpic |
-| Ford | LN9000 |  | Car | United States | nhtsa_vpic |
-| Ford | LNT8000 |  | Car | United States | nhtsa_vpic |
-| Ford | LNT9000 |  | Car | United States | nhtsa_vpic |
-| Ford | CF8000 |  | Car | United States | nhtsa_vpic |
-| Ford | CFT8000 |  | Car | United States | nhtsa_vpic |
-| Ford | CF7000 |  | Car | United States | nhtsa_vpic |
-| Ford | Fords Trailer Sales |  | Car | United States | nhtsa_vpic |
-| Ford | Festiva |  | Car | United States | nhtsa_vpic |
-| Ford | Low Cab Forward |  | Car | United States | nhtsa_vpic |
-| Ford | Tempo |  | Car | United States | nhtsa_vpic |
-| Ford | B600 |  | Car | United States | nhtsa_vpic |
-| Ford | B700 |  | Car | United States | nhtsa_vpic |
-| Ford | F-600 |  | Car | United States | nhtsa_vpic |
-| Ford | Recreational Vehicle |  | Car | United States | nhtsa_vpic |
-| Ford | F-590 |  | Car | United States | nhtsa_vpic |
-| Ford | P600 |  | Car | United States | nhtsa_vpic |
-| Ford | CL9000 |  | Car | United States | nhtsa_vpic |
-| Ford | CLT9000 |  | Car | United States | nhtsa_vpic |
-| Ford | FT800 |  | Car | United States | nhtsa_vpic |
-| Ford | CT8000 |  | Car | United States | nhtsa_vpic |
-| Ford | C800 |  | Car | United States | nhtsa_vpic |
-| Ford | C8000 |  | Car | United States | nhtsa_vpic |
-| Ford | Laser |  | Car | United States | nhtsa_vpic |
-| Ford | LTD |  | Car | United States | nhtsa_vpic |
-| Ford | Fairmont |  | Car | United States | nhtsa_vpic |
-| Ford | Granada |  | Car | United States | nhtsa_vpic |
-| Ford | Travel Park |  | Car | United States | nhtsa_vpic |
-| Ford | '34 |  | Car | United States | nhtsa_vpic |
-| Ford | CF6000 |  | Car | United States | nhtsa_vpic |
-| Ford | 1500 Foldaway |  | Car | United States | nhtsa_vpic |
-| Ford | B7000 |  | Car | United States | nhtsa_vpic |
-| Ford | C7000 |  | Car | United States | nhtsa_vpic |
-| Ford | F7000 |  | Car | United States | nhtsa_vpic |
-| Ford | F8000 |  | Car | United States | nhtsa_vpic |
-| Ford | FT8000 |  | Car | United States | nhtsa_vpic |
-| Ford | B6000 |  | Car | United States | nhtsa_vpic |
-| Ford | C600 |  | Car | United States | nhtsa_vpic |
-| Ford | C700 |  | Car | United States | nhtsa_vpic |
-| Ford | F6000 |  | Car | United States | nhtsa_vpic |
-| Ford | LN600 |  | Car | United States | nhtsa_vpic |
-| Ford | LN700 |  | Car | United States | nhtsa_vpic |
-| Ford | L800 |  | Car | United States | nhtsa_vpic |
-| Ford | LT800 |  | Car | United States | nhtsa_vpic |
-| Ford | LN800 |  | Car | United States | nhtsa_vpic |
-| Ford | LNT800 |  | Car | United States | nhtsa_vpic |
-| Ford | E-100 |  | Car | United States | nhtsa_vpic |
-| Ford | F-100 |  | Car | United States | nhtsa_vpic |
-| Ford | CT800 |  | Car | United States | nhtsa_vpic |
-| Ford | Swinford Mfg |  | Car | United States | nhtsa_vpic |
-| Ford | CRANFORD RADIATOR INC. |  | Car | United States | nhtsa_vpic |
-| Ford | Bradford Built |  | Car | United States | nhtsa_vpic |
-| Ford | Malibu Sedan |  | Car | United States | nhtsa_vpic |
-| Ford | Cordova Sedan |  | Car | United States | nhtsa_vpic |
-| Ford | Classic Sedan |  | Car | United States | nhtsa_vpic |
-| Ford | Bradford #1 |  | Car | United States | nhtsa_vpic |
-| Ford | Stafford's Trailers |  | Car | United States | nhtsa_vpic |
-| Ford | Medford Steel |  | Car | United States | nhtsa_vpic |
-| Ford | Expedition EL |  | Car | United States | nhtsa_vpic |
-| Ford | Affordable Trailers |  | Car | United States | nhtsa_vpic |
-| Ford | Maverick |  | Car | United States | nhtsa_vpic |
-| Ford | GT MKII |  | Car | United States | nhtsa_vpic |
-| Ford | Lyford Overland |  | Car | United States | nhtsa_vpic |
-| Isuzu | Trooper |  | Car |  | nhtsa_vpic |
-| Isuzu | Rodeo |  | Car |  | nhtsa_vpic |
-| Isuzu | VehiCross |  | Car |  | nhtsa_vpic |
-| Isuzu | NPR/NPR-HD |  | Car |  | nhtsa_vpic |
-| Isuzu | NQR/NRR |  | Car |  | nhtsa_vpic |
-| Isuzu | Ascender |  | Car |  | nhtsa_vpic |
-| Isuzu | Oasis |  | Car |  | nhtsa_vpic |
-| Isuzu | Pickup |  | Car |  | nhtsa_vpic |
-| Isuzu | Axiom |  | Car |  | nhtsa_vpic |
-| Isuzu | Rodeo/Amigo |  | Car |  | nhtsa_vpic |
-| Isuzu | i-280 |  | Car |  | nhtsa_vpic |
-| Isuzu | Hombre |  | Car |  | nhtsa_vpic |
-| Isuzu | T6F |  | Car |  | nhtsa_vpic |
-| Isuzu | T7F |  | Car |  | nhtsa_vpic |
-| Isuzu | T8F |  | Car |  | nhtsa_vpic |
-| Isuzu | FRR |  | Car |  | nhtsa_vpic |
-| Isuzu | NQR |  | Car |  | nhtsa_vpic |
-| Isuzu | 6000 Series Medium Duty |  | Car |  | nhtsa_vpic |
-| Isuzu | 7000 Series Medium Duty |  | Car |  | nhtsa_vpic |
-| Isuzu | NPR |  | Car |  | nhtsa_vpic |
-| Isuzu | H-Series |  | Car |  | nhtsa_vpic |
-| Isuzu | F6 |  | Car |  | nhtsa_vpic |
-| Isuzu | F7 |  | Car |  | nhtsa_vpic |
-| Isuzu | IMPULSE |  | Car |  | nhtsa_vpic |
-| Isuzu | I-Mark |  | Car |  | nhtsa_vpic |
-| Isuzu | FSR |  | Car |  | nhtsa_vpic |
-| Isuzu | FTR/FVR |  | Car |  | nhtsa_vpic |
-| Isuzu | FTR/FVR/EVR |  | Car |  | nhtsa_vpic |
-| Isuzu | Stylus |  | Car |  | nhtsa_vpic |
-| Isuzu | Trooper II |  | Car |  | nhtsa_vpic |
-| Isuzu | Amigo |  | Car |  | nhtsa_vpic |
-| Isuzu | NRR |  | Car |  | nhtsa_vpic |
-| Isuzu | Forward Control |  | Car |  | nhtsa_vpic |
-| Isuzu | Forward Control (for walk-in van) |  | Car |  | nhtsa_vpic |
-| Isuzu | 5000 Series Medium Duty |  | Car |  | nhtsa_vpic |
-| Isuzu | 4000 Series Medium Duty |  | Car |  | nhtsa_vpic |
-| Isuzu | Medium Front Engine Bus |  | Car |  | nhtsa_vpic |
-| Isuzu | Medium Rear Engine Bus |  | Car |  | nhtsa_vpic |
-| Isuzu | FTR |  | Car |  | nhtsa_vpic |
-| Isuzu | NPR-HD |  | Car |  | nhtsa_vpic |
-| Isuzu | NPR-XD |  | Car |  | nhtsa_vpic |
-| Isuzu | FVR |  | Car |  | nhtsa_vpic |
-| Isuzu | i-350 |  | Car |  | nhtsa_vpic |
-| Isuzu | i-290 |  | Car |  | nhtsa_vpic |
-| Isuzu | i-370 |  | Car |  | nhtsa_vpic |
-| Isuzu | REACH |  | Car |  | nhtsa_vpic |
 | Toyota | Scion xA |  | Car | Japan | nhtsa_vpic |
 | Toyota | Scion tC |  | Car | Japan | nhtsa_vpic |
 | Toyota | Prius |  | Car | Japan | nhtsa_vpic |
@@ -2970,576 +2710,10 @@ HTTP 403 from NHTSA vPIC is recorded in source health and is not treated as miss
 | Toyota | Crown Signia |  | Car | Japan | nhtsa_vpic |
 | Toyota | bZ |  | Car | Japan | nhtsa_vpic |
 | Toyota | bZ Woodland |  | Car | Japan | nhtsa_vpic |
-| Am General | MV-1 |  | Car |  | nhtsa_vpic |
-| Chevrolet | Aveo |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Caprice Police Vehicle |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Impala |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Malibu |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Sonic |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Spark |  | Car | United States | nhtsa_vpic |
-| Chevrolet | SS |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Volt |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Express |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Orlando |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Silverado |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Suburban |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Tahoe |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Traverse |  | Car | United States | nhtsa_vpic |
-| Chevrolet | City Express |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Geo Prizm |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Avalanche |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Matiz |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Colorado |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Optra |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Kalos |  | Car | United States | nhtsa_vpic |
-| Chevrolet | HHR |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Uplander |  | Car | United States | nhtsa_vpic |
-| Chevrolet | W4 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | W5 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Monte Carlo |  | Car | United States | nhtsa_vpic |
-| Chevrolet | SSR |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Epica |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Cavalier |  | Car | United States | nhtsa_vpic |
-| Chevrolet | U100 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | 3 ton |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Astro Van |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Venture |  | Car | United States | nhtsa_vpic |
-| Chevrolet | B7 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Lumina |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Alero |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Caprice |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Corsica |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Beretta |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Hearse/Limo |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Metro |  | Car | United States | nhtsa_vpic |
-| Chevrolet | GMT-400 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Military Truck |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Forward Control |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Trax |  | Car | United States | nhtsa_vpic |
-| Chevrolet | S-10 Pickup |  | Car | United States | nhtsa_vpic |
-| Chevrolet | C/K Pickup |  | Car | United States | nhtsa_vpic |
-| Chevrolet | P - Series |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Lumina APV |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Impala Limited |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Bolt EV |  | Car | United States | nhtsa_vpic |
-| Chevrolet | 3500HD |  | Car | United States | nhtsa_vpic |
-| Chevrolet | 5500HD |  | Car | United States | nhtsa_vpic |
-| Chevrolet | 3500/4500 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | 4500HD |  | Car | United States | nhtsa_vpic |
-| Chevrolet | 4500XD |  | Car | United States | nhtsa_vpic |
-| Chevrolet | 5500XD |  | Car | United States | nhtsa_vpic |
-| Chevrolet | T-Series |  | Car | United States | nhtsa_vpic |
-| Chevrolet | C4 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | C5 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | C6 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | C7 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | C8 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | W7 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Hearse/Limo Commercial Chassis |  | Car | United States | nhtsa_vpic |
-| Chevrolet | W3 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | W6 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | D7 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | P6S |  | Car | United States | nhtsa_vpic |
-| Chevrolet | P Truck Forward |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Celebrity |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Geo Spectrum |  | Car | United States | nhtsa_vpic |
-| Chevrolet | G-Series |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Cutaway Chassis |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Motorhome Chassis |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Hi-Cube |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Cutaway Van |  | Car | United States | nhtsa_vpic |
-| Chevrolet | S7 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Geo Sprint |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Nova |  | Car | United States | nhtsa_vpic |
-| Chevrolet | S6 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | R Conventional |  | Car | United States | nhtsa_vpic |
-| Chevrolet | V Conventional |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Citation |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Bus Chassis |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Heavy Conventional |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Aluminum Tilt |  | Car | United States | nhtsa_vpic |
-| Chevrolet | El Camino |  | Car | United States | nhtsa_vpic |
-| Chevrolet | LUV |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Malibu Classic |  | Car | United States | nhtsa_vpic |
-| Chevrolet | 3500 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | 4500 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Bolt Incomplete |  | Car | United States | nhtsa_vpic |
-| Chevrolet | FTR |  | Car | United States | nhtsa_vpic |
-| Chevrolet | 6500XD |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Silverado HD |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Silverado LD |  | Car | United States | nhtsa_vpic |
-| Chevrolet | 7500XD |  | Car | United States | nhtsa_vpic |
-| Chevrolet | W3500/W4500 |  | Car | United States | nhtsa_vpic |
-| Chevrolet | W5500/W5500 HD |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Silverado LTD |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Bolt EUV |  | Car | United States | nhtsa_vpic |
-| Chevrolet | 3500HG |  | Car | United States | nhtsa_vpic |
-| Chevrolet | 4500HG |  | Car | United States | nhtsa_vpic |
-| Chevrolet | 5500HG |  | Car | United States | nhtsa_vpic |
-| Chevrolet | 5500XG |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Traverse Limited |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Malibu Limited |  | Car | United States | nhtsa_vpic |
-| Chevrolet | BrightDrop |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Suburban HD |  | Car | United States | nhtsa_vpic |
-| Chevrolet | Bolt |  | Car | United States | nhtsa_vpic |
-| Dodge | Avenger |  | Car | United States | nhtsa_vpic |
-| Dodge | Challenger |  | Car | United States | nhtsa_vpic |
-| Dodge | Caliber |  | Car | United States | nhtsa_vpic |
-| Dodge | Viper |  | Car | United States | nhtsa_vpic |
-| Dodge | Ram |  | Car | United States | nhtsa_vpic |
-| Dodge | Journey |  | Car | United States | nhtsa_vpic |
-| Dodge | Nitro |  | Car | United States | nhtsa_vpic |
-| Dodge | Dakota |  | Car | United States | nhtsa_vpic |
-| Dodge | Caravan/Grand Caravan |  | Car | United States | nhtsa_vpic |
-| Dodge | Ram Chassis Cab |  | Car | United States | nhtsa_vpic |
-| Dodge | Dart |  | Car | United States | nhtsa_vpic |
-| Dodge | Sprinter |  | Car | United States | nhtsa_vpic |
-| Dodge | Durango |  | Car | United States | nhtsa_vpic |
-| Dodge | Chassis with Powertrain |  | Car | United States | nhtsa_vpic |
-| Dodge | Magnum |  | Car | United States | nhtsa_vpic |
-| Dodge | Dodgen Industries |  | Car | United States | nhtsa_vpic |
-| Dodge | Intrepid |  | Car | United States | nhtsa_vpic |
-| Dodge | Stratus |  | Car | United States | nhtsa_vpic |
-| Dodge | Neon |  | Car | United States | nhtsa_vpic |
-| Dodge | Colt |  | Car | United States | nhtsa_vpic |
-| Dodge | Stealth |  | Car | United States | nhtsa_vpic |
-| Dodge | Ramcharger |  | Car | United States | nhtsa_vpic |
-| Dodge | Ram Van |  | Car | United States | nhtsa_vpic |
-| Dodge | Ram Wagon |  | Car | United States | nhtsa_vpic |
-| Dodge | Spirit |  | Car | United States | nhtsa_vpic |
-| Dodge | Shadow |  | Car | United States | nhtsa_vpic |
-| Dodge | Dynasty |  | Car | United States | nhtsa_vpic |
-| Dodge | Daytona |  | Car | United States | nhtsa_vpic |
-| Dodge | Monaco |  | Car | United States | nhtsa_vpic |
-| Dodge | OMNI |  | Car | United States | nhtsa_vpic |
-| Dodge | Shelby Charger |  | Car | United States | nhtsa_vpic |
-| Dodge | ARIES |  | Car | United States | nhtsa_vpic |
-| Dodge | 600 |  | Car | United States | nhtsa_vpic |
-| Dodge | DIPLOMAT |  | Car | United States | nhtsa_vpic |
-| Dodge | LANCER |  | Car | United States | nhtsa_vpic |
-| Dodge | Conquest |  | Car | United States | nhtsa_vpic |
-| Dodge | 400 |  | Car | United States | nhtsa_vpic |
-| Dodge | Mirada |  | Car | United States | nhtsa_vpic |
-| Dodge | ST.REGIS |  | Car | United States | nhtsa_vpic |
-| Dodge | Caravan |  | Car | United States | nhtsa_vpic |
-| Dodge | Grand Caravan |  | Car | United States | nhtsa_vpic |
-| Dodge | RAM 50 |  | Car | United States | nhtsa_vpic |
-| Dodge | D-Series |  | Car | United States | nhtsa_vpic |
-| Dodge | W-Series |  | Car | United States | nhtsa_vpic |
-| Dodge | Raider |  | Car | United States | nhtsa_vpic |
-| Dodge | Mini Ram |  | Car | United States | nhtsa_vpic |
-| Dodge | Royal Mini Ram Van |  | Car | United States | nhtsa_vpic |
-| Dodge | D50 |  | Car | United States | nhtsa_vpic |
-| Dodge | Rampage |  | Car | United States | nhtsa_vpic |
-| Dodge | RD200 / RD250 |  | Car | United States | nhtsa_vpic |
-| Dodge | 580 Series |  | Car | United States | nhtsa_vpic |
-| Dodge | 480 Series |  | Car | United States | nhtsa_vpic |
-| Dodge | Hornet |  | Car | United States | nhtsa_vpic |
-| Daihatsu | Charade |  | Car | Japan | nhtsa_vpic |
-| Daihatsu | Rocky |  | Car | Japan | nhtsa_vpic |
-| Daihatsu | Low Speed Vehicle |  | Car | Japan | nhtsa_vpic |
-| Falcon | F-7 |  | Car |  | nhtsa_vpic |
-| Falcon | Falcon Road Maintenance Equipment |  | Car |  | nhtsa_vpic |
-| Falcon | Falcon Trailers |  | Car |  | nhtsa_vpic |
-| Falcon | Falcon Trailerworks |  | Car |  | nhtsa_vpic |
-| Falcon | Falcon Engineering & Mfg Co. |  | Car |  | nhtsa_vpic |
-| Falcon | Falcon Trailers LLC |  | Car |  | nhtsa_vpic |
-| Falcon | Model 1 |  | Car |  | nhtsa_vpic |
-| Falcon | Model 3 |  | Car |  | nhtsa_vpic |
-| Falcon | Model 6 |  | Car |  | nhtsa_vpic |
-| Falcon | Model 9 |  | Car |  | nhtsa_vpic |
-| Ev Innovations | 2 Door Wave |  | Car |  | nhtsa_vpic |
-| Ev Innovations | 4 Door Wave |  | Car |  | nhtsa_vpic |
-| Ev Innovations | 2 Door Inizio Sports Car |  | Car |  | nhtsa_vpic |
-| Ev Innovations | 2 Door Wave Truck |  | Car |  | nhtsa_vpic |
-| Ev Innovations | 4 Door Wave Truck |  | Car |  | nhtsa_vpic |
-| Ev Innovations | Motorcycle Wave |  | Car |  | nhtsa_vpic |
-| Ev Innovations | Custom Vehicle |  | Car |  | nhtsa_vpic |
-| Ev Innovations | Chopper |  | Car |  | nhtsa_vpic |
-| Ev Innovations | Liv Wise |  | Car |  | nhtsa_vpic |
-| Faw Jiaxing Happy Messenger | Faw Jianxing Happy Messenger |  | Car |  | nhtsa_vpic |
-| Saturn | Astra |  | Car |  | nhtsa_vpic |
-| Saturn | Sky |  | Car |  | nhtsa_vpic |
-| Saturn | Aura |  | Car |  | nhtsa_vpic |
-| Saturn | Vue |  | Car |  | nhtsa_vpic |
-| Saturn | Outlook |  | Car |  | nhtsa_vpic |
-| Saturn | Ion |  | Car |  | nhtsa_vpic |
-| Saturn | Relay |  | Car |  | nhtsa_vpic |
-| Saturn | L300 |  | Car |  | nhtsa_vpic |
-| Saturn | L200 |  | Car |  | nhtsa_vpic |
-| Saturn | SL |  | Car |  | nhtsa_vpic |
-| Saturn | SL1 |  | Car |  | nhtsa_vpic |
-| Saturn | SL2 |  | Car |  | nhtsa_vpic |
-| Saturn | SC1 |  | Car |  | nhtsa_vpic |
-| Saturn | SC2 |  | Car |  | nhtsa_vpic |
-| Saturn | LS |  | Car |  | nhtsa_vpic |
-| Saturn | SW1 |  | Car |  | nhtsa_vpic |
-| Saturn | SW2 |  | Car |  | nhtsa_vpic |
-| Saturn | LS1 |  | Car |  | nhtsa_vpic |
-| Saturn | LS2 |  | Car |  | nhtsa_vpic |
-| Saturn | LW2 |  | Car |  | nhtsa_vpic |
-| Saturn | LW1 |  | Car |  | nhtsa_vpic |
-| Saturn | LW200 |  | Car |  | nhtsa_vpic |
-| Saturn | LW300 |  | Car |  | nhtsa_vpic |
-| Saturn | SL3 |  | Car |  | nhtsa_vpic |
-| Saturn | SATURN2016 |  | Car |  | nhtsa_vpic |
-| Saturn | SATURN2019 |  | Car |  | nhtsa_vpic |
-| Saturn | Saturn Industries |  | Car |  | nhtsa_vpic |
-| Daewoo | LANOS |  | Car |  | nhtsa_vpic |
-| Daewoo | NUBIRA |  | Car |  | nhtsa_vpic |
-| Daewoo | LEGANZA |  | Car |  | nhtsa_vpic |
-| Daewoo | Laganza V-car |  | Car |  | nhtsa_vpic |
-| Daewoo | Leganza V-200 & variants/derivatives |  | Car |  | nhtsa_vpic |
-| Daewoo | G2X |  | Car |  | nhtsa_vpic |
-| American Motors | Eagle 30 |  | Car |  | nhtsa_vpic |
-| American Motors | Eagle 50 |  | Car |  | nhtsa_vpic |
-| American Motors | Concord |  | Car |  | nhtsa_vpic |
-| American Motors | Spirit |  | Car |  | nhtsa_vpic |
-| American Motors | Delaware American Motors LLC |  | Car |  | nhtsa_vpic |
-| Formula 1 Street Com | F1S |  | Car |  | nhtsa_vpic |
-| Formula 1 Street Com | FXS |  | Car |  | nhtsa_vpic |
-| Geo | Superior Trailers of Georgia |  | Car |  | nhtsa_vpic |
-| Geo | Middle Georgia Trailers |  | Car |  | nhtsa_vpic |
-| Geo | Metro |  | Car |  | nhtsa_vpic |
-| Geo | Storm |  | Car |  | nhtsa_vpic |
-| Geo | Prizm |  | Car |  | nhtsa_vpic |
-| Geo | 505 |  | Car |  | nhtsa_vpic |
-| Geo | 405 |  | Car |  | nhtsa_vpic |
-| Geo | Tracker |  | Car |  | nhtsa_vpic |
-| Geo | 604 |  | Car |  | nhtsa_vpic |
-| Geo | 504 |  | Car |  | nhtsa_vpic |
-| Geo | Southwest Georgia Wholesale Builders Supply, Inc. |  | Car |  | nhtsa_vpic |
-| Geo | West Georgia Mobile Hydraulic, Inc. |  | Car |  | nhtsa_vpic |
-| Geo | Georgia Wholesale Trailers |  | Car |  | nhtsa_vpic |
-| Geo | Sprint |  | Car |  | nhtsa_vpic |
-| Geo | Spectrum |  | Car |  | nhtsa_vpic |
-| Geo | Speedfight2 |  | Car |  | nhtsa_vpic |
-| Geo | Vivacity |  | Car |  | nhtsa_vpic |
-| Geo | Looxor |  | Car |  | nhtsa_vpic |
-| Geo | Trekker |  | Car |  | nhtsa_vpic |
-| Geo | Simmons |  | Car |  | nhtsa_vpic |
-| Geo | Chateau |  | Car |  | nhtsa_vpic |
-| Geo | Haley20 |  | Car |  | nhtsa_vpic |
-| Geo | Ellis |  | Car |  | nhtsa_vpic |
-| Geo | George P. Johnson Travel Trailer |  | Car |  | nhtsa_vpic |
-| Geo | Cargo |  | Car |  | nhtsa_vpic |
-| Geo | Open |  | Car |  | nhtsa_vpic |
-| Geo | Round Front |  | Car |  | nhtsa_vpic |
-| Geo | V Nose |  | Car |  | nhtsa_vpic |
-| Geo | Georgia LSV |  | Car |  | nhtsa_vpic |
-| Fortunesport Ves | Rt.C |  | Car |  | nhtsa_vpic |
-| Fortunesport Ves | Rk.S |  | Car |  | nhtsa_vpic |
-| Fortunesport Ves | Rt.S |  | Car |  | nhtsa_vpic |
-| Fortunesport Ves | Rt.V |  | Car |  | nhtsa_vpic |
-| Fortunesport Ves | Rt.X |  | Car |  | nhtsa_vpic |
-| Aas | Trophy Edition |  | Car |  | nhtsa_vpic |
-| Aas | Sport Edition |  | Car |  | nhtsa_vpic |
-| Aas | Performance Edition |  | Car |  | nhtsa_vpic |
-| Aas | Race Edition |  | Car |  | nhtsa_vpic |
-| Aas | Euro Edition |  | Car |  | nhtsa_vpic |
-| Aas | Gt Malan |  | Car |  | nhtsa_vpic |
-| Aas | Kaase Trailers, LLC. |  | Car |  | nhtsa_vpic |
-| Aas | Cary Faas Racing dba Cfrinc |  | Car |  | nhtsa_vpic |
-| Equus Automotive | Equus Passenger Car |  | Car |  | nhtsa_vpic |
-| Electric Mobile Cars | Electric Mobile Cars |  | Car |  | nhtsa_vpic |
 | Avera Motors | Open Top |  | Car |  | nhtsa_vpic |
 | Avera Motors | Crossover |  | Car |  | nhtsa_vpic |
 | Avera Motors | Coupe |  | Car |  | nhtsa_vpic |
 | Avera Motors | Roadster |  | Car |  | nhtsa_vpic |
-| Bakkura Mobility | Bakkura Mobility |  | Car |  | nhtsa_vpic |
-| Th!Nk | Neighbor |  | Car |  | nhtsa_vpic |
-| Th!Nk | City |  | Car |  | nhtsa_vpic |
-| Coda | CODA |  | Car |  | nhtsa_vpic |
-| Contemporary Classic Cars (Ccc) | Ravenhawk |  | Car |  | nhtsa_vpic |
-| Koenigsegg | Koenigsegg Automotive |  | Car |  | nhtsa_vpic |
-| Koenigsegg | One:1 |  | Car |  | nhtsa_vpic |
-| Koenigsegg | Regera |  | Car |  | nhtsa_vpic |
-| Koenigsegg | Jesko |  | Car |  | nhtsa_vpic |
-| Koenigsegg | CC850 |  | Car |  | nhtsa_vpic |
-| BYD | e6 |  | Car | China | nhtsa_vpic |
-| BYD | eBUS |  | Car | China | nhtsa_vpic |
-| BYD | Electric Bus |  | Car | China | nhtsa_vpic |
-| BYD | Electric Truck |  | Car | China | nhtsa_vpic |
-| BYD | Electric Truck Chassis |  | Car | China | nhtsa_vpic |
-| BYD | Fuel Cell Truck |  | Car | China | nhtsa_vpic |
-| BYD | Fuel Cell Truck Chassis |  | Car | China | nhtsa_vpic |
-| BYD | Electric Bus Chassis |  | Car | China | nhtsa_vpic |
-| BYD | Fuel Cell Bus |  | Car | China | nhtsa_vpic |
-| BYD | Fuel Cell Bus Chassis |  | Car | China | nhtsa_vpic |
-| BYD | Electric Truck Tractor |  | Car | China | nhtsa_vpic |
-| BYD | Fuel Cell Truck Tractor |  | Car | China | nhtsa_vpic |
-| BYD | K7M |  | Car | China | nhtsa_vpic |
-| BYD | K7MER |  | Car | China | nhtsa_vpic |
-| BYD | K8M |  | Car | China | nhtsa_vpic |
-| BYD | K9M |  | Car | China | nhtsa_vpic |
-| BYD | K9MD |  | Car | China | nhtsa_vpic |
-| BYD | K11M |  | Car | China | nhtsa_vpic |
-| BYD | C8M |  | Car | China | nhtsa_vpic |
-| BYD | C8MS |  | Car | China | nhtsa_vpic |
-| BYD | C10M |  | Car | China | nhtsa_vpic |
-| BYD | C10MS |  | Car | China | nhtsa_vpic |
-| BYD | Type-A Electric School Bus |  | Car | China | nhtsa_vpic |
-| BYD | Type-C Electric School Bus |  | Car | China | nhtsa_vpic |
-| BYD | Type-D Electric School Bus |  | Car | China | nhtsa_vpic |
-| BYD | 6F/6R |  | Car | China | nhtsa_vpic |
-| BYD | 8TT |  | Car | China | nhtsa_vpic |
-| BYD | 8Y |  | Car | China | nhtsa_vpic |
-| BYD | Achiever |  | Car | China | nhtsa_vpic |
-| BYD | Creator |  | Car | China | nhtsa_vpic |
-| BYD | Dreamer |  | Car | China | nhtsa_vpic |
-| BYD | 8R |  | Car | China | nhtsa_vpic |
-| Kandi | Kandi Steel LLC dba Kandi Steel |  | Car |  | nhtsa_vpic |
-| Kandi | K10 Roadster |  | Car |  | nhtsa_vpic |
-| Kandi | K11 Panda |  | Car |  | nhtsa_vpic |
-| Kandi | K12 City Beauty |  | Car |  | nhtsa_vpic |
-| Kandi | K13 Urban Cowboy |  | Car |  | nhtsa_vpic |
-| Kandi | K17A |  | Car |  | nhtsa_vpic |
-| Kandi | K28 |  | Car |  | nhtsa_vpic |
-| Kandi | K23-300 |  | Car |  | nhtsa_vpic |
-| Kandi | K27-300 |  | Car |  | nhtsa_vpic |
-| Kandi | K28-300 |  | Car |  | nhtsa_vpic |
-| Kandi | K30 |  | Car |  | nhtsa_vpic |
-| Kandi | K22 |  | Car |  | nhtsa_vpic |
-| Kandi | Single-row Passenger Cab |  | Car |  | nhtsa_vpic |
-| Kandi | Double-row Passenger Cab |  | Car |  | nhtsa_vpic |
-| Kandi | KD08 |  | Car |  | nhtsa_vpic |
-| Kandi | Closed Body |  | Car |  | nhtsa_vpic |
-| Kandi | Convertible Vehicles |  | Car |  | nhtsa_vpic |
-| Kandi | KANDI |  | Car |  | nhtsa_vpic |
-| Kepler Motors | Motion |  | Car |  | nhtsa_vpic |
-| Making You Mobile | Mizer G4 |  | Car |  | nhtsa_vpic |
-| McLaren | MP4-12C |  | Car | United Kingdom | nhtsa_vpic |
-| McLaren | P1 |  | Car | United Kingdom | nhtsa_vpic |
-| McLaren | Luggage Trailer |  | Car | United Kingdom | nhtsa_vpic |
-| McLaren | 625C |  | Car | United Kingdom | nhtsa_vpic |
-| McLaren | 650S |  | Car | United Kingdom | nhtsa_vpic |
-| McLaren | 675LT |  | Car | United Kingdom | nhtsa_vpic |
-| McLaren | 540C |  | Car | United Kingdom | nhtsa_vpic |
-| McLaren | 570S |  | Car | United Kingdom | nhtsa_vpic |
-| McLaren | 570GT |  | Car | United Kingdom | nhtsa_vpic |
-| McLaren | 600LT |  | Car | United Kingdom | nhtsa_vpic |
-| McLaren | SENNA |  | Car | United Kingdom | nhtsa_vpic |
-| McLaren | SENNA GTR |  | Car | United Kingdom | nhtsa_vpic |
-| McLaren | GT |  | Car | United Kingdom | nhtsa_vpic |
-| McLaren | 620R |  | Car | United Kingdom | nhtsa_vpic |
-| McLaren | 765LT |  | Car | United Kingdom | nhtsa_vpic |
-| McLaren | ELVA |  | Car | United Kingdom | nhtsa_vpic |
-| McLaren | Artura |  | Car | United Kingdom | nhtsa_vpic |
-| McLaren | 750S |  | Car | United Kingdom | nhtsa_vpic |
-| McLaren | GTS |  | Car | United Kingdom | nhtsa_vpic |
-| Mycar | CV .2 |  | Car |  | nhtsa_vpic |
-| Eagle | Eagle Welding & Machine |  | Car |  | nhtsa_vpic |
-| Eagle | Eagle Craft, INC. |  | Car |  | nhtsa_vpic |
-| Eagle | Eagle Erectors INC. |  | Car |  | nhtsa_vpic |
-| Eagle | Eagle Ford Tanks & Trailers LLC |  | Car |  | nhtsa_vpic |
-| Eagle | Eagle Head Lifts |  | Car |  | nhtsa_vpic |
-| Eagle | Eagle Trailer CO., INC |  | Car |  | nhtsa_vpic |
-| Eagle | Eagle Trailer Manufacturing |  | Car |  | nhtsa_vpic |
-| Eagle | Eagle Trailer Sales |  | Car |  | nhtsa_vpic |
-| Eagle | American Eagle Trailers, Inc. |  | Car |  | nhtsa_vpic |
-| Eagle | Summit |  | Car |  | nhtsa_vpic |
-| Eagle | Talon |  | Car |  | nhtsa_vpic |
-| Eagle | Vision |  | Car |  | nhtsa_vpic |
-| Eagle | Suzhou Eagle Electric Vehicle |  | Car |  | nhtsa_vpic |
-| Eagle | War Eagle Motorcycles |  | Car |  | nhtsa_vpic |
-| Eagle | SILVER EAGLE BUS MANUFACTURING |  | Car |  | nhtsa_vpic |
-| Eagle | SILVER EAGLE MANUFACTURING |  | Car |  | nhtsa_vpic |
-| Eagle | SILVER EAGLE MANUFACTURING COMPANY |  | Car |  | nhtsa_vpic |
-| Eagle | Iron Eagle Motorcycles |  | Car |  | nhtsa_vpic |
-| Eagle | Iron Eagle Trailers, Inc. |  | Car |  | nhtsa_vpic |
-| Eagle | Double Eagle USA |  | Car |  | nhtsa_vpic |
-| Eagle | Eagle Trailers |  | Car |  | nhtsa_vpic |
-| Eagle | Chariot Eagle West |  | Car |  | nhtsa_vpic |
-| Eagle | Eagle Trailers LLC |  | Car |  | nhtsa_vpic |
-| Eagle | 2000 GTX |  | Car |  | nhtsa_vpic |
-| Eagle | PREMIER |  | Car |  | nhtsa_vpic |
-| Eagle | VISTA |  | Car |  | nhtsa_vpic |
-| Eagle | Hawkeye Eagle |  | Car |  | nhtsa_vpic |
-| Eagle | Eagle Trailers Inc |  | Car |  | nhtsa_vpic |
-| Eagle | SILVER EAGLE COACH, INC. |  | Car |  | nhtsa_vpic |
-| Eagle | Predator Eagle |  | Car |  | nhtsa_vpic |
-| Eagle | Predator |  | Car |  | nhtsa_vpic |
-| Eagle | MEDALLION |  | Car |  | nhtsa_vpic |
-| Eagle | EAGLE BRIDGE |  | Car |  | nhtsa_vpic |
-| Eagle | PELICAN HOPPER |  | Car |  | nhtsa_vpic |
-| Eagle | Eagle Car Carriers |  | Car |  | nhtsa_vpic |
-| Eagle | Spirit |  | Car |  | nhtsa_vpic |
-| Eagle | Special Edition |  | Car |  | nhtsa_vpic |
-| Eagle | Marlin |  | Car |  | nhtsa_vpic |
-| Eagle | Motorcyle |  | Car |  | nhtsa_vpic |
-| Eagle | Model 15 |  | Car |  | nhtsa_vpic |
-| Eagle | Model 20 |  | Car |  | nhtsa_vpic |
-| Eagle | Port -O-John Trailer |  | Car |  | nhtsa_vpic |
-| Eagle | EAGLE INDUSTRIES TRAILER |  | Car |  | nhtsa_vpic |
-| Eagle | Model 10 |  | Car |  | nhtsa_vpic |
-| Eagle | Model 15S |  | Car |  | nhtsa_vpic |
-| Eagle | Model 20S |  | Car |  | nhtsa_vpic |
-| Eagle | Model 35 |  | Car |  | nhtsa_vpic |
-| Eagle | Model 45 |  | Car |  | nhtsa_vpic |
-| Eagle | American Eagle |  | Car |  | nhtsa_vpic |
-| Eagle | Eagle Trailers Mfg |  | Car |  | nhtsa_vpic |
-| Eagle | Eaglerock Trailers, Inc. |  | Car |  | nhtsa_vpic |
-| Eagle | Eagle Iron Metal Works |  | Car |  | nhtsa_vpic |
-| Eagle | Golden Eagle Trailer Manufacturing & Welding Works |  | Car |  | nhtsa_vpic |
-| Eagle | YONGKANG EAGLE MOTOR CO., LTD |  | Car |  | nhtsa_vpic |
-| Eagle | Fearless Eagle Trailers |  | Car |  | nhtsa_vpic |
-| Eagle | 284BHOK |  | Car |  | nhtsa_vpic |
-| Eagle | 280RSOK |  | Car |  | nhtsa_vpic |
-| Eagle | 312BHOK |  | Car |  | nhtsa_vpic |
-| Eagle | 294CKBS |  | Car |  | nhtsa_vpic |
-| Eagle | 320FBOK |  | Car |  | nhtsa_vpic |
-| Eagle | 330RSTS |  | Car |  | nhtsa_vpic |
-| Eagle | 332CBOK |  | Car |  | nhtsa_vpic |
-| Eagle | 30.5CKTS |  | Car |  | nhtsa_vpic |
-| Eagle | 24RE |  | Car |  | nhtsa_vpic |
-| Eagle | 27RS |  | Car |  | nhtsa_vpic |
-| Eagle | 27RL |  | Car |  | nhtsa_vpic |
-| Eagle | 31MB |  | Car |  | nhtsa_vpic |
-| Eagle | 30.5RSOK |  | Car |  | nhtsa_vpic |
-| Eagle | 26RU |  | Car |  | nhtsa_vpic |
-| Eagle | 29.5BHDS |  | Car |  | nhtsa_vpic |
-| Eagle | 28.5RSTS |  | Car |  | nhtsa_vpic |
-| Eagle | 29.5BHOK |  | Car |  | nhtsa_vpic |
-| Eagle | 355MBQS |  | Car |  | nhtsa_vpic |
-| Eagle | 370FB |  | Car |  | nhtsa_vpic |
-| Eagle | 321RSTS |  | Car |  | nhtsa_vpic |
-| Eagle | 317RLOK |  | Car |  | nhtsa_vpic |
-| Eagle | 319MLOK |  | Car |  | nhtsa_vpic |
-| Eagle | 335RDOK |  | Car |  | nhtsa_vpic |
-| Eagle | 26REC |  | Car |  | nhtsa_vpic |
-| Eagle | 29 RLC |  | Car |  | nhtsa_vpic |
-| Eagle | 25RUC |  | Car |  | nhtsa_vpic |
-| Eagle | 29 DDB |  | Car |  | nhtsa_vpic |
-| Eagle | 370FBTS |  | Car |  | nhtsa_vpic |
-| Eagle | 360DBOK |  | Car |  | nhtsa_vpic |
-| Eagle | 2 GOLDEN EAGLES |  | Car |  | nhtsa_vpic |
-| Eagle | Elite |  | Car |  | nhtsa_vpic |
-| Eagle | Proview |  | Car |  | nhtsa_vpic |
-| Eagle | 230 MLCS |  | Car |  | nhtsa_vpic |
-| Eagle | 275 RBCS |  | Car |  | nhtsa_vpic |
-| Eagle | 295 RUCD |  | Car |  | nhtsa_vpic |
-| Eagle | 274 FKDS |  | Car |  | nhtsa_vpic |
-| Eagle | 27 MLC |  | Car |  | nhtsa_vpic |
-| Eagle | 31 MBT |  | Car |  | nhtsa_vpic |
-| Eagle | 29 CBD |  | Car |  | nhtsa_vpic |
-| Eagle | 28 CRT |  | Car |  | nhtsa_vpic |
-| Eagle | 30 CRT |  | Car |  | nhtsa_vpic |
-| Eagle | 31 QCD |  | Car |  | nhtsa_vpic |
-| Eagle | 320 MKTS |  | Car |  | nhtsa_vpic |
-| Eagle | 265 FKDS |  | Car |  | nhtsa_vpic |
-| Eagle | 364 UKTS |  | Car |  | nhtsa_vpic |
-| Eagle | 335 STS |  | Car |  | nhtsa_vpic |
-| Eagle | 325 MKTS |  | Car |  | nhtsa_vpic |
-| Eagle | 24 MLE |  | Car |  | nhtsa_vpic |
-| Eagle | 28 BHU |  | Car |  | nhtsa_vpic |
-| Eagle | 365 TBTS |  | Car |  | nhtsa_vpic |
-| Eagle | 28 RKS |  | Car |  | nhtsa_vpic |
-| Eagle | 30 RLT |  | Car |  | nhtsa_vpic |
-| Eagle | Eagle Mobile Offices |  | Car |  | nhtsa_vpic |
-| Eagle | 250RLCS |  | Car |  | nhtsa_vpic |
-| Eagle | 325 BROK |  | Car |  | nhtsa_vpic |
-| Eagle | 270 DBR |  | Car |  | nhtsa_vpic |
-| Eagle | 28 RLT |  | Car |  | nhtsa_vpic |
-| Eagle | 31 RLT |  | Car |  | nhtsa_vpic |
-| Eagle | 31 QBH |  | Car |  | nhtsa_vpic |
-| Eagle | 25 RRKC |  | Car |  | nhtsa_vpic |
-| Eagle | Twin Eagle Trailers |  | Car |  | nhtsa_vpic |
-| Plymouth | Neon |  | Car |  | nhtsa_vpic |
-| Plymouth | Breeze |  | Car |  | nhtsa_vpic |
-| Plymouth | Prowler |  | Car |  | nhtsa_vpic |
-| Plymouth | Acclaim |  | Car |  | nhtsa_vpic |
-| Plymouth | Colt |  | Car |  | nhtsa_vpic |
-| Plymouth | Sundance |  | Car |  | nhtsa_vpic |
-| Plymouth | Laser |  | Car |  | nhtsa_vpic |
-| Plymouth | HORIZON |  | Car |  | nhtsa_vpic |
-| Plymouth | TURISMO |  | Car |  | nhtsa_vpic |
-| Plymouth | Reliant |  | Car |  | nhtsa_vpic |
-| Plymouth | CARAVELLE |  | Car |  | nhtsa_vpic |
-| Plymouth | GRAN FURY |  | Car |  | nhtsa_vpic |
-| Plymouth | Conquest |  | Car |  | nhtsa_vpic |
-| Plymouth | Sapporo |  | Car |  | nhtsa_vpic |
-| Plymouth | Champ |  | Car |  | nhtsa_vpic |
-| Plymouth | Voyager |  | Car |  | nhtsa_vpic |
-| Plymouth | Grand Voyager |  | Car |  | nhtsa_vpic |
-| Plymouth | Scamp |  | Car |  | nhtsa_vpic |
-| Plymouth | Arrow |  | Car |  | nhtsa_vpic |
-| Plymouth | Trailduster |  | Car |  | nhtsa_vpic |
-| Njd Automotive Llc | R32 |  | Car |  | nhtsa_vpic |
-| Phoenix Motorcars | Phoenix Motorcars |  | Car |  | nhtsa_vpic |
-| Rocket Sled Motors | Roadster ZR |  | Car |  | nhtsa_vpic |
-| Rocket Sled Motors | GTM Coupe |  | Car |  | nhtsa_vpic |
-| Vision Industries | SZR |  | Car |  | nhtsa_vpic |
-| Warhawk Performance | Willys Pickup |  | Car |  | nhtsa_vpic |
-| Warhawk Performance | Willys Coupe |  | Car |  | nhtsa_vpic |
-| Ukeycheyma | Ukeycheyma |  | Car |  | nhtsa_vpic |
-| Ukeycheyma | Ukeymawa |  | Car |  | nhtsa_vpic |
-| Ukeycheyma | Koda |  | Car |  | nhtsa_vpic |
-| Ukeycheyma | cityo |  | Car |  | nhtsa_vpic |
-| Ukeycheyma | Mowa |  | Car |  | nhtsa_vpic |
-| Ukeycheyma | Gambler |  | Car |  | nhtsa_vpic |
-| Ukeycheyma | Neptune |  | Car |  | nhtsa_vpic |
-| Ukeycheyma | ONO |  | Car |  | nhtsa_vpic |
-| Ukeycheyma | MONOM |  | Car |  | nhtsa_vpic |
-| Ukeycheyma | Jopi |  | Car |  | nhtsa_vpic |
-| Ukeycheyma | U-1500 Single Rear Wheels |  | Car |  | nhtsa_vpic |
-| Ukeycheyma | U-2500 Single Rear Wheels |  | Car |  | nhtsa_vpic |
-| Ukeycheyma | U-3500 Single Rear Wheels |  | Car |  | nhtsa_vpic |
-| Ukeycheyma | U-4500 Single Rear Wheels |  | Car |  | nhtsa_vpic |
-| Ukeycheyma | U-3500 Dual Rear Wheels |  | Car |  | nhtsa_vpic |
-| Ukeycheyma | U-4500 Dual Rear Wheels |  | Car |  | nhtsa_vpic |
-| Ukeycheyma | Jupiter |  | Car |  | nhtsa_vpic |
-| Total Electric Vehicles | Electric Stinger |  | Car |  | nhtsa_vpic |
-| Total Electric Vehicles | Trilectra XR |  | Car |  | nhtsa_vpic |
-| Spyker | C8 |  | Car |  | nhtsa_vpic |
-| Spyker | C12 |  | Car |  | nhtsa_vpic |
-| Spyker | D8/D12 |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Bravada |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Silhouette |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Alero |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Aurora |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Intrigue |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Regency |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Eighty Eight (88) |  | Car |  | nhtsa_vpic |
-| Oldsmobile | LSS |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Cutlass |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Achieva |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Cutlass Supreme |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Ninety Eight (98) |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Custom Cruiser |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Toronado |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Cutlass Calais |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Firenza |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Omega |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Cutlass Ciera |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Delta 88 |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Cutlass Cruiser |  | Car |  | nhtsa_vpic |
-| Oldsmobile | Cutlass Salon |  | Car |  | nhtsa_vpic |
-| Panoz | Panoz Roadster |  | Car |  | nhtsa_vpic |
-| Saleen | S7 |  | Car |  | nhtsa_vpic |
-| Solectria | Sunrise |  | Car |  | nhtsa_vpic |
-| Solectria | Force |  | Car |  | nhtsa_vpic |
-| Solectria | Flash |  | Car |  | nhtsa_vpic |
-| Solectria | Citivan |  | Car |  | nhtsa_vpic |
-| Yester Year Auto | Vicky |  | Car |  | nhtsa_vpic |
-| Yester Year Auto | Cobra |  | Car |  | nhtsa_vpic |
-| Yester Year Auto | Willys |  | Car |  | nhtsa_vpic |
-| Yester Year Auto | Cabriolet |  | Car |  | nhtsa_vpic |
-| Yester Year Auto | Coupe |  | Car |  | nhtsa_vpic |
-| Yester Year Auto | Delivery |  | Car |  | nhtsa_vpic |
-| Yester Year Auto | Club Pickup |  | Car |  | nhtsa_vpic |
-| Yester Year Auto | Bucket |  | Car |  | nhtsa_vpic |
-| Bxr | Blade |  | Car |  | nhtsa_vpic |
-| Engine Connection | Cobra 427 replica |  | Car |  | nhtsa_vpic |
-| Engine Connection | Daytona Coupe replica |  | Car |  | nhtsa_vpic |
-| Engine Connection | GT40 replica |  | Car |  | nhtsa_vpic |
-| Engine Connection | 1932 Ford Highboy replica |  | Car |  | nhtsa_vpic |
-| Engine Connection | 1934 Ford Roadster |  | Car |  | nhtsa_vpic |
-| Engine Connection | 1934 Ford 5-Window Coupe replica |  | Car |  | nhtsa_vpic |
-| Bluecar | Bluecar, SAS |  | Car |  | nhtsa_vpic |
-| Mosler | MT900s |  | Car |  | nhtsa_vpic |
-| Mosler | Raptor |  | Car |  | nhtsa_vpic |
-| Pagani | Utopia |  | Car |  | nhtsa_vpic |
-| Revology | M6466 |  | Car |  | nhtsa_vpic |
 | Ema | SV3 |  | Car |  | nhtsa_vpic |
 | Ema | Westlake |  | Car |  | nhtsa_vpic |
 | Ema | Yuma |  | Car |  | nhtsa_vpic |
@@ -3602,47 +2776,873 @@ HTTP 403 from NHTSA vPIC is recorded in source health and is not treated as miss
 | Ema | T-Sport |  | Car |  | nhtsa_vpic |
 | Ema | Custom Order Vehicle |  | Car |  | nhtsa_vpic |
 | Ema | BOZEMAN TRAILERS |  | Car |  | nhtsa_vpic |
-| Costin Sports Car | Sports car |  | Car |  | nhtsa_vpic |
-| Costin Sports Car | Racing Car |  | Car |  | nhtsa_vpic |
-| Genesis | G80 |  | Car |  | nhtsa_vpic |
-| Genesis | G90 |  | Car |  | nhtsa_vpic |
-| Genesis | Genesis Supreme |  | Car |  | nhtsa_vpic |
-| Genesis | Envy |  | Car |  | nhtsa_vpic |
-| Genesis | Vortex |  | Car |  | nhtsa_vpic |
-| Genesis | Supreme |  | Car |  | nhtsa_vpic |
-| Genesis | Genesis |  | Car |  | nhtsa_vpic |
-| Genesis | Tahoe |  | Car |  | nhtsa_vpic |
-| Genesis | Genesis Trailers Inc. |  | Car |  | nhtsa_vpic |
-| Genesis | G70 |  | Car |  | nhtsa_vpic |
-| Genesis | GV70 |  | Car |  | nhtsa_vpic |
-| Genesis | GV60 |  | Car |  | nhtsa_vpic |
-| Genesis | GV60 Magma |  | Car |  | nhtsa_vpic |
-| Genesis | Genesis Lowering Technology |  | Car |  | nhtsa_vpic |
-| Genesis | GV90 |  | Car |  | nhtsa_vpic |
-| Karma | Karma |  | Car |  | nhtsa_vpic |
-| Karma | Atlantic |  | Car |  | nhtsa_vpic |
-| Karma | Revero |  | Car |  | nhtsa_vpic |
-| Karma | Revero GT |  | Car |  | nhtsa_vpic |
-| Karma | GS-6 |  | Car |  | nhtsa_vpic |
-| Karma | Kaveya |  | Car |  | nhtsa_vpic |
-| Karma | Gyesera |  | Car |  | nhtsa_vpic |
-| Matrix Motor Company | Matrix Motor Company |  | Car |  | nhtsa_vpic |
-| Armbruster Stageway | Cadillac Funeral Car |  | Car |  | nhtsa_vpic |
-| Armbruster Stageway | Cadillac First Call |  | Car |  | nhtsa_vpic |
-| Armbruster Stageway | Cadillac Limousine |  | Car |  | nhtsa_vpic |
-| Armbruster Stageway | Cadillac Ski Cruiser |  | Car |  | nhtsa_vpic |
-| Armbruster Stageway | Buick Funeral Car |  | Car |  | nhtsa_vpic |
-| Armbruster Stageway | Buick First Call |  | Car |  | nhtsa_vpic |
-| Armbruster Stageway | Buick Limousine |  | Car |  | nhtsa_vpic |
-| Armbruster Stageway | Buick Ski Cruiser |  | Car |  | nhtsa_vpic |
-| Armbruster Stageway | Mercedes Limousine |  | Car |  | nhtsa_vpic |
-| Armbruster Stageway | Mercedes Ski Cruiser |  | Car |  | nhtsa_vpic |
-| Armbruster Stageway | Mercedes Funeral Car |  | Car |  | nhtsa_vpic |
-| Armbruster Stageway | Mercedes First Call |  | Car |  | nhtsa_vpic |
-| Armbruster Stageway | Lincoln Ski Cruiser |  | Car |  | nhtsa_vpic |
-| Armbruster Stageway | Lincoln Funeral Car |  | Car |  | nhtsa_vpic |
-| Armbruster Stageway | Lincoln First Call |  | Car |  | nhtsa_vpic |
-| Armbruster Stageway | Lincoln Limousine |  | Car |  | nhtsa_vpic |
+| Jaguar | XJ |  | Car | United Kingdom | nhtsa_vpic |
+| Jaguar | XF |  | Car | United Kingdom | nhtsa_vpic |
+| Jaguar | XK |  | Car | United Kingdom | nhtsa_vpic |
+| Jaguar | X-Type |  | Car | United Kingdom | nhtsa_vpic |
+| Jaguar | S-Type |  | Car | United Kingdom | nhtsa_vpic |
+| Jaguar | Vanden Plas |  | Car | United Kingdom | nhtsa_vpic |
+| Jaguar | XK8 |  | Car | United Kingdom | nhtsa_vpic |
+| Jaguar | XJR |  | Car | United Kingdom | nhtsa_vpic |
+| Jaguar | XE |  | Car | United Kingdom | nhtsa_vpic |
+| Jaguar | F-PACE |  | Car | United Kingdom | nhtsa_vpic |
+| Jaguar | XJ8 |  | Car | United Kingdom | nhtsa_vpic |
+| Jaguar | XJ6 |  | Car | United Kingdom | nhtsa_vpic |
+| Jaguar | XJS |  | Car | United Kingdom | nhtsa_vpic |
+| Jaguar | E-PACE |  | Car | United Kingdom | nhtsa_vpic |
+| Jaguar | I-PACE |  | Car | United Kingdom | nhtsa_vpic |
+| Jaguar | XJ12 |  | Car | United Kingdom | nhtsa_vpic |
+| Jaguar | Black Jaguar |  | Car | United Kingdom | nhtsa_vpic |
+| Jaguar | Type 01 |  | Car | United Kingdom | nhtsa_vpic |
+| Revology | M6466 |  | Car |  | nhtsa_vpic |
+| Electric Mobile Cars | Electric Mobile Cars |  | Car |  | nhtsa_vpic |
+| Suzuki | Marauder 250 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Bandit 650 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Bandit 650S |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Intruder 800 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Bandit 1250S |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Boulevard C90/C90T |  | Car | Japan | nhtsa_vpic |
+| Suzuki | QuadSport Z250 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | QuadRunner 500 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | QuadMaster 500 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Aerio |  | Car | Japan | nhtsa_vpic |
+| Suzuki | XL7 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | SX4 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Equator |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Kizashi |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DR-Z70 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DR-Z125L |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DR-Z250 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | RM85 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | RM-Z450L |  | Car | Japan | nhtsa_vpic |
+| Suzuki | KingQuad 450 Axi |  | Car | Japan | nhtsa_vpic |
+| Suzuki | JR80 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Boulevard C109R/C109RT |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Gladius 650 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX650F |  | Car | Japan | nhtsa_vpic |
+| Suzuki | B-King |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Boulevard M109 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Swift |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Forenza |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Reno |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Esteem |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Vitara |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Sidekick |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Sidekick Sport |  | Car | Japan | nhtsa_vpic |
+| Suzuki | X-90 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | TL1000R |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DR350S |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Bandit 600S |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Savage |  | Car | Japan | nhtsa_vpic |
+| Suzuki | RF900R |  | Car | Japan | nhtsa_vpic |
+| Suzuki | TL1000S |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Boulevard C90/C90T, C90 B.O.S.S./C90T B.O.S.S. |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GW250 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX-S1000 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX-S1000F |  | Car | Japan | nhtsa_vpic |
+| Suzuki | QuadMaster 50 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | QuadSport 80 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | QuadRunner 160 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Ozark 250 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | QuadRunner 250 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | KingQuad 300 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GS500 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Katana 600 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Bandit 600 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Katana 750 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Boulevard C50 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Intruder 1400 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Intruder 1500 LC |  | Car | Japan | nhtsa_vpic |
+| Suzuki | JR50 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DR-Z400 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | RM125 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | RM250 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DR-Z110 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | RM60 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | RM65 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | RM100 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Grand Vitara |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Grand Vitara XL-7 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Bandit 1200S |  | Car | Japan | nhtsa_vpic |
+| Suzuki | SV650 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Verona |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Samurai |  | Car | Japan | nhtsa_vpic |
+| Suzuki | VanVan 200 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX-R1000R |  | Car | Japan | nhtsa_vpic |
+| Suzuki | KingQuad 500 Axi |  | Car | Japan | nhtsa_vpic |
+| Suzuki | QuadRacer 450 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | QuadSport Z400 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | RM-Z250 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | RM-Z450 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DR-Z400S |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DR-Z125 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | RMX450 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX-R600 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX-R750 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Bandit 1250F |  | Car | Japan | nhtsa_vpic |
+| Suzuki | TU250X |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Boulevard M109R |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Address V125 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX-R1000 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Boulevard S83 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Marauder 800 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | SV1000S |  | Car | Japan | nhtsa_vpic |
+| Suzuki | KingQuad 400 Fsi |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Bandit 1200 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | KingQuad 400 Asi |  | Car | Japan | nhtsa_vpic |
+| Suzuki | QUV620F |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Twin Peaks 700 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Boulevard M95 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GS500F |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Eiger 400 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Vinson 500 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Marauder 1600 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | RM80 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DS80 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DR350 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GN125 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | RMX250 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | KingQuad 280 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | RF600R |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DR125S |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DR250S |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Low Speed Vehicle |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Bandit 400 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX1100G |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DR650S |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Forsa |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX-R1100 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GS550L |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GS700E |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GS1150 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | SP600 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Madura |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Business |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Family |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Touring |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Leisure |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Enduro |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Off Road Play |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Mini-Leisure |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Moto-Cross |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX250R |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Boulevard C90 B.O.S.S. |  | Car | Japan | nhtsa_vpic |
+| Suzuki | V-Strom 650XT |  | Car | Japan | nhtsa_vpic |
+| Suzuki | V-Strom 1000 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Burgman 650 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Boulevard M90 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Boulevard M50 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Boulevard C90 B.O.S.S./Boulevard C90T |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Boulevard C50/C50T |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Boulevard S40 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | RMX450Z |  | Car | Japan | nhtsa_vpic |
+| Suzuki | QuadSport Z90 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | QuadSport Z50 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | V-Strom 1000XT |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Boulevard C50T |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Burgman 400 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Burgman 200 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Cavalcade |  | Car | Japan | nhtsa_vpic |
+| Suzuki | VS700 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Intruder 750 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX1100 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GS750 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | SP200 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GS450 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DR-Z400SM |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DR200S |  | Car | Japan | nhtsa_vpic |
+| Suzuki | V-Strom 1050 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | V-Strom 1050XT |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Boulevard M109R B.O.S.S. |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX-S750 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | V-Strom 650 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Boulevard |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DR250F |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DR-Z50 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Hayabusa |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Katana 1000 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DL1050 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | V-Strom 800DE |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX-8S |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX-S1000GT/GSX-S1000GT+ |  | Car | Japan | nhtsa_vpic |
+| Suzuki | V-Strom 800 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX-8R |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX-8T |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX-8TT |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX-S1000GT |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DR-Z4S |  | Car | Japan | nhtsa_vpic |
+| Suzuki | KingQuad 750 Axi |  | Car | Japan | nhtsa_vpic |
+| Suzuki | KingQuad 700 Axi |  | Car | Japan | nhtsa_vpic |
+| Suzuki | QuadSport 50 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | Boulevard S50 |  | Car | Japan | nhtsa_vpic |
+| Suzuki | DR-Z4SM |  | Car | Japan | nhtsa_vpic |
+| Suzuki | GSX-S1000GX |  | Car | Japan | nhtsa_vpic |
+| Tesla | Model S |  | Car | United States | nhtsa_vpic |
+| Tesla | Roadster |  | Car | United States | nhtsa_vpic |
+| Tesla | Model X |  | Car | United States | nhtsa_vpic |
+| Tesla | Semi |  | Car | United States | nhtsa_vpic |
+| Tesla | Cybertruck |  | Car | United States | nhtsa_vpic |
+| Tesla | Cybercab |  | Car | United States | nhtsa_vpic |
+| Pagani | Utopia |  | Car |  | nhtsa_vpic |
+| Equus Automotive | Equus Passenger Car |  | Car |  | nhtsa_vpic |
+| Smart | smart |  | Car |  | nhtsa_vpic |
+| Smart | SMART MANUFACTURING |  | Car |  | nhtsa_vpic |
+| Smart | SMART TRANSPORT SOLUTIONS |  | Car |  | nhtsa_vpic |
+| Smart | Street Smart Performance |  | Car |  | nhtsa_vpic |
+| Smart | Smart Trailers |  | Car |  | nhtsa_vpic |
+| Smart | Smart Trailer |  | Car |  | nhtsa_vpic |
+| Smart | SMART TRAILERS, INC. |  | Car |  | nhtsa_vpic |
+| Smart | Tiny SMART House |  | Car |  | nhtsa_vpic |
+| Smart | EQ Fortwo |  | Car |  | nhtsa_vpic |
+| Smart | Beverage Industry |  | Car |  | nhtsa_vpic |
+| Smart | Catering / Food Industry |  | Car |  | nhtsa_vpic |
+| Smart | Construction Industry |  | Car |  | nhtsa_vpic |
+| Smart | Open Platform |  | Car |  | nhtsa_vpic |
+| Smart | Elyx Smart |  | Car |  | nhtsa_vpic |
+| Smart | SmartFeed |  | Car |  | nhtsa_vpic |
+| Smart | Tow Smart |  | Car |  | nhtsa_vpic |
+| Mosler | MT900s |  | Car |  | nhtsa_vpic |
+| Mosler | Raptor |  | Car |  | nhtsa_vpic |
+| Lamborghini | Murcielago |  | Car | Italy | nhtsa_vpic |
+| Lamborghini | Diablo |  | Car | Italy | nhtsa_vpic |
+| Lamborghini | 147 |  | Car | Italy | nhtsa_vpic |
+| Lamborghini | URUS |  | Car | Italy | nhtsa_vpic |
+| Lamborghini | Roadster |  | Car | Italy | nhtsa_vpic |
+| Lamborghini | Revuelto |  | Car | Italy | nhtsa_vpic |
+| Lamborghini | Temerario |  | Car | Italy | nhtsa_vpic |
+| Aas | Trophy Edition |  | Car |  | nhtsa_vpic |
+| Aas | Sport Edition |  | Car |  | nhtsa_vpic |
+| Aas | Performance Edition |  | Car |  | nhtsa_vpic |
+| Aas | Race Edition |  | Car |  | nhtsa_vpic |
+| Aas | Euro Edition |  | Car |  | nhtsa_vpic |
+| Aas | Gt Malan |  | Car |  | nhtsa_vpic |
+| Aas | Kaase Trailers, LLC. |  | Car |  | nhtsa_vpic |
+| Aas | Cary Faas Racing dba Cfrinc |  | Car |  | nhtsa_vpic |
+| Bluecar | Bluecar, SAS |  | Car |  | nhtsa_vpic |
+| Kia | Borrego |  | Car | South Korea | nhtsa_vpic |
+| Kia | Forte |  | Car | South Korea | nhtsa_vpic |
+| Kia | Rondo |  | Car | South Korea | nhtsa_vpic |
+| Kia | Optima |  | Car | South Korea | nhtsa_vpic |
+| Kia | Sedona |  | Car | South Korea | nhtsa_vpic |
+| Kia | Cadenza |  | Car | South Korea | nhtsa_vpic |
+| Kia | K900 |  | Car | South Korea | nhtsa_vpic |
+| Kia | Sephia |  | Car | South Korea | nhtsa_vpic |
+| Kia | Spectra |  | Car | South Korea | nhtsa_vpic |
+| Kia | Amanti |  | Car | South Korea | nhtsa_vpic |
+| Kia | Forte Koup |  | Car | South Korea | nhtsa_vpic |
+| Kia | Miami |  | Car | South Korea | nhtsa_vpic |
+| Kia | Telluride |  | Car | South Korea | nhtsa_vpic |
+| Kia | Seltos |  | Car | South Korea | nhtsa_vpic |
+| Kia | K5 |  | Car | South Korea | nhtsa_vpic |
+| Kia | EV9 |  | Car | South Korea | nhtsa_vpic |
+| Kia | Tekiar |  | Car | South Korea | nhtsa_vpic |
+| Kia | K4 |  | Car | South Korea | nhtsa_vpic |
+| Kia | EV3 |  | Car | South Korea | nhtsa_vpic |
+| Fortunesport Ves | Rt.C |  | Car |  | nhtsa_vpic |
+| Fortunesport Ves | Rk.S |  | Car |  | nhtsa_vpic |
+| Fortunesport Ves | Rt.S |  | Car |  | nhtsa_vpic |
+| Fortunesport Ves | Rt.V |  | Car |  | nhtsa_vpic |
+| Fortunesport Ves | Rt.X |  | Car |  | nhtsa_vpic |
+| Engine Connection | Cobra 427 replica |  | Car |  | nhtsa_vpic |
+| Engine Connection | Daytona Coupe replica |  | Car |  | nhtsa_vpic |
+| Engine Connection | GT40 replica |  | Car |  | nhtsa_vpic |
+| Engine Connection | 1932 Ford Highboy replica |  | Car |  | nhtsa_vpic |
+| Engine Connection | 1934 Ford Roadster |  | Car |  | nhtsa_vpic |
+| Engine Connection | 1934 Ford 5-Window Coupe replica |  | Car |  | nhtsa_vpic |
+| Hyundai | Equus |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Genesis Coupe |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Sonata |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Entourage |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Veracruz |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Accent |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Genesis |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Tiburon |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | XG350 |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Excel |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Scoupe |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | XG300 |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Hyundai Translead Trailers |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Hyundai Steel Industries, Inc. |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Pony |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Stellar |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Kona |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Nexo |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Palisade |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Venue |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Santa Cruz |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Xcient |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Ioniq 6 |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Kona N |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Ioniq 5 N |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Ioniq 9 |  | Car | South Korea | nhtsa_vpic |
+| Hyundai | Ioniq 6 N |  | Car | South Korea | nhtsa_vpic |
+| Bxr | Blade |  | Car |  | nhtsa_vpic |
+| Geo | Superior Trailers of Georgia |  | Car |  | nhtsa_vpic |
+| Geo | Middle Georgia Trailers |  | Car |  | nhtsa_vpic |
+| Geo | Metro |  | Car |  | nhtsa_vpic |
+| Geo | Storm |  | Car |  | nhtsa_vpic |
+| Geo | Prizm |  | Car |  | nhtsa_vpic |
+| Geo | 505 |  | Car |  | nhtsa_vpic |
+| Geo | 405 |  | Car |  | nhtsa_vpic |
+| Geo | Tracker |  | Car |  | nhtsa_vpic |
+| Geo | 604 |  | Car |  | nhtsa_vpic |
+| Geo | 504 |  | Car |  | nhtsa_vpic |
+| Geo | Southwest Georgia Wholesale Builders Supply, Inc. |  | Car |  | nhtsa_vpic |
+| Geo | West Georgia Mobile Hydraulic, Inc. |  | Car |  | nhtsa_vpic |
+| Geo | Georgia Wholesale Trailers |  | Car |  | nhtsa_vpic |
+| Geo | Sprint |  | Car |  | nhtsa_vpic |
+| Geo | Spectrum |  | Car |  | nhtsa_vpic |
+| Geo | Speedfight2 |  | Car |  | nhtsa_vpic |
+| Geo | Vivacity |  | Car |  | nhtsa_vpic |
+| Geo | Looxor |  | Car |  | nhtsa_vpic |
+| Geo | Trekker |  | Car |  | nhtsa_vpic |
+| Geo | Simmons |  | Car |  | nhtsa_vpic |
+| Geo | Chateau |  | Car |  | nhtsa_vpic |
+| Geo | Haley20 |  | Car |  | nhtsa_vpic |
+| Geo | Ellis |  | Car |  | nhtsa_vpic |
+| Geo | George P. Johnson Travel Trailer |  | Car |  | nhtsa_vpic |
+| Geo | Cargo |  | Car |  | nhtsa_vpic |
+| Geo | Open |  | Car |  | nhtsa_vpic |
+| Geo | Round Front |  | Car |  | nhtsa_vpic |
+| Geo | V Nose |  | Car |  | nhtsa_vpic |
+| Geo | Georgia LSV |  | Car |  | nhtsa_vpic |
+| Lancia | Thema |  | Car |  | nhtsa_vpic |
+| Lancia | Flavia |  | Car |  | nhtsa_vpic |
+| Lancia | RTL53 |  | Car |  | nhtsa_vpic |
+| Alfa Romeo | 4C |  | Car |  | nhtsa_vpic |
+| Alfa Romeo | 8C Competizione Spider |  | Car |  | nhtsa_vpic |
+| Alfa Romeo | 164 |  | Car |  | nhtsa_vpic |
+| Alfa Romeo | Giulia (952) |  | Car |  | nhtsa_vpic |
+| Alfa Romeo | Spider |  | Car |  | nhtsa_vpic |
+| Alfa Romeo | Milano |  | Car |  | nhtsa_vpic |
+| Alfa Romeo | GTV6 |  | Car |  | nhtsa_vpic |
+| Alfa Romeo | Stelvio |  | Car |  | nhtsa_vpic |
+| Alfa Romeo | Tonale |  | Car |  | nhtsa_vpic |
+| Formula 1 Street Com | F1S |  | Car |  | nhtsa_vpic |
+| Formula 1 Street Com | FXS |  | Car |  | nhtsa_vpic |
+| Yester Year Auto | Vicky |  | Car |  | nhtsa_vpic |
+| Yester Year Auto | Cobra |  | Car |  | nhtsa_vpic |
+| Yester Year Auto | Willys |  | Car |  | nhtsa_vpic |
+| Yester Year Auto | Cabriolet |  | Car |  | nhtsa_vpic |
+| Yester Year Auto | Coupe |  | Car |  | nhtsa_vpic |
+| Yester Year Auto | Delivery |  | Car |  | nhtsa_vpic |
+| Yester Year Auto | Club Pickup |  | Car |  | nhtsa_vpic |
+| Yester Year Auto | Bucket |  | Car |  | nhtsa_vpic |
+| Fiat | 500L |  | Car | Italy | nhtsa_vpic |
+| Fiat | Freemont |  | Car | Italy | nhtsa_vpic |
+| Fiat | 500X |  | Car | Italy | nhtsa_vpic |
+| Fiat | 124 Spider |  | Car | Italy | nhtsa_vpic |
+| Fiat | Spider 2000 |  | Car | Italy | nhtsa_vpic |
+| Fiat | X 1/9 |  | Car | Italy | nhtsa_vpic |
+| Fiat | Brava |  | Car | Italy | nhtsa_vpic |
+| Fiat | 500e |  | Car | Italy | nhtsa_vpic |
+| Fiat | Topolino |  | Car | Italy | nhtsa_vpic |
+| American Motors | Eagle 30 |  | Car |  | nhtsa_vpic |
+| American Motors | Eagle 50 |  | Car |  | nhtsa_vpic |
+| American Motors | Concord |  | Car |  | nhtsa_vpic |
+| American Motors | Spirit |  | Car |  | nhtsa_vpic |
+| American Motors | Delaware American Motors LLC |  | Car |  | nhtsa_vpic |
+| Solectria | Sunrise |  | Car |  | nhtsa_vpic |
+| Solectria | Force |  | Car |  | nhtsa_vpic |
+| Solectria | Flash |  | Car |  | nhtsa_vpic |
+| Solectria | Citivan |  | Car |  | nhtsa_vpic |
+| Volvo | S60 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | S80 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | V60 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | XC70 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | VHD |  | Car | Sweden | nhtsa_vpic |
+| Volvo | VNM |  | Car | Sweden | nhtsa_vpic |
+| Volvo | VNL |  | Car | Sweden | nhtsa_vpic |
+| Volvo | VAH |  | Car | Sweden | nhtsa_vpic |
+| Volvo | VNX |  | Car | Sweden | nhtsa_vpic |
+| Volvo | VT |  | Car | Sweden | nhtsa_vpic |
+| Volvo | FM10 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | S40 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | V50 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | C70 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | V70 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | C30 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | 9700 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | 940 Series |  | Car | Sweden | nhtsa_vpic |
+| Volvo | 960 Series |  | Car | Sweden | nhtsa_vpic |
+| Volvo | 850 Series |  | Car | Sweden | nhtsa_vpic |
+| Volvo | WX |  | Car | Sweden | nhtsa_vpic |
+| Volvo | WHL |  | Car | Sweden | nhtsa_vpic |
+| Volvo | WXLL |  | Car | Sweden | nhtsa_vpic |
+| Volvo | WG |  | Car | Sweden | nhtsa_vpic |
+| Volvo | WHR |  | Car | Sweden | nhtsa_vpic |
+| Volvo | WHLB |  | Car | Sweden | nhtsa_vpic |
+| Volvo | WHEB |  | Car | Sweden | nhtsa_vpic |
+| Volvo | WAH |  | Car | Sweden | nhtsa_vpic |
+| Volvo | ACL |  | Car | Sweden | nhtsa_vpic |
+| Volvo | WXLM |  | Car | Sweden | nhtsa_vpic |
+| Volvo | WCA |  | Car | Sweden | nhtsa_vpic |
+| Volvo | WIA |  | Car | Sweden | nhtsa_vpic |
+| Volvo | CACL |  | Car | Sweden | nhtsa_vpic |
+| Volvo | FE |  | Car | Sweden | nhtsa_vpic |
+| Volvo | CWG |  | Car | Sweden | nhtsa_vpic |
+| Volvo | NE64 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | NR64 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | VN |  | Car | Sweden | nhtsa_vpic |
+| Volvo | NE42 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | VNC |  | Car | Sweden | nhtsa_vpic |
+| Volvo | FML |  | Car | Sweden | nhtsa_vpic |
+| Volvo | WXR |  | Car | Sweden | nhtsa_vpic |
+| Volvo | V60CC |  | Car | Sweden | nhtsa_vpic |
+| Volvo | S60CC |  | Car | Sweden | nhtsa_vpic |
+| Volvo | V90 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | V90CC |  | Car | Sweden | nhtsa_vpic |
+| Volvo | CNE |  | Car | Sweden | nhtsa_vpic |
+| Volvo | NE |  | Car | Sweden | nhtsa_vpic |
+| Volvo | NR |  | Car | Sweden | nhtsa_vpic |
+| Volvo | CNR |  | Car | Sweden | nhtsa_vpic |
+| Volvo | 240 Series |  | Car | Sweden | nhtsa_vpic |
+| Volvo | 740 Series |  | Car | Sweden | nhtsa_vpic |
+| Volvo | 780 Series |  | Car | Sweden | nhtsa_vpic |
+| Volvo | 760 Series |  | Car | Sweden | nhtsa_vpic |
+| Volvo | B10M |  | Car | Sweden | nhtsa_vpic |
+| Volvo | S70 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | Cab Over Engine HT |  | Car | Sweden | nhtsa_vpic |
+| Volvo | Cab Over Engine LT |  | Car | Sweden | nhtsa_vpic |
+| Volvo | F12 w/F7 Cab |  | Car | Sweden | nhtsa_vpic |
+| Volvo | F6 w/F7 Cab |  | Car | Sweden | nhtsa_vpic |
+| Volvo | Cab Behind Engine |  | Car | Sweden | nhtsa_vpic |
+| Volvo | Volvo Trailers |  | Car | Sweden | nhtsa_vpic |
+| Volvo | 260 Series |  | Car | Sweden | nhtsa_vpic |
+| Volvo | VNR |  | Car | Sweden | nhtsa_vpic |
+| Volvo | VS |  | Car | Sweden | nhtsa_vpic |
+| Volvo | C70 / C30 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | B12R |  | Car | Sweden | nhtsa_vpic |
+| Volvo | B7R |  | Car | Sweden | nhtsa_vpic |
+| Volvo | B12B |  | Car | Sweden | nhtsa_vpic |
+| Volvo | B12M |  | Car | Sweden | nhtsa_vpic |
+| Volvo | B9TL |  | Car | Sweden | nhtsa_vpic |
+| Volvo | B9R |  | Car | Sweden | nhtsa_vpic |
+| Volvo | B9S |  | Car | Sweden | nhtsa_vpic |
+| Volvo | B9L |  | Car | Sweden | nhtsa_vpic |
+| Volvo | BXR |  | Car | Sweden | nhtsa_vpic |
+| Volvo | B5R |  | Car | Sweden | nhtsa_vpic |
+| Volvo | BRLH |  | Car | Sweden | nhtsa_vpic |
+| Volvo | BXXR |  | Car | Sweden | nhtsa_vpic |
+| Volvo | BFE |  | Car | Sweden | nhtsa_vpic |
+| Volvo | BXRB |  | Car | Sweden | nhtsa_vpic |
+| Volvo | B8R |  | Car | Sweden | nhtsa_vpic |
+| Volvo | BRH |  | Car | Sweden | nhtsa_vpic |
+| Volvo | B5TL |  | Car | Sweden | nhtsa_vpic |
+| Volvo | BE |  | Car | Sweden | nhtsa_vpic |
+| Volvo | B8L |  | Car | Sweden | nhtsa_vpic |
+| Volvo | B13R |  | Car | Sweden | nhtsa_vpic |
+| Volvo | VNL (4) |  | Car | Sweden | nhtsa_vpic |
+| Volvo | EX90 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | EC40 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | EX40 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | VNR (4) |  | Car | Sweden | nhtsa_vpic |
+| Volvo | EX30 CC |  | Car | Sweden | nhtsa_vpic |
+| Volvo | EX60 |  | Car | Sweden | nhtsa_vpic |
+| Volvo | VNX (4) |  | Car | Sweden | nhtsa_vpic |
+| Saleen | S7 |  | Car |  | nhtsa_vpic |
+| Daewoo | LANOS |  | Car |  | nhtsa_vpic |
+| Daewoo | NUBIRA |  | Car |  | nhtsa_vpic |
+| Daewoo | LEGANZA |  | Car |  | nhtsa_vpic |
+| Daewoo | Laganza V-car |  | Car |  | nhtsa_vpic |
+| Daewoo | Leganza V-200 & variants/derivatives |  | Car |  | nhtsa_vpic |
+| Daewoo | G2X |  | Car |  | nhtsa_vpic |
+| Volkswagen | Routan |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | Phaeton |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | GTI |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | R32 |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | Rabbit |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | Eos |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | Corrado |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | EuroVan |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | Beetle |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | CC |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | Cabrio |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | CABRIOLET |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | Quantum |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | Scirocco |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | Vanagon |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | Dasher |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | Atlas |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | Arteon |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | GLI |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | Atlas Cross Sport |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | ID.4 |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | Taos |  | Car | Germany | nhtsa_vpic |
+| Volkswagen | ID. Buzz |  | Car | Germany | nhtsa_vpic |
+| Panoz | Panoz Roadster |  | Car |  | nhtsa_vpic |
+| Saturn | Astra |  | Car |  | nhtsa_vpic |
+| Saturn | Sky |  | Car |  | nhtsa_vpic |
+| Saturn | Aura |  | Car |  | nhtsa_vpic |
+| Saturn | Vue |  | Car |  | nhtsa_vpic |
+| Saturn | Outlook |  | Car |  | nhtsa_vpic |
+| Saturn | Ion |  | Car |  | nhtsa_vpic |
+| Saturn | Relay |  | Car |  | nhtsa_vpic |
+| Saturn | L300 |  | Car |  | nhtsa_vpic |
+| Saturn | L200 |  | Car |  | nhtsa_vpic |
+| Saturn | SL |  | Car |  | nhtsa_vpic |
+| Saturn | SL1 |  | Car |  | nhtsa_vpic |
+| Saturn | SL2 |  | Car |  | nhtsa_vpic |
+| Saturn | SC1 |  | Car |  | nhtsa_vpic |
+| Saturn | SC2 |  | Car |  | nhtsa_vpic |
+| Saturn | LS |  | Car |  | nhtsa_vpic |
+| Saturn | SW1 |  | Car |  | nhtsa_vpic |
+| Saturn | SW2 |  | Car |  | nhtsa_vpic |
+| Saturn | LS1 |  | Car |  | nhtsa_vpic |
+| Saturn | LS2 |  | Car |  | nhtsa_vpic |
+| Saturn | LW2 |  | Car |  | nhtsa_vpic |
+| Saturn | LW1 |  | Car |  | nhtsa_vpic |
+| Saturn | LW200 |  | Car |  | nhtsa_vpic |
+| Saturn | LW300 |  | Car |  | nhtsa_vpic |
+| Saturn | SL3 |  | Car |  | nhtsa_vpic |
+| Saturn | SATURN2016 |  | Car |  | nhtsa_vpic |
+| Saturn | SATURN2019 |  | Car |  | nhtsa_vpic |
+| Saturn | Saturn Industries |  | Car |  | nhtsa_vpic |
+| Mitsubishi | Raider |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Galant |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Endeavor |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FE83D |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FE84D |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FE85D |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FE84DW |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FG84D |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FK61F |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FM61F |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FM64F |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FM65F |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FK62F |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FK65F |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FEC52S |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FEC72S |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FEC72W |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FEC92S |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FGB72S |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FECX2S |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Montero |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | RVR |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | i-MiEV |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Mirage |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FH100 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FM557 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FE439 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FE449 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FK417 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FK457 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FE639 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FE649 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FH211 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FK617 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FM617 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FM657 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Expo |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | 3000GT |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Diamante |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Truck |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FG639 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FE640 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Montero Sport |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FG649 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FH210 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Sterling 360 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FE640DW |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Mirage G4 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FG439 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Precis |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FK415 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FK455 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FM555 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FE434 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FE444 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FG434 |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Space Wagon |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Wagon |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Sigma |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Starion |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Van |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Tredia |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Cordia |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Mighty Max |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | SPX |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | SP |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FEC7US / eCanter |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FE140 (FECZTS) |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FE160 (FEC7TS) |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FE180 (FEC9TS) |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | FE160 (FEC7TW) |  | Car | Japan | nhtsa_vpic |
+| Mitsubishi | Low Speed Vehicle |  | Car | Japan | nhtsa_vpic |
+| Infiniti | QX50 |  | Car |  | nhtsa_vpic |
+| Infiniti | Q40 |  | Car |  | nhtsa_vpic |
+| Infiniti | Q60 |  | Car |  | nhtsa_vpic |
+| Infiniti | Q70 |  | Car |  | nhtsa_vpic |
+| Infiniti | QX70 |  | Car |  | nhtsa_vpic |
+| Infiniti | QX80 |  | Car |  | nhtsa_vpic |
+| Infiniti | QX60 |  | Car |  | nhtsa_vpic |
+| Infiniti | Q70L |  | Car |  | nhtsa_vpic |
+| Infiniti | Q45 |  | Car |  | nhtsa_vpic |
+| Infiniti | G35 |  | Car |  | nhtsa_vpic |
+| Infiniti | M35 |  | Car |  | nhtsa_vpic |
+| Infiniti | M45 |  | Car |  | nhtsa_vpic |
+| Infiniti | FX35 |  | Car |  | nhtsa_vpic |
+| Infiniti | FX45 |  | Car |  | nhtsa_vpic |
+| Infiniti | QX56 |  | Car |  | nhtsa_vpic |
+| Infiniti | G37 |  | Car |  | nhtsa_vpic |
+| Infiniti | EX35 |  | Car |  | nhtsa_vpic |
+| Infiniti | FX50 |  | Car |  | nhtsa_vpic |
+| Infiniti | M56 |  | Car |  | nhtsa_vpic |
+| Infiniti | M37 |  | Car |  | nhtsa_vpic |
+| Infiniti | G25 |  | Car |  | nhtsa_vpic |
+| Infiniti | M35h |  | Car |  | nhtsa_vpic |
+| Infiniti | FX37 |  | Car |  | nhtsa_vpic |
+| Infiniti | JX35 |  | Car |  | nhtsa_vpic |
+| Infiniti | J30 |  | Car |  | nhtsa_vpic |
+| Infiniti | G20 |  | Car |  | nhtsa_vpic |
+| Infiniti | I35 |  | Car |  | nhtsa_vpic |
+| Infiniti | I30 |  | Car |  | nhtsa_vpic |
+| Infiniti | QX4 |  | Car |  | nhtsa_vpic |
+| Infiniti | M30 |  | Car |  | nhtsa_vpic |
+| Infiniti | QX30 |  | Car |  | nhtsa_vpic |
+| Infiniti | QX55 |  | Car |  | nhtsa_vpic |
+| Infiniti | QX65 |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Bravada |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Silhouette |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Alero |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Aurora |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Intrigue |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Regency |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Eighty Eight (88) |  | Car |  | nhtsa_vpic |
+| Oldsmobile | LSS |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Cutlass |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Achieva |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Cutlass Supreme |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Ninety Eight (98) |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Custom Cruiser |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Toronado |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Cutlass Calais |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Firenza |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Omega |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Cutlass Ciera |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Delta 88 |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Cutlass Cruiser |  | Car |  | nhtsa_vpic |
+| Oldsmobile | Cutlass Salon |  | Car |  | nhtsa_vpic |
+| Faw Jiaxing Happy Messenger | Faw Jianxing Happy Messenger |  | Car |  | nhtsa_vpic |
+| Spyker | C8 |  | Car |  | nhtsa_vpic |
+| Spyker | C12 |  | Car |  | nhtsa_vpic |
+| Spyker | D8/D12 |  | Car |  | nhtsa_vpic |
+| Nissan | Altima |  | Car | Japan | nhtsa_vpic |
+| Nissan | 370Z |  | Car | Japan | nhtsa_vpic |
+| Nissan | Pathfinder |  | Car | Japan | nhtsa_vpic |
+| Nissan | Juke |  | Car | Japan | nhtsa_vpic |
+| Nissan | Rogue |  | Car | Japan | nhtsa_vpic |
+| Nissan | Murano |  | Car | Japan | nhtsa_vpic |
+| Nissan | Armada |  | Car | Japan | nhtsa_vpic |
+| Nissan | Xterra |  | Car | Japan | nhtsa_vpic |
+| Nissan | Quest |  | Car | Japan | nhtsa_vpic |
+| Nissan | NV200 |  | Car | Japan | nhtsa_vpic |
+| Nissan | Titan |  | Car | Japan | nhtsa_vpic |
+| Nissan | NV |  | Car | Japan | nhtsa_vpic |
+| Nissan | Maxima |  | Car | Japan | nhtsa_vpic |
+| Nissan | Cube |  | Car | Japan | nhtsa_vpic |
+| Nissan | 240SX |  | Car | Japan | nhtsa_vpic |
+| Nissan | 300ZX |  | Car | Japan | nhtsa_vpic |
+| Nissan | Pickup |  | Car | Japan | nhtsa_vpic |
+| Nissan | Altra-EV |  | Car | Japan | nhtsa_vpic |
+| Nissan | NX |  | Car | Japan | nhtsa_vpic |
+| Nissan | Stanza |  | Car | Japan | nhtsa_vpic |
+| Nissan | Axxess |  | Car | Japan | nhtsa_vpic |
+| Nissan | PULSAR |  | Car | Japan | nhtsa_vpic |
+| Nissan | Van |  | Car | Japan | nhtsa_vpic |
+| Nissan | Stanza Wagon |  | Car | Japan | nhtsa_vpic |
+| Nissan | 200SX |  | Car | Japan | nhtsa_vpic |
+| Nissan | Rogue Sport |  | Car | Japan | nhtsa_vpic |
+| Nissan | Altra |  | Car | Japan | nhtsa_vpic |
+| Nissan | Micra |  | Car | Japan | nhtsa_vpic |
+| Nissan | Rogue Select |  | Car | Japan | nhtsa_vpic |
+| Nissan | Nissan Z |  | Car | Japan | nhtsa_vpic |
+| Nissan | Ariya Hatchback |  | Car | Japan | nhtsa_vpic |
+| Nissan | Ariya MPV |  | Car | Japan | nhtsa_vpic |
+| Ev Innovations | 2 Door Wave |  | Car |  | nhtsa_vpic |
+| Ev Innovations | 4 Door Wave |  | Car |  | nhtsa_vpic |
+| Ev Innovations | 2 Door Inizio Sports Car |  | Car |  | nhtsa_vpic |
+| Ev Innovations | 2 Door Wave Truck |  | Car |  | nhtsa_vpic |
+| Ev Innovations | 4 Door Wave Truck |  | Car |  | nhtsa_vpic |
+| Ev Innovations | Motorcycle Wave |  | Car |  | nhtsa_vpic |
+| Ev Innovations | Custom Vehicle |  | Car |  | nhtsa_vpic |
+| Ev Innovations | Chopper |  | Car |  | nhtsa_vpic |
+| Ev Innovations | Liv Wise |  | Car |  | nhtsa_vpic |
+| Chrysler | Cirrus |  | Car |  | nhtsa_vpic |
+| Chrysler | Sebring |  | Car |  | nhtsa_vpic |
+| Chrysler | 300 |  | Car |  | nhtsa_vpic |
+| Chrysler | Town and Country |  | Car |  | nhtsa_vpic |
+| Chrysler | Grand Voyager |  | Car |  | nhtsa_vpic |
+| Chrysler | 200 |  | Car |  | nhtsa_vpic |
+| Chrysler | PT Cruiser |  | Car |  | nhtsa_vpic |
+| Chrysler | Crossfire |  | Car |  | nhtsa_vpic |
+| Chrysler | Pacifica |  | Car |  | nhtsa_vpic |
+| Chrysler | Aspen |  | Car |  | nhtsa_vpic |
+| Chrysler | Concorde |  | Car |  | nhtsa_vpic |
+| Chrysler | Intrepid |  | Car |  | nhtsa_vpic |
+| Chrysler | New Yorker |  | Car |  | nhtsa_vpic |
+| Chrysler | LHS |  | Car |  | nhtsa_vpic |
+| Chrysler | Vision |  | Car |  | nhtsa_vpic |
+| Chrysler | Stratus |  | Car |  | nhtsa_vpic |
+| Chrysler | Viper |  | Car |  | nhtsa_vpic |
+| Chrysler | Neon |  | Car |  | nhtsa_vpic |
+| Chrysler | Shadow |  | Car |  | nhtsa_vpic |
+| Chrysler | Prowler |  | Car |  | nhtsa_vpic |
+| Chrysler | Caravan |  | Car |  | nhtsa_vpic |
+| Chrysler | TC |  | Car |  | nhtsa_vpic |
+| Chrysler | LeBaron |  | Car |  | nhtsa_vpic |
+| Chrysler | Concorde/LHS |  | Car |  | nhtsa_vpic |
+| Chrysler | Daytona |  | Car |  | nhtsa_vpic |
+| Chrysler | Dynasty |  | Car |  | nhtsa_vpic |
+| Chrysler | Imperial |  | Car |  | nhtsa_vpic |
+| Chrysler | SALON |  | Car |  | nhtsa_vpic |
+| Chrysler | Laser |  | Car |  | nhtsa_vpic |
+| Chrysler | NEWPORT |  | Car |  | nhtsa_vpic |
+| Chrysler | FIFTH AVENUE |  | Car |  | nhtsa_vpic |
+| Chrysler | Conquest |  | Car |  | nhtsa_vpic |
+| Chrysler | EXECUTIVE |  | Car |  | nhtsa_vpic |
+| Chrysler | E-CLASS |  | Car |  | nhtsa_vpic |
+| Chrysler | Cordoba |  | Car |  | nhtsa_vpic |
+| Chrysler | Voyager |  | Car |  | nhtsa_vpic |
+| Chrysler | 300C |  | Car |  | nhtsa_vpic |
+| Chrysler | Grand Caravan |  | Car |  | nhtsa_vpic |
+| Total Electric Vehicles | Electric Stinger |  | Car |  | nhtsa_vpic |
+| Total Electric Vehicles | Trilectra XR |  | Car |  | nhtsa_vpic |
+| Falcon | F-7 |  | Car |  | nhtsa_vpic |
+| Falcon | Falcon Road Maintenance Equipment |  | Car |  | nhtsa_vpic |
+| Falcon | Falcon Trailers |  | Car |  | nhtsa_vpic |
+| Falcon | Falcon Trailerworks |  | Car |  | nhtsa_vpic |
+| Falcon | Falcon Engineering & Mfg Co. |  | Car |  | nhtsa_vpic |
+| Falcon | Falcon Trailers LLC |  | Car |  | nhtsa_vpic |
+| Falcon | Model 1 |  | Car |  | nhtsa_vpic |
+| Falcon | Model 3 |  | Car |  | nhtsa_vpic |
+| Falcon | Model 6 |  | Car |  | nhtsa_vpic |
+| Falcon | Model 9 |  | Car |  | nhtsa_vpic |
+| Acura | ZDX |  | Car |  | nhtsa_vpic |
+| Acura | RDX |  | Car |  | nhtsa_vpic |
+| Acura | RL |  | Car |  | nhtsa_vpic |
+| Acura | TL |  | Car |  | nhtsa_vpic |
+| Acura | TSX |  | Car |  | nhtsa_vpic |
+| Acura | MDX |  | Car |  | nhtsa_vpic |
+| Acura | RLX |  | Car |  | nhtsa_vpic |
+| Acura | ILX |  | Car |  | nhtsa_vpic |
+| Acura | RSX |  | Car |  | nhtsa_vpic |
+| Acura | Integra |  | Car |  | nhtsa_vpic |
+| Acura | CL |  | Car |  | nhtsa_vpic |
+| Acura | Legend |  | Car |  | nhtsa_vpic |
+| Acura | TLX |  | Car |  | nhtsa_vpic |
+| Acura | SLX |  | Car |  | nhtsa_vpic |
+| Acura | Vigor |  | Car |  | nhtsa_vpic |
+| Acura | ADX |  | Car |  | nhtsa_vpic |
+| Ukeycheyma | Ukeycheyma |  | Car |  | nhtsa_vpic |
+| Ukeycheyma | Ukeymawa |  | Car |  | nhtsa_vpic |
+| Ukeycheyma | Koda |  | Car |  | nhtsa_vpic |
+| Ukeycheyma | cityo |  | Car |  | nhtsa_vpic |
+| Ukeycheyma | Mowa |  | Car |  | nhtsa_vpic |
+| Ukeycheyma | Gambler |  | Car |  | nhtsa_vpic |
+| Ukeycheyma | Neptune |  | Car |  | nhtsa_vpic |
+| Ukeycheyma | ONO |  | Car |  | nhtsa_vpic |
+| Ukeycheyma | MONOM |  | Car |  | nhtsa_vpic |
+| Ukeycheyma | Jopi |  | Car |  | nhtsa_vpic |
+| Ukeycheyma | U-1500 Single Rear Wheels |  | Car |  | nhtsa_vpic |
+| Ukeycheyma | U-2500 Single Rear Wheels |  | Car |  | nhtsa_vpic |
+| Ukeycheyma | U-3500 Single Rear Wheels |  | Car |  | nhtsa_vpic |
+| Ukeycheyma | U-4500 Single Rear Wheels |  | Car |  | nhtsa_vpic |
+| Ukeycheyma | U-3500 Dual Rear Wheels |  | Car |  | nhtsa_vpic |
+| Ukeycheyma | U-4500 Dual Rear Wheels |  | Car |  | nhtsa_vpic |
+| Ukeycheyma | Jupiter |  | Car |  | nhtsa_vpic |
+| Daihatsu | Charade |  | Car | Japan | nhtsa_vpic |
+| Daihatsu | Rocky |  | Car | Japan | nhtsa_vpic |
+| Daihatsu | Low Speed Vehicle |  | Car | Japan | nhtsa_vpic |
+| Warhawk Performance | Willys Pickup |  | Car |  | nhtsa_vpic |
+| Warhawk Performance | Willys Coupe |  | Car |  | nhtsa_vpic |
+| Ac Propulsion | eBox |  | Car |  | nhtsa_vpic |
+| Ac Propulsion | tZero |  | Car |  | nhtsa_vpic |
+| Vision Industries | SZR |  | Car |  | nhtsa_vpic |
+| Creative Coachworks | Creative Coachworks |  | Car |  | nhtsa_vpic |
+| Creative Coachworks | Baron Automobile Line |  | Car |  | nhtsa_vpic |
+| Dodge | Avenger |  | Car | United States | nhtsa_vpic |
+| Dodge | Challenger |  | Car | United States | nhtsa_vpic |
+| Dodge | Caliber |  | Car | United States | nhtsa_vpic |
+| Dodge | Viper |  | Car | United States | nhtsa_vpic |
+| Dodge | Ram |  | Car | United States | nhtsa_vpic |
+| Dodge | Journey |  | Car | United States | nhtsa_vpic |
+| Dodge | Nitro |  | Car | United States | nhtsa_vpic |
+| Dodge | Dakota |  | Car | United States | nhtsa_vpic |
+| Dodge | Caravan/Grand Caravan |  | Car | United States | nhtsa_vpic |
+| Dodge | Ram Chassis Cab |  | Car | United States | nhtsa_vpic |
+| Dodge | Dart |  | Car | United States | nhtsa_vpic |
+| Dodge | Sprinter |  | Car | United States | nhtsa_vpic |
+| Dodge | Durango |  | Car | United States | nhtsa_vpic |
+| Dodge | Chassis with Powertrain |  | Car | United States | nhtsa_vpic |
+| Dodge | Magnum |  | Car | United States | nhtsa_vpic |
+| Dodge | Dodgen Industries |  | Car | United States | nhtsa_vpic |
+| Dodge | Intrepid |  | Car | United States | nhtsa_vpic |
+| Dodge | Stratus |  | Car | United States | nhtsa_vpic |
+| Dodge | Neon |  | Car | United States | nhtsa_vpic |
+| Dodge | Colt |  | Car | United States | nhtsa_vpic |
+| Dodge | Stealth |  | Car | United States | nhtsa_vpic |
+| Dodge | Ramcharger |  | Car | United States | nhtsa_vpic |
+| Dodge | Ram Van |  | Car | United States | nhtsa_vpic |
+| Dodge | Ram Wagon |  | Car | United States | nhtsa_vpic |
+| Dodge | Spirit |  | Car | United States | nhtsa_vpic |
+| Dodge | Shadow |  | Car | United States | nhtsa_vpic |
+| Dodge | Dynasty |  | Car | United States | nhtsa_vpic |
+| Dodge | Daytona |  | Car | United States | nhtsa_vpic |
+| Dodge | Monaco |  | Car | United States | nhtsa_vpic |
+| Dodge | OMNI |  | Car | United States | nhtsa_vpic |
+| Dodge | Shelby Charger |  | Car | United States | nhtsa_vpic |
+| Dodge | ARIES |  | Car | United States | nhtsa_vpic |
+| Dodge | 600 |  | Car | United States | nhtsa_vpic |
+| Dodge | DIPLOMAT |  | Car | United States | nhtsa_vpic |
+| Dodge | LANCER |  | Car | United States | nhtsa_vpic |
+| Dodge | Conquest |  | Car | United States | nhtsa_vpic |
+| Dodge | 400 |  | Car | United States | nhtsa_vpic |
+| Dodge | Mirada |  | Car | United States | nhtsa_vpic |
+| Dodge | ST.REGIS |  | Car | United States | nhtsa_vpic |
+| Dodge | Caravan |  | Car | United States | nhtsa_vpic |
+| Dodge | Grand Caravan |  | Car | United States | nhtsa_vpic |
+| Dodge | RAM 50 |  | Car | United States | nhtsa_vpic |
+| Dodge | D-Series |  | Car | United States | nhtsa_vpic |
+| Dodge | W-Series |  | Car | United States | nhtsa_vpic |
+| Dodge | Raider |  | Car | United States | nhtsa_vpic |
+| Dodge | Mini Ram |  | Car | United States | nhtsa_vpic |
+| Dodge | Royal Mini Ram Van |  | Car | United States | nhtsa_vpic |
+| Dodge | D50 |  | Car | United States | nhtsa_vpic |
+| Dodge | Rampage |  | Car | United States | nhtsa_vpic |
+| Dodge | RD200 / RD250 |  | Car | United States | nhtsa_vpic |
+| Dodge | 580 Series |  | Car | United States | nhtsa_vpic |
+| Dodge | 480 Series |  | Car | United States | nhtsa_vpic |
+| Dodge | Hornet |  | Car | United States | nhtsa_vpic |
+| Mazda | Tribute |  | Car | Japan | nhtsa_vpic |
+| Mazda | RX-8 |  | Car | Japan | nhtsa_vpic |
+| Mazda | Mazda3 |  | Car | Japan | nhtsa_vpic |
+| Mazda | Mazda5 |  | Car | Japan | nhtsa_vpic |
+| Mazda | CX-7 |  | Car | Japan | nhtsa_vpic |
+| Mazda | CX-9 |  | Car | Japan | nhtsa_vpic |
+| Mazda | Mazda6 |  | Car | Japan | nhtsa_vpic |
+| Mazda | Mazda2 |  | Car | Japan | nhtsa_vpic |
+| Mazda | MPV |  | Car | Japan | nhtsa_vpic |
+| Mazda | CX-5 |  | Car | Japan | nhtsa_vpic |
+| Mazda | B-Series |  | Car | Japan | nhtsa_vpic |
+| Mazda | Protege |  | Car | Japan | nhtsa_vpic |
+| Mazda | Millenia |  | Car | Japan | nhtsa_vpic |
+| Mazda | 626 |  | Car | Japan | nhtsa_vpic |
+| Mazda | 323 |  | Car | Japan | nhtsa_vpic |
+| Mazda | MX-3 |  | Car | Japan | nhtsa_vpic |
+| Mazda | 929 |  | Car | Japan | nhtsa_vpic |
+| Mazda | RX-7 |  | Car | Japan | nhtsa_vpic |
+| Mazda | MX-6 |  | Car | Japan | nhtsa_vpic |
+| Mazda | CX-3 |  | Car | Japan | nhtsa_vpic |
+| Mazda | GLC |  | Car | Japan | nhtsa_vpic |
+| Mazda | Navajo |  | Car | Japan | nhtsa_vpic |
+| Mazda | CX-30 |  | Car | Japan | nhtsa_vpic |
+| Mazda | MX-30 |  | Car | Japan | nhtsa_vpic |
+| Mazda | CX-50 |  | Car | Japan | nhtsa_vpic |
+| Mazda | CX-90 |  | Car | Japan | nhtsa_vpic |
+| Mazda | CX-70 |  | Car | Japan | nhtsa_vpic |
+| Am General | MV-1 |  | Car |  | nhtsa_vpic |
 | Lumen | Impero |  | Car |  | nhtsa_vpic |
 | Asuna | Sunfire |  | Car |  | nhtsa_vpic |
 | Merkur | XR4Ti |  | Car |  | nhtsa_vpic |
