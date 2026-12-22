@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "phase": "real_automotive_glb_master_collection",
+  "milestone": "1",
+  "title": "Real vehicle GLB source discovery and registry",
+  "generated_on": "2026-12-22T00:06:33Z",
+  "evidence_date": "2026-12-21",
+  "milestone_status": "registry_licensing_evidence_and_coverage_gaps_documented_pending_validation",
+  "phase_complete": false,
+  "phase_gate": "The phase stays open until real vehicle coverage and file quality are documented; this milestone has registry/candidates only and has downloaded no 3D assets.",
+  "storage_layout": "ASSETS/VEHICLES/<BRAND>/<MODEL>/<GENERATION>/{vehicle.glb,manifest.json,preview.png,validation.json}",
+  "deliverables": {
+    "source_discovery_database": "07_TOOLS_AND_CONVERSION/Real_Vehicles/data/source_discovery.json",
+    "licensing_matrix": "07_TOOLS_AND_CONVERSION/Real_Vehicles/data/licensing_matrix.json",
+    "vehicle_coverage_matrix": "07_TOOLS_AND_CONVERSION/Real_Vehicles/data/vehicle_coverage_matrix.json",
+    "internal_component_coverage": "07_TOOLS_AND_CONVERSION/Real_Vehicles/data/internal_component_coverage.json",
+    "acquisition_shortlist": "07_TOOLS_AND_CONVERSION/Real_Vehicles/data/acquisition_shortlist.json",
+    "missing_coverage_report": "07_TOOLS_AND_CONVERSION/Real_Vehicles/data/missing_coverage_report.json",
+    "candidates": "07_TOOLS_AND_CONVERSION/Real_Vehicles/data/candidates.json",
+    "report": "07_TOOLS_AND_CONVERSION/Real_Vehicles/reports/MILESTONE_1_REPORT.md"
+  },
+  "counts": {
+    "project_vehicles": 852,
+    "sources_registered": 23,
+    "sources_direct_no_account": 11,
+    "sources_account_or_paid": 11,
+    "sources_licence_verified_clear": 9,
+    "sources_licence_unverified_or_unknown": 14,
+    "sources_acquisition_ready": 6,
+    "candidates_discovered": 5,
+    "candidates_unverified_real_brand": 2,
+    "candidates_generic_or_concept": 3,
+    "candidates_misleading_generic": 5,
+    "duplicates_detected": 7,
+    "real_complete_vehicles_acquired": 0,
+    "real_complete_vehicles_verified": 0,
+    "real_x_ray_ready_vehicles": 0,
+    "vehicles_without_real_model": 852,
+    "remote_errors": 4
+  },
+  "validation_command": "python3 07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_real_registry.py --write",
+  "validation_report": "07_TOOLS_AND_CONVERSION/Real_Vehicles/data/validation_report.json",
+  "tests": "tests.test_real_vehicle_sources",
+  "limitations": [
+    "No real production vehicle GLB was acquired or verified in this milestone.",
+    "No X-Ray Ready real vehicle is claimed.",
+    "Repository search and dataset hits are unverified candidates, not stored assets."
+  ],
+  "milestone_1_status": "complete_after_validation",
+  "validation_checks": {
+    "passed": 3800,
+    "total": 3800
+  }
+}

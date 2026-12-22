@@ -1,0 +1,421 @@
+{
+  "schema_version": "1.0",
+  "phase": "real_automotive_glb_master_collection",
+  "milestone": "1",
+  "generated_on": "2026-12-22T00:06:33Z",
+  "evidence_date": "2026-12-21",
+  "rule": "Acquisition-ready means a direct, no-account source URL was verified and its licence evidence permits redistribution/commercial use. It does not mean a real vehicle model has been acquired or verified.",
+  "counts": {
+    "sources_acquisition_ready": 6,
+    "shortlisted_candidates": 2,
+    "real_vehicle_candidates_verified": 0
+  },
+  "real_vehicle_acquisition_ready": [],
+  "real_vehicle_shortlist_note": "No real brand-specific complete vehicle candidate is verified yet; GitHub/HF/Commons hits need file and per-model licence checks before acquisition. The list is intentionally empty rather than filled from a name.",
+  "sources": [
+    {
+      "source_id": "nvidia-simready-parts",
+      "name": "NVIDIA SimReady automotive parts (CodePawl GLB mirror)",
+      "category": "github_mirror_public",
+      "acquisition_ready": true,
+      "role": "generic_component_source",
+      "licence": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "formats": [
+        "glb"
+      ],
+      "reason": "Direct download URL and licence evidence recorded; usable for concept/component/generic acquisition in later milestones."
+    },
+    {
+      "source_id": "khronos-gltf-sample-assets",
+      "name": "KhronosGroup/glTF-Sample-Assets",
+      "category": "github_sample_library",
+      "acquisition_ready": true,
+      "role": "concept_reference",
+      "licence": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "reason": "Direct download URL and licence evidence recorded; usable for concept/component/generic acquisition in later milestones."
+    },
+    {
+      "source_id": "kayquer-wheels-tires",
+      "name": "kayquer/car-wheels-tires-low-poly-3d-models",
+      "category": "github_parts_library",
+      "acquisition_ready": true,
+      "role": "generic_component_source",
+      "licence": "CC0-1.0",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "formats": [
+        "glb"
+      ],
+      "reason": "Direct download URL and licence evidence recorded; usable for concept/component/generic acquisition in later milestones."
+    },
+    {
+      "source_id": "polyhaven-models",
+      "name": "Poly Haven 3D models",
+      "category": "public_asset_api",
+      "acquisition_ready": true,
+      "role": "workshop_prop_source",
+      "licence": "CC0-1.0",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "formats": [
+        "gltf",
+        "glb",
+        "blend",
+        "fbx"
+      ],
+      "reason": "Direct download URL and licence evidence recorded; usable for concept/component/generic acquisition in later milestones."
+    },
+    {
+      "source_id": "kayquer-car-parts",
+      "name": "kayquer/car-parts-low-poly-3d-models",
+      "category": "github_parts_library",
+      "acquisition_ready": true,
+      "role": "generic_component_source",
+      "licence": "CC0-1.0",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "formats": [
+        "glb"
+      ],
+      "reason": "Direct download URL and licence evidence recorded; usable for concept/component/generic acquisition in later milestones."
+    },
+    {
+      "source_id": "mint-originals-ai",
+      "name": "Mint originals AI-generated vehicles",
+      "category": "catalog_public",
+      "acquisition_ready": true,
+      "role": "generic_proxy_source",
+      "licence": "CC0-1.0",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "formats": [
+        "glb"
+      ],
+      "reason": "Direct download URL and licence evidence recorded; usable for concept/component/generic acquisition in later milestones."
+    },
+    {
+      "source_id": "github-repository-search",
+      "name": "GitHub repository search",
+      "category": "dynamic_search",
+      "acquisition_ready": false,
+      "role": "real_brand_review_only",
+      "licence": null,
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "formats": [],
+      "reason": "Not acquisition-ready yet: access/locked licence or unverified per-model/download evidence."
+    },
+    {
+      "source_id": "wikimedia-commons-3d",
+      "name": "Wikimedia Commons 3D file search",
+      "category": "dynamic_search",
+      "acquisition_ready": false,
+      "role": "real_brand_review_only",
+      "licence": null,
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "formats": [
+        "stl",
+        "glb",
+        "gltf"
+      ],
+      "reason": "Not acquisition-ready yet: access/locked licence or unverified per-model/download evidence."
+    },
+    {
+      "source_id": "opengameart",
+      "name": "OpenGameArt",
+      "category": "community_model_library",
+      "acquisition_ready": false,
+      "role": "real_brand_review_only",
+      "licence": null,
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "formats": [
+        "blend",
+        "obj",
+        "fbx",
+        "glb"
+      ],
+      "reason": "Not acquisition-ready yet: access/locked licence or unverified per-model/download evidence."
+    },
+    {
+      "source_id": "huggingface-dataset-search",
+      "name": "Hugging Face dataset search",
+      "category": "dynamic_search",
+      "acquisition_ready": false,
+      "role": "real_brand_review_only",
+      "licence": null,
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "formats": [],
+      "reason": "Not acquisition-ready yet: access/locked licence or unverified per-model/download evidence."
+    },
+    {
+      "source_id": "ambientcg-catalogue",
+      "name": "ambientCG",
+      "category": "public_asset_api",
+      "acquisition_ready": false,
+      "role": "workshop_prop_source",
+      "licence": "CC0-1.0",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "formats": [],
+      "reason": "Not acquisition-ready yet: access/locked licence or unverified per-model/download evidence."
+    },
+    {
+      "source_id": "khronos-gltf-sample-models-legacy",
+      "name": "KhronosGroup/glTF-Sample-Models (legacy)",
+      "category": "github_sample_library",
+      "acquisition_ready": false,
+      "role": "dynamic_search_source",
+      "licence": null,
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "formats": [
+        "gltf",
+        "glb"
+      ],
+      "reason": "Not acquisition-ready yet: access/locked licence or unverified per-model/download evidence."
+    },
+    {
+      "source_id": "3dwarehouse",
+      "name": "SketchUp 3D Warehouse",
+      "category": "community_model_library",
+      "acquisition_ready": false,
+      "role": "real_brand_review_only",
+      "licence": null,
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "formats": [
+        "dae",
+        "skp",
+        "glb"
+      ],
+      "reason": "Not acquisition-ready yet: access/locked licence or unverified per-model/download evidence."
+    },
+    {
+      "source_id": "blendswap",
+      "name": "Blend Swap",
+      "category": "community_model_library",
+      "acquisition_ready": false,
+      "role": "real_brand_review_only",
+      "licence": null,
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "formats": [
+        "blend",
+        "glb"
+      ],
+      "reason": "Not acquisition-ready yet: access/locked licence or unverified per-model/download evidence."
+    },
+    {
+      "source_id": "free3d",
+      "name": "Free3D",
+      "category": "marketplace",
+      "acquisition_ready": false,
+      "role": "real_brand_review_only",
+      "licence": null,
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "formats": [
+        "obj",
+        "fbx",
+        "blend",
+        "3ds",
+        "glb"
+      ],
+      "reason": "Not acquisition-ready yet: access/locked licence or unverified per-model/download evidence."
+    },
+    {
+      "source_id": "sketchfab",
+      "name": "Sketchfab",
+      "category": "marketplace",
+      "acquisition_ready": false,
+      "role": "real_brand_review_only",
+      "licence": null,
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "formats": [
+        "glb",
+        "gltf",
+        "blend",
+        "fbx",
+        "obj"
+      ],
+      "reason": "Not acquisition-ready yet: access/locked licence or unverified per-model/download evidence."
+    },
+    {
+      "source_id": "3dfindit",
+      "name": "3Dfindit (CADENAS)",
+      "category": "cad_library",
+      "acquisition_ready": false,
+      "role": "component_cad_review_only",
+      "licence": null,
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "formats": [
+        "step",
+        "iges",
+        "stl",
+        "jt"
+      ],
+      "reason": "Not acquisition-ready yet: access/locked licence or unverified per-model/download evidence."
+    },
+    {
+      "source_id": "grabcad",
+      "name": "GrabCAD Community",
+      "category": "cad_library",
+      "acquisition_ready": false,
+      "role": "real_brand_review_only",
+      "licence": null,
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "formats": [
+        "step",
+        "iges",
+        "stl",
+        "obj",
+        "fbx"
+      ],
+      "reason": "Not acquisition-ready yet: access/locked licence or unverified per-model/download evidence."
+    },
+    {
+      "source_id": "traceparts",
+      "name": "TraceParts",
+      "category": "cad_library",
+      "acquisition_ready": false,
+      "role": "component_cad_review_only",
+      "licence": null,
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "formats": [
+        "step",
+        "iges",
+        "stl"
+      ],
+      "reason": "Not acquisition-ready yet: access/locked licence or unverified per-model/download evidence."
+    },
+    {
+      "source_id": "oem-press-portals",
+      "name": "OEM press and media portals",
+      "category": "oem_portal",
+      "acquisition_ready": false,
+      "role": "real_brand_review_only",
+      "licence": null,
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "formats": [],
+      "reason": "Not acquisition-ready yet: access/locked licence or unverified per-model/download evidence."
+    },
+    {
+      "source_id": "cgtrader",
+      "name": "CGTrader",
+      "category": "marketplace",
+      "acquisition_ready": false,
+      "role": "real_brand_review_only",
+      "licence": null,
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "formats": [
+        "fbx",
+        "obj",
+        "max",
+        "blend",
+        "gltf",
+        "usd"
+      ],
+      "reason": "Not acquisition-ready yet: access/locked licence or unverified per-model/download evidence."
+    },
+    {
+      "source_id": "hum3d",
+      "name": "Hum3D",
+      "category": "marketplace",
+      "acquisition_ready": false,
+      "role": "real_brand_review_only",
+      "licence": null,
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "formats": [
+        "blend",
+        "fbx",
+        "obj",
+        "max",
+        "gltf",
+        "usd"
+      ],
+      "reason": "Not acquisition-ready yet: access/locked licence or unverified per-model/download evidence."
+    },
+    {
+      "source_id": "turbosquid",
+      "name": "TurboSquid",
+      "category": "marketplace",
+      "acquisition_ready": false,
+      "role": "real_brand_review_only",
+      "licence": null,
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "formats": [
+        "fbx",
+        "obj",
+        "max",
+        "blend",
+        "gltf",
+        "usd"
+      ],
+      "reason": "Not acquisition-ready yet: access/locked licence or unverified per-model/download evidence."
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "cand-khronos-carconcept",
+      "name": "CarConcept",
+      "source_id": "khronos-gltf-sample-assets",
+      "source_page_url": "https://github.com/KhronosGroup/glTF-Sample-Assets",
+      "download_url": null,
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "licence": "CC0-1.0",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "real_production_vehicle": false,
+      "authenticity": "concept_model",
+      "acquisition_role": "generic_proxy_only",
+      "requires_before_acquisition": "Inspect the model file, confirm per-model licence and interior/part meshes; this milestone did not download it.",
+      "notes": "Fictional concept car; never label it as a real production vehicle. NOT downloaded; no X-Ray Ready claim in milestone 1."
+    },
+    {
+      "candidate_id": "cand-mint-ai-generic-vehicles",
+      "name": "Mint AI-generated generic vehicles catalogue",
+      "source_id": "mint-originals-ai",
+      "source_page_url": "https://mint.gg/free-3d-models/category/cars/vehicles",
+      "download_url": null,
+      "formats": [
+        "glb"
+      ],
+      "licence": "CC0-1.0",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "real_production_vehicle": false,
+      "authenticity": "generic_ai_generated",
+      "acquisition_role": "generic_proxy_only",
+      "requires_before_acquisition": "Inspect the model file, confirm per-model licence and interior/part meshes; this milestone did not download it.",
+      "notes": "AI-generated generic vehicles; never label one as a real make/model. Not downloaded."
+    }
+  ],
+  "excluded_reasons": [
+    "Account-gated sources (Sketchfab, Free3D, GrabCAD, 3D Warehouse, Blend Swap) are review-only until login and per-model licence checks are recorded.",
+    "Paid marketplaces (TurboSquid, CGTrader, Hum3D) are not redistributable by default.",
+    "OEM press portals are checked for 3D/GLB mentions only; no download URL or licence verified.",
+    "Repository-search/Hugging Face/Commons candidates have no file URL + per-model licence + interior inspection yet."
+  ]
+}
