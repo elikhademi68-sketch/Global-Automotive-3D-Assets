@@ -1,14 +1,14 @@
 # Global Asset Source Report
 
-Generated: 2026-12-22T10:27:23Z
+Generated: 2026-12-22T10:36:50Z
 
 ## Acquisition sources
 
 | Source | URL | Used | Licence/evidence | Models acquired |
 | --- | --- | --- | --- | ---: |
 | cadusr-obd-car-models | https://github.com/cadusr/obd-car-models | True | Per-model CC licences in catalog.json; README states third-party CC BY / CC BY-SA / CC0 / CC BY-NC / CC BY-NC-SA. | 175 |
-| ibnuyahya-pack1 | https://github.com/ibnuyahya/sim-models-pack1 | True | CREDITS.md gives each model's own CC licence, creator and Sketchfab source; README lists Indonesian vehicles. | 0 |
-| ibnuyahya-pack2 | https://github.com/ibnuyahya/sim-models-pack2 | True | CREDITS.md gives each model's own CC/MIT/ Apache licence, creator and Sketchfab source; README lists OpenX/global vehicles. | 0 |
+| ibnuyahya-pack1 | https://github.com/ibnuyahya/sim-models-pack1 | True | CREDITS.md gives each model's own CC licence, creator and Sketchfab source; README lists Indonesian vehicles. | 37 |
+| ibnuyahya-pack2 | https://github.com/ibnuyahya/sim-models-pack2 | True | CREDITS.md gives each model's own CC/MIT/ Apache licence, creator and Sketchfab source; README lists OpenX/global vehicles. | 40 |
 | ahnuchen-auto-atlas | https://github.com/ahnuchen/auto-atlas | True | src/data/models.ts declares Tesla Model 3 2018 CC BY 4.0 with Sketchfab source; BMW duplicate/Chery unverified licence not acquired. | 1 |
 | kayquer-rally-cars | https://github.com/kayquer/rally-cars-low-poly-3d-models | True | README/LICENSE state CC0 1.0 and explicitly say all cars/brands/names are fictional; classified CONCEPT_VEHICLE. | 89 |
 
