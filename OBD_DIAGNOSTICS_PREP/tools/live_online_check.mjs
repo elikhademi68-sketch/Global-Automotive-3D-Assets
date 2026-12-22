@@ -16,8 +16,8 @@ const server = createApp({ distDir, env: process.env });
 await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
 const base = `http://127.0.0.1:${server.address().port}`;
 
-async function post(pathname, body) {
-  const res = await fetch(base + pathname, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(body) });
+async function post(pathname, body, extraHeaders = {}) {
+  const res = await fetch(base + pathname, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json', ...extraHeaders }, body: JSON.stringify(body) });
   const json = await res.json();
   return { status: res.status, json };
 }
@@ -43,10 +43,57 @@ try {
   console.log('LIVE ONLINE RETRIEVAL OK:', knowledge.json.sources.length, 'sources;', 'providers:', knowledge.json.providers.map((p) => p.id + '=' + p.status).join(', '));
   console.log('Sources:', knowledge.json.sources.slice(0, 4).map((s) => s.provider + ' ' + s.url).join(' | '));
 
-  if ((process.env.AI_API_KEY || '').trim()) {
-    console.log('LIVE AI: AI_API_KEY is present on this runner; a live AI call is available but this script only probes it when AI_LIVE_PROBE=1 is set (to avoid spending quota in CI).');
+  const now = new Date().toISOString();
+  const aiEvidence = {
+    sessionId: 'LIVE-PROVIDER-CHECK',
+    createdAt: now,
+    now,
+    transport: { kind: 'simulator', label: 'Simulator evidence for the real AI provider check (not a vehicle)', isSimulator: true, adapterIdentity: 'simulated evidence; no adapter read' },
+    connection: { status: 'connected', voltage: null, protocol: { id: null, name: 'not read — provider verification only' }, protocolRaw: null, initSteps: [] },
+    vehicle: {
+      vin: 'S1MULAT0R00000017', vinSource: 'labelled simulator — not a real vehicle', vinDecoded: null,
+      calid: null, cvn: null, ecuName: 'simulated ECU evidence for the AI provider check',
+    },
+    supportedPids: ['0C', '0D', '05', '42'],
+    dtcs: {
+      readAt: now,
+      stored: { mode: '03', status: 'OK', supported: true, codes: ['P0300'], raw: null, at: now, note: 'From the labelled simulator, not a real vehicle.' },
+      pending: { mode: '07', status: 'OK', supported: true, codes: [], raw: null, at: now },
+      permanent: { mode: '0A', status: 'OK', supported: true, codes: ['P0300'], raw: null, at: now },
+    },
+    freezeFrames: { frames: [{ requestedFor: 'P0300', dtc: 'P0300', ok: true, at: now, readings: [{ pid: '0C', name: 'Engine speed', unit: 'rpm', value: 860, ok: true }, { pid: '05', name: 'Engine coolant temperature', unit: '°C', value: 88, ok: true }] }] },
+    live: {
+      '0C': { pid: '0C', name: 'Engine speed', unit: 'rpm', value: 860, latest: 860, min: 860, max: 860, samples: 1, stale: false, at: now, supported: true },
+      '05': { pid: '05', name: 'Engine coolant temperature', unit: '°C', value: 88, latest: 88, min: 88, max: 88, samples: 1, stale: false, at: now, supported: true },
+    },
+    knowledgeSources: knowledge.json.sources.map((s) => ({ id: s.id, title: s.title, url: s.url, provider: s.provider, retrievedAt: s.retrievedAt })),
+    confirmations: [],
+    limitations: [
+      'PROVIDER VERIFICATION ONLY: ECU identity, P0300 and live RPM/coolant values above come from the built-in labelled simulator, not from a real adapter or vehicle read.',
+      'The real online sources in knowledgeSources were retrieved by the product server in this live check. No vehicle-specific compatibility is claimed.',
+    ],
+  };
+  let ai = await post('/api/ai/analyze', aiEvidence, { 'x-ai-provider': 'keyless' });
+  if (ai.status === 429) {
+    const waitSeconds = Math.max(1, Math.min(60, Number(ai.json.error && ai.json.error.detail && ai.json.error.detail.retryAfterSeconds) || 45));
+    console.log('LIVE AI RATE-LIMITED (real provider response), waiting', waitSeconds, 's once...');
+    await new Promise((resolve) => setTimeout(resolve, waitSeconds * 1000));
+    ai = await post('/api/ai/analyze', aiEvidence, { 'x-ai-provider': 'keyless' });
+  }
+  if (ai.status === 200 && ai.json.ok) {
+    if (!ai.json.analysis || typeof ai.json.analysis.summary !== 'string' || !Array.isArray(ai.json.analysis.hypotheses)) {
+      throw new Error('Live keyless AI returned an invalid analysis shape: ' + JSON.stringify(ai).slice(0, 900));
+    }
+    if (ai.json.source !== 'online_ai_keyless' || ai.json.provider.host !== 'text.pollinations.ai') {
+      throw new Error('Live keyless AI response was not labelled with its provider: ' + JSON.stringify(ai).slice(0, 700));
+    }
+    console.log('LIVE AI OK:', ai.json.provider.mode, ai.json.provider.model, 'generated', ai.json.generatedAt, '| summary:', String(ai.json.analysis.summary).slice(0, 240), '| hypotheses:', ai.json.analysis.hypotheses.length);
+    console.log('LIVE AI evidence label: the ECU/DTC/live inputs were labelled simulator data; the provider reply is a real online AI response, not a real-vehicle diagnosis and not a hardware validation.');
+  } else if (ai.status === 429 || (ai.json.error && ai.json.error.code === 'AI_UPSTREAM_ERROR')) {
+    console.log('LIVE AI BLOCKED: the real keyless provider returned a real upstream failure:', JSON.stringify(ai.json.error).slice(0, 600));
+    console.log('LIVE AI STATUS: BLOCKED (not claimed as a successful online AI response; no AI result is fabricated).');
   } else {
-    console.log('LIVE AI SKIPPED: AI_API_KEY is not set on this runner. The server returns AI_KEY_MISSING; no online AI result is fabricated. Unit tests cover the AI proxy path with a mock provider.');
+    throw new Error('Live keyless AI failed: ' + JSON.stringify(ai).slice(0, 900));
   }
 } finally {
   server.close();

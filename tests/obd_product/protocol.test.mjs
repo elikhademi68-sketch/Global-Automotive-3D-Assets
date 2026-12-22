@@ -10,7 +10,7 @@ import {
   readSupportedPids, readPid, readAllDtcs, identifyFromEcu, readStoredFreezeFrames, clearGuard,
   clearDtcsWithConfirm, readFreezeFrame,
 } from '../../OBD_DIAGNOSTICS_PREP/app/core/obd2.mjs';
-import { encodeIsoTp, decodeUdsResponse, parseUdsVINResponse, parseUdsDtc, encodeReadDataByIdentifier } from '../../OBD_DIAGNOSTICS_PREP/app/core/uds.mjs';
+import { encodeIsoTp, decodeUdsResponse, parseUdsVINResponse, parseUdsDtc, encodeReadDataByIdentifier, encodeReadDtcInformation, parseReadDtcInformation } from '../../OBD_DIAGNOSTICS_PREP/app/core/uds.mjs';
 import { SimulatorTransport } from '../../OBD_DIAGNOSTICS_PREP/app/core/transports.mjs';
 
 test('PID decoders use the public OBD-II formulas and do not invent values', () => {
@@ -92,6 +92,13 @@ test('ISO-TP / UDS codecs encode and decode single and multi-frame payloads', ()
   assert.equal(typeof dtc.code, 'string');
   assert.equal(dtc.statusFlags.confirmedDtc, true);
   assert.equal(dtc.confirmed, true);
+  assert.deepEqual(encodeReadDtcInformation(), [0x19, 0x02, 0xff]);
+  const info = parseReadDtcInformation([0x59, 0x02, 0xff, 0x03, 0x00, 0x00, 0x09]);
+  assert.equal(info.ok, true);
+  assert.equal(info.statusAvailabilityMask, 0xff);
+  assert.equal(info.dtcs.length, 1);
+  assert.equal(info.dtcs[0].statusFlags.confirmedDtc, true);
+  assert.match(info.note, /read-only/i);
 });
 
 test('simulator adapter speaks ELM327 and OBD-II end to end', async () => {

@@ -35,7 +35,7 @@ export class DiagnosticSession {
     this._listeners = new Set();
     this._knowledge = null;
     this._assets = null;
-    this._aiToken = { apiKey: '', baseUrl: '', model: '' };
+    this._aiToken = { apiKey: '', baseUrl: '', model: '', provider: 'keyless' };
     this._pollTimer = null;
     this._polling = false;
     this._generation = 0;
@@ -155,14 +155,19 @@ export class DiagnosticSession {
     }
   }
 
-  setAiToken({ apiKey = '', baseUrl = '', model = '' } = {}) {
-    this._aiToken = { apiKey: String(apiKey || '').trim(), baseUrl: String(baseUrl || '').trim(), model: String(model || '').trim() };
-    this._log('Online AI settings updated for this tab (key not stored in history).');
+  setAiToken({ apiKey = '', baseUrl = '', model = '', provider = 'keyless' } = {}) {
+    this._aiToken = {
+      apiKey: String(apiKey || '').trim(),
+      baseUrl: String(baseUrl || '').trim(),
+      model: String(model || '').trim(),
+      provider: String(provider || 'keyless').trim().toLowerCase() || 'keyless',
+    };
+    this._log('Online AI settings updated for this tab: provider ' + this._aiToken.provider + ' (key not stored in history).');
     this._emit('settings');
   }
 
   getAiSettings() {
-    return { apiKey: this._aiToken.apiKey, baseUrl: this._aiToken.baseUrl, model: this._aiToken.model };
+    return { ...this._aiToken };
   }
 
   setConsent(persist) {
@@ -641,7 +646,7 @@ export class DiagnosticSession {
     } catch (err) {
       const code = err && err.code ? err.code : 'AI_FAILED';
       const message = err && err.message ? err.message : String(err);
-      const status = code === 'AI_KEY_MISSING' ? 'key_missing' : code === 'SERVER_UNREACHABLE' ? 'unavailable' : 'error';
+      const status = code === 'AI_KEY_MISSING' ? 'key_missing' : code === 'AI_RATE_LIMITED' ? 'rate_limited' : code === 'SERVER_UNREACHABLE' ? 'unavailable' : 'error';
       this.state.ai = { ...this.state.ai, status, error: { code, message }, note: message };
       this._log('Online AI analysis unavailable [' + code + ']: ' + message);
       this._emit('ai');

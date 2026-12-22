@@ -265,14 +265,18 @@ export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buil
       const evidenceIds = [...dtcEvidenceIds];
       if (freeze && freeze.ok) evidenceIds.push('ev-freeze-' + (freeze.requestedFor || item.code));
       for (const p of relatedLive) evidenceIds.push('ev-live-' + p);
-      let score = 0.25;
-      if (freeze && freeze.ok) score += 0.1;
-      if (relatedLive.length) score += Math.min(0.18, relatedLive.length * 0.06);
-      if (anomalies.some((a) => relatedPids.includes(a.pid))) score += 0.08;
-      if (primary.mode === 'stored') score += 0.04;
-      if (primary.mode === 'permanent') score += 0.02;
-      const confidence = Math.max(0.15, Math.min(0.65, round(score, 2)));
       const match = (evidence.confirmations || []).find((c) => c && c.confirmsFault === true && Number.isFinite(Number(c.value)) && c.serviceLimit != null && String(c.serviceLimit).trim() !== '' && (!c.dtcCode || c.dtcCode === item.code));
+      const breakdown = {
+        base: 0.2,
+        dtcStatus: primary.mode === 'stored' ? 0.05 : primary.mode === 'permanent' ? 0.04 : 0.03,
+        freezeFrame: freeze && freeze.ok ? 0.12 : 0,
+        relatedLivePids: relatedLive.length ? Math.min(0.2, relatedLive.length * 0.06) : 0,
+        corroboratingAnomaly: anomalies.some((a) => relatedPids.includes(a.pid)) ? 0.08 : 0,
+        userConfirmedTest: match ? 0.35 : 0,
+      };
+      const rawScore = Object.values(breakdown).reduce((n, v) => n + v, 0);
+      const confidence = Math.max(0.1, Math.min(match ? 0.95 : 0.75, round(rawScore, 2)));
+      const confidenceLevel = confidence >= 0.7 ? 'high' : confidence >= 0.45 ? 'medium' : 'low';
       const gaps = [];
       if (!freeze || !freeze.ok) gaps.push('No freeze frame was captured for this code.');
       if (!relatedLive.length) gaps.push('No related live PID was sampled.');
@@ -288,6 +292,9 @@ export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buil
         cause: cause.cause,
         likelihood: match ? 'likely' : 'possible',
         confidence,
+        confidenceLevel,
+        confidenceBreakdown: breakdown,
+        confidenceModel: 'local-evidence-v2',
         evidence: match ? [...evidenceIds, 'ev-confirmation'] : evidenceIds,
         confirmingTest: match ? match.testTitle + ' — measured ' + match.value + (match.unit ? ' ' + match.unit : '') + ' vs ' + match.serviceLimit : (cause.note || 'Perform a guided test and record the measured value against the service limit.'),
         evidenceGaps: gaps,

@@ -10,8 +10,8 @@ const distDir = fs.mkdtempSync(path.join(os.tmpdir(), 'obd-dist-'));
 fs.writeFileSync(path.join(distDir, 'index.html'), '<!doctype html><title>OBD test</title><h1>OBD product</h1>', 'utf8');
 fs.writeFileSync(path.join(distDir, 'app.js'), 'export const ok = true;\n', 'utf8');
 
-function jsonResponse(obj, status = 200) {
-  return { ok: status >= 200 && status < 300, status, json: async () => obj, text: async () => JSON.stringify(obj) };
+function jsonResponse(obj, status = 200, headers = {}) {
+  return { ok: status >= 200 && status < 300, status, headers: { get: (name) => headers[String(name).toLowerCase()] ?? headers[name] ?? null }, json: async () => obj, text: async () => JSON.stringify(obj) };
 }
 
 const evidence = {
@@ -69,6 +69,8 @@ test('health reports real server capability state without exposing a key', async
     assert.equal(r.status, 200);
     assert.equal(r.json.ok, true);
     assert.equal(r.json.ai.configuredOnServer, false);
+    assert.equal(r.json.ai.keylessAvailable, true);
+    assert.equal(r.json.ai.keyless.host, 'text.pollinations.ai');
     assert.match(r.json.ai.keyEntry, /Settings|AI_API_KEY/);
     assert.ok(r.json.knowledge.providers.includes('NHTSA vPIC'));
     assert.equal(JSON.stringify(r.json).includes('sk-'), false);
@@ -222,6 +224,57 @@ test('online AI reports invalid upstream JSON, upstream HTTP errors and oversize
     assert.equal(r.status, 413);
     assert.equal(r.json.error.code, 'BODY_TOO_LARGE');
   } finally { big.server.close(); }
+});
+
+test('keyless Pollinations Classic calls a real provider endpoint without any key', async () => {
+  const calls = [];
+  const analysis = { summary: 'Real keyless response over the supplied evidence', hypotheses: [{ rank: 1, title: 'P0300 possible misfire lead', dtcCode: 'P0300', cause: 'Possible misfire lead', confidence: 0.4, confirmed: false, evidence: ['ev-dtc-stored-P0300'], evidenceGaps: ['No measured test'] }], abnormalities: [], nextTests: [], repairPlan: [], knowledgeGaps: [], sourcesUsed: [], limitations: ['Generic guidance; not confirmed'] };
+  const fetchImpl = async (url, opts) => {
+    calls.push({ url: String(url), opts });
+    return jsonResponse({ choices: [{ message: { content: JSON.stringify(analysis) } }], usage: { total_tokens: 99 } });
+  };
+  const ctx = await start(fetchImpl, {});
+  try {
+    const r = await call(ctx.base, '/api/ai/analyze', { method: 'POST', headers: { 'content-type': 'application/json', 'x-ai-provider': 'keyless' }, body: evidence });
+    assert.equal(r.status, 200);
+    assert.equal(r.json.ok, true);
+    assert.equal(r.json.source, 'online_ai_keyless');
+    assert.equal(r.json.provider.mode, 'keyless-pollinations-classic');
+    assert.equal(r.json.provider.host, 'text.pollinations.ai');
+    assert.equal(r.json.provider.model, 'openai');
+    assert.equal(r.json.analysis.summary, analysis.summary);
+    assert.match(r.json.note, /Real online AI provider response/i);
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].url, 'https://text.pollinations.ai/openai');
+    assert.equal(calls[0].opts.headers.Authorization, undefined);
+    const body = JSON.parse(calls[0].opts.body);
+    assert.equal(body.model, 'openai');
+    assert.match(body.messages[0].content, /Never invent a vehicle/i);
+    assert.match(body.messages[0].content, /confirmed:false/);
+    assert.match(body.messages[1].content, /TEST-SESSION/);
+    assert.ok(r.json.promptChars < 16000);
+  } finally { ctx.server.close(); }
+});
+
+test('keyless provider reports rate limits and keyed provider timeouts explicitly', async () => {
+  const limited = await start(async () => jsonResponse({ error: { message: 'Rate limit reached' } }, 429, { 'retry-after': '45' }), {});
+  try {
+    const r = await call(limited.base, '/api/ai/analyze', { method: 'POST', headers: { 'content-type': 'application/json', 'x-ai-provider': 'keyless' }, body: evidence });
+    assert.equal(r.status, 429);
+    assert.equal(r.json.error.code, 'AI_RATE_LIMITED');
+    assert.equal(r.json.error.detail.retryAfterSeconds, 45);
+    assert.equal(r.json.error.detail.provider, 'pollinations-classic');
+  } finally { limited.server.close(); }
+
+  const slowFetch = async (url, opts) => new Promise((resolve, reject) => {
+    opts.signal.addEventListener('abort', () => reject(Object.assign(new Error('The operation was aborted'), { name: 'AbortError' })));
+  });
+  const timeout = await start(slowFetch, { AI_TIMEOUT_MS: '25' });
+  try {
+    const r = await call(timeout.base, '/api/ai/analyze', { method: 'POST', headers: { 'content-type': 'application/json', 'x-ai-key': 'test-key' }, body: evidence });
+    assert.equal(r.status, 504);
+    assert.equal(r.json.error.code, 'AI_TIMEOUT');
+  } finally { timeout.server.close(); }
 });
 
 test('server reads AI_API_KEY from the environment and reports it in health', async () => {

@@ -67,6 +67,34 @@ export function parseUdsVINResponse(bytes) {
   return { ...decoded, did, vin: vin || null };
 }
 
+export function encodeReadDtcInformation({ subfunction = 0x02, statusMask = 0xff } = {}) {
+  return [0x19, subfunction & 0x7f, statusMask & 0xff];
+}
+
+export function parseReadDtcInformation(bytes) {
+  if (!Array.isArray(bytes) || bytes.length < 3) return { ok: false, error: 'Empty or short UDS 0x19 response' };
+  if (bytes[0] === 0x7f) return decodeUdsResponse(bytes);
+  if (bytes[0] !== 0x59) return { ok: false, error: 'Expected positive ReadDTCInformation response 0x59' };
+  const subfunction = bytes[1];
+  const statusAvailabilityMask = bytes[2];
+  const dtcs = [];
+  if (subfunction === 0x02 || subfunction === 0x42) {
+    for (let i = 3; i + 3 < bytes.length; i += 4) {
+      const dtc = parseUdsDtc(bytes.slice(i, i + 4));
+      if (dtc) dtcs.push({ ...dtc, recordBytes: bytes.slice(i, i + 4) });
+    }
+  }
+  return {
+    ok: true,
+    positive: true,
+    service: 0x59,
+    subfunction,
+    statusAvailabilityMask,
+    dtcs,
+    note: 'UDS 0x19 is a read-only DTC information response. Codec/test only; a live UDS probe was not necessarily run on this vehicle.',
+  };
+}
+
 export function parseUdsDtc(bytes) {
   if (!Array.isArray(bytes) || bytes.length < 4) return null;
   // 3-byte UDS DTC format: first two bits are the system category in the

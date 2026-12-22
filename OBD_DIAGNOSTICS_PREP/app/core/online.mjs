@@ -30,6 +30,7 @@ export class OnlineClient {
     if (token && token.apiKey) headers['x-ai-key'] = token.apiKey;
     if (token && token.baseUrl) headers['x-ai-base-url'] = token.baseUrl;
     if (token && token.model) headers['x-ai-model'] = token.model;
+    if (token && token.provider) headers['x-ai-provider'] = token.provider;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     const onAbort = () => controller.abort();

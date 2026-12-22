@@ -159,32 +159,56 @@ export function mountUi(session, roots = {}) {
   }
 
   function openSettings() {
-    const current = session.getAiSettings ? session.getAiSettings() : { apiKey: '', baseUrl: '', model: '' };
+    const current = session.getAiSettings ? session.getAiSettings() : { apiKey: '', baseUrl: '', model: '', provider: 'keyless' };
     const provider = h('select', { class: 'input' }, ...[
-      ['openai', 'OpenAI'], ['openrouter', 'OpenRouter'], ['groq', 'Groq'], ['custom', 'Custom (server allowlist)'],
+      ['keyless', 'Keyless — Pollinations Classic (real, free, rate-limited)'],
+      ['openai', 'OpenAI (key required)'], ['openrouter', 'OpenRouter (key required)'],
+      ['groq', 'Groq (key required)'], ['custom', 'Custom (key + server allowlist)'],
     ].map(([v, t]) => h('option', { value: v, text: t })));
+    provider.value = ['keyless', 'openai', 'openrouter', 'groq', 'custom'].includes(current.provider) ? current.provider : 'keyless';
     const key = h('input', { class: 'input', type: 'password', autocomplete: 'off', spellcheck: 'false', placeholder: current.apiKey ? 'Key is loaded in this tab; edit to replace' : 'Paste an AI provider API key' });
     key.value = current.apiKey || '';
-    const model = h('input', { class: 'input', type: 'text', autocomplete: 'off', placeholder: 'gpt-4o-mini' });
+    const model = h('input', { class: 'input', type: 'text', autocomplete: 'off', placeholder: 'openai' });
     model.value = current.model || '';
     const base = h('input', { class: 'input', type: 'url', autocomplete: 'off', placeholder: 'https://api.openai.com/v1' });
     base.value = current.baseUrl || '';
-    const hostNote = h('div', { class: 'small muted', text: 'Allowed provider hosts: api.openai.com, openrouter.ai, api.groq.com, api.together.xyz, api.deepseek.com, api.mistral.ai. A custom host needs ALLOW_CUSTOM_AI_BASE=1 on the server.' });
-    const health = h('div', { class: 'small muted', text: session.state.server.status === 'unreachable' ? 'Product server is not reachable from this page. Online AI and retrieval need the Node server (Docker / Run).' : 'Server health: ' + session.state.server.status });
+    const providerNote = h('div', { class: 'small muted' });
+    function syncProviderNote() {
+      if (provider.value === 'keyless') {
+        providerNote.textContent = 'Keyless Pollinations Classic is a real online AI provider: free, no key, one request at a time, about 45 s apart, up to 100 replies a day per IP, best effort with no uptime guarantee. Vehicle evidence is sent to text.pollinations.ai only when you press Analyse.';
+        key.placeholder = 'No key needed in keyless mode';
+        model.placeholder = 'openai';
+        base.placeholder = 'Not used in keyless mode';
+      } else {
+        providerNote.textContent = 'The key is required for this provider. You can leave it empty only if AI_API_KEY is set on the product server. A key entered here overrides it for this tab only.';
+        key.placeholder = 'Paste an AI provider API key';
+        model.placeholder = 'gpt-4o-mini';
+        base.placeholder = 'https://api.openai.com/v1';
+      }
+    }
+    provider.addEventListener('change', syncProviderNote);
+    syncProviderNote();
+    const hostNote = h('div', { class: 'small muted', text: 'Allowed keyed provider hosts: api.openai.com, openrouter.ai, api.groq.com, api.together.xyz, api.deepseek.com, api.mistral.ai. A custom host needs ALLOW_CUSTOM_AI_BASE=1 on the server.' });
+    const server = session.state.server;
+    const health = h('div', { class: 'small muted', text: server.status === 'unreachable' ? 'Product server is not reachable from this page. Online AI and retrieval need the Node server (Docker / Run).' : 'Server health: ' + server.status + (server.aiConfiguredOnServer ? ' · AI_API_KEY is set on the server' : ' · no AI_API_KEY on the server (keyless AI still available)') });
     openModal('Online AI settings', [
-      h('div', { class: 'alert info' }, 'The key is kept in this tab\'s JavaScript memory only, sent to this app\'s server in a request header, and never written to the saved session or report. The server never echoes it back.'),
+      h('div', { class: 'alert info' }, 'The key is kept in this tab\'s JavaScript memory only, sent to this app\'s server in a request header, and never written to the saved session or report. The server never echoes it back. In keyless mode no key exists to store.'),
       h('div', { class: 'field' }, h('label', { text: 'Provider' }), provider),
+      providerNote,
       h('div', { class: 'field' }, h('label', { text: 'API key' }), key),
       h('div', { class: 'field' }, h('label', { text: 'Model' }), model),
-      h('div', { class: 'field' }, h('label', { text: 'Base URL (optional)' }), base),
+      h('div', { class: 'field' }, h('label', { text: 'Base URL (keyed modes only)' }), base),
       hostNote, health,
-      h('div', { class: 'small muted', text: 'If the server already has AI_API_KEY, you can leave this key empty. A key entered here overrides the server key for this tab only.' }),
     ], [
-      h('button', { type: 'button', class: 'btn ghost', onclick: () => { key.value = ''; session.setAiToken({ apiKey: '', baseUrl: base.value.trim(), model: model.value.trim() }); toast('Key cleared from this tab.'); closeModal(); } }, 'Clear key'),
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => { key.value = ''; session.setAiToken({ apiKey: '', baseUrl: base.value.trim(), model: model.value.trim(), provider: provider.value }); toast('Key cleared from this tab.', 'ok'); closeModal(); } }, 'Clear key'),
       h('button', { type: 'button', class: 'btn', onclick: closeModal }, 'Cancel'),
       h('button', { type: 'button', class: 'btn primary', onclick: () => {
-        session.setAiToken({ apiKey: key.value.trim(), baseUrl: base.value.trim(), model: model.value.trim() });
-        toast('Online AI settings saved for this tab.', 'ok');
+        const providerId = provider.value;
+        const token = providerId === 'keyless'
+          ? { apiKey: '', baseUrl: '', model: model.value.trim(), provider: 'keyless' }
+          : { apiKey: key.value.trim(), baseUrl: base.value.trim(), model: model.value.trim(), provider: providerId };
+        session.setAiToken(token);
+        toast('Online AI settings saved for this tab: ' + providerId + '.', 'ok');
         closeModal();
       } }, 'Save settings'),
     ]);
@@ -681,7 +705,7 @@ export function mountUi(session, roots = {}) {
     const st = session.state;
     const local = st.localAnalysis;
     const ai = st.ai;
-    const aiStatusTone = ai.status === 'ok' ? 'ok' : ai.status === 'loading' ? 'info' : 'err';
+    const aiStatusTone = ai.status === 'ok' ? 'ok' : ai.status === 'loading' ? 'info' : ai.status === 'rate_limited' || ai.status === 'key_missing' ? 'warn' : 'err';
     const aiStatusText = ai.status === 'ok'
       ? 'Generated ' + formatTime(ai.generatedAt) + ' · ' + (ai.provider || '') + (ai.model ? ' / ' + ai.model : '')
       : (ai.error ? (ai.error.code + ': ' + ai.error.message) : (ai.note || 'No online AI result yet.'));
@@ -699,13 +723,14 @@ export function mountUi(session, roots = {}) {
           h('button', { type: 'button', class: 'btn ghost', onclick: openSettings }, 'Online AI settings')
         ),
         aiStatusNode,
-        st.ai.error && st.ai.error.code === 'AI_KEY_MISSING' ? h('div', { class: 'alert warn mt8' }, 'Online AI reported AI_KEY_MISSING. Enter a key in Settings or set AI_API_KEY on the server; nothing is invented while the key is missing.') : null,
-        st.ai.error && st.ai.error.code !== 'AI_KEY_MISSING' && ai.status === 'error' ? h('div', { class: 'alert err mt8', text: ai.error.message }) : null,
-        h('div', { class: 'small muted mt8', text: 'A hypothesis marked “Confirmed by user test” is confirmed only by a measured value and service limit recorded on the Recheck page. The AI itself cannot set confirmed=true without that evidence.' })
+        st.ai.error && st.ai.error.code === 'AI_KEY_MISSING' ? h('div', { class: 'alert warn mt8' }, 'The selected keyed provider reported AI_KEY_MISSING. Enter a key in Settings, set AI_API_KEY on the server, or choose the real keyless Pollinations Classic provider. Nothing is invented while the key is missing.') : null,
+        st.ai.error && st.ai.error.code === 'AI_RATE_LIMITED' ? h('div', { class: 'alert warn mt8' }, 'The keyless Pollinations Classic provider is rate-limited (one free request at a time, about 45 s apart). ' + (st.ai.error.detail && st.ai.error.detail.retryAfterSeconds ? 'Retry after about ' + st.ai.error.detail.retryAfterSeconds + ' s, ' : 'Wait for the next free slot, ') + 'or enter a provider key in Settings. No AI result is invented.') : null,
+        st.ai.error && !['AI_KEY_MISSING', 'AI_RATE_LIMITED'].includes(st.ai.error.code) && ai.status === 'error' ? h('div', { class: 'alert err mt8', text: ai.error.message }) : null,
+        h('div', { class: 'small muted mt8', text: 'The keyless provider is free and best effort (about 100 replies a day per IP). A hypothesis marked “Confirmed by user test” is confirmed only by a measured value and service limit recorded on the Recheck page. The AI itself cannot set confirmed=true without that evidence.' })
       ),
       card('Online technical sources (retrieved)', renderKnowledgeOnline(st.knowledge)),
       st.referenceError ? h('div', { class: 'alert err' }, h('strong', { text: 'Generic reference error: ' }), st.referenceError.message, ' ', h('button', { type: 'button', class: 'btn small', onclick: () => runAction('Reloading generic references', () => session.loadReferenceData({ force: true })) }, 'Retry')) : null,
-      ai && ai.analysis ? renderAiAnalysis(ai) : card('Online AI analysis', emptyState('No online AI analysis yet', ai.status === 'key_missing' ? 'Online AI is unavailable because no AI key is configured. The local triage below still runs on observed evidence.' : 'Press “Analyse with online AI”. The result will be labelled with provider, model and time.')),
+      ai && ai.analysis ? renderAiAnalysis(ai) : card('Online AI analysis', emptyState('No online AI analysis yet', ai.status === 'rate_limited' ? 'The keyless Pollinations Classic provider is rate-limited right now. Wait for the next free slot, or enter a provider key in Settings. The local triage below still runs on observed evidence.' : ai.status === 'key_missing' ? 'The selected keyed provider has no AI key. Choose the keyless provider in Settings or enter a key. The local triage below still runs on observed evidence.' : 'Press “Analyse with online AI”. The real provider result will be labelled with provider, model and time.')),
       card('Local rule-based triage (separate from online AI)', renderLocalAnalysis(local))
     ];
   }
