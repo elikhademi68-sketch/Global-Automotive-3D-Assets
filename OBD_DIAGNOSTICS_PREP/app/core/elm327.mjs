@@ -332,8 +332,10 @@ export class Elm327Client {
           dataLines: parsed.dataLines,
           durationMs: Date.now() - started,
         };
-        this.log.push(entry);
-        if (this.log.length > 250) this.log.shift();
+        if (String(command).toUpperCase().startsWith('AT')) {
+          this.log.push(entry);
+          if (this.log.length > 250) this.log.shift();
+        }
         if (parsed.status === 'noData' && allowNoData) return parsed;
         if (parsed.status !== 'ok' && parsed.status !== 'noData') {
           throw new Elm327Error(parsed.status.toUpperCase(), parsed.error || ('Adapter answered: ' + parsed.status), entry);

@@ -200,7 +200,7 @@ export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buil
     if (m && Array.isArray(m.codes)) for (const code of m.codes) active.push({ code, mode, label });
   };
   addMode('stored', 'stored'); addMode('pending', 'pending'); addMode('permanent', 'permanent');
-  const uniqueCodes = [...new Map(active.map((a) => [a.code, a])).values()];
+  const uniqueCodes = [...new Map(active.map((a) => [a.code, { code: a.code, statuses: active.filter((x) => x.code === a.code) }])).values()];
   const hypotheses = [];
   const nextTests = [];
   const repairPlan = [];
@@ -212,9 +212,11 @@ export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buil
   for (const a of anomalies) observations.push({ id: 'obs-' + a.id, type: 'attention', pid: a.pid, text: a.title + ' (' + a.value + (a.unit ? ' ' + a.unit : '') + '). ' + a.note, at: new Date().toISOString() });
   for (const c of evidence.confirmations || []) observations.push({ id: 'obs-confirm-' + (c.id || c.at), type: 'confirmation', text: 'User-recorded test: ' + (c.testTitle || 'test') + ' — measured ' + c.value + (c.unit ? ' ' + c.unit : '') + ' vs limit ' + c.serviceLimit + ' — ' + (c.confirmsFault ? 'confirms hypothesis' : 'does not confirm fault'), at: c.at });
 
-  const activeCodeSet = new Set(uniqueCodes.map((c) => c.code));
   let rank = 0;
   for (const item of uniqueCodes) {
+    const primary = item.statuses.find((s) => s.mode === 'stored') || item.statuses[0];
+    const dtcEvidenceIds = item.statuses.map((s) => 'ev-dtc-' + s.mode + '-' + item.code);
+    const dtcStatusText = item.statuses.map((s) => s.label).join(', ');
     const rec = knowledge.byCode.get(item.code);
     const rel = knowledge.relByCode.get(item.code);
     const relatedPids = (rel && rel.sensor_pids) || [];
@@ -225,13 +227,13 @@ export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buil
         rank: ++rank,
         title: item.code + ' — no generic knowledge-base record',
         dtcCode: item.code,
-        dtcStatus: item.label,
+        dtcStatus: dtcStatusText,
         system: rel ? rel.system : null,
         component: null,
         cause: 'The generic knowledge base has no record for this code. No cause is invented here.',
         likelihood: 'possible',
         confidence: 0.2,
-        evidence: ['ev-dtc-' + item.mode + '-' + item.code],
+        evidence: dtcEvidenceIds,
         confirmingTest: 'Check the OEM definition for this code and record a measured test before assigning a cause.',
         evidenceGaps: ['No generic DTC definition recorded', 'No vehicle-specific measured test recorded'],
         confirmed: false,
@@ -245,14 +247,14 @@ export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buil
         rank: ++rank,
         title: rec.description + ' (' + item.code + ')',
         dtcCode: item.code,
-        dtcStatus: item.label,
+        dtcStatus: dtcStatusText,
         system: rec.system || null,
         subsystem: rec.subsystem || null,
         component: (rec.related_components || [])[0] ? rec.related_components[0].name : null,
         cause: 'The generic record lists no causes; a guided test is needed before a cause can be named.',
         likelihood: 'possible',
         confidence: 0.25,
-        evidence: ['ev-dtc-' + item.mode + '-' + item.code],
+        evidence: dtcEvidenceIds,
         confirmingTest: 'Use the generic procedure and record a measured value against a service limit.',
         evidenceGaps: ['No generic cause recorded'],
         confirmed: false,
@@ -260,15 +262,15 @@ export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buil
       });
     }
     for (const cause of causes) {
-      const evidenceIds = ['ev-dtc-' + item.mode + '-' + item.code];
+      const evidenceIds = [...dtcEvidenceIds];
       if (freeze && freeze.ok) evidenceIds.push('ev-freeze-' + (freeze.requestedFor || item.code));
       for (const p of relatedLive) evidenceIds.push('ev-live-' + p);
       let score = 0.25;
       if (freeze && freeze.ok) score += 0.1;
       if (relatedLive.length) score += Math.min(0.18, relatedLive.length * 0.06);
       if (anomalies.some((a) => relatedPids.includes(a.pid))) score += 0.08;
-      if (item.mode === 'stored') score += 0.04;
-      if (item.mode === 'permanent') score += 0.02;
+      if (primary.mode === 'stored') score += 0.04;
+      if (primary.mode === 'permanent') score += 0.02;
       const confidence = Math.max(0.15, Math.min(0.65, round(score, 2)));
       const match = (evidence.confirmations || []).find((c) => c && c.confirmsFault === true && Number.isFinite(Number(c.value)) && c.serviceLimit != null && String(c.serviceLimit).trim() !== '' && (!c.dtcCode || c.dtcCode === item.code));
       const gaps = [];
@@ -279,7 +281,7 @@ export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buil
         rank: ++rank,
         title: rec.description + ' — ' + item.code,
         dtcCode: item.code,
-        dtcStatus: item.label,
+        dtcStatus: dtcStatusText,
         system: rec.system || null,
         subsystem: rec.subsystem || null,
         component: (rec.related_components || []).find((c) => (cause.cause || '').toLowerCase().split(/\s+/).some((w) => w.length > 4 && String(c.name || '').toLowerCase().includes(w)))?.name || (rec.related_components || [])[0]?.name || null,
@@ -315,7 +317,7 @@ export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buil
         title: 'Inspect and verify: ' + rec.description + ' (' + item.code + ')',
         component: component ? component.name : null,
         componentCategory: component ? component.component_category : null,
-        evidence: ['ev-dtc-' + item.mode + '-' + item.code],
+        evidence: [...dtcEvidenceIds],
         confirmingTest: procedure && procedure.tests && procedure.tests[0] ? procedure.tests[0].test : 'Record a measured test against the OEM service limit.',
         toolsSkills: procedure && procedure.steps ? procedure.steps : ['Hand tools and the OEM service procedure; no repair is confirmed by this app.'],
         repairMethod: procedure && procedure.steps ? procedure.steps.join(' ') : 'Follow the OEM diagnostic procedure. Clear codes only after the repair and a recheck; clearing alone is not a repair.',
@@ -373,7 +375,7 @@ export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buil
   const abnormalCheck = anomalies.length ? 'attention_threshold_active' : 'no_generic_threshold_triggered';
   const summary = {
     activeDtcCodes: uniqueCodes.map((c) => c.code),
-    activeCounts: { stored: uniqueCodes.filter((c) => c.mode === 'stored').length, pending: uniqueCodes.filter((c) => c.mode === 'pending').length, permanent: uniqueCodes.filter((c) => c.mode === 'permanent').length },
+    activeCounts: { stored: active.filter((a) => a.mode === 'stored').length, pending: active.filter((a) => a.mode === 'pending').length, permanent: active.filter((a) => a.mode === 'permanent').length },
     observations: observations.length,
     anomalies: anomalies.length,
     hypotheses: hypotheses.length,
