@@ -573,35 +573,77 @@ export function mountUi(session, roots = {}) {
 
   function renderLocalAnalysis(local) {
     if (!local) return emptyState('No local triage yet', 'Read the ECU, or press “Run local triage”. Local triage is rule-based and is not the online AI model.');
-    return h('div', { class: 'screen-body' },
-      h('div', { class: 'alert info' }, h('strong', { text: 'Local rule-based triage — not the online AI model. ' }), 'It uses observed ECU/live evidence and the generic DTC references only. Every cause remains a possible cause unless a user-recorded measured test confirms it.'),
-      h('div', { class: 'grid three' },
-        subcard('Root cause status', badge(local.rootCause.status, local.summary.confirmedFaults ? 'ok' : 'warn'), h('div', { class: 'small soft mt8', text: local.rootCause.summary })),
-        subcard('Evidence summary', kv([['Active DTCs', local.summary.activeDtcCodes.length ? local.summary.activeDtcCodes.join(', ') : 'none in answered modes'], ['Stored / pending / permanent', local.summary.activeCounts.stored + ' / ' + local.summary.activeCounts.pending + ' / ' + local.summary.activeCounts.permanent], ['Live samples', String(local.summary.liveSampleCount)], ['Anomalies triggered', String(local.summary.anomalies)], ['Confirmed faults', String(local.summary.confirmedFaults)]]))),
-        subcard('DTC read status', local.summary.dtcReadState ? kv(Object.entries(local.summary.dtcReadState).map(([k, v]) => [k, v])) : h('div', { class: 'small muted', text: 'No DTC read yet.' }))
-      ),
-      h('div', { class: 'grid two' },
-        card('Attention thresholds (not a diagnosis)', local.abnormalities.length ? h('div', {}, ...local.abnormalities.map((a) => h('div', { class: 'finding ' + (a.attention === 'high' ? 'high' : a.attention === 'caution' ? 'caution' : '') },
-          h('div', { class: 'row spread wrap' }, h('h4', { text: a.title }), badge(a.attention, a.attention === 'high' ? 'err' : a.attention === 'caution' ? 'warn' : 'info')),
-          h('div', { class: 'small soft mt4', text: a.detail }),
-          h('div', { class: 'small muted mt4', text: a.threshold + (a.pid ? ' · PID 0x' + a.pid : '') }),
-          a.evidenceIds && a.evidenceIds.length ? h('div', { class: 'mt4' }, ...a.evidenceIds.map((id) => h('span', { class: 'evidence-ref', text: id }))) : null
-        ))) : h('div', { class: 'small muted', text: 'No generic attention threshold was triggered. That does not prove the vehicle is fault-free.' })),
-        card('What is missing', local.knowledgeGaps.length ? h('ul', { class: 'small soft' }, ...local.knowledgeGaps.map((g) => h('li', { text: g }))) : h('div', { class: 'small muted', text: 'No evidence gap was listed for this analysis.' }))
-      ),
-      card('Hypotheses — possible causes, not confirmed', renderHypotheses(local.hypotheses, 'Local triage could not form a hypothesis from the current evidence.')),
-      card('Next tests', local.nextTests.length ? h('div', {}, ...local.nextTests.map((t) => h('div', { class: 'subcard' },
-        h('div', { class: 'row spread wrap' }, h('strong', { class: 'small', text: t.title }), t.requiresConfirmation ? badge('record measured test', 'warn') : badge('read-only', 'info')),
-        h('div', { class: 'small soft mt4', text: t.how }),
-        kv([['OBD request', t.obdRequest || '—'], ['Expected', t.expected || '—'], ['Source', t.source || '—']])
-      ))) : h('div', { class: 'small muted', text: 'No next test is recorded yet.' })),
-      card('Evidence index', local.evidenceIndex && local.evidenceIndex.length
-        ? h('div', { class: 'table-wrap' }, h('table', { class: 'data' },
-          h('thead', {}, h('tr', {}, ...['Evidence id', 'Type', 'Summary', 'When'].map((t) => h('th', { scope: 'col', text: t })))),
-          h('tbody', {}, ...local.evidenceIndex.map((e) => h('tr', {}, h('td', { class: 'mono', text: e.id }), h('td', { text: e.type }), h('td', { text: e.summary }), h('td', { class: 'small muted', text: formatTime(e.at) }))))
-        ))
-        : h('div', { class: 'small muted', text: 'No evidence index.' }))
-    );
+    const wrap = h('div', { class: 'screen-body' });
+    wrap.append(h('div', { class: 'alert info' }, h('strong', { text: 'Local rule-based triage — not the online AI model. ' }), 'It uses observed ECU/live evidence and the generic DTC references only. Every cause remains a possible cause unless a user-recorded measured test confirms it.'));
+    const summaryGrid = h('div', { class: 'grid three' });
+    summaryGrid.append(subcard('Root cause status', badge(local.rootCause.status, local.summary.confirmedFaults ? 'ok' : 'warn'), h('div', { class: 'small soft mt8', text: local.rootCause.summary })));
+    summaryGrid.append(subcard('Evidence summary', kv([['Active DTCs', local.summary.activeDtcCodes.length ? local.summary.activeDtcCodes.join(', ') : 'none in answered modes'], ['Stored / pending / permanent', local.summary.activeCounts.stored + ' / ' + local.summary.activeCounts.pending + ' / ' + local.summary.activeCounts.permanent], ['Live samples', String(local.summary.liveSampleCount)], ['Anomalies triggered', String(local.summary.anomalies)], ['Confirmed faults', String(local.summary.confirmedFaults)]])));
+    summaryGrid.append(subcard('DTC read status', local.summary.dtcReadState ? kv(Object.entries(local.summary.dtcReadState).map(([k, v]) => [k, v])) : h('div', { class: 'small muted', text: 'No DTC read yet.' })));
+    wrap.append(summaryGrid);
+    const grid = h('div', { class: 'grid two' });
+    const anomaliesCard = h('div', { class: 'card' }, h('h3', { text: 'Attention thresholds (not a diagnosis)' }));
+    if (!local.abnormalities.length) {
+      anomaliesCard.append(h('div', { class: 'small muted', text: 'No generic attention threshold was triggered. That does not prove the vehicle is fault-free.' }));
+    } else {
+      const list = h('div', {});
+      for (const a of local.abnormalities) {
+        const item = h('div', { class: 'finding ' + (a.attention === 'high' ? 'high' : a.attention === 'caution' ? 'caution' : '') });
+        item.append(h('div', { class: 'row spread wrap' }, h('h4', { text: a.title }), badge(a.attention, a.attention === 'high' ? 'err' : a.attention === 'caution' ? 'warn' : 'info')));
+        item.append(h('div', { class: 'small soft mt4', text: a.detail }));
+        item.append(h('div', { class: 'small muted mt4', text: a.threshold + (a.pid ? ' · PID 0x' + a.pid : '') }));
+        if (a.evidenceIds && a.evidenceIds.length) item.append(h('div', { class: 'mt4' }, ...a.evidenceIds.map((id) => h('span', { class: 'evidence-ref', text: id }))));
+        list.append(item);
+      }
+      anomaliesCard.append(list);
+    }
+    const missingCard = h('div', { class: 'card' }, h('h3', { text: 'What is missing' }));
+    if (!local.knowledgeGaps.length) {
+      missingCard.append(h('div', { class: 'small muted', text: 'No evidence gap was listed for this analysis.' }));
+    } else {
+      const ul = h('ul', { class: 'small soft' });
+      for (const g of local.knowledgeGaps) ul.append(h('li', { text: g }));
+      missingCard.append(ul);
+    }
+    grid.append(anomaliesCard, missingCard);
+    wrap.append(grid);
+    const hypCard = h('div', { class: 'card' }, h('h3', { text: 'Hypotheses — possible causes, not confirmed' }));
+    hypCard.append(renderHypotheses(local.hypotheses, 'Local triage could not form a hypothesis from the current evidence.'));
+    wrap.append(hypCard);
+    const testsCard = h('div', { class: 'card' }, h('h3', { text: 'Next tests' }));
+    if (!local.nextTests.length) {
+      testsCard.append(h('div', { class: 'small muted', text: 'No next test is recorded yet.' }));
+    } else {
+      const list = h('div', {});
+      for (const t of local.nextTests) {
+        const item = h('div', { class: 'subcard' });
+        item.append(h('div', { class: 'row spread wrap' }, h('strong', { class: 'small', text: t.title }), t.requiresConfirmation ? badge('record measured test', 'warn') : badge('read-only', 'info')));
+        item.append(h('div', { class: 'small soft mt4', text: t.how }));
+        item.append(kv([['OBD request', t.obdRequest || '—'], ['Expected', t.expected || '—'], ['Source', t.source || '—']]));
+        list.append(item);
+      }
+      testsCard.append(list);
+    }
+    wrap.append(testsCard);
+    const evCard = h('div', { class: 'card' }, h('h3', { text: 'Evidence index' }));
+    if (!local.evidenceIndex || !local.evidenceIndex.length) {
+      evCard.append(h('div', { class: 'small muted', text: 'No evidence index.' }));
+    } else {
+      const table = h('table', { class: 'data' });
+      const thead = h('thead');
+      const headRow = h('tr');
+      for (const label of ['Evidence id', 'Type', 'Summary', 'When']) headRow.append(h('th', { scope: 'col', text: label }));
+      thead.append(headRow);
+      const tbody = h('tbody');
+      for (const e of local.evidenceIndex) {
+        const row = h('tr');
+        row.append(h('td', { class: 'mono', text: e.id }), h('td', { text: e.type }), h('td', { text: e.summary }), h('td', { class: 'small muted', text: formatTime(e.at) }));
+        tbody.append(row);
+      }
+      table.append(thead, tbody);
+      evCard.append(h('div', { class: 'table-wrap' }, table));
+    }
+    wrap.append(evCard);
+    return wrap;
   }
 
   function renderKnowledgeOnline(k) {
