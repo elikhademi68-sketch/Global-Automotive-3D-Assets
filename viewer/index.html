@@ -2389,6 +2389,29 @@ try {
       return state.vehicleDetail || null;
     },
     loadVehicleGlb: async (id) => loadVehicleGlb(id),
+    glStats: () => {
+      renderer.render(scene, camera);
+      const gl = renderer.getContext();
+      const sample = document.createElement('canvas');
+      sample.width = 96;
+      sample.height = 72;
+      const ctx = sample.getContext('2d');
+      ctx.drawImage(renderer.domElement, 0, 0, sample.width, sample.height);
+      const data = ctx.getImageData(0, 0, sample.width, sample.height).data;
+      const colors = new Set();
+      let nonBlank = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        colors.add(`${data[i] >> 3},${data[i + 1] >> 3},${data[i + 2] >> 3}`);
+        if (data[i] + data[i + 1] + data[i + 2] > 24) nonBlank += 1;
+      }
+      return {
+        width: renderer.domElement.width || 0, height: renderer.domElement.height || 0,
+        contextLost: gl.isContextLost(), uniqueColors: colors.size,
+        nonBlankPixels: nonBlank, samplePixels: sample.width * sample.height,
+        triangles: renderer.info.render.triangles, calls: renderer.info.render.calls,
+        loadedVehicle: state.vehicleGlbLoaded || null, status: state.status,
+      };
+    },
     getCollection: () => (collectionDoc ? collectionDoc.counts : null),
     getState: () => JSON.parse(JSON.stringify(state))
   };

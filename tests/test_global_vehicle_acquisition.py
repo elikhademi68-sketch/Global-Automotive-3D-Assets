@@ -20,7 +20,7 @@ VALIDATOR = ROOT / "07_TOOLS_AND_CONVERSION" / "Real_Vehicles" / "validate_globa
 RELEASE_PREFIX = "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/"
 GLOBAL_TAG = "global-vehicle-glb-v1"
 GLOBAL_TAG_V2 = "global-vehicle-glb-v2"
-ALLOWED = {"CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0", "MIT", "Apache-2.0", "UNKNOWN"}
+ALLOWED = {"CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0", "MIT", "Apache-2.0", "MPL-2.0", "UNKNOWN"}
 CLASSIFICATIONS = {
     "COMPLETE_REAL_VEHICLE", "PARTIAL_REAL_VEHICLE", "LOW_POLY_REAL_VEHICLE",
     "GAME_READY_VEHICLE", "GENERIC_VEHICLE", "CONCEPT_VEHICLE", "UNVERIFIED_VEHICLE",

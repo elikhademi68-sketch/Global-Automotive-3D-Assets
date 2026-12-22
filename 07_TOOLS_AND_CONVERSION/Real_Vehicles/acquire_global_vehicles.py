@@ -62,6 +62,7 @@ LICENSE_INFO = {
     "CC-BY-NC-SA-4.0": ("https://creativecommons.org/licenses/by-nc-sa/4.0/", False, True, True),
     "MIT": ("https://opensource.org/license/mit", True, True, False),
     "Apache-2.0": ("https://www.apache.org/licenses/LICENSE-2.0", True, True, False),
+    "MPL-2.0": ("https://www.mozilla.org/en-US/MPL/2.0/", True, True, True),
 }
 CURATED_MAKES = {
     "aston martin": ("Aston Martin", "United Kingdom"), "audi": ("Audi", "Germany"),

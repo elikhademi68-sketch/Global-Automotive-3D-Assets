@@ -1,0 +1,236 @@
+#!/usr/bin/env node
+/**
+ * Real headless-browser rendering check for the Phase 4 global vehicle acquisition.
+ *
+ * It opens the committed viewer and garage in headless Chromium (SwiftShader WebGL),
+ * loads one real Phase 4 release GLB through the app's own API, renders it and reads
+ * the WebGL pixel statistics back from the live canvas. No placeholder GLB and no
+ * mocked GLTFLoader are used: the GLB is fetched from its public GitHub Release URL.
+ *
+ * Usage: PREVIEW_BASE=http://127.0.0.1:8765 node tests/browser_check.mjs
+ */
+import { chromium } from 'playwright';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const INDEX_PATH = resolve(ROOT, 'GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_vehicle_index.json');
+const OUT_PATH = resolve(ROOT, 'GLOBAL_VEHICLE_ASSETS/REPORTS/global_phase4_browser_check.json');
+const BASE = (process.env.PREVIEW_BASE || 'http://127.0.0.1:8765').replace(/\/+$/, '');
+const RELEASE_PREFIX = 'https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/';
+const PHASE4_ORIGIN = 'global_completion_phase4';
+const MAX_ATTEMPTS = 8;
+const MAX_CANDIDATE_BYTES = 32 * 1024 * 1024;
+const SKIP_SOURCES = new Set(['github-coopercodes-bmwglb']);
+const VIEWER_SHOT = '/tmp/phase4_browser_viewer.png';
+const GARAGE_SHOT = '/tmp/phase4_browser_garage.png';
+const BOOT_TIMEOUT_MS = 240000;
+
+function nowIso() {
+  return new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+}
+
+function loadCandidates() {
+  const doc = JSON.parse(readFileSync(INDEX_PATH, 'utf-8'));
+  const vehicles = Array.isArray(doc.vehicles) ? doc.vehicles : [];
+  const phase4 = vehicles.filter((v) => v && v.asset_origin === PHASE4_ORIGIN
+    && v.real_production_vehicle === true
+    && v.glb && typeof v.glb.asset_url === 'string'
+    && v.glb.asset_url.startsWith(RELEASE_PREFIX)
+    && Number(v.glb.bytes || 0) > 0);
+  const candidates = phase4
+    .filter((v) => !SKIP_SOURCES.has(String(v.source_id || ''))
+      && Number(v.glb.bytes) <= MAX_CANDIDATE_BYTES)
+    .sort((a, b) => Number(a.glb.bytes) - Number(b.glb.bytes));
+  return { total: vehicles.length, phase4_real: phase4.length, candidates };
+}
+
+function ignoredConsole(text) {
+  // Missing source thumbnails / favicons are expected in the local static server; they are
+  // not rendering failures. Real page errors still fail the check.
+  return /favicon|thumb|thumbnail|404|Failed to load resource/i.test(text);
+}
+
+async function testViewer(browser, vehicle) {
+  const page = await browser.newPage({ viewport: { width: 1100, height: 800 } });
+  const errors = [];
+  page.on('pageerror', (err) => errors.push('pageerror: ' + String((err && err.message) || err)));
+  page.on('console', (msg) => {
+    if (msg.type() !== 'error') return;
+    const text = msg.text();
+    if (!ignoredConsole(text)) errors.push('console: ' + text);
+  });
+  try {
+    await page.goto(`${BASE}/viewer/index.html?tab=vehicles`, { waitUntil: 'domcontentloaded', timeout: 120000 });
+    await page.waitForFunction(
+      () => Boolean(window.__viewerApi) && window.__viewerApi.getState().status === 'index-ready',
+      null, { timeout: BOOT_TIMEOUT_MS });
+    const result = await page.evaluate(async (id) => {
+      const detail = window.__viewerApi.selectVehicleRecord(id);
+      const ok = await window.__viewerApi.loadVehicleGlb(id);
+      const state = window.__viewerApi.getState();
+      const stats = window.__viewerApi.glStats();
+      return {
+        ok, detail_vehicle_id: detail ? detail.vehicle_id : null,
+        state: { status: state.status, vehicleGlbLoaded: state.vehicleGlbLoaded, error: state.error },
+        stats,
+      };
+    }, vehicle.vehicle_id);
+    await page.screenshot({ path: VIEWER_SHOT, fullPage: false });
+    if (errors.length) throw new Error('viewer page errors: ' + errors.join(' | '));
+    if (result.detail_vehicle_id !== vehicle.vehicle_id) {
+      throw new Error(`viewer selectVehicleRecord returned ${result.detail_vehicle_id}`);
+    }
+    if (result.ok !== true) throw new Error('viewer loadVehicleGlb returned false: ' + JSON.stringify(result.state));
+    if (result.state.status !== 'ready') throw new Error('viewer status ' + result.state.status + ': ' + result.state.error);
+    if (result.state.vehicleGlbLoaded !== vehicle.vehicle_id) throw new Error('viewer vehicleGlbLoaded mismatch');
+    const s = result.stats || {};
+    if (s.contextLost !== false) throw new Error('viewer WebGL context lost');
+    if (!(Number(s.triangles) > 0)) throw new Error('viewer rendered 0 triangles');
+    if (!(Number(s.uniqueColors) >= 4)) throw new Error('viewer uniqueColors=' + s.uniqueColors);
+    if (!(Number(s.nonBlankPixels) >= 100)) throw new Error('viewer nonBlankPixels=' + s.nonBlankPixels);
+    return {
+      loaded: true, contextLost: s.contextLost, triangles: Number(s.triangles), calls: Number(s.calls),
+      uniqueColors: Number(s.uniqueColors), nonBlankPixels: Number(s.nonBlankPixels),
+      samplePixels: Number(s.samplePixels), width: Number(s.width), height: Number(s.height),
+    };
+  } finally {
+    await page.close();
+  }
+}
+
+async function testGarage(browser, vehicle) {
+  const page = await browser.newPage({ viewport: { width: 1100, height: 800 } });
+  const errors = [];
+  page.on('pageerror', (err) => errors.push('pageerror: ' + String((err && err.message) || err)));
+  page.on('console', (msg) => {
+    if (msg.type() !== 'error') return;
+    const text = msg.text();
+    if (!ignoredConsole(text)) errors.push('console: ' + text);
+  });
+  try {
+    await page.goto(`${BASE}/garage/index.html?nav=vehicles`, { waitUntil: 'domcontentloaded', timeout: 120000 });
+    await page.waitForFunction(
+      () => Boolean(window.__garageApi) && Boolean(window.__garageState) && window.__garageState.status === 'ready',
+      null, { timeout: BOOT_TIMEOUT_MS });
+    const result = await page.evaluate(async (assetId) => {
+      const ok = await window.__garageApi.selectVehicle(assetId);
+      const state = window.__garageState;
+      const summary = window.__garageApi.sceneSummary();
+      const stats = window.__garageApi.renderAndPixelStats();
+      return {
+        ok, state: { status: state.status, vehicleLoaded: state.vehicleLoaded, error: state.error },
+        summary, stats,
+      };
+    }, vehicle.asset_id);
+    await page.screenshot({ path: GARAGE_SHOT, fullPage: false });
+    if (errors.length) throw new Error('garage page errors: ' + errors.join(' | '));
+    if (result.ok !== true) throw new Error('garage selectVehicle returned false');
+    if (result.state.vehicleLoaded !== vehicle.asset_id) throw new Error('garage vehicleLoaded mismatch');
+    if (!(Number(result.summary && result.summary.vehicleMeshes) > 0)) {
+      throw new Error('garage scene has no vehicle mesh: ' + JSON.stringify(result.summary || {}));
+    }
+    const s = result.stats || {};
+    if (s.loadedVehicle !== vehicle.asset_id) throw new Error('garage loadedVehicle mismatch');
+    if (s.contextLost !== false) throw new Error('garage WebGL context lost');
+    if (!(Number(s.triangles) > 0)) throw new Error('garage rendered 0 triangles');
+    if (!(Number(s.uniqueColors) >= 4)) throw new Error('garage uniqueColors=' + s.uniqueColors);
+    if (!(Number(s.nonBlankPixels) >= 100)) throw new Error('garage nonBlankPixels=' + s.nonBlankPixels);
+    return {
+      loaded: true, contextLost: s.contextLost, triangles: Number(s.triangles), calls: Number(s.calls),
+      uniqueColors: Number(s.uniqueColors), nonBlankPixels: Number(s.nonBlankPixels),
+      samplePixels: Number(s.samplePixels), width: Number(s.width), height: Number(s.height),
+      vehicleMeshes: Number(result.summary.vehicleMeshes), roomMeshes: Number(result.summary.roomMeshes || 0),
+    };
+  } finally {
+    await page.close();
+  }
+}
+
+async function main() {
+  const selection = loadCandidates();
+  console.log(`Phase 4 browser check: ${selection.total} indexed vehicles, ${selection.phase4_real} Phase 4 real vehicles with GLB, ${selection.candidates.length} candidate(s) to try against ${BASE}.`);
+  if (!selection.candidates.length) {
+    throw new Error('no Phase 4 real release GLB is present in the index');
+  }
+  const browser = await chromium.launch({
+    headless: true,
+    args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'],
+  });
+  const chromiumVersion = browser.version();
+  const attempts = [];
+  let chosen = null;
+  let viewerStats = null;
+  let garageStats = null;
+  try {
+    for (const vehicle of selection.candidates.slice(0, MAX_ATTEMPTS)) {
+      const label = `${vehicle.vehicle_id} (${vehicle.brand} ${vehicle.model}, ${vehicle.glb.bytes} bytes, source ${vehicle.source_id})`;
+      console.log('Trying ' + label);
+      let viewer = null;
+      let garage = null;
+      try {
+        viewer = await testViewer(browser, vehicle);
+      } catch (err) {
+        attempts.push({ vehicle_id: vehicle.vehicle_id, surface: 'viewer', ok: false, error: String((err && err.message) || err) });
+        console.log('  viewer failed: ' + String((err && err.message) || err));
+        continue;
+      }
+      try {
+        garage = await testGarage(browser, vehicle);
+      } catch (err) {
+        attempts.push({ vehicle_id: vehicle.vehicle_id, surface: 'garage', ok: false, error: String((err && err.message) || err) });
+        console.log('  garage failed: ' + String((err && err.message) || err));
+        continue;
+      }
+      attempts.push({ vehicle_id: vehicle.vehicle_id, surface: 'viewer+garage', ok: true });
+      chosen = vehicle;
+      viewerStats = viewer;
+      garageStats = garage;
+      break;
+    }
+  } finally {
+    await browser.close();
+  }
+  const base = {
+    schema_version: '1.0',
+    tested_on: nowIso(),
+    preview_base: BASE,
+    chromium_version: chromiumVersion,
+    index_vehicle_count: selection.total,
+    phase4_real_glb_count: selection.phase4_real,
+    viewer_screenshot: VIEWER_SHOT,
+    garage_screenshot: GARAGE_SHOT,
+    attempts,
+  };
+  if (!chosen || !viewerStats || !garageStats) {
+    const failed = {
+      ...base, status: 'failed', vehicle_id: null, asset_id: null,
+      errors: attempts.map((a) => `${a.vehicle_id}:${a.surface}: ${a.error || 'failed'}`),
+      viewer: { loaded: false }, garage: { loaded: false },
+    };
+    writeFileSync(OUT_PATH, JSON.stringify(failed, null, 2) + '\n', 'utf-8');
+    throw new Error('no Phase 4 GLB could be loaded and rendered in both viewer and garage: ' + failed.errors.join(' | '));
+  }
+  const payload = {
+    ...base,
+    status: 'passed',
+    vehicle_id: chosen.vehicle_id,
+    asset_id: chosen.asset_id,
+    brand: chosen.brand,
+    model: chosen.model,
+    source_id: chosen.source_id,
+    release_tag: chosen.glb.release_tag || chosen.release_tag || null,
+    asset_url: chosen.glb.asset_url,
+    size_bytes: chosen.glb.bytes,
+    viewer: viewerStats,
+    garage: garageStats,
+  };
+  writeFileSync(OUT_PATH, JSON.stringify(payload, null, 2) + '\n', 'utf-8');
+  console.log(`PASSED: rendered ${chosen.vehicle_id} in viewer (triangles=${viewerStats.triangles}, colours=${viewerStats.uniqueColors}) and garage (triangles=${garageStats.triangles}, colours=${garageStats.uniqueColors}).`);
+}
+
+main().catch((err) => {
+  console.error('Phase 4 browser check FAILED: ' + String((err && err.stack) || err));
+  process.exit(1);
+});

@@ -34,7 +34,7 @@ DEFAULT_RELEASE_TAG = "global-vehicle-glb-v2"
 PHASE2_RELEASE_PREFIX = "global-vehicle-glb-"
 MAX_FILE_BYTES = 128 * 1024 * 1024
 STRICT_LICENSE_GROUPS = ("COMMERCIAL_ALLOWED", "NON_COMMERCIAL_ONLY", "UNKNOWN_OR_UNVERIFIED")
-COMMERCIAL_LICENSES = {"CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "MIT", "Apache-2.0"}
+COMMERCIAL_LICENSES = {"CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "MIT", "Apache-2.0", "MPL-2.0"}
 NON_COMMERCIAL_LICENSES = {"CC-BY-NC-4.0", "CC-BY-NC-SA-4.0"}
 KNOWN_LICENSES = COMMERCIAL_LICENSES | NON_COMMERCIAL_LICENSES
 
@@ -927,8 +927,10 @@ def normalize_raw_candidate(raw: dict[str, Any], known: dict[str, tuple[str, str
     year_basis = "source_metadata" if year is not None else "not_stated"
     model_years = cand.get("model_years")
     if year is None:
-        year, year_basis, model_years = v1.extract_year_any(
+        extracted_year, extracted_basis, extracted_years = v1.extract_year_any(
             name, str(cand.get("credit") or ""), str(cand.get("source_url") or ""))
+        if extracted_year is not None:
+            year, year_basis, model_years = extracted_year, extracted_basis, extracted_years
     generation = cand.get("generation") or base.extract_generation(
         cand.get("source_page"), cand.get("source_url"), name,
         cand.get("source_candidate_id"), str(cand.get("credit") or ""),
