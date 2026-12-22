@@ -58,7 +58,8 @@
 :root[data-theme="light"] .modal { background: #ffffff; }
 :root[data-theme="light"] .toast { background: #ffffff; }
 :root[data-theme="light"] .btn { background: rgba(255, 255, 255, .94); }
-:root[data-theme="light"] .btn.primary { color: #ffffff; }
+:root[data-theme="light"] .btn.primary { background: linear-gradient(135deg, var(--accent), #2b8fe0); color: #ffffff; border-color: transparent; }
+:root[data-theme="light"] .btn.primary:hover { filter: brightness(1.06); }
 :root[data-theme="light"] .hero { background: linear-gradient(135deg, rgba(224, 240, 252, .98), rgba(238, 247, 253, .94)); }
 :root[data-theme="light"] .subcard,
 :root[data-theme="light"] .tile,
