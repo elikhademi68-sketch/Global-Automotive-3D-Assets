@@ -956,8 +956,8 @@ def build_reports(manifest: dict[str, Any], records: list[dict[str, Any]],
     acq_lines = [
         "# Global Acquisition Report", "",
         f"Generated: {manifest['generated_on']} · release tag: `{manifest['release_tag']}`", "",
-        f"- Total records: **{len(records)}** (existing preserved: **{counts['preserved_existing_records']}**, new: **{counts['new_acquired_records']}**)",
-        f"- New GLBs uploaded to Release: **{counts['new_acquired_records']}**; failed downloads: **{counts['failed_downloads']}**; rejected: **{len(rejections)}**; duplicates: **{len(duplicates)}**",
+        f"- Total records: **{len(records)}** (existing preserved: **{counts['preserved_existing_records']}**, new global assets: **{counts['new_acquired_records']}**)",
+        f"- New GLBs uploaded to Release overall: **{counts['new_acquired_records']}**; newly downloaded in this run: **{counts.get('new_acquired_this_run', 0)}**; failed downloads: **{counts['failed_downloads']}**; rejected: **{len(rejections)}**; duplicates: **{len(duplicates)}**",
         f"- Total verified bytes: **{counts['verified_glb_bytes']}**",
         "", "## Failed/rejected entries", "",
     ]
@@ -1288,10 +1288,12 @@ def main() -> int:
          "acquired_models": source_models.get("kayquer-rally-cars", 0)},
     ]
     verified_bytes = sum(int(r.get("size_bytes") or 0) for r in all_records)
+    cumulative_new = sum(1 for r in all_records if r.get("release_tag") == args.release_tag)
     counts = {
         "total_records": len(all_records),
         "preserved_existing_records": sum(1 for r in records if r.get("asset_origin") == "existing_milestone_2" or r.get("source_id") == "cadusr-obd-car-models"),
-        "new_acquired_records": len(accepted_new),
+        "new_acquired_records": cumulative_new,
+        "new_acquired_this_run": len(accepted_new),
         "total_real_vehicle_models": len(real_records),
         "complete_real_vehicle_models": len(complete),
         "partial_real_vehicle_models": len(partial),
