@@ -1,0 +1,6098 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles_phase3.py",
+  "generated_on": "2026-12-22T19:18:42Z",
+  "release_tag": "global-vehicle-glb-v3",
+  "release_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v3",
+  "preview_url": "https://aipetros-car-4nm2--preview.freemilk.app",
+  "commit_sha": "b9d2b227840e7c9907abc8245d646e5e9db04499",
+  "ci_status": "passed",
+  "ci_run_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51146837164",
+  "phase": "phase3_completion",
+  "phase_complete": true,
+  "coverage_complete": false,
+  "counts": {
+    "generated_on": "2026-12-22T19:18:42Z",
+    "total_records": 433,
+    "downloaded_and_validated_glb_count": 433,
+    "real_vehicles_with_glb": 243,
+    "real_with_glb_confirmed": 243,
+    "complete_exterior_models": 140,
+    "partial_models": 103,
+    "generic_assets": 100,
+    "concept_assets": 90,
+    "missing_vehicles": 3964,
+    "total_catalog_vehicles": 4138,
+    "commercially_permitted_assets": 350,
+    "non_commercial_only_assets": 68,
+    "unknown_licence_assets": 15,
+    "x_ray_ready_actual": 0,
+    "strict_reverified_complete_real": 3,
+    "verified_glb_bytes": 645554280,
+    "verified_glb_bytes_mb": 615.65,
+    "phase3_new_records": 6,
+    "phase3_new_real_vehicles": 4,
+    "phase3_new_complete_exterior_models": 1,
+    "phase3_new_partial_models": 3,
+    "phase3_new_generic_assets": 1,
+    "phase3_new_concept_assets": 1,
+    "phase3_new_strict_complete_real": 1,
+    "phase3_new_glb_bytes": 14184592,
+    "phase3_new_glb_bytes_mb": 13.53,
+    "phase3_rejected": 0,
+    "phase3_failed_downloads": 0,
+    "phase3_duplicates": 0,
+    "total_rejected": 4,
+    "total_failed_downloads": 4,
+    "total_duplicates": 1,
+    "phase3_new_brands": [],
+    "phase3_new_generations": [],
+    "quality_class_counts": {
+      "A": 1,
+      "B": 0,
+      "C": 139,
+      "D": 293
+    },
+    "phase3_quality_class_counts": {
+      "A": 1,
+      "B": 0,
+      "C": 0,
+      "D": 5
+    },
+    "x_ray_score_distribution": {
+      "0": 431,
+      "1": 2,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "phase3_x_ray_score_distribution": {
+      "0": 4,
+      "1": 2,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "by_license_group": {
+      "COMMERCIAL_ALLOWED": 350,
+      "NON_COMMERCIAL_ONLY": 68,
+      "UNKNOWN_OR_UNVERIFIED": 15
+    },
+    "phase3_by_license_group": {
+      "COMMERCIAL_ALLOWED": 3,
+      "NON_COMMERCIAL_ONLY": 1,
+      "UNKNOWN_OR_UNVERIFIED": 2
+    },
+    "by_brand": {
+      "Adiputro": 1,
+      "Aston Martin": 5,
+      "Audi": 13,
+      "BMW": 14,
+      "BYD": 5,
+      "Bajaj": 1,
+      "Bentley": 3,
+      "Chevrolet": 19,
+      "Citroën": 1,
+      "Dacia": 1,
+      "Daihatsu": 2,
+      "Ferrari": 3,
+      "Fiat": 12,
+      "Ford": 14,
+      "GWM": 3,
+      "Honda": 6,
+      "Hummer": 1,
+      "Hyundai": 10,
+      "Iveco": 2,
+      "Jeep": 2,
+      "Kia": 11,
+      "Lamborghini": 2,
+      "Land Rover": 5,
+      "MINI": 1,
+      "Mazda": 1,
+      "Mercedes-Benz": 9,
+      "Mitsubishi": 11,
+      "Nissan": 13,
+      "Peugeot": 10,
+      "Pindad": 1,
+      "Polestar": 1,
+      "Porsche": 5,
+      "Renault": 9,
+      "Shacman": 1,
+      "Suzuki": 4,
+      "Tesla": 2,
+      "Toyota": 9,
+      "Vespa": 1,
+      "Volkswagen": 18,
+      "Volvo": 6,
+      "Wuling": 2,
+      "Xiaomi": 1,
+      "Yamaha": 2
+    },
+    "catalog_by_brand": {
+      "Aas": 8,
+      "Abarth": 1,
+      "Ac Propulsion": 2,
+      "Acura": 17,
+      "Alfa Romeo": 9,
+      "Allard Motor Works": 1,
+      "Am General": 1,
+      "American Motors": 5,
+      "Ameritech Corporation": 1,
+      "Armbruster Stageway": 16,
+      "Aston Martin": 18,
+      "Asuna": 1,
+      "Audi": 57,
+      "Autocar Ltd": 1,
+      "Autodelta Usa Inc": 1,
+      "Automobili Pininfarina": 1,
+      "Avanti": 8,
+      "Avera Motors": 4,
+      "BMW": 266,
+      "BYD": 34,
+      "Bakkura Mobility": 1,
+      "Bbc": 2,
+      "Bentley": 16,
+      "Blackwater": 5,
+      "Bluecar": 1,
+      "Bug Motors": 1,
+      "Bugatti": 6,
+      "Buick": 27,
+      "Bxr": 1,
+      "C-R Cheetah Race Cars": 2,
+      "Cadillac": 37,
+      "Calmotors": 1,
+      "Carbodies": 1,
+      "Chery": 2,
+      "Chevrolet": 124,
+      "Chrysler": 38,
+      "Citroën": 1,
+      "Classic Roadsters": 7,
+      "Classic Sports Cars": 3,
+      "Clenet": 4,
+      "Cobra Cars": 2,
+      "Coda": 1,
+      "Consulier Gtp": 1,
+      "Contemporary Classic Cars (Ccc)": 1,
+      "Costin Sports Car": 2,
+      "Creative Coachworks": 2,
+      "Cruise": 101,
+      "Cupra": 1,
+      "Cx Automotive": 1,
+      "Czinger": 1,
+      "Dacia": 1,
+      "Daewoo": 6,
+      "Daihatsu": 3,
+      "Datsun": 4,
+      "Daytona Coach Builders": 1,
+      "Dodge": 54,
+      "Dongfeng": 3,
+      "Eagle": 116,
+      "Electric Car Company": 1,
+      "Electric Mobile Cars": 1,
+      "Ema": 62,
+      "Engine Connection": 6,
+      "Equus Automotive": 1,
+      "Ev Innovations": 9,
+      "Excalibur Automobile Corporation": 5,
+      "Falcon": 10,
+      "Faw Jiaxing Happy Messenger": 1,
+      "Ferrari": 67,
+      "Fiat": 12,
+      "Ford": 168,
+      "Formula 1 Street Com": 2,
+      "Fortunesport Ves": 5,
+      "GMC": 88,
+      "Geely": 1,
+      "Genesis": 16,
+      "Geo": 29,
+      "Glickenhaus": 22,
+      "Gruppe B": 1,
+      "Haima": 1,
+      "Haval": 1,
+      "Heritage": 10,
+      "Holden": 4,
+      "Honda": 362,
+      "Hunter Design Group, Llc": 1,
+      "Hyundai": 40,
+      "Infiniti": 34,
+      "Iran Khodro (IKCO)": 7,
+      "Isuzu": 47,
+      "Ives Motors Corporation (Imc)": 5,
+      "JAC": 1,
+      "Jac 427": 1,
+      "Jaguar": 19,
+      "Jeep": 1,
+      "KMC (Kerman Motor)": 1,
+      "Kandi": 18,
+      "Karma": 7,
+      "Kayquer (low-poly 3D models)": 92,
+      "Kepler Motors": 1,
+      "Khronos glTF Sample Assets": 3,
+      "Kia": 27,
+      "Koenigsegg": 6,
+      "La Exotics": 1,
+      "Lada": 1,
+      "Lamborghini": 10,
+      "Lancia": 3,
+      "Land Rover": 1,
+      "Lexus": 18,
+      "Lincoln": 17,
+      "Lite Car": 2,
+      "Londoncoach Inc": 1,
+      "Lotus": 19,
+      "Lucid": 2,
+      "Lucid Motors": 1,
+      "Lumen": 1,
+      "MG": 1,
+      "MINI": 31,
+      "MVM": 2,
+      "Mahindra": 1,
+      "Making You Mobile": 1,
+      "Maruti Suzuki": 1,
+      "Maserati": 15,
+      "Matrix Motor Company": 1,
+      "Maybach": 2,
+      "Mazda": 28,
+      "McLaren": 20,
+      "Mercedes-Benz": 62,
+      "Mercury": 17,
+      "Merkur": 2,
+      "Mgs Grand Sport (Mardikian)": 1,
+      "Mini": 1,
+      "Mint originals (AI-generated vehicles)": 617,
+      "Mitsubishi": 79,
+      "Moke": 24,
+      "Morgan": 14,
+      "Mosler": 2,
+      "Mycar": 1,
+      "Nissan": 44,
+      "Njd Automotive Llc": 1,
+      "Oldsmobile": 21,
+      "Opel": 9,
+      "Pagani": 2,
+      "Panoz": 1,
+      "Panther": 7,
+      "Pars Khodro": 2,
+      "Pas": 12,
+      "Perodua": 1,
+      "Peugeot": 11,
+      "Phoenix Motorcars": 1,
+      "Pininfarina": 2,
+      "Plymouth": 20,
+      "Polestar": 7,
+      "Pontiac": 37,
+      "Porsche": 15,
+      "Proton": 1,
+      "RAM": 1,
+      "Rally Sport": 2,
+      "Renaissance": 1,
+      "Renault": 3,
+      "Revology": 1,
+      "Rivian": 1,
+      "Rocket Sled Motors": 2,
+      "Rolls-Royce": 15,
+      "Rs Spider": 2,
+      "SAIPA": 5,
+      "SEAT": 1,
+      "Saab": 7,
+      "Saleen": 1,
+      "Saturn": 27,
+      "Scuderia Cameron Glickenhaus (Scg)": 16,
+      "Sebring": 10,
+      "Shelby": 1,
+      "Smart": 17,
+      "Solectria": 4,
+      "Spyker": 3,
+      "Stanford Customs": 3,
+      "Sterling Motor Car": 2,
+      "Subaru": 26,
+      "Suzuki": 181,
+      "Tata": 1,
+      "Tesla": 8,
+      "Th!Nk": 2,
+      "Total Electric Vehicles": 2,
+      "Toyota": 59,
+      "Triumph": 101,
+      "Ucc": 8,
+      "Ukeycheyma": 17,
+      "Vector Aeromotive Corporation": 1,
+      "VinFast": 1,
+      "Vintage Auto": 2,
+      "Vintage Cruiser": 6,
+      "Vintage Microbus": 2,
+      "Vintage Rover": 2,
+      "Vision Industries": 1,
+      "Volkswagen": 41,
+      "Volvo": 101,
+      "Vuena free game assets": 5,
+      "Warhawk Performance": 2,
+      "Yester Year Auto": 8,
+      "Yugo": 5,
+      "Zeekr": 1,
+      "Zuujis CC0 game assets": 6,
+      "Škoda": 1
+    },
+    "missing_by_brand": {
+      "Aas": 8,
+      "Abarth": 1,
+      "Ac Propulsion": 2,
+      "Acura": 17,
+      "Alfa Romeo": 9,
+      "Allard Motor Works": 1,
+      "Am General": 1,
+      "American Motors": 5,
+      "Ameritech Corporation": 1,
+      "Armbruster Stageway": 16,
+      "Aston Martin": 11,
+      "Asuna": 1,
+      "Audi": 40,
+      "Autocar Ltd": 1,
+      "Autodelta Usa Inc": 1,
+      "Automobili Pininfarina": 1,
+      "Avanti": 8,
+      "Avera Motors": 4,
+      "BMW": 250,
+      "BYD": 33,
+      "Bakkura Mobility": 1,
+      "Bbc": 2,
+      "Bentley": 13,
+      "Blackwater": 5,
+      "Bluecar": 1,
+      "Bug Motors": 1,
+      "Bugatti": 6,
+      "Buick": 27,
+      "Bxr": 1,
+      "C-R Cheetah Race Cars": 2,
+      "Cadillac": 37,
+      "Calmotors": 1,
+      "Carbodies": 1,
+      "Chery": 2,
+      "Chevrolet": 111,
+      "Chrysler": 38,
+      "Classic Roadsters": 7,
+      "Classic Sports Cars": 3,
+      "Clenet": 4,
+      "Cobra Cars": 2,
+      "Coda": 1,
+      "Consulier Gtp": 1,
+      "Contemporary Classic Cars (Ccc)": 1,
+      "Costin Sports Car": 2,
+      "Creative Coachworks": 2,
+      "Cruise": 101,
+      "Cupra": 1,
+      "Cx Automotive": 1,
+      "Czinger": 1,
+      "Daewoo": 6,
+      "Daihatsu": 3,
+      "Datsun": 4,
+      "Daytona Coach Builders": 1,
+      "Dodge": 54,
+      "Dongfeng": 3,
+      "Eagle": 116,
+      "Electric Car Company": 1,
+      "Electric Mobile Cars": 1,
+      "Ema": 62,
+      "Engine Connection": 6,
+      "Equus Automotive": 1,
+      "Ev Innovations": 9,
+      "Excalibur Automobile Corporation": 5,
+      "Falcon": 10,
+      "Faw Jiaxing Happy Messenger": 1,
+      "Ferrari": 64,
+      "Fiat": 10,
+      "Ford": 153,
+      "Formula 1 Street Com": 2,
+      "Fortunesport Ves": 5,
+      "GMC": 88,
+      "Geely": 1,
+      "Genesis": 16,
+      "Geo": 29,
+      "Glickenhaus": 22,
+      "Gruppe B": 1,
+      "Haima": 1,
+      "Haval": 1,
+      "Heritage": 10,
+      "Holden": 4,
+      "Honda": 356,
+      "Hunter Design Group, Llc": 1,
+      "Hyundai": 27,
+      "Infiniti": 34,
+      "Iran Khodro (IKCO)": 7,
+      "Isuzu": 47,
+      "Ives Motors Corporation (Imc)": 5,
+      "JAC": 1,
+      "Jac 427": 1,
+      "Jaguar": 19,
+      "Jeep": 1,
+      "KMC (Kerman Motor)": 1,
+      "Kandi": 18,
+      "Karma": 7,
+      "Kayquer (low-poly 3D models)": 92,
+      "Kepler Motors": 1,
+      "Khronos glTF Sample Assets": 3,
+      "Kia": 19,
+      "Koenigsegg": 6,
+      "La Exotics": 1,
+      "Lada": 1,
+      "Lamborghini": 8,
+      "Lancia": 3,
+      "Land Rover": 1,
+      "Lexus": 18,
+      "Lincoln": 17,
+      "Lite Car": 2,
+      "Londoncoach Inc": 1,
+      "Lotus": 19,
+      "Lucid": 2,
+      "Lucid Motors": 1,
+      "Lumen": 1,
+      "MG": 1,
+      "MINI": 30,
+      "MVM": 2,
+      "Mahindra": 1,
+      "Making You Mobile": 1,
+      "Maruti Suzuki": 1,
+      "Maserati": 15,
+      "Matrix Motor Company": 1,
+      "Maybach": 2,
+      "Mazda": 28,
+      "McLaren": 20,
+      "Mercedes-Benz": 57,
+      "Mercury": 17,
+      "Merkur": 2,
+      "Mgs Grand Sport (Mardikian)": 1,
+      "Mini": 1,
+      "Mint originals (AI-generated vehicles)": 617,
+      "Mitsubishi": 72,
+      "Moke": 24,
+      "Morgan": 14,
+      "Mosler": 2,
+      "Mycar": 1,
+      "Nissan": 32,
+      "Njd Automotive Llc": 1,
+      "Oldsmobile": 21,
+      "Opel": 9,
+      "Pagani": 2,
+      "Panoz": 1,
+      "Panther": 7,
+      "Pars Khodro": 2,
+      "Pas": 12,
+      "Perodua": 1,
+      "Peugeot": 8,
+      "Phoenix Motorcars": 1,
+      "Pininfarina": 2,
+      "Plymouth": 20,
+      "Polestar": 6,
+      "Pontiac": 37,
+      "Porsche": 8,
+      "Proton": 1,
+      "RAM": 1,
+      "Rally Sport": 2,
+      "Renaissance": 1,
+      "Revology": 1,
+      "Rivian": 1,
+      "Rocket Sled Motors": 2,
+      "Rolls-Royce": 15,
+      "Rs Spider": 2,
+      "SAIPA": 5,
+      "SEAT": 1,
+      "Saab": 7,
+      "Saleen": 1,
+      "Saturn": 27,
+      "Scuderia Cameron Glickenhaus (Scg)": 16,
+      "Sebring": 10,
+      "Shelby": 1,
+      "Smart": 17,
+      "Solectria": 4,
+      "Spyker": 3,
+      "Stanford Customs": 3,
+      "Sterling Motor Car": 2,
+      "Subaru": 26,
+      "Suzuki": 181,
+      "Tata": 1,
+      "Tesla": 7,
+      "Th!Nk": 2,
+      "Total Electric Vehicles": 2,
+      "Toyota": 57,
+      "Triumph": 101,
+      "Ucc": 8,
+      "Ukeycheyma": 17,
+      "Vector Aeromotive Corporation": 1,
+      "VinFast": 1,
+      "Vintage Auto": 2,
+      "Vintage Cruiser": 6,
+      "Vintage Microbus": 2,
+      "Vintage Rover": 2,
+      "Vision Industries": 1,
+      "Volkswagen": 24,
+      "Volvo": 94,
+      "Vuena free game assets": 5,
+      "Warhawk Performance": 2,
+      "Yester Year Auto": 8,
+      "Yugo": 5,
+      "Zeekr": 1,
+      "Zuujis CC0 game assets": 6,
+      "Škoda": 1
+    },
+    "blocked_source_count": 14,
+    "missing_generations_count": 91,
+    "catalog_entries_without_generation_metadata": 3319,
+    "catalog_entries_without_year": 4042,
+    "unique_manufacturers": 43,
+    "unique_generations": 8,
+    "unique_model_years": 37,
+    "nhtsa_error_count": 31,
+    "nhtsa_http_403_observed": true,
+    "source_health_count": 55
+  },
+  "reconciliation": {
+    "schema_version": "1.0",
+    "generated_on": "2026-12-22T19:18:42Z",
+    "authoritative_manifest": "GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_vehicle_manifest.json",
+    "authoritative_index": "GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_vehicle_index.json",
+    "canonical_id_rule": "vehicle_id is unique per acquired GLB; duplicate SHA-256 is rejected unless it is the same canonical record; brand/model aliases are matched for catalog coverage only.",
+    "manifest_vehicle_count": 433,
+    "index_vehicle_count": 433,
+    "milestone_2_baseline_count": 175,
+    "counts": {
+      "total_records": 427,
+      "preserved_existing_records": 175,
+      "new_acquired_records": 252,
+      "new_acquired_this_run": 85,
+      "new_phase2_records": 85,
+      "new_phase2_from_previous_manifest": 0,
+      "total_real_vehicle_models": 239,
+      "complete_real_vehicle_models": 139,
+      "partial_real_vehicle_models": 100,
+      "generic_vehicle_models": 99,
+      "concept_vehicle_models": 89,
+      "unique_manufacturers": 43,
+      "unique_generations": 8,
+      "unique_model_years": 37,
+      "commercially_usable_assets": 347,
+      "non_commercial_assets": 67,
+      "unknown_license_assets": 13,
+      "missing_vehicles": 3965,
+      "catalog_vehicles": 4138,
+      "failed_downloads": 4,
+      "broken_asset_urls": 0,
+      "verified_glb_bytes": 631369688,
+      "verified_glb_bytes_mb": 602.12,
+      "valid_glb_files": 427,
+      "low_poly_real_vehicles": 18,
+      "game_ready_vehicles": 25,
+      "phase2_new_records": 85,
+      "phase2_new_real_vehicle_models": 9,
+      "phase2_new_complete_real_vehicle_models": 2,
+      "phase2_new_partial_real_vehicle_models": 7,
+      "phase2_new_generic_vehicle_models": 76,
+      "phase2_new_concept_vehicle_models": 0,
+      "phase2_new_glb_bytes": 298971276,
+      "phase2_new_brands": 2,
+      "phase2_new_generations": 0,
+      "phase2_new_real_brands_list": [
+        "Lamborghini",
+        "Xiaomi"
+      ],
+      "phase2_new_generations_list": [],
+      "phase2_rejected": 4,
+      "phase2_duplicates": 1,
+      "phase2_failed_downloads": 4,
+      "phase2_commercial_allowed": 72,
+      "phase2_non_commercial_only": 0,
+      "phase2_unknown_or_unverified": 13,
+      "previous_real_vehicle_models": 230,
+      "previous_complete_real_vehicle_models": 137,
+      "previous_total_records": 342,
+      "previous_verified_glb_bytes": 332398412,
+      "previous_new_global_v1_records": 167,
+      "duplicate_files": 1
+    },
+    "phase2_report_counts": {
+      "total_records": 427,
+      "preserved_existing_records": 175,
+      "new_acquired_records": 252,
+      "new_acquired_this_run": 85,
+      "new_phase2_records": 85,
+      "new_phase2_from_previous_manifest": 0,
+      "total_real_vehicle_models": 239,
+      "complete_real_vehicle_models": 139,
+      "partial_real_vehicle_models": 100,
+      "generic_vehicle_models": 99,
+      "concept_vehicle_models": 89,
+      "unique_manufacturers": 43,
+      "unique_generations": 8,
+      "unique_model_years": 37,
+      "commercially_usable_assets": 347,
+      "non_commercial_assets": 67,
+      "unknown_license_assets": 13,
+      "missing_vehicles": 3965,
+      "catalog_vehicles": 4138,
+      "failed_downloads": 4,
+      "broken_asset_urls": 0,
+      "verified_glb_bytes": 631369688,
+      "verified_glb_bytes_mb": 602.12,
+      "valid_glb_files": 427,
+      "low_poly_real_vehicles": 18,
+      "game_ready_vehicles": 25,
+      "phase2_new_records": 85,
+      "phase2_new_real_vehicle_models": 9,
+      "phase2_new_complete_real_vehicle_models": 2,
+      "phase2_new_partial_real_vehicle_models": 7,
+      "phase2_new_generic_vehicle_models": 76,
+      "phase2_new_concept_vehicle_models": 0,
+      "phase2_new_glb_bytes": 298971276,
+      "phase2_new_brands": 2,
+      "phase2_new_generations": 0,
+      "phase2_new_real_brands_list": [
+        "Lamborghini",
+        "Xiaomi"
+      ],
+      "phase2_new_generations_list": [],
+      "phase2_rejected": 4,
+      "phase2_duplicates": 1,
+      "phase2_failed_downloads": 4,
+      "phase2_commercial_allowed": 72,
+      "phase2_non_commercial_only": 0,
+      "phase2_unknown_or_unverified": 13,
+      "previous_real_vehicle_models": 230,
+      "previous_complete_real_vehicle_models": 137,
+      "previous_total_records": 342,
+      "previous_verified_glb_bytes": 332398412,
+      "previous_new_global_v1_records": 167,
+      "duplicate_files": 1
+    },
+    "previous_manifest_counts": {
+      "total_records": 427,
+      "preserved_existing_records": 175,
+      "new_acquired_records": 252,
+      "new_acquired_this_run": 85,
+      "new_phase2_records": 85,
+      "new_phase2_from_previous_manifest": 0,
+      "total_real_vehicle_models": 239,
+      "complete_real_vehicle_models": 139,
+      "partial_real_vehicle_models": 100,
+      "generic_vehicle_models": 99,
+      "concept_vehicle_models": 89,
+      "unique_manufacturers": 43,
+      "unique_generations": 8,
+      "unique_model_years": 37,
+      "commercially_usable_assets": 347,
+      "non_commercial_assets": 67,
+      "unknown_license_assets": 13,
+      "missing_vehicles": 3965,
+      "catalog_vehicles": 4138,
+      "failed_downloads": 4,
+      "broken_asset_urls": 0,
+      "verified_glb_bytes": 631369688,
+      "verified_glb_bytes_mb": 602.12,
+      "valid_glb_files": 427,
+      "low_poly_real_vehicles": 18,
+      "game_ready_vehicles": 25,
+      "phase2_new_records": 85,
+      "phase2_new_real_vehicle_models": 9,
+      "phase2_new_complete_real_vehicle_models": 2,
+      "phase2_new_partial_real_vehicle_models": 7,
+      "phase2_new_generic_vehicle_models": 76,
+      "phase2_new_concept_vehicle_models": 0,
+      "phase2_new_glb_bytes": 298971276,
+      "phase2_new_brands": 2,
+      "phase2_new_generations": 0,
+      "phase2_new_real_brands_list": [
+        "Lamborghini",
+        "Xiaomi"
+      ],
+      "phase2_new_generations_list": [],
+      "phase2_rejected": 4,
+      "phase2_duplicates": 1,
+      "phase2_failed_downloads": 4,
+      "phase2_commercial_allowed": 72,
+      "phase2_non_commercial_only": 0,
+      "phase2_unknown_or_unverified": 13,
+      "previous_real_vehicle_models": 230,
+      "previous_complete_real_vehicle_models": 137,
+      "previous_total_records": 342,
+      "previous_verified_glb_bytes": 332398412,
+      "previous_new_global_v1_records": 167,
+      "duplicate_files": 1
+    },
+    "catalog_entries": 4138,
+    "catalog_missing": 3964,
+    "project_collection_vehicles": 819,
+    "project_vehicles": 13,
+    "project_iran_vehicles": 24,
+    "asset_index_present": true,
+    "asset_index_counts": {
+      "total_assets": 1446,
+      "by_download_status": {
+        "downloaded": 834,
+        "external_storage": 612
+      },
+      "by_accuracy_class": {
+        "B": 329,
+        "C": 26,
+        "D": 1091
+      },
+      "by_license_type": {
+        "CC-BY-4.0": 343,
+        "CC0-1.0": 1103
+      },
+      "by_asset_type": {
+        "complete_vehicle": 709,
+        "component": 737
+      },
+      "by_component_category": {
+        "Braking_Components": 38,
+        "Chassis_Components": 21,
+        "Complete_Vehicles": 709,
+        "Cooling_System": 24,
+        "Electrical_Components": 29,
+        "Engine_Components": 139,
+        "Exhaust_System": 24,
+        "Exterior_Components": 96,
+        "Fasteners_And_Small_Parts": 19,
+        "Fuel_System": 16,
+        "HVAC_System": 10,
+        "Interior_Components": 28,
+        "Sensors_And_Electronics": 6,
+        "Steering_Components": 18,
+        "Suspension_Components": 44,
+        "Transmission_Components": 49,
+        "Wheels_And_Tires": 170,
+        "Workshop_Equipment": 6
+      },
+      "by_original_file_format": {
+        "GLB": 1446
+      },
+      "downloaded_assets_bytes": 725376916,
+      "downloaded_assets_triangles": 82127062,
+      "commercial_use_permitted_true": 1446,
+      "vehicle_records": 13,
+      "vehicles_with_brand_verified_assets": 0
+    },
+    "readme_mentions_global_vehicle_count": true,
+    "duplicate_vehicle_ids": 0,
+    "duplicate_sha256_values": 0,
+    "readme_status_note": "The older README describes the component library; it is not the global complete-vehicle count.",
+    "preserved_baseline_records": 175,
+    "preserved_previous_release_assets": [
+      "real-vehicle-glb-v1",
+      "global-vehicle-glb-v1",
+      "global-vehicle-glb-v2"
+    ],
+    "findings": [
+      "Phase 2 report total_records=427 differs from current manifest 433; current manifest is authoritative and the new records are Phase 3 additions.",
+      "GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_vehicle_manifest.json is the authoritative source of truth for the global vehicle collection.",
+      "REAL_VEHICLE_ASSETS/MANIFESTS/real_vehicle_manifest.json is the preserved 175-record Milestone 2 baseline and is never rewritten by this pipeline.",
+      "ASSET_INDEX.json / README component library is a separate component inventory, not the global complete-vehicle collection.",
+      "data/collection/index.json, data/vehicles/index.json and data/iran_vehicles/index.json are the separate project catalog/photo collection sources used for catalog matching.",
+      "Old release assets global-vehicle-glb-v1, real-vehicle-glb-v1 and global-vehicle-glb-v2 are preserved and never overwritten; Phase 3 uses a new release tag."
+    ],
+    "status": "full_reconciliation_published"
+  },
+  "generation_report": {
+    "schema_version": "1.0",
+    "generated_on": "2026-12-22T19:18:42Z",
+    "missing_catalog_model_count": 3964,
+    "missing_by_brand": {
+      "Aas": 8,
+      "Abarth": 1,
+      "Ac Propulsion": 2,
+      "Acura": 17,
+      "Alfa Romeo": 9,
+      "Allard Motor Works": 1,
+      "Am General": 1,
+      "American Motors": 5,
+      "Ameritech Corporation": 1,
+      "Armbruster Stageway": 16,
+      "Aston Martin": 11,
+      "Asuna": 1,
+      "Audi": 40,
+      "Autocar Ltd": 1,
+      "Autodelta Usa Inc": 1,
+      "Automobili Pininfarina": 1,
+      "Avanti": 8,
+      "Avera Motors": 4,
+      "BMW": 250,
+      "BYD": 33,
+      "Bakkura Mobility": 1,
+      "Bbc": 2,
+      "Bentley": 13,
+      "Blackwater": 5,
+      "Bluecar": 1,
+      "Bug Motors": 1,
+      "Bugatti": 6,
+      "Buick": 27,
+      "Bxr": 1,
+      "C-R Cheetah Race Cars": 2,
+      "Cadillac": 37,
+      "Calmotors": 1,
+      "Carbodies": 1,
+      "Chery": 2,
+      "Chevrolet": 111,
+      "Chrysler": 38,
+      "Classic Roadsters": 7,
+      "Classic Sports Cars": 3,
+      "Clenet": 4,
+      "Cobra Cars": 2,
+      "Coda": 1,
+      "Consulier Gtp": 1,
+      "Contemporary Classic Cars (Ccc)": 1,
+      "Costin Sports Car": 2,
+      "Creative Coachworks": 2,
+      "Cruise": 101,
+      "Cupra": 1,
+      "Cx Automotive": 1,
+      "Czinger": 1,
+      "Daewoo": 6,
+      "Daihatsu": 3,
+      "Datsun": 4,
+      "Daytona Coach Builders": 1,
+      "Dodge": 54,
+      "Dongfeng": 3,
+      "Eagle": 116,
+      "Electric Car Company": 1,
+      "Electric Mobile Cars": 1,
+      "Ema": 62,
+      "Engine Connection": 6,
+      "Equus Automotive": 1,
+      "Ev Innovations": 9,
+      "Excalibur Automobile Corporation": 5,
+      "Falcon": 10,
+      "Faw Jiaxing Happy Messenger": 1,
+      "Ferrari": 64,
+      "Fiat": 10,
+      "Ford": 153,
+      "Formula 1 Street Com": 2,
+      "Fortunesport Ves": 5,
+      "GMC": 88,
+      "Geely": 1,
+      "Genesis": 16,
+      "Geo": 29,
+      "Glickenhaus": 22,
+      "Gruppe B": 1,
+      "Haima": 1,
+      "Haval": 1,
+      "Heritage": 10,
+      "Holden": 4,
+      "Honda": 356,
+      "Hunter Design Group, Llc": 1,
+      "Hyundai": 27,
+      "Infiniti": 34,
+      "Iran Khodro (IKCO)": 7,
+      "Isuzu": 47,
+      "Ives Motors Corporation (Imc)": 5,
+      "JAC": 1,
+      "Jac 427": 1,
+      "Jaguar": 19,
+      "Jeep": 1,
+      "KMC (Kerman Motor)": 1,
+      "Kandi": 18,
+      "Karma": 7,
+      "Kayquer (low-poly 3D models)": 92,
+      "Kepler Motors": 1,
+      "Khronos glTF Sample Assets": 3,
+      "Kia": 19,
+      "Koenigsegg": 6,
+      "La Exotics": 1,
+      "Lada": 1,
+      "Lamborghini": 8,
+      "Lancia": 3,
+      "Land Rover": 1,
+      "Lexus": 18,
+      "Lincoln": 17,
+      "Lite Car": 2,
+      "Londoncoach Inc": 1,
+      "Lotus": 19,
+      "Lucid": 2,
+      "Lucid Motors": 1,
+      "Lumen": 1,
+      "MG": 1,
+      "MINI": 30,
+      "MVM": 2,
+      "Mahindra": 1,
+      "Making You Mobile": 1,
+      "Maruti Suzuki": 1,
+      "Maserati": 15,
+      "Matrix Motor Company": 1,
+      "Maybach": 2,
+      "Mazda": 28,
+      "McLaren": 20,
+      "Mercedes-Benz": 57,
+      "Mercury": 17,
+      "Merkur": 2,
+      "Mgs Grand Sport (Mardikian)": 1,
+      "Mini": 1,
+      "Mint originals (AI-generated vehicles)": 617,
+      "Mitsubishi": 72,
+      "Moke": 24,
+      "Morgan": 14,
+      "Mosler": 2,
+      "Mycar": 1,
+      "Nissan": 32,
+      "Njd Automotive Llc": 1,
+      "Oldsmobile": 21,
+      "Opel": 9,
+      "Pagani": 2,
+      "Panoz": 1,
+      "Panther": 7,
+      "Pars Khodro": 2,
+      "Pas": 12,
+      "Perodua": 1,
+      "Peugeot": 8,
+      "Phoenix Motorcars": 1,
+      "Pininfarina": 2,
+      "Plymouth": 20,
+      "Polestar": 6,
+      "Pontiac": 37,
+      "Porsche": 8,
+      "Proton": 1,
+      "RAM": 1,
+      "Rally Sport": 2,
+      "Renaissance": 1,
+      "Revology": 1,
+      "Rivian": 1,
+      "Rocket Sled Motors": 2,
+      "Rolls-Royce": 15,
+      "Rs Spider": 2,
+      "SAIPA": 5,
+      "SEAT": 1,
+      "Saab": 7,
+      "Saleen": 1,
+      "Saturn": 27,
+      "Scuderia Cameron Glickenhaus (Scg)": 16,
+      "Sebring": 10,
+      "Shelby": 1,
+      "Smart": 17,
+      "Solectria": 4,
+      "Spyker": 3,
+      "Stanford Customs": 3,
+      "Sterling Motor Car": 2,
+      "Subaru": 26,
+      "Suzuki": 181,
+      "Tata": 1,
+      "Tesla": 7,
+      "Th!Nk": 2,
+      "Total Electric Vehicles": 2,
+      "Toyota": 57,
+      "Triumph": 101,
+      "Ucc": 8,
+      "Ukeycheyma": 17,
+      "Vector Aeromotive Corporation": 1,
+      "VinFast": 1,
+      "Vintage Auto": 2,
+      "Vintage Cruiser": 6,
+      "Vintage Microbus": 2,
+      "Vintage Rover": 2,
+      "Vision Industries": 1,
+      "Volkswagen": 24,
+      "Volvo": 94,
+      "Vuena free game assets": 5,
+      "Warhawk Performance": 2,
+      "Yester Year Auto": 8,
+      "Yugo": 5,
+      "Zeekr": 1,
+      "Zuujis CC0 game assets": 6,
+      "Škoda": 1
+    },
+    "missing_models": [
+      {
+        "brand": "Abarth",
+        "model": "595",
+        "year": "2012-",
+        "generation": "first generation",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Acura",
+        "model": "NSX",
+        "year": "2016-2022",
+        "generation": "NC1",
+        "sources": [
+          "project_collection",
+          "nhtsa_vpic"
+        ]
+      },
+      {
+        "brand": "BMW",
+        "model": "3 Series",
+        "year": "2011-2019",
+        "generation": "F30",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Bugatti",
+        "model": "Chiron",
+        "year": "2016-2022",
+        "generation": "Chiron",
+        "sources": [
+          "project_collection",
+          "nhtsa_vpic"
+        ]
+      },
+      {
+        "brand": "Cadillac",
+        "model": "Escalade",
+        "year": "2020-",
+        "generation": "fifth generation",
+        "sources": [
+          "project_collection",
+          "nhtsa_vpic"
+        ]
+      },
+      {
+        "brand": "Chery",
+        "model": "Tiggo 7",
+        "year": "2016-",
+        "generation": "first generation",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Cupra",
+        "model": "Formentor",
+        "year": "2020-",
+        "generation": "first generation",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Dodge",
+        "model": "Charger",
+        "year": "2011-2023",
+        "generation": "LD",
+        "sources": [
+          "project_collection",
+          "nhtsa_vpic"
+        ]
+      },
+      {
+        "brand": "Ferrari",
+        "model": "488 GTB",
+        "year": "2015-2019",
+        "generation": "488",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Fiat",
+        "model": "500",
+        "year": "2007-2023",
+        "generation": "third generation",
+        "sources": [
+          "project_collection",
+          "nhtsa_vpic"
+        ]
+      },
+      {
+        "brand": "Ford",
+        "model": "F-150",
+        "year": "2014-2020",
+        "generation": "13th generation",
+        "sources": [
+          "project_collection",
+          "nhtsa_vpic"
+        ]
+      },
+      {
+        "brand": "Geely",
+        "model": "Coolray",
+        "year": "2019-",
+        "generation": "first generation",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Genesis",
+        "model": "GV80",
+        "year": "2020-",
+        "generation": "first generation",
+        "sources": [
+          "project_collection",
+          "nhtsa_vpic"
+        ]
+      },
+      {
+        "brand": "GMC",
+        "model": "Hummer EV",
+        "year": "2021-",
+        "generation": "first generation",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Haval",
+        "model": "H6",
+        "year": "2017-",
+        "generation": "second generation",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Infiniti",
+        "model": "Q50",
+        "year": "2013-",
+        "generation": "V37",
+        "sources": [
+          "project_collection",
+          "nhtsa_vpic"
+        ]
+      },
+      {
+        "brand": "Iran Khodro (IKCO)",
+        "model": "Dena",
+        "year": "2014-",
+        "generation": "first generation",
+        "sources": [
+          "project_collection",
+          "project_iran_vehicles"
+        ]
+      },
+      {
+        "brand": "Iran Khodro (IKCO)",
+        "model": "Peugeot 207",
+        "year": "2011-",
+        "generation": "first generation",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Iran Khodro (IKCO)",
+        "model": "Rana",
+        "year": "2015-",
+        "generation": "first generation",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Iran Khodro (IKCO)",
+        "model": "Samand",
+        "year": "2000-2020",
+        "generation": "first generation",
+        "sources": [
+          "project_collection",
+          "project_iran_vehicles"
+        ]
+      },
+      {
+        "brand": "Iran Khodro (IKCO)",
+        "model": "Soren",
+        "year": "2011-",
+        "generation": "first generation",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Iran Khodro (IKCO)",
+        "model": "Tara",
+        "year": "2021-",
+        "generation": "first generation",
+        "sources": [
+          "project_collection",
+          "project_iran_vehicles"
+        ]
+      },
+      {
+        "brand": "Isuzu",
+        "model": "D-Max",
+        "year": "2019-",
+        "generation": "second generation",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Jaguar",
+        "model": "F-Type",
+        "year": "2013-2024",
+        "generation": "X152",
+        "sources": [
+          "project_collection",
+          "nhtsa_vpic"
+        ]
+      },
+      {
+        "brand": "Jeep",
+        "model": "Wrangler",
+        "year": "2017-",
+        "generation": "JL",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - convertible atoleiro",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - convertible canjica",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - convertible fornalha",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - convertible pirilampo",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - convertible procela",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - convertible rajada",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - coupe basalto",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - coupe brasa",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - coupe braseiro",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - coupe chispa",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - coupe fogareiro",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - coupe lampiao",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - coupe redemoinho",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - coupe serrote",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - coupe temporal",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback agata",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback ametista",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback baixio",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback caldeira",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback centelha",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback chuchu",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback corisco",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback fagulha",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback faisca",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback guri",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback labareda",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback lufada",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback miudo",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback quartzo",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback rebojo",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback rojao",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback terral",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback turmalina",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback turquesa",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback vendaval",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback ventania",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - hatchback xodo",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - minivan aguaceiro",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - minivan malaquita",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - minivan pacoca",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - minivan rabanada",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - minivan tocha",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - minivan vereda",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - pickup cuscuz",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - pickup granizo",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - pickup grota",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - pickup isqueiro",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - pickup jararaca",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - pickup obsidiana",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - pickup tabuleiro",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - pickup ticao",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - sedan candeia",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - sedan granito",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - sedan minuano",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - sedan pavio",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - sedan quindim",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - sedan relampago",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - sedan trovao",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - suv aracati",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - suv boqueirao",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - suv borrasca",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - suv caatinga",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - suv citrino",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - suv pamonha",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - suv rescaldo",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - van borralho",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - van cafune",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - van chuvarada",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - van lajedo",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - van lestada",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - wagon chapada",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - wagon estopim",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - wagon forja",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - wagon jaspe",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - wagon pipoca",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - wagon tormenta",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Rally - wagon trovoada",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Street - coupe dengo",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Street - hatchback bombom",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Street - hatchback brigadeiro",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Street - hatchback cocada",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Street - hatchback fosforo",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Street - hatchback jujuba",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Street - hatchback lampejo",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Street - hatchback pirulito",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Street - hatchback polvora",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Street - hatchback rastilho",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Street - minivan pudim",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Street - wagon rapadura",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Caminhao Boiadeiro",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Caminhao Canavieiro",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Kayquer (low-poly 3D models)",
+        "model": "Caminhao Bombeiros",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Khronos glTF Sample Assets",
+        "model": "Complete vehicle: body, interior, wheels, lights (material variants)",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Khronos glTF Sample Assets",
+        "model": "Complete vehicle: body, wheels, interior accents (toy car)",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Khronos glTF Sample Assets",
+        "model": "Complete vehicle: truck body and wheels with wheel-spin animation",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Koenigsegg",
+        "model": "Agera",
+        "year": "2010-2018",
+        "generation": "Agera",
+        "sources": [
+          "project_collection",
+          "nhtsa_vpic"
+        ]
+      },
+      {
+        "brand": "Lada",
+        "model": "Niva Legend",
+        "year": "1977-",
+        "generation": "first generation",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Lamborghini",
+        "model": "Huracán",
+        "year": "2014-2024",
+        "generation": "LB724",
+        "sources": [
+          "project_collection",
+          "nhtsa_vpic"
+        ]
+      },
+      {
+        "brand": "Land Rover",
+        "model": "Defender",
+        "year": "2020-",
+        "generation": "L663",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Lexus",
+        "model": "RX",
+        "year": "2015-2022",
+        "generation": "AL20",
+        "sources": [
+          "project_collection",
+          "nhtsa_vpic"
+        ]
+      },
+      {
+        "brand": "Lucid Motors",
+        "model": "Air",
+        "year": "2021-",
+        "generation": "first generation",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mahindra",
+        "model": "XUV700",
+        "year": "2021-",
+        "generation": "first generation",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Maruti Suzuki",
+        "model": "Swift",
+        "year": "2017-",
+        "generation": "sixth generation",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Maserati",
+        "model": "Ghibli",
+        "year": "2013-",
+        "generation": "M157",
+        "sources": [
+          "project_collection",
+          "nhtsa_vpic"
+        ]
+      },
+      {
+        "brand": "Mazda",
+        "model": "MX-5",
+        "year": "2015-",
+        "generation": "ND",
+        "sources": [
+          "project_collection",
+          "nhtsa_vpic"
+        ]
+      },
+      {
+        "brand": "McLaren",
+        "model": "720S",
+        "year": "2017-2023",
+        "generation": "720S",
+        "sources": [
+          "project_collection",
+          "nhtsa_vpic"
+        ]
+      },
+      {
+        "brand": "Mercedes-Benz",
+        "model": "C-Class",
+        "year": "2014-2021",
+        "generation": "W205",
+        "sources": [
+          "project_collection",
+          "nhtsa_vpic"
+        ]
+      },
+      {
+        "brand": "Mercedes-Benz",
+        "model": "E-Class",
+        "year": "2016-2023",
+        "generation": "W213",
+        "sources": [
+          "project_collection",
+          "nhtsa_vpic"
+        ]
+      },
+      {
+        "brand": "MG",
+        "model": "HS",
+        "year": "2018-",
+        "generation": "first generation",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mini",
+        "model": "Hatch",
+        "year": "2014-2024",
+        "generation": "F56",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1920s Boattail Speedster",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1920s Roadster Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1920s Vintage Touring Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1930s Art Deco Coupe",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1930s Black Sedan",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1930s Luxury Limousine",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1930s Streamliner Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1940s Classic Sedan",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1940s Convertible Coupe",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1950s Classic Sedan",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1950s Classic Station Wagon",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1950s European Sports Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1950s Luxury Coupe",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1950s Tailfin Convertible",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1960s British Roadster",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1960s Classic Convertible",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1960s Fastback Coupe",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1960s Italian Sports Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1960s Luxury Sedan",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1970s Compact Hatchback",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1970s Custom Van",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1970s Japanese Coupe",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1970s Personal Luxury Coupe",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1970s Two-Door SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1980s Boxy Hatchback",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1980s Boxy Sedan",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1980s Boxy Station Wagon",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1980s Hot Hatch",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1980s Square Body Pickup",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1980s Wedge Sports Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1990s Boxy SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1990s Compact Hatchback",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1990s Family Sedan",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1990s Luxury Sedan",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1990s Minivan",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1990s Pop-Up Headlight Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1990s Supercar",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "1990s Tuner Coupe",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "2000s Sport Compact Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Adult Kick Scooter",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Adventure Touring Motorcycle",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Aerial Ladder Fire Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Airport Fire Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Airport Shuttle Bus",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "All-Terrain Station Wagon",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Amphibious Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Antique Electric Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Antique Horseless Carriage",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Armored Black SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Armored Personnel Carrier",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Armored Security Van",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Army Cargo Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Auto Rickshaw",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Autonomous Robotaxi Pod",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "BMX Bike",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Baja Trophy Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Bangladeshi Cycle Rickshaw",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Beach Cruiser Bicycle",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Beige Hatchback Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Beige Sedan Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Beige Vintage Pickup Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Beverage Delivery Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Black Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Black City Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Black City Taxi",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Black Coupe SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Black Crossover SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Black Cruiser Motorcycle",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Black Electric Pickup Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Black Electric SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Black Hearse",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Black Luxury Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Black Moped",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Black SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Black Sedan Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Black Sports Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Black Stretch Limousine",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Black and White Police Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue City Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue Crossover SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue Electric Hatchback",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue Electric SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue Farm Tractor",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue Hatchback Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue Lowrider",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue Minivan",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue Monster Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue Motocross Bike",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue Pickup Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue Rally Hatchback",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue Recycling Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue Sedan Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue Sport Bike Motorcycle",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue Sports Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue Street Motorbike",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Blue Vintage Panel Van",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Boat Trailer",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Bobber Motorcycle",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Box Ambulance Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Bronze Luxury Sedan",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Bronze Sedan Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Brown Hatchback Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Brown Luxury Sedan",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Brown SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Brown Sedan Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Bucket Lift Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Bullock Cart With Oxen",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Burgundy Coupe Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Burgundy Hatchback Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Burgundy Luxury Sedan",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Burgundy Sedan Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cafe Racer Motorcycle",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Camouflage Off-Road 4x4",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Camper Van With Awning",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Candy Red Lowrider",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Car Hauler Trailer",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Car Key Fob",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cargo Auto Rickshaw",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cargo Bike",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cargo Lorry",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cargo Motor Tricycle",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Ambulance",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Auto Rickshaw",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Bicycle",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Blue Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Camper Trailer",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Camper Van",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon City Bus",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Delivery Van",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Dirt Bike",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Dump Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Farm Tractor",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Fire Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Garbage Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Gas Pump",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Go-Kart",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Motorcycle",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Pickup Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Police Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Quad Bike",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Race Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Red Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon School Bus",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Scooter",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Semi Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Sports Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Tank",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Taxi",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Tow Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Toy Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Tractor",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Vintage Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cartoon Yellow Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cement Mixer Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Champagne Gold SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Champagne Luxury Sedan",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Chopper Motorcycle",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "City Commuter Bicycle",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "City Transit Bus",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Class C Motorhome",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Classic Indian Sedan Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Classic Mini City Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Classic Rally Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Classic Roadster Bicycle",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Coach Tour Bus",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Combine Harvester",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Compact Boxy Minivan",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Compact Cargo Van",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Compact Pickup Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Complete vehicle exterior: SUV body, glass, wheels",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Complete vehicle exterior: electric car body, glass, wheels",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Complete vehicle exterior: sedan body, glass, wheels",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Complete vehicle: low-poly SUV body and wheels",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Complete vehicle: low-poly hatchback body and wheels",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Container Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Copper Coupe Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Covered Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Covered Pioneer Wagon",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cream Hatchback Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Crop Sprayer",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cyberpunk Motorcycle",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Cyberpunk Sports Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Day Cab Semi Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Delivery Motorcycle With Box",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Demolition Derby Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Dirt Track Sprint Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Disc Harrow",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Donkey Cart",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Drag Racing Muscle Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Drift Sedan",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Egyptian Microbus",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Electric Bike",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Electric Camper Van",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Electric Cargo Tricycle",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Electric Convertible",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Electric Coupe",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Electric Delivery Van",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Electric Hypercar",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Electric Kick Scooter",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Electric Minivan",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Electric Motorcycle",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Electric Pickup Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Electric Rickshaw",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Electric School Bus",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Electric Semi Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Electric Station Wagon",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Electric Taxi Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Enclosed Cargo Trailer",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Engine Hoist Crane",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "European Police Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Fairground Bumper Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Farm Pickup Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Farm Plow",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Farm Tipping Trailer",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Fifth Wheel Trailer",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Fire Chief SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Fire Tanker Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Flatbed Delivery Van",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Flatbed Hauler",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Flatbed Tow Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Flatbed Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Folding Bicycle",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Food Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Formula Race Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Four-Door Convertible",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Four-Door Fastback Sedan",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Four-Door Soft-Top 4x4",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Front Loader Garbage Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Front Loader Tractor",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Fuel Tanker Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Futuristic Concept Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Futuristic Electric Pickup",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Futuristic Flying Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Futuristic Police Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Futuristic Track Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "GT Race Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Go-Kart with Driver",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Gold Hatchback Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Gold SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Gold Sedan Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Gold Sports Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Golf Cart",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Grand Tourer Coupe",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Gray Crossover SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Gray Sports Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Gray Station Wagon",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Green City Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Green Compact Crossover SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Green Crossover SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Green Electric Hatchback",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Green Electric SUV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Green Farm Tractor",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Green Garbage Truck",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Green Motocross Bike",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Green Off-Road 4x4",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Green Sedan Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Green Sports Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Green Utility ATV",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Green Vintage Roadster",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Group B Rally Car",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Gullwing Door Supercar",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Hay Baler",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      },
+      {
+        "brand": "Mint originals (AI-generated vehicles)",
+        "model": "Hay Wagon Trailer",
+        "year": null,
+        "generation": "unspecified",
+        "sources": [
+          "project_collection"
+        ]
+      }
+    ],
+    "catalog_entries_without_generation_metadata": 3319,
+    "catalog_entries_without_year": 4042,
+    "acquired_generations": {
+      "C3": 1,
+      "C8": 1,
+      "E30": 1,
+      "E46": 1,
+      "F82": 2,
+      "MK1": 2,
+      "W206": 1,
+      "W212": 1
+    },
+    "models_with_multiple_acquired_generations": [],
+    "potential_generation_or_facelift_gaps": [
+      {
+        "brand": "Aston Martin",
+        "model": "db11",
+        "catalog_years": [
+          "2016-2023"
+        ],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Aston Martin",
+        "model": "db9",
+        "catalog_years": [],
+        "acquired_years": [
+          "2005"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Aston Martin",
+        "model": "dbs",
+        "catalog_years": [],
+        "acquired_years": [
+          "2020"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Aston Martin",
+        "model": "dbx",
+        "catalog_years": [],
+        "acquired_years": [
+          "2021"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Aston Martin",
+        "model": "vantage",
+        "catalog_years": [],
+        "acquired_years": [
+          "2023"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Audi",
+        "model": "a3",
+        "catalog_years": [],
+        "acquired_years": [
+          "2009"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Audi",
+        "model": "a4",
+        "catalog_years": [
+          "2015-2023"
+        ],
+        "acquired_years": [
+          "2005"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Audi",
+        "model": "a5",
+        "catalog_years": [],
+        "acquired_years": [
+          "2021"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Audi",
+        "model": "q3",
+        "catalog_years": [],
+        "acquired_years": [
+          "2023"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Audi",
+        "model": "q5",
+        "catalog_years": [],
+        "acquired_years": [
+          "2023"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Audi",
+        "model": "q7",
+        "catalog_years": [],
+        "acquired_years": [
+          "2009"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Audi",
+        "model": "r8",
+        "catalog_years": [],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Audi",
+        "model": "tt",
+        "catalog_years": [],
+        "acquired_years": [
+          "2023"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Bentley",
+        "model": "bentayga",
+        "catalog_years": [],
+        "acquired_years": [
+          "2018"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Bentley",
+        "model": "flying spur",
+        "catalog_years": [],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "BMW",
+        "model": "1M",
+        "catalog_years": [],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "BMW",
+        "model": "i3",
+        "catalog_years": [],
+        "acquired_years": [
+          "2017"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "BMW",
+        "model": "x1",
+        "catalog_years": [],
+        "acquired_years": [
+          "2020"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "BMW",
+        "model": "x3",
+        "catalog_years": [],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "BMW",
+        "model": "x5",
+        "catalog_years": [
+          "2018-2023"
+        ],
+        "acquired_years": [
+          "2024"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "BMW",
+        "model": "x6",
+        "catalog_years": [],
+        "acquired_years": [
+          "2016"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "BMW",
+        "model": "z4",
+        "catalog_years": [],
+        "acquired_years": [
+          "2019"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "BYD",
+        "model": "atto 3",
+        "catalog_years": [
+          "2022-"
+        ],
+        "acquired_years": [
+          "2024"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Chevrolet",
+        "model": "blazer",
+        "catalog_years": [],
+        "acquired_years": [
+          "2019"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Chevrolet",
+        "model": "camaro",
+        "catalog_years": [
+          "2015-2023"
+        ],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Chevrolet",
+        "model": "chevette",
+        "catalog_years": [],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Chevrolet",
+        "model": "cobalt",
+        "catalog_years": [],
+        "acquired_years": [
+          "2006"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Chevrolet",
+        "model": "cruze",
+        "catalog_years": [],
+        "acquired_years": [
+          "2017"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Chevrolet",
+        "model": "equinox",
+        "catalog_years": [],
+        "acquired_years": [
+          "2018"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Chevrolet",
+        "model": "onix",
+        "catalog_years": [],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Chevrolet",
+        "model": "tracker",
+        "catalog_years": [],
+        "acquired_years": [
+          "2022"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Ferrari",
+        "model": "458 Italia",
+        "catalog_years": [
+          "2009-2015"
+        ],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Fiat",
+        "model": "strada",
+        "catalog_years": [],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Ford",
+        "model": "bronco",
+        "catalog_years": [],
+        "acquired_years": [
+          "2021"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Ford",
+        "model": "courier",
+        "catalog_years": [],
+        "acquired_years": [
+          "2025"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Ford",
+        "model": "ecosport",
+        "catalog_years": [],
+        "acquired_years": [
+          "2003"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Ford",
+        "model": "edge",
+        "catalog_years": [],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Ford",
+        "model": "fiesta",
+        "catalog_years": [],
+        "acquired_years": [
+          "2009"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Ford",
+        "model": "focus",
+        "catalog_years": [],
+        "acquired_years": [
+          "2004"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Ford",
+        "model": "fusion",
+        "catalog_years": [],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Ford",
+        "model": "mustang",
+        "catalog_years": [
+          "2014-2023"
+        ],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Ford",
+        "model": "ranger",
+        "catalog_years": [],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Honda",
+        "model": "civic",
+        "catalog_years": [
+          "2016-2022"
+        ],
+        "acquired_years": [
+          "1998"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Honda",
+        "model": "fit",
+        "catalog_years": [],
+        "acquired_years": [
+          "2020"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Hyundai",
+        "model": "azera",
+        "catalog_years": [],
+        "acquired_years": [
+          "2009"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Hyundai",
+        "model": "elantra",
+        "catalog_years": [],
+        "acquired_years": [
+          "2024"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Hyundai",
+        "model": "santa fe",
+        "catalog_years": [],
+        "acquired_years": [
+          "2020"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Hyundai",
+        "model": "tucson",
+        "catalog_years": [
+          "2020-"
+        ],
+        "acquired_years": [
+          "2015"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Hyundai",
+        "model": "veloster",
+        "catalog_years": [],
+        "acquired_years": [
+          "2022"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Kia",
+        "model": "carnival",
+        "catalog_years": [],
+        "acquired_years": [
+          "2011"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Kia",
+        "model": "ev6",
+        "catalog_years": [],
+        "acquired_years": [
+          "2022"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Kia",
+        "model": "niro",
+        "catalog_years": [],
+        "acquired_years": [
+          "2024"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Kia",
+        "model": "rio",
+        "catalog_years": [],
+        "acquired_years": [
+          "2021"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Kia",
+        "model": "sorento",
+        "catalog_years": [],
+        "acquired_years": [
+          "2022"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Kia",
+        "model": "soul",
+        "catalog_years": [],
+        "acquired_years": [
+          "2020"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Kia",
+        "model": "sportage",
+        "catalog_years": [
+          "2021-"
+        ],
+        "acquired_years": [
+          "1993"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Kia",
+        "model": "stinger",
+        "catalog_years": [],
+        "acquired_years": [
+          "2019"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Lamborghini",
+        "model": "Aventador",
+        "catalog_years": [
+          "2011-2022"
+        ],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Mercedes-Benz",
+        "model": "amg gt",
+        "catalog_years": [],
+        "acquired_years": [
+          "2020"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Mercedes-Benz",
+        "model": "sprinter",
+        "catalog_years": [],
+        "acquired_years": [
+          "2006"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Mitsubishi",
+        "model": "eclipse cross",
+        "catalog_years": [],
+        "acquired_years": [
+          "2024"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Mitsubishi",
+        "model": "lancer",
+        "catalog_years": [],
+        "acquired_years": [
+          "1999"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Mitsubishi",
+        "model": "lancer evolution",
+        "catalog_years": [],
+        "acquired_years": [
+          "2002"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Mitsubishi",
+        "model": "outlander",
+        "catalog_years": [
+          "2021-"
+        ],
+        "acquired_years": [
+          "2026"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Nissan",
+        "model": "frontier",
+        "catalog_years": [],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Nissan",
+        "model": "gt r",
+        "catalog_years": [
+          "2007-"
+        ],
+        "acquired_years": [
+          "1989"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Nissan",
+        "model": "kicks",
+        "catalog_years": [],
+        "acquired_years": [
+          "2021"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Nissan",
+        "model": "leaf",
+        "catalog_years": [
+          "2017-"
+        ],
+        "acquired_years": [
+          "2023"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Nissan",
+        "model": "sentra",
+        "catalog_years": [],
+        "acquired_years": [
+          "2007"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Nissan",
+        "model": "versa",
+        "catalog_years": [],
+        "acquired_years": [
+          "2010"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Nissan",
+        "model": "x trail",
+        "catalog_years": [],
+        "acquired_years": [
+          "2023"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Peugeot",
+        "model": "206",
+        "catalog_years": [
+          "1998-2012"
+        ],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Peugeot",
+        "model": "207",
+        "catalog_years": [],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Peugeot",
+        "model": "208",
+        "catalog_years": [
+          "2019-"
+        ],
+        "acquired_years": [
+          "2020"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Porsche",
+        "model": "boxster",
+        "catalog_years": [],
+        "acquired_years": [
+          "2010"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Porsche",
+        "model": "cayenne",
+        "catalog_years": [
+          "2017-2023"
+        ],
+        "acquired_years": [
+          "2022"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Porsche",
+        "model": "cayman",
+        "catalog_years": [],
+        "acquired_years": [
+          "2020"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Porsche",
+        "model": "panamera",
+        "catalog_years": [],
+        "acquired_years": [
+          "2017"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Porsche",
+        "model": "taycan",
+        "catalog_years": [],
+        "acquired_years": [
+          "2022"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Renault",
+        "model": "clio",
+        "catalog_years": [
+          "2019-"
+        ],
+        "acquired_years": [
+          "2006"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Renault",
+        "model": "logan",
+        "catalog_years": [],
+        "acquired_years": [
+          "2004"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Renault",
+        "model": "sandero",
+        "catalog_years": [],
+        "acquired_years": [
+          "2000"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Volkswagen",
+        "model": "jetta",
+        "catalog_years": [],
+        "acquired_years": [
+          "2019"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Volkswagen",
+        "model": "passat",
+        "catalog_years": [
+          "2014-2023"
+        ],
+        "acquired_years": [
+          "2019"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Volkswagen",
+        "model": "tiguan",
+        "catalog_years": [],
+        "acquired_years": [
+          "2024"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Volkswagen",
+        "model": "touareg",
+        "catalog_years": [],
+        "acquired_years": [
+          "2024"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Volvo",
+        "model": "s90",
+        "catalog_years": [],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Volvo",
+        "model": "v40",
+        "catalog_years": [],
+        "acquired_years": [
+          "2018"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Volvo",
+        "model": "xc40",
+        "catalog_years": [],
+        "acquired_years": [
+          "2020"
+        ],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Volvo",
+        "model": "xc60",
+        "catalog_years": [],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      },
+      {
+        "brand": "Volvo",
+        "model": "xc90",
+        "catalog_years": [
+          "2015-"
+        ],
+        "acquired_years": [],
+        "acquired_generations": [],
+        "reason": "No generation metadata is recorded for the acquired GLB; catalog coverage by model is not proof of generation coverage."
+      }
+    ],
+    "basis": "Generation gaps are inferred from catalog years and recorded generation values only. Missing generation metadata is reported as unknown, never silently assumed covered."
+  },
+  "remaining_limitations": [
+    "3964 catalog vehicle entries still have no acquired real GLB (catalog size 4138); coverage is not claimed complete.",
+    "15 assets remain in UNKNOWN_OR_UNVERIFIED; commercial use and redistribution are not assumed.",
+    "Actual X-Ray Ready vehicles: 0. A readiness score is recorded for new assets, but no separated mechanical assembly has rig verification.",
+    "Missing generation/facelift evidence: 91 potential gaps; 3319 catalog entries have no generation metadata and 4042 have no model year.",
+    "Blocked sources remain external: 14 (Sketchfab login, Poly Pizza API key, FBX converter, ArnayG/redline JS shapes, account-gated libraries, unavailable game files, stale tevy v2 URLs, NHTSA catalog-only).",
+    "No headless browser build is installed in the acquisition workflow; release asset URLs were downloaded and SHA-256 + GLB structure were verified, and the viewer/garage use the same index and release URLs, but browser rendering itself is an external runtime check.",
+    "The NHTSA vPIC catalog is metadata only and its HTTP errors are recorded as source health, never as missing coverage.",
+    "NHTSA vPIC returned 31 error(s) in this run; cached catalog data was retained and HTTP 403 is source health."
+  ],
+  "deliverables": {
+    "GLOBAL_AUTOMOTIVE_FINAL_COMPLETION_REPORT.md": "GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_AUTOMOTIVE_FINAL_COMPLETION_REPORT.md",
+    "REAL_VEHICLE_COVERAGE_REPORT.md": "GLOBAL_VEHICLE_ASSETS/REPORTS/REAL_VEHICLE_COVERAGE_REPORT.md",
+    "MISSING_VEHICLE_GENERATIONS_REPORT.md": "GLOBAL_VEHICLE_ASSETS/REPORTS/MISSING_VEHICLE_GENERATIONS_REPORT.md",
+    "SOURCE_DISCOVERY_REPORT.md": "GLOBAL_VEHICLE_ASSETS/REPORTS/SOURCE_DISCOVERY_REPORT.md",
+    "ACQUISITION_REPORT.md": "GLOBAL_VEHICLE_ASSETS/REPORTS/ACQUISITION_REPORT.md",
+    "GLB_QUALITY_REPORT.md": "GLOBAL_VEHICLE_ASSETS/REPORTS/GLB_QUALITY_REPORT.md",
+    "LICENCE_CLASSIFICATION_REPORT.md": "GLOBAL_VEHICLE_ASSETS/REPORTS/LICENCE_CLASSIFICATION_REPORT.md",
+    "X_RAY_READINESS_REPORT.md": "GLOBAL_VEHICLE_ASSETS/REPORTS/X_RAY_READINESS_REPORT.md",
+    "VIEWER_GARAGE_VALIDATION_REPORT.md": "GLOBAL_VEHICLE_ASSETS/REPORTS/VIEWER_GARAGE_VALIDATION_REPORT.md",
+    "BLOCKED_ASSETS_REPORT.md": "GLOBAL_VEHICLE_ASSETS/REPORTS/BLOCKED_ASSETS_REPORT.md"
+  },
+  "phase3_records": [
+    {
+      "vehicle_id": "real-github-mrdoob-threejs-ferrari-458-italia",
+      "asset_id": "GLOBAL-GITHUB_MRDOOB_THREEJS-FERRARI_458_ITALIA",
+      "brand": "Ferrari",
+      "model": "458 Italia",
+      "year": null,
+      "real_production_vehicle": true,
+      "global_classification": "COMPLETE_REAL_VEHICLE",
+      "quality_class": "A",
+      "x_ray_score": 1,
+      "x_ray_ready": false,
+      "licence": "MIT",
+      "license_group": "COMMERCIAL_ALLOWED",
+      "sha256": "cafe3f48da6797aa9bde75ca768bc5b57db366575fd233e90df186ae988a876e",
+      "size_bytes": 1681572,
+      "filename": "FERRARI_458_ITALIA_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "release_asset_name": "FERRARI_458_ITALIA_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/global-vehicle-glb-v3/FERRARI_458_ITALIA_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "github-mrdoob-threejs",
+      "source_url": "https://github.com/mrdoob/three.js/blob/dev/examples/models/gltf/ferrari.glb",
+      "download_url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/ferrari.glb",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": true,
+        "vehicle_scale_meters": true,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "mechanical_completeness": {
+        "interior_parts_present": true,
+        "engine_bay_present": false,
+        "transmission_present": false,
+        "suspension_brakes_present": true,
+        "cooling_exhaust_present": false,
+        "battery_electrical_present": false,
+        "doors_movable_parts_present": false,
+        "chassis_frame_present": false,
+        "separated_component_groups": [
+          "interior",
+          "suspension_brakes",
+          "lights_mirrors",
+          "wheels_tyres"
+        ],
+        "separated_component_count": 4,
+        "named_parts_count": 51,
+        "parts_sample": [
+          "trim",
+          "steering_trim",
+          "lights_red",
+          "brakes",
+          "steering_red_lights",
+          "plastic_gray",
+          "metal",
+          "wheel",
+          "rim_rr",
+          "brake",
+          "brake",
+          "wheel",
+          "rim_rl",
+          "rim_fl",
+          "brake",
+          "wheel",
+          "brake",
+          "wheel",
+          "rim_fr",
+          "steering_metal",
+          "lights",
+          "leds",
+          "leather",
+          "steering_leather",
+          "interior_light",
+          "nuts",
+          "nuts",
+          "nuts",
+          "nuts",
+          "steering_column",
+          "grills",
+          "wipers",
+          "tire",
+          "tire",
+          "tire",
+          "tire",
+          "glass",
+          "chrome",
+          "carpet",
+          "carbon_fibre_trim"
+        ],
+        "note": "Interior and mechanical groups are inferred only from named mesh/node parts in the GLB. Generic components are never claimed as OEM-compatible."
+      },
+      "x_ray_stage": "complete_exterior_only"
+    },
+    {
+      "vehicle_id": "real-github-esmailkeyhan24-car-showroom-3d-peugeot-207-car",
+      "asset_id": "GLOBAL-GITHUB_ESMAILKEYHAN24_CAR_SHOWROOM_3D-PEUGEOT_207_CAR",
+      "brand": "Peugeot",
+      "model": "207",
+      "year": null,
+      "real_production_vehicle": true,
+      "global_classification": "PARTIAL_REAL_VEHICLE",
+      "quality_class": "D",
+      "x_ray_score": 0,
+      "x_ray_ready": false,
+      "licence": "UNKNOWN",
+      "license_group": "UNKNOWN_OR_UNVERIFIED",
+      "sha256": "e24c1346eb0e9f4401dd4213c9df12e12d4bd813e0a14d0fbc6548af3e13eb37",
+      "size_bytes": 2322224,
+      "filename": "PEUGEOT_207_YEAR_UNKNOWN_UNSPECIFIED_E24C1346.glb",
+      "release_asset_name": "PEUGEOT_207_YEAR_UNKNOWN_UNSPECIFIED_E24C1346.glb",
+      "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/global-vehicle-glb-v3/PEUGEOT_207_YEAR_UNKNOWN_UNSPECIFIED_E24C1346.glb",
+      "source_id": "github-esmailkeyhan24-car-showroom-3d",
+      "source_url": "https://github.com/EsmailKeyhan24/Car_Showroom_3D/blob/main/model/207/glb/207car.glb",
+      "download_url": "https://raw.githubusercontent.com/EsmailKeyhan24/Car_Showroom_3D/main/model/207/glb/207car.glb",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": false,
+        "wheels_tires": false,
+        "major_exterior_parts": false,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "mechanical_completeness": {
+        "interior_parts_present": false,
+        "engine_bay_present": false,
+        "transmission_present": false,
+        "suspension_brakes_present": false,
+        "cooling_exhaust_present": false,
+        "battery_electrical_present": false,
+        "doors_movable_parts_present": false,
+        "chassis_frame_present": false,
+        "separated_component_groups": [],
+        "separated_component_count": 0,
+        "named_parts_count": 200,
+        "parts_sample": [
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Plane.067",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Plane.014",
+          "Cylinder",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Mesh",
+          "Plane.097",
+          "Text"
+        ],
+        "note": "Interior and mechanical groups are inferred only from named mesh/node parts in the GLB. Generic components are never claimed as OEM-compatible."
+      },
+      "x_ray_stage": "not_complete_exterior"
+    },
+    {
+      "vehicle_id": "concept-github-esmailkeyhan24-car-showroom-3d-ford-mustang-rtr-spec-5-concept",
+      "asset_id": "GLOBAL-GITHUB_ESMAILKEYHAN24_CAR_SHOWROOM_3D-FORD_MUSTANG_RTR_SPEC_5_CONCEPT",
+      "brand": "Ford",
+      "model": "Mustang RTR Spec 5",
+      "year": 2015,
+      "real_production_vehicle": false,
+      "global_classification": "CONCEPT_VEHICLE",
+      "quality_class": "D",
+      "x_ray_score": 1,
+      "x_ray_ready": false,
+      "licence": "CC-BY-NC-SA-4.0",
+      "license_group": "NON_COMMERCIAL_ONLY",
+      "sha256": "1b6d75e56a39b0d9a4bdbca86eb1375031fe50f60b0703c638eed0b85530b48d",
+      "size_bytes": 4978624,
+      "filename": "FORD_MUSTANG_RTR_SPEC_5_2015_RTR_SPEC_5_CONCEPT.glb",
+      "release_asset_name": "FORD_MUSTANG_RTR_SPEC_5_2015_RTR_SPEC_5_CONCEPT.glb",
+      "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/global-vehicle-glb-v3/FORD_MUSTANG_RTR_SPEC_5_2015_RTR_SPEC_5_CONCEPT.glb",
+      "source_id": "github-esmailkeyhan24-car-showroom-3d",
+      "source_url": "https://github.com/EsmailKeyhan24/Car_Showroom_3D/blob/main/model/lancrozar/scene.gltf",
+      "download_url": "https://raw.githubusercontent.com/EsmailKeyhan24/Car_Showroom_3D/main/model/lancrozar/scene.gltf",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": true,
+        "vehicle_scale_meters": true,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "mechanical_completeness": {
+        "interior_parts_present": true,
+        "engine_bay_present": true,
+        "transmission_present": false,
+        "suspension_brakes_present": false,
+        "cooling_exhaust_present": false,
+        "battery_electrical_present": false,
+        "doors_movable_parts_present": false,
+        "chassis_frame_present": true,
+        "separated_component_groups": [
+          "interior",
+          "engine_bay",
+          "lights_mirrors",
+          "chassis_frame",
+          "wheels_tyres"
+        ],
+        "separated_component_count": 5,
+        "named_parts_count": 200,
+        "parts_sample": [
+          "Ford:DoorL_Glass4_Mesh_002_M_Opaque_PlasticRoughBlack_Max_Ford:M_Opaque_PlasticRoughBlack_Max1_0",
+          "Ford:DoorL_Glass4_Mesh_002_M_Opaque_PlasticRoughBlack_Max1_Ford:M_Glass_WindowFront_Low1_0",
+          "Ford:DoorL4_Mesh_001_M_Interior_Max_Ford:M_Interior_Max1_0",
+          "Ford:DoorL4_Mesh_001_M_Interior_Max1_Ford:M_Opaque_PlasticSmoothBlack_Max1_0",
+          "Ford:DoorL4_Mesh_001_M_Interior_Max2_Ford:M_CarPaint_Max_016_0",
+          "Ford:Chassis7_Mesh_M_Opaque_PlasticSmoothBlack_Max_Ford:M_Opaque_PlasticSmoothBlack_Max1_0",
+          "Ford:Chassis7_Mesh_M_Opaque_PlasticSmoothBlack_Max_Ford:M_LightGlass_Red_Low_006_0",
+          "Ford:Chassis7_Mesh_M_Opaque_PlasticSmoothBlack_Max_Ford:M_Opaque_PlasticRoughBlack_Max1_0",
+          "Ford:Chassis7_Mesh_M_Opaque_PlasticSmoothBlack_Max_Ford:M_Light_Max1_0",
+          "Ford:Chassis7_Mesh_M_Opaque_PlasticSmoothBlack_Max_Ford:M_CarPaint_Max_016_0",
+          "Ford:Chassis7_Mesh_M_Opaque_PlasticSmoothBlack_Max_Ford:M_Chassis_Max1_0",
+          "Ford:Chassis7_Mesh_M_Opaque_PlasticSmoothBlack_Max_Ford:M_Interior_Max1_0",
+          "Ford:Chassis7_Mesh_M_Opaque_PlasticSmoothBlack_Max_Ford:M_CarPaintNormal_Max1_0",
+          "Ford:Chassis7_Mesh_M_Opaque_PlasticSmoothBlack_Max_Ford:M_Engine_Max1_0",
+          "Ford:DoorR_Glass4_Mesh_004_M_Opaque_PlasticRoughBlack_Max_Ford:M_Opaque_PlasticRoughBlack_Max1_0",
+          "Ford:DoorR_Glass4_Mesh_004_M_Opaque_PlasticRoughBlack_Max1_Ford:M_Glass_WindowFront_Low1_0",
+          "Ford:DoorR4_Mesh_003_M_Interior_Max_Ford:M_Interior_Max1_0",
+          "Ford:DoorR4_Mesh_003_M_Interior_Max1_Ford:M_Opaque_PlasticSmoothBlack_Max1_0",
+          "Ford:DoorR4_Mesh_003_M_Interior_Max2_Ford:M_CarPaint_Max_016_0",
+          "Ford:Glass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max_Ford:M_Opaque_PlasticRoughBlack_Max1_0",
+          "Ford:Glass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max1_Ford:M_Glass_WindowSurroundFront_Low1_0",
+          "Ford:Glass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max2_Ford:M_Glass_WindowFront_Low1_0",
+          "Ford:Glass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max3_Ford:M_Glass_WindowSurroundFront_Low1_0",
+          "Ford:Glass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max4_Ford:M_Glass_WindowFront_Low1_0",
+          "Ford:Glass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max5_Ford:M_Glass_WindowSurroundFront_Low1_0",
+          "Ford:Glass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max6_Ford:M_Glass_WindowFront_Low1_0",
+          "Ford:Glass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max7_Ford:M_Glass_WindowSurroundFront_Low1_0",
+          "Ford:Glass6_Mesh_005_M_Opaque_PlasticRoughBlack_Max8_Ford:M_Glass_WindowFront_Low1_0",
+          "Ford:SteeringWheel5_Mesh_007_M_Interior_Max_Ford:M_Interior_Max1_0",
+          "Ford:Interior5_Mesh_006_M_Interior_Max_Ford:M_Interior_Max1_0",
+          "Ford:Interior5_Mesh_006_M_Interior_Max1_rtr:M_Opaque_ChromeSmooth_Max1_0",
+          "Ford:Boot6_Mesh_008_M_Opaque_PlasticRoughBlack_Max_001_Ford:M_Opaque_PlasticRoughBlack_Max1_0",
+          "Ford:Boot6_Mesh_008_M_Opaque_PlasticRoughBlack_Max_002_Ford:M_Opaque_PlasticSmoothBlack_Max1_0",
+          "Ford:Boot6_Mesh_008_M_Opaque_PlasticRoughBlack_Max_004_Ford:M_CarPaint_Max_016_0",
+          "Ford:Boot6_Mesh_008_M_Opaque_PlasticRoughBlack_Max_005_Ford:M_CarPaint_Trim_PianoBlack_Max1_0",
+          "Ford:BumperChassisR5_Mesh_010_M_Chassis_Max_002_Ford:M_Chassis_Max1_0",
+          "Ford:BumperR6_Mesh_012_M_LicensePlate_Max_Ford:M_Opaque_PlasticRoughBlack_Max1_0",
+          "Ford:BumperR6_Mesh_012_M_LicensePlate_Max1_Ford:M_Opaque_PlasticRoughBlack_Max1_0",
+          "Ford:BumperR6_Mesh_012_M_LicensePlate_Max2_Ford:M_Glass_WindowFront_Low1_0",
+          "Ford:BumperR6_Mesh_012_M_LicensePlate_Max3_Ford:M_Light_Max1_0"
+        ],
+        "note": "Interior and mechanical groups are inferred only from named mesh/node parts in the GLB. Generic components are never claimed as OEM-compatible."
+      },
+      "x_ray_stage": "complete_exterior_only"
+    },
+    {
+      "vehicle_id": "real-github-esmailkeyhan24-car-showroom-3d-peugeot-207-saloon",
+      "asset_id": "GLOBAL-GITHUB_ESMAILKEYHAN24_CAR_SHOWROOM_3D-PEUGEOT_207_SALOON",
+      "brand": "Peugeot",
+      "model": "207 Saloon",
+      "year": null,
+      "real_production_vehicle": true,
+      "global_classification": "PARTIAL_REAL_VEHICLE",
+      "quality_class": "D",
+      "x_ray_score": 0,
+      "x_ray_ready": false,
+      "licence": "UNKNOWN",
+      "license_group": "UNKNOWN_OR_UNVERIFIED",
+      "sha256": "ed258e8c5d5a1749f9b02019f2f9291aeaeaf5940e9151e3e0c27d6d5f442ec6",
+      "size_bytes": 794112,
+      "filename": "PEUGEOT_207_SALOON_YEAR_UNKNOWN_SALOON.glb",
+      "release_asset_name": "PEUGEOT_207_SALOON_YEAR_UNKNOWN_SALOON.glb",
+      "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/global-vehicle-glb-v3/PEUGEOT_207_SALOON_YEAR_UNKNOWN_SALOON.glb",
+      "source_id": "github-esmailkeyhan24-car-showroom-3d",
+      "source_url": "https://github.com/EsmailKeyhan24/Car_Showroom_3D/blob/main/model/saloon/glb/Peugeot207saloon.glb",
+      "download_url": "https://raw.githubusercontent.com/EsmailKeyhan24/Car_Showroom_3D/main/model/saloon/glb/Peugeot207saloon.glb",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": false,
+        "wheels_tires": false,
+        "major_exterior_parts": false,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "mechanical_completeness": {
+        "interior_parts_present": false,
+        "engine_bay_present": false,
+        "transmission_present": false,
+        "suspension_brakes_present": false,
+        "cooling_exhaust_present": false,
+        "battery_electrical_present": false,
+        "doors_movable_parts_present": false,
+        "chassis_frame_present": false,
+        "separated_component_groups": [],
+        "separated_component_count": 0,
+        "named_parts_count": 69,
+        "parts_sample": [
+          "Cube.049",
+          "Plane.100",
+          "Plane.101",
+          "Plane.105",
+          "Plane.106",
+          "Plane.107",
+          "Plane.109",
+          "Plane.154",
+          "Plane.166",
+          "Cube.050",
+          "Plane.112",
+          "Plane.118",
+          "Plane.119",
+          "Plane.120",
+          "Cylinder.010",
+          "Cylinder.011",
+          "Plane.114",
+          "Cylinder.012",
+          "Plane.116",
+          "Plane.117",
+          "Mesh",
+          "Cube.067",
+          "Cube.068",
+          "Cube.069",
+          "Cube.070",
+          "Cube.085",
+          "Cube.086",
+          "Cube.087",
+          "Cube.089",
+          "Cube.064",
+          "Cube.065",
+          "Cube.066",
+          "Mesh",
+          "Mesh",
+          "Plane.155",
+          "Plane.156",
+          "Cube.072",
+          "Cube.073",
+          "Cube.074",
+          "Cube.075"
+        ],
+        "note": "Interior and mechanical groups are inferred only from named mesh/node parts in the GLB. Generic components are never claimed as OEM-compatible."
+      },
+      "x_ray_stage": "not_complete_exterior"
+    },
+    {
+      "vehicle_id": "real-github-crazycompanyinc-nexus-3d-showcase-nissan-skyline-gt-r",
+      "asset_id": "GLOBAL-GITHUB_CRAZYCOMPANYINC_NEXUS_3D_SHOWCASE-NISSAN_SKYLINE_GT_R",
+      "brand": "Nissan",
+      "model": "Skyline GT-R",
+      "year": null,
+      "real_production_vehicle": true,
+      "global_classification": "PARTIAL_REAL_VEHICLE",
+      "quality_class": "D",
+      "x_ray_score": 0,
+      "x_ray_ready": false,
+      "licence": "CC-BY-4.0",
+      "license_group": "COMMERCIAL_ALLOWED",
+      "sha256": "cf0bf1a958bce222a67f83295032272fe86dd414d5d1a61cbfa000cf58fa43d5",
+      "size_bytes": 2578744,
+      "filename": "NISSAN_SKYLINE_GT_R_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "release_asset_name": "NISSAN_SKYLINE_GT_R_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/global-vehicle-glb-v3/NISSAN_SKYLINE_GT_R_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "github-crazycompanyinc-nexus-3d-showcase",
+      "source_url": "https://github.com/crazycompanyinc/nexus-3d-showcase/blob/main/models/skyline.glb",
+      "download_url": "https://raw.githubusercontent.com/crazycompanyinc/nexus-3d-showcase/main/models/skyline.glb",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": false,
+        "wheels_tires": false,
+        "major_exterior_parts": false,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "mechanical_completeness": {
+        "interior_parts_present": false,
+        "engine_bay_present": false,
+        "transmission_present": false,
+        "suspension_brakes_present": false,
+        "cooling_exhaust_present": false,
+        "battery_electrical_present": false,
+        "doors_movable_parts_present": false,
+        "chassis_frame_present": false,
+        "separated_component_groups": [],
+        "separated_component_count": 0,
+        "named_parts_count": 24,
+        "parts_sample": [
+          "Object_0",
+          "Object_1",
+          "Object_2",
+          "Object_3",
+          "Object_4",
+          "Object_5",
+          "Object_6",
+          "Object_7",
+          "Object_8",
+          "Object_9",
+          "Object_10",
+          "Object_11",
+          "Object_12",
+          "Object_13",
+          "Object_14",
+          "Object_15",
+          "Object_16",
+          "Object_17",
+          "Object_18",
+          "Object_19",
+          "Object_20",
+          "Object_21",
+          "Object_22",
+          "Object_23"
+        ],
+        "note": "Interior and mechanical groups are inferred only from named mesh/node parts in the GLB. Generic components are never claimed as OEM-compatible."
+      },
+      "x_ray_stage": "not_complete_exterior"
+    },
+    {
+      "vehicle_id": "generic-github-akshaygadadharan-apex-loop-racing-car",
+      "asset_id": "GLOBAL-GITHUB_AKSHAYGADADHARAN_APEX_LOOP_RACING-CAR",
+      "brand": "Generic",
+      "model": "car",
+      "year": null,
+      "real_production_vehicle": false,
+      "global_classification": "GENERIC_VEHICLE",
+      "quality_class": "D",
+      "x_ray_score": 0,
+      "x_ray_ready": false,
+      "licence": "MIT",
+      "license_group": "COMMERCIAL_ALLOWED",
+      "sha256": "c04bb20bce55ea878e4b340ed23492a1d6834bd40fdafc5512c06abd7c7079eb",
+      "size_bytes": 1829316,
+      "filename": "GENERIC_CAR_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "release_asset_name": "GENERIC_CAR_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/global-vehicle-glb-v3/GENERIC_CAR_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "github-akshaygadadharan-apex-loop-racing",
+      "source_url": "https://github.com/akshaygadadharan/apex-loop-racing/blob/main/public/models/car.glb",
+      "download_url": "https://raw.githubusercontent.com/akshaygadadharan/apex-loop-racing/main/public/models/car.glb",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "mechanical_completeness": {
+        "interior_parts_present": false,
+        "engine_bay_present": false,
+        "transmission_present": false,
+        "suspension_brakes_present": false,
+        "cooling_exhaust_present": false,
+        "battery_electrical_present": false,
+        "doors_movable_parts_present": false,
+        "chassis_frame_present": false,
+        "separated_component_groups": [
+          "wheels_tyres"
+        ],
+        "separated_component_count": 1,
+        "named_parts_count": 6,
+        "parts_sample": [
+          "Lamborghini_Aventador_Body_1",
+          "Lamborghini_Aventador_Glass_1",
+          "Lamborghini_Aventador_Wheel_FL_1",
+          "Lamborghini_Aventador_Wheel_FR_1",
+          "Lamborghini_Aventador_Wheel_RL_1",
+          "Lamborghini_Aventador_Wheel_RR_1"
+        ],
+        "note": "Interior and mechanical groups are inferred only from named mesh/node parts in the GLB. Generic components are never claimed as OEM-compatible."
+      },
+      "x_ray_stage": "not_complete_exterior"
+    }
+  ],
+  "phase3_ci_status": "pending",
+  "phase3_ci_run_url": "",
+  "phase3_phase_complete": false,
+  "remaining_gaps": [
+    "3964 catalog vehicle entries still have no acquired real GLB (catalog size 4138); coverage is not claimed complete.",
+    "15 assets remain in UNKNOWN_OR_UNVERIFIED; commercial use and redistribution are not assumed.",
+    "Actual X-Ray Ready vehicles: 0. A readiness score is recorded for new assets, but no separated mechanical assembly has rig verification.",
+    "Missing generation/facelift evidence: 91 potential gaps; 3319 catalog entries have no generation metadata and 4042 have no model year.",
+    "Blocked sources remain external: 14 (Sketchfab login, Poly Pizza API key, FBX converter, ArnayG/redline JS shapes, account-gated libraries, unavailable game files, stale tevy v2 URLs, NHTSA catalog-only).",
+    "No headless browser build is installed in the acquisition workflow; release asset URLs were downloaded and SHA-256 + GLB structure were verified, and the viewer/garage use the same index and release URLs, but browser rendering itself is an external runtime check.",
+    "The NHTSA vPIC catalog is metadata only and its HTTP errors are recorded as source health, never as missing coverage.",
+    "NHTSA vPIC returned 31 error(s) in this run; cached catalog data was retained and HTTP 403 is source health."
+  ]
+}
