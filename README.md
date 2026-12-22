@@ -359,6 +359,22 @@ no model is marked X-Ray Ready yet. See
 [`REAL_VEHICLE_ASSETS/README.md`](REAL_VEHICLE_ASSETS/README.md) and
 [`REAL_VEHICLE_ASSETS/REPORTS/MILESTONE_2_REPORT.md`](REAL_VEHICLE_ASSETS/REPORTS/MILESTONE_2_REPORT.md).
 
+## Global vehicle GLB expansion
+
+[`GLOBAL_VEHICLE_ASSETS/`](GLOBAL_VEHICLE_ASSETS/README.md) expands the real
+vehicle collection from multiple licensed sources while preserving the 175
+Milestone 2 records. The combined index drives the Viewer and Garage filters
+(manufacturer, model, generation, year, category, class and licence group);
+new GLBs are Release assets with verified URLs and SHA-256. The weekly workflow
+`.github/workflows/global_vehicle_acquisition.yml` reuses existing records,
+validates the registry and publishes the required reports:
+[coverage](GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_VEHICLE_COVERAGE_REPORT.md),
+[missing models](GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_VEHICLE_MISSING_MODELS.md),
+[sources](GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_ASSET_SOURCE_REPORT.md),
+[GLB quality](GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_GLB_QUALITY_REPORT.md),
+[licences](GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_LICENSE_REPORT.md) and
+[acquisition](GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_ACQUISITION_REPORT.md).
+
 ## Next steps
 
 1. Obtain redistribution licences for the 13 initial vehicles (OEM press /

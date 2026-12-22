@@ -12,4 +12,19 @@ catalog, and writes the required global reports and Viewer/Garage index.
   production vehicles and never counted as real.
 - `x_ray_ready` is false for every entry until parts are actually separated.
 - The automated workflow is `.github/workflows/global_vehicle_acquisition.yml`;
-  it is rerunnable and reuses records already present in the manifest.
+  it runs weekly and on dispatch/push, reuses records already present in the
+  manifest, verifies Release assets, validates the registry and runs tests.
+
+## Required reports
+
+- [GLOBAL_VEHICLE_COVERAGE_REPORT.md](REPORTS/GLOBAL_VEHICLE_COVERAGE_REPORT.md)
+- [GLOBAL_VEHICLE_MISSING_MODELS.md](REPORTS/GLOBAL_VEHICLE_MISSING_MODELS.md)
+- [GLOBAL_ASSET_SOURCE_REPORT.md](REPORTS/GLOBAL_ASSET_SOURCE_REPORT.md)
+- [GLOBAL_GLB_QUALITY_REPORT.md](REPORTS/GLOBAL_GLB_QUALITY_REPORT.md)
+- [GLOBAL_LICENSE_REPORT.md](REPORTS/GLOBAL_LICENSE_REPORT.md)
+- [GLOBAL_ACQUISITION_REPORT.md](REPORTS/GLOBAL_ACQUISITION_REPORT.md)
+
+Machine-readable manifests: `MANIFESTS/global_vehicle_manifest.json`,
+`global_vehicle_index.json`, `global_vehicle_catalog.json`,
+`global_vehicle_missing.json`, `global_asset_sources.json`; validation:
+`REPORTS/global_validation_report.json`.
