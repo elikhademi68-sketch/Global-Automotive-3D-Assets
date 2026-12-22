@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "phase": "real_automotive_glb_master_collection",
   "milestone": "1",
-  "generated_on": "2026-12-22T10:15:52Z",
+  "generated_on": "2026-12-22T10:28:52Z",
   "evidence_date": "2026-12-21",
   "verification_mode": "remote API/HEAD/page metadata checks only; no 3D asset file downloaded",
   "project_vehicle_records": 852,
@@ -14,8 +14,8 @@
     "sources_licence_verified_clear": 9,
     "sources_licence_unverified_or_unknown": 14,
     "sources_acquisition_ready": 6,
-    "candidates_discovered": 5,
-    "candidates_unverified_real_brand": 2,
+    "candidates_discovered": 9,
+    "candidates_unverified_real_brand": 6,
     "candidates_generic_or_concept": 3,
     "candidates_misleading_generic": 5,
     "duplicates_detected": 7,
@@ -58,7 +58,7 @@
       "discovery_check": {
         "source_id": "khronos-gltf-sample-assets",
         "checked_url": "https://github.com/KhronosGroup/glTF-Sample-Assets",
-        "checked_on": "2026-12-22T10:15:22Z",
+        "checked_on": "2026-12-22T10:28:29Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -107,7 +107,7 @@
       "discovery_check": {
         "source_id": "khronos-gltf-sample-models-legacy",
         "checked_url": "https://github.com/KhronosGroup/glTF-Sample-Models",
-        "checked_on": "2026-12-22T10:15:24Z",
+        "checked_on": "2026-12-22T10:28:30Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -146,7 +146,7 @@
       "discovery_check": {
         "source_id": "nvidia-simready-parts",
         "checked_url": "https://github.com/codepawl/simready-glb",
-        "checked_on": "2026-12-22T10:15:25Z",
+        "checked_on": "2026-12-22T10:28:31Z",
         "ok": false,
         "http_status": 404,
         "error": "HTTP 404",
@@ -185,7 +185,7 @@
       "discovery_check": {
         "source_id": "kayquer-car-parts",
         "checked_url": "https://github.com/kayquer/car-parts-low-poly-3d-models",
-        "checked_on": "2026-12-22T10:15:25Z",
+        "checked_on": "2026-12-22T10:28:31Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -224,7 +224,7 @@
       "discovery_check": {
         "source_id": "kayquer-wheels-tires",
         "checked_url": "https://github.com/kayquer/car-wheels-tires-low-poly-3d-models",
-        "checked_on": "2026-12-22T10:15:26Z",
+        "checked_on": "2026-12-22T10:28:31Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -263,7 +263,7 @@
       "discovery_check": {
         "source_id": "mint-originals-ai",
         "checked_url": "https://mint.gg/free-3d-models/category/cars/vehicles",
-        "checked_on": "2026-12-22T10:15:27Z",
+        "checked_on": "2026-12-22T10:28:32Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -307,7 +307,7 @@
       "discovery_check": {
         "source_id": "polyhaven-models",
         "checked_url": "https://polyhaven.com/models",
-        "checked_on": "2026-12-22T10:15:27Z",
+        "checked_on": "2026-12-22T10:28:32Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -449,7 +449,7 @@
       "discovery_check": {
         "source_id": "ambientcg-catalogue",
         "checked_url": "https://ambientcg.com",
-        "checked_on": "2026-12-22T10:15:27Z",
+        "checked_on": "2026-12-22T10:28:32Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -490,7 +490,7 @@
       "discovery_check": {
         "source_id": "github-repository-search",
         "checked_url": "https://github.com/search",
-        "checked_on": "2026-12-22T10:15:30Z",
+        "checked_on": "2026-12-22T10:28:35Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -531,7 +531,7 @@
       "discovery_check": {
         "source_id": "huggingface-dataset-search",
         "checked_url": "https://huggingface.co/datasets",
-        "checked_on": "2026-12-22T10:15:37Z",
+        "checked_on": "2026-12-22T10:28:39Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -576,7 +576,7 @@
       "discovery_check": {
         "source_id": "wikimedia-commons-3d",
         "checked_url": "https://commons.wikimedia.org",
-        "checked_on": "2026-12-22T10:15:37Z",
+        "checked_on": "2026-12-22T10:28:40Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -584,22 +584,10 @@
         "final_url": "https://commons.wikimedia.org/wiki/Main_Page",
         "queries_run": 4,
         "api_checked": true,
-        "files_found": 0,
+        "files_found": 4,
         "errors": [
           {
-            "query": "filemime:application/sla car",
-            "error": "Search is currently too busy. Please try again later."
-          },
-          {
-            "query": "filemime:application/sla automobile",
-            "error": "Search is currently too busy. Please try again later."
-          },
-          {
             "query": "filemime:model/gltf-binary car",
-            "error": "Search is currently too busy. Please try again later."
-          },
-          {
-            "query": "filemime:application/octet-stream car 3d",
             "error": "Search is currently too busy. Please try again later."
           }
         ]
@@ -639,7 +627,7 @@
       "discovery_check": {
         "source_id": "opengameart",
         "checked_url": "https://opengameart.org",
-        "checked_on": "2026-12-22T10:15:38Z",
+        "checked_on": "2026-12-22T10:28:41Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -679,7 +667,7 @@
       "discovery_check": {
         "source_id": "blendswap",
         "checked_url": "https://blendswap.com",
-        "checked_on": "2026-12-22T10:15:39Z",
+        "checked_on": "2026-12-22T10:28:41Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -723,7 +711,7 @@
       "discovery_check": {
         "source_id": "sketchfab",
         "checked_url": "https://sketchfab.com",
-        "checked_on": "2026-12-22T10:15:39Z",
+        "checked_on": "2026-12-22T10:28:41Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -766,7 +754,7 @@
       "discovery_check": {
         "source_id": "free3d",
         "checked_url": "https://free3d.com",
-        "checked_on": "2026-12-22T10:15:40Z",
+        "checked_on": "2026-12-22T10:28:42Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -810,7 +798,7 @@
       "discovery_check": {
         "source_id": "turbosquid",
         "checked_url": "https://www.turbosquid.com",
-        "checked_on": "2026-12-22T10:15:41Z",
+        "checked_on": "2026-12-22T10:28:43Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -854,7 +842,7 @@
       "discovery_check": {
         "source_id": "cgtrader",
         "checked_url": "https://www.cgtrader.com",
-        "checked_on": "2026-12-22T10:15:41Z",
+        "checked_on": "2026-12-22T10:28:43Z",
         "ok": true,
         "http_status": 202,
         "error": null,
@@ -898,7 +886,7 @@
       "discovery_check": {
         "source_id": "hum3d",
         "checked_url": "https://hum3d.com",
-        "checked_on": "2026-12-22T10:15:41Z",
+        "checked_on": "2026-12-22T10:28:44Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -940,7 +928,7 @@
       "discovery_check": {
         "source_id": "grabcad",
         "checked_url": "https://grabcad.com",
-        "checked_on": "2026-12-22T10:15:42Z",
+        "checked_on": "2026-12-22T10:28:44Z",
         "ok": false,
         "http_status": 403,
         "error": "HTTP 403",
@@ -980,7 +968,7 @@
       "discovery_check": {
         "source_id": "traceparts",
         "checked_url": "https://www.traceparts.com",
-        "checked_on": "2026-12-22T10:15:42Z",
+        "checked_on": "2026-12-22T10:28:44Z",
         "ok": false,
         "http_status": 403,
         "error": "HTTP 403",
@@ -1021,7 +1009,7 @@
       "discovery_check": {
         "source_id": "3dfindit",
         "checked_url": "https://www.3dfindit.com",
-        "checked_on": "2026-12-22T10:15:43Z",
+        "checked_on": "2026-12-22T10:28:45Z",
         "ok": false,
         "http_status": 403,
         "error": "HTTP 403",
@@ -1061,7 +1049,7 @@
       "discovery_check": {
         "source_id": "3dwarehouse",
         "checked_url": "https://3dwarehouse.sketchup.com",
-        "checked_on": "2026-12-22T10:15:43Z",
+        "checked_on": "2026-12-22T10:28:45Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -1097,7 +1085,7 @@
       "discovery_check": {
         "source_id": "oem-press-portals",
         "checked_url": "https://www.press.bmwgroup.com/global",
-        "checked_on": "2026-12-22T10:15:43Z",
+        "checked_on": "2026-12-22T10:28:45Z",
         "ok": true,
         "http_status": 200,
         "error": null,
@@ -1148,22 +1136,55 @@
         "filemime:model/gltf-binary car",
         "filemime:application/octet-stream car 3d"
       ],
-      "files": [],
+      "files": [
+        {
+          "title": "File:Car țărănesc - ef6fd0565652489fb509e2b1c8c5e937.stl",
+          "query": "filemime:application/sla car",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0",
+          "mime": "application/sla",
+          "size": 59994934,
+          "formats": [
+            "stl"
+          ]
+        },
+        {
+          "title": "File:Classwork for free or busy parking lot.stl",
+          "query": "filemime:application/sla car",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "mime": "application/sla",
+          "size": 453684,
+          "formats": [
+            "stl"
+          ]
+        },
+        {
+          "title": "File:20205 Beleuchtungswagen P1M T2x8K.stl",
+          "query": "filemime:application/sla car",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "mime": "application/sla",
+          "size": 25597184,
+          "formats": [
+            "stl"
+          ]
+        },
+        {
+          "title": "File:3D-Modell Reifen 20220722.stl",
+          "query": "filemime:application/sla car",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "mime": "application/sla",
+          "size": 360084,
+          "formats": [
+            "stl"
+          ]
+        }
+      ],
       "errors": [
         {
-          "query": "filemime:application/sla car",
-          "error": "Search is currently too busy. Please try again later."
-        },
-        {
-          "query": "filemime:application/sla automobile",
-          "error": "Search is currently too busy. Please try again later."
-        },
-        {
           "query": "filemime:model/gltf-binary car",
-          "error": "Search is currently too busy. Please try again later."
-        },
-        {
-          "query": "filemime:application/octet-stream car 3d",
           "error": "Search is currently too busy. Please try again later."
         }
       ]
@@ -1174,7 +1195,7 @@
         "ok": true,
         "status": 200,
         "error": null,
-        "bytes_read": 65357,
+        "bytes_read": 65363,
         "term_counts": {
           "3d model": 0,
           "glb": 0,
@@ -1206,7 +1227,7 @@
         "ok": true,
         "status": 200,
         "error": null,
-        "bytes_read": 18993,
+        "bytes_read": 18994,
         "term_counts": {
           "3d model": 0,
           "glb": 0,
@@ -1222,7 +1243,7 @@
         "ok": true,
         "status": 200,
         "error": null,
-        "bytes_read": 368896,
+        "bytes_read": 368912,
         "term_counts": {
           "3d model": 0,
           "glb": 0,
@@ -1495,6 +1516,174 @@
       "misleading_generic": true,
       "catalog_rows": 659,
       "duplicate_key": "url:https-mint-gg-free-3d-models-category-cars-vehicles"
+    },
+    {
+      "candidate_id": "cand-commons-cbedd380a08b5b",
+      "name": "File:Car țărănesc - ef6fd0565652489fb509e2b1c8c5e937.stl",
+      "source_id": "wikimedia-commons-3d",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File%3ACar_%C8%9B%C4%83r%C4%83nesc_-_ef6fd0565652489fb509e2b1c8c5e937.stl",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Car_%C8%9B%C4%83r%C4%83nesc_-_ef6fd0565652489fb509e2b1c8c5e937.stl?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "formats": [
+        "stl"
+      ],
+      "make": null,
+      "model": null,
+      "generation": null,
+      "production_year": null,
+      "acquisition_status": "discovered_only_not_downloaded",
+      "downloaded": false,
+      "model_verified": false,
+      "real_production_vehicle": null,
+      "url_verified": false,
+      "duplicate_of": null,
+      "matched_queries": [
+        "filemime:application/sla car"
+      ],
+      "notes": "Commons search/file metadata only; licence read from extmetadata; file not downloaded or inspected.",
+      "formats_observed_in_api": [
+        "stl"
+      ],
+      "mime": "application/sla",
+      "file_size_bytes": 59994934,
+      "authenticity": "unverified_commons_file",
+      "interior_component_coverage": "unknown until the 3D file is inspected",
+      "x_ray_suitability": "unknown_requires_glb_inspection",
+      "misleading_generic": null,
+      "licence": "CC-BY-4.0",
+      "licence_status": "per_file_verified_via_api_extmetadata",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "attribution_required": true,
+      "licence_evidence": "Commons imageinfo extmetadata for File:Car țărănesc - ef6fd0565652489fb509e2b1c8c5e937.stl; mime application/sla; not downloaded or inspected.",
+      "evidence_date": "2026-12-21",
+      "duplicate_key": "url:https-commons-wikimedia-org-wiki-file-3acar-c8-9b-c4-83r-c4-83nesc-ef6fd0565652489fb509e2b1c8c5e937-stl"
+    },
+    {
+      "candidate_id": "cand-commons-d012ef4c14281f",
+      "name": "File:Classwork for free or busy parking lot.stl",
+      "source_id": "wikimedia-commons-3d",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File%3AClasswork_for_free_or_busy_parking_lot.stl",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Classwork_for_free_or_busy_parking_lot.stl?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "formats": [
+        "stl"
+      ],
+      "make": null,
+      "model": null,
+      "generation": null,
+      "production_year": null,
+      "acquisition_status": "discovered_only_not_downloaded",
+      "downloaded": false,
+      "model_verified": false,
+      "real_production_vehicle": null,
+      "url_verified": false,
+      "duplicate_of": null,
+      "matched_queries": [
+        "filemime:application/sla car"
+      ],
+      "notes": "Commons search/file metadata only; licence read from extmetadata; file not downloaded or inspected.",
+      "formats_observed_in_api": [
+        "stl"
+      ],
+      "mime": "application/sla",
+      "file_size_bytes": 453684,
+      "authenticity": "unverified_commons_file",
+      "interior_component_coverage": "unknown until the 3D file is inspected",
+      "x_ray_suitability": "unknown_requires_glb_inspection",
+      "misleading_generic": null,
+      "licence": "CC-BY-SA-4.0",
+      "licence_status": "per_file_verified_via_api_extmetadata",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "attribution_required": true,
+      "licence_evidence": "Commons imageinfo extmetadata for File:Classwork for free or busy parking lot.stl; mime application/sla; not downloaded or inspected.",
+      "evidence_date": "2026-12-21",
+      "duplicate_key": "url:https-commons-wikimedia-org-wiki-file-3aclasswork-for-free-or-busy-parking-lot-stl"
+    },
+    {
+      "candidate_id": "cand-commons-338f76108957fd",
+      "name": "File:20205 Beleuchtungswagen P1M T2x8K.stl",
+      "source_id": "wikimedia-commons-3d",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File%3A20205_Beleuchtungswagen_P1M_T2x8K.stl",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/20205_Beleuchtungswagen_P1M_T2x8K.stl?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "formats": [
+        "stl"
+      ],
+      "make": null,
+      "model": null,
+      "generation": null,
+      "production_year": null,
+      "acquisition_status": "discovered_only_not_downloaded",
+      "downloaded": false,
+      "model_verified": false,
+      "real_production_vehicle": null,
+      "url_verified": false,
+      "duplicate_of": null,
+      "matched_queries": [
+        "filemime:application/sla car"
+      ],
+      "notes": "Commons search/file metadata only; licence read from extmetadata; file not downloaded or inspected.",
+      "formats_observed_in_api": [
+        "stl"
+      ],
+      "mime": "application/sla",
+      "file_size_bytes": 25597184,
+      "authenticity": "unverified_commons_file",
+      "interior_component_coverage": "unknown until the 3D file is inspected",
+      "x_ray_suitability": "unknown_requires_glb_inspection",
+      "misleading_generic": null,
+      "licence": "CC-BY-SA-4.0",
+      "licence_status": "per_file_verified_via_api_extmetadata",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "attribution_required": true,
+      "licence_evidence": "Commons imageinfo extmetadata for File:20205 Beleuchtungswagen P1M T2x8K.stl; mime application/sla; not downloaded or inspected.",
+      "evidence_date": "2026-12-21",
+      "duplicate_key": "url:https-commons-wikimedia-org-wiki-file-3a20205-beleuchtungswagen-p1m-t2x8k-stl"
+    },
+    {
+      "candidate_id": "cand-commons-f52c1c97350e8d",
+      "name": "File:3D-Modell Reifen 20220722.stl",
+      "source_id": "wikimedia-commons-3d",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File%3A3D-Modell_Reifen_20220722.stl",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/3D-Modell_Reifen_20220722.stl?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "formats": [
+        "stl"
+      ],
+      "make": null,
+      "model": null,
+      "generation": null,
+      "production_year": null,
+      "acquisition_status": "discovered_only_not_downloaded",
+      "downloaded": false,
+      "model_verified": false,
+      "real_production_vehicle": null,
+      "url_verified": false,
+      "duplicate_of": null,
+      "matched_queries": [
+        "filemime:application/sla car"
+      ],
+      "notes": "Commons search/file metadata only; licence read from extmetadata; file not downloaded or inspected.",
+      "formats_observed_in_api": [
+        "stl"
+      ],
+      "mime": "application/sla",
+      "file_size_bytes": 360084,
+      "authenticity": "unverified_commons_file",
+      "interior_component_coverage": "unknown until the 3D file is inspected",
+      "x_ray_suitability": "unknown_requires_glb_inspection",
+      "misleading_generic": null,
+      "licence": "CC0-1.0",
+      "licence_status": "per_file_verified_via_api_extmetadata",
+      "licence_url": "https://commons.wikimedia.org/wiki/File%3A3D-Modell_Reifen_20220722.stl",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "attribution_required": false,
+      "licence_evidence": "Commons imageinfo extmetadata for File:3D-Modell Reifen 20220722.stl; mime application/sla; not downloaded or inspected.",
+      "evidence_date": "2026-12-21",
+      "duplicate_key": "url:https-commons-wikimedia-org-wiki-file-3a3d-modell-reifen-20220722-stl"
     }
   ],
   "duplicates": [
