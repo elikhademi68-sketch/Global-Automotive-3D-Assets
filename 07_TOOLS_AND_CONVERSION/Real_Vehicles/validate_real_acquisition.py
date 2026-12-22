@@ -161,10 +161,14 @@ def validate() -> tuple[Validator, dict[str, Any]]:
                               f"inline_size_matches:{label}", str(file_path.stat().st_size))
                     report = parse_glb(file_path)
                     v.require(report.valid, f"inline_glb_valid:{label}", "; ".join(report.errors[:3]))
-                    v.require(report.meshes == int(r.get("mesh_count") or -1), f"inline_mesh_count_matches:{label}")
-                    v.require(report.triangles == int(r.get("triangle_count") or -1), f"inline_triangle_count_matches:{label}")
-                    v.require(report.materials == int(r.get("material_count") or -1), f"inline_material_count_matches:{label}")
-                    v.require(report.textures == int(r.get("texture_count") or -1), f"inline_texture_count_matches:{label}")
+                    v.require(report.meshes == int(r.get("mesh_count") if r.get("mesh_count") is not None else -1),
+                              f"inline_mesh_count_matches:{label}")
+                    v.require(report.triangles == int(r.get("triangle_count") if r.get("triangle_count") is not None else -1),
+                              f"inline_triangle_count_matches:{label}")
+                    v.require(report.materials == int(r.get("material_count") if r.get("material_count") is not None else -1),
+                              f"inline_material_count_matches:{label}")
+                    v.require(report.textures == int(r.get("texture_count") if r.get("texture_count") is not None else -1),
+                              f"inline_texture_count_matches:{label}")
                     if cls == "A_complete":
                         v.require(report.triangles >= MIN_TRIANGLES, f"complete_has_geometry:{label}",
                                   str(report.triangles))

@@ -299,7 +299,7 @@ def license_info(label: object, url: object = None, slug_value: object = None) -
             licence_id = "CC0-1.0"
     info = ALLOWED_LICENSES.get(licence_id or "")
     if info:
-        return {"license": info["name"], "license_id": licence_id,
+        return {"license": licence_id, "license_id": licence_id,
                 "license_url": info["license_url"], "commercial_use_allowed": True,
                 "redistribution_allowed": True, "attribution_required": info["attribution_required"],
                 "in_allowed_set": True}

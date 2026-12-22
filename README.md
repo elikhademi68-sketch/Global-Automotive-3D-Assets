@@ -345,6 +345,19 @@ The 64 generated audio spectrogram PNGs (32.4 MB) are not stored: they are
 rendered on demand by `acquire_sounds.py --verify-existing` (see
 `OBD_AUTOMOTIVE_AUDIO/19_SPECTROGRAMS/README.md`).
 
+## Real vehicle GLB collection (Milestone 2)
+
+`REAL_VEHICLE_ASSETS/` holds real-brand vehicle GLBs acquired from the public
+`cadusr/obd-car-models` catalogue, with the upstream SHA-256 verified, the GLB
+parsed and each model classified as complete or partial. Licences are restricted
+to CC BY / CC BY-SA / CC0; every file and thumbnail is a GitHub Release asset
+with `asset_url` recorded, and a representative subset is committed inline.
+The viewer and garage both read
+[`REAL_VEHICLE_ASSETS/MANIFESTS/real_vehicle_index.json`](REAL_VEHICLE_ASSETS/MANIFESTS/real_vehicle_index.json);
+no model is marked X-Ray Ready yet. See
+[`REAL_VEHICLE_ASSETS/README.md`](REAL_VEHICLE_ASSETS/README.md) and
+[`REAL_VEHICLE_ASSETS/REPORTS/MILESTONE_2_REPORT.md`](REAL_VEHICLE_ASSETS/REPORTS/MILESTONE_2_REPORT.md).
+
 ## Next steps
 
 1. Obtain redistribution licences for the 13 initial vehicles (OEM press /
