@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "generated_on": "2026-12-22T12:31:45Z",
+  "generated_on": "2026-12-22T14:40:46Z",
   "generated_by": "07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles_phase2.py",
   "previous_record_count": 383,
   "meta": {
-    "generated_on": "2026-12-22T12:31:22Z",
+    "generated_on": "2026-12-22T14:40:16Z",
     "queries": [
       {
         "query": "car glb model",
@@ -358,7 +358,7 @@
               "description": "A 3D modelling tool for Claude agents, served over MCP: define meshes by coordinates, see them through offscreen Vulkan renders, export glTF for games.",
               "license": "MIT",
               "size_kb": 30801,
-              "pushed_at": "2026-12-22T08:38:50Z"
+              "pushed_at": "2026-12-22T14:21:45Z"
             },
             {
               "full_name": "noidex0/fh6-model-tools",
@@ -562,7 +562,17 @@
         },
         {
           "query": "automotive 3d models glb",
-          "error": "HTTP 403"
+          "total_count": 1,
+          "top_repositories": [
+            {
+              "full_name": "moizahmad418/aventador-3d-configurator",
+              "html_url": "https://github.com/moizahmad418/aventador-3d-configurator",
+              "description": "An interactive 3D Lamborghini Aventador car configurator built with Three.js and WebGL, featuring real-time customization, GLTF models, interactive camera controls, and optimized 3D rendering.",
+              "license": "MIT",
+              "size_kb": 25882,
+              "pushed_at": "2026-08-18T06:25:01Z"
+            }
+          ]
         }
       ],
       "huggingface": {
@@ -618,7 +628,7 @@
         }
       ]
     },
-    "raw_candidates": 257,
+    "raw_candidates": 252,
     "sources_checked": 32,
     "source_status": [
       {
@@ -628,7 +638,7 @@
         "kind": "existing_vehicle_pack",
         "license_status": "per_model_known",
         "license_evidence": "CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded.",
-        "checked_on": "2026-12-22T12:31:22Z",
+        "checked_on": "2026-12-22T14:40:16Z",
         "candidates": 37,
         "error": null,
         "rows": 60
@@ -640,7 +650,7 @@
         "kind": "existing_vehicle_pack",
         "license_status": "per_model_known",
         "license_evidence": "CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded.",
-        "checked_on": "2026-12-22T12:31:23Z",
+        "checked_on": "2026-12-22T14:40:17Z",
         "candidates": 40,
         "error": null,
         "rows": 46
@@ -652,7 +662,7 @@
         "kind": "existing_single_asset",
         "license_status": "known",
         "license_evidence": "ahnuchen/auto-atlas src/data/models.ts declares the Tesla Model 3 2018 model CC BY 4.0 and links the Sketchfab source; repository README lists the same model.",
-        "checked_on": "2026-12-22T12:31:23Z",
+        "checked_on": "2026-12-22T14:40:17Z",
         "candidates": 1
       },
       {
@@ -662,7 +672,7 @@
         "kind": "fictional_low_poly_pack",
         "license_status": "known",
         "license_evidence": "All 89 are fictional low-poly rally cars; classified CONCEPT_VEHICLE, never counted as real production vehicles.",
-        "checked_on": "2026-12-22T12:31:23Z",
+        "checked_on": "2026-12-22T14:40:18Z",
         "candidates": 89,
         "error": null
       },
@@ -679,7 +689,7 @@
         "repo_meta_error": null,
         "license_files": [],
         "candidates": 4,
-        "checked_on": "2026-12-22T12:31:23Z"
+        "checked_on": "2026-12-22T14:40:18Z"
       },
       {
         "source_id": "github-harmasctl-3dmodel-car",
@@ -694,7 +704,7 @@
         "repo_meta_error": null,
         "license_files": [],
         "candidates": 2,
-        "checked_on": "2026-12-22T12:31:24Z"
+        "checked_on": "2026-12-22T14:40:19Z"
       },
       {
         "source_id": "github-sebastianvasquezechavarria1234-car-showcase-3d-three-js",
@@ -709,7 +719,7 @@
         "repo_meta_error": null,
         "license_files": [],
         "candidates": 1,
-        "checked_on": "2026-12-22T12:31:25Z"
+        "checked_on": "2026-12-22T14:40:20Z"
       },
       {
         "source_id": "github-moizahmad418-aventador-3d-configurator",
@@ -726,7 +736,7 @@
           "LICENSE"
         ],
         "candidates": 1,
-        "checked_on": "2026-12-22T12:31:25Z"
+        "checked_on": "2026-12-22T14:40:21Z"
       },
       {
         "source_id": "github-guoxk-me-car-model",
@@ -741,7 +751,7 @@
         "repo_meta_error": null,
         "license_files": [],
         "candidates": 1,
-        "checked_on": "2026-12-22T12:31:26Z"
+        "checked_on": "2026-12-22T14:40:22Z"
       },
       {
         "source_id": "github-adambit27-3d-ferrari-spyder-car-model-glb",
@@ -756,7 +766,7 @@
         "repo_meta_error": null,
         "license_files": [],
         "candidates": 1,
-        "checked_on": "2026-12-22T12:31:26Z"
+        "checked_on": "2026-12-22T14:40:22Z"
       },
       {
         "source_id": "arnayg-redline",
@@ -772,7 +782,7 @@
           "vendor/mediapipe/tasks-vision-0.10.35/LICENSE"
         ],
         "candidate_note": "53 real manufacturer names as JS shape definitions (not GLB); conversion needs executing JS geometry builders, so no GLB counted yet.",
-        "checked_on": "2026-12-22T12:31:27Z"
+        "checked_on": "2026-12-22T14:40:23Z"
       },
       {
         "source_id": "touhid-shooter-asset-library",
@@ -789,7 +799,7 @@
         ],
         "candidates": 24,
         "candidate_note": "202 GLB paths matched a vehicle keyword; generic only, not counted as real.",
-        "checked_on": "2026-12-22T12:31:28Z"
+        "checked_on": "2026-12-22T14:40:24Z"
       },
       {
         "source_id": "tevy-dev",
@@ -797,8 +807,8 @@
         "kind": "cc0_generic_vehicles",
         "license_status": "known",
         "license_evidence": "tevy.dev README: Models CC0 1.0 for any use.",
-        "checked_on": "2026-12-22T12:31:28Z",
-        "candidates": 50,
+        "checked_on": "2026-12-22T14:40:25Z",
+        "candidates": 45,
         "error": null
       },
       {
@@ -807,7 +817,7 @@
         "kind": "cc0_gltf_sample_asset",
         "license_status": "known",
         "license_evidence": "Models/ToyCar/LICENSE.md: all model files are CC0-1.0; metadocumentation is CC-BY-4.0; this model is a Toy Car, generic, not a real production vehicle.",
-        "checked_on": "2026-12-22T12:31:28Z",
+        "checked_on": "2026-12-22T14:40:25Z",
         "candidates": 1
       },
       {
@@ -819,7 +829,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:31:29Z",
+        "checked_on": "2026-12-22T14:40:26Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -831,7 +841,7 @@
         "license_status": "known",
         "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:31:30Z",
+        "checked_on": "2026-12-22T14:40:27Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -843,7 +853,7 @@
         "license_status": "known",
         "license_evidence": "GitHub API reports repository license Apache-2.0; tree contains LICENSE-APACHE, LICENSE-MIT. Repository-level license is used as per-file evidence for this discovered GLB.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:31:30Z",
+        "checked_on": "2026-12-22T14:40:27Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -855,7 +865,7 @@
         "license_status": "known",
         "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:31:31Z",
+        "checked_on": "2026-12-22T14:40:28Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -867,7 +877,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:31:32Z",
+        "checked_on": "2026-12-22T14:40:29Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -884,7 +894,7 @@
           "LICENSE"
         ],
         "candidates": 1,
-        "checked_on": "2026-12-22T12:31:32Z"
+        "checked_on": "2026-12-22T14:40:30Z"
       },
       {
         "source_id": "github-lingziyu186-coder-tidal-drive",
@@ -895,7 +905,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE.md, LICENSE_SCOPE.md. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:31:33Z",
+        "checked_on": "2026-12-22T14:40:31Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -912,7 +922,7 @@
           "LICENSE"
         ],
         "candidates": 3,
-        "checked_on": "2026-12-22T12:31:34Z"
+        "checked_on": "2026-12-22T14:40:32Z"
       },
       {
         "source_id": "github-lincheoll-3d-card-generator",
@@ -923,7 +933,7 @@
         "license_status": "known",
         "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:31:34Z",
+        "checked_on": "2026-12-22T14:40:33Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -935,7 +945,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: none; LICENSE files in tree: advanced/ferrari/Purosangue-2023/license.txt, advanced/lamborghini/lanzador-2023/license.txt, advanced/mclaren/elva-2021/license.txt, basic/bmw/m2/license.txt, basic/bmw/m3/license.txt, basic/bmw/m4/license.txt, basic/bmw/m5/license.txt, basic/ferrari/F1-2019/license.txt, basic/ferrari/P45/license.txt, basic/ferrari/Purosangue-2023/license.txt, basic/ferrari/SF90-2023/license.txt, basic/ferrari/cilindri/license.txt, basic/ferrari/f40/license.txt, basic/ferrari/f430/license.txt, basic/ferrari/f488/license.txt, basic/ferrari/f812/license.txt, basic/ferrari/laferrari/license.txt, basic/ferrari/roma-2020/license.txt, basic/ferrari/sf90/license.txt, basic/ferrari/sp38/license.txt, basic/lamborghini/aventador/license.txt, basic/lamborghini/estoque-2008/license.txt, basic/lamborghini/ferzor/license.txt, basic/lamborghini/gallardo/license.txt, basic/lamborghini/huracan/license.txt, basic/lamborghini/lanzador-2023/license.txt, basic/lamborghini/revuelto/license.txt, basic/lamborghini/temerario/license.txt, basic/lamborghini/urus-2019/license.txt, basic/lamborghini/urus-2025/license.txt, basic/mclaren/570s-2016/license.txt, basic/mclaren/artura-2023/license.txt, basic/mclaren/elva-2021/license.txt, basic/mclaren/f1lm/license.txt, basic/mclaren/gt-2020/license.txt, basic/porsche/nine11/license.txt. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:31:35Z",
+        "checked_on": "2026-12-22T14:40:34Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -947,7 +957,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:31:36Z",
+        "checked_on": "2026-12-22T14:40:35Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -959,7 +969,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:31:36Z",
+        "checked_on": "2026-12-22T14:40:35Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -971,7 +981,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:31:37Z",
+        "checked_on": "2026-12-22T14:40:37Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -983,7 +993,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:31:38Z",
+        "checked_on": "2026-12-22T14:40:38Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -995,7 +1005,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:31:39Z",
+        "checked_on": "2026-12-22T14:40:38Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -1007,7 +1017,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:31:39Z",
+        "checked_on": "2026-12-22T14:40:39Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -1019,7 +1029,7 @@
         "license_status": "unknown",
         "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
         "tree_error": null,
-        "checked_on": "2026-12-22T12:31:40Z",
+        "checked_on": "2026-12-22T14:40:40Z",
         "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
       },
       {
@@ -1034,7 +1044,7 @@
         "repo_license_api": null,
         "license_files": [],
         "candidates": 1,
-        "checked_on": "2026-12-22T12:31:41Z"
+        "checked_on": "2026-12-22T14:40:41Z"
       }
     ]
   },
@@ -1046,7 +1056,7 @@
       "kind": "existing_vehicle_pack",
       "license_status": "per_model_known",
       "license_evidence": "CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded.",
-      "checked_on": "2026-12-22T12:31:22Z",
+      "checked_on": "2026-12-22T14:40:16Z",
       "candidates": 37,
       "error": null,
       "rows": 60
@@ -1058,7 +1068,7 @@
       "kind": "existing_vehicle_pack",
       "license_status": "per_model_known",
       "license_evidence": "CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded.",
-      "checked_on": "2026-12-22T12:31:23Z",
+      "checked_on": "2026-12-22T14:40:17Z",
       "candidates": 40,
       "error": null,
       "rows": 46
@@ -1070,7 +1080,7 @@
       "kind": "existing_single_asset",
       "license_status": "known",
       "license_evidence": "ahnuchen/auto-atlas src/data/models.ts declares the Tesla Model 3 2018 model CC BY 4.0 and links the Sketchfab source; repository README lists the same model.",
-      "checked_on": "2026-12-22T12:31:23Z",
+      "checked_on": "2026-12-22T14:40:17Z",
       "candidates": 1
     },
     {
@@ -1080,7 +1090,7 @@
       "kind": "fictional_low_poly_pack",
       "license_status": "known",
       "license_evidence": "All 89 are fictional low-poly rally cars; classified CONCEPT_VEHICLE, never counted as real production vehicles.",
-      "checked_on": "2026-12-22T12:31:23Z",
+      "checked_on": "2026-12-22T14:40:18Z",
       "candidates": 89,
       "error": null
     },
@@ -1097,7 +1107,7 @@
       "repo_meta_error": null,
       "license_files": [],
       "candidates": 4,
-      "checked_on": "2026-12-22T12:31:23Z"
+      "checked_on": "2026-12-22T14:40:18Z"
     },
     {
       "source_id": "github-harmasctl-3dmodel-car",
@@ -1112,7 +1122,7 @@
       "repo_meta_error": null,
       "license_files": [],
       "candidates": 2,
-      "checked_on": "2026-12-22T12:31:24Z"
+      "checked_on": "2026-12-22T14:40:19Z"
     },
     {
       "source_id": "github-sebastianvasquezechavarria1234-car-showcase-3d-three-js",
@@ -1127,7 +1137,7 @@
       "repo_meta_error": null,
       "license_files": [],
       "candidates": 1,
-      "checked_on": "2026-12-22T12:31:25Z"
+      "checked_on": "2026-12-22T14:40:20Z"
     },
     {
       "source_id": "github-moizahmad418-aventador-3d-configurator",
@@ -1144,7 +1154,7 @@
         "LICENSE"
       ],
       "candidates": 1,
-      "checked_on": "2026-12-22T12:31:25Z"
+      "checked_on": "2026-12-22T14:40:21Z"
     },
     {
       "source_id": "github-guoxk-me-car-model",
@@ -1159,7 +1169,7 @@
       "repo_meta_error": null,
       "license_files": [],
       "candidates": 1,
-      "checked_on": "2026-12-22T12:31:26Z"
+      "checked_on": "2026-12-22T14:40:22Z"
     },
     {
       "source_id": "github-adambit27-3d-ferrari-spyder-car-model-glb",
@@ -1174,7 +1184,7 @@
       "repo_meta_error": null,
       "license_files": [],
       "candidates": 1,
-      "checked_on": "2026-12-22T12:31:26Z"
+      "checked_on": "2026-12-22T14:40:22Z"
     },
     {
       "source_id": "arnayg-redline",
@@ -1190,7 +1200,7 @@
         "vendor/mediapipe/tasks-vision-0.10.35/LICENSE"
       ],
       "candidate_note": "53 real manufacturer names as JS shape definitions (not GLB); conversion needs executing JS geometry builders, so no GLB counted yet.",
-      "checked_on": "2026-12-22T12:31:27Z"
+      "checked_on": "2026-12-22T14:40:23Z"
     },
     {
       "source_id": "touhid-shooter-asset-library",
@@ -1207,7 +1217,7 @@
       ],
       "candidates": 24,
       "candidate_note": "202 GLB paths matched a vehicle keyword; generic only, not counted as real.",
-      "checked_on": "2026-12-22T12:31:28Z"
+      "checked_on": "2026-12-22T14:40:24Z"
     },
     {
       "source_id": "tevy-dev",
@@ -1215,8 +1225,8 @@
       "kind": "cc0_generic_vehicles",
       "license_status": "known",
       "license_evidence": "tevy.dev README: Models CC0 1.0 for any use.",
-      "checked_on": "2026-12-22T12:31:28Z",
-      "candidates": 50,
+      "checked_on": "2026-12-22T14:40:25Z",
+      "candidates": 45,
       "error": null
     },
     {
@@ -1225,7 +1235,7 @@
       "kind": "cc0_gltf_sample_asset",
       "license_status": "known",
       "license_evidence": "Models/ToyCar/LICENSE.md: all model files are CC0-1.0; metadocumentation is CC-BY-4.0; this model is a Toy Car, generic, not a real production vehicle.",
-      "checked_on": "2026-12-22T12:31:28Z",
+      "checked_on": "2026-12-22T14:40:25Z",
       "candidates": 1
     },
     {
@@ -1237,7 +1247,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:31:29Z",
+      "checked_on": "2026-12-22T14:40:26Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1249,7 +1259,7 @@
       "license_status": "known",
       "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:31:30Z",
+      "checked_on": "2026-12-22T14:40:27Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1261,7 +1271,7 @@
       "license_status": "known",
       "license_evidence": "GitHub API reports repository license Apache-2.0; tree contains LICENSE-APACHE, LICENSE-MIT. Repository-level license is used as per-file evidence for this discovered GLB.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:31:30Z",
+      "checked_on": "2026-12-22T14:40:27Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1273,7 +1283,7 @@
       "license_status": "known",
       "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:31:31Z",
+      "checked_on": "2026-12-22T14:40:28Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1285,7 +1295,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:31:32Z",
+      "checked_on": "2026-12-22T14:40:29Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1302,7 +1312,7 @@
         "LICENSE"
       ],
       "candidates": 1,
-      "checked_on": "2026-12-22T12:31:32Z"
+      "checked_on": "2026-12-22T14:40:30Z"
     },
     {
       "source_id": "github-lingziyu186-coder-tidal-drive",
@@ -1313,7 +1323,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE.md, LICENSE_SCOPE.md. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:31:33Z",
+      "checked_on": "2026-12-22T14:40:31Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1330,7 +1340,7 @@
         "LICENSE"
       ],
       "candidates": 3,
-      "checked_on": "2026-12-22T12:31:34Z"
+      "checked_on": "2026-12-22T14:40:32Z"
     },
     {
       "source_id": "github-lincheoll-3d-card-generator",
@@ -1341,7 +1351,7 @@
       "license_status": "known",
       "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:31:34Z",
+      "checked_on": "2026-12-22T14:40:33Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1353,7 +1363,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: none; LICENSE files in tree: advanced/ferrari/Purosangue-2023/license.txt, advanced/lamborghini/lanzador-2023/license.txt, advanced/mclaren/elva-2021/license.txt, basic/bmw/m2/license.txt, basic/bmw/m3/license.txt, basic/bmw/m4/license.txt, basic/bmw/m5/license.txt, basic/ferrari/F1-2019/license.txt, basic/ferrari/P45/license.txt, basic/ferrari/Purosangue-2023/license.txt, basic/ferrari/SF90-2023/license.txt, basic/ferrari/cilindri/license.txt, basic/ferrari/f40/license.txt, basic/ferrari/f430/license.txt, basic/ferrari/f488/license.txt, basic/ferrari/f812/license.txt, basic/ferrari/laferrari/license.txt, basic/ferrari/roma-2020/license.txt, basic/ferrari/sf90/license.txt, basic/ferrari/sp38/license.txt, basic/lamborghini/aventador/license.txt, basic/lamborghini/estoque-2008/license.txt, basic/lamborghini/ferzor/license.txt, basic/lamborghini/gallardo/license.txt, basic/lamborghini/huracan/license.txt, basic/lamborghini/lanzador-2023/license.txt, basic/lamborghini/revuelto/license.txt, basic/lamborghini/temerario/license.txt, basic/lamborghini/urus-2019/license.txt, basic/lamborghini/urus-2025/license.txt, basic/mclaren/570s-2016/license.txt, basic/mclaren/artura-2023/license.txt, basic/mclaren/elva-2021/license.txt, basic/mclaren/f1lm/license.txt, basic/mclaren/gt-2020/license.txt, basic/porsche/nine11/license.txt. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:31:35Z",
+      "checked_on": "2026-12-22T14:40:34Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1365,7 +1375,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:31:36Z",
+      "checked_on": "2026-12-22T14:40:35Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1377,7 +1387,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:31:36Z",
+      "checked_on": "2026-12-22T14:40:35Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1389,7 +1399,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:31:37Z",
+      "checked_on": "2026-12-22T14:40:37Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1401,7 +1411,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:31:38Z",
+      "checked_on": "2026-12-22T14:40:38Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1413,7 +1423,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:31:39Z",
+      "checked_on": "2026-12-22T14:40:38Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1425,7 +1435,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:31:39Z",
+      "checked_on": "2026-12-22T14:40:39Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1437,7 +1447,7 @@
       "license_status": "unknown",
       "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
       "tree_error": null,
-      "checked_on": "2026-12-22T12:31:40Z",
+      "checked_on": "2026-12-22T14:40:40Z",
       "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
     },
     {
@@ -1452,7 +1462,7 @@
       "repo_license_api": null,
       "license_files": [],
       "candidates": 1,
-      "checked_on": "2026-12-22T12:31:41Z"
+      "checked_on": "2026-12-22T14:40:41Z"
     }
   ],
   "candidates": [
@@ -8396,8 +8406,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/airstair-truck/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/airstair-truck/v2/lod0.glb",
+      "file_path": "models/airstair-truck/lod0.glb",
+      "download_url": "https://tevy.dev/models/airstair-truck/lod0.glb",
       "source_url": "https://tevy.dev/models/airstair-truck",
       "source_page": "https://tevy.dev/models/airstair-truck",
       "author": "tevy.dev",
@@ -8415,7 +8425,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "airstair-truck.glb",
       "thumbnail_url": null,
@@ -8436,8 +8446,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/ambulance/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/ambulance/v2/lod0.glb",
+      "file_path": "models/ambulance/lod0.glb",
+      "download_url": "https://tevy.dev/models/ambulance/lod0.glb",
       "source_url": "https://tevy.dev/models/ambulance",
       "source_page": "https://tevy.dev/models/ambulance",
       "author": "tevy.dev",
@@ -8455,7 +8465,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "ambulance.glb",
       "thumbnail_url": null,
@@ -8476,8 +8486,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/armoured-scrap-truck/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/armoured-scrap-truck/v2/lod0.glb",
+      "file_path": "models/armoured-scrap-truck/lod0.glb",
+      "download_url": "https://tevy.dev/models/armoured-scrap-truck/lod0.glb",
       "source_url": "https://tevy.dev/models/armoured-scrap-truck",
       "source_page": "https://tevy.dev/models/armoured-scrap-truck",
       "author": "tevy.dev",
@@ -8495,7 +8505,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "armoured-scrap-truck.glb",
       "thumbnail_url": null,
@@ -8516,8 +8526,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/baggage-tractor/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/baggage-tractor/v2/lod0.glb",
+      "file_path": "models/baggage-tractor/lod0.glb",
+      "download_url": "https://tevy.dev/models/baggage-tractor/lod0.glb",
       "source_url": "https://tevy.dev/models/baggage-tractor",
       "source_page": "https://tevy.dev/models/baggage-tractor",
       "author": "tevy.dev",
@@ -8535,49 +8545,9 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "baggage-tractor.glb",
-      "thumbnail_url": null,
-      "size_hint_bytes": null
-    },
-    {
-      "source_id": "tevy-dev",
-      "source_repo": "tevy-dev/tevy",
-      "source_branch": "main",
-      "source_candidate_id": "bumper-cars",
-      "source_name": "Bumper Cars",
-      "brand": "Generic",
-      "model": "Bumper Cars",
-      "year": null,
-      "generation": null,
-      "variant": null,
-      "country_hint": null,
-      "is_real": false,
-      "is_concept": false,
-      "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/bumper-cars/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/bumper-cars/v2/lod0.glb",
-      "source_url": "https://tevy.dev/models/bumper-cars",
-      "source_page": "https://tevy.dev/models/bumper-cars",
-      "author": "tevy.dev",
-      "credit": "Bumper Cars — tevy.dev — CC0 1.0",
-      "license_raw": "CC0 1.0",
-      "license_group": "COMMERCIAL_ALLOWED",
-      "licence_info": {
-        "licence": "CC0-1.0",
-        "license_id": "CC0-1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "commercial_use_allowed": true,
-        "redistribution_allowed": true,
-        "attribution_required": false,
-        "share_alike_required": false,
-        "supported": true,
-        "license_raw_text": "CC0-1.0"
-      },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
-      "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
-      "original_filename": "bumper-cars.glb",
       "thumbnail_url": null,
       "size_hint_bytes": null
     },
@@ -8596,8 +8566,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/burnt-truck-cab/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/burnt-truck-cab/v2/lod0.glb",
+      "file_path": "models/burnt-truck-cab/lod0.glb",
+      "download_url": "https://tevy.dev/models/burnt-truck-cab/lod0.glb",
       "source_url": "https://tevy.dev/models/burnt-truck-cab",
       "source_page": "https://tevy.dev/models/burnt-truck-cab",
       "author": "tevy.dev",
@@ -8615,7 +8585,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "burnt-truck-cab.glb",
       "thumbnail_url": null,
@@ -8636,8 +8606,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/cargo-hauler-van/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/cargo-hauler-van/v2/lod0.glb",
+      "file_path": "models/cargo-hauler-van/lod0.glb",
+      "download_url": "https://tevy.dev/models/cargo-hauler-van/lod0.glb",
       "source_url": "https://tevy.dev/models/cargo-hauler-van",
       "source_page": "https://tevy.dev/models/cargo-hauler-van",
       "author": "tevy.dev",
@@ -8655,7 +8625,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "cargo-hauler-van.glb",
       "thumbnail_url": null,
@@ -8676,8 +8646,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/cement-mixer-truck/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/cement-mixer-truck/v2/lod0.glb",
+      "file_path": "models/cement-mixer-truck/lod0.glb",
+      "download_url": "https://tevy.dev/models/cement-mixer-truck/lod0.glb",
       "source_url": "https://tevy.dev/models/cement-mixer-truck",
       "source_page": "https://tevy.dev/models/cement-mixer-truck",
       "author": "tevy.dev",
@@ -8695,7 +8665,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "cement-mixer-truck.glb",
       "thumbnail_url": null,
@@ -8716,8 +8686,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/city-bus/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/city-bus/v2/lod0.glb",
+      "file_path": "models/city-bus/lod0.glb",
+      "download_url": "https://tevy.dev/models/city-bus/lod0.glb",
       "source_url": "https://tevy.dev/models/city-bus",
       "source_page": "https://tevy.dev/models/city-bus",
       "author": "tevy.dev",
@@ -8735,7 +8705,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "city-bus.glb",
       "thumbnail_url": null,
@@ -8756,8 +8726,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/city-taxi/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/city-taxi/v2/lod0.glb",
+      "file_path": "models/city-taxi/lod0.glb",
+      "download_url": "https://tevy.dev/models/city-taxi/lod0.glb",
       "source_url": "https://tevy.dev/models/city-taxi",
       "source_page": "https://tevy.dev/models/city-taxi",
       "author": "tevy.dev",
@@ -8775,7 +8745,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "city-taxi.glb",
       "thumbnail_url": null,
@@ -8796,8 +8766,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/classic-coupe/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/classic-coupe/v2/lod0.glb",
+      "file_path": "models/classic-coupe/lod0.glb",
+      "download_url": "https://tevy.dev/models/classic-coupe/lod0.glb",
       "source_url": "https://tevy.dev/models/classic-coupe",
       "source_page": "https://tevy.dev/models/classic-coupe",
       "author": "tevy.dev",
@@ -8815,7 +8785,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "classic-coupe.glb",
       "thumbnail_url": null,
@@ -8836,8 +8806,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/concrete-pump-truck/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/concrete-pump-truck/v2/lod0.glb",
+      "file_path": "models/concrete-pump-truck/lod0.glb",
+      "download_url": "https://tevy.dev/models/concrete-pump-truck/lod0.glb",
       "source_url": "https://tevy.dev/models/concrete-pump-truck",
       "source_page": "https://tevy.dev/models/concrete-pump-truck",
       "author": "tevy.dev",
@@ -8855,49 +8825,9 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "concrete-pump-truck.glb",
-      "thumbnail_url": null,
-      "size_hint_bytes": null
-    },
-    {
-      "source_id": "tevy-dev",
-      "source_repo": "tevy-dev/tevy",
-      "source_branch": "main",
-      "source_candidate_id": "covered-freight-wagon",
-      "source_name": "Covered Freight Wagon",
-      "brand": "Generic",
-      "model": "Covered Freight Wagon",
-      "year": null,
-      "generation": null,
-      "variant": null,
-      "country_hint": null,
-      "is_real": false,
-      "is_concept": false,
-      "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/covered-freight-wagon/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/covered-freight-wagon/v2/lod0.glb",
-      "source_url": "https://tevy.dev/models/covered-freight-wagon",
-      "source_page": "https://tevy.dev/models/covered-freight-wagon",
-      "author": "tevy.dev",
-      "credit": "Covered Freight Wagon — tevy.dev — CC0 1.0",
-      "license_raw": "CC0 1.0",
-      "license_group": "COMMERCIAL_ALLOWED",
-      "licence_info": {
-        "licence": "CC0-1.0",
-        "license_id": "CC0-1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "commercial_use_allowed": true,
-        "redistribution_allowed": true,
-        "attribution_required": false,
-        "share_alike_required": false,
-        "supported": true,
-        "license_raw_text": "CC0-1.0"
-      },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
-      "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
-      "original_filename": "covered-freight-wagon.glb",
       "thumbnail_url": null,
       "size_hint_bytes": null
     },
@@ -8916,8 +8846,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/cruiser-motorcycle/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/cruiser-motorcycle/v2/lod0.glb",
+      "file_path": "models/cruiser-motorcycle/lod0.glb",
+      "download_url": "https://tevy.dev/models/cruiser-motorcycle/lod0.glb",
       "source_url": "https://tevy.dev/models/cruiser-motorcycle",
       "source_page": "https://tevy.dev/models/cruiser-motorcycle",
       "author": "tevy.dev",
@@ -8935,7 +8865,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "cruiser-motorcycle.glb",
       "thumbnail_url": null,
@@ -8956,8 +8886,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/delivery-scooter/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/delivery-scooter/v2/lod0.glb",
+      "file_path": "models/delivery-scooter/lod0.glb",
+      "download_url": "https://tevy.dev/models/delivery-scooter/lod0.glb",
       "source_url": "https://tevy.dev/models/delivery-scooter",
       "source_page": "https://tevy.dev/models/delivery-scooter",
       "author": "tevy.dev",
@@ -8975,7 +8905,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "delivery-scooter.glb",
       "thumbnail_url": null,
@@ -8996,8 +8926,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/delivery-van/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/delivery-van/v2/lod0.glb",
+      "file_path": "models/delivery-van/lod0.glb",
+      "download_url": "https://tevy.dev/models/delivery-van/lod0.glb",
       "source_url": "https://tevy.dev/models/delivery-van",
       "source_page": "https://tevy.dev/models/delivery-van",
       "author": "tevy.dev",
@@ -9015,7 +8945,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "delivery-van.glb",
       "thumbnail_url": null,
@@ -9036,8 +8966,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/dirt-bike/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/dirt-bike/v2/lod0.glb",
+      "file_path": "models/dirt-bike/lod0.glb",
+      "download_url": "https://tevy.dev/models/dirt-bike/lod0.glb",
       "source_url": "https://tevy.dev/models/dirt-bike",
       "source_page": "https://tevy.dev/models/dirt-bike",
       "author": "tevy.dev",
@@ -9055,7 +8985,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "dirt-bike.glb",
       "thumbnail_url": null,
@@ -9076,8 +9006,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/dump-truck/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/dump-truck/v2/lod0.glb",
+      "file_path": "models/dump-truck/lod0.glb",
+      "download_url": "https://tevy.dev/models/dump-truck/lod0.glb",
       "source_url": "https://tevy.dev/models/dump-truck",
       "source_page": "https://tevy.dev/models/dump-truck",
       "author": "tevy.dev",
@@ -9095,7 +9025,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "dump-truck.glb",
       "thumbnail_url": null,
@@ -9116,8 +9046,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/dune-buggy/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/dune-buggy/v2/lod0.glb",
+      "file_path": "models/dune-buggy/lod0.glb",
+      "download_url": "https://tevy.dev/models/dune-buggy/lod0.glb",
       "source_url": "https://tevy.dev/models/dune-buggy",
       "source_page": "https://tevy.dev/models/dune-buggy",
       "author": "tevy.dev",
@@ -9135,7 +9065,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "dune-buggy.glb",
       "thumbnail_url": null,
@@ -9156,8 +9086,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/electric-gt/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/electric-gt/v2/lod0.glb",
+      "file_path": "models/electric-gt/lod0.glb",
+      "download_url": "https://tevy.dev/models/electric-gt/lod0.glb",
       "source_url": "https://tevy.dev/models/electric-gt",
       "source_page": "https://tevy.dev/models/electric-gt",
       "author": "tevy.dev",
@@ -9175,7 +9105,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "electric-gt.glb",
       "thumbnail_url": null,
@@ -9196,8 +9126,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/electric-kick-scooter/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/electric-kick-scooter/v2/lod0.glb",
+      "file_path": "models/electric-kick-scooter/lod0.glb",
+      "download_url": "https://tevy.dev/models/electric-kick-scooter/lod0.glb",
       "source_url": "https://tevy.dev/models/electric-kick-scooter",
       "source_page": "https://tevy.dev/models/electric-kick-scooter",
       "author": "tevy.dev",
@@ -9215,7 +9145,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "electric-kick-scooter.glb",
       "thumbnail_url": null,
@@ -9236,8 +9166,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/estate-car/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/estate-car/v2/lod0.glb",
+      "file_path": "models/estate-car/lod0.glb",
+      "download_url": "https://tevy.dev/models/estate-car/lod0.glb",
       "source_url": "https://tevy.dev/models/estate-car",
       "source_page": "https://tevy.dev/models/estate-car",
       "author": "tevy.dev",
@@ -9255,7 +9185,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "estate-car.glb",
       "thumbnail_url": null,
@@ -9276,8 +9206,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/family-minivan/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/family-minivan/v2/lod0.glb",
+      "file_path": "models/family-minivan/lod0.glb",
+      "download_url": "https://tevy.dev/models/family-minivan/lod0.glb",
       "source_url": "https://tevy.dev/models/family-minivan",
       "source_page": "https://tevy.dev/models/family-minivan",
       "author": "tevy.dev",
@@ -9295,7 +9225,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "family-minivan.glb",
       "thumbnail_url": null,
@@ -9316,8 +9246,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/family-sedan/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/family-sedan/v2/lod0.glb",
+      "file_path": "models/family-sedan/lod0.glb",
+      "download_url": "https://tevy.dev/models/family-sedan/lod0.glb",
       "source_url": "https://tevy.dev/models/family-sedan",
       "source_page": "https://tevy.dev/models/family-sedan",
       "author": "tevy.dev",
@@ -9335,7 +9265,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "family-sedan.glb",
       "thumbnail_url": null,
@@ -9356,8 +9286,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/farm-tractor/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/farm-tractor/v2/lod0.glb",
+      "file_path": "models/farm-tractor/lod0.glb",
+      "download_url": "https://tevy.dev/models/farm-tractor/lod0.glb",
       "source_url": "https://tevy.dev/models/farm-tractor",
       "source_page": "https://tevy.dev/models/farm-tractor",
       "author": "tevy.dev",
@@ -9375,7 +9305,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "farm-tractor.glb",
       "thumbnail_url": null,
@@ -9396,8 +9326,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/fire-engine/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/fire-engine/v2/lod0.glb",
+      "file_path": "models/fire-engine/lod0.glb",
+      "download_url": "https://tevy.dev/models/fire-engine/lod0.glb",
       "source_url": "https://tevy.dev/models/fire-engine",
       "source_page": "https://tevy.dev/models/fire-engine",
       "author": "tevy.dev",
@@ -9415,7 +9345,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "fire-engine.glb",
       "thumbnail_url": null,
@@ -9436,8 +9366,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/forklift/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/forklift/v2/lod0.glb",
+      "file_path": "models/forklift/lod0.glb",
+      "download_url": "https://tevy.dev/models/forklift/lod0.glb",
       "source_url": "https://tevy.dev/models/forklift",
       "source_page": "https://tevy.dev/models/forklift",
       "author": "tevy.dev",
@@ -9455,7 +9385,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "forklift.glb",
       "thumbnail_url": null,
@@ -9476,8 +9406,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/formula-car/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/formula-car/v2/lod0.glb",
+      "file_path": "models/formula-car/lod0.glb",
+      "download_url": "https://tevy.dev/models/formula-car/lod0.glb",
       "source_url": "https://tevy.dev/models/formula-car",
       "source_page": "https://tevy.dev/models/formula-car",
       "author": "tevy.dev",
@@ -9495,49 +9425,9 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "formula-car.glb",
-      "thumbnail_url": null,
-      "size_hint_bytes": null
-    },
-    {
-      "source_id": "tevy-dev",
-      "source_repo": "tevy-dev/tevy",
-      "source_branch": "main",
-      "source_candidate_id": "frontier-wagon-wheel",
-      "source_name": "Frontier Wagon Wheel",
-      "brand": "Generic",
-      "model": "Frontier Wagon Wheel",
-      "year": null,
-      "generation": null,
-      "variant": null,
-      "country_hint": null,
-      "is_real": false,
-      "is_concept": false,
-      "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/frontier-wagon-wheel/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/frontier-wagon-wheel/v2/lod0.glb",
-      "source_url": "https://tevy.dev/models/frontier-wagon-wheel",
-      "source_page": "https://tevy.dev/models/frontier-wagon-wheel",
-      "author": "tevy.dev",
-      "credit": "Frontier Wagon Wheel — tevy.dev — CC0 1.0",
-      "license_raw": "CC0 1.0",
-      "license_group": "COMMERCIAL_ALLOWED",
-      "licence_info": {
-        "licence": "CC0-1.0",
-        "license_id": "CC0-1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "commercial_use_allowed": true,
-        "redistribution_allowed": true,
-        "attribution_required": false,
-        "share_alike_required": false,
-        "supported": true,
-        "license_raw_text": "CC0-1.0"
-      },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
-      "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
-      "original_filename": "frontier-wagon-wheel.glb",
       "thumbnail_url": null,
       "size_hint_bytes": null
     },
@@ -9556,8 +9446,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/fuel-truck/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/fuel-truck/v2/lod0.glb",
+      "file_path": "models/fuel-truck/lod0.glb",
+      "download_url": "https://tevy.dev/models/fuel-truck/lod0.glb",
       "source_url": "https://tevy.dev/models/fuel-truck",
       "source_page": "https://tevy.dev/models/fuel-truck",
       "author": "tevy.dev",
@@ -9575,7 +9465,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "fuel-truck.glb",
       "thumbnail_url": null,
@@ -9596,8 +9486,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/garbage-truck/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/garbage-truck/v2/lod0.glb",
+      "file_path": "models/garbage-truck/lod0.glb",
+      "download_url": "https://tevy.dev/models/garbage-truck/lod0.glb",
       "source_url": "https://tevy.dev/models/garbage-truck",
       "source_page": "https://tevy.dev/models/garbage-truck",
       "author": "tevy.dev",
@@ -9615,7 +9505,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "garbage-truck.glb",
       "thumbnail_url": null,
@@ -9636,8 +9526,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/golf-cart/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/golf-cart/v2/lod0.glb",
+      "file_path": "models/golf-cart/lod0.glb",
+      "download_url": "https://tevy.dev/models/golf-cart/lod0.glb",
       "source_url": "https://tevy.dev/models/golf-cart",
       "source_page": "https://tevy.dev/models/golf-cart",
       "author": "tevy.dev",
@@ -9655,7 +9545,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "golf-cart.glb",
       "thumbnail_url": null,
@@ -9676,8 +9566,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/grain-trailer/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/grain-trailer/v2/lod0.glb",
+      "file_path": "models/grain-trailer/lod0.glb",
+      "download_url": "https://tevy.dev/models/grain-trailer/lod0.glb",
       "source_url": "https://tevy.dev/models/grain-trailer",
       "source_page": "https://tevy.dev/models/grain-trailer",
       "author": "tevy.dev",
@@ -9695,7 +9585,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "grain-trailer.glb",
       "thumbnail_url": null,
@@ -9716,8 +9606,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/hatchback/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/hatchback/v2/lod0.glb",
+      "file_path": "models/hatchback/lod0.glb",
+      "download_url": "https://tevy.dev/models/hatchback/lod0.glb",
       "source_url": "https://tevy.dev/models/hatchback",
       "source_page": "https://tevy.dev/models/hatchback",
       "author": "tevy.dev",
@@ -9735,7 +9625,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "hatchback.glb",
       "thumbnail_url": null,
@@ -9756,8 +9646,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/haul-truck/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/haul-truck/v2/lod0.glb",
+      "file_path": "models/haul-truck/lod0.glb",
+      "download_url": "https://tevy.dev/models/haul-truck/lod0.glb",
       "source_url": "https://tevy.dev/models/haul-truck",
       "source_page": "https://tevy.dev/models/haul-truck",
       "author": "tevy.dev",
@@ -9775,7 +9665,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "haul-truck.glb",
       "thumbnail_url": null,
@@ -9796,8 +9686,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/kei-van/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/kei-van/v2/lod0.glb",
+      "file_path": "models/kei-van/lod0.glb",
+      "download_url": "https://tevy.dev/models/kei-van/lod0.glb",
       "source_url": "https://tevy.dev/models/kei-van",
       "source_page": "https://tevy.dev/models/kei-van",
       "author": "tevy.dev",
@@ -9815,7 +9705,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "kei-van.glb",
       "thumbnail_url": null,
@@ -9836,8 +9726,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/muscle-car/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/muscle-car/v2/lod0.glb",
+      "file_path": "models/muscle-car/lod0.glb",
+      "download_url": "https://tevy.dev/models/muscle-car/lod0.glb",
       "source_url": "https://tevy.dev/models/muscle-car",
       "source_page": "https://tevy.dev/models/muscle-car",
       "author": "tevy.dev",
@@ -9855,7 +9745,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "muscle-car.glb",
       "thumbnail_url": null,
@@ -9876,8 +9766,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/pickup-truck/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/pickup-truck/v2/lod0.glb",
+      "file_path": "models/pickup-truck/lod0.glb",
+      "download_url": "https://tevy.dev/models/pickup-truck/lod0.glb",
       "source_url": "https://tevy.dev/models/pickup-truck",
       "source_page": "https://tevy.dev/models/pickup-truck",
       "author": "tevy.dev",
@@ -9895,49 +9785,9 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "pickup-truck.glb",
-      "thumbnail_url": null,
-      "size_hint_bytes": null
-    },
-    {
-      "source_id": "tevy-dev",
-      "source_repo": "tevy-dev/tevy",
-      "source_branch": "main",
-      "source_candidate_id": "rail-tank-wagon",
-      "source_name": "Rail Tank Wagon",
-      "brand": "Generic",
-      "model": "Rail Tank Wagon",
-      "year": null,
-      "generation": null,
-      "variant": null,
-      "country_hint": null,
-      "is_real": false,
-      "is_concept": false,
-      "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/rail-tank-wagon/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/rail-tank-wagon/v2/lod0.glb",
-      "source_url": "https://tevy.dev/models/rail-tank-wagon",
-      "source_page": "https://tevy.dev/models/rail-tank-wagon",
-      "author": "tevy.dev",
-      "credit": "Rail Tank Wagon — tevy.dev — CC0 1.0",
-      "license_raw": "CC0 1.0",
-      "license_group": "COMMERCIAL_ALLOWED",
-      "licence_info": {
-        "licence": "CC0-1.0",
-        "license_id": "CC0-1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "commercial_use_allowed": true,
-        "redistribution_allowed": true,
-        "attribution_required": false,
-        "share_alike_required": false,
-        "supported": true,
-        "license_raw_text": "CC0-1.0"
-      },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
-      "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
-      "original_filename": "rail-tank-wagon.glb",
       "thumbnail_url": null,
       "size_hint_bytes": null
     },
@@ -9956,8 +9806,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/semi-truck/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/semi-truck/v2/lod0.glb",
+      "file_path": "models/semi-truck/lod0.glb",
+      "download_url": "https://tevy.dev/models/semi-truck/lod0.glb",
       "source_url": "https://tevy.dev/models/semi-truck",
       "source_page": "https://tevy.dev/models/semi-truck",
       "author": "tevy.dev",
@@ -9975,7 +9825,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "semi-truck.glb",
       "thumbnail_url": null,
@@ -9996,8 +9846,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/sport-motorcycle/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/sport-motorcycle/v2/lod0.glb",
+      "file_path": "models/sport-motorcycle/lod0.glb",
+      "download_url": "https://tevy.dev/models/sport-motorcycle/lod0.glb",
       "source_url": "https://tevy.dev/models/sport-motorcycle",
       "source_page": "https://tevy.dev/models/sport-motorcycle",
       "author": "tevy.dev",
@@ -10015,7 +9865,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "sport-motorcycle.glb",
       "thumbnail_url": null,
@@ -10036,8 +9886,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/supercar/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/supercar/v2/lod0.glb",
+      "file_path": "models/supercar/lod0.glb",
+      "download_url": "https://tevy.dev/models/supercar/lod0.glb",
       "source_url": "https://tevy.dev/models/supercar",
       "source_page": "https://tevy.dev/models/supercar",
       "author": "tevy.dev",
@@ -10055,7 +9905,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "supercar.glb",
       "thumbnail_url": null,
@@ -10076,8 +9926,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/suv/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/suv/v2/lod0.glb",
+      "file_path": "models/suv/lod0.glb",
+      "download_url": "https://tevy.dev/models/suv/lod0.glb",
       "source_url": "https://tevy.dev/models/suv",
       "source_page": "https://tevy.dev/models/suv",
       "author": "tevy.dev",
@@ -10095,7 +9945,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "suv.glb",
       "thumbnail_url": null,
@@ -10116,8 +9966,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/team-truck/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/team-truck/v2/lod0.glb",
+      "file_path": "models/team-truck/lod0.glb",
+      "download_url": "https://tevy.dev/models/team-truck/lod0.glb",
       "source_url": "https://tevy.dev/models/team-truck",
       "source_page": "https://tevy.dev/models/team-truck",
       "author": "tevy.dev",
@@ -10135,7 +9985,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "team-truck.glb",
       "thumbnail_url": null,
@@ -10156,8 +10006,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/tow-truck/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/tow-truck/v2/lod0.glb",
+      "file_path": "models/tow-truck/lod0.glb",
+      "download_url": "https://tevy.dev/models/tow-truck/lod0.glb",
       "source_url": "https://tevy.dev/models/tow-truck",
       "source_page": "https://tevy.dev/models/tow-truck",
       "author": "tevy.dev",
@@ -10175,49 +10025,9 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "tow-truck.glb",
-      "thumbnail_url": null,
-      "size_hint_bytes": null
-    },
-    {
-      "source_id": "tevy-dev",
-      "source_repo": "tevy-dev/tevy",
-      "source_branch": "main",
-      "source_candidate_id": "truck-stop-canopy",
-      "source_name": "Truck Stop Canopy",
-      "brand": "Generic",
-      "model": "Truck Stop Canopy",
-      "year": null,
-      "generation": null,
-      "variant": null,
-      "country_hint": null,
-      "is_real": false,
-      "is_concept": false,
-      "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/truck-stop-canopy/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/truck-stop-canopy/v2/lod0.glb",
-      "source_url": "https://tevy.dev/models/truck-stop-canopy",
-      "source_page": "https://tevy.dev/models/truck-stop-canopy",
-      "author": "tevy.dev",
-      "credit": "Truck Stop Canopy — tevy.dev — CC0 1.0",
-      "license_raw": "CC0 1.0",
-      "license_group": "COMMERCIAL_ALLOWED",
-      "licence_info": {
-        "licence": "CC0-1.0",
-        "license_id": "CC0-1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "commercial_use_allowed": true,
-        "redistribution_allowed": true,
-        "attribution_required": false,
-        "share_alike_required": false,
-        "supported": true,
-        "license_raw_text": "CC0-1.0"
-      },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
-      "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
-      "original_filename": "truck-stop-canopy.glb",
       "thumbnail_url": null,
       "size_hint_bytes": null
     },
@@ -10236,8 +10046,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/wrecked-ambulance/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/wrecked-ambulance/v2/lod0.glb",
+      "file_path": "models/wrecked-ambulance/lod0.glb",
+      "download_url": "https://tevy.dev/models/wrecked-ambulance/lod0.glb",
       "source_url": "https://tevy.dev/models/wrecked-ambulance",
       "source_page": "https://tevy.dev/models/wrecked-ambulance",
       "author": "tevy.dev",
@@ -10255,7 +10065,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "wrecked-ambulance.glb",
       "thumbnail_url": null,
@@ -10276,8 +10086,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/wrecked-pickup/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/wrecked-pickup/v2/lod0.glb",
+      "file_path": "models/wrecked-pickup/lod0.glb",
+      "download_url": "https://tevy.dev/models/wrecked-pickup/lod0.glb",
       "source_url": "https://tevy.dev/models/wrecked-pickup",
       "source_page": "https://tevy.dev/models/wrecked-pickup",
       "author": "tevy.dev",
@@ -10295,7 +10105,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "wrecked-pickup.glb",
       "thumbnail_url": null,
@@ -10316,8 +10126,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/wrecked-sedan/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/wrecked-sedan/v2/lod0.glb",
+      "file_path": "models/wrecked-sedan/lod0.glb",
+      "download_url": "https://tevy.dev/models/wrecked-sedan/lod0.glb",
       "source_url": "https://tevy.dev/models/wrecked-sedan",
       "source_page": "https://tevy.dev/models/wrecked-sedan",
       "author": "tevy.dev",
@@ -10335,7 +10145,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "wrecked-sedan.glb",
       "thumbnail_url": null,
@@ -10356,8 +10166,8 @@
       "is_real": false,
       "is_concept": false,
       "source_kind": "cc0_generic_vehicle",
-      "file_path": "models/yellow-taxi/v2/lod0.glb",
-      "download_url": "https://tevy.dev/models/yellow-taxi/v2/lod0.glb",
+      "file_path": "models/yellow-taxi/lod0.glb",
+      "download_url": "https://tevy.dev/models/yellow-taxi/lod0.glb",
       "source_url": "https://tevy.dev/models/yellow-taxi",
       "source_page": "https://tevy.dev/models/yellow-taxi",
       "author": "tevy.dev",
@@ -10375,7 +10185,7 @@
         "supported": true,
         "license_raw_text": "CC0-1.0"
       },
-      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+      "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
       "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
       "original_filename": "yellow-taxi.glb",
       "thumbnail_url": null,

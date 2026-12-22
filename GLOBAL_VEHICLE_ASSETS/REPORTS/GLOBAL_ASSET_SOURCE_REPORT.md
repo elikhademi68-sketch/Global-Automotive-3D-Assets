@@ -1,6 +1,6 @@
 # Global Asset Source Report
 
-Generated: 2026-12-22T12:31:51Z
+Generated: 2026-12-22T14:41:01Z
 
 ## Acquisition sources
 
@@ -18,7 +18,7 @@ Generated: 2026-12-22T12:31:51Z
 | github-adambit27-3d-ferrari-spyder-car-model-glb | https://github.com/adambit27/3D-Ferrari-Spyder-Car-Model-GLB | True | Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none. | 1 | ok |
 | arnayg-redline | https://github.com/ArnayG/redline | False | README/tree list real manufacturer low-poly car shapes built in JavaScript; no exported GLB files and no licence statement observed. | 0 | ok |
 | touhid-shooter-asset-library | https://github.com/Touhid-HZ/shooter-asset-library | True | Repository README/LICENSE states CC0; models are generic low-poly game assets, not real production vehicles. | 24 | ok |
-| tevy-dev | https://tevy.dev | True | tevy.dev README: Models CC0 1.0 for any use. | 2 | ok |
+| tevy-dev | https://tevy.dev | True | tevy.dev README: Models CC0 1.0 for any use. | 46 | ok |
 | khronos-gltf-sample-assets | https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar | True | Models/ToyCar/LICENSE.md: all model files are CC0-1.0; metadocumentation is CC-BY-4.0; this model is a Toy Car, generic, not a real production vehicle. | 1 | ok |
 | github-noidex0-fh6-model-tools | https://github.com/noidex0/fh6-model-tools | False | GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. | 0 | ok |
 | github-bomberman30-advance3d-for-cardputer-zero | https://github.com/bomberman30/Advance3D-for-Cardputer-Zero | False | GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB. | 0 | ok |

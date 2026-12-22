@@ -1,40 +1,40 @@
 {
   "schema_version": "1.0",
-  "generated_on": "2026-12-22T12:31:51Z",
+  "generated_on": "2026-12-22T14:41:01Z",
   "counts": {
-    "total_records": 383,
+    "total_records": 427,
     "preserved_existing_records": 175,
-    "new_acquired_records": 208,
-    "new_acquired_this_run": 41,
-    "new_phase2_records": 41,
+    "new_acquired_records": 252,
+    "new_acquired_this_run": 85,
+    "new_phase2_records": 85,
     "new_phase2_from_previous_manifest": 0,
     "total_real_vehicle_models": 239,
     "complete_real_vehicle_models": 139,
     "partial_real_vehicle_models": 100,
-    "generic_vehicle_models": 55,
+    "generic_vehicle_models": 99,
     "concept_vehicle_models": 89,
     "unique_manufacturers": 43,
     "unique_generations": 8,
     "unique_model_years": 37,
-    "commercially_usable_assets": 303,
+    "commercially_usable_assets": 347,
     "non_commercial_assets": 67,
     "unknown_license_assets": 13,
     "missing_vehicles": 3965,
     "catalog_vehicles": 4138,
-    "failed_downloads": 48,
+    "failed_downloads": 4,
     "broken_asset_urls": 0,
-    "verified_glb_bytes": 535915624,
-    "verified_glb_bytes_mb": 511.09,
-    "valid_glb_files": 383,
+    "verified_glb_bytes": 631369688,
+    "verified_glb_bytes_mb": 602.12,
+    "valid_glb_files": 427,
     "low_poly_real_vehicles": 18,
     "game_ready_vehicles": 25,
-    "phase2_new_records": 41,
+    "phase2_new_records": 85,
     "phase2_new_real_vehicle_models": 9,
     "phase2_new_complete_real_vehicle_models": 2,
     "phase2_new_partial_real_vehicle_models": 7,
-    "phase2_new_generic_vehicle_models": 32,
+    "phase2_new_generic_vehicle_models": 76,
     "phase2_new_concept_vehicle_models": 0,
-    "phase2_new_glb_bytes": 203517212,
+    "phase2_new_glb_bytes": 298971276,
     "phase2_new_brands": 2,
     "phase2_new_generations": 0,
     "phase2_new_real_brands_list": [
@@ -42,10 +42,10 @@
       "Xiaomi"
     ],
     "phase2_new_generations_list": [],
-    "phase2_rejected": 48,
+    "phase2_rejected": 4,
     "phase2_duplicates": 1,
-    "phase2_failed_downloads": 48,
-    "phase2_commercial_allowed": 28,
+    "phase2_failed_downloads": 4,
+    "phase2_commercial_allowed": 72,
     "phase2_non_commercial_only": 0,
     "phase2_unknown_or_unverified": 13,
     "previous_real_vehicle_models": 230,
@@ -58,7 +58,7 @@
   "by_quality_grade": {
     "not_scored_legacy": 342,
     "excellent": 2,
-    "good": 11,
+    "good": 55,
     "low": 28
   },
   "files": [
@@ -15979,6 +15979,213 @@
       "storage": "github_release"
     },
     {
+      "vehicle_id": "generic-tevy-dev-family-minivan",
+      "filename": "GENERIC_FAMILY_MINIVAN_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 158199,
+      "mesh_count": 47,
+      "material_count": 37,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "8d53e73feee08b1f715190f0d957d2c28d74a9530f3309cd70fcc5eb53466400",
+      "size_bytes": 2829416,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-family-sedan",
+      "filename": "GENERIC_FAMILY_SEDAN_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 149164,
+      "mesh_count": 59,
+      "material_count": 37,
+      "texture_count": 3,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "0f5f333d67d76db1d4d39d3e19a21313206a32b81573691d378fb5698cfb7671",
+      "size_bytes": 2505080,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-electric-gt",
+      "filename": "GENERIC_ELECTRIC_GT_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 110108,
+      "mesh_count": 17,
+      "material_count": 22,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "2e436afb1791544717627c2f2a2089292c2c804bacb494bddf5dd86f091533e8",
+      "size_bytes": 2271860,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
       "vehicle_id": "generic-khronos-gltf-sample-assets-toycar",
       "filename": "GENERIC_TOY_CAR_YEAR_UNKNOWN_UNSPECIFIED.glb",
       "source_id": "khronos-gltf-sample-assets",
@@ -16186,6 +16393,834 @@
       "storage": "github_release"
     },
     {
+      "vehicle_id": "generic-tevy-dev-haul-truck",
+      "filename": "GENERIC_HAUL_TRUCK_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 70090,
+      "mesh_count": 19,
+      "material_count": 11,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          57990.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -28995.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          28995.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "a97200f8df57657f574b62a7614192c0509be27bc407dff1568a055c21aa8f7e",
+      "size_bytes": 9151248,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-fire-engine",
+      "filename": "GENERIC_FIRE_ENGINE_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 65378,
+      "mesh_count": 39,
+      "material_count": 12,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "66c0785638ed167d8eeb398b915b68a9a8f4103acd86ec9523f3cf3e69dbb4fe",
+      "size_bytes": 2572404,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-cruiser-motorcycle",
+      "filename": "GENERIC_CRUISER_MOTORCYCLE_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 56124,
+      "mesh_count": 9,
+      "material_count": 9,
+      "texture_count": 3,
+      "bounding_box": {
+        "dimensions_m": [
+          51838.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -25919.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          25919.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "7b7b8e7605fb820e893079f50ce5edb05c4004a8192040e7807316453cdf9762",
+      "size_bytes": 2658312,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-sport-motorcycle",
+      "filename": "GENERIC_SPORT_MOTORCYCLE_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 53948,
+      "mesh_count": 9,
+      "material_count": 11,
+      "texture_count": 3,
+      "bounding_box": {
+        "dimensions_m": [
+          63174.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -31587.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          31587.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "4dad743176abd8a32cec49b4753944d0e2dd0edb09a64ea33b89605017422957",
+      "size_bytes": 2755884,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-fuel-truck",
+      "filename": "GENERIC_FUEL_TRUCK_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 53934,
+      "mesh_count": 18,
+      "material_count": 11,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "cd9d814ff67e08c4e647c67fc4a53ac75637721e0ec8f720e427720f85eff86a",
+      "size_bytes": 2750560,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-concrete-pump-truck",
+      "filename": "GENERIC_CONCRETE_PUMP_TRUCK_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 51482,
+      "mesh_count": 38,
+      "material_count": 11,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "4069589e3a5298a149be77e463240adc1fab2ca40d2ccbffeefb293d81f36aa3",
+      "size_bytes": 2955440,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-formula-car",
+      "filename": "GENERIC_FORMULA_CAR_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 46816,
+      "mesh_count": 9,
+      "material_count": 28,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "2ab5f663afa09effe72e049c60f00f3e06d488f0007ba628f53d06c56ea98722",
+      "size_bytes": 1206256,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-semi-truck",
+      "filename": "GENERIC_SEMI_TRUCK_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 45918,
+      "mesh_count": 18,
+      "material_count": 11,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          36596.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -18298.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          18298.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "d3802b970402e6d834bfa13a12b906e4e60c93b619c9862df49e56b27c190f1f",
+      "size_bytes": 2686428,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-cement-mixer-truck",
+      "filename": "GENERIC_CEMENT_MIXER_TRUCK_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 45898,
+      "mesh_count": 12,
+      "material_count": 10,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          38756.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -19378.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          19378.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "6313a3ebc5193fbe3f928d00bb2f8e1172279a787617f92d0fb9d3f1e2a1b807",
+      "size_bytes": 2813220,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-classic-coupe",
+      "filename": "GENERIC_CLASSIC_COUPE_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 45266,
+      "mesh_count": 21,
+      "material_count": 26,
+      "texture_count": 2,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "4d9a56a83a279a2808a080a5c88b3ffe28338e0cbd5be6e792d83747fa0b78f5",
+      "size_bytes": 1515072,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-muscle-car",
+      "filename": "GENERIC_MUSCLE_CAR_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 44644,
+      "mesh_count": 22,
+      "material_count": 29,
+      "texture_count": 2,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "ecf099c15c25ef42f42d5778932b2907307d03468c9abd86776c83db1f69c12d",
+      "size_bytes": 1656504,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-dirt-bike",
+      "filename": "GENERIC_DIRT_BIKE_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 42940,
+      "mesh_count": 8,
+      "material_count": 4,
+      "texture_count": 3,
+      "bounding_box": {
+        "dimensions_m": [
+          57390.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -28695.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          28695.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "1d7e3c531acd519281015e17a0408fa7a6f3d7749e7c2367e3016b270c903fbe",
+      "size_bytes": 2717632,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
       "vehicle_id": "generic-tevy-dev-bumper-cars",
       "filename": "GENERIC_BUMPER_CARS_YEAR_UNKNOWN_UNSPECIFIED.glb",
       "source_id": "tevy-dev",
@@ -16255,6 +17290,627 @@
       "storage": "github_release"
     },
     {
+      "vehicle_id": "generic-tevy-dev-hatchback",
+      "filename": "GENERIC_HATCHBACK_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 38746,
+      "mesh_count": 14,
+      "material_count": 22,
+      "texture_count": 2,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "cda4c23764d292b6feb2e33e386da1cfdff3e2dee831eebb071d7b5c9f1f4009",
+      "size_bytes": 696792,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-suv",
+      "filename": "GENERIC_SUV_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 38593,
+      "mesh_count": 15,
+      "material_count": 24,
+      "texture_count": 2,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "f18997c19ba8220f0870456eda66c788b48db29b221113ee75fc57dc56771e41",
+      "size_bytes": 735264,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-estate-car",
+      "filename": "GENERIC_ESTATE_CAR_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 37352,
+      "mesh_count": 14,
+      "material_count": 22,
+      "texture_count": 2,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "38be587aa4fdebbabefa0cf290c2ac4bae14bbf08b65940dde8baea1b27d1f9e",
+      "size_bytes": 648916,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-wrecked-sedan",
+      "filename": "GENERIC_WRECKED_SEDAN_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": false,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": false,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 37308,
+      "mesh_count": 8,
+      "material_count": 2,
+      "texture_count": 3,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "fc0c296c6cb89b8a68ed0f3c2a4088448cc84c36cebcc37d665beb43622d0e14",
+      "size_bytes": 2322728,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-pickup-truck",
+      "filename": "GENERIC_PICKUP_TRUCK_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 37244,
+      "mesh_count": 17,
+      "material_count": 28,
+      "texture_count": 3,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "aad5d59ed3c8dc914a42957f7b40d031b04d69cf33921e41c7f24b6381024d89",
+      "size_bytes": 934072,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-garbage-truck",
+      "filename": "GENERIC_GARBAGE_TRUCK_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 36910,
+      "mesh_count": 25,
+      "material_count": 11,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "18a17910c7f49629c420a381cc33dc14cd93c2ec4339b66318139a12265139fa",
+      "size_bytes": 2777792,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-wrecked-ambulance",
+      "filename": "GENERIC_WRECKED_AMBULANCE_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 35962,
+      "mesh_count": 16,
+      "material_count": 12,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "af239fca28badac639cf37e426b5b8a1b22c0f44a03dae1176f8f4e9259eb3a6",
+      "size_bytes": 2274648,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-forklift",
+      "filename": "GENERIC_FORKLIFT_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 35888,
+      "mesh_count": 23,
+      "material_count": 10,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          57774.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -28887.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          28887.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "065b8ee36b15927fe25f38647d517b5ae53f36ac71fded7c999df588d60e465e",
+      "size_bytes": 2912328,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-farm-tractor",
+      "filename": "GENERIC_FARM_TRACTOR_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 35780,
+      "mesh_count": 7,
+      "material_count": 9,
+      "texture_count": 5,
+      "bounding_box": {
+        "dimensions_m": [
+          55078.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -27539.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          27539.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "6ed4708c1dc5ace1af6fdbe13f2643b9c1f62ff1baa6d85a6bf8e92133c6e7f4",
+      "size_bytes": 1883884,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
       "vehicle_id": "real-github-jeanpx-glb-cars-2009-audi-q7-v12-tdi",
       "filename": "AUDI_Q7_V12_TDI_2009_V12.glb",
       "source_id": "github-jeanpx-glb-cars",
@@ -16320,6 +17976,1386 @@
       },
       "sha256": "2c2e28eeaf31495f9a28e383d4f342d0cff72d0212870e40da0e7a172d7ea288",
       "size_bytes": 7627328,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-tow-truck",
+      "filename": "GENERIC_TOW_TRUCK_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 35306,
+      "mesh_count": 28,
+      "material_count": 11,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "31bd75f96144ca7cc96b380eaa4595a0fffdfd9fe926980f5cdb66efdc55732a",
+      "size_bytes": 2537640,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-city-bus",
+      "filename": "GENERIC_CITY_BUS_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 34909,
+      "mesh_count": 15,
+      "material_count": 26,
+      "texture_count": 2,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "179db489f1b35c6413f08a676385f86d37478ae4089f204ece1c3fbfd009841c",
+      "size_bytes": 640676,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-yellow-taxi",
+      "filename": "GENERIC_YELLOW_TAXI_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 34702,
+      "mesh_count": 18,
+      "material_count": 28,
+      "texture_count": 2,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "6d114a2a0ea32bd8334336012c6f436a3b4f88665f4112779049166172c28377",
+      "size_bytes": 695120,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-dune-buggy",
+      "filename": "GENERIC_DUNE_BUGGY_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 34394,
+      "mesh_count": 9,
+      "material_count": 8,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "dbfc87b1bae30ba1fa318d0c62f4a0f67e1499b4a1a5a1cae297993701c4d1c8",
+      "size_bytes": 2479836,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-ambulance",
+      "filename": "GENERIC_AMBULANCE_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 34186,
+      "mesh_count": 16,
+      "material_count": 12,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "5d4ad6f2300a97c7cb16492880eb131096b91551911d6e20c4a12051214ff429",
+      "size_bytes": 2699480,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-city-taxi",
+      "filename": "GENERIC_CITY_TAXI_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 33282,
+      "mesh_count": 21,
+      "material_count": 27,
+      "texture_count": 3,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "26f1e267a4e622b10751e32a453d9e88def4a320851db6738d5f851d15613c20",
+      "size_bytes": 641208,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-delivery-scooter",
+      "filename": "GENERIC_DELIVERY_SCOOTER_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 32788,
+      "mesh_count": 10,
+      "material_count": 10,
+      "texture_count": 3,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "ab3bd57a502270a66ab9e8a4b7e4ce8b835a2c13ba21c3d4857834eff33fb7ab",
+      "size_bytes": 2890716,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-airstair-truck",
+      "filename": "GENERIC_AIRSTAIR_TRUCK_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 32534,
+      "mesh_count": 21,
+      "material_count": 11,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "c64a4ccebda1ecd137cbb0debc0fb1365e09ab01f76fbeb09542e6fe58de27db",
+      "size_bytes": 2726532,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-delivery-van",
+      "filename": "GENERIC_DELIVERY_VAN_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 31254,
+      "mesh_count": 12,
+      "material_count": 21,
+      "texture_count": 2,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "1d76ab54664f2762964e80972229297078a1a3756e3d202e6b7cc020af08afab",
+      "size_bytes": 607240,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-baggage-tractor",
+      "filename": "GENERIC_BAGGAGE_TRACTOR_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 30672,
+      "mesh_count": 15,
+      "material_count": 9,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          64998.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32499.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32499.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "15f59f862360e5e78dbc42f328df1a519fb54453ea1238bc414f65fd3d6d607a",
+      "size_bytes": 2819204,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-armoured-scrap-truck",
+      "filename": "GENERIC_ARMOURED_SCRAP_TRUCK_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 28624,
+      "mesh_count": 8,
+      "material_count": 8,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          29658.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -14829.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          14829.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "8d4c62e2d74f1f179ac5f25f9156480b3296e9d9f0a1a67dfef1fe27b36ce000",
+      "size_bytes": 2224204,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-kei-van",
+      "filename": "GENERIC_KEI_VAN_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 28316,
+      "mesh_count": 23,
+      "material_count": 25,
+      "texture_count": 2,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "543d6fbabe256106fbb85f0775cf27217b20f44dda4814866d8c7f9bc339b6dc",
+      "size_bytes": 619560,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-cargo-hauler-van",
+      "filename": "GENERIC_CARGO_HAULER_VAN_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 27570,
+      "mesh_count": 12,
+      "material_count": 14,
+      "texture_count": 6,
+      "bounding_box": {
+        "dimensions_m": [
+          41548.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -20774.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          20774.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "56de9040178eff71f6ca4f2c51035cce292618cec662a488133742c361b7a0da",
+      "size_bytes": 2469428,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-dump-truck",
+      "filename": "GENERIC_DUMP_TRUCK_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 24494,
+      "mesh_count": 20,
+      "material_count": 11,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "6c9e14cda21fdc76bb42deda7d929736a814ec89bfb5cc2d07d2ea3edf8787d1",
+      "size_bytes": 2753508,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-electric-kick-scooter",
+      "filename": "GENERIC_ELECTRIC_KICK_SCOOTER_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 21224,
+      "mesh_count": 12,
+      "material_count": 9,
+      "texture_count": 3,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "48dc378f0ece1fe88662282831b9f4c437ee5da2ec8682f61e6ac5f80abd7102",
+      "size_bytes": 2683252,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-wrecked-pickup",
+      "filename": "GENERIC_WRECKED_PICKUP_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 21008,
+      "mesh_count": 5,
+      "material_count": 9,
+      "texture_count": 4,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          56654.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -28327.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          28327.0,
+          32767.0
+        ]
+      },
+      "sha256": "05db069ac589c9bb1595583bdd18b6428643bee581f06c022f603aff484b891d",
+      "size_bytes": 2121072,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-burnt-truck-cab",
+      "filename": "GENERIC_BURNT_TRUCK_CAB_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": false,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": false,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 20242,
+      "mesh_count": 6,
+      "material_count": 7,
+      "texture_count": 3,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "04f0d8cf0e8ffd05ef9fb0d723efa2681ddcc3002c6fcaad77254f6b68553b80",
+      "size_bytes": 2267468,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-team-truck",
+      "filename": "GENERIC_TEAM_TRUCK_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 19400,
+      "mesh_count": 9,
+      "material_count": 20,
+      "texture_count": 1,
+      "bounding_box": {
+        "dimensions_m": [
+          63310.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -31655.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          31655.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "fc3800359d99a68aef13417b7c6d371509451c8b602ac2a64e9d84fef85e289a",
+      "size_bytes": 228360,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-grain-trailer",
+      "filename": "GENERIC_GRAIN_TRAILER_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 17304,
+      "mesh_count": 8,
+      "material_count": 7,
+      "texture_count": 5,
+      "bounding_box": {
+        "dimensions_m": [
+          65534.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32767.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32767.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "8c867117ea964660572316dffe4d2b235aaf66984b06555c8f0b747dbee530e3",
+      "size_bytes": 1631136,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
+      "vehicle_id": "generic-tevy-dev-golf-cart",
+      "filename": "GENERIC_GOLF_CART_YEAR_UNKNOWN_UNSPECIFIED.glb",
+      "source_id": "tevy-dev",
+      "classification": "GENERIC_VEHICLE",
+      "classifications": [
+        "GENERIC_VEHICLE"
+      ],
+      "quality_grade": "good",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": false,
+        "vehicle_scale_meters": false,
+        "geometry_dimensions_positive": true,
+        "body_parts": false,
+        "wheels_tires": true,
+        "major_exterior_parts": false,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": false,
+        "all_checks_passed": false,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": false,
+          "vehicle_scale_meters": false,
+          "geometry_dimensions_positive": true,
+          "body_parts": false,
+          "wheels_tires": true,
+          "major_exterior_parts": false,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Not a real production vehicle; strict Complete validation is not applicable."
+      },
+      "triangle_count": 8068,
+      "mesh_count": 4,
+      "material_count": 2,
+      "texture_count": 3,
+      "bounding_box": {
+        "dimensions_m": [
+          65526.0,
+          65534.0,
+          65534.0
+        ],
+        "max_dimension": 65534.0,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -32763.0,
+          -32767.0,
+          -32767.0
+        ],
+        "bounds_max": [
+          32763.0,
+          32767.0,
+          32767.0
+        ]
+      },
+      "sha256": "7fcab2eddded5505377b2d716d961a29a10d1f40519972fdace94dfe70b72d3a",
+      "size_bytes": 1486684,
       "x_ray_ready": false,
       "storage": "github_release"
     },

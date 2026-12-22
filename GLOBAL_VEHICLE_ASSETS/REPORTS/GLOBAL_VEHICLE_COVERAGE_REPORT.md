@@ -1,24 +1,24 @@
 # Global Vehicle Coverage Report
 
-Generated: 2026-12-22T12:31:51Z · evidence date: 2026-12-22
+Generated: 2026-12-22T14:41:01Z · evidence date: 2026-12-22
 
 - Total real vehicle models: **239**
 - Complete real vehicle models: **139**
 - Partial real vehicle models: **100**
-- Generic models (separate): **55**
+- Generic models (separate): **99**
 - Concept/fictional models (separate): **89**
 - Unique manufacturers: **43**
 - Unique generations: **8**
 - Unique model years: **37**
-- Commercially usable assets: **303**
+- Commercially usable assets: **347**
 - Non-commercial assets: **67**
 - Unknown/unverified licence assets: **13**
 - Missing catalog vehicles: **3965** of **4138** catalog entries
-- Failed downloads: **48**
+- Failed downloads: **4**
 - Broken asset URLs: **0** (verified by Release listing in CI)
-- Verified GLB bytes: **535915624** (511.09 MiB)
+- Verified GLB bytes: **631369688** (602.12 MiB)
 - Phase 2 new real vehicles: **9** (Complete: **2**, Partial: **7**)
-- Phase 2 new generic/concept: **32** / **0**
+- Phase 2 new generic/concept: **76** / **0**
 
 ## Real vehicles by brand
 
@@ -106,14 +106,14 @@ Generated: 2026-12-22T12:31:51Z · evidence date: 2026-12-22
 | --- | ---: |
 | COMPLETE_REAL_VEHICLE | 139 |
 | CONCEPT_VEHICLE | 89 |
-| GENERIC_VEHICLE | 55 |
+| GENERIC_VEHICLE | 99 |
 | PARTIAL_REAL_VEHICLE | 100 |
 
 ## By licence group
 
 | Strict group | Models |
 | --- | ---: |
-| COMMERCIAL_ALLOWED | 303 |
+| COMMERCIAL_ALLOWED | 347 |
 | NON_COMMERCIAL_ONLY | 67 |
 | UNKNOWN_OR_UNVERIFIED | 13 |
 

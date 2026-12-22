@@ -1,6 +1,6 @@
 # Global Source Health Report
 
-Generated: 2026-12-22T12:31:51Z
+Generated: 2026-12-22T14:41:01Z
 
 ## Policy
 
@@ -26,7 +26,7 @@ Generated: 2026-12-22T12:31:51Z
 | github-adambit27-3d-ferrari-spyder-car-model-glb | ok | False | False | 1 | 1 | 0 | Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none. |
 | arnayg-redline | ok | False | False | 0 | 0 | 0 | README/tree list real manufacturer low-poly car shapes built in JavaScript; no exported GLB files and no licence statement observed. |
 | touhid-shooter-asset-library | ok | False | False | 24 | 24 | 0 | Repository README/LICENSE states CC0; models are generic low-poly game assets, not real production vehicles. |
-| tevy-dev | ok | False | False | 50 | 2 | 48 | tevy.dev README: Models CC0 1.0 for any use. |
+| tevy-dev | ok | False | False | 45 | 46 | 4 | tevy.dev README: Models CC0 1.0 for any use. |
 | khronos-gltf-sample-assets | ok | False | False | 1 | 1 | 0 | Models/ToyCar/LICENSE.md: all model files are CC0-1.0; metadocumentation is CC-BY-4.0; this model is a Toy Car, generic, not a real production vehicle. |
 | github-noidex0-fh6-model-tools | ok | False | False | 0 | 0 | 0 | GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. |
 | github-bomberman30-advance3d-for-cardputer-zero | ok | False | False | 0 | 0 | 0 | GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB. |

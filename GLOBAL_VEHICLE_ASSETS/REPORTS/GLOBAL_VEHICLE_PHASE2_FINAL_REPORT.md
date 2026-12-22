@@ -1,11 +1,11 @@
 # Global Vehicle Phase 2 Final Report
 
-Generated: 2026-12-22T12:31:51Z
+Generated: 2026-12-22T14:41:01Z
 
 - Release URL: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v2
 - Release tag: `global-vehicle-glb-v2`
-- Commit SHA: `f5084e0f2f8c02a67517a7efede3f9fc4bfbb2c9`
-- CI run: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51057934204
+- Commit SHA: `5c1a5d4a3b0dd25533f31ff8593eb9e4f4b8a8d1`
+- CI run: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51084903900
 - CI status: `passed`
 - Phase complete: **True**; status: `complete_with_documented_gaps`
 
@@ -13,23 +13,23 @@ Generated: 2026-12-22T12:31:51Z
 
 - Previous real vehicles: **230**; previous Complete real: **137**; previous total records: **342**
 - New real vehicles: **9**; new Complete real: **2**; new Partial real: **7**
-- New GLBs acquired: **41**; new generic: **32**; new concept: **0**
+- New GLBs acquired: **85**; new generic: **76**; new concept: **0**
 - New brands: **2** (Lamborghini, Xiaomi)
 - New generations: **0** (none)
 - Total real vehicle models now: **239**; Complete: **139**; Partial: **100**
-- Total records now: **383**
+- Total records now: **427**
 
 ## Licence groups
 
-- Commercial-allowed: **28** new
+- Commercial-allowed: **72** new
 - Non-commercial: **0** new
 - Unknown/unverified: **13** new
 
 ## Quality / failures
 
-- Failed downloads: **48**; Rejected: **48**; Duplicates: **1**
-- Verified GLB size: **535915624** bytes (511.09 MiB); Phase 2 new: **203517212** bytes
-- Total valid GLB files: **383**; catalog vehicles: **4138**; missing catalog vehicles: **3965**
+- Failed downloads: **4**; Rejected: **4**; Duplicates: **1**
+- Verified GLB size: **631369688** bytes (602.12 MiB); Phase 2 new: **298971276** bytes
+- Total valid GLB files: **427**; catalog vehicles: **4138**; missing catalog vehicles: **3965**
 
 ## Previous baseline preservation
 

@@ -1,12 +1,12 @@
 # Global License Report
 
-Generated: 2026-12-22T12:31:51Z
+Generated: 2026-12-22T14:41:01Z
 
 ## Strict licence groups
 
 | Strict group | Models | Phase 2 models |
 | --- | ---: | ---: |
-| COMMERCIAL_ALLOWED | 303 | 28 |
+| COMMERCIAL_ALLOWED | 347 | 72 |
 | NON_COMMERCIAL_ONLY | 67 | 0 |
 | UNKNOWN_OR_UNVERIFIED | 13 | 13 |
 
@@ -19,7 +19,7 @@ Generated: 2026-12-22T12:31:51Z
 | CC-BY-NC-4.0 | 14 |
 | CC-BY-NC-SA-4.0 | 53 |
 | CC-BY-SA-4.0 | 1 |
-| CC0-1.0 | 117 |
+| CC0-1.0 | 161 |
 | MIT | 1 |
 | UNKNOWN | 13 |
 
@@ -28,7 +28,7 @@ Generated: 2026-12-22T12:31:51Z
 | Group | Models |
 | --- | ---: |
 | attribution_required | 253 |
-| commercial_use_permitted | 303 |
+| commercial_use_permitted | 347 |
 | non_commercial_only | 67 |
 | permission_required | 13 |
 | share_alike_required | 54 |
