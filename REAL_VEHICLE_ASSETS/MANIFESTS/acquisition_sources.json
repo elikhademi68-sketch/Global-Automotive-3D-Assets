@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "generated_on": "2026-12-22T09:11:06Z",
+  "evidence_date": "2026-12-22",
+  "sources": [
+    {
+      "source_id": "cadusr-obd-car-models",
+      "name": "obd-car-models — public real-car GLB catalogue",
+      "url": "https://github.com/cadusr/obd-car-models",
+      "catalog_url": "https://raw.githubusercontent.com/cadusr/obd-car-models/main/catalog.json",
+      "license_evidence": "Repository README states models are third-party CC BY / CC BY-SA / CC0, adapted for mobile; catalog.json records each model's licence, author and Sketchfab source URL.",
+      "evidence_date": "2026-12-22",
+      "acquisition_used": true
+    }
+  ],
+  "license_policy": {
+    "accepted": [
+      "CC-BY-4.0",
+      "CC-BY-SA-4.0",
+      "CC0-1.0"
+    ],
+    "note": "Only licences that allow redistribution and commercial use are acquired. UNKNOWN is never assumed permitted."
+  },
+  "counts": {
+    "sources_checked": 1,
+    "upstream_catalog_entries": 176,
+    "licence_eligible_candidates": 111,
+    "sketchfab_api_checked": 1,
+    "glb_files_acquired": 111,
+    "glb_downloaded_new": 111,
+    "glb_skipped_existing": 0,
+    "new_bytes_added": 172192440,
+    "new_bytes_added_mb": 164.22,
+    "total_bytes_acquired": 172192440,
+    "total_bytes_acquired_mb": 164.22,
+    "inline_bytes": 47157592,
+    "inline_bytes_mb": 44.97,
+    "valid_glb_files": 111,
+    "complete_vehicles": 56,
+    "partial_vehicles": 55,
+    "rejected_files": 65,
+    "duplicate_files": 0,
+    "duplicates_detected": 0,
+    "candidates_misleading_generic": 0,
+    "converted_files": 0,
+    "inline_files": 32,
+    "release_only_files": 79,
+    "thumbnails_available": 1,
+    "x_ray_ready": 0
+  }
+}
