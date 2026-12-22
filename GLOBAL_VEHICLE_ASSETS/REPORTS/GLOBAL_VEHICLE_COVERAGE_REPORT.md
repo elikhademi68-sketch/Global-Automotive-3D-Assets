@@ -1,6 +1,6 @@
 # Global Vehicle Coverage Report
 
-Generated: 2026-12-22T10:51:01Z · evidence date: 2026-12-22
+Generated: 2026-12-22T10:57:42Z · evidence date: 2026-12-22
 
 - Total real vehicle models: **230**
 - Complete real vehicle models: **137**
@@ -12,7 +12,7 @@ Generated: 2026-12-22T10:51:01Z · evidence date: 2026-12-22
 - Unique model years: **37**
 - Commercially usable assets: **275**
 - Non-commercial assets: **67**
-- Missing catalog vehicles: **3526** of **3693** catalog entries
+- Missing catalog vehicles: **3969** of **4136** catalog entries
 - Failed downloads: **0**
 - Broken asset URLs: **0** (verified by Release listing in CI)
 - Verified GLB bytes: **332398412** (317.00 MiB)

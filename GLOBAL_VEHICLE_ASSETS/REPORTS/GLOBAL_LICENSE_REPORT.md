@@ -1,6 +1,6 @@
 # Global License Report
 
-Generated: 2026-12-22T10:51:01Z
+Generated: 2026-12-22T10:57:42Z
 
 | Licence | Models |
 | --- | ---: |
