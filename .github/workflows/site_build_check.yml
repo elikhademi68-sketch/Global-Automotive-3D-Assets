@@ -36,3 +36,9 @@ jobs:
           echo "dist_files=$(find dist -type f | wc -l)"
           echo "dist_bytes=$(du -sb dist | cut -f1)"
           echo "archive_files=$(git archive --format=tar HEAD | tar -tf - | wc -l)"
+          echo "Top directories in dist:"
+          find dist -type f | awk -F/ '{print $2}' | sort | uniq -c | sort -nr | head -20
+          echo "Top two-level directories in dist:"
+          find dist -type f | awk -F/ '{print $2"/"$3}' | sort | uniq -c | sort -nr | head -30
+          echo "Largest files in dist:"
+          find dist -type f -printf '%s %p\n' | sort -nr | head -15
