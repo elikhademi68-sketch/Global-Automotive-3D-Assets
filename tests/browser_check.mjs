@@ -34,8 +34,11 @@ function nowIso() {
 function loadCandidates() {
   const doc = JSON.parse(readFileSync(INDEX_PATH, 'utf-8'));
   const vehicles = Array.isArray(doc.vehicles) ? doc.vehicles : [];
+  const isReal = (v) => v.real_production_vehicle === true
+    || v.global_classification === 'COMPLETE_REAL_VEHICLE'
+    || v.global_classification === 'PARTIAL_REAL_VEHICLE';
   const phase4 = vehicles.filter((v) => v && v.asset_origin === PHASE4_ORIGIN
-    && v.real_production_vehicle === true
+    && isReal(v)
     && v.glb && typeof v.glb.asset_url === 'string'
     && v.glb.asset_url.startsWith(RELEASE_PREFIX)
     && Number(v.glb.bytes || 0) > 0);
