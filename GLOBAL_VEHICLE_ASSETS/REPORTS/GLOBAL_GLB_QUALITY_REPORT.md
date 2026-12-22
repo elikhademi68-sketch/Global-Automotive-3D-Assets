@@ -1,6 +1,6 @@
 # Global GLB Quality Report
 
-Generated: 2026-12-22T10:57:42Z
+Generated: 2026-12-22T11:01:59Z
 
 - Validated GLB files: **342**
 - Complete real: **137**
