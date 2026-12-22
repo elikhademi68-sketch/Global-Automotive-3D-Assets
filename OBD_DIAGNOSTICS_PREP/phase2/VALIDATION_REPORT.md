@@ -38,11 +38,11 @@ No file was downloaded or re-hashed by this validator; it checks schemas, refere
 | --- | --- | --- |
 | Workstream A index counts, acquired/candidate separation and references | passed |  |
 | DTC rules and references in OBD_DIAGNOSTICS_PREP/data/workstream_b/dtc_knowledge_base.json | passed | 36 records |
-| DTC rules and references in OBD_DIAGNOSTICS_PREP/data/workstream_b/dtc_knowledge_base_phase2.json | passed | 454 records |
+| DTC rules and references in OBD_DIAGNOSTICS_PREP/data/workstream_b/dtc_knowledge_base_phase2.json | passed | 3768 records |
 | Seven UX screens and data-binding files | passed | 7 screens |
 | Workstream D counts, duplicate ids and evidence refs | passed | 37 vehicles |
-| Phase 2 expanded DTC knowledge base includes base records and preserves possible-only causes | passed | 454 records |
-| DTC relationships match the expanded KB and procedure ids | passed | 454 relationships, 10 procedures |
+| Phase 2 expanded DTC knowledge base includes base records and preserves possible-only causes | passed | 3768 records |
+| DTC relationships match the expanded KB and procedure ids | passed | 3768 relationships, 10 procedures |
 | Asset intelligence audit covers 1054 diagnostic assets | passed | 1054 audited |
 | Compatibility matrix makes no compatibility claim and links every evidence entry to the source manifest | passed | 37 vehicles |
 | DTC coverage report matches the expanded KB | passed |  |
