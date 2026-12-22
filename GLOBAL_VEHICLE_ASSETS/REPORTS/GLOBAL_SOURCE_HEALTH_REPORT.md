@@ -1,13 +1,13 @@
 # Global Source Health Report
 
-Generated: 2026-12-22T12:17:54Z
+Generated: 2026-12-22T12:25:47Z
 
 ## Policy
 
 - HTTP 403, timeouts and rate limits are source-health events, never missing coverage.
 - NHTSA vPIC catalog requests use retries and a persistent cache; cached makes/models are preserved.
 - Unknown licensing is a separate `UNKNOWN_OR_UNVERIFIED` group and never assumed permitted.
-- Catalog cache stats: `{"hits": 0, "misses": 1, "makes_cached": 195, "model_cache_entries": 195}`
+- Catalog cache stats: `{"hits": 1, "misses": 0, "makes_cached": 195, "model_cache_entries": 195}`
 - HTTP 403 observed in this run: **True**
 
 ## Sources
@@ -70,11 +70,11 @@ Generated: 2026-12-22T12:17:54Z
 - `nhtsa_vpic`: 1955 CUSTOM BELAIR: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/1955%20CUSTOM%20BELAIR?format=json
 - `nhtsa_vpic`: ELKINGTON: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/ELKINGTON?format=json
 - `nhtsa_vpic`: MK SPORTSCARS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/MK%20SPORTSCARS?format=json
-- `nhtsa_vpic`: DELOREAN: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/DELOREAN?format=json
 - `nhtsa_vpic`: SHAY REPRODUCTION: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/SHAY%20REPRODUCTION?format=json
+- `nhtsa_vpic`: DELOREAN: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/DELOREAN?format=json
 - `nhtsa_vpic`: CLENET COACHWORKS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CLENET%20COACHWORKS?format=json
-- `nhtsa_vpic`: BERTONE: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/BERTONE?format=json
 - `nhtsa_vpic`: CHECKER: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CHECKER?format=json
+- `nhtsa_vpic`: BERTONE: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/BERTONE?format=json
 - `nhtsa_vpic`: CAMELOT: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CAMELOT?format=json
 - `nhtsa_vpic`: ZEEKR: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/ZEEKR?format=json
 - `nhtsa_vpic`: BACKDRAFT: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/BACKDRAFT?format=json

@@ -1,12 +1,12 @@
 # Global Acquisition Report
 
-Generated: 2026-12-22T12:17:54Z · release tag: `global-vehicle-glb-v2`
+Generated: 2026-12-22T12:25:47Z · release tag: `global-vehicle-glb-v2`
 
 - Total records: **383** (existing preserved: **175**, new global assets: **208**)
-- New Phase 2 GLBs in this release: **41**; newly acquired Phase 2 records: **41**; failed downloads: **48**; rejected: **48**; duplicates: **1**
-- New real vehicles: **9**; new Complete real: **0**; new Partial real: **9**
+- New Phase 2 GLBs in this release: **41**; newly acquired Phase 2 records: **41**; failed downloads: **48**; rejected: **48**; duplicates: **2**
+- New real vehicles: **9**; new Complete real: **2**; new Partial real: **7**
 - New brands: **2** (Lamborghini, Xiaomi); new generations: **0** (none)
-- Total verified bytes: **550373424**; Phase 2 new bytes: **217975012**
+- Total verified bytes: **535915624**; Phase 2 new bytes: **203517212**
 
 ## Failed/rejected entries
 
@@ -62,6 +62,7 @@ Generated: 2026-12-22T12:17:54Z · release tag: `global-vehicle-glb-v2`
 ## Duplicate detection
 
 - `github-jeanpx-glb-cars/2025_chevrolet_corvette_zr1-v1` duplicate_of `real-github-jeanpx-glb-cars-2025-chevrolet-corvette-zr1` (near_identical_geometry_and_identity)
+- `github-jeanpx-glb-cars/2025_chevrolet_corvette_zr1` duplicate_of `real-github-jeanpx-glb-cars-2025-chevrolet-corvette-zr1-v1` (near_identical_geometry_and_identity)
 
 ## Remaining gaps
 

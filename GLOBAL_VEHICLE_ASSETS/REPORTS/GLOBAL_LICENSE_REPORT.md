@@ -1,6 +1,6 @@
 # Global License Report
 
-Generated: 2026-12-22T12:17:54Z
+Generated: 2026-12-22T12:25:47Z
 
 ## Strict licence groups
 

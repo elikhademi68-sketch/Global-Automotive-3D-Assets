@@ -1,10 +1,10 @@
 # Global Vehicle Coverage Report
 
-Generated: 2026-12-22T12:17:54Z · evidence date: 2026-12-22
+Generated: 2026-12-22T12:25:47Z · evidence date: 2026-12-22
 
 - Total real vehicle models: **239**
-- Complete real vehicle models: **137**
-- Partial real vehicle models: **102**
+- Complete real vehicle models: **139**
+- Partial real vehicle models: **100**
 - Generic models (separate): **55**
 - Concept/fictional models (separate): **89**
 - Unique manufacturers: **43**
@@ -16,8 +16,8 @@ Generated: 2026-12-22T12:17:54Z · evidence date: 2026-12-22
 - Missing catalog vehicles: **3965** of **4138** catalog entries
 - Failed downloads: **48**
 - Broken asset URLs: **0** (verified by Release listing in CI)
-- Verified GLB bytes: **550373424** (524.88 MiB)
-- Phase 2 new real vehicles: **9** (Complete: **0**, Partial: **9**)
+- Verified GLB bytes: **535915624** (511.09 MiB)
+- Phase 2 new real vehicles: **9** (Complete: **2**, Partial: **7**)
 - Phase 2 new generic/concept: **32** / **0**
 
 ## Real vehicles by brand
@@ -104,10 +104,10 @@ Generated: 2026-12-22T12:17:54Z · evidence date: 2026-12-22
 
 | Classification | Models |
 | --- | ---: |
-| COMPLETE_REAL_VEHICLE | 137 |
+| COMPLETE_REAL_VEHICLE | 139 |
 | CONCEPT_VEHICLE | 89 |
 | GENERIC_VEHICLE | 55 |
-| PARTIAL_REAL_VEHICLE | 102 |
+| PARTIAL_REAL_VEHICLE | 100 |
 
 ## By licence group
 

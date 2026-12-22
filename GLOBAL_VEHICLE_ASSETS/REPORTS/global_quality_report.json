@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_on": "2026-12-22T12:17:54Z",
+  "generated_on": "2026-12-22T12:25:47Z",
   "counts": {
     "total_records": 383,
     "preserved_existing_records": 175,
@@ -9,8 +9,8 @@
     "new_phase2_records": 41,
     "new_phase2_from_previous_manifest": 0,
     "total_real_vehicle_models": 239,
-    "complete_real_vehicle_models": 137,
-    "partial_real_vehicle_models": 102,
+    "complete_real_vehicle_models": 139,
+    "partial_real_vehicle_models": 100,
     "generic_vehicle_models": 55,
     "concept_vehicle_models": 89,
     "unique_manufacturers": 43,
@@ -23,18 +23,18 @@
     "catalog_vehicles": 4138,
     "failed_downloads": 48,
     "broken_asset_urls": 0,
-    "verified_glb_bytes": 550373424,
-    "verified_glb_bytes_mb": 524.88,
+    "verified_glb_bytes": 535915624,
+    "verified_glb_bytes_mb": 511.09,
     "valid_glb_files": 383,
     "low_poly_real_vehicles": 18,
     "game_ready_vehicles": 25,
     "phase2_new_records": 41,
     "phase2_new_real_vehicle_models": 9,
-    "phase2_new_complete_real_vehicle_models": 0,
-    "phase2_new_partial_real_vehicle_models": 9,
+    "phase2_new_complete_real_vehicle_models": 2,
+    "phase2_new_partial_real_vehicle_models": 7,
     "phase2_new_generic_vehicle_models": 32,
     "phase2_new_concept_vehicle_models": 0,
-    "phase2_new_glb_bytes": 217975012,
+    "phase2_new_glb_bytes": 203517212,
     "phase2_new_brands": 2,
     "phase2_new_generations": 0,
     "phase2_new_real_brands_list": [
@@ -43,7 +43,7 @@
     ],
     "phase2_new_generations_list": [],
     "phase2_rejected": 48,
-    "phase2_duplicates": 1,
+    "phase2_duplicates": 2,
     "phase2_failed_downloads": 48,
     "phase2_commercial_allowed": 28,
     "phase2_non_commercial_only": 0,
@@ -53,11 +53,12 @@
     "previous_total_records": 342,
     "previous_verified_glb_bytes": 332398412,
     "previous_new_global_v1_records": 167,
-    "duplicate_files": 1
+    "duplicate_files": 2
   },
   "by_quality_grade": {
     "not_scored_legacy": 342,
-    "good": 13,
+    "excellent": 2,
+    "good": 11,
     "low": 28
   },
   "files": [
@@ -15495,6 +15496,75 @@
       "storage": "github_release"
     },
     {
+      "vehicle_id": "real-github-jeanpx-glb-cars-2025-chevrolet-corvette-zr1-v1",
+      "filename": "CHEVROLET_CORVETTE_ZR1_2025_V1.glb",
+      "source_id": "github-jeanpx-glb-cars",
+      "classification": "COMPLETE_REAL_VEHICLE",
+      "classifications": [
+        "COMPLETE_REAL_VEHICLE"
+      ],
+      "quality_grade": "excellent",
+      "strict_complete_checks": {
+        "glb_container_valid": true,
+        "geometry_valid": true,
+        "triangles_minimum": true,
+        "bounding_box_plausible_car_size": true,
+        "vehicle_scale_meters": true,
+        "geometry_dimensions_positive": true,
+        "body_parts": true,
+        "wheels_tires": true,
+        "major_exterior_parts": true,
+        "textures_or_materials": true,
+        "render_performance_budget": true
+      },
+      "complete_validation": {
+        "applicable": true,
+        "all_checks_passed": true,
+        "checks": {
+          "glb_container_valid": true,
+          "geometry_valid": true,
+          "triangles_minimum": true,
+          "bounding_box_plausible_car_size": true,
+          "vehicle_scale_meters": true,
+          "geometry_dimensions_positive": true,
+          "body_parts": true,
+          "wheels_tires": true,
+          "major_exterior_parts": true,
+          "textures_or_materials": true,
+          "render_performance_budget": true
+        },
+        "note": "Phase 2 strict geometry/part/texture validation."
+      },
+      "triangle_count": 372660,
+      "mesh_count": 978,
+      "material_count": 29,
+      "texture_count": 48,
+      "bounding_box": {
+        "dimensions_m": [
+          2.1468,
+          1.5645,
+          4.8948
+        ],
+        "max_dimension": 4.8948,
+        "unit_guess": "meters",
+        "plausible_car_size": true,
+        "bounds_min": [
+          -1.073380947113037,
+          -0.3529370129108429,
+          -2.5109870433807373
+        ],
+        "bounds_max": [
+          1.073380947113037,
+          1.2115809917449951,
+          2.383815050125122
+        ]
+      },
+      "sha256": "fb3fee9785d5bd4f33962104297bde80ed8b72f2ed43821d48933fee6fcd2b1b",
+      "size_bytes": 5277424,
+      "x_ray_ready": false,
+      "storage": "github_release"
+    },
+    {
       "vehicle_id": "real-github-guoxk-me-car-model-yu7",
       "filename": "XIAOMI_YU7_YEAR_UNKNOWN_UNSPECIFIED.glb",
       "source_id": "github-guoxk-me-car-model",
@@ -15633,75 +15703,6 @@
       "storage": "github_release"
     },
     {
-      "vehicle_id": "real-github-jeanpx-glb-cars-2025-chevrolet-corvette-zr1",
-      "filename": "CHEVROLET_CORVETTE_ZR1_2025_UNSPECIFIED.glb",
-      "source_id": "github-jeanpx-glb-cars",
-      "classification": "PARTIAL_REAL_VEHICLE",
-      "classifications": [
-        "PARTIAL_REAL_VEHICLE"
-      ],
-      "quality_grade": "good",
-      "strict_complete_checks": {
-        "glb_container_valid": true,
-        "geometry_valid": true,
-        "triangles_minimum": true,
-        "bounding_box_plausible_car_size": true,
-        "vehicle_scale_meters": true,
-        "geometry_dimensions_positive": true,
-        "body_parts": false,
-        "wheels_tires": true,
-        "major_exterior_parts": true,
-        "textures_or_materials": true,
-        "render_performance_budget": true
-      },
-      "complete_validation": {
-        "applicable": true,
-        "all_checks_passed": false,
-        "checks": {
-          "glb_container_valid": true,
-          "geometry_valid": true,
-          "triangles_minimum": true,
-          "bounding_box_plausible_car_size": true,
-          "vehicle_scale_meters": true,
-          "geometry_dimensions_positive": true,
-          "body_parts": false,
-          "wheels_tires": true,
-          "major_exterior_parts": true,
-          "textures_or_materials": true,
-          "render_performance_budget": true
-        },
-        "note": "Phase 2 strict geometry/part/texture validation."
-      },
-      "triangle_count": 372660,
-      "mesh_count": 978,
-      "material_count": 29,
-      "texture_count": 48,
-      "bounding_box": {
-        "dimensions_m": [
-          2.1468,
-          1.5645,
-          4.8948
-        ],
-        "max_dimension": 4.8948,
-        "unit_guess": "meters",
-        "plausible_car_size": true,
-        "bounds_min": [
-          -1.073380947113037,
-          -0.3529370129108429,
-          -2.5109870433807373
-        ],
-        "bounds_max": [
-          1.073380947113037,
-          1.2115809917449951,
-          2.383815050125122
-        ]
-      },
-      "sha256": "da89d4a0f0ccb2023623d4a001685b606a898c4bee71e61c7a2715efcf76d0be",
-      "size_bytes": 19735224,
-      "x_ray_ready": false,
-      "storage": "github_release"
-    },
-    {
       "vehicle_id": "real-github-sebastianvasquezechavarria1234-car-showcase-3d-three-js-mustanggt3-77",
       "filename": "FORD_MUSTANG_GT3_77_YEAR_UNKNOWN_UNSPECIFIED.glb",
       "source_id": "github-sebastianvasquezechavarria1234-car-showcase-3d-three-js",
@@ -15774,11 +15775,11 @@
       "vehicle_id": "real-github-adambit27-3d-ferrari-spyder-car-model-glb-2021-ferrari-sf90-spider",
       "filename": "FERRARI_SF90_SPIDER_2021_UNSPECIFIED.glb",
       "source_id": "github-adambit27-3d-ferrari-spyder-car-model-glb",
-      "classification": "PARTIAL_REAL_VEHICLE",
+      "classification": "COMPLETE_REAL_VEHICLE",
       "classifications": [
-        "PARTIAL_REAL_VEHICLE"
+        "COMPLETE_REAL_VEHICLE"
       ],
-      "quality_grade": "good",
+      "quality_grade": "excellent",
       "strict_complete_checks": {
         "glb_container_valid": true,
         "geometry_valid": true,
@@ -15786,7 +15787,7 @@
         "bounding_box_plausible_car_size": true,
         "vehicle_scale_meters": true,
         "geometry_dimensions_positive": true,
-        "body_parts": false,
+        "body_parts": true,
         "wheels_tires": true,
         "major_exterior_parts": true,
         "textures_or_materials": true,
@@ -15794,7 +15795,7 @@
       },
       "complete_validation": {
         "applicable": true,
-        "all_checks_passed": false,
+        "all_checks_passed": true,
         "checks": {
           "glb_container_valid": true,
           "geometry_valid": true,
@@ -15802,7 +15803,7 @@
           "bounding_box_plausible_car_size": true,
           "vehicle_scale_meters": true,
           "geometry_dimensions_positive": true,
-          "body_parts": false,
+          "body_parts": true,
           "wheels_tires": true,
           "major_exterior_parts": true,
           "textures_or_materials": true,

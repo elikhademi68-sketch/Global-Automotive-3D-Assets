@@ -1,21 +1,22 @@
 # Global GLB Quality Report
 
-Generated: 2026-12-22T12:17:54Z
+Generated: 2026-12-22T12:25:47Z
 
 - Validated GLB files: **383**
-- Complete real: **137**
-- Partial real: **102**
+- Complete real: **139**
+- Partial real: **100**
 - Generic: **55**; Concept/fictional: **89**
 - Low-poly real tag: **18**; Game-ready tag: **25**
 - X-Ray Ready: **0** (internal parts not separated yet)
-- Verified bytes: **550373424**
-- Phase 2 new real Complete/Partial: **0** / **9**
+- Verified bytes: **535915624**
+- Phase 2 new real Complete/Partial: **2** / **7**
 
 ## Quality grades
 
 | Grade | Models |
 | --- | ---: |
-| good | 13 |
+| excellent | 2 |
+| good | 11 |
 | low | 28 |
 | not_scored_legacy | 342 |
 

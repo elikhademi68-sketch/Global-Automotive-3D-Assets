@@ -1,11 +1,11 @@
 # Global Vehicle Discovery Report
 
-Generated: 2026-12-22T12:17:54Z
+Generated: 2026-12-22T12:25:47Z
 
 - Raw candidates discovered: **257**
 - Source checks recorded: **32**
-- Phase 2 identified candidates: **90**
-- Phase 2 candidates skipped as already present: **167**
+- Phase 2 identified candidates: **49**
+- Phase 2 candidates skipped as already present: **208**
 - Phase 2 new records acquired: **41**
 - New real vehicles: **9**; new generic: **32**; new concept: **0**
 
