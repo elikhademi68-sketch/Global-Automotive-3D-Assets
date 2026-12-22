@@ -1,6 +1,6 @@
 # Milestone 2 — Real Vehicle GLB Acquisition & GitHub Integration
 
-Generated: 2026-12-22T09:22:44Z · evidence date: 2026-12-22
+Generated: 2026-12-22T09:27:36Z · evidence date: 2026-12-22
 
 This report is generated from the committed manifest and the files in the repository. A model is **Complete Vehicle Model** only when its downloaded bytes passed SHA-256 verification, parsed as a valid GLB with usable geometry, and have a plausible car bounding box. **X-Ray Ready** is still **not claimed**: the internal parts were not separated in this milestone.
 
@@ -22,7 +22,7 @@ This report is generated from the committed manifest and the files in the reposi
 ## 3. GLB files actually downloaded
 
 - GLB files acquired and validated: **175**.
-- Newly downloaded in the last run: **64**; skipped because already present: **111**.
+- Newly downloaded in the last run: **0**; skipped because already present: **175**.
 - Total acquired bytes: **285138792** (271.93 MiB).
 
 ## 4. Converted files

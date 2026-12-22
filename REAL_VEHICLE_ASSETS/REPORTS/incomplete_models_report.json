@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_on": "2026-12-22T09:22:44Z",
+  "generated_on": "2026-12-22T09:27:36Z",
   "count": 73,
   "note": "Partial Vehicle Models are real files that fail the complete threshold (triangles or car-size bounds); they are never counted as Complete.",
   "models": [
@@ -129,6 +129,99 @@
       "x_ray_ready": false
     },
     {
+      "vehicle_id": "real-kia-ev6",
+      "filename": "KIA_EV6_2022_UNSPECIFIED.glb",
+      "brand": "Kia",
+      "model": "ev6",
+      "partial_reasons": [
+        "bounding box is not a plausible car size or is missing"
+      ],
+      "triangle_count": 365532,
+      "bounding_box": {
+        "dimensions_m": [
+          533.4901,
+          223.7225,
+          469.7497
+        ],
+        "max_dimension": 533.4901,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -227.19766235351562,
+          -67.13986206054688,
+          -235.72715759277344
+        ],
+        "bounds_max": [
+          306.2924499511719,
+          156.5826873779297,
+          234.02255249023438
+        ]
+      },
+      "x_ray_ready": false
+    },
+    {
+      "vehicle_id": "real-kia-niro",
+      "filename": "KIA_NIRO_2024_UNSPECIFIED.glb",
+      "brand": "Kia",
+      "model": "niro",
+      "partial_reasons": [
+        "bounding box is not a plausible car size or is missing"
+      ],
+      "triangle_count": 349549,
+      "bounding_box": {
+        "dimensions_m": [
+          181.128,
+          234.6862,
+          443.8555
+        ],
+        "max_dimension": 443.8555,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -90.5707015991211,
+          -76.63763427734375,
+          -218.80555725097656
+        ],
+        "bounds_max": [
+          90.55726623535156,
+          158.04852294921875,
+          225.04989624023438
+        ]
+      },
+      "x_ray_ready": false
+    },
+    {
+      "vehicle_id": "real-gm-captiva",
+      "filename": "CHEVROLET_CAPTIVA_2024_UNSPECIFIED.glb",
+      "brand": "Chevrolet",
+      "model": "captiva",
+      "partial_reasons": [
+        "bounding box is not a plausible car size or is missing"
+      ],
+      "triangle_count": 341959,
+      "bounding_box": {
+        "dimensions_m": [
+          356.081,
+          234.941,
+          465.8064
+        ],
+        "max_dimension": 465.8064,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -178.04049682617188,
+          -60.56640625,
+          -232.90798950195312
+        ],
+        "bounds_max": [
+          178.04049682617188,
+          174.37457275390625,
+          232.8983612060547
+        ]
+      },
+      "x_ray_ready": false
+    },
+    {
       "vehicle_id": "real-fiat-strada",
       "filename": "FIAT_STRADA_YEAR_UNKNOWN_UNSPECIFIED.glb",
       "brand": "Fiat",
@@ -186,6 +279,37 @@
           103.56659698486328,
           220.28765869140625,
           189.469970703125
+        ]
+      },
+      "x_ray_ready": false
+    },
+    {
+      "vehicle_id": "real-kia-picanto",
+      "filename": "KIA_PICANTO_2024_UNSPECIFIED.glb",
+      "brand": "Kia",
+      "model": "picanto",
+      "partial_reasons": [
+        "bounding box is not a plausible car size or is missing"
+      ],
+      "triangle_count": 300247,
+      "bounding_box": {
+        "dimensions_m": [
+          260.1965,
+          218.7545,
+          359.8706
+        ],
+        "max_dimension": 359.8706,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -95.07063293457031,
+          -68.57086181640625,
+          -194.7899932861328
+        ],
+        "bounds_max": [
+          165.12582397460938,
+          150.18365478515625,
+          165.08059692382812
         ]
       },
       "x_ray_ready": false
@@ -341,6 +465,37 @@
           29.552387237548828,
           87.81037902832031,
           60.64396286010742
+        ]
+      },
+      "x_ray_ready": false
+    },
+    {
+      "vehicle_id": "real-gm-equinox",
+      "filename": "CHEVROLET_EQUINOX_2018_UNSPECIFIED.glb",
+      "brand": "Chevrolet",
+      "model": "equinox",
+      "partial_reasons": [
+        "bounding box is not a plausible car size or is missing"
+      ],
+      "triangle_count": 220271,
+      "bounding_box": {
+        "dimensions_m": [
+          183.573,
+          231.8139,
+          456.9504
+        ],
+        "max_dimension": 456.9504,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -91.78649139404297,
+          -64.98187255859375,
+          -228.23690795898438
+        ],
+        "bounds_max": [
+          91.78649139404297,
+          166.8320770263672,
+          228.71347045898438
         ]
       },
       "x_ray_ready": false
@@ -532,6 +687,37 @@
       "x_ray_ready": false
     },
     {
+      "vehicle_id": "real-vw-jetta",
+      "filename": "VOLKSWAGEN_JETTA_2019_UNSPECIFIED.glb",
+      "brand": "Volkswagen",
+      "model": "jetta",
+      "partial_reasons": [
+        "bounding box is not a plausible car size or is missing"
+      ],
+      "triangle_count": 167078,
+      "bounding_box": {
+        "dimensions_m": [
+          201.2998,
+          196.6789,
+          578.8273
+        ],
+        "max_dimension": 578.8273,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -89.3201675415039,
+          -54.89044952392578,
+          -234.9196014404297
+        ],
+        "bounds_max": [
+          111.97964477539062,
+          141.7884063720703,
+          343.90771484375
+        ]
+      },
+      "x_ray_ready": false
+    },
+    {
       "vehicle_id": "real-gm-vectra",
       "filename": "CHEVROLET_VECTRA_YEAR_UNKNOWN_UNSPECIFIED.glb",
       "brand": "Chevrolet",
@@ -558,6 +744,68 @@
           27.106700897216797,
           18.86009979248047,
           5.990970134735107
+        ]
+      },
+      "x_ray_ready": false
+    },
+    {
+      "vehicle_id": "real-vw-tiguan",
+      "filename": "VOLKSWAGEN_TIGUAN_2024_UNSPECIFIED.glb",
+      "brand": "Volkswagen",
+      "model": "tiguan",
+      "partial_reasons": [
+        "bounding box is not a plausible car size or is missing"
+      ],
+      "triangle_count": 163245,
+      "bounding_box": {
+        "dimensions_m": [
+          15.0478,
+          2.3678,
+          4.7224
+        ],
+        "max_dimension": 15.0478,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -7.523923873901367,
+          -0.6659679412841797,
+          -2.360990047454834
+        ],
+        "bounds_max": [
+          7.523923873901367,
+          1.701882004737854,
+          2.361361026763916
+        ]
+      },
+      "x_ray_ready": false
+    },
+    {
+      "vehicle_id": "real-gm-tracker",
+      "filename": "CHEVROLET_TRACKER_2022_UNSPECIFIED.glb",
+      "brand": "Chevrolet",
+      "model": "tracker",
+      "partial_reasons": [
+        "bounding box is not a plausible car size or is missing"
+      ],
+      "triangle_count": 161829,
+      "bounding_box": {
+        "dimensions_m": [
+          431.8152,
+          208.9409,
+          161.5178
+        ],
+        "max_dimension": 431.8152,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -180.6751708984375,
+          -104.47047424316406,
+          -0.07328090071678162
+        ],
+        "bounds_max": [
+          251.14004516601562,
+          104.4704360961914,
+          161.44451904296875
         ]
       },
       "x_ray_ready": false
@@ -620,6 +868,37 @@
           196.5518035888672,
           89.88909149169922,
           70.79761505126953
+        ]
+      },
+      "x_ray_ready": false
+    },
+    {
+      "vehicle_id": "real-bentley-bentayga",
+      "filename": "BENTLEY_BENTAYGA_2018_UNSPECIFIED.glb",
+      "brand": "Bentley",
+      "model": "bentayga",
+      "partial_reasons": [
+        "bounding box is not a plausible car size or is missing"
+      ],
+      "triangle_count": 158926,
+      "bounding_box": {
+        "dimensions_m": [
+          5.6966,
+          4.723,
+          13.0358
+        ],
+        "max_dimension": 13.0358,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -2.848299980163574,
+          -0.9970059990882874,
+          -6.682052135467529
+        ],
+        "bounds_max": [
+          2.848299980163574,
+          3.7260279655456543,
+          6.3537750244140625
         ]
       },
       "x_ray_ready": false
@@ -713,6 +992,37 @@
           7.945382118225098,
           9.498641967773438,
           3.5588040351867676
+        ]
+      },
+      "x_ray_ready": false
+    },
+    {
+      "vehicle_id": "real-vw-gol",
+      "filename": "VOLKSWAGEN_GOL_1980_UNSPECIFIED.glb",
+      "brand": "Volkswagen",
+      "model": "gol",
+      "partial_reasons": [
+        "bounding box is not a plausible car size or is missing"
+      ],
+      "triangle_count": 152323,
+      "bounding_box": {
+        "dimensions_m": [
+          7.0742,
+          9.743,
+          5.765
+        ],
+        "max_dimension": 9.743,
+        "unit_guess": "meters",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -0.9395361542701721,
+          -0.7304812073707581,
+          -3.1892895698547363
+        ],
+        "bounds_max": [
+          6.134662628173828,
+          9.01253890991211,
+          2.575740098953247
         ]
       },
       "x_ray_ready": false
@@ -966,6 +1276,68 @@
       "x_ray_ready": false
     },
     {
+      "vehicle_id": "real-nissan-kicks",
+      "filename": "NISSAN_KICKS_2021_UNSPECIFIED.glb",
+      "brand": "Nissan",
+      "model": "kicks",
+      "partial_reasons": [
+        "bounding box is not a plausible car size or is missing"
+      ],
+      "triangle_count": 145083,
+      "bounding_box": {
+        "dimensions_m": [
+          310.0354,
+          230.9934,
+          428.9395
+        ],
+        "max_dimension": 428.9395,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -221.39297485351562,
+          -67.7546615600586,
+          -214.4697265625
+        ],
+        "bounds_max": [
+          88.64240264892578,
+          163.23876953125,
+          214.4697265625
+        ]
+      },
+      "x_ray_ready": false
+    },
+    {
+      "vehicle_id": "real-byd-atto-3",
+      "filename": "BYD_ATTO_3_2024_UNSPECIFIED.glb",
+      "brand": "BYD",
+      "model": "atto 3",
+      "partial_reasons": [
+        "bounding box is not a plausible car size or is missing"
+      ],
+      "triangle_count": 144375,
+      "bounding_box": {
+        "dimensions_m": [
+          205.7461,
+          161.6272,
+          439.4535
+        ],
+        "max_dimension": 439.4535,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -102.87303161621094,
+          -3.4300479888916016,
+          -219.0086669921875
+        ],
+        "bounds_max": [
+          102.87303161621094,
+          158.19717407226562,
+          220.4448699951172
+        ]
+      },
+      "x_ray_ready": false
+    },
+    {
       "vehicle_id": "real-nissan-x-trail",
       "filename": "NISSAN_X_TRAIL_2023_UNSPECIFIED.glb",
       "brand": "Nissan",
@@ -1028,6 +1400,37 @@
       "x_ray_ready": false
     },
     {
+      "vehicle_id": "real-byd-seal",
+      "filename": "BYD_SEAL_2024_UNSPECIFIED.glb",
+      "brand": "BYD",
+      "model": "seal",
+      "partial_reasons": [
+        "bounding box is not a plausible car size or is missing"
+      ],
+      "triangle_count": 136564,
+      "bounding_box": {
+        "dimensions_m": [
+          211.3241,
+          146.3072,
+          475.9033
+        ],
+        "max_dimension": 475.9033,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -105.66204071044922,
+          -3.3751449584960938,
+          -238.4605712890625
+        ],
+        "bounds_max": [
+          105.66204071044922,
+          142.93203735351562,
+          237.44273376464844
+        ]
+      },
+      "x_ray_ready": false
+    },
+    {
       "vehicle_id": "real-peugeot-206",
       "filename": "PEUGEOT_206_YEAR_UNKNOWN_UNSPECIFIED.glb",
       "brand": "Peugeot",
@@ -1054,6 +1457,68 @@
           283.833251953125,
           7.830242156982422,
           10.936426162719727
+        ]
+      },
+      "x_ray_ready": false
+    },
+    {
+      "vehicle_id": "real-ford-courier",
+      "filename": "FORD_COURIER_2025_UNSPECIFIED.glb",
+      "brand": "Ford",
+      "model": "courier",
+      "partial_reasons": [
+        "bounding box is not a plausible car size or is missing"
+      ],
+      "triangle_count": 128756,
+      "bounding_box": {
+        "dimensions_m": [
+          202.5729,
+          193.5436,
+          443.1804
+        ],
+        "max_dimension": 443.1804,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -101.28643798828125,
+          0.4800260066986084,
+          -225.57986450195312
+        ],
+        "bounds_max": [
+          101.28643798828125,
+          194.0236053466797,
+          217.60049438476562
+        ]
+      },
+      "x_ray_ready": false
+    },
+    {
+      "vehicle_id": "real-hyundai-santa-fe",
+      "filename": "HYUNDAI_SANTA_FE_2020_UNSPECIFIED.glb",
+      "brand": "Hyundai",
+      "model": "santa fe",
+      "partial_reasons": [
+        "bounding box is not a plausible car size or is missing"
+      ],
+      "triangle_count": 125580,
+      "bounding_box": {
+        "dimensions_m": [
+          464.5458,
+          165.1508,
+          206.4538
+        ],
+        "max_dimension": 464.5458,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -254.5988006591797,
+          1.5136995315551758,
+          -103.22699737548828
+        ],
+        "bounds_max": [
+          209.94699096679688,
+          166.66453552246094,
+          103.22682189941406
         ]
       },
       "x_ray_ready": false
@@ -1183,6 +1648,37 @@
       "x_ray_ready": false
     },
     {
+      "vehicle_id": "real-nissan-leaf",
+      "filename": "NISSAN_LEAF_2023_UNSPECIFIED.glb",
+      "brand": "Nissan",
+      "model": "leaf",
+      "partial_reasons": [
+        "bounding box is not a plausible car size or is missing"
+      ],
+      "triangle_count": 104055,
+      "bounding_box": {
+        "dimensions_m": [
+          20.4588,
+          15.9223,
+          44.7957
+        ],
+        "max_dimension": 44.7957,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -10.229390144348145,
+          -0.06025499850511551,
+          -22.44141387939453
+        ],
+        "bounds_max": [
+          10.229390144348145,
+          15.861997604370117,
+          22.354291915893555
+        ]
+      },
+      "x_ray_ready": false
+    },
+    {
       "vehicle_id": "real-renault-sandero",
       "filename": "RENAULT_SANDERO_2000_UNSPECIFIED.glb",
       "brand": "Renault",
@@ -1302,6 +1798,37 @@
           22.9591064453125,
           4.146389007568359,
           2.1065673828125
+        ]
+      },
+      "x_ray_ready": false
+    },
+    {
+      "vehicle_id": "real-peugeot-3008",
+      "filename": "PEUGEOT_3008_2008_UNSPECIFIED.glb",
+      "brand": "Peugeot",
+      "model": "3008",
+      "partial_reasons": [
+        "bounding box is not a plausible car size or is missing"
+      ],
+      "triangle_count": 52108,
+      "bounding_box": {
+        "dimensions_m": [
+          442.9605,
+          209.6544,
+          138.762
+        ],
+        "max_dimension": 442.9605,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -221.480224609375,
+          -104.82722473144531,
+          -69.38102722167969
+        ],
+        "bounds_max": [
+          221.48023986816406,
+          104.82722473144531,
+          69.38101959228516
         ]
       },
       "x_ray_ready": false
@@ -1555,6 +2082,37 @@
       "x_ray_ready": false
     },
     {
+      "vehicle_id": "real-nissan-gt-r",
+      "filename": "NISSAN_GT_R_1989_UNSPECIFIED.glb",
+      "brand": "Nissan",
+      "model": "gt r",
+      "partial_reasons": [
+        "bounding box is not a plausible car size or is missing"
+      ],
+      "triangle_count": 24612,
+      "bounding_box": {
+        "dimensions_m": [
+          4.3815,
+          10.4255,
+          2.9544
+        ],
+        "max_dimension": 10.4255,
+        "unit_guess": "unknown",
+        "plausible_car_size": false,
+        "bounds_min": [
+          -2.1907529830932617,
+          -5.33552885055542,
+          -0.03012399934232235
+        ],
+        "bounds_max": [
+          2.1907529830932617,
+          5.089969158172607,
+          2.9242289066314697
+        ]
+      },
+      "x_ray_ready": false
+    },
+    {
       "vehicle_id": "real-ford-edge",
       "filename": "FORD_EDGE_YEAR_UNKNOWN_UNSPECIFIED.glb",
       "brand": "Ford",
@@ -1705,564 +2263,6 @@
           1.9861276149749756,
           4.136849403381348,
           7.8274617195129395
-        ]
-      },
-      "x_ray_ready": false
-    },
-    {
-      "vehicle_id": "real-kia-ev6",
-      "filename": "KIA_EV6_2022_UNSPECIFIED.glb",
-      "brand": "Kia",
-      "model": "ev6",
-      "partial_reasons": [
-        "bounding box is not a plausible car size or is missing"
-      ],
-      "triangle_count": 365532,
-      "bounding_box": {
-        "dimensions_m": [
-          533.4901,
-          223.7225,
-          469.7497
-        ],
-        "max_dimension": 533.4901,
-        "unit_guess": "unknown",
-        "plausible_car_size": false,
-        "bounds_min": [
-          -227.19766235351562,
-          -67.13986206054688,
-          -235.72715759277344
-        ],
-        "bounds_max": [
-          306.2924499511719,
-          156.5826873779297,
-          234.02255249023438
-        ]
-      },
-      "x_ray_ready": false
-    },
-    {
-      "vehicle_id": "real-kia-niro",
-      "filename": "KIA_NIRO_2024_UNSPECIFIED.glb",
-      "brand": "Kia",
-      "model": "niro",
-      "partial_reasons": [
-        "bounding box is not a plausible car size or is missing"
-      ],
-      "triangle_count": 349549,
-      "bounding_box": {
-        "dimensions_m": [
-          181.128,
-          234.6862,
-          443.8555
-        ],
-        "max_dimension": 443.8555,
-        "unit_guess": "unknown",
-        "plausible_car_size": false,
-        "bounds_min": [
-          -90.5707015991211,
-          -76.63763427734375,
-          -218.80555725097656
-        ],
-        "bounds_max": [
-          90.55726623535156,
-          158.04852294921875,
-          225.04989624023438
-        ]
-      },
-      "x_ray_ready": false
-    },
-    {
-      "vehicle_id": "real-gm-captiva",
-      "filename": "CHEVROLET_CAPTIVA_2024_UNSPECIFIED.glb",
-      "brand": "Chevrolet",
-      "model": "captiva",
-      "partial_reasons": [
-        "bounding box is not a plausible car size or is missing"
-      ],
-      "triangle_count": 341959,
-      "bounding_box": {
-        "dimensions_m": [
-          356.081,
-          234.941,
-          465.8064
-        ],
-        "max_dimension": 465.8064,
-        "unit_guess": "unknown",
-        "plausible_car_size": false,
-        "bounds_min": [
-          -178.04049682617188,
-          -60.56640625,
-          -232.90798950195312
-        ],
-        "bounds_max": [
-          178.04049682617188,
-          174.37457275390625,
-          232.8983612060547
-        ]
-      },
-      "x_ray_ready": false
-    },
-    {
-      "vehicle_id": "real-kia-picanto",
-      "filename": "KIA_PICANTO_2024_UNSPECIFIED.glb",
-      "brand": "Kia",
-      "model": "picanto",
-      "partial_reasons": [
-        "bounding box is not a plausible car size or is missing"
-      ],
-      "triangle_count": 300247,
-      "bounding_box": {
-        "dimensions_m": [
-          260.1965,
-          218.7545,
-          359.8706
-        ],
-        "max_dimension": 359.8706,
-        "unit_guess": "unknown",
-        "plausible_car_size": false,
-        "bounds_min": [
-          -95.07063293457031,
-          -68.57086181640625,
-          -194.7899932861328
-        ],
-        "bounds_max": [
-          165.12582397460938,
-          150.18365478515625,
-          165.08059692382812
-        ]
-      },
-      "x_ray_ready": false
-    },
-    {
-      "vehicle_id": "real-gm-equinox",
-      "filename": "CHEVROLET_EQUINOX_2018_UNSPECIFIED.glb",
-      "brand": "Chevrolet",
-      "model": "equinox",
-      "partial_reasons": [
-        "bounding box is not a plausible car size or is missing"
-      ],
-      "triangle_count": 220271,
-      "bounding_box": {
-        "dimensions_m": [
-          183.573,
-          231.8139,
-          456.9504
-        ],
-        "max_dimension": 456.9504,
-        "unit_guess": "unknown",
-        "plausible_car_size": false,
-        "bounds_min": [
-          -91.78649139404297,
-          -64.98187255859375,
-          -228.23690795898438
-        ],
-        "bounds_max": [
-          91.78649139404297,
-          166.8320770263672,
-          228.71347045898438
-        ]
-      },
-      "x_ray_ready": false
-    },
-    {
-      "vehicle_id": "real-vw-jetta",
-      "filename": "VOLKSWAGEN_JETTA_2019_UNSPECIFIED.glb",
-      "brand": "Volkswagen",
-      "model": "jetta",
-      "partial_reasons": [
-        "bounding box is not a plausible car size or is missing"
-      ],
-      "triangle_count": 167078,
-      "bounding_box": {
-        "dimensions_m": [
-          201.2998,
-          196.6789,
-          578.8273
-        ],
-        "max_dimension": 578.8273,
-        "unit_guess": "unknown",
-        "plausible_car_size": false,
-        "bounds_min": [
-          -89.3201675415039,
-          -54.89044952392578,
-          -234.9196014404297
-        ],
-        "bounds_max": [
-          111.97964477539062,
-          141.7884063720703,
-          343.90771484375
-        ]
-      },
-      "x_ray_ready": false
-    },
-    {
-      "vehicle_id": "real-vw-tiguan",
-      "filename": "VOLKSWAGEN_TIGUAN_2024_UNSPECIFIED.glb",
-      "brand": "Volkswagen",
-      "model": "tiguan",
-      "partial_reasons": [
-        "bounding box is not a plausible car size or is missing"
-      ],
-      "triangle_count": 163245,
-      "bounding_box": {
-        "dimensions_m": [
-          15.0478,
-          2.3678,
-          4.7224
-        ],
-        "max_dimension": 15.0478,
-        "unit_guess": "unknown",
-        "plausible_car_size": false,
-        "bounds_min": [
-          -7.523923873901367,
-          -0.6659679412841797,
-          -2.360990047454834
-        ],
-        "bounds_max": [
-          7.523923873901367,
-          1.701882004737854,
-          2.361361026763916
-        ]
-      },
-      "x_ray_ready": false
-    },
-    {
-      "vehicle_id": "real-gm-tracker",
-      "filename": "CHEVROLET_TRACKER_2022_UNSPECIFIED.glb",
-      "brand": "Chevrolet",
-      "model": "tracker",
-      "partial_reasons": [
-        "bounding box is not a plausible car size or is missing"
-      ],
-      "triangle_count": 161829,
-      "bounding_box": {
-        "dimensions_m": [
-          431.8152,
-          208.9409,
-          161.5178
-        ],
-        "max_dimension": 431.8152,
-        "unit_guess": "unknown",
-        "plausible_car_size": false,
-        "bounds_min": [
-          -180.6751708984375,
-          -104.47047424316406,
-          -0.07328090071678162
-        ],
-        "bounds_max": [
-          251.14004516601562,
-          104.4704360961914,
-          161.44451904296875
-        ]
-      },
-      "x_ray_ready": false
-    },
-    {
-      "vehicle_id": "real-bentley-bentayga",
-      "filename": "BENTLEY_BENTAYGA_2018_UNSPECIFIED.glb",
-      "brand": "Bentley",
-      "model": "bentayga",
-      "partial_reasons": [
-        "bounding box is not a plausible car size or is missing"
-      ],
-      "triangle_count": 158926,
-      "bounding_box": {
-        "dimensions_m": [
-          5.6966,
-          4.723,
-          13.0358
-        ],
-        "max_dimension": 13.0358,
-        "unit_guess": "unknown",
-        "plausible_car_size": false,
-        "bounds_min": [
-          -2.848299980163574,
-          -0.9970059990882874,
-          -6.682052135467529
-        ],
-        "bounds_max": [
-          2.848299980163574,
-          3.7260279655456543,
-          6.3537750244140625
-        ]
-      },
-      "x_ray_ready": false
-    },
-    {
-      "vehicle_id": "real-vw-gol",
-      "filename": "VOLKSWAGEN_GOL_1980_UNSPECIFIED.glb",
-      "brand": "Volkswagen",
-      "model": "gol",
-      "partial_reasons": [
-        "bounding box is not a plausible car size or is missing"
-      ],
-      "triangle_count": 152323,
-      "bounding_box": {
-        "dimensions_m": [
-          7.0742,
-          9.743,
-          5.765
-        ],
-        "max_dimension": 9.743,
-        "unit_guess": "meters",
-        "plausible_car_size": false,
-        "bounds_min": [
-          -0.9395361542701721,
-          -0.7304812073707581,
-          -3.1892895698547363
-        ],
-        "bounds_max": [
-          6.134662628173828,
-          9.01253890991211,
-          2.575740098953247
-        ]
-      },
-      "x_ray_ready": false
-    },
-    {
-      "vehicle_id": "real-nissan-kicks",
-      "filename": "NISSAN_KICKS_2021_UNSPECIFIED.glb",
-      "brand": "Nissan",
-      "model": "kicks",
-      "partial_reasons": [
-        "bounding box is not a plausible car size or is missing"
-      ],
-      "triangle_count": 145083,
-      "bounding_box": {
-        "dimensions_m": [
-          310.0354,
-          230.9934,
-          428.9395
-        ],
-        "max_dimension": 428.9395,
-        "unit_guess": "unknown",
-        "plausible_car_size": false,
-        "bounds_min": [
-          -221.39297485351562,
-          -67.7546615600586,
-          -214.4697265625
-        ],
-        "bounds_max": [
-          88.64240264892578,
-          163.23876953125,
-          214.4697265625
-        ]
-      },
-      "x_ray_ready": false
-    },
-    {
-      "vehicle_id": "real-byd-atto-3",
-      "filename": "BYD_ATTO_3_2024_UNSPECIFIED.glb",
-      "brand": "BYD",
-      "model": "atto 3",
-      "partial_reasons": [
-        "bounding box is not a plausible car size or is missing"
-      ],
-      "triangle_count": 144375,
-      "bounding_box": {
-        "dimensions_m": [
-          205.7461,
-          161.6272,
-          439.4535
-        ],
-        "max_dimension": 439.4535,
-        "unit_guess": "unknown",
-        "plausible_car_size": false,
-        "bounds_min": [
-          -102.87303161621094,
-          -3.4300479888916016,
-          -219.0086669921875
-        ],
-        "bounds_max": [
-          102.87303161621094,
-          158.19717407226562,
-          220.4448699951172
-        ]
-      },
-      "x_ray_ready": false
-    },
-    {
-      "vehicle_id": "real-byd-seal",
-      "filename": "BYD_SEAL_2024_UNSPECIFIED.glb",
-      "brand": "BYD",
-      "model": "seal",
-      "partial_reasons": [
-        "bounding box is not a plausible car size or is missing"
-      ],
-      "triangle_count": 136564,
-      "bounding_box": {
-        "dimensions_m": [
-          211.3241,
-          146.3072,
-          475.9033
-        ],
-        "max_dimension": 475.9033,
-        "unit_guess": "unknown",
-        "plausible_car_size": false,
-        "bounds_min": [
-          -105.66204071044922,
-          -3.3751449584960938,
-          -238.4605712890625
-        ],
-        "bounds_max": [
-          105.66204071044922,
-          142.93203735351562,
-          237.44273376464844
-        ]
-      },
-      "x_ray_ready": false
-    },
-    {
-      "vehicle_id": "real-ford-courier",
-      "filename": "FORD_COURIER_2025_UNSPECIFIED.glb",
-      "brand": "Ford",
-      "model": "courier",
-      "partial_reasons": [
-        "bounding box is not a plausible car size or is missing"
-      ],
-      "triangle_count": 128756,
-      "bounding_box": {
-        "dimensions_m": [
-          202.5729,
-          193.5436,
-          443.1804
-        ],
-        "max_dimension": 443.1804,
-        "unit_guess": "unknown",
-        "plausible_car_size": false,
-        "bounds_min": [
-          -101.28643798828125,
-          0.4800260066986084,
-          -225.57986450195312
-        ],
-        "bounds_max": [
-          101.28643798828125,
-          194.0236053466797,
-          217.60049438476562
-        ]
-      },
-      "x_ray_ready": false
-    },
-    {
-      "vehicle_id": "real-hyundai-santa-fe",
-      "filename": "HYUNDAI_SANTA_FE_2020_UNSPECIFIED.glb",
-      "brand": "Hyundai",
-      "model": "santa fe",
-      "partial_reasons": [
-        "bounding box is not a plausible car size or is missing"
-      ],
-      "triangle_count": 125580,
-      "bounding_box": {
-        "dimensions_m": [
-          464.5458,
-          165.1508,
-          206.4538
-        ],
-        "max_dimension": 464.5458,
-        "unit_guess": "unknown",
-        "plausible_car_size": false,
-        "bounds_min": [
-          -254.5988006591797,
-          1.5136995315551758,
-          -103.22699737548828
-        ],
-        "bounds_max": [
-          209.94699096679688,
-          166.66453552246094,
-          103.22682189941406
-        ]
-      },
-      "x_ray_ready": false
-    },
-    {
-      "vehicle_id": "real-nissan-leaf",
-      "filename": "NISSAN_LEAF_2023_UNSPECIFIED.glb",
-      "brand": "Nissan",
-      "model": "leaf",
-      "partial_reasons": [
-        "bounding box is not a plausible car size or is missing"
-      ],
-      "triangle_count": 104055,
-      "bounding_box": {
-        "dimensions_m": [
-          20.4588,
-          15.9223,
-          44.7957
-        ],
-        "max_dimension": 44.7957,
-        "unit_guess": "unknown",
-        "plausible_car_size": false,
-        "bounds_min": [
-          -10.229390144348145,
-          -0.06025499850511551,
-          -22.44141387939453
-        ],
-        "bounds_max": [
-          10.229390144348145,
-          15.861997604370117,
-          22.354291915893555
-        ]
-      },
-      "x_ray_ready": false
-    },
-    {
-      "vehicle_id": "real-peugeot-3008",
-      "filename": "PEUGEOT_3008_2008_UNSPECIFIED.glb",
-      "brand": "Peugeot",
-      "model": "3008",
-      "partial_reasons": [
-        "bounding box is not a plausible car size or is missing"
-      ],
-      "triangle_count": 52108,
-      "bounding_box": {
-        "dimensions_m": [
-          442.9605,
-          209.6544,
-          138.762
-        ],
-        "max_dimension": 442.9605,
-        "unit_guess": "unknown",
-        "plausible_car_size": false,
-        "bounds_min": [
-          -221.480224609375,
-          -104.82722473144531,
-          -69.38102722167969
-        ],
-        "bounds_max": [
-          221.48023986816406,
-          104.82722473144531,
-          69.38101959228516
-        ]
-      },
-      "x_ray_ready": false
-    },
-    {
-      "vehicle_id": "real-nissan-gt-r",
-      "filename": "NISSAN_GT_R_1989_UNSPECIFIED.glb",
-      "brand": "Nissan",
-      "model": "gt r",
-      "partial_reasons": [
-        "bounding box is not a plausible car size or is missing"
-      ],
-      "triangle_count": 24612,
-      "bounding_box": {
-        "dimensions_m": [
-          4.3815,
-          10.4255,
-          2.9544
-        ],
-        "max_dimension": 10.4255,
-        "unit_guess": "unknown",
-        "plausible_car_size": false,
-        "bounds_min": [
-          -2.1907529830932617,
-          -5.33552885055542,
-          -0.03012399934232235
-        ],
-        "bounds_max": [
-          2.1907529830932617,
-          5.089969158172607,
-          2.9242289066314697
         ]
       },
       "x_ray_ready": false
