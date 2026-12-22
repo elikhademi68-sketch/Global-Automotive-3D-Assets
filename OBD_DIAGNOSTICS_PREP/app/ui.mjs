@@ -595,10 +595,12 @@ export function mountUi(session, roots = {}) {
         h('div', { class: 'small soft mt4', text: t.how }),
         kv([['OBD request', t.obdRequest || '—'], ['Expected', t.expected || '—'], ['Source', t.source || '—']])
       ))) : h('div', { class: 'small muted', text: 'No next test is recorded yet.' })),
-      card('Evidence index', local.evidenceIndex && local.evidenceIndex.length ? h('div', { class: 'table-wrap' }, h('table', { class: 'data' },
-        h('thead', {}, h('tr', {}, ...['Evidence id', 'Type', 'Summary', 'When'].map((t) => h('th', { scope: 'col', text: t })))),
-        h('tbody', {}, ...local.evidenceIndex.map((e) => h('tr', {}, h('td', { class: 'mono', text: e.id }), h('td', { text: e.type }), h('td', { text: e.summary }), h('td', { class: 'small muted', text: formatTime(e.at) }))))
-      )) : h('div', { class: 'small muted', text: 'No evidence index.' }))
+      card('Evidence index', local.evidenceIndex && local.evidenceIndex.length
+        ? h('div', { class: 'table-wrap' }, h('table', { class: 'data' },
+          h('thead', {}, h('tr', {}, ...['Evidence id', 'Type', 'Summary', 'When'].map((t) => h('th', { scope: 'col', text: t })))),
+          h('tbody', {}, ...local.evidenceIndex.map((e) => h('tr', {}, h('td', { class: 'mono', text: e.id }), h('td', { text: e.type }), h('td', { text: e.summary }), h('td', { class: 'small muted', text: formatTime(e.at) }))))
+        ))
+        : h('div', { class: 'small muted', text: 'No evidence index.' }))
     );
   }
 
