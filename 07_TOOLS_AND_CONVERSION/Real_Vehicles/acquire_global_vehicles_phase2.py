@@ -139,6 +139,18 @@ def _previous_records() -> list[dict[str, Any]]:
     return [copy.deepcopy(r) for r in _previous_manifest().get("vehicles", []) if isinstance(r, dict)]
 
 
+def _base_previous_records(release_tag: str) -> list[dict[str, Any]]:
+    """Previous records excluding Phase 2 records already acquired for this release.
+
+    This keeps reruns idempotent: the current release's own records are revalidated
+    from the acquisition checkpoint instead of being treated as duplicates of the
+    previous baseline.
+    """
+    return [r for r in _previous_records()
+            if not (r.get("release_tag") == release_tag
+                    and r.get("asset_origin") == "global_expansion_phase2")]
+
+
 def _load_stage(path: Path, stage: str) -> dict[str, Any]:
     doc = load_json(path)
     if not isinstance(doc, dict):
@@ -391,7 +403,7 @@ def _stage_convert(args: argparse.Namespace, cp: dict[str, Any]) -> None:
         if key not in seen_rej:
             rejections.append(rej)
             seen_rej.add(key)
-    previous = _previous_records()
+    previous = _base_previous_records(args.release_tag)
     used_asset_ids, used_vehicle_ids, used_filenames = _record_asset_id_set(previous + records)
     by_key = {str(c.get("source_id")) + "/" + str(c.get("source_candidate_id")): c
               for c in licensed.get("candidates") or [] if isinstance(c, dict)}
@@ -463,9 +475,17 @@ def _stage_convert(args: argparse.Namespace, cp: dict[str, Any]) -> None:
 
 
 def _stage_dedupe(args: argparse.Namespace, cp: dict[str, Any]) -> None:
-    previous = _previous_records()
+    previous = _base_previous_records(args.release_tag)
     acquired = _load_stage(ACQUIRED_FILE, "convert")
-    accepted, duplicates, _unused = eng.deduplicate_new_records(previous, acquired.get("records") or [])
+    existing_duplicates = [x for x in acquired.get("duplicates") or [] if isinstance(x, dict)]
+    accepted, new_duplicates, _unused = eng.deduplicate_new_records(previous, acquired.get("records") or [])
+    # A rerun of already-accepted records must not erase duplicates rejected earlier.
+    duplicates_by_key: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for item in existing_duplicates + new_duplicates:
+        key = (str(item.get("source_id")), str(item.get("source_candidate_id")),
+               str(item.get("sha256") or item.get("duplicate_of")))
+        duplicates_by_key.setdefault(key, item)
+    duplicates = list(duplicates_by_key.values())
     acquired["records"] = accepted
     acquired["duplicates"] = duplicates
     acquired["generated_on"] = now_iso()
@@ -566,7 +586,7 @@ def _stage_validate(args: argparse.Namespace, cp: dict[str, Any]) -> None:
 
 def _stage_classify(args: argparse.Namespace, cp: dict[str, Any]) -> None:
     validated = _load_stage(VALIDATED_FILE, "validate")
-    previous = _previous_records()
+    previous = _base_previous_records(args.release_tag)
     new_records = [copy.deepcopy(r) for r in validated.get("records") or [] if isinstance(r, dict)]
     for r in new_records:
         is_real = r.get("real_production_vehicle") is True

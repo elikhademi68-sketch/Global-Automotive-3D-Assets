@@ -153,6 +153,7 @@ def validate(release_tag: str, staging_dir: Path | None) -> tuple[V, dict[str, A
     # Real Phase 2 expansion evidence.
     v.require(len(phase2_records) > 0, "phase2_has_new_records")
     v.require(len(new_real) > 0, "phase2_has_new_real_vehicles")
+    v.require(len(new_complete) > 0, "phase2_has_new_complete_real_vehicles")
     v.require(int(counts.get("phase2_new_real_vehicle_models") or 0) == len(new_real), "phase2_new_real_count")
     v.require(int(counts.get("phase2_new_complete_real_vehicle_models") or 0) == len(new_complete), "phase2_new_complete_count")
     v.require(int(counts.get("phase2_new_records") or 0) == len(phase2_records), "phase2_new_records_count")

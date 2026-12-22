@@ -88,6 +88,7 @@ class Phase2VehicleTest(unittest.TestCase):
     def test_phase2_real_expansion_is_actual(self) -> None:
         self.assertGreater(len(self.phase2_records), 0)
         self.assertGreater(len(self.phase2_real), 0)
+        self.assertGreater(self.counts["phase2_new_complete_real_vehicle_models"], 0)
         self.assertEqual(self.counts["phase2_new_real_vehicle_models"], len(self.phase2_real))
         self.assertEqual(self.counts["phase2_new_records"], len(self.phase2_records))
         self.assertEqual(self.counts["total_records"], len(self.records))

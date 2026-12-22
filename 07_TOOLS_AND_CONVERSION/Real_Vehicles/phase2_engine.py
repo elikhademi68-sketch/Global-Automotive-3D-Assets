@@ -423,7 +423,7 @@ def dimensions_in_meters(metrics: dict[str, Any]) -> list[float] | None:
 def strict_complete_checks(glb: Any, metrics: dict[str, Any], size_bytes: int) -> dict[str, Any]:
     joined = " ".join(base.norm_text(part) for part in getattr(glb, "parts", []) or [])
     parts = base.detect_parts(getattr(glb, "parts", []) or [])
-    body_tokens = ("body", "shell", "exterior", "coachwork", "chassis", "frame")
+    body_tokens = ("body", "shell", "exterior", "coachwork", "chassis", "frame", "base", "paint")
     wheel_tokens = ("wheel", "wheels", "tire", "tires", "tyre", "tyres", "rim")
     exterior_tokens = ("body", "window", "glass", "light", "lamp", "headlight", "taillight",
                        "door", "bumper", "hood", "bonnet", "mirror", "grille", "spoiler",
