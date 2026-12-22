@@ -150,10 +150,24 @@ python3 OBD_DIAGNOSTICS_PREP/tools/phase2_expand_dtc.py --obdex .phase2_cache/ob
 python3 OBD_DIAGNOSTICS_PREP/tools/phase2_build_compatibility_matrix.py
 python3 OBD_DIAGNOSTICS_PREP/tools/phase2_validate.py
 
-# Step 1 app wiring (standard library only)
+# OBD product architecture, Python tests, Node tests, syntax and live online retrieval/VIN decode
 python3 OBD_DIAGNOSTICS_PREP/tools/validate_app.py
 python3 -m unittest tests.test_diagnostics_app
+node --test tests/obd_product/*.test.mjs
+node OBD_DIAGNOSTICS_PREP/tools/live_online_check.mjs
+node scripts/build-site.js
 ```
+
+The final product CI run (job `157574405893` in
+[run 51036751526](https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51036751526),
+commit `121a882`) passed: 27/27 Node tests, 0 Node failures, 11 Python tests
+(including the architecture validator), JavaScript syntax check, live public
+NHTSA vPIC VIN decode and live public online retrieval (DuckDuckGo, NHTSA vPIC,
+NHTSA recalls, Wikipedia), and the slim site build (54.4 MB under the 100 MB
+limit). Live AI was skipped by the runner because `AI_API_KEY` is not set; the
+server returns `AI_KEY_MISSING` and the AI proxy path is covered by unit tests
+with a mock provider. The current verification details and remaining hardware
+blocker are in [`PRODUCT_DELIVERY_REPORT.md`](PRODUCT_DELIVERY_REPORT.md).
 
 The Phase 2 validation run passed with 12/12 schema checks, 0 errors and 0 warnings
 (the first run's only warning was the missing `phase2` section in the manifest;

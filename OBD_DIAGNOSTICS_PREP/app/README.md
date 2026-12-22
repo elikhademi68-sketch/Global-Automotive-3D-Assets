@@ -135,8 +135,14 @@ app: no 37-car fixed vehicle profile is loaded as current vehicle data.
 python3 OBD_DIAGNOSTICS_PREP/tools/validate_app.py
 python3 -m unittest tests.test_diagnostics_app
 node --test tests/obd_product/*.test.mjs
+node OBD_DIAGNOSTICS_PREP/tools/live_online_check.mjs
 node scripts/build-site.js
 ```
+
+`live_online_check.mjs` starts the product server in-process and verifies the
+real public NHTSA vPIC VIN decode and online technical retrieval providers over
+the network; it is not a vehicle or adapter test and it prints `LIVE AI SKIPPED`
+when `AI_API_KEY` is absent.
 
 `validate_app.py` checks architecture wiring and generic reference files.
 `tests/obd_product/` covers protocol decoding, transports, session lifecycle,
