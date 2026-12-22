@@ -4,6 +4,6 @@
   "private": true,
   "description": "Slim static site for the OBD-II diagnostics app, 3D asset viewer and garage simulator: npm run build writes dist/ with the HTML pages and JSON data only, so it stays under the 100 MB published-site limit (GLBs, preview images and photos load from the repository on main).",
   "scripts": {
-    "build": "node scripts/build-site.js"
+    "build": "node OBD_DIAGNOSTICS_PREP/tools/build_pwa_icons.mjs && node scripts/build-site.js"
   }
 }

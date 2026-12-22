@@ -17,6 +17,7 @@
 // Missing answers and provider failures stay explicit.
 
 import http from 'node:http';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
@@ -25,6 +26,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
+const PRODUCT_VERSION = '3.0.0';
 const MAX_BODY_BYTES = 262144;
 const DEFAULT_AI_BASE = 'https://api.openai.com/v1';
 const DEFAULT_AI_MODEL = 'gpt-4o-mini';
@@ -118,6 +120,86 @@ function securityHeaders(isHtml) {
   return base;
 }
 
+function requestHost(req) {
+  const xf = String(req.headers['x-forwarded-host'] || '').split(',')[0].trim();
+  return (xf || String(req.headers.host || '')).toLowerCase();
+}
+
+function normalizedOrigin(value) {
+  try {
+    const url = new URL(String(value || '').trim());
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+    return url.origin.toLowerCase();
+  } catch (err) {
+    return null;
+  }
+}
+
+function requestScheme(req) {
+  const xf = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
+  if (xf === 'https' || xf === 'http') return xf;
+  return req.socket && req.socket.encrypted ? 'https' : 'http';
+}
+
+function requestOrigin(req) {
+  return normalizedOrigin(requestScheme(req) + '://' + requestHost(req));
+}
+
+function allowedCorsOrigins(env) {
+  const raw = String(env.CORS_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
+  return { wildcard: raw.includes('*'), origins: raw.filter((s) => s !== '*').map(normalizedOrigin).filter(Boolean) };
+}
+
+export function isAllowedOrigin(req, env = process.env) {
+  const origin = normalizedOrigin(req.headers.origin);
+  if (!origin) return false;
+  if (origin === requestOrigin(req)) return true;
+  const allowed = allowedCorsOrigins(env);
+  return allowed.wildcard || allowed.origins.includes(origin);
+}
+
+// Opt-in CORS for the product API. The default is same-origin only; a separate
+// frontend origin must be named in CORS_ORIGINS. No wildcard credentials are
+// used (the product has no cookies or auth sessions), and keys are still only
+// sent in the documented request headers.
+export function corsHeaders(req, env = process.env) {
+  const raw = String(req.headers.origin || '').trim();
+  if (!raw) return {};
+  const origin = normalizedOrigin(raw);
+  if (!origin) return { Vary: 'Origin' };
+  const allowed = allowedCorsOrigins(env);
+  const same = origin === requestOrigin(req);
+  const allowedOrigin = (same || allowed.origins.includes(origin)) ? origin : (allowed.wildcard ? '*' : null);
+  if (!allowedOrigin) return { Vary: 'Origin' };
+  return {
+    'Access-Control-Allow-Origin': allowedOrigin,
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Accept, x-ai-key, x-ai-base-url, x-ai-model, x-ai-provider',
+    'Access-Control-Max-Age': '600',
+    Vary: 'Origin',
+  };
+}
+
+function logServerError(req, err, requestId = null) {
+  const status = err instanceof HttpError ? err.status : 500;
+  if (status < 500) return;
+  let pathname = 'unknown';
+  try { pathname = new URL(req.url || '/', 'http://localhost').pathname; } catch (e) { /* ignore */ }
+  const record = {
+    at: new Date().toISOString(),
+    level: 'error',
+    requestId,
+    method: req.method || 'GET',
+    path: pathname,
+    status,
+    code: err && err.code ? err.code : 'INTERNAL_ERROR',
+    message: cleanText(err && err.message ? err.message : String(err), 300),
+  };
+  // Only the generic failure fields are logged: never request bodies, headers,
+  // adapter commands or API keys.
+  console.error('[obd-product] ' + JSON.stringify(record));
+}
+
 function sendJson(res, status, body, extraHeaders = {}) {
   const text = JSON.stringify(body, null, 2) + '\n';
   res.writeHead(status, {
@@ -130,13 +212,12 @@ function sendJson(res, status, body, extraHeaders = {}) {
   res.end(text);
 }
 
-function sendError(res, err) {
+function sendError(res, err, extraHeaders = {}) {
   if (err instanceof HttpError) {
-    sendJson(res, err.status, { ok: false, error: { code: err.code, message: err.message, ...(err.detail ? { detail: err.detail } : {}) } });
+    sendJson(res, err.status, { ok: false, error: { code: err.code, message: err.message, ...(err.detail ? { detail: err.detail } : {}) } }, extraHeaders);
     return;
   }
-  console.error('request failed:', err && err.message ? err.message : err);
-  sendJson(res, 500, { ok: false, error: { code: 'INTERNAL_ERROR', message: 'The server could not complete this request.' } });
+  sendJson(res, 500, { ok: false, error: { code: 'INTERNAL_ERROR', message: 'The server could not complete this request.' } }, extraHeaders);
 }
 
 async function readJsonBody(req) {
@@ -841,11 +922,247 @@ async function retrieveKnowledge(payload, { fetchImpl, env }) {
   };
 }
 
+const KNOWLEDGE_HEALTH_PROBES = [
+  { id: 'nhtsa-vpic', name: 'NHTSA vPIC', url: 'https://vpic.nhtsa.dot.gov/api/vehicles/GetMakesForVehicleType/car?format=json' },
+  { id: 'nhtsa-recalls', name: 'NHTSA recalls', url: 'https://api.nhtsa.gov/recalls/recallsByVehicle?make=HONDA&model=Accord&modelYear=2003' },
+  { id: 'wikipedia', name: 'Wikipedia', url: 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=OBD-II&format=json&srlimit=1' },
+  { id: 'duckduckgo', name: 'DuckDuckGo Instant Answer', url: 'https://api.duckduckgo.com/?q=OBD-II&format=json&no_html=1' },
+];
+
+function providerHost(url) {
+  try { return new URL(url).hostname; } catch (err) { return null; }
+}
+
+function retryAfterFrom(res, text) {
+  let header = null;
+  try { header = res.headers && typeof res.headers.get === 'function' ? res.headers.get('retry-after') : (res.headers ? res.headers['retry-after'] : null); } catch (err) { header = null; }
+  let body = null;
+  try {
+    const parsed = JSON.parse(text);
+    body = parsed && parsed.error ? (parsed.error.retry_after ?? parsed.error.retryAfter) : null;
+  } catch (err) { body = null; }
+  return Number(header ?? body) || null;
+}
+
+function parseProviderObject(text) {
+  try {
+    const payload = JSON.parse(text);
+    const content = payload && payload.choices && payload.choices[0] && payload.choices[0].message ? payload.choices[0].message.content : null;
+    if (typeof content !== 'string') return { ok: false, reason: 'The provider reply has no message content.' };
+    try {
+      const obj = parseJsonFromModel(content);
+      return obj && typeof obj === 'object' && !Array.isArray(obj) ? { ok: true } : { ok: false, reason: 'The provider content was not a JSON object.' };
+    } catch (err) {
+      return { ok: false, reason: 'The provider content was not valid JSON.' };
+    }
+  } catch (err) {
+    return { ok: false, reason: 'The provider response was not JSON.' };
+  }
+}
+
+// Real provider probes for the Testing Dashboard. They send a tiny request
+// without any API key and report the actual HTTP result; a 403 Turnstile
+// requirement or 429 quota is reported as blocked/rate-limited, never as PASS.
+export async function probeAiProviders({ fetchImpl = globalThis.fetch, env = process.env, timeoutMs = 8000 } = {}) {
+  const providers = selectKeylessProviders(env);
+  const results = [];
+  for (const provider of providers) {
+    const started = Date.now();
+    const checkedAt = new Date().toISOString();
+    const base = { id: provider.id, name: provider.name, model: provider.model, host: providerHost(provider.url), checkedAt };
+    if (!providers.length) continue;
+    try {
+      const res = await fetchWithTimeout(fetchImpl, provider.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          model: provider.model,
+          messages: [
+            { role: 'system', content: 'Return ONLY a JSON object: {"ok":true}. No commentary.' },
+            { role: 'user', content: 'Health probe. Reply with JSON {"ok":true}.' },
+          ],
+          temperature: 0,
+          max_tokens: 32,
+        }),
+      }, timeoutMs);
+      const text = await res.text().catch(() => '');
+      const retryAfterSeconds = retryAfterFrom(res, text);
+      const common = { ...base, httpStatus: res.status, retryAfterSeconds, durationMs: Date.now() - started, message: cleanText(text, 220) };
+      if (res.status === 402 || res.status === 429) {
+        results.push({ ...common, ok: false, status: 'rate_limited', code: 'AI_RATE_LIMITED' });
+        continue;
+      }
+      if (res.status === 403 && /turnstile/i.test(text)) {
+        results.push({ ...common, ok: false, status: 'blocked', code: 'AI_TURNSTILE_REQUIRED', message: 'The anonymous text endpoint requires a browser Turnstile token. The provider was reached; no AI result is claimed.' });
+        continue;
+      }
+      if (!res.ok) {
+        results.push({ ...common, ok: false, status: 'error', code: 'AI_UPSTREAM_ERROR' });
+        continue;
+      }
+      const shape = parseProviderObject(text);
+      results.push({ ...common, ok: shape.ok, status: shape.ok ? 'ok' : 'degraded', code: shape.ok ? 'AI_PROVIDER_OK' : 'AI_INVALID_RESPONSE', message: shape.ok ? 'Provider returned a valid JSON object.' : shape.reason });
+    } catch (err) {
+      const timedOut = err && err.name === 'AbortError';
+      results.push({ ...base, ok: false, status: timedOut ? 'timeout' : 'error', code: timedOut ? 'AI_TIMEOUT' : 'AI_UPSTREAM_ERROR', durationMs: Date.now() - started, message: cleanText(err && err.message ? err.message : String(err), 220) });
+    }
+  }
+  const disabled = DEFAULT_KEYLESS_PROVIDERS.filter((p) => !providers.some((x) => x.id === p.id)).map((p) => ({ id: p.id, name: p.name, model: p.model, status: 'not_selected', ok: false, note: 'Disabled or not selected in this server configuration; it was not probed.' }));
+  return [...results, ...disabled];
+}
+
+export async function probeKnowledgeSources({ fetchImpl = globalThis.fetch, env = process.env, timeoutMs = 8000 } = {}) {
+  const results = [];
+  for (const probe of KNOWLEDGE_HEALTH_PROBES) {
+    const started = Date.now();
+    const checkedAt = new Date().toISOString();
+    const base = { id: probe.id, name: probe.name, host: providerHost(probe.url), checkedAt };
+    try {
+      const res = await fetchWithTimeout(fetchImpl, probe.url, { headers: { Accept: 'application/json', 'User-Agent': 'obd-ai-diagnostics/3.0' } }, timeoutMs);
+      const text = await res.text().catch(() => '');
+      if (!res.ok) {
+        results.push({ ...base, ok: false, status: res.status === 429 ? 'rate_limited' : 'error', code: 'KNOWLEDGE_PROVIDER_ERROR', httpStatus: res.status, durationMs: Date.now() - started, message: cleanText(text, 200) });
+        continue;
+      }
+      let valid = false;
+      try { const parsed = JSON.parse(text); valid = Boolean(parsed && typeof parsed === 'object'); } catch (err) { valid = false; }
+      results.push({ ...base, ok: valid, status: valid ? 'ok' : 'degraded', code: valid ? 'KNOWLEDGE_PROVIDER_OK' : 'KNOWLEDGE_INVALID_RESPONSE', httpStatus: res.status, durationMs: Date.now() - started, message: valid ? 'Real public endpoint returned JSON.' : 'The public endpoint did not return JSON.' });
+    } catch (err) {
+      const timedOut = err && err.name === 'AbortError';
+      results.push({ ...base, ok: false, status: timedOut ? 'timeout' : 'error', code: timedOut ? 'KNOWLEDGE_TIMEOUT' : 'KNOWLEDGE_PROVIDER_ERROR', durationMs: Date.now() - started, message: cleanText(err && err.message ? err.message : String(err), 200) });
+    }
+  }
+  results.push({ id: 'tavily', name: 'Tavily search', ok: Boolean(env.TAVILY_API_KEY), status: env.TAVILY_API_KEY ? 'configured_not_probed' : 'not_configured', code: env.TAVILY_API_KEY ? 'KNOWLEDGE_OPTIONAL' : 'KNOWLEDGE_NOT_CONFIGURED', note: env.TAVILY_API_KEY ? 'A key is configured; this health probe did not spend it.' : 'TAVILY_API_KEY is not configured.' });
+  results.push({ id: 'brave', name: 'Brave Search', ok: Boolean(env.BRAVE_SEARCH_API_KEY), status: env.BRAVE_SEARCH_API_KEY ? 'configured_not_probed' : 'not_configured', code: env.BRAVE_SEARCH_API_KEY ? 'KNOWLEDGE_OPTIONAL' : 'KNOWLEDGE_NOT_CONFIGURED', note: env.BRAVE_SEARCH_API_KEY ? 'A key is configured; this health probe did not spend it.' : 'BRAVE_SEARCH_API_KEY is not configured.' });
+  return results;
+}
+
+// Minimal RFC 6455 WebSocket endpoint for /ws/health. No dependency is used;
+// it sends a small health JSON frame and answers ping/health messages. It does
+// not proxy an OBD adapter and does not carry a key.
+const WS_GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
+
+function wsFrame(text, opcode = 1) {
+  const payload = Buffer.from(String(text), 'utf8');
+  const header = [0x80 | (opcode & 0x0f)];
+  if (payload.length < 126) header.push(payload.length);
+  else if (payload.length <= 0xffff) header.push(126, (payload.length >> 8) & 0xff, payload.length & 0xff);
+  else {
+    header.push(127);
+    const big = Buffer.alloc(8);
+    big.writeBigUInt64BE(BigInt(payload.length), 0);
+    header.push(...big);
+  }
+  return Buffer.concat([Buffer.from(header), payload]);
+}
+
+function wsParseFrames(buffer) {
+  const frames = [];
+  let offset = 0;
+  while (buffer.length - offset >= 2) {
+    const b0 = buffer[offset];
+    const b1 = buffer[offset + 1];
+    const fin = Boolean(b0 & 0x80);
+    const opcode = b0 & 0x0f;
+    const masked = Boolean(b1 & 0x80);
+    let length = b1 & 0x7f;
+    let pos = offset + 2;
+    if (length === 126) {
+      if (buffer.length < pos + 2) break;
+      length = buffer.readUInt16BE(pos);
+      pos += 2;
+    } else if (length === 127) {
+      if (buffer.length < pos + 8) break;
+      const big = buffer.readBigUInt64BE(pos);
+      if (big > 1048576n) return { frames, rest: Buffer.alloc(0), error: 'WebSocket frame too large' };
+      length = Number(big);
+      pos += 8;
+    }
+    let mask = null;
+    if (masked) {
+      if (buffer.length < pos + 4) break;
+      mask = buffer.subarray(pos, pos + 4);
+      pos += 4;
+    }
+    if (buffer.length < pos + length) break;
+    const payload = Buffer.from(buffer.subarray(pos, pos + length));
+    if (mask) for (let i = 0; i < payload.length; i += 1) payload[i] ^= mask[i % 4];
+    frames.push({ fin, opcode, payload });
+    offset = pos + length;
+  }
+  return { frames, rest: buffer.subarray(offset), error: null };
+}
+
+function wsSendJson(socket, obj) {
+  try { if (socket && !socket.destroyed && socket.writable) socket.write(wsFrame(JSON.stringify(obj))); } catch (err) { /* socket closed */ }
+}
+
+function attachHealthWebSocket(server, env = process.env) {
+  const sockets = new Set();
+  server.on('upgrade', (req, socket) => {
+    let pathname = '';
+    try { pathname = new URL(req.url || '/', 'http://localhost').pathname; } catch (err) { pathname = ''; }
+    const reject = (status, message) => {
+      try { socket.write('HTTP/1.1 ' + status + ' ' + message + '\r\nConnection: close\r\nContent-Length: 0\r\n\r\n'); } catch (err) { /* ignore */ }
+      socket.destroy();
+    };
+    if (pathname !== '/ws/health') { reject(404, 'Not Found'); return; }
+    const origin = String(req.headers.origin || '').trim();
+    if (origin && !isAllowedOrigin(req, env)) { reject(403, 'Forbidden'); return; }
+    const key = String(req.headers['sec-websocket-key'] || '').trim();
+    if (!key || String(req.headers.upgrade || '').toLowerCase() !== 'websocket') { reject(400, 'Bad Request'); return; }
+    const accept = crypto.createHash('sha1').update(key + WS_GUID).digest('base64');
+    socket.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ' + accept + '\r\n\r\n');
+    socket.setNoDelay(true);
+    const entry = { socket, timer: null };
+    sockets.add(entry);
+    const health = () => wsSendJson(socket, { type: 'health', ok: true, server: 'OBD-II Online AI Diagnostics', version: PRODUCT_VERSION, at: new Date().toISOString(), note: 'Server WebSocket health only; not a vehicle connection.' });
+    health();
+    entry.timer = setInterval(health, 25000);
+    if (entry.timer && typeof entry.timer.unref === 'function') entry.timer.unref();
+    let buffer = Buffer.alloc(0);
+    const cleanup = () => {
+      if (entry.timer) { clearInterval(entry.timer); entry.timer = null; }
+      sockets.delete(entry);
+    };
+    socket.on('data', (chunk) => {
+      buffer = Buffer.concat([buffer, chunk]);
+      const parsed = wsParseFrames(buffer);
+      buffer = parsed.rest;
+      if (parsed.error) { try { socket.destroy(); } catch (err) { /* ignore */ } cleanup(); return; }
+      for (const frame of parsed.frames) {
+        if (frame.opcode === 8) {
+          try { socket.write(wsFrame('', 8)); } catch (err) { /* ignore */ }
+          try { socket.end(); } catch (err) { /* ignore */ }
+          cleanup();
+          return;
+        }
+        if (frame.opcode === 9) { try { socket.write(wsFrame(frame.payload.toString('utf8'), 10)); } catch (err) { /* ignore */ } continue; }
+        if (frame.opcode !== 1) continue;
+        let message = null;
+        try { message = JSON.parse(frame.payload.toString('utf8')); } catch (err) { message = null; }
+        if (message && message.type === 'ping') wsSendJson(socket, { type: 'pong', at: new Date().toISOString() });
+        else if (message && message.type === 'health') health();
+        else if (message && message.type !== 'pong') wsSendJson(socket, { type: 'error', ok: false, error: { code: 'UNKNOWN_MESSAGE', message: 'This health endpoint accepts only ping and health messages.' } });
+      }
+    });
+    socket.on('error', cleanup);
+    socket.on('close', cleanup);
+  });
+  server.on('close', () => {
+    for (const entry of [...sockets]) {
+      if (entry.timer) clearInterval(entry.timer);
+      try { entry.socket.destroy(); } catch (err) { /* ignore */ }
+      sockets.delete(entry);
+    }
+  });
+}
+
 function contentTypeFor(file) {
   const ext = path.extname(file).toLowerCase();
   return {
     '.html': 'text/html; charset=utf-8', '.htm': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
-    '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
+    '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
     '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon', '.wasm': 'application/wasm', '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8',
   }[ext] || 'application/octet-stream';
 }
@@ -890,6 +1207,7 @@ export function createApp(options = {}) {
   const aiModelDefault = env.AI_MODEL || DEFAULT_AI_MODEL;
   const aiTimeoutMs = Math.max(10, Number(env.AI_TIMEOUT_MS) || 50000);
   const keylessProviders = selectKeylessProviders(env);
+  let requestSeq = 0;
   let keylessQueue = Promise.resolve();
   const enqueueKeyless = (task) => {
     const p = keylessQueue.then(task, task);
@@ -898,15 +1216,31 @@ export function createApp(options = {}) {
   };
 
   const server = http.createServer(async (req, res) => {
+    const requestId = 'req-' + (++requestSeq).toString(36) + '-' + Date.now().toString(36);
+    const cors = corsHeaders(req, env);
+    const json = (status, body, extra = {}) => sendJson(res, status, body, { 'X-Request-Id': requestId, ...cors, ...extra });
     try {
       const url = new URL(req.url || '/', 'http://localhost');
       const pathname = url.pathname;
+      if (req.method === 'OPTIONS') {
+        const headers = {
+          'Content-Length': '0',
+          Allow: 'GET, POST, OPTIONS',
+          ...securityHeaders(false),
+          ...cors,
+          'X-Request-Id': requestId,
+        };
+        res.writeHead(204, headers);
+        res.end();
+        return;
+      }
       if (pathname === '/api/health' && req.method === 'GET') {
         const hasEnvKey = Boolean(env.AI_API_KEY);
-        sendJson(res, 200, {
+        const corsList = String(env.CORS_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
+        json(200, {
           ok: true,
           product: 'OBD-II Online AI Diagnostics',
-          version: '2.0.0',
+          version: PRODUCT_VERSION,
           time: new Date().toISOString(),
           ai: {
             configuredOnServer: hasEnvKey,
@@ -931,8 +1265,69 @@ export function createApp(options = {}) {
             tavilyConfigured: Boolean(env.TAVILY_API_KEY),
             braveConfigured: Boolean(env.BRAVE_SEARCH_API_KEY),
           },
+          features: {
+            pwa: {
+              manifest: './manifest.webmanifest',
+              serviceWorker: './sw.js',
+              offlineShell: true,
+              offlineLiveData: false,
+              note: 'The cached app shell opens offline; live ECU data, online AI and online retrieval still need the adapter and network.',
+            },
+            realtime: {
+              webSocketPath: '/ws/health',
+              upgradeSupported: true,
+              secureScheme: 'wss:// on an HTTPS page',
+              adapterBridge: false,
+              note: 'WebSocket health endpoint only. It reports server health frames and does not bridge an OBD adapter.',
+            },
+          },
+          cors: {
+            defaultMode: 'same-origin',
+            allowlistConfigured: corsList.length > 0,
+            wildcard: corsList.includes('*'),
+            credentials: false,
+          },
+          providerHealthPath: '/api/health/providers',
           hardwareValidation: 'Client-side: a real adapter session is required to record hardware validation. The server cannot create one.',
           staticRoot: path.basename(staticRoot),
+        });
+        return;
+      }
+      if (pathname === '/api/health/providers' && req.method === 'GET') {
+        rateLimit('providers:' + clientKey(req), 12, 60000);
+        const [ai, knowledge] = await Promise.all([
+          probeAiProviders({ fetchImpl, env }),
+          probeKnowledgeSources({ fetchImpl, env }),
+        ]);
+        const checkedAt = new Date().toISOString();
+        const aiStatus = (status) => ai.filter((p) => p.status === status).length;
+        const knowledgeStatus = (status) => knowledge.filter((p) => p.status === status).length;
+        json(200, {
+          ok: true,
+          checkedAt,
+          ai,
+          knowledge,
+          summary: {
+            ai: {
+              checked: ai.filter((p) => p.status !== 'not_selected').length,
+              ok: aiStatus('ok'),
+              degraded: aiStatus('degraded'),
+              rateLimited: aiStatus('rate_limited'),
+              blocked: aiStatus('blocked'),
+              errors: aiStatus('error') + aiStatus('timeout'),
+              notSelected: aiStatus('not_selected'),
+            },
+            knowledge: {
+              checked: knowledge.filter((p) => p.status !== 'not_configured' && p.status !== 'configured_not_probed').length,
+              ok: knowledgeStatus('ok'),
+              degraded: knowledgeStatus('degraded'),
+              rateLimited: knowledgeStatus('rate_limited'),
+              errors: knowledgeStatus('error') + knowledgeStatus('timeout'),
+              notConfigured: knowledgeStatus('not_configured'),
+              configuredNotProbed: knowledgeStatus('configured_not_probed'),
+            },
+          },
+          note: 'The server sent real tiny requests to the configured free AI providers and public knowledge endpoints. A rate-limited, Turnstile-blocked or errored provider is reported as such; no AI diagnosis or source list is invented. These checks do not consume a keyed provider key.',
         });
         return;
       }
@@ -943,7 +1338,7 @@ export function createApp(options = {}) {
         const vin = String(body.vin || '').trim().toUpperCase();
         if (!validVin(vin)) throw new HttpError(400, 'INVALID_VIN', 'VIN must be 17 characters using VIN letters/digits (no I, O or Q).');
         const result = await decodeVinOnline(vin, fetchImpl);
-        sendJson(res, 200, result);
+        json(200, result);
         return;
       }
       if (pathname === '/api/knowledge/search') {
@@ -951,7 +1346,7 @@ export function createApp(options = {}) {
         rateLimit('knowledge:' + clientKey(req), 60, 60000);
         const body = await readJsonBody(req);
         const result = await retrieveKnowledge(body, { fetchImpl, env });
-        sendJson(res, 200, result);
+        json(200, result);
         return;
       }
       if (pathname === '/api/ai/analyze') {
@@ -961,7 +1356,7 @@ export function createApp(options = {}) {
         const provider = cleanText(String(req.headers['x-ai-provider'] || '').trim().toLowerCase(), 24);
         if (provider === 'keyless') {
           const result = await callKeylessAi({ evidence, fetchImpl, timeoutMs: aiTimeoutMs, queue: enqueueKeyless, env });
-          sendJson(res, 200, result);
+          json(200, result);
           return;
         }
         const headerKey = String(req.headers['x-ai-key'] || '').trim();
@@ -971,11 +1366,11 @@ export function createApp(options = {}) {
         const model = cleanText(String(req.headers['x-ai-model'] || '').trim() || aiModelDefault, 80) || aiModelDefault;
         if (!apiKey) throw new HttpError(503, 'AI_KEY_MISSING', 'Online AI is not configured for the keyed provider. Enter an AI API key in Settings, set AI_API_KEY on the server, or choose the keyless provider.');
         const result = await callAi({ evidence, apiKey, baseUrl, model, fetchImpl, env, timeoutMs: aiTimeoutMs });
-        sendJson(res, 200, result);
+        json(200, result);
         return;
       }
       if (pathname.startsWith('/api/')) {
-        sendJson(res, 404, { ok: false, error: { code: 'NOT_FOUND', message: 'Unknown API path.' } });
+        json(404, { ok: false, error: { code: 'NOT_FOUND', message: 'Unknown API path.' } });
         return;
       }
       if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -984,10 +1379,13 @@ export function createApp(options = {}) {
       await serveStatic(staticRoot, req, res, pathname);
     } catch (err) {
       if (res.headersSent) { res.end(); return; }
-      sendError(res, err || new Error('Unknown error'));
+      const failure = err || new Error('Unknown error');
+      logServerError(req, failure, requestId);
+      sendError(res, failure, { 'X-Request-Id': requestId, ...cors });
     }
   });
   server.requestTimeout = 90000;
+  attachHealthWebSocket(server, env);
   return server;
 }
 

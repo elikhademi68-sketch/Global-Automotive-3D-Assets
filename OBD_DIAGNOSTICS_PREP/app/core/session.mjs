@@ -14,6 +14,7 @@ import { buildAssetIndex, buildKnowledgeIndex, loadDataset, validateDtcKnowledge
 import { buildEvidence, liveSummary, runLocalAnalysis, validateAiAnalysis } from './analysis.mjs';
 import { OnlineClient, OnlineError } from './online.mjs';
 import { buildSessionReport, reportToMarkdown } from './report.mjs';
+import { normalizeApiBase } from './preferences.mjs';
 
 const STORAGE_KEY = 'g3d.obd.ai.diagnostics.saved.v2';
 
@@ -25,7 +26,7 @@ function asNumber(value) { const n = Number(value); return Number.isFinite(n) ? 
 function initialLive() { return {}; }
 
 export class DiagnosticSession {
-  constructor({ storage = null, fetchImpl = globalThis.fetch, online = null, isHidden = null } = {}) {
+  constructor({ storage = null, fetchImpl = globalThis.fetch, online = null, isHidden = null, autoReconnect = true, reconnectAttempts = 2, reconnectDelayMs = 350 } = {}) {
     this.storage = storage || (typeof localStorage !== 'undefined' ? localStorage : null);
     this.fetchImpl = fetchImpl;
     this.online = online || new OnlineClient({});
@@ -41,11 +42,28 @@ export class DiagnosticSession {
     this._generation = 0;
     this._closed = false;
     this._lastConnection = null;
+    this._autoReconnectTimer = null;
+    this._autoReconnectConfig = {
+      enabled: autoReconnect !== false,
+      attempts: Math.max(1, Math.min(5, Number(reconnectAttempts) || 2)),
+      delayMs: Math.max(0, Math.min(5000, Number(reconnectDelayMs) || 350)),
+    };
     this.state = this._blankState();
+    this.state.autoReconnect = {
+      enabled: this._autoReconnectConfig.enabled,
+      status: this._autoReconnectConfig.enabled ? 'idle' : 'disabled',
+      attempt: 0,
+      attempts: this._autoReconnectConfig.attempts,
+      delayMs: this._autoReconnectConfig.delayMs,
+      nextAttemptAt: null,
+      error: null,
+    };
   }
 
   _blankState() {
     return {
+      autoReconnect: { enabled: true, status: 'idle', attempt: 0, attempts: 2, delayMs: 350, nextAttemptAt: null, error: null },
+      providerHealth: { status: 'not_run', checkedAt: null, ai: null, knowledge: null, error: null },
       id: sessionId(),
       createdAt: nowIso(),
       status: 'idle',
@@ -167,6 +185,63 @@ export class DiagnosticSession {
     this._emit('settings');
   }
 
+  setApiBase(apiBase = '') {
+    this.online.apiBase = normalizeApiBase(apiBase);
+    this._log('Product server API base: ' + (this.online.apiBase || 'same origin') + '.');
+    this._emit('settings');
+    return this.online.apiBase;
+  }
+
+  setAutoReconnect({ enabled, attempts, delayMs } = {}) {
+    const current = this._autoReconnectConfig;
+    const next = {
+      enabled: enabled === undefined ? current.enabled : Boolean(enabled),
+      attempts: attempts === undefined ? current.attempts : Math.max(1, Math.min(5, Number(attempts) || current.attempts)),
+      delayMs: delayMs === undefined ? current.delayMs : Math.max(0, Math.min(5000, Number(delayMs) || 0)),
+    };
+    this._autoReconnectConfig = next;
+    if (!next.enabled) this._clearAutoReconnectTimer();
+    this.state.autoReconnect = {
+      ...this.state.autoReconnect,
+      enabled: next.enabled,
+      attempts: next.attempts,
+      delayMs: next.delayMs,
+      status: next.enabled ? (this._autoReconnectTimer ? 'waiting' : (this.state.status === 'connected' ? 'idle' : this.state.autoReconnect.status === 'disabled' ? 'idle' : this.state.autoReconnect.status)) : 'disabled',
+      nextAttemptAt: next.enabled ? this.state.autoReconnect.nextAttemptAt : null,
+    };
+    this._log('Automatic reconnect after unexpected loss: ' + (next.enabled ? 'on (' + next.attempts + ' attempt(s), ' + next.delayMs + ' ms delay)' : 'off') + '.');
+    this._emit('auto-reconnect');
+    return { ...next };
+  }
+
+  async refreshProviderHealth() {
+    try {
+      const health = await this.online.providerHealth();
+      this.state.providerHealth = {
+        status: health && health.ok ? 'checked' : 'error',
+        checkedAt: health && health.checkedAt ? health.checkedAt : nowIso(),
+        ai: health && health.ai ? health.ai : [],
+        knowledge: health && health.knowledge ? health.knowledge : [],
+        warning: health && health.warning ? health.warning : null,
+        error: null,
+        raw: health || null,
+      };
+      this._log('AI and online knowledge provider health checked (real provider responses; no result claimed).');
+      this._emit('providers');
+      return this.state.providerHealth;
+    } catch (err) {
+      this.state.providerHealth = {
+        status: 'error',
+        checkedAt: nowIso(),
+        ai: null,
+        knowledge: null,
+        error: { code: err && err.code ? err.code : 'PROVIDER_HEALTH_FAILED', message: err && err.message ? err.message : String(err) },
+      };
+      this._emit('providers');
+      return this.state.providerHealth;
+    }
+  }
+
   getAiSettings() {
     return { ...this._aiToken };
   }
@@ -192,6 +267,17 @@ export class DiagnosticSession {
       throw new Error('A session is already ' + this.state.status + '. Disconnect before connecting again.');
     }
     const generation = ++this._generation;
+    this._clearAutoReconnectTimer();
+    this.state.autoReconnect = {
+      ...this.state.autoReconnect,
+      enabled: this._autoReconnectConfig.enabled,
+      attempts: this._autoReconnectConfig.attempts,
+      delayMs: this._autoReconnectConfig.delayMs,
+      status: this._autoReconnectConfig.enabled ? 'idle' : 'disabled',
+      attempt: 0,
+      nextAttemptAt: null,
+      error: null,
+    };
     this._lastConnection = { transportId, options: { ...(options || {}) }, poll: poll !== false };
     this.state.status = 'connecting';
     this.state.lastError = null;
@@ -330,11 +416,13 @@ export class DiagnosticSession {
   async _handleUnexpectedDisconnect(reason) {
     if (this.state.status !== 'connected') return;
     await this._endConnection({ reason, userInitiated: false });
+    this._scheduleAutoReconnect(reason);
   }
 
   async _endConnection({ reason = 'Disconnected', userInitiated = false } = {}) {
     this._stopPolling();
     this._generation += 1;
+    if (userInitiated) this._clearAutoReconnectTimer();
     const wasConnected = this.state.status === 'connected';
     let saved = null;
     if (this.state.consent.persist && wasConnected) {
@@ -350,6 +438,16 @@ export class DiagnosticSession {
     const canReconnect = !userInitiated && Boolean(this._lastConnection);
     if (userInitiated) this._lastConnection = null;
     this.state.lastDisconnect = { at: nowIso(), reason, userInitiated, ephemeralCleared: hadEphemeral, savedWithConsent: Boolean(saved), canReconnect };
+    this.state.autoReconnect = {
+      ...this.state.autoReconnect,
+      enabled: this._autoReconnectConfig.enabled,
+      attempts: this._autoReconnectConfig.attempts,
+      delayMs: this._autoReconnectConfig.delayMs,
+      status: !this._autoReconnectConfig.enabled ? 'disabled' : 'idle',
+      attempt: 0,
+      nextAttemptAt: null,
+      error: null,
+    };
     // Ephemeral vehicle/live/DTC evidence is cleared on disconnect. A saved
     // snapshot, when consent was given, lives only in the local saved list.
     this.state.transport = null;
@@ -383,7 +481,25 @@ export class DiagnosticSession {
   }
 
   async disconnect() {
-    if (this.state.status === 'idle' || this.state.status === 'disconnected') return this.state;
+    this._clearAutoReconnectTimer();
+    if (this.state.status === 'idle' || this.state.status === 'disconnected') {
+      if (this._lastConnection || (this.state.lastDisconnect && this.state.lastDisconnect.canReconnect)) {
+        this._lastConnection = null;
+        if (this.state.lastDisconnect) {
+          this.state.lastDisconnect = { ...this.state.lastDisconnect, userInitiated: true, canReconnect: false, reason: 'Disconnected by user' };
+        }
+        this.state.autoReconnect = {
+          ...this.state.autoReconnect,
+          enabled: this._autoReconnectConfig.enabled,
+          status: this._autoReconnectConfig.enabled ? 'idle' : 'disabled',
+          nextAttemptAt: null,
+          error: null,
+        };
+        this._log('Explicit user disconnect: the automatic reconnect target was cleared.');
+        this._emit('disconnected');
+      }
+      return this.state;
+    }
     await this._endConnection({ reason: 'Disconnected by user', userInitiated: true });
     return this.state;
   }
@@ -391,6 +507,7 @@ export class DiagnosticSession {
   async reconnect({ attempts = 2, delayMs = 350 } = {}) {
     if (this.state.status === 'connected' || this.state.status === 'connecting') return this.state;
     if (!this._lastConnection) throw new Error('No previous connection is available to reconnect. Connect an adapter first; an explicit user disconnect clears the reconnect target.');
+    this._clearAutoReconnectTimer();
     const maxAttempts = Math.max(1, Math.min(5, Number(attempts) || 2));
     const waitMs = Math.max(0, Math.min(5000, Number(delayMs) || 350));
     let lastError = null;
@@ -398,18 +515,82 @@ export class DiagnosticSession {
       try {
         await this.connect({ ...this._lastConnection, poll: this._lastConnection.poll !== false });
         this.state.lastReconnect = { at: nowIso(), status: 'ok', attempt, attempts: maxAttempts, transportId: this._lastConnection ? this._lastConnection.transportId : null };
+        this.state.autoReconnect = { ...this.state.autoReconnect, enabled: this._autoReconnectConfig.enabled, attempts: this._autoReconnectConfig.attempts, delayMs: this._autoReconnectConfig.delayMs, status: 'reconnected', attempt, nextAttemptAt: null, error: null };
         this._log('Reconnect succeeded on attempt ' + attempt + ' of ' + maxAttempts + '. The ephemeral session was rebuilt from a fresh ECU read; it was not restored from a stored vehicle profile.');
         this._emit('reconnected');
         return this.state;
       } catch (err) {
         lastError = err;
+        this.state.autoReconnect = { ...this.state.autoReconnect, enabled: this._autoReconnectConfig.enabled, attempts: this._autoReconnectConfig.attempts, delayMs: this._autoReconnectConfig.delayMs, status: 'reconnecting', attempt, nextAttemptAt: null, error: { code: err && err.code ? err.code : 'RECONNECT_FAILED', message: err && err.message ? err.message : String(err) } };
+        this._emit('auto-reconnect');
         this._log('Reconnect attempt ' + attempt + ' of ' + maxAttempts + ' failed: ' + (err && err.message ? err.message : String(err)));
         if (attempt < maxAttempts && waitMs) await new Promise((resolve) => setTimeout(resolve, waitMs));
       }
     }
     this.state.lastReconnect = { at: nowIso(), status: 'failed', attempt: maxAttempts, attempts: maxAttempts, error: lastError && lastError.code ? lastError.code : 'RECONNECT_FAILED' };
+    this.state.autoReconnect = { ...this.state.autoReconnect, enabled: this._autoReconnectConfig.enabled, attempts: this._autoReconnectConfig.attempts, delayMs: this._autoReconnectConfig.delayMs, status: 'failed', attempt: maxAttempts, nextAttemptAt: null, error: { code: lastError && lastError.code ? lastError.code : 'RECONNECT_FAILED', message: lastError && lastError.message ? lastError.message : 'Could not reconnect.' } };
     this._emit('reconnect-failed');
+    this._emit('auto-reconnect');
     throw lastError || new Error('Could not reconnect the adapter after ' + maxAttempts + ' attempt(s).');
+  }
+
+  _clearAutoReconnectTimer() {
+    if (this._autoReconnectTimer) {
+      clearTimeout(this._autoReconnectTimer);
+      this._autoReconnectTimer = null;
+    }
+  }
+
+  _scheduleAutoReconnect(reason = 'Adapter lost') {
+    this._clearAutoReconnectTimer();
+    const config = this._autoReconnectConfig;
+    if (!config.enabled) {
+      this.state.autoReconnect = { ...this.state.autoReconnect, enabled: false, status: 'disabled', nextAttemptAt: null, error: null };
+      this._emit('auto-reconnect');
+      return;
+    }
+    if (!this._lastConnection || !this.state.lastDisconnect || !this.state.lastDisconnect.canReconnect) {
+      this.state.autoReconnect = { ...this.state.autoReconnect, enabled: true, status: 'no_target', nextAttemptAt: null, error: null };
+      this._emit('auto-reconnect');
+      return;
+    }
+    const delayMs = config.delayMs;
+    const nextAttemptAt = new Date(Date.now() + delayMs).toISOString();
+    this.state.autoReconnect = {
+      ...this.state.autoReconnect,
+      enabled: true,
+      status: 'waiting',
+      attempt: 0,
+      attempts: config.attempts,
+      delayMs,
+      nextAttemptAt,
+      error: null,
+      reason,
+    };
+    this._log('Unexpected adapter loss. Automatic reconnect is waiting ' + delayMs + ' ms (' + config.attempts + ' attempt(s)); ephemeral vehicle data stays cleared until the fresh ECU read.');
+    this._emit('auto-reconnect');
+    this._autoReconnectTimer = setTimeout(async () => {
+      this._autoReconnectTimer = null;
+      if (this.state.status === 'connected' || this.state.status === 'connecting') return;
+      if (!this._lastConnection) return;
+      this.state.autoReconnect = { ...this.state.autoReconnect, status: 'reconnecting', nextAttemptAt: null };
+      this._emit('auto-reconnect');
+      try {
+        await this.reconnect({ attempts: config.attempts, delayMs: config.delayMs });
+        if (this.state.status === 'connected') {
+          this.state.autoReconnect = { ...this.state.autoReconnect, status: 'reconnected', nextAttemptAt: null, error: null };
+        }
+        this._emit('auto-reconnect');
+      } catch (err) {
+        if (!this._lastConnection && this.state.status !== 'connected') {
+          this.state.autoReconnect = { ...this.state.autoReconnect, status: 'idle', nextAttemptAt: null, error: null };
+        } else {
+          this.state.autoReconnect = { ...this.state.autoReconnect, status: 'failed', nextAttemptAt: null, error: { code: err && err.code ? err.code : 'RECONNECT_FAILED', message: err && err.message ? err.message : String(err) } };
+        }
+        this._emit('auto-reconnect');
+      }
+    }, delayMs);
+    if (this._autoReconnectTimer && typeof this._autoReconnectTimer.unref === 'function') this._autoReconnectTimer.unref();
   }
 
   _stopPolling() {

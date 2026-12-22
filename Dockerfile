@@ -2,7 +2,9 @@
 # The build step writes a slim dist/ (HTML, JavaScript modules, CSS, JSON only).
 # The Node server serves dist/ and exposes /api/health, /api/vehicle/decode,
 # /api/knowledge/search and /api/ai/analyze. No API key is baked into files:
-# set AI_API_KEY (and optional TAVILY_API_KEY / BRAVE_SEARCH_API_KEY) at deploy
+# The build also generates the PWA PNG icons from tools/build_pwa_icons.mjs
+# (deterministic, dependency-free); no API key is baked into files: set
+# AI_API_KEY (and optional TAVILY_API_KEY / BRAVE_SEARCH_API_KEY) at deploy
 # time, or let the user enter a key in the app Settings for this tab only.
 FROM node:22-slim
 WORKDIR /app
@@ -10,6 +12,7 @@ ENV NODE_ENV=production
 COPY package.json ./package.json
 COPY scripts/build-site.js ./scripts/build-site.js
 COPY . .
+RUN node OBD_DIAGNOSTICS_PREP/tools/build_pwa_icons.mjs
 RUN npm run build
 ENV PORT=8080
 ENV HOST=0.0.0.0

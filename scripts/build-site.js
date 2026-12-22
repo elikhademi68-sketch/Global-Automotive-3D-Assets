@@ -95,7 +95,7 @@ const appFiles = [];
 walk('OBD_DIAGNOSTICS_PREP/app', appFiles);
 let appAssets = 0;
 for (const rel of appFiles) {
-  if (!/(\.mjs|\.js|\.css)$/i.test(rel)) continue;
+  if (!/(\.mjs|\.js|\.css|\.webmanifest|\.png|\.svg|\.ico)$/i.test(rel)) continue;
   if (rel.endsWith('/server.mjs')) continue;
   copyOne(rel);
   appAssets += 1;

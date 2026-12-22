@@ -9,18 +9,35 @@ import { buildKnowledgeIndex, findAssetsForComponent, assetRawUrl, assetPreviewU
 import { clearGuard } from './core/obd2.mjs';
 import { liveSummary } from './core/analysis.mjs';
 import { reportToMarkdown } from './core/report.mjs';
+import { loadPreferences, savePreferences as persistPreferences, normalizePreferences, defaultPreferences, normalizeApiBase, normalizeAiBaseUrl, applyTheme, resolveTheme, THEME_VALUES } from './core/preferences.mjs';
+import { detectPlatform, detectCapabilities, compatibilityRows, describeDevice, wsHealthUrl, testWebSocketHealth, setupInstallPrompt } from './core/pwa.mjs';
+
+export const MOBILE_NAV = [
+  { id: 'dashboard', label: 'Dashboard' },
+  { id: 'connect', label: 'Connect Vehicle' },
+  { id: 'live', label: 'Live Diagnostics' },
+  { id: 'ai', label: 'AI Diagnosis' },
+  { id: 'commands', label: 'Fault Codes' },
+  { id: 'vehicle', label: 'Vehicle Information' },
+  { id: 'report', label: 'Reports' },
+  { id: 'settings', label: 'Settings' },
+];
 
 export const SCREENS = [
-  { id: 'home', num: 1, title: 'Adapter Connection & Diagnostics', nav: 'Connection', desc: 'Connect an adapter, diagnose the connection/init state and read the ECU. Nothing is preloaded from a vehicle database.' },
-  { id: 'vehicle', num: 2, title: 'Vehicle Identification', nav: 'Vehicle', desc: 'Vehicle and ECU identity read over Mode 09, plus an optional online NHTSA vPIC VIN decode.' },
-  { id: 'live', num: 3, title: 'Live Vehicle Data', nav: 'Live Data', desc: 'Supported Mode 01 PIDs streamed from the connected ECU, with age and staleness shown; never filled in with fake values.' },
-  { id: 'ai', num: 4, title: 'AI Diagnostic Analysis', nav: 'AI Analysis', desc: 'Online AI reasoning over the observed evidence, plus evidence/source details and a separately labelled local triage.' },
-  { id: 'rootcause', num: 5, title: 'Recommended Next Actions', nav: 'Next Actions', desc: 'Ranked possible causes with evidence classifications, supporting/contradicting evidence, gaps and the next confirming test.' },
-  { id: 'visual', num: 6, title: '3D Evidence & Component View', nav: '3D View', desc: 'Generic stored component models shown as a visual reference only — not a fitment, wiring or physical fault-location claim.' },
-  { id: 'repair', num: 7, title: 'Repair Guidance', nav: 'Repair', desc: 'Repair guidance, tools, driving risk and expected post-repair result. A cause is confirmed only by a recorded measured test.' },
-  { id: 'commands', num: 8, title: 'DTC Scanning & OBD Commands', nav: 'DTC Scan', desc: 'DTC scanning (Mode 03/07/0A), read-only requests and the explicit, guarded Mode 04 clear. Every command and raw answer is logged.' },
-  { id: 'recheck', num: 9, title: 'Recheck & Verification', nav: 'Recheck', desc: 'Re-read the ECU after a repair or clear and record a measured confirmation test. Clearing a code is not a repair.' },
-  { id: 'report', num: 10, title: 'Diagnostic Report', nav: 'Report', desc: 'Export the observed session evidence, evidence/source details, analysis and hardware-validation state.' },
+  { id: 'dashboard', num: 1, title: 'Dashboard', nav: 'Dashboard', desc: 'Mobile overview of this session: adapter, ECU, live data, DTCs, AI and evidence. Live values only appear after a real ECU or labelled simulator read.' },
+  { id: 'home', num: 2, title: 'Adapter Connection & Diagnostics', nav: 'Connection', desc: 'Connect an adapter, diagnose the connection/init state and read the ECU. Nothing is preloaded from a vehicle database.' },
+  { id: 'connect', num: 3, title: 'Connect Vehicle', nav: 'Connect', desc: 'Choose a transport this browser actually supports, check connection compatibility and reconnect after an unexpected adapter loss.' },
+  { id: 'live', num: 4, title: 'Live Vehicle Data', nav: 'Live Data', desc: 'Supported Mode 01 PIDs streamed from the connected ECU, with age and staleness shown; never filled in with fake values.' },
+  { id: 'ai', num: 5, title: 'AI Diagnostic Analysis', nav: 'AI Analysis', desc: 'Online AI reasoning over the observed evidence, plus evidence/source details and a separately labelled local triage.' },
+  { id: 'rootcause', num: 6, title: 'Recommended Next Actions', nav: 'Next Actions', desc: 'Ranked possible causes with evidence classifications, supporting/contradicting evidence, gaps and the next confirming test.' },
+  { id: 'visual', num: 7, title: '3D Evidence & Component View', nav: '3D View', desc: 'Generic stored component models shown as a visual reference only — not a fitment, wiring or physical fault-location claim.' },
+  { id: 'repair', num: 8, title: 'Repair Guidance', nav: 'Repair', desc: 'Repair guidance, tools, driving risk and expected post-repair result. A cause is confirmed only by a recorded measured test.' },
+  { id: 'commands', num: 9, title: 'DTC Scanning & OBD Commands', nav: 'Fault Codes', desc: 'Fault codes (Mode 03/07/0A), read-only requests and the explicit, guarded Mode 04 clear. Every command and raw answer is logged.' },
+  { id: 'recheck', num: 10, title: 'Recheck & Verification', nav: 'Recheck', desc: 'Re-read the ECU after a repair or clear and record a measured confirmation test. Clearing a code is not a repair.' },
+  { id: 'report', num: 11, title: 'Diagnostic Report', nav: 'Report', desc: 'Export the observed session evidence, evidence/source details, analysis and hardware-validation state.' },
+  { id: 'vehicle', num: 12, title: 'Vehicle Identification', nav: 'Vehicle', desc: 'Vehicle and ECU identity read over Mode 09, plus an optional online NHTSA vPIC VIN decode.' },
+  { id: 'settings', num: 13, title: 'Settings', nav: 'Settings', desc: 'Theme, automatic reconnect, persistent preferences, PWA install/update, AI provider and server API base. The AI key stays in this tab only.' },
+  { id: 'testing', num: 14, title: 'Diagnostic Testing Dashboard', nav: 'Testing', desc: 'Device/browser capabilities, PWA install state, HTTPS, WebSocket, backend and provider health, adapter state, last ECU communication and honest test results.' },
 ];
 
 function h(tag, attrs, ...kids) {
@@ -105,13 +122,22 @@ function svgSpark(samples, width = 180, height = 32) {
   return svg;
 }
 
-export function mountUi(session, roots = {}) {
+export function mountUi(session, roots = {}, runtime = {}) {
   const root = roots.root || document.getElementById('app');
   const modalRoot = roots.modalRoot || document.getElementById('modalRoot');
   const toastRoot = roots.toastRoot || document.getElementById('toastRoot');
+  const storage = typeof localStorage !== 'undefined' ? localStorage : null;
+  const preferences = normalizePreferences(runtime.preferences || loadPreferences(storage));
+  const persist = typeof runtime.savePreferences === 'function'
+    ? runtime.savePreferences
+    : (prefs) => persistPreferences(storage, prefs);
+  const pwa = runtime.pwa || { status: 'not_started', updateAvailable: false, note: 'PWA service worker state is not available in this context.' };
+  const installPrompt = runtime.installPrompt || setupInstallPrompt(typeof window !== 'undefined' ? window : null);
   const ui = {
     session, root, modalRoot, toastRoot,
-    activeScreen: 'home',
+    preferences, pwa, installPrompt,
+    resolvedTheme: applyTheme(preferences.theme),
+    activeScreen: 'dashboard',
     busy: null,
     selectedAssetId: null,
     selectedDtcCode: null,
@@ -120,14 +146,101 @@ export function mountUi(session, roots = {}) {
     savedView: null,
     drawerOpen: false,
     serverHealth: null,
+    networkOnline: typeof navigator === 'undefined' ? true : navigator.onLine !== false,
+    selfTestResults: [],
+    selfTestRunning: false,
+    selfTestAt: null,
+    providerHealth: session.state.providerHealth || { status: 'not_run', checkedAt: null, ai: null, knowledge: null, error: null },
   };
   let renderQueued = false;
+  installPrompt.onChange = () => { scheduleRender(); };
 
   function toast(message, tone = '') {
     if (!toastRoot) return;
     const node = h('div', { class: 'toast ' + tone, text: message });
     toastRoot.append(node);
     setTimeout(() => { try { node.remove(); } catch (e) { /* ignore */ } }, 5200);
+  }
+
+  function updatePreferences(patch) {
+    const next = normalizePreferences({ ...ui.preferences, ...patch });
+    Object.assign(ui.preferences, next);
+    try { persist(ui.preferences); } catch (err) { /* storage may be unavailable */ }
+    ui.resolvedTheme = applyTheme(ui.preferences.theme);
+    return ui.preferences;
+  }
+
+  function setTheme(theme) {
+    const next = THEME_VALUES.includes(theme) ? theme : 'dark';
+    updatePreferences({ theme: next });
+    toast('Theme: ' + next + (next === 'system' ? ' (follows this device)' : '') + '. Saved on this device.', 'ok');
+    render();
+  }
+
+  function networkPill() {
+    const online = typeof navigator === 'undefined' ? ui.networkOnline : navigator.onLine !== false;
+    return h('span', { class: 'top-pill' }, h('span', { class: 'dot ' + (online ? 'ok' : 'warn') }), online ? 'Online' : 'Offline');
+  }
+
+  function currentAppUrl() {
+    try { return String(location.href).split('#')[0]; } catch (err) { return ''; }
+  }
+
+  function isSecurePage() {
+    try { return location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1'; } catch (err) { return false; }
+  }
+
+  function applyShellUpdate() {
+    const pwaState = ui.pwa || {};
+    if (typeof pwaState.applyUpdate !== 'function') {
+      toast('The app shell update control is not available in this context. Reload the page after a new version is published.', 'info');
+      return;
+    }
+    ui.pwa.reloadAfterUpdate = true;
+    Promise.resolve(pwaState.applyUpdate()).then((result) => {
+      if (result && result.ok) {
+        toast('Update accepted. The page reloads when the new service worker takes control.', 'ok');
+      } else {
+        ui.pwa.reloadAfterUpdate = false;
+        toast((result && (result.note || result.message)) || 'No app-shell update is waiting.', 'info');
+      }
+    }).catch((err) => {
+      ui.pwa.reloadAfterUpdate = false;
+      toast('Could not apply the app-shell update: ' + (err && err.message ? err.message : String(err)), 'err');
+    });
+  }
+
+  function checkShellUpdate() {
+    const pwaState = ui.pwa || {};
+    if (typeof pwaState.checkForUpdate !== 'function') {
+      toast('This context cannot check for an app-shell update (service worker not registered).', 'info');
+      return;
+    }
+    Promise.resolve(pwaState.checkForUpdate()).then((result) => {
+      if (result && result.ok) {
+        toast(result.waiting ? 'An app-shell update is ready to reload.' : 'No newer app shell was found.', result.waiting ? 'ok' : 'info');
+      } else {
+        toast('Update check failed: ' + ((result && result.message) || 'unknown error'), 'err');
+      }
+      render();
+    }).catch((err) => toast('Update check failed: ' + (err && err.message ? err.message : String(err)), 'err'));
+  }
+
+  function installApp() {
+    if (installPrompt && installPrompt.installed) { toast('This app is already installed.', 'ok'); return; }
+    if (installPrompt && installPrompt.available && typeof installPrompt.prompt === 'function') {
+      Promise.resolve(installPrompt.prompt()).then((result) => {
+        if (result && result.outcome === 'accepted') toast('Install accepted. The app should appear on your home screen.', 'ok');
+        else if (result && result.outcome === 'dismissed') toast('Install dismissed. You can install it later from the browser menu.', 'info');
+        else toast((result && result.note) || 'No install prompt appeared. On iPhone use Share → Add to Home Screen; on Android use Chrome menu → Install app.', 'info');
+        render();
+      }).catch((err) => toast('Install prompt failed: ' + (err && err.message ? err.message : String(err)), 'err'));
+      return;
+    }
+    const platform = detectPlatform();
+    toast(platform.isIOS
+      ? 'On iPhone/iPad: open this HTTPS page in Safari, tap Share → Add to Home Screen, then confirm Add.'
+      : 'Install prompt is not available yet. In Chrome/Edge use the browser menu → Install app. The app must be served over HTTPS with a valid manifest and service worker.', 'info');
   }
 
   function closeModal() { if (modalRoot) modalRoot.replaceChildren(); }
@@ -200,16 +313,18 @@ export function mountUi(session, roots = {}) {
       h('div', { class: 'field' }, h('label', { text: 'Base URL (keyed modes only)' }), base),
       hostNote, health,
     ], [
-      h('button', { type: 'button', class: 'btn ghost', onclick: () => { key.value = ''; session.setAiToken({ apiKey: '', baseUrl: base.value.trim(), model: model.value.trim(), provider: provider.value }); toast('Key cleared from this tab.', 'ok'); closeModal(); } }, 'Clear key'),
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => { key.value = ''; const saved = updatePreferences({ aiProvider: provider.value, aiModel: model.value.trim(), aiBaseUrl: normalizeAiBaseUrl(base.value.trim()) }); session.setAiToken({ apiKey: '', baseUrl: saved.aiBaseUrl, model: saved.aiModel, provider: saved.aiProvider }); toast('Key cleared from this tab. Provider/model preference was kept; the key was never stored.', 'ok'); closeModal(); } }, 'Clear key'),
       h('button', { type: 'button', class: 'btn', onclick: closeModal }, 'Cancel'),
       h('button', { type: 'button', class: 'btn primary', onclick: () => {
         const providerId = provider.value;
+        const saved = updatePreferences({ aiProvider: providerId, aiModel: model.value.trim(), aiBaseUrl: normalizeAiBaseUrl(base.value.trim()) });
         const token = providerId === 'keyless'
-          ? { apiKey: '', baseUrl: '', model: model.value.trim(), provider: 'keyless' }
-          : { apiKey: key.value.trim(), baseUrl: base.value.trim(), model: model.value.trim(), provider: providerId };
+          ? { apiKey: '', baseUrl: '', model: saved.aiModel, provider: 'keyless' }
+          : { apiKey: key.value.trim(), baseUrl: saved.aiBaseUrl, model: saved.aiModel, provider: providerId };
         session.setAiToken(token);
-        toast('Online AI settings saved for this tab: ' + providerId + '.', 'ok');
+        toast('Online AI settings saved for this tab: ' + providerId + '. Provider/model persist; the key stays in this tab only.', 'ok');
         closeModal();
+        render();
       } }, 'Save settings'),
     ]);
   }
@@ -281,7 +396,7 @@ export function mountUi(session, roots = {}) {
   }
 
   function navigate(screen) {
-    if (!SCREENS.some((s) => s.id === screen)) screen = 'home';
+    if (!SCREENS.some((s) => s.id === screen)) screen = 'dashboard';
     ui.activeScreen = screen;
     ui.drawerOpen = false;
     if (screen !== 'report') ui.savedView = null;
@@ -321,23 +436,28 @@ export function mountUi(session, roots = {}) {
       h('div', { class: 'rail-foot' },
         h('button', { type: 'button', class: 'btn small wide', onclick: openSettings }, 'Online AI settings'),
         h('button', { type: 'button', class: 'btn small wide', onclick: openSavedSessions }, 'Saved sessions'),
+        h('button', { type: 'button', class: 'btn small wide', onclick: () => navigate('testing') }, 'Testing dashboard'),
         h('div', { class: 'rail-note' }, 'No fixed vehicle database. Vehicle identity comes from the connected ECU. Saved history is local and opt-in only.')
       )
     );
     const topbar = h('header', { class: 'topbar' },
       h('button', { type: 'button', class: 'btn small ghost menu-btn', 'aria-label': 'Open navigation', onclick: () => { ui.drawerOpen = true; render(); } }, 'Menu'),
-      h('div', { class: 'topbar-title', id: 'topbarTitle', text: 'Connect & Overview' }),
+      h('div', { class: 'topbar-title', id: 'topbarTitle', text: 'Dashboard' }),
+      h('span', { id: 'topNetwork' }, networkPill()),
       h('span', { id: 'topConnection' }, connectionPill()),
       h('span', { id: 'topVehicle', class: 'top-pill vehicle-pill' }, session.state.vehicle && session.state.vehicle.vin ? 'VIN ' + maskVin(session.state.vehicle.vin) : (session.state.vehicle ? 'ECU identity read' : 'No vehicle')),
-      h('button', { type: 'button', class: 'btn small ghost', onclick: openSettings, 'aria-label': 'Open online AI settings' }, 'Settings')
+      h('button', { type: 'button', id: 'topTheme', class: 'btn small ghost', 'aria-label': 'Toggle light or dark theme', onclick: () => setTheme(ui.resolvedTheme === 'light' ? 'dark' : 'light') }, ui.resolvedTheme === 'light' ? 'Dark' : 'Light'),
+      h('button', { type: 'button', class: 'btn small ghost', onclick: () => navigate('settings'), 'aria-label': 'Open settings' }, 'Settings')
     );
     const main = h('main', { id: 'view', class: 'view', tabindex: '-1' });
     const mainWrap = h('div', { class: 'main-wrap' }, topbar, main);
-    const mobile = h('nav', { class: 'mobile-nav', 'aria-label': 'Quick navigation' },
-      ...[['home', 'Home'], ['live', 'Live'], ['ai', 'AI'], ['recheck', 'Recheck'], ['report', 'Report']].map(([id, label]) =>
-        h('button', { type: 'button', 'aria-current': ui.activeScreen === id ? 'page' : null, onclick: () => navigate(id) }, label)
-      ),
-      h('button', { type: 'button', onclick: () => { ui.drawerOpen = true; render(); } }, 'More'),
+    const mobile = h('nav', { class: 'mobile-nav', 'aria-label': 'Primary mobile navigation' },
+      ...MOBILE_NAV.map((item) => h('button', {
+        type: 'button',
+        dataset: { screen: item.id },
+        'aria-current': ui.activeScreen === item.id ? 'page' : null,
+        onclick: () => navigate(item.id),
+      }, h('span', { class: 'mobile-nav-label', text: item.label })))
     );
     root.append(rail, mainWrap, mobile);
     if (ui.drawerOpen) {
@@ -354,47 +474,23 @@ export function mountUi(session, roots = {}) {
     const title = document.getElementById('topbarTitle');
     const s = SCREENS.find((x) => x.id === ui.activeScreen) || SCREENS[0];
     if (title) title.textContent = s.title + (ui.busy ? ' · ' + ui.busy : '');
+    const net = document.getElementById('topNetwork');
+    if (net) net.replaceChildren(networkPill());
+    const themeBtn = document.getElementById('topTheme');
+    if (themeBtn) themeBtn.textContent = ui.resolvedTheme === 'light' ? 'Dark' : 'Light';
     const conn = document.getElementById('topConnection');
     if (conn) conn.replaceChildren(connectionPill());
     const veh = document.getElementById('topVehicle');
     if (veh) veh.textContent = session.state.vehicle && session.state.vehicle.vin ? 'VIN ' + maskVin(session.state.vehicle.vin) : (session.state.vehicle ? 'ECU identity read' : 'No vehicle');
     document.querySelectorAll('#railNav .nav-item').forEach((btn, i) => btn.setAttribute('aria-current', SCREENS[i].id === ui.activeScreen ? 'page' : 'false'));
-    document.querySelectorAll('.mobile-nav button').forEach((btn) => {
-      const txt = btn.textContent.toLowerCase();
-      const id = txt === 'home' ? 'home' : txt === 'live' ? 'live' : txt === 'ai' ? 'ai' : txt === 'recheck' ? 'recheck' : txt === 'report' ? 'report' : null;
-      if (id) btn.setAttribute('aria-current', ui.activeScreen === id ? 'page' : 'false');
+    document.querySelectorAll('.mobile-nav button[data-screen]').forEach((btn) => {
+      btn.setAttribute('aria-current', btn.dataset.screen === ui.activeScreen ? 'page' : 'false');
     });
   }
 
   // --- Home ---------------------------------------------------------------
-  function renderHome() {
-    const st = session.state;
-    const connected = st.status === 'connected';
-    const transports = discoverTransports();
-    const knowledge = session.getKnowledge ? session.getKnowledge() : null;
-    const browserNote = transports.filter((t) => !t.isSupported).map((t) => t.label + ' is not available in this browser').join(' · ');
-    const errorAlert = st.lastError ? h('div', { class: 'alert err' }, h('strong', { text: st.lastError.code + ': ' }), st.lastError.message) : null;
-    const disconnectAlert = st.lastDisconnect ? h('div', { class: 'alert ' + (st.lastDisconnect.savedWithConsent ? 'ok' : 'info') }, (st.lastDisconnect.reason || 'Disconnected') + '. ' + (st.lastDisconnect.ephemeralCleared ? 'Ephemeral vehicle and live data were cleared.' : '') + (st.lastDisconnect.savedWithConsent ? ' A snapshot was saved locally because save consent was on.' : ' Nothing was saved.')) : null;
-    const reconnectNode = !connected && st.lastDisconnect && st.lastDisconnect.canReconnect
-      ? h('div', { class: 'alert info' }, 'The adapter disconnected unexpectedly. ', h('button', { type: 'button', class: 'btn small primary', disabled: Boolean(ui.busy), onclick: () => runAction('Reconnecting adapter', () => session.reconnect()) }, 'Reconnect adapter'), ' A fresh ECU read rebuilds the ephemeral session; it is not restored from a stored vehicle profile.')
-      : null;
-
-    const hero = h('section', { class: 'card hero' },
-      h('div', { class: 'eyebrow' }, h('span', { class: 'dot info' }), 'OBD-II · real ECU data · online AI'),
-      h('h2', { text: connected ? 'Live ECU session is active' : 'Connect to the vehicle. Diagnose with evidence.' }),
-      h('p', { text: 'Vehicle identity is read from the ECU when you connect. There is no preloaded vehicle profile and no fixed car database. Live samples, DTCs and identity stay in memory for this session unless you explicitly consent to a local save.' }),
-      h('div', { class: 'row wrap mt12' },
-        connected ? h('button', { type: 'button', class: 'btn primary', onclick: () => navigate('live') }, 'Open live dashboard') : null,
-        connected ? h('button', { type: 'button', class: 'btn', onclick: () => navigate('ai') }, 'Open AI analysis') : null,
-        connected ? h('button', { type: 'button', class: 'btn', onclick: () => navigate('report') }, 'Open report') : null,
-        connected ? h('button', { type: 'button', class: 'btn danger', disabled: Boolean(ui.busy), onclick: () => runAction('Disconnecting', () => session.disconnect()) }, 'Disconnect') : null,
-        h('button', { type: 'button', class: 'btn ghost', onclick: openSettings }, 'Online AI settings')
-      ),
-      errorAlert, disconnectAlert, reconnectNode,
-      st.lastError ? h('div', { class: 'mt8 small muted', text: 'Fix the connection issue above, then try again. No reading is shown while the connection is in error.' }) : null
-    );
-
-    const transportCards = transports.map((t) => {
+  function buildTransportCards(connected, transports = discoverTransports()) {
+    return transports.map((t) => {
       const supported = t.isSupported;
       const sim = t.simulator;
       let body;
@@ -416,6 +512,50 @@ export function mountUi(session, roots = {}) {
         ...body
       );
     });
+  }
+
+  function reconnectNodeFor(st, connected) {
+    const auto = st.autoReconnect || {};
+    if (connected || !st.lastDisconnect || !st.lastDisconnect.canReconnect) return null;
+    const waiting = auto.status === 'waiting';
+    const reconnecting = auto.status === 'reconnecting';
+    const failed = auto.status === 'failed';
+    return h('div', { class: 'alert ' + (failed ? 'warn' : 'info') },
+      'The adapter disconnected unexpectedly. ',
+      h('button', { type: 'button', class: 'btn small primary', disabled: Boolean(ui.busy) || reconnecting, onclick: () => runAction('Reconnecting adapter', () => session.reconnect()) }, 'Reconnect adapter'),
+      ' A fresh ECU read rebuilds the ephemeral session; it is not restored from a stored vehicle profile. ',
+      auto.enabled
+        ? (waiting ? 'Automatic reconnect is waiting' + (auto.nextAttemptAt ? ' until ' + formatTime(auto.nextAttemptAt) : '') + ' (' + (auto.attempts || 2) + ' attempt(s)).' : reconnecting ? 'Automatic reconnect is running…' : failed ? 'Automatic reconnect failed' + (auto.error && auto.error.code ? ' (' + auto.error.code + ')' : '') + '; use the Reconnect button.' : 'Automatic reconnect is ready in Settings.')
+        : 'Automatic reconnect is off in Settings.'
+    );
+  }
+
+  function renderHome() {
+    const st = session.state;
+    const connected = st.status === 'connected';
+    const transports = discoverTransports();
+    const knowledge = session.getKnowledge ? session.getKnowledge() : null;
+    const browserNote = transports.filter((t) => !t.isSupported).map((t) => t.label + ' is not available in this browser').join(' · ');
+    const errorAlert = st.lastError ? h('div', { class: 'alert err' }, h('strong', { text: st.lastError.code + ': ' }), st.lastError.message) : null;
+    const disconnectAlert = st.lastDisconnect ? h('div', { class: 'alert ' + (st.lastDisconnect.savedWithConsent ? 'ok' : 'info') }, (st.lastDisconnect.reason || 'Disconnected') + '. ' + (st.lastDisconnect.ephemeralCleared ? 'Ephemeral vehicle and live data were cleared.' : '') + (st.lastDisconnect.savedWithConsent ? ' A snapshot was saved locally because save consent was on.' : ' Nothing was saved.')) : null;
+    const reconnectNode = reconnectNodeFor(st, connected);
+
+    const hero = h('section', { class: 'card hero' },
+      h('div', { class: 'eyebrow' }, h('span', { class: 'dot info' }), 'OBD-II · real ECU data · online AI'),
+      h('h2', { text: connected ? 'Live ECU session is active' : 'Connect to the vehicle. Diagnose with evidence.' }),
+      h('p', { text: 'Vehicle identity is read from the ECU when you connect. There is no preloaded vehicle profile and no fixed car database. Live samples, DTCs and identity stay in memory for this session unless you explicitly consent to a local save.' }),
+      h('div', { class: 'row wrap mt12' },
+        connected ? h('button', { type: 'button', class: 'btn primary', onclick: () => navigate('live') }, 'Open live dashboard') : null,
+        connected ? h('button', { type: 'button', class: 'btn', onclick: () => navigate('ai') }, 'Open AI analysis') : null,
+        connected ? h('button', { type: 'button', class: 'btn', onclick: () => navigate('report') }, 'Open report') : null,
+        connected ? h('button', { type: 'button', class: 'btn danger', disabled: Boolean(ui.busy), onclick: () => runAction('Disconnecting', () => session.disconnect()) }, 'Disconnect') : null,
+        h('button', { type: 'button', class: 'btn ghost', onclick: openSettings }, 'Online AI settings')
+      ),
+      errorAlert, disconnectAlert, reconnectNode,
+      st.lastError ? h('div', { class: 'mt8 small muted', text: 'Fix the connection issue above, then try again. No reading is shown while the connection is in error.' }) : null
+    );
+
+    const transportCards = buildTransportCards(connected, transports);
 
     const statusCard = card('Session status',
       kv([
@@ -462,6 +602,599 @@ export function mountUi(session, roots = {}) {
           h('li', { text: 'A simulator run is labelled a simulator everywhere. Real hardware validation needs a real adapter session.' })
         )
       ),
+    ];
+  }
+
+  // --- Dashboard / Connect / Settings / Testing -------------------------------
+  function lastEcuCommunication(st) {
+    const values = [st.connectedAt, st.liveMeta && st.liveMeta.lastPollAt, st.dtcs && st.dtcs.readAt];
+    for (const a of st.actions || []) values.push(a.at);
+    for (const r of st.rechecks || []) values.push(r.at);
+    const dates = values.filter(Boolean).map((v) => new Date(v)).filter((d) => !Number.isNaN(d.getTime())).sort((a, b) => b - a);
+    return dates.length ? dates[0].toISOString() : null;
+  }
+
+  function installCard({ withDismiss = false } = {}) {
+    const platform = detectPlatform();
+    const installed = Boolean(platform.standalone || (ui.installPrompt && ui.installPrompt.installed));
+    const promptReady = Boolean(ui.installPrompt && ui.installPrompt.available && !installed);
+    const pwaStatus = ui.pwa && ui.pwa.status ? ui.pwa.status : 'not_started';
+    const actions = [];
+    if (!installed) actions.push(h('button', { type: 'button', class: 'btn primary', onclick: installApp }, promptReady ? 'Install app' : 'How to install'));
+    if (withDismiss && !ui.preferences.installHintDismissed && !installed) {
+      actions.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => { updatePreferences({ installHintDismissed: true }); toast('Install hint hidden. You can still install from Settings.', 'ok'); render(); } }, 'Hide on Dashboard'));
+    }
+    return card('Install on the home screen',
+      h('div', { class: 'pill-list' },
+        badge(installed ? 'Installed / standalone' : promptReady ? 'Install prompt ready' : platform.isIOS ? 'iPhone: Share → Add to Home Screen' : 'Use browser menu → Install app', installed || promptReady ? 'ok' : 'info'),
+        badge('Service worker: ' + pwaStatus, pwaStatus === 'registered' ? 'ok' : pwaStatus === 'failed' ? 'err' : 'info')
+      ),
+      h('div', { class: 'small soft mt8', text: installed ? 'This window is running as the installed app. The cached app shell works offline; live ECU data and online AI still need the adapter and network.' : 'Install needs this page over HTTPS with the manifest and service worker reachable. On iPhone Safari tap Share → Add to Home Screen; on Android Chrome use the menu or the Install app button when the browser offers it.' }),
+      actions.length ? h('div', { class: 'row wrap mt12' }, ...actions) : null
+    );
+  }
+
+  function drawQr(holder, text) {
+    if (!holder) return;
+    holder.replaceChildren();
+    if (!text) { holder.append(h('div', { class: 'small muted', text: 'No page URL is available.' })); return; }
+    if (typeof window === 'undefined' || typeof window.qrcode !== 'function') {
+      holder.append(h('div', { class: 'small muted', text: 'QR code unavailable: vendor/qrcode.js did not load. The app URL is shown above.' }));
+      return;
+    }
+    try {
+      const qr = window.qrcode(0, 'M');
+      qr.addData(text);
+      qr.make();
+      const count = qr.getModuleCount();
+      const quiet = 4;
+      const total = count + quiet * 2;
+      const cell = Math.max(2, Math.floor(260 / total));
+      const box = total * cell;
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 ' + box + ' ' + box);
+      svg.setAttribute('width', String(box));
+      svg.setAttribute('height', String(box));
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', 'QR code for ' + text);
+      const bg = document.createElementNS(ns, 'rect');
+      bg.setAttribute('width', String(box));
+      bg.setAttribute('height', String(box));
+      bg.setAttribute('fill', '#ffffff');
+      svg.append(bg);
+      let d = '';
+      for (let row = 0; row < count; row += 1) {
+        for (let col = 0; col < count; col += 1) {
+          if (!qr.isDark(row, col)) continue;
+          const x = (col + quiet) * cell;
+          const y = (row + quiet) * cell;
+          d += 'M' + x + ' ' + y + 'h' + cell + 'v' + cell + 'h-' + cell + 'z';
+        }
+      }
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('fill', '#000000');
+      svg.append(path);
+      holder.append(svg);
+    } catch (err) {
+      holder.append(h('div', { class: 'small muted', text: 'QR code could not be drawn: ' + (err && err.message ? err.message : String(err)) }));
+    }
+  }
+
+  function statusCounts(st) {
+    const activeCodes = [];
+    for (const [mode, label] of [['stored', 'stored'], ['pending', 'pending'], ['permanent', 'permanent']]) {
+      const m = st.dtcs && st.dtcs[mode];
+      if (m && Array.isArray(m.codes)) for (const code of m.codes) activeCodes.push(code + ' (' + label + ')');
+    }
+    return activeCodes;
+  }
+
+  function renderDashboard() {
+    const st = session.state;
+    const connected = st.status === 'connected';
+    const online = typeof navigator === 'undefined' ? ui.networkOnline : navigator.onLine !== false;
+    const caps = detectCapabilities();
+    const platform = caps.platform;
+    const liveRows = Object.values(st.live || {});
+    const sampleCount = liveRows.reduce((n, rec) => n + (rec && Array.isArray(rec.samples) ? rec.samples.length : 0), 0);
+    const codes = statusCounts(st);
+    const lastComm = lastEcuCommunication(st);
+    const local = st.localAnalysis;
+    const ai = st.ai || {};
+    const knowledge = st.knowledge || {};
+    const hardware = st.transport && st.transport.isSimulator
+      ? badge('Simulator — not hardware validation', 'purple')
+      : st.status === 'connected' ? badge('Real adapter session; validation recorded only from this evidence', 'info') : badge('Not performed — no real adapter session', 'warn');
+
+    const hero = h('section', { class: 'card hero mobile-hero' },
+      h('div', { class: 'eyebrow' }, h('span', { class: 'dot ' + (connected ? 'ok' : 'info') }), 'OBD-II · mobile diagnostics'),
+      h('h2', { text: connected ? 'Vehicle session ready' : 'Connect, read, then diagnose with evidence.' }),
+      h('p', { text: 'Dashboard for adapter, ECU, live data, fault codes, AI and reports. No fixed vehicle database; vehicle identity is only what the connected ECU returns (or a requested online VIN decode).' }),
+      h('div', { class: 'row wrap mt12' },
+        !connected ? h('button', { type: 'button', class: 'btn primary', onclick: () => navigate('connect') }, 'Connect Vehicle') : h('button', { type: 'button', class: 'btn primary', onclick: () => navigate('live') }, 'Open Live Diagnostics'),
+        connected ? h('button', { type: 'button', class: 'btn danger', disabled: Boolean(ui.busy), onclick: () => runAction('Disconnecting', () => session.disconnect()) }, 'Disconnect') : null,
+        h('button', { type: 'button', class: 'btn', onclick: () => navigate('testing') }, 'Testing dashboard')
+      )
+    );
+
+    const offlineAlert = !online ? h('div', { class: 'alert warn' }, h('strong', { text: 'Offline. ' }), 'The cached app shell and cached generic reference data are available. Live ECU data, online AI and online retrieval are not available offline; nothing is shown as a live reading while offline.') : null;
+
+    const sessionCard = card('Session at a glance',
+      kv([
+        ['Connection', badge(st.status, toneForStatus(st.status))],
+        ['Transport', st.transport ? st.transport.label + (st.transport.isSimulator ? ' — SIMULATOR, NOT A VEHICLE' : '') : 'not connected'],
+        ['Vehicle', st.vehicle ? (st.vehicle.vin ? 'VIN ' + maskVin(st.vehicle.vin) + ' from ECU' : 'ECU identity read; VIN not returned') : 'none — connect and read the ECU'],
+        ['Fault codes', codes.length ? badge(codes.join(', '), 'warn') : (st.dtcs ? 'none in answered modes' : 'not read')],
+        ['Live samples', String(sampleCount)],
+        ['Online AI', badge(ai.status || 'not_run', ai.status === 'ok' ? 'ok' : ['error', 'invalid_response', 'key_missing'].includes(ai.status) ? 'err' : 'info')],
+        ['Online sources', String(Array.isArray(knowledge.sources) ? knowledge.sources.length : 0) + (knowledge.status ? ' · ' + knowledge.status : '')],
+        ['Last ECU communication', lastComm ? formatTime(lastComm) : 'none yet'],
+        ['Hardware validation', hardware],
+        ['Automatic reconnect', (st.autoReconnect && st.autoReconnect.enabled) ? (st.autoReconnect.status || 'idle') : 'off'],
+      ]),
+      local ? h('div', { class: 'small muted mt8', text: 'Local triage: ' + local.rootCause.status + ' — ' + (local.summary && local.summary.hypotheses != null ? local.summary.hypotheses + ' possible hypothesis(es)' : 'no confirmed root cause.') }) : null,
+      connected ? h('div', { class: 'row wrap mt12' }, h('button', { type: 'button', class: 'btn small', onclick: () => navigate('ai') }, 'AI Diagnosis'), h('button', { type: 'button', class: 'btn small', onclick: () => navigate('commands') }, 'Fault Codes'), h('button', { type: 'button', class: 'btn small', onclick: () => navigate('report') }, 'Reports')) : null
+    );
+
+    const quickCard = card('Connection compatibility on this device',
+      h('div', { class: 'pill-list mb8' },
+        badge(platform.os, 'info'), badge(platform.browser.label, 'info'), badge(platform.https ? 'HTTPS' : platform.localHost ? 'Localhost HTTP test' : 'Not HTTPS', platform.https ? 'ok' : 'warn'),
+        badge(caps.webSerial.supported ? 'Web Serial available' : 'Web Serial unsupported', caps.webSerial.supported ? 'ok' : 'warn'),
+        badge(caps.webBluetooth.supported ? 'Web Bluetooth available' : 'Web Bluetooth unsupported', caps.webBluetooth.supported ? 'ok' : 'warn'),
+        badge(caps.webSocket.supported ? 'WebSocket available' : 'WebSocket unsupported', caps.webSocket.supported ? 'ok' : 'warn')
+      ),
+      h('div', { class: 'small soft', text: platform.isIOS && !caps.webSerial.supported && !caps.webBluetooth.supported ? 'iPhone Safari has no Web Serial or Web Bluetooth API. Use a Wi-Fi ELM327 adapter through a wss:// bridge; direct BLE is not claimed. See Connect Vehicle for the full compatibility screen.' : 'Unsupported APIs are shown as unsupported here and are never counted as PASS. See Connect Vehicle for the full compatibility screen.' }),
+      h('div', { class: 'row wrap mt12' }, h('button', { type: 'button', class: 'btn small', onclick: () => navigate('connect') }, 'Open Connect Vehicle'), h('button', { type: 'button', class: 'btn small', onclick: () => navigate('testing') }, 'Open Testing Dashboard'))
+    );
+
+    return [hero, offlineAlert, sessionCard, quickCard, installCard({ withDismiss: true })];
+  }
+
+  function renderConnect() {
+    const st = session.state;
+    const connected = st.status === 'connected';
+    const platform = detectPlatform();
+    const rows = compatibilityRows();
+    const compatCards = rows.map((r) => h('div', { class: 'subcard compatibility-row' },
+      h('div', { class: 'row spread start wrap' }, h('strong', { class: 'small', text: r.method }), badge(r.status, r.tone)),
+      h('div', { class: 'small soft mt4', text: r.detail })
+    ));
+    const device = describeDevice();
+    const auto = st.autoReconnect || {};
+    return [
+      h('section', { class: 'card hero mobile-hero' },
+        h('div', { class: 'eyebrow' }, h('span', { class: 'dot info' }), 'Connect Vehicle'),
+        h('h2', { text: connected ? 'Adapter connected' : 'Choose a connection method this browser supports' }),
+        h('p', { text: 'The app feature-detects the browser APIs instead of assuming a transport. Web Serial/BLE are only shown as available when this browser exposes them; a Wi-Fi ELM327 adapter needs a wss:// bridge on an HTTPS page.' })
+      ),
+      reconnectNodeFor(st, connected),
+      card('This device & browser', kv([
+        ['Device / OS', device.os],
+        ['Browser', device.browser + ' (' + device.browserEngine + ')'],
+        ['HTTPS / secure context', device.https ? 'HTTPS' : platform.localHost ? 'Localhost HTTP (test only)' : 'Not HTTPS'],
+        ['Standalone / installed', device.standalone ? 'yes (' + device.displayMode + ')' : 'no (' + device.displayMode + ')'],
+        ['Network', device.online ? 'online' : 'offline'],
+        ['Screen', device.screen],
+      ]), h('div', { class: 'small muted mt8', text: device.browserNote })),
+      card('Connection compatibility for this browser', h('div', { class: 'grid' }, ...compatCards),
+        h('div', { class: 'alert info mt12' }, platform.isIOS ? 'iPhone compatibility: Safari does not expose Web Serial or Web Bluetooth. A Wi-Fi ELM327 adapter behind a wss:// bridge works without either browser API. BLE adapters need a browser/bridge that exposes Web Bluetooth (for example Bluefy, when its API is present) or a BLE-to-wss:// bridge; the app never claims direct BLE support in Safari.' : 'The capability rows above come from this browser\'s real API detection. Unsupported is not an error; use another method or a supported browser.')),
+      card('Automatic reconnect', kv([
+        ['Enabled', auto.enabled ? 'on' : 'off'],
+        ['Status', auto.status || 'idle'],
+        ['Attempts', String(auto.attempts || 2)],
+        ['Delay', String(auto.delayMs == null ? 350 : auto.delayMs) + ' ms'],
+        ['Next attempt', auto.nextAttemptAt ? formatTime(auto.nextAttemptAt) : '—'],
+        ['Last reconnect', st.lastReconnect ? st.lastReconnect.status + (st.lastReconnect.attempt ? ' (attempt ' + st.lastReconnect.attempt + '/' + st.lastReconnect.attempts + ')' : '') : '—'],
+      ]), h('div', { class: 'small muted mt8', text: 'After an unexpected adapter loss the app waits briefly, reconnects the previous transport and rebuilds the ephemeral session from a fresh ECU read. It never restores a stored vehicle profile. An explicit user disconnect clears the reconnect target.' }),
+        h('div', { class: 'row wrap mt12' },
+          h('button', { type: 'button', class: 'btn small', onclick: () => navigate('settings') }, 'Reconnect settings'),
+          !connected && st.lastDisconnect && st.lastDisconnect.canReconnect ? h('button', { type: 'button', class: 'btn small primary', disabled: Boolean(ui.busy), onclick: () => runAction('Reconnecting adapter', () => session.reconnect()) }, 'Reconnect now') : null
+        )),
+      card('Connect an OBD-II adapter', h('p', { class: 'small muted mb8', text: 'Every transport uses the same ELM327 command layer. The simulator is clearly labelled and is never counted as hardware validation.' }), h('div', { class: 'grid two' }, ...buildTransportCards(connected))),
+    ];
+  }
+
+  function providerTone(status) {
+    if (['ok', 'AI_PROVIDER_OK', 'KNOWLEDGE_PROVIDER_OK'].includes(status)) return 'ok';
+    if (['rate_limited', 'blocked', 'degraded', 'configured_not_probed'].includes(status)) return 'warn';
+    if (['error', 'timeout', 'AI_INVALID_RESPONSE', 'AI_TURNSTILE_REQUIRED', 'KNOWLEDGE_PROVIDER_ERROR', 'KNOWLEDGE_INVALID_RESPONSE', 'KNOWLEDGE_TIMEOUT'].includes(status)) return 'err';
+    return 'info';
+  }
+
+  function providerHealthNodes(kind) {
+    const ph = ui.providerHealth || session.state.providerHealth || { status: 'not_run' };
+    if (!ph || ph.status === 'not_run') {
+      return [h('div', { class: 'small muted', text: 'Not checked in this browser session. Press Check provider health: the product server makes real tiny requests and reports the actual response. No result is invented.' })];
+    }
+    if (ph.status === 'error') {
+      return [h('div', { class: 'alert err' }, 'Provider health check failed: ' + ((ph.error && ph.error.code) || 'PROVIDER_HEALTH_FAILED') + ' — ' + ((ph.error && ph.error.message) || 'the product server could not be reached or did not answer.'))];
+    }
+    const list = kind === 'ai' ? (Array.isArray(ph.ai) ? ph.ai : []) : (Array.isArray(ph.knowledge) ? ph.knowledge : []);
+    if (!list.length) return [h('div', { class: 'small muted', text: 'No ' + kind + ' provider entries were returned.' })];
+    return [
+      h('div', { class: 'small muted mb8', text: 'Checked ' + formatTime(ph.checkedAt) + ' by the product server. These are real provider responses; no AI diagnosis or source content is invented.' }),
+      ...list.map((p) => h('div', { class: 'subcard provider-row' },
+        h('div', { class: 'row spread start wrap' },
+          h('strong', { class: 'small', text: p.name || p.id || 'Provider' }),
+          badge(p.status || 'unknown', providerTone(p.status))
+        ),
+        h('div', { class: 'small muted mt4', text: [p.model, p.host, p.httpStatus ? 'HTTP ' + p.httpStatus : null, p.retryAfterSeconds ? 'retry ' + p.retryAfterSeconds + ' s' : null].filter(Boolean).join(' · ') }),
+        h('div', { class: 'small soft mt4', text: p.message || p.note || '' })
+      ))
+    ];
+  }
+
+  function queryCacheStatus() {
+    const sw = typeof navigator !== 'undefined' ? navigator.serviceWorker : null;
+    if (!sw || !sw.controller || typeof MessageChannel === 'undefined') {
+      ui.cacheStatus = { status: 'unavailable', note: sw && sw.controller ? 'MessageChannel is unavailable in this browser.' : 'No active service worker controls this page yet. Reload over HTTPS after the worker is registered; the cached shell is not claimed until it responds.' };
+      render();
+      return;
+    }
+    const channel = new MessageChannel();
+    const timer = setTimeout(() => { ui.cacheStatus = { status: 'timeout', note: 'No cache-status reply arrived from the service worker.' }; render(); }, 5000);
+    channel.port1.onmessage = (event) => {
+      clearTimeout(timer);
+      ui.cacheStatus = { status: 'ok', ...(event.data || {}) };
+      render();
+    };
+    try { sw.controller.postMessage({ type: 'CACHE_STATUS' }, [channel.port2]); }
+    catch (err) { clearTimeout(timer); ui.cacheStatus = { status: 'failed', note: err && err.message ? err.message : String(err) }; render(); }
+  }
+
+  function renderSettings() {
+    const prefs = ui.preferences;
+    const st = session.state;
+    const platform = detectPlatform();
+    const aiSettings = session.getAiSettings ? session.getAiSettings() : { apiKey: '', baseUrl: '', model: '', provider: prefs.aiProvider };
+    const themeSel = h('select', { class: 'input', id: 'prefTheme', 'aria-label': 'Theme' },
+      ...THEME_VALUES.map((v) => h('option', { value: v, text: v === 'dark' ? 'Dark' : v === 'light' ? 'Light' : 'System (follow this device)' }))
+    );
+    themeSel.value = prefs.theme;
+    themeSel.addEventListener('change', () => setTheme(themeSel.value));
+
+    const autoCheck = h('input', { type: 'checkbox', id: 'prefAutoReconnect', checked: prefs.autoReconnect });
+    const attemptsInput = h('input', { class: 'input', type: 'number', inputmode: 'numeric', min: '1', max: '5', value: String(prefs.reconnectAttempts), 'aria-label': 'Reconnect attempts' });
+    const delayInput = h('input', { class: 'input', type: 'number', inputmode: 'numeric', min: '0', max: '5000', value: String(prefs.reconnectDelayMs), 'aria-label': 'Reconnect delay in milliseconds' });
+    const apiBaseInput = h('input', { class: 'input', type: 'url', autocomplete: 'off', placeholder: 'https://api.example.com', value: prefs.apiBase, 'aria-label': 'Product server HTTPS base URL' });
+
+    const aiProvider = h('select', { class: 'input', id: 'prefAiProvider', 'aria-label': 'AI provider' },
+      ...[['keyless', 'Keyless — free providers (no key)'], ['openai', 'OpenAI (key required)'], ['openrouter', 'OpenRouter (key required)'], ['groq', 'Groq (key required)'], ['custom', 'Custom HTTPS host (key + server allowlist)']].map(([v, t]) => h('option', { value: v, text: t }))
+    );
+    aiProvider.value = ['keyless', 'openai', 'openrouter', 'groq', 'custom'].includes(prefs.aiProvider) ? prefs.aiProvider : 'keyless';
+    const aiModel = h('input', { class: 'input', type: 'text', autocomplete: 'off', placeholder: 'openai-fast', value: prefs.aiModel, 'aria-label': 'AI model' });
+    const aiBase = h('input', { class: 'input', type: 'url', autocomplete: 'off', placeholder: 'https://api.openai.com/v1', value: prefs.aiBaseUrl, 'aria-label': 'AI base URL' });
+    const aiKey = h('input', { class: 'input', type: 'password', autocomplete: 'off', spellcheck: 'false', placeholder: aiSettings.apiKey ? 'Key loaded in this tab; edit to replace' : 'Paste an AI provider API key (kept in this tab only)', 'aria-label': 'AI provider API key' });
+
+    const saveConnection = () => {
+      const rawApi = apiBaseInput.value.trim();
+      const normalized = normalizeApiBase(rawApi);
+      updatePreferences({
+        autoReconnect: autoCheck.checked,
+        reconnectAttempts: Number(attemptsInput.value),
+        reconnectDelayMs: Number(delayInput.value),
+        apiBase: normalized,
+      });
+      session.setAutoReconnect({ enabled: ui.preferences.autoReconnect, attempts: ui.preferences.reconnectAttempts, delayMs: ui.preferences.reconnectDelayMs });
+      const applied = session.setApiBase(ui.preferences.apiBase);
+      const invalidApi = Boolean(rawApi && !normalized);
+      toast('Connection preferences saved on this device. Product server API base: ' + (applied || 'same-origin') + '.' + (invalidApi ? ' The API base must be HTTPS without credentials/search/hash; same-origin was kept instead.' : ''), invalidApi ? 'warn' : 'ok');
+      render();
+    };
+
+    const saveAi = (clearKey = false) => {
+      const saved = updatePreferences({
+        aiProvider: aiProvider.value,
+        aiModel: aiModel.value.trim(),
+        aiBaseUrl: normalizeAiBaseUrl(aiBase.value.trim()),
+      });
+      session.setAiToken({ apiKey: clearKey ? '' : aiKey.value.trim(), baseUrl: saved.aiBaseUrl, model: saved.aiModel, provider: saved.aiProvider });
+      aiKey.value = '';
+      toast(clearKey ? 'AI key cleared from this tab. Provider/model preference was kept.' : 'AI preferences saved on this device; the key stays in this tab only and is never persisted.', 'ok');
+      render();
+    };
+
+    const cacheNode = ui.cacheStatus ? h('div', { class: 'alert ' + (ui.cacheStatus.status === 'ok' ? 'ok' : ui.cacheStatus.status === 'unavailable' || ui.cacheStatus.status === 'timeout' ? 'warn' : 'err') },
+      ui.cacheStatus.status === 'ok' ? 'Cached app shell: ' + (ui.cacheStatus.shellEntries || 0) + ' entries · version ' + (ui.cacheStatus.version || 'unknown') + '. Cached interface only — not live vehicle data.' : (ui.cacheStatus.note || 'Cache status is not available.')
+    ) : null;
+
+    return [
+      card('Appearance',
+        h('div', { class: 'field' }, h('label', { for: 'prefTheme', text: 'Theme' }), themeSel),
+        h('div', { class: 'small muted mt8', text: 'The theme applies immediately and is saved on this device. System follows the device light/dark preference. Dark and light themes are both supported.' })
+      ),
+      card('Connection & automatic reconnect',
+        h('div', { class: 'check' }, autoCheck, h('label', { for: 'prefAutoReconnect', text: 'Automatically reconnect after an unexpected adapter loss (a fresh ECU read; not a stored vehicle profile).' })),
+        h('div', { class: 'grid two mt12' },
+          h('div', { class: 'field' }, h('label', { text: 'Attempts (1–5)' }), attemptsInput),
+          h('div', { class: 'field' }, h('label', { text: 'Delay in ms (0–5000)' }), delayInput)
+        ),
+        h('div', { class: 'field mt12' }, h('label', { text: 'Product server API base (HTTPS)' }), apiBaseInput),
+        h('div', { class: 'small muted mt4', text: 'Leave empty to use the same origin as this page. For a static preview with a separately deployed backend, enter its HTTPS base URL; the backend must allow this page origin in CORS_ORIGINS. An explicit user disconnect clears the reconnect target.' }),
+        h('div', { class: 'row wrap mt12' }, h('button', { type: 'button', class: 'btn primary', onclick: saveConnection }, 'Save connection preferences'))
+      ),
+      card('Online AI',
+        h('div', { class: 'field' }, h('label', { for: 'prefAiProvider', text: 'Provider' }), aiProvider),
+        h('div', { class: 'field' }, h('label', { text: 'Model' }), aiModel),
+        h('div', { class: 'field' }, h('label', { text: 'Base URL (keyed modes only)' }), aiBase),
+        h('div', { class: 'field' }, h('label', { text: 'API key (memory only)' }), aiKey),
+        h('div', { class: 'small muted', text: aiSettings.apiKey ? 'A key is loaded in this tab\'s JavaScript memory. It is sent only to this product server in a request header, never echoed and never saved in preferences or reports.' : 'No key is loaded in this tab. Keyless mode needs no key; a keyed provider needs a key here or AI_API_KEY on the server. Provider/model/base persist on this device; the key never does.' }),
+        h('div', { class: 'alert info mt8' }, 'Free keyless providers are tried in order: Pollinations Classic (current catalog model openai-fast) then LLM7.io (gpt-oss:20b). Either can be rate-limited or blocked; the app reports the real failure instead of inventing a diagnosis. The tab can spend the quota of a key pasted here or the server AI_API_KEY.'),
+        h('div', { class: 'row wrap mt12' },
+          h('button', { type: 'button', class: 'btn primary', onclick: () => saveAi(false) }, 'Save AI preferences'),
+          h('button', { type: 'button', class: 'btn ghost', onclick: () => saveAi(true) }, 'Clear key'),
+          h('button', { type: 'button', class: 'btn', onclick: () => runAction('Refreshing server health', () => session.refreshServerHealth(), { quiet: true }) }, 'Refresh server health')
+        )
+      ),
+      card('PWA install, updates & offline shell',
+        installCard(),
+        h('div', { class: 'row wrap mt12' },
+          h('button', { type: 'button', class: 'btn small', onclick: checkShellUpdate }, 'Check for app-shell update'),
+          ui.pwa && ui.pwa.updateAvailable ? h('button', { type: 'button', class: 'btn small primary', onclick: applyShellUpdate }, 'Reload to use the update') : null,
+          h('button', { type: 'button', class: 'btn small', onclick: queryCacheStatus }, 'Read cache status')
+        ),
+        cacheNode,
+        h('div', { class: 'small muted mt8', text: 'The service worker caches the app shell and generic reference JSON. Cached interface is not live vehicle diagnostics; live ECU data, online AI and online retrieval need the adapter/network. Updates are detected and announced; they are applied only when you choose to reload. The current in-memory session ends on reload.' })
+      ),
+      card('Testing & diagnostics',
+        h('div', { class: 'row wrap' },
+          h('button', { type: 'button', class: 'btn', onclick: () => navigate('testing') }, 'Open Diagnostic Testing Dashboard'),
+          h('button', { type: 'button', class: 'btn', onclick: openSavedSessions }, 'Saved sessions on this device')
+        ),
+        h('div', { class: 'small muted mt8', text: 'The testing dashboard shows device/browser info, PWA install state, HTTPS, Web Serial/Bluetooth availability, WebSocket connectivity, backend and provider health, adapter state and honest test results.' })
+      ),
+      card('Persistent preferences & data',
+        kv([
+          ['Saved on this device', 'Theme, connection, AI provider/model/base and install hint'],
+          ['Not saved', 'AI key (tab memory only), live ECU samples, vehicle identity unless save consent is on'],
+          ['Consent', st.consent && st.consent.persist ? 'on — save a snapshot when you disconnect' : 'off — ephemeral data clears on disconnect'],
+          ['Saved sessions', String(session.listSavedSessions ? session.listSavedSessions().length : 0) + ' in this browser'],
+        ]),
+        h('div', { class: 'row wrap mt12' },
+          h('button', { type: 'button', class: 'btn ghost', onclick: () => { updatePreferences(defaultPreferences()); session.setAutoReconnect({ enabled: true, attempts: 2, delayMs: 350 }); session.setApiBase(''); session.setAiToken({ apiKey: '', baseUrl: '', model: '', provider: 'keyless' }); toast('App preferences reset to defaults. Saved sessions were kept; the AI key in this tab was cleared.', 'ok'); render(); } }, 'Reset app preferences')
+        )
+      ),
+    ];
+  }
+
+  function statusToneForTest(status) {
+    if (status === 'PASS') return 'ok';
+    if (status === 'FAIL') return 'err';
+    if (status === 'BLOCKED' || status === 'UNSUPPORTED') return 'warn';
+    if (status === 'SIMULATED PASS') return 'purple';
+    return 'info';
+  }
+
+  async function fetchCheck(url, options = {}, timeoutMs = 8000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try { return await fetch(url, { ...options, cache: 'no-store', signal: controller.signal }); }
+    finally { clearTimeout(timer); }
+  }
+
+  async function runSelfCheck() {
+    if (ui.selfTestRunning) return;
+    ui.selfTestRunning = true;
+    ui.selfTestResults = [];
+    render();
+    const results = [];
+    const add = (id, label, status, detail, tone = null) => {
+      const entry = { id, label, status, tone: tone || statusToneForTest(status), detail, at: new Date().toISOString() };
+      results.push(entry);
+      ui.selfTestResults = results.slice();
+      ui.selfTestAt = entry.at;
+      render();
+    };
+    try {
+      const platform = detectPlatform();
+      const caps = detectCapabilities();
+      add('https', 'HTTPS / secure context', platform.https || platform.localHost ? 'PASS' : 'FAIL', platform.https ? 'Served over HTTPS (' + platform.protocol + ').' : platform.localHost ? 'Localhost HTTP test only; a public install needs HTTPS.' : 'This page is not HTTPS. PWA install and service workers need HTTPS on a public device.');
+
+      // Manifest + icon reachability (real same-origin GETs).
+      try {
+        const res = await fetchCheck('./manifest.webmanifest', { headers: { Accept: 'application/manifest+json, application/json' } });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const manifest = await res.json();
+        const icons = Array.isArray(manifest.icons) ? manifest.icons : [];
+        const required = ['name', 'short_name', 'start_url', 'display', 'icons'];
+        const missing = required.filter((k) => !manifest[k] || (k === 'icons' && !icons.length));
+        if (missing.length) throw new Error('Manifest fields missing: ' + missing.join(', '));
+        const failures = [];
+        let checked = 0;
+        for (const icon of icons.slice(0, 4)) {
+          if (!icon || !icon.src) continue;
+          checked += 1;
+          try {
+            const ir = await fetchCheck(new URL(icon.src, location.href).href, { cache: 'no-store' });
+            if (!ir.ok) failures.push(icon.src + ' HTTP ' + ir.status);
+          } catch (err) { failures.push(icon.src + ' ' + (err && err.message ? err.message : 'failed')); }
+        }
+        if (failures.length) throw new Error('Icon(s) unreachable: ' + failures.join('; '));
+        add('manifest', 'PWA manifest and icons', 'PASS', 'Manifest parsed (name, short_name, start_url, display, ' + icons.length + ' icon entries); ' + checked + ' icon request(s) returned OK. Installability also depends on the browser and HTTPS.');
+      } catch (err) {
+        add('manifest', 'PWA manifest and icons', 'FAIL', 'Manifest or icon check failed: ' + (err && err.message ? err.message : String(err)));
+      }
+
+      // Service worker support/registration.
+      if (!caps.serviceWorker.supported) {
+        add('service-worker', 'Service Worker', 'UNSUPPORTED', 'This browser does not expose a Service Worker API; no offline shell is claimed.');
+      } else if (ui.pwa && ui.pwa.status === 'registered') {
+        add('service-worker', 'Service Worker', 'PASS', 'Registered for scope ' + ((ui.pwa.registration && ui.pwa.registration.scope) || './') + '. Update state: ' + (ui.pwa.updateAvailable ? 'an update is waiting' : 'no update waiting') + '. A reload is needed before controller status changes.');
+      } else {
+        add('service-worker', 'Service Worker', 'FAIL', 'Registration state: ' + ((ui.pwa && ui.pwa.note) || (ui.pwa && ui.pwa.status) || 'unknown') + '.');
+      }
+
+      // Backend health (real request; no result invented).
+      try {
+        const health = await session.refreshServerHealth();
+        if (health && session.state.server.status === 'ok') {
+          add('backend', 'Backend health', 'PASS', 'Product server answered /api/health (version ' + (health.version || 'unknown') + '). Online AI: ' + (health.ai && health.ai.keylessAvailable ? 'keyless providers configured' : 'no keyless providers or keyed configuration') + '. CORS default: ' + ((health.cors && health.cors.defaultMode) || 'same-origin') + '.');
+        } else {
+          add('backend', 'Backend health', 'FAIL', (session.state.server.note || 'The product server did not answer /api/health. A static preview has no backend; use the product server/Docker or a deployed backend.'));
+        }
+      } catch (err) {
+        add('backend', 'Backend health', 'FAIL', err && err.message ? err.message : String(err));
+      }
+
+      // WebSocket connectivity (only when the browser has WebSocket).
+      if (!caps.webSocket.supported) {
+        add('websocket', 'WebSocket health', 'UNSUPPORTED', 'This browser does not expose a WebSocket API.');
+      } else {
+        const ws = await testWebSocketHealth({ url: wsHealthUrl(location), WebSocketImpl: typeof WebSocket === 'function' ? WebSocket : null, timeoutMs: 6000 });
+        ui.wsHealthResult = ws;
+        add('websocket', 'WebSocket health', ws.ok ? 'PASS' : ws.status === 'unsupported' ? 'UNSUPPORTED' : 'FAIL', (ws.ok ? 'Health frame received from ' + (ws.url || wsHealthUrl(location)) + ' (server ' + (ws.serverVersion || 'unknown') + ').' : (ws.message || 'WebSocket health failed.')) + ' This is server WebSocket connectivity, not an adapter bridge.');
+      }
+
+      // AI + online knowledge provider health (real tiny provider requests).
+      try {
+        const ph = await session.refreshProviderHealth();
+        ui.providerHealth = ph;
+        const aiList = Array.isArray(ph.ai) ? ph.ai : [];
+        const kList = Array.isArray(ph.knowledge) ? ph.knowledge : [];
+        const aiOk = aiList.filter((p) => p.status === 'ok' || p.status === 'degraded').length;
+        const aiLimited = aiList.filter((p) => p.status === 'rate_limited' || p.status === 'blocked').length;
+        const aiError = aiList.filter((p) => p.status === 'error' || p.status === 'timeout').length;
+        const aiStatus = ph.status === 'checked' ? (aiOk > 0 ? 'PASS' : aiLimited > 0 ? 'BLOCKED' : 'FAIL') : 'FAIL';
+        add('ai-providers', 'AI provider health', aiStatus, 'Real provider check: ' + aiList.length + ' provider(s); ' + aiOk + ' returned a valid reply, ' + aiLimited + ' rate-limited/blocked, ' + aiError + ' error/timeout. No live AI diagnosis is claimed by this health check.');
+        const kOk = kList.filter((p) => p.status === 'ok' || p.status === 'degraded').length;
+        const kError = kList.filter((p) => p.status === 'error' || p.status === 'timeout').length;
+        const kStatus = ph.status === 'checked' ? (kOk > 0 ? 'PASS' : 'FAIL') : 'FAIL';
+        add('knowledge-providers', 'Online knowledge source health', kStatus, 'Real public endpoint check: ' + kList.length + ' source(s); ' + kOk + ' returned JSON, ' + kError + ' error/timeout. Optional keyed providers are listed as configured/not configured without spending a key.');
+      } catch (err) {
+        add('ai-providers', 'AI provider health', 'FAIL', err && err.message ? err.message : String(err));
+        add('knowledge-providers', 'Online knowledge source health', 'FAIL', 'Provider health check failed: ' + (err && err.message ? err.message : String(err)));
+      }
+
+      // Adapter connection / ECU evidence state (do not fake when absent).
+      const st = session.state;
+      if (st.status === 'connected') {
+        const sim = Boolean(st.transport && st.transport.isSimulator);
+        add('adapter', 'Adapter connection', sim ? 'SIMULATED PASS' : 'PASS', (st.transport ? st.transport.label : 'adapter') + (sim ? ' — labelled simulator; not hardware validation' : ' — a real adapter session') + '. Protocol: ' + (st.protocol ? st.protocol.name : 'not detected') + '.');
+      } else if (st.status === 'error') {
+        add('adapter', 'Adapter connection', 'FAIL', (st.lastError ? st.lastError.code + ': ' + st.lastError.message : 'The last connection attempt failed.'));
+      } else {
+        add('adapter', 'Adapter connection', 'NOT RUN', 'No adapter is connected in this session. This is not an app failure; connect a real adapter or the labelled simulator.');
+      }
+      const lastComm = lastEcuCommunication(st);
+      add('ecu-comm', 'Last successful ECU communication', lastComm ? 'PASS' : 'NOT RUN', lastComm ? 'Last ECU communication: ' + formatTime(lastComm) + '. ' + (st.transport && st.transport.isSimulator ? 'Simulator data, not a real vehicle.' : 'From this session\'s connected adapter.') : 'No ECU communication has happened in this browser session.');
+    } finally {
+      ui.selfTestRunning = false;
+      ui.selfTestAt = new Date().toISOString();
+      ui.selfTestResults = results.slice();
+      render();
+      const passed = results.filter((r) => r.status === 'PASS' || r.status === 'SIMULATED PASS').length;
+      const failed = results.filter((r) => r.status === 'FAIL').length;
+      const blocked = results.filter((r) => r.status === 'BLOCKED' || r.status === 'UNSUPPORTED').length;
+      toast('Self-check finished: ' + passed + ' PASS, ' + failed + ' FAIL, ' + blocked + ' BLOCKED/UNSUPPORTED, ' + results.filter((r) => r.status === 'NOT RUN').length + ' NOT RUN.', failed ? 'err' : 'ok');
+    }
+  }
+
+  function renderTesting() {
+    const st = session.state;
+    const device = describeDevice();
+    const caps = detectCapabilities();
+    const platform = caps.platform;
+    const url = currentAppUrl();
+    const wsUrl = wsHealthUrl(location);
+    const lastComm = lastEcuCommunication(st);
+    const pwa = ui.pwa || {};
+    const server = st.server || { status: 'unknown' };
+    const results = ui.selfTestResults || [];
+    const qrHolder = h('div', { class: 'qr-holder' });
+    drawQr(qrHolder, url);
+
+    const compatNodes = compatibilityRows().map((r) => h('div', { class: 'subcard compatibility-row' },
+      h('div', { class: 'row spread start wrap' }, h('strong', { class: 'small', text: r.method }), badge(r.status, r.tone)),
+      h('div', { class: 'small soft mt4', text: r.detail })
+    ));
+
+    const resultNodes = results.length
+      ? results.map((r) => h('div', { class: 'subcard test-result-row' },
+          h('div', { class: 'row spread start wrap' }, h('strong', { class: 'small', text: r.label }), badge(r.status, r.tone)),
+          h('div', { class: 'small soft mt4', text: r.detail || '' }),
+          h('div', { class: 'small muted mt4', text: formatTime(r.at) })
+        ))
+      : [h('div', { class: 'small muted', text: 'No self-check has been run in this browser session. The cards above still show live capability detection; nothing is labelled PASS until a check actually runs.' })];
+
+    const ws = ui.wsHealthResult;
+    const wsBadge = !caps.webSocket.supported
+      ? badge('Unsupported in this browser', 'warn')
+      : ws ? badge(ws.ok ? 'Connected' : ws.status === 'unsupported' ? 'Unsupported' : 'Not connected', ws.ok ? 'ok' : 'warn') : badge('Not checked', 'info');
+
+    const installed = Boolean(platform.standalone || (ui.installPrompt && ui.installPrompt.installed));
+    const pwaState = pwa.status || 'not_started';
+    return [
+      h('section', { class: 'card hero mobile-hero' },
+        h('div', { class: 'eyebrow' }, h('span', { class: 'dot info' }), 'Diagnostic Testing Dashboard'),
+        h('h2', { text: 'Check this device, browser, PWA and live services honestly.' }),
+        h('p', { text: 'Unsupported APIs are marked UNSUPPORTED, not PASS. Real provider health checks are tiny real requests; no AI diagnosis, vehicle reading or source is invented. Browser emulation is not a physical-device validation.' }),
+        h('div', { class: 'row wrap mt12' },
+          h('button', { type: 'button', class: 'btn primary', disabled: ui.selfTestRunning, onclick: () => runSelfCheck() }, ui.selfTestRunning ? 'Running self-check…' : 'Run self-check'),
+          h('button', { type: 'button', class: 'btn', disabled: ui.selfTestRunning, onclick: () => runAction('Checking provider health', async () => { ui.providerHealth = await session.refreshProviderHealth(); render(); return ui.providerHealth; }) }, 'Check provider health')
+        )
+      ),
+      card('Device & browser information', kv([
+        ['Device / OS', device.os],
+        ['Browser', device.browser + ' (' + device.browserEngine + ')'],
+        ['Display mode', device.displayMode + (device.standalone ? ' (standalone / installed)' : '')],
+        ['Protocol / host', (device.protocol || 'unknown') + ' · ' + (device.hostname || 'unknown')],
+        ['Secure context / HTTPS', device.https ? 'HTTPS' : platform.localHost ? 'Localhost HTTP test' : 'Not HTTPS'],
+        ['Network', device.online ? 'online' : 'offline'],
+        ['Screen', device.screen],
+        ['Touch', device.touch ? 'yes' : 'no'],
+        ['Language', device.language],
+        ['Platform', device.platform],
+      ]), h('details', { class: 'mt8' }, h('summary', { class: 'small muted', text: 'User agent' }), h('div', { class: 'mono small mt4', text: device.userAgent }))),
+      card('Browser API capabilities', h('div', { class: 'pill-list mb12' },
+        badge(caps.webSerial.supported ? 'Web Serial available' : 'Web Serial UNSUPPORTED', caps.webSerial.supported ? 'ok' : 'warn'),
+        badge(caps.webBluetooth.supported ? 'Web Bluetooth available' : 'Web Bluetooth UNSUPPORTED', caps.webBluetooth.supported ? 'ok' : 'warn'),
+        badge(caps.webSocket.supported ? 'WebSocket available' : 'WebSocket UNSUPPORTED', caps.webSocket.supported ? 'ok' : 'warn'),
+        badge(caps.serviceWorker.supported ? (caps.serviceWorker.supported && platform.secureContext ? 'Service Worker available' : 'Service Worker needs HTTPS') : 'Service Worker UNSUPPORTED', caps.serviceWorker.supported ? 'ok' : 'warn'),
+        badge(caps.notifications.supported ? 'Notifications available' : 'Notifications UNSUPPORTED', caps.notifications.supported ? 'ok' : 'warn')
+      ), h('div', { class: 'grid' }, ...compatNodes)),
+      card('PWA install, HTTPS & QR',
+        h('div', { class: 'pill-list' },
+          badge(installed ? 'Installed (standalone)' : 'Not installed in this window', installed ? 'ok' : 'info'),
+          badge('Manifest: ./manifest.webmanifest', 'info'),
+          badge('Service worker: ' + pwaState, pwaState === 'registered' ? 'ok' : pwaState === 'failed' ? 'err' : 'info'),
+          badge(pwa.updateAvailable ? 'Update waiting' : 'No update waiting', pwa.updateAvailable ? 'ok' : 'info'),
+          badge(device.https ? 'HTTPS' : platform.localHost ? 'Localhost HTTP test' : 'Not HTTPS', device.https ? 'ok' : 'warn')
+        ),
+        h('div', { class: 'field mt12' }, h('label', { text: 'Current public / page URL' }), h('div', { class: 'mono small url-box', text: url || 'unavailable' })),
+        qrHolder,
+        h('div', { class: 'small muted mt8', text: 'The QR code above encodes this page\'s current URL exactly as the browser has it. On a static preview it points to the static app shell; the backend status below says whether the product server is reachable. Install needs HTTPS, a valid manifest and a registered service worker.' }),
+        ui.installPrompt && ui.installPrompt.available && !installed ? h('div', { class: 'row wrap mt12' }, h('button', { type: 'button', class: 'btn primary', onclick: installApp }, 'Install app')) : null
+      ),
+      card('Backend & WebSocket connectivity', kv([
+        ['Backend health', badge(server.status, server.status === 'ok' ? 'ok' : server.status === 'unreachable' ? 'err' : '')],
+        ['Backend version', server.raw && server.raw.version ? server.raw.version : '—'],
+        ['Backend note', server.note || '—'],
+        ['WebSocket URL', wsUrl || 'unavailable'],
+        ['WebSocket status', wsBadge],
+        ['WebSocket detail', ws ? (ws.message || (ws.ok ? 'Health frame received.' : 'No health frame.')) : 'Not checked in this session.'],
+        ['CORS default', server.raw && server.raw.cors ? server.raw.cors.defaultMode + (server.raw.cors.allowlistConfigured ? ' + allowlist configured' : ' (no CORS allowlist)') : 'same-origin (default)'],
+        ['Realtime endpoint', server.raw && server.raw.features && server.raw.features.realtime ? server.raw.features.realtime.webSocketPath : '/ws/health'],
+      ]), h('div', { class: 'row wrap mt12' },
+        h('button', { type: 'button', class: 'btn small', onclick: () => runAction('Refreshing server health', () => session.refreshServerHealth(), { quiet: true }) }, 'Refresh backend health'),
+        h('button', { type: 'button', class: 'btn small', disabled: !caps.webSocket.supported || ui.selfTestRunning, onclick: () => runAction('Testing WebSocket health', async () => { ui.wsHealthResult = await testWebSocketHealth({ url: wsHealthUrl(location), WebSocketImpl: typeof WebSocket === 'function' ? WebSocket : null, timeoutMs: 6000 }); render(); return ui.wsHealthResult; }) }, 'Test WebSocket')
+      ), h('div', { class: 'small muted mt8', text: 'This WebSocket endpoint reports server health frames only; it is not an OBD adapter bridge. Cross-origin WebSocket use requires the page origin in CORS_ORIGINS and wss:// on HTTPS.' })),
+      card('AI provider health', ...providerHealthNodes('ai'), h('div', { class: 'row wrap mt12' }, h('button', { type: 'button', class: 'btn small', disabled: ui.selfTestRunning, onclick: () => runAction('Checking AI provider health', async () => { ui.providerHealth = await session.refreshProviderHealth(); render(); return ui.providerHealth; }) }, 'Check AI provider health'))),
+      card('Online knowledge source health', ...providerHealthNodes('knowledge'), h('div', { class: 'small muted mt8', text: 'Real public endpoints are probed by the product server; a rate-limit/error is reported. Optional keyed search providers are listed without spending their keys.' })),
+      card('Adapter connection & last ECU communication', kv([
+        ['Adapter connection', badge(st.status, toneForStatus(st.status))],
+        ['Transport', st.transport ? st.transport.label + (st.transport.isSimulator ? ' — SIMULATOR, NOT A VEHICLE' : '') : 'not connected'],
+        ['Protocol', st.protocol ? st.protocol.name + ' (raw ' + (st.protocolRaw || '—') + ')' : 'not detected'],
+        ['Last ECU communication', lastComm ? formatTime(lastComm) : 'none in this session'],
+        ['Automatic reconnect', (st.autoReconnect && st.autoReconnect.enabled) ? (st.autoReconnect.status || 'idle') : 'off'],
+        ['Last disconnect', st.lastDisconnect ? (st.lastDisconnect.reason || 'disconnected') + (st.lastDisconnect.canReconnect ? ' · reconnectable' : ' · no reconnect') : '—'],
+        ['Last reconnect', st.lastReconnect ? st.lastReconnect.status + (st.lastReconnect.attempt ? ' (attempt ' + st.lastReconnect.attempt + '/' + st.lastReconnect.attempts + ')' : '') : '—'],
+      ]), h('div', { class: 'row wrap mt12' }, h('button', { type: 'button', class: 'btn small', onclick: () => navigate('connect') }, 'Open Connect Vehicle'), h('button', { type: 'button', class: 'btn small', onclick: () => navigate('home') }, 'Open Connection Diagnostics'))),
+      card('Test results & errors', h('div', { class: 'grid' }, ...resultNodes), h('div', { class: 'row wrap mt12' },
+        h('button', { type: 'button', class: 'btn primary', disabled: ui.selfTestRunning, onclick: () => runSelfCheck() }, ui.selfTestRunning ? 'Running self-check…' : 'Run self-check'),
+        h('button', { type: 'button', class: 'btn ghost', onclick: () => { ui.selfTestResults = []; ui.selfTestAt = null; ui.wsHealthResult = null; ui.cacheStatus = null; render(); } }, 'Clear results')
+      ), h('div', { class: 'small muted mt8', text: 'Results are kept in this page only and are not uploaded. FAIL means a check ran and failed; UNSUPPORTED means this browser lacks the API; BLOCKED means an external provider/device was unavailable; NOT RUN means no adapter/check was attempted. A simulated adapter is labelled SIMULATED PASS.' })),
     ];
   }
 
@@ -1071,7 +1804,9 @@ export function mountUi(session, roots = {}) {
     const st = session.state;
     const screen = SCREENS.find((s) => s.id === ui.activeScreen) || SCREENS[0];
     switch (screen.id) {
+      case 'dashboard': return renderDashboard();
       case 'home': return renderHome();
+      case 'connect': return renderConnect();
       case 'vehicle': return renderVehicle();
       case 'live': return renderLive();
       case 'ai': return renderAi();
@@ -1081,7 +1816,9 @@ export function mountUi(session, roots = {}) {
       case 'commands': return renderCommands();
       case 'recheck': return renderRecheck();
       case 'report': return renderReport();
-      default: return renderHome();
+      case 'settings': return renderSettings();
+      case 'testing': return renderTesting();
+      default: return renderDashboard();
     }
   }
 
@@ -1092,13 +1829,16 @@ export function mountUi(session, roots = {}) {
     const main = document.getElementById('view');
     if (!main) return;
     const s = SCREENS.find((x) => x.id === ui.activeScreen) || SCREENS[0];
-    const head = h('div', { class: 'screen-head' }, h('div', {}, h('div', { class: 'eyebrow', text: 'Screen ' + s.num + ' of 10' }), h('h2', { text: s.title }), h('p', { text: s.desc })));
+    const head = h('div', { class: 'screen-head' }, h('div', {}, h('div', { class: 'eyebrow', text: 'Screen ' + s.num + ' of ' + SCREENS.length }), h('h2', { text: s.title }), h('p', { text: s.desc })));
+    const updateBanner = ui.pwa && ui.pwa.updateAvailable
+      ? h('div', { class: 'alert warn no-print update-banner' }, h('strong', { text: 'A new app shell is ready. ' }), h('button', { type: 'button', class: 'btn small primary', onclick: applyShellUpdate }, 'Reload to use the update'), ' The interface updates when you reload; the current in-memory session ends and is rebuilt by the adapter/ECU on the next connect.')
+      : null;
     let body;
     try { body = renderScreen(); } catch (err) {
       console.error('screen render failed', err);
       body = [h('div', { class: 'alert err' }, 'This screen could not be rendered: ' + (err && err.message ? err.message : String(err)))];
     }
-    main.replaceChildren(head, ...body.flat(Infinity).filter(Boolean));
+    main.replaceChildren(head, updateBanner, ...body.flat(Infinity).filter(Boolean));
     if (ui.drawerOpen) { buildShell(); updateShell(); }
   }
 
@@ -1109,14 +1849,27 @@ export function mountUi(session, roots = {}) {
   }
 
   session.subscribe((state, type) => {
-    if (type === 'live' && ui.activeScreen !== 'live') return;
-    if (type === 'init' && ui.activeScreen !== 'home') return;
+    if (type === 'providers') ui.providerHealth = state.providerHealth;
+    if (type === 'live' && ui.activeScreen !== 'live' && ui.activeScreen !== 'dashboard') return;
     scheduleRender();
   });
 
+  if (typeof window !== 'undefined') {
+    window.addEventListener('online', () => {
+      ui.networkOnline = true;
+      toast('Network connection restored. Live ECU data and online AI still depend on the adapter and provider availability.', 'ok');
+      scheduleRender();
+    });
+    window.addEventListener('offline', () => {
+      ui.networkOnline = false;
+      toast('Offline. The cached app shell and cached generic references are available; live ECU data, online AI and online retrieval are not.', 'err');
+      scheduleRender();
+    });
+  }
+
   const initial = (() => {
     const raw = String(location.hash || '').replace(/^#\/?/, '').split('/')[0];
-    return SCREENS.some((s) => s.id === raw) ? raw : 'home';
+    return SCREENS.some((s) => s.id === raw) ? raw : 'dashboard';
   })();
   ui.activeScreen = initial;
   buildShell();

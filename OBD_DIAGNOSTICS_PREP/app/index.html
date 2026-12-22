@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OBD-II Online AI Diagnostics</title>
-<meta name="description" content="Connect to a vehicle OBD-II adapter, read real ECU data and analyse it online with evidence-first AI diagnostics.">
+<meta name="description" content="Mobile-first PWA for real OBD-II adapter diagnostics, evidence-first online AI analysis and dynamic online automotive knowledge. No fixed vehicle database.">
+<meta name="theme-color" content="#070c12">
+<meta name="color-scheme" content="dark light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="OBD·AI">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" sizes="180x180">
+<script src="./theme-init.js"></script>
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -12,13 +24,16 @@
   <div class="noscript">OBD-II Online AI Diagnostics needs JavaScript for the browser adapter layer. Enable JavaScript and reload.</div>
 </noscript>
 <div id="app" class="app">
-  <div id="boot" class="boot">
+  <div id="boot" class="boot" role="status" aria-live="polite">
     <div class="boot-mark">OBD<span>·</span>AI</div>
+    <div class="boot-sub">Online vehicle diagnostics</div>
     <p>Starting the diagnostics workspace…</p>
+    <div class="boot-bar" aria-hidden="true"><span></span></div>
   </div>
 </div>
 <div id="modalRoot"></div>
 <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+<script src="./vendor/qrcode.js"></script>
 <script type="module" src="./main.mjs"></script>
 </body>
 </html>

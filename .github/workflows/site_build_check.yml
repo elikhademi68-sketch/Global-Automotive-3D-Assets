@@ -32,6 +32,7 @@ jobs:
 
       - name: Build the slim site and report file counts
         run: |
+          node OBD_DIAGNOSTICS_PREP/tools/build_pwa_icons.mjs
           node scripts/build-site.js
           echo "dist_files=$(find dist -type f | wc -l)"
           echo "dist_bytes=$(du -sb dist | cut -f1)"

@@ -1,0 +1,10 @@
+Vendored file: OBD_DIAGNOSTICS_PREP/app/vendor/qrcode.js
+Upstream: qrcode-generator 1.4.4 (https://github.com/kazuhikoarase/qrcode-generator)
+Downloaded from: https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js
+License: MIT
+Author: Kazuhiko Arase
+
+It is used only to draw a QR code of this app's current page URL in the
+Testing Dashboard / Settings. It makes no network request and holds no API key.
+The app works without it and shows a "QR code unavailable" state if the vendor
+script did not load.

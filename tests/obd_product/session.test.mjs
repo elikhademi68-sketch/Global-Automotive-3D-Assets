@@ -249,3 +249,36 @@ test('online VIN decode and online knowledge retrieval are only used on request 
     await session.disconnect();
   }
 });
+
+test('automatic reconnect runs after an unexpected loss and an explicit user disconnect cancels it', async () => {
+  const session = await connectedSession(makeOnline(), new MemoryStorage());
+  try {
+    session.setAutoReconnect({ enabled: true, attempts: 1, delayMs: 5 });
+    session.transport._emitState({ state: 'disconnected', reason: 'Adapter unplugged' });
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(session.getState().status, 'disconnected');
+    assert.equal(session.getState().lastDisconnect.canReconnect, true);
+    assert.equal(session.getState().autoReconnect.status, 'waiting');
+    for (let i = 0; i < 100 && session.getState().status !== 'connected'; i += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+    const reconnected = session.getState();
+    assert.equal(reconnected.status, 'connected');
+    assert.equal(reconnected.lastReconnect.status, 'ok');
+    assert.equal(reconnected.autoReconnect.status, 'reconnected');
+    assert.equal(reconnected.vehicle.vin, 'S1MULAT0R00000017');
+    assert.equal(reconnected.transport.isSimulator, true);
+
+    session.setAutoReconnect({ enabled: true, attempts: 1, delayMs: 5 });
+    await session.disconnect();
+    assert.equal(session.getState().status, 'disconnected');
+    assert.equal(session.getState().lastDisconnect.userInitiated, true);
+    assert.equal(session.getState().lastDisconnect.canReconnect, false);
+    assert.equal(session.getState().autoReconnect.status, 'idle');
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    assert.equal(session.getState().status, 'disconnected', 'no automatic reconnect after an explicit user disconnect');
+    await assert.rejects(() => session.reconnect({ attempts: 1, delayMs: 1 }), /No previous connection is available/);
+  } finally {
+    await session.disconnect();
+  }
+});

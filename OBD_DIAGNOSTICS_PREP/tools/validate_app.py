@@ -21,8 +21,12 @@ REQUIRED_FILES = [
     APP / "index.html",
     APP / "styles.css",
     APP / "main.mjs",
+    APP / "theme-init.js",
     APP / "ui.mjs",
     APP / "server.mjs",
+    APP / "manifest.webmanifest",
+    APP / "sw.js",
+    APP / "icons" / "icon.svg",
     CORE / "pids.mjs",
     CORE / "elm327.mjs",
     CORE / "obd2.mjs",
@@ -31,14 +35,22 @@ REQUIRED_FILES = [
     CORE / "datasets.mjs",
     CORE / "analysis.mjs",
     CORE / "online.mjs",
+    CORE / "preferences.mjs",
+    CORE / "pwa.mjs",
     CORE / "report.mjs",
     CORE / "session.mjs",
     ROOT / "Dockerfile",
 ]
 
 SCREEN_IDS = [
-    "home", "vehicle", "live", "ai", "rootcause",
-    "visual", "repair", "commands", "recheck", "report",
+    "dashboard", "home", "connect", "live", "ai", "rootcause",
+    "visual", "repair", "commands", "recheck", "report", "vehicle",
+    "settings", "testing",
+]
+
+MOBILE_NAV_LABELS = [
+    "Dashboard", "Connect Vehicle", "Live Diagnostics", "AI Diagnosis",
+    "Fault Codes", "Vehicle Information", "Reports", "Settings",
 ]
 
 REQUIRED_DATASETS = {"dtcKb", "relationships", "sources", "assets", "repoIndex"}
@@ -53,12 +65,28 @@ UI_MARKERS = [
     "Not supported by this ECU",
     "Online AI",
     "Retrieved",
+    "MOBILE_NAV",
+    "Connect Vehicle",
+    "Live Diagnostics",
+    "AI Diagnosis",
+    "Fault Codes",
+    "Vehicle Information",
+    "Reports",
+    "Settings",
+    "Testing Dashboard",
+    "Unsupported in this browser",
+    "SIMULATED PASS",
+    "cached app shell",
+    "persistent preferences",
+    "automatic reconnect",
 ]
 
 SERVER_MARKERS = [
     "/api/health", "/api/vehicle/decode", "/api/knowledge/search", "/api/ai/analyze",
     "AI_KEY_MISSING", "AI_SYSTEM_PROMPT", "x-ai-key", "nhtsa", "vpic", "recalls",
     "wikipedia", "duckduckgo", "tavily", "brave",
+    "/api/health/providers", "CORS_ORIGINS", "Access-Control-Allow-Origin",
+    "/ws/health", "WebSocket", "probeAiProviders", "probeKnowledgeSources",
 ]
 
 TRANSPORT_MARKERS = [
@@ -127,7 +155,54 @@ def main() -> int:
         if f"id: '{sid}'" not in ui:
             errors.append("missing product screen id: " + sid)
     if not any(e.startswith("missing product screen id") for e in errors):
-        checks.append("all 10 product screens are declared")
+        checks.append(f"all {len(SCREEN_IDS)} product screens are declared (10 core diagnostic screens + dashboard, connect, settings, testing)")
+
+    manifest_path = APP / "manifest.webmanifest"
+    manifest = {}
+    if manifest_path.is_file():
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"manifest.webmanifest is invalid JSON: {exc}")
+    if manifest:
+        missing_manifest = [key for key in ("name", "short_name", "start_url", "scope", "display", "icons") if not manifest.get(key)]
+        if missing_manifest:
+            errors.append("manifest.webmanifest is missing: " + ", ".join(missing_manifest))
+        icons = manifest.get("icons") if isinstance(manifest.get("icons"), list) else []
+        sizes = {str(icon.get("sizes")) for icon in icons if isinstance(icon, dict)}
+        purposes = {str(icon.get("purpose")) for icon in icons if isinstance(icon, dict)}
+        if "192x192" not in sizes or "512x512" not in sizes:
+            errors.append("manifest.webmanifest needs 192x192 and 512x512 icons for installability")
+        if not any("maskable" in purpose for purpose in purposes):
+            errors.append("manifest.webmanifest has no maskable icon")
+        if not any("standalone" == str(manifest.get("display")) for _ in [0]):
+            errors.append("manifest.webmanifest display should be standalone")
+    if manifest and not any(e.startswith("manifest.webmanifest") for e in errors):
+        checks.append("PWA manifest declares name, standalone start_url/scope, 192/512 and maskable icons")
+
+    sw = (APP / "sw.js").read_text(encoding="utf-8") if (APP / "sw.js").is_file() else ""
+    theme_init = (APP / "theme-init.js").read_text(encoding="utf-8") if (APP / "theme-init.js").is_file() else ""
+    for marker in ("CACHE_VERSION", "SKIP_WAITING", "CACHE_STATUS", "offline-cache", "if (url.pathname.startsWith('/api/')) return;"):
+        if marker not in sw:
+            errors.append("service worker is missing: " + marker)
+    if "prefers-color-scheme: light" not in theme_init or "g3d.obd.ai.preferences.v1" not in theme_init:
+        errors.append("theme-init.js does not apply the saved/system theme")
+    if not any(e.startswith("service worker") or e.startswith("theme-init") for e in errors):
+        checks.append("PWA service worker caches only the app shell/reference JSON, keeps /api live-only and supports update notification + theme init")
+
+    for marker in MOBILE_NAV_LABELS:
+        if marker not in ui:
+            errors.append("mobile navigation is missing label: " + marker)
+    if not any(e.startswith("mobile navigation") for e in errors):
+        checks.append("mobile navigation declares all 8 required destinations")
+
+    for marker in ("data-theme", "theme", "autoReconnect", "installHintDismissed", "aiProvider", "aiModel", "aiBaseUrl", "apiBase"):
+        if marker not in (CORE / "preferences.mjs").read_text(encoding="utf-8"):
+            errors.append("preferences module is missing: " + marker)
+    if "apiKey" in (CORE / "preferences.mjs").read_text(encoding="utf-8") and "delete out.apiKey" not in (CORE / "preferences.mjs").read_text(encoding="utf-8"):
+        errors.append("preferences module may persist an API key field")
+    if not any(e.startswith("preferences module") for e in errors):
+        checks.append("persistent preferences cover theme, reconnect, install hint, AI provider/model/base and API base without storing a key")
 
     for marker in UI_MARKERS:
         if marker not in ui and marker not in app_text:

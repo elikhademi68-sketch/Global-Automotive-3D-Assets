@@ -67,6 +67,10 @@ export class OnlineClient {
     return this.request('/api/health', { timeoutMs: 8000 });
   }
 
+  async providerHealth() {
+    return this.request('/api/health/providers', { timeoutMs: 25000 });
+  }
+
   async decodeVin(vin) {
     return this.request('/api/vehicle/decode', { method: 'POST', body: { vin }, timeoutMs: 15000 });
   }

@@ -18,10 +18,12 @@ CORE = APP / "core"
 VALIDATOR = ROOT / "OBD_DIAGNOSTICS_PREP" / "tools" / "validate_app.py"
 
 PRODUCT_FILES = [
-    "index.html", "styles.css", "main.mjs", "ui.mjs", "server.mjs",
+    "index.html", "styles.css", "main.mjs", "theme-init.js", "ui.mjs", "server.mjs",
+    "manifest.webmanifest", "sw.js", "icons/icon.svg", "vendor/qrcode.js",
     "core/pids.mjs", "core/elm327.mjs", "core/obd2.mjs", "core/uds.mjs",
     "core/transports.mjs", "core/datasets.mjs", "core/analysis.mjs",
-    "core/online.mjs", "core/report.mjs", "core/session.mjs",
+    "core/online.mjs", "core/preferences.mjs", "core/pwa.mjs",
+    "core/report.mjs", "core/session.mjs",
 ]
 
 SCREENS = ["home", "vehicle", "live", "ai", "rootcause", "visual", "repair", "commands", "recheck", "report"]
@@ -128,6 +130,34 @@ class DiagnosticsAppTest(unittest.TestCase):
         result = subprocess.run([sys.executable, str(VALIDATOR)], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + "\n" + result.stderr)
         self.assertIn("PASSED", result.stdout)
+
+    def test_pwa_manifest_service_worker_theme_and_mobile_navigation_are_wired(self) -> None:
+        manifest = __import__("json").loads((APP / "manifest.webmanifest").read_text(encoding="utf-8"))
+        self.assertEqual(manifest.get("display"), "standalone")
+        self.assertTrue(manifest.get("start_url"))
+        self.assertTrue(manifest.get("scope"))
+        sizes = {icon.get("sizes") for icon in manifest.get("icons", []) if isinstance(icon, dict)}
+        self.assertIn("192x192", sizes)
+        self.assertIn("512x512", sizes)
+        self.assertTrue(any("maskable" in str(icon.get("purpose", "")) for icon in manifest.get("icons", []) if isinstance(icon, dict)))
+        sw = (APP / "sw.js").read_text(encoding="utf-8")
+        for token in ("CACHE_VERSION", "SKIP_WAITING", "CACHE_STATUS", "offline-cache", "if (url.pathname.startsWith('/api/')) return;"):
+            self.assertIn(token, sw)
+        self.assertIn("manifest.webmanifest", self.html)
+        self.assertIn("theme-init.js", self.html)
+        self.assertIn("vendor/qrcode.js", self.html)
+        self.assertIn("apple-mobile-web-app-capable", self.html)
+        self.assertIn("viewport-fit=cover", self.html)
+        self.assertIn("prefers-color-scheme: light", (APP / "theme-init.js").read_text(encoding="utf-8"))
+        for label in ("Dashboard", "Connect Vehicle", "Live Diagnostics", "AI Diagnosis", "Fault Codes", "Vehicle Information", "Reports", "Settings"):
+            self.assertIn(label, self.ui, f"missing mobile navigation label {label!r}")
+        prefs = (CORE / "preferences.mjs").read_text(encoding="utf-8")
+        self.assertIn("delete out.apiKey", prefs)
+        self.assertIn("data-theme", prefs)
+        for token in ("/api/health/providers", "CORS_ORIGINS", "Access-Control-Allow-Origin", "/ws/health", "probeAiProviders", "probeKnowledgeSources"):
+            self.assertIn(token, self.server)
+        self.assertIn("Testing Dashboard", self.ui)
+        self.assertIn("Unsupported in this browser", (CORE / "pwa.mjs").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
