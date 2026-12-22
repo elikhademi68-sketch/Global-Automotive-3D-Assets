@@ -90,7 +90,18 @@ jobs:
 
       - name: Run OBD product Node tests (protocol, transports, session, server)
         id: product_tests
-        run: node --test tests/obd_product/*.test.mjs
+        run: |
+          set +e
+          node --test tests/obd_product/*.test.mjs > /tmp/node-tests.log 2>&1
+          status=$?
+          cat /tmp/node-tests.log
+          if [ "$status" -ne 0 ]; then
+            cp /tmp/node-tests.log OBD_DIAGNOSTICS_PREP/phase2/node_test_failures.log
+            { echo '### OBD product Node test failures'; echo '```'; tail -n 160 /tmp/node-tests.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          else
+            rm -f OBD_DIAGNOSTICS_PREP/phase2/node_test_failures.log
+          fi
+          exit $status
 
       - name: Check JavaScript module syntax
         id: app_syntax

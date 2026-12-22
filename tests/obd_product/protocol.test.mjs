@@ -26,7 +26,7 @@ test('PID decoders use the public OBD-II formulas and do not invent values', () 
   assert.match(tooShort.display, /too short/i);
   assert.equal(PID_DEFS['0C'].unit, 'rpm');
   assert.equal(decodeDtcPair(0x03, 0x00), 'P0300');
-  assert.equal(decodeDtcPair(0xC1, 0x23), 'C0123');
+  assert.equal(decodeDtcPair(0x41, 0x23), 'C0123');
   assert.deepEqual(encodeDtcPair('P0300'), [0x03, 0x00]);
 });
 

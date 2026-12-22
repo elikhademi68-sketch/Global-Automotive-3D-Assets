@@ -58,17 +58,17 @@
 
 <main>
   <a class="card primary" href="OBD_DIAGNOSTICS_PREP/app/index.html">
-    <div class="step">Step 1 · read-only data wiring</div>
+    <div class="step">Online OBD-II AI diagnostics · adapter layer + server</div>
     <div class="card-top">
       <span class="card-title">OBD-II Diagnostics</span>
       <span class="arrow" aria-hidden="true">→</span>
     </div>
-    <div class="card-desc">The seven diagnostic screens connected to the preparation JSON: vehicle identification with evidence badges, DTC list and fault explanation from the 454-record generic KB, stored-asset component map, honest "not read" live state, and a masked-VIN report export. No adapter is connected and no value is faked.</div>
+    <div class="card-desc">Connect a real OBD-II adapter (Web Serial, Web Bluetooth or a WebSocket bridge) or start the clearly labelled simulator. Read ECU identity, live PIDs, DTCs and freeze frames, analyse with online AI and retrieved sources, and export a session report. Vehicle identity comes from the ECU; there is no fixed vehicle database. Real-hardware validation requires a real adapter and vehicle.</div>
     <div class="card-metrics">
       <span class="badge info">Possible ≠ confirmed</span>
-      <span class="badge info">Discovered only ≠ acquired</span>
-      <span class="badge info">Compatibility not claimed</span>
-      <span class="badge ok">Works offline</span>
+      <span class="badge info">Simulator labelled</span>
+      <span class="badge info">No fixed vehicle DB</span>
+      <span class="badge ok">Online AI + local triage</span>
     </div>
   </a>
 
