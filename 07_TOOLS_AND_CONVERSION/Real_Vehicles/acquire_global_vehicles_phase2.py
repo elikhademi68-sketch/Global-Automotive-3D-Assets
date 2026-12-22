@@ -182,6 +182,12 @@ def _stage_identify(args: argparse.Namespace, cp: dict[str, Any]) -> None:
     known = v1.make_index()
     existing_sources = {(str(r.get("source_id")), str(r.get("source_candidate_id"))) for r in previous}
     existing_downloads = {str(r.get("download_url")) for r in previous if r.get("download_url")}
+    duplicate_doc = load_json(DUPLICATES_FILE) or {}
+    duplicate_records = [x for x in (duplicate_doc.get("duplicates") or []) if isinstance(x, dict)] \
+        if isinstance(duplicate_doc, dict) else []
+    existing_duplicate_sources = {(str(d.get("source_id")), str(d.get("source_candidate_id")))
+                                   for d in duplicate_records}
+    existing_duplicate_downloads = {str(d.get("download_url")) for d in duplicate_records if d.get("download_url")}
     seen: set[tuple[str, str]] = set()
     candidates: list[dict[str, Any]] = []
     skipped_existing: list[dict[str, Any]] = []
@@ -194,9 +200,11 @@ def _stage_identify(args: argparse.Namespace, cp: dict[str, Any]) -> None:
             skipped.append({"reason": "missing source name or identity", "raw_source_id": raw.get("source_id")})
             continue
         src_key = (str(cand.get("source_id")), str(cand.get("source_candidate_id")))
-        if src_key in existing_sources or str(cand.get("download_url")) in existing_downloads:
+        if (src_key in existing_sources or src_key in existing_duplicate_sources
+                or str(cand.get("download_url")) in existing_downloads
+                or str(cand.get("download_url")) in existing_duplicate_downloads):
             skipped_existing.append({"source_id": src_key[0], "source_candidate_id": src_key[1],
-                                     "reason": "already present in previous manifest"})
+                                     "reason": "already present in previous manifest or duplicate report"})
             continue
         if src_key in seen:
             skipped.append({"source_id": src_key[0], "source_candidate_id": src_key[1],
@@ -479,9 +487,14 @@ def _stage_dedupe(args: argparse.Namespace, cp: dict[str, Any]) -> None:
     acquired = _load_stage(ACQUIRED_FILE, "convert")
     existing_duplicates = [x for x in acquired.get("duplicates") or [] if isinstance(x, dict)]
     accepted, new_duplicates, _unused = eng.deduplicate_new_records(previous, acquired.get("records") or [])
-    # A rerun of already-accepted records must not erase duplicates rejected earlier.
+    accepted_ids = {str(r.get("vehicle_id")) for r in previous + accepted}
+    # Keep only valid earlier duplicate rejections: the rejected record must not
+    # already be accepted and its canonical record must still be in the registry.
+    valid_existing = [d for d in existing_duplicates
+                      if str(d.get("vehicle_id")) not in accepted_ids
+                      and str(d.get("duplicate_of")) in accepted_ids]
     duplicates_by_key: dict[tuple[str, str, str], dict[str, Any]] = {}
-    for item in existing_duplicates + new_duplicates:
+    for item in valid_existing + new_duplicates:
         key = (str(item.get("source_id")), str(item.get("source_candidate_id")),
                str(item.get("sha256") or item.get("duplicate_of")))
         duplicates_by_key.setdefault(key, item)
