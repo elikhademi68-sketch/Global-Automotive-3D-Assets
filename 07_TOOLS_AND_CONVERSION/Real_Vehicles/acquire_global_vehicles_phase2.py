@@ -1089,7 +1089,8 @@ def _write_reports(records: list[dict[str, Any]], previous: list[dict[str, Any]]
             "source_report": "GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_ASSET_SOURCE_REPORT.md",
             "quality_report": "GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_GLB_QUALITY_REPORT.md",
             "license_report": "GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_LICENSE_REPORT.md",
-            "acquisition_report": "GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_ACQUISITION_REPORT.md",
+            "acquisition_report": "GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_VEHICLE_ACQUISITION_REPORT.md",
+            "acquisition_report_v1_name": "GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_ACQUISITION_REPORT.md",
             "release_manifest": "GLOBAL_VEHICLE_ASSETS/REPORTS/global_release_asset_manifest.json",
             "release_upload_files": "GLOBAL_VEHICLE_ASSETS/REPORTS/global_release_upload_files.json",
             "release_manifest_v1": "GLOBAL_VEHICLE_ASSETS/REPORTS/global_release_asset_manifest_v1.json",
@@ -1357,7 +1358,10 @@ def _write_reports(records: list[dict[str, Any]], previous: list[dict[str, Any]]
     if len(duplicates) > 60:
         acq_lines.append(f"- … {len(duplicates) - 60} more in global_acquisition_report.json")
     acq_lines += ["", "## Remaining gaps", ""] + [f"- {g}" for g in remaining_gaps]
-    write_text(REPORTS / "GLOBAL_ACQUISITION_REPORT.md", "\n".join(acq_lines) + "\n")
+    acq_text = "\n".join(acq_lines) + "\n"
+    write_text(REPORTS / "GLOBAL_ACQUISITION_REPORT.md", acq_text)
+    # Required Phase 2 deliverable name (the shorter v1 filename is kept for compatibility).
+    write_text(REPORTS / "GLOBAL_VEHICLE_ACQUISITION_REPORT.md", acq_text)
 
     disc_lines = ["# Global Vehicle Discovery Report", "", f"Generated: {manifest['generated_on']}", "",
                   f"- Raw candidates discovered: **{(discovery.get('meta') or {}).get('raw_candidates', 0)}**",
