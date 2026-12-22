@@ -155,7 +155,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A GLOBAL_VEHICLE_ASSETS 07_TOOLS_AND_CONVERSION/Real_Vehicles \
             viewer/index.html garage/index.html tests/test_global_vehicle_acquisition.py \
-            .github/workflows/global_vehicle_acquisition.yml          if git diff --cached --quiet; then
+            .github/workflows/global_vehicle_acquisition.yml
+          if git diff --cached --quiet; then
             echo "No global vehicle acquisition changes to commit."
             exit 0
           fi
