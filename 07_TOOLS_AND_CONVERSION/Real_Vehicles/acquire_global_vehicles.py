@@ -290,7 +290,7 @@ def parse_markdown_rows(text: str) -> list[dict[str, str]]:
 
 def clean_md(value: str) -> str:
     value = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", str(value or ""))
-    return re.sub(r"[`*_]", "", value).strip()
+    return re.sub(r"[`*]", "", value).strip()
 
 
 def candidate_from_pack(repo: str, branch: str, source_id: str, row: dict[str, str],
