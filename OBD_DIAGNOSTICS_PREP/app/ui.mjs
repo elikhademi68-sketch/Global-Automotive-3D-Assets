@@ -969,6 +969,25 @@ export function mountUi(session, roots = {}) {
     const report = saved || session.buildReport();
     const hw = report.hardwareValidation || {};
     const savedList = session.listSavedSessions();
+    const liveRows = Object.values(report.liveData || {}).filter((s) => s.samples > 0);
+    const liveCard = h('div', { class: 'card' }, h('h3', { text: 'Live data summary' }));
+    if (!liveRows.length) {
+      liveCard.append(h('div', { class: 'small muted', text: 'No live PID samples in this session.' }));
+    } else {
+      const table = h('table', { class: 'data' });
+      const thead = h('thead');
+      const headRow = h('tr');
+      for (const label of ['PID', 'Sensor', 'Latest', 'Samples', 'Range', 'State']) headRow.append(h('th', { scope: 'col', text: label }));
+      thead.append(headRow);
+      const tbody = h('tbody');
+      for (const s of liveRows) {
+        const row = h('tr');
+        row.append(h('td', { class: 'mono', text: s.pid }), h('td', { text: s.name }), h('td', { text: s.latest + (s.unit ? ' ' + s.unit : '') }), h('td', { text: String(s.samples) }), h('td', { text: s.min + '–' + s.max }), h('td', {}, badge(s.stale ? 'stale' : 'fresh', s.stale ? 'warn' : 'ok')));
+        tbody.append(row);
+      }
+      table.append(thead, tbody);
+      liveCard.append(h('div', { class: 'table-wrap' }, table));
+    }
     const controls = h('div', { class: 'row wrap no-print' },
       saved ? h('button', { type: 'button', class: 'btn', onclick: () => { ui.savedView = null; render(); } }, 'Back to current report') : null,
       h('button', { type: 'button', class: 'btn primary', onclick: () => { const { report: r } = exportReport(); download('obd-session-' + (r.session && r.session.id ? r.session.id : 'report') + '.json', JSON.stringify(r, null, 2) + '\n', 'application/json'); toast('JSON report downloaded.', 'ok'); } }, 'Download JSON'),
@@ -1004,7 +1023,7 @@ export function mountUi(session, roots = {}) {
         const m = report.dtcs[k];
         return h('div', { class: 'subcard' }, h('div', { class: 'row spread wrap' }, h('strong', { class: 'small', text: label }), badge(m ? m.status : 'not read', m && m.ok ? (m.codes && m.codes.length ? 'warn' : 'ok') : 'warn')), h('div', { class: 'small soft mt4', text: m ? ((m.codes && m.codes.length) ? m.codes.join(', ') : 'No codes in the answered response') + (m.note ? ' · ' + m.note : '') : 'Not read.' }));
       })) : h('div', { class: 'small muted', text: 'No DTC read in this session.' })),
-      card('Live data summary', report.liveData && Object.values(report.liveData).some((s) => s.samples > 0) ? h('div', { class: 'table-wrap' }, h('table', { class: 'data' }, h('thead', {}, h('tr', {}, ...['PID', 'Sensor', 'Latest', 'Samples', 'Range', 'State'].map((t) => h('th', { scope: 'col', text: t })))), h('tbody', {}, ...Object.values(report.liveData).filter((s) => s.samples > 0).map((s) => h('tr', {}, h('td', { class: 'mono', text: s.pid }), h('td', { text: s.name }), h('td', { text: s.latest + (s.unit ? ' ' + s.unit : '') }), h('td', { text: String(s.samples) }), h('td', { text: s.min + '–' + s.max }), h('td', {}, badge(s.stale ? 'stale' : 'fresh', s.stale ? 'warn' : 'ok')))))))) : h('div', { class: 'small muted', text: 'No live PID samples in this session.' })),
+      liveCard,
       card('Local triage and online AI', kv([
         ['Local triage', report.localTriage ? report.localTriage.rootCause.status + ' — ' + report.localTriage.summary.activeDtcCodes.length + ' active DTC(s), ' + report.localTriage.summary.anomalies + ' attention threshold(s)' : 'not run'],
         ['Online AI', report.onlineAI.status + (report.onlineAI.provider ? ' · ' + report.onlineAI.provider : '') + (report.onlineAI.model ? ' / ' + report.onlineAI.model : '')],
