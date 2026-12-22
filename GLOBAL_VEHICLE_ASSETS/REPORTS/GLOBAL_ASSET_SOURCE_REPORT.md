@@ -1,6 +1,6 @@
 # Global Asset Source Report
 
-Generated: 2026-12-22T10:36:50Z
+Generated: 2026-12-22T10:51:01Z
 
 ## Acquisition sources
 
