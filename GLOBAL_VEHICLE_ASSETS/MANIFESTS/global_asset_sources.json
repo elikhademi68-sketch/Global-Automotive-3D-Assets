@@ -1,0 +1,571 @@
+{
+  "schema_version": "1.0",
+  "generated_on": "2026-12-22T10:16:00Z",
+  "acquisition_sources": [
+    {
+      "source_id": "cadusr-obd-car-models",
+      "url": "https://github.com/cadusr/obd-car-models",
+      "acquisition_used": true,
+      "license_evidence": "Per-model CC licences in catalog.json; README states third-party CC BY / CC BY-SA / CC0 / CC BY-NC / CC BY-NC-SA.",
+      "acquired_models": 175
+    },
+    {
+      "source_id": "ibnuyahya-pack1",
+      "url": "https://github.com/ibnuyahya/sim-models-pack1",
+      "acquisition_used": true,
+      "license_evidence": "CREDITS.md gives each model's own CC licence, creator and Sketchfab source; README lists Indonesian vehicles.",
+      "acquired_models": 0
+    },
+    {
+      "source_id": "ibnuyahya-pack2",
+      "url": "https://github.com/ibnuyahya/sim-models-pack2",
+      "acquisition_used": true,
+      "license_evidence": "CREDITS.md gives each model's own CC/MIT/ Apache licence, creator and Sketchfab source; README lists OpenX/global vehicles.",
+      "acquired_models": 0
+    },
+    {
+      "source_id": "ahnuchen-auto-atlas",
+      "url": "https://github.com/ahnuchen/auto-atlas",
+      "acquisition_used": true,
+      "license_evidence": "src/data/models.ts declares Tesla Model 3 2018 CC BY 4.0 with Sketchfab source; BMW duplicate/Chery unverified licence not acquired.",
+      "acquired_models": 0
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "url": "https://github.com/kayquer/rally-cars-low-poly-3d-models",
+      "acquisition_used": true,
+      "license_evidence": "README/LICENSE state CC0 1.0 and explicitly say all cars/brands/names are fictional; classified CONCEPT_VEHICLE.",
+      "acquired_models": 0
+    }
+  ],
+  "source_discovery": {
+    "github_search_queries": [
+      {
+        "query": "car glb",
+        "total_count": 109,
+        "top_repositories": [
+          {
+            "full_name": "LearnPrompt/carl-3d-ppt",
+            "html_url": "https://github.com/LearnPrompt/carl-3d-ppt",
+            "description": "Turn any talk into a 100% offline single-file 3D HTML presentation (Three.js + Blender GLB + Style Lock CS-1 + multi-style scenes)",
+            "license": "MIT",
+            "size_kb": 141132,
+            "pushed_at": "2026-12-13T17:06:06Z"
+          },
+          {
+            "full_name": "jiaxiantao/3d-car-viewing",
+            "html_url": "https://github.com/jiaxiantao/3d-car-viewing",
+            "description": "3D 看车交互演示 · Next.js · R3F · Three.js · GLB 部件识别与几何回退",
+            "license": "MIT",
+            "size_kb": 257803,
+            "pushed_at": "2026-10-15T08:47:34Z"
+          },
+          {
+            "full_name": "noidex0/fh6-model-tools",
+            "html_url": "https://github.com/noidex0/fh6-model-tools",
+            "description": "Convert Forza Horizon 6 car models to glTF 2.0 (GLB), OBJ, and DDS. Python 3 stdlib only.",
+            "license": "NOASSERTION",
+            "size_kb": 46,
+            "pushed_at": "2026-07-20T03:02:42Z"
+          },
+          {
+            "full_name": "lukaizj/car-mod-saas",
+            "html_url": "https://github.com/lukaizj/car-mod-saas",
+            "description": "基于 Next.js、React Three Fiber 和 Blender/GLB 工作流的 3D 汽车改装 SaaS 平台",
+            "license": null,
+            "size_kb": 21418,
+            "pushed_at": "2026-08-24T03:22:47Z"
+          },
+          {
+            "full_name": "ahnuchen/auto-atlas",
+            "html_url": "https://github.com/ahnuchen/auto-atlas",
+            "description": "交互式汽车 3D 爆炸图鉴：真实 GLB 车模，支持多车型切换、零件拾取、爆炸→货架布局、日/夜主题，内置 Meshopt 优化管线 | Interactive 3D exploded-view atlas of real car GLB models: part picking, explode-to-shelf slider, day/night themes, Meshopt pipeline.",
+            "license": null,
+            "size_kb": 7814,
+            "pushed_at": "2026-09-15T12:16:45Z"
+          }
+        ]
+      },
+      {
+        "query": "vehicle glb models",
+        "total_count": 11,
+        "top_repositories": [
+          {
+            "full_name": "koenhendriks/tesla-model-extractor",
+            "html_url": "https://github.com/koenhendriks/tesla-model-extractor",
+            "description": "Extract the 3D vehicle models, materials and animations from your own copy of the Tesla app: GLB for Unreal / Blender / any glTF importer, or asset packs for the Tesla View Home Assistant card",
+            "license": "NOASSERTION",
+            "size_kb": 570,
+            "pushed_at": "2026-11-04T09:02:33Z"
+          },
+          {
+            "full_name": "kayquer/kit-cidade-lowpoly",
+            "html_url": "https://github.com/kayquer/kit-cidade-lowpoly",
+            "description": "Low Poly City Kit: 207 free CC0 low poly 3D models in glTF/GLB for city builders (houses, shops, transport, farms, modular roads and terrain, vehicles, street furniture, Brazilian trees), with CNAE building data. Docs in English, Português and Español.",
+            "license": "CC0-1.0",
+            "size_kb": 11427,
+            "pushed_at": "2026-12-09T22:16:25Z"
+          },
+          {
+            "full_name": "Touhid-HZ/shooter-asset-library",
+            "html_url": "https://github.com/Touhid-HZ/shooter-asset-library",
+            "description": "3,300+ free CC0 3D game assets for shooter/FPS games — weapons, characters, enemies, vehicles, city & nature environments. Every model is .glb with a rendered preview and an interactive 3D viewer (GitHub Pages).",
+            "license": "NOASSERTION",
+            "size_kb": 274779,
+            "pushed_at": "2026-11-21T05:25:25Z"
+          },
+          {
+            "full_name": "lingziyu186-coder/Tidal-drive",
+            "html_url": "https://github.com/lingziyu186-coder/Tidal-drive",
+            "description": "An experimental browser-based ocean-driving game featuring massive waves, nitro boosts, multiple vehicles, and a built-in GLB model workbench.",
+            "license": "NOASSERTION",
+            "size_kb": 251039,
+            "pushed_at": "2026-10-23T11:10:37Z"
+          },
+          {
+            "full_name": "tugguhhh/DRModelSwap",
+            "html_url": "https://github.com/tugguhhh/DRModelSwap",
+            "description": "Put your own 3D models (glb, gltf, obj, fbx via Blender) into Dead Rising: weapons, drivable vehicles with working wheels and seats, and auto-rigged characters. No Blender skills needed.",
+            "license": "MIT",
+            "size_kb": 1113,
+            "pushed_at": "2026-11-01T07:24:55Z"
+          }
+        ]
+      },
+      {
+        "query": "car 3d models glb",
+        "total_count": 28,
+        "top_repositories": [
+          {
+            "full_name": "ahnuchen/auto-atlas",
+            "html_url": "https://github.com/ahnuchen/auto-atlas",
+            "description": "交互式汽车 3D 爆炸图鉴：真实 GLB 车模，支持多车型切换、零件拾取、爆炸→货架布局、日/夜主题，内置 Meshopt 优化管线 | Interactive 3D exploded-view atlas of real car GLB models: part picking, explode-to-shelf slider, day/night themes, Meshopt pipeline.",
+            "license": null,
+            "size_kb": 7814,
+            "pushed_at": "2026-09-15T12:16:45Z"
+          },
+          {
+            "full_name": "bomberman30/Advance3D-for-Cardputer-Zero",
+            "html_url": "https://github.com/bomberman30/Advance3D-for-Cardputer-Zero",
+            "description": "A lightweight 3D model viewer built with C++ and Raylib for Cardputer Zero and desktop platforms. Supports GLTF, GLB, OBJ and FBX models, automatic camera framing, zoom controls, model animations, adjustable directional lighting, and multiple rendering modes including Material, Clay, and Wireframe.",
+            "license": "MIT",
+            "size_kb": 137,
+            "pushed_at": "2026-12-21T22:25:58Z"
+          },
+          {
+            "full_name": "lincheoll/3d-card-generator",
+            "html_url": "https://github.com/lincheoll/3d-card-generator",
+            "description": "Turn any pair of card images into an interactive 3D card, inspect both sides, separate its layers, and download the result as a textured GLB model.",
+            "license": "MIT",
+            "size_kb": 486,
+            "pushed_at": "2026-08-12T01:41:39Z"
+          },
+          {
+            "full_name": "sebastianvasquezechavarria1234/car-showcase-3d-three.js",
+            "html_url": "https://github.com/sebastianvasquezechavarria1234/car-showcase-3d-three.js",
+            "description": "🏎️🔥A real-time 3D Mustang GT3 experience created with Three.js, showcasing detailed model visualization, interactive navigation, and modern WebGL rendering.",
+            "license": null,
+            "size_kb": 233613,
+            "pushed_at": "2026-06-03T13:38:48Z"
+          },
+          {
+            "full_name": "moizahmad418/aventador-3d-configurator",
+            "html_url": "https://github.com/moizahmad418/aventador-3d-configurator",
+            "description": "An interactive 3D Lamborghini Aventador car configurator built with Three.js and WebGL, featuring real-time customization, GLTF models, interactive camera controls, and optimized 3D rendering.",
+            "license": "MIT",
+            "size_kb": 25882,
+            "pushed_at": "2026-08-18T06:25:01Z"
+          }
+        ]
+      },
+      {
+        "query": "car gltf models",
+        "total_count": 33,
+        "top_repositories": [
+          {
+            "full_name": "rendercodeninja/automotive-configurator",
+            "html_url": "https://github.com/rendercodeninja/automotive-configurator",
+            "description": "A web demo app for configuring the visual look of a retail car using WebGL rendering. The project was created using ThreeJS WebGL library with model formats in glTF.",
+            "license": "MIT",
+            "size_kb": 33564,
+            "pushed_at": "2024-02-21T12:52:09Z"
+          },
+          {
+            "full_name": "Jaagrav/raycast-vehicle-engine",
+            "html_url": "https://github.com/Jaagrav/raycast-vehicle-engine",
+            "description": "Drive your favorite 3D car in your threejs world just by uploading the GLTF Model and generating code all on the browser itself!",
+            "license": null,
+            "size_kb": 25967,
+            "pushed_at": "2026-12-21T18:40:14Z"
+          },
+          {
+            "full_name": "octopodas/carKit",
+            "html_url": "https://github.com/octopodas/carKit",
+            "description": "Procedural Blender vehicle workshop for game-ready car models",
+            "license": "MIT",
+            "size_kb": 22594,
+            "pushed_at": "2026-12-15T13:03:51Z"
+          },
+          {
+            "full_name": "Arcodiant/carve",
+            "html_url": "https://github.com/Arcodiant/carve",
+            "description": "A 3D modelling tool for Claude agents, served over MCP: define meshes by coordinates, see them through offscreen Vulkan renders, export glTF for games.",
+            "license": "MIT",
+            "size_kb": 30801,
+            "pushed_at": "2026-12-22T08:38:50Z"
+          },
+          {
+            "full_name": "noidex0/fh6-model-tools",
+            "html_url": "https://github.com/noidex0/fh6-model-tools",
+            "description": "Convert Forza Horizon 6 car models to glTF 2.0 (GLB), OBJ, and DDS. Python 3 stdlib only.",
+            "license": "NOASSERTION",
+            "size_kb": 46,
+            "pushed_at": "2026-07-20T03:02:42Z"
+          }
+        ]
+      },
+      {
+        "query": "vehicle gltf",
+        "total_count": 34,
+        "top_repositories": [
+          {
+            "full_name": "Jaagrav/raycast-vehicle-engine",
+            "html_url": "https://github.com/Jaagrav/raycast-vehicle-engine",
+            "description": "Drive your favorite 3D car in your threejs world just by uploading the GLTF Model and generating code all on the browser itself!",
+            "license": null,
+            "size_kb": 25967,
+            "pushed_at": "2026-12-21T18:40:14Z"
+          },
+          {
+            "full_name": "matthewmain/bus_derby",
+            "html_url": "https://github.com/matthewmain/bus_derby",
+            "description": " A 3D vehicle derby video game rendered in three.js and run on a physi.js physics engine. UV maps designed in Adobe Illustrator; meshes created in Blender and imported as glTF.",
+            "license": null,
+            "size_kb": 1238,
+            "pushed_at": "2019-10-30T15:32:34Z"
+          },
+          {
+            "full_name": "munimtechnologies/munim-maps",
+            "html_url": "https://github.com/munimtechnologies/munim-maps",
+            "description": "React Native Maps for MapKit, Google Maps, Mapbox, MapLibre (OpenStreetMap) and Cesium on iOS and Android, with every engine's features and animated 3D built in: vehicles, people on their floor, rocket launches, satellites on the globe. Expo and Swift Package Manager. Powered by Nitro Modules.",
+            "license": "Apache-2.0",
+            "size_kb": 49703,
+            "pushed_at": "2026-12-06T22:36:31Z"
+          },
+          {
+            "full_name": "koenhendriks/tesla-model-extractor",
+            "html_url": "https://github.com/koenhendriks/tesla-model-extractor",
+            "description": "Extract the 3D vehicle models, materials and animations from your own copy of the Tesla app: GLB for Unreal / Blender / any glTF importer, or asset packs for the Tesla View Home Assistant card",
+            "license": "NOASSERTION",
+            "size_kb": 570,
+            "pushed_at": "2026-11-04T09:02:33Z"
+          },
+          {
+            "full_name": "octopodas/carKit",
+            "html_url": "https://github.com/octopodas/carKit",
+            "description": "Procedural Blender vehicle workshop for game-ready car models",
+            "license": "MIT",
+            "size_kb": 22594,
+            "pushed_at": "2026-12-15T13:03:51Z"
+          }
+        ]
+      },
+      {
+        "query": "low poly cars glb",
+        "total_count": 4,
+        "top_repositories": [
+          {
+            "full_name": "mediageni/LowPolyCarGenerator",
+            "html_url": "https://github.com/mediageni/LowPolyCarGenerator",
+            "description": "Free low poly 3D car generator with customizable models and GLB and OBJ export.",
+            "license": "MIT",
+            "size_kb": 615,
+            "pushed_at": "2026-10-01T07:32:11Z"
+          },
+          {
+            "full_name": "kayquer/rally-cars-low-poly-3d-models",
+            "html_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models",
+            "description": "89 free low poly rally and street cars in glTF/GLB: 7 classes, opening doors, wheels that spin and steer. CC0",
+            "license": "CC0-1.0",
+            "size_kb": 39396,
+            "pushed_at": "2026-12-13T20:58:16Z"
+          },
+          {
+            "full_name": "Vuena/free-low-poly-toy-cars-cc0",
+            "html_url": "https://github.com/Vuena/free-low-poly-toy-cars-cc0",
+            "description": "5 free CC0 low-poly toy cars with separate wheels: muscle car, police car, fire truck, ice cream van, monster truck. GLB + FBX for Godot, Unity and Unreal.",
+            "license": "CC0-1.0",
+            "size_kb": 3631,
+            "pushed_at": "2026-11-27T11:50:00Z"
+          },
+          {
+            "full_name": "kayquer/car-parts-low-poly-3d-models",
+            "html_url": "https://github.com/kayquer/car-parts-low-poly-3d-models",
+            "description": "190 free low poly car parts in glTF/GLB (CC0): 31 part types (turbo, gearbox, suspension, brakes, roll cage, rear wing...) from stock to full rally build. Game-ready 3D models.",
+            "license": "CC0-1.0",
+            "size_kb": 19167,
+            "pushed_at": "2026-12-13T12:41:45Z"
+          }
+        ]
+      },
+      {
+        "query": "car pack glb",
+        "total_count": 1,
+        "top_repositories": [
+          {
+            "full_name": "roman0102/choro-sin-assets",
+            "html_url": "https://github.com/roman0102/choro-sin-assets",
+            "description": "Choro-Q designer-toy 3D transforming cyber-racer open-source asset pack (11 GPX SIN cars, pilot-free hard-surface rigs) managed & verified by Kirino Go v0.9 (E01-E06+ / 5-Engine Sync). Non-commercial fan & 3D pipeline demo.",
+            "license": null,
+            "size_kb": 1279,
+            "pushed_at": "2026-12-15T15:45:26Z"
+          }
+        ]
+      },
+      {
+        "query": "racing car 3d model",
+        "total_count": 39,
+        "top_repositories": [
+          {
+            "full_name": "SSubhnil/RacingCARLA",
+            "html_url": "https://github.com/SSubhnil/RacingCARLA",
+            "description": "Learning Model Predictive Control (LMPC) for autonomous racing in CARLA 3D environment.",
+            "license": "MIT",
+            "size_kb": 1793,
+            "pushed_at": "2021-05-25T14:08:57Z"
+          },
+          {
+            "full_name": "Vedantroy475/My-Unreal-Engine-Game-Project",
+            "html_url": "https://github.com/Vedantroy475/My-Unreal-Engine-Game-Project",
+            "description": "Created a hyper-realistic car racing game from scratch using Unreal Engine 5! This repository contains all the files necessary to play the game locally on your PC.  Developed as part of a course on Udemy, this project showcases skills in game development, 3D modeling, and Unreal Engine. Feel free to explore the project.",
+            "license": null,
+            "size_kb": 9,
+            "pushed_at": "2024-05-11T10:43:01Z"
+          },
+          {
+            "full_name": "nafargi/Car-game",
+            "html_url": "https://github.com/nafargi/Car-game",
+            "description": "An interactive 3D car racing game built with the Three.js library. Features smooth controls, realistic animations, and immersive graphics. This project showcases my skills in 3D modeling, JavaScript, and web-based game development.",
+            "license": null,
+            "size_kb": 13,
+            "pushed_at": "2024-04-28T20:03:20Z"
+          },
+          {
+            "full_name": "An3Dev/RacingGame",
+            "html_url": "https://github.com/An3Dev/RacingGame",
+            "description": "A 3D car racing game with multiple cars and maps. I made this with the support and feedback of a few friends.  Everything in the game was made from scratch(with the Unity Engine), including the 3D models, UI, and code. I learned so much making this game. Especially about organizing and structuring large programs, and developing for multiplayer.",
+            "license": null,
+            "size_kb": 165121,
+            "pushed_at": "2021-07-12T02:49:58Z"
+          },
+          {
+            "full_name": "ArnayG/redline",
+            "html_url": "https://github.com/ArnayG/redline",
+            "description": "Zero-dependency browser car builder + 3D racing, drift and arcade stunt game with online multiplayer and a phone steering wheel. 53 real cars as low-poly models.",
+            "license": null,
+            "size_kb": 17000,
+            "pushed_at": "2026-11-01T23:19:35Z"
+          }
+        ]
+      },
+      {
+        "query": "car 3d model free",
+        "total_count": 24,
+        "top_repositories": [
+          {
+            "full_name": "Nishant-Wadhwani/Intelligent-Infotainment-System-for-Automobiles",
+            "html_url": "https://github.com/Nishant-Wadhwani/Intelligent-Infotainment-System-for-Automobiles",
+            "description": "# Intellifotainment assist” – Smart HMI for passenger cars  To run the program, download all files and save them in the same directory. After that, simply run 'Master.py' in the terminal.  At the moment, the program will only run in linux based systems.    # The Idea Infotainment systems have come a long way since the first set of dashboards installed in cars. Through our idea, we aim to create a Human Machine interaction model that takes infotainment systems to a new level. The driver tends to get distracted from the road while performing secondary tasks such as changing the music track, locking/unlocking the door while driving etc. Our system shall enable the driver to focus only on driving. Controlling the secondary tasks will be much easier. Our product primarily comprises of 5 modules:  1)  Attention and drowsiness detection: - A camera shall be present on the dashboard, in front of the driver, behind the steering wheel. Through digital image processing techniques , using hough circle algorithm and haarcascade of an eye, we shall keep track of the driver’s sight. If he or she is looking away from the road while driving for more than a specified amount of time, we shall alert the driver to focus. We shall map the head orientation and iris position to accurately identify the driver’s attention.   2) Infotainment control features using blink combination: Through a combination of blinks, the driver can turn on or of the headlights, tail lights as well as indicators. Blinking of the eyes shall be detected using ‘dlib’ features in python. This shall give extremely accurate results.   3)  Voice commands to control wipers, car lock, music system and windows A simple, yet extremely useful idea that would make the life of the driver a whole lot easy. Enabling the driver to speak to his car infotainment system would allow him to control and navigate these functionalities with great ease. The car will be enabled with a virtual assistant.     4) Automatic rear view mirror adjustment scheme: Using the camera placed in front of the driver, the system shall detect the position of the driver’s head. This shall also be done using image processing techniques and we shall identify the coordinates of the driver head in 3D space.  There will be a mapping between the head position and mirror adjustment scheme. The mirrors will adjust their position using servo motors and shall do so automatically by identifying the head position.     5)  A revolutionary reverse-assistance algorithm for smart parking and general reversing: Probably the highlight of our model, this feature shall make driving the car in and out of a parking spot, or rather, even reversing a car in general, far easier and safer than what it already is.   Like most other modern cars, our model shall also have a camera installed at the back and the corresponding image displayed at the infotainment screen for parking assistance. Upon activating the reverse gear, the screen shall trace the line of motion of the car corresponding to the current position of the steering wheel. Because of this feature, the driver gets an idea of whether or not he’ll hit an obstacle while reversing if the steering wheel is kept at that position.   Taking this feature to another level, the rear camera, after capturing the live video feed from the back of the car, shall perform image processing and machine learning algorithms to find a safe, obstacle-free path for reversing and indicate the driver to move the steering wheel accordingly. So instead of relying solely on the drivers judgement, our system shall actually find the path to be taken while reversing, such that other cars and other obstacles will be avoided, and accordingly recommend the driver to steer the wheel in that direction. This feature shall be extremely useful for new drivers/ learners.   During the initial phase, to prevent errors from creeping in, we will always have a manual override button. After a good amount of testing, further modifications and refinements can be made. Our systems adds new dimensions to both precautionary safety measures, as well as convenience. If implemented properly, we are confident that our project will reach new heights of HMI and driver assistance technology. It will give drivers several less reasons to worry about.",
+            "license": null,
+            "size_kb": 23814,
+            "pushed_at": "2022-01-16T07:46:56Z"
+          },
+          {
+            "full_name": "Vedantroy475/My-Unreal-Engine-Game-Project",
+            "html_url": "https://github.com/Vedantroy475/My-Unreal-Engine-Game-Project",
+            "description": "Created a hyper-realistic car racing game from scratch using Unreal Engine 5! This repository contains all the files necessary to play the game locally on your PC.  Developed as part of a course on Udemy, this project showcases skills in game development, 3D modeling, and Unreal Engine. Feel free to explore the project.",
+            "license": null,
+            "size_kb": 9,
+            "pushed_at": "2024-05-11T10:43:01Z"
+          },
+          {
+            "full_name": "iruizsalinas/tevy",
+            "html_url": "https://github.com/iruizsalinas/tevy",
+            "description": "Free, high-quality 3D models for the web: cars, trees, rocks and more, sized for the browser.",
+            "license": "NOASSERTION",
+            "size_kb": 229,
+            "pushed_at": "2026-11-20T16:49:27Z"
+          },
+          {
+            "full_name": "PrintYourVehicle/printyourvehicle.com",
+            "html_url": "https://github.com/PrintYourVehicle/printyourvehicle.com",
+            "description": "Source for printyourvehicle.com: free 3D vehicle meshes and ready-to-print car models. SvelteKit on Cloudflare Workers + R2.",
+            "license": "AGPL-3.0",
+            "size_kb": 6520,
+            "pushed_at": "2026-12-19T04:34:03Z"
+          },
+          {
+            "full_name": "dikeckaan/forza-horizon-6-telemetry-dashboard",
+            "html_url": "https://github.com/dikeckaan/forza-horizon-6-telemetry-dashboard",
+            "description": "Free real-time Forza Horizon 6 telemetry dashboard: tachometer, live 3D car with real models, track map, charts, lap & sprint timing, recording/replay. Windows, macOS, Linux, Android, iOS, iPad.",
+            "license": "NOASSERTION",
+            "size_kb": 20238,
+            "pushed_at": "2026-09-27T22:03:16Z"
+          }
+        ]
+      },
+      {
+        "query": "automotive 3d models glb",
+        "total_count": 1,
+        "top_repositories": [
+          {
+            "full_name": "moizahmad418/aventador-3d-configurator",
+            "html_url": "https://github.com/moizahmad418/aventador-3d-configurator",
+            "description": "An interactive 3D Lamborghini Aventador car configurator built with Three.js and WebGL, featuring real-time customization, GLTF models, interactive camera controls, and optimized 3D rendering.",
+            "license": "MIT",
+            "size_kb": 25882,
+            "pushed_at": "2026-08-18T06:25:01Z"
+          }
+        ]
+      }
+    ],
+    "huggingface": {
+      "error": null,
+      "datasets": [
+        {
+          "id": "ininini/Car3-Dataset",
+          "tags": [
+            "size_categories:1K<n<10K",
+            "format:parquet",
+            "modality:text",
+            "library:datasets",
+            "library:pandas",
+            "library:mlcroissant",
+            "library:polars",
+            "region:us"
+          ],
+          "downloads": 9
+        },
+        {
+          "id": "3del-AI/car_roof_checkpoints",
+          "tags": [
+            "region:us"
+          ],
+          "downloads": 5
+        }
+      ]
+    },
+    "sketchfab": {
+      "error": null,
+      "total_count": null,
+      "note": "Downloadable Sketchfab models generally require an authenticated download; the public API is used for metadata/thumbnail evidence only."
+    },
+    "wikimedia_commons": {
+      "error": null,
+      "total_hits": 0
+    },
+    "other_sources_checked": [
+      {
+        "source": "Poly Haven API",
+        "status": "checked",
+        "note": "models API available; mostly props/environments, no production car catalogue found in this run."
+      },
+      {
+        "source": "Poly Pizza",
+        "status": "api_key_required_or_not_automated",
+        "note": "public site/library investigated; no unauthenticated bulk acquisition adapter added in this run."
+      },
+      {
+        "source": "Poly Haven / ambientCG / Blend Swap / CGTrader / TurboSquid / Sketchfab / Free3D / Hum3D / GrabCAD / TraceParts / 3Dfindit / SketchUp 3D Warehouse / OEM portals",
+        "status": "reviewed_in_milestone_1_or_candidate_only",
+        "note": "licence or login checks required before redistribution; not counted as acquired."
+      }
+    ],
+    "candidate_notes": [
+      {
+        "repo": "jeanpx/glb-cars",
+        "status": "candidate_not_acquired",
+        "reason": "4 real-brand GLBs (Audi Q7, Lamborghini Gallardo, Chevrolet Corvette ZR1 x2) but repository states no licence."
+      },
+      {
+        "repo": "harmasctl/3dmodel-car",
+        "status": "candidate_not_acquired",
+        "reason": "BMW 1M and BMW M4 F82 GLBs, but no licence file or README licence statement."
+      },
+      {
+        "repo": "moizahmad418/aventador-3d-configurator",
+        "status": "candidate_not_acquired",
+        "reason": "MIT repository licence, but README says model files came from tf3dm.com; per-model asset licence not established."
+      },
+      {
+        "repo": "sebastianvasquezechavarria1234/car-showcase-3d-three.js",
+        "status": "candidate_not_acquired",
+        "reason": "Ford Mustang GT3-77 GLB; no licence stated."
+      },
+      {
+        "repo": "Touhid-HZ/shooter-asset-library",
+        "status": "candidate_not_acquired_bulk",
+        "reason": "CC0 library with 480 generic low-poly vehicles; kept separate from real production vehicles and not bulk-downloaded in this run."
+      }
+    ]
+  },
+  "catalog_build": {
+    "entries": 3958,
+    "nhtsa_makes": 195,
+    "nhtsa_errors": [
+      "GULLWING INTERNATIONAL MOTORS, LTD.: invalid JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+      "BBC: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/BBC?format=json",
+      "PHOENIX SPORTS CARS, INC.: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/PHOENIX%20SPORTS%20CARS%2C%20INC.?format=json",
+      "VECTOR AEROMOTIVE CORPORATION: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/VECTOR%20AEROMOTIVE%20CORPORATION?format=json",
+      "CARBODIES: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CARBODIES?format=json",
+      "CREATIVE COACHWORKS INC.: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CREATIVE%20COACHWORKS%20INC.?format=json",
+      "WESTFALL MOTORS CORP.: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/WESTFALL%20MOTORS%20CORP.?format=json",
+      "CLENET: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CLENET?format=json",
+      "CX AUTOMOTIVE: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CX%20AUTOMOTIVE?format=json",
+      "ELECTRIC CAR COMPANY: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/ELECTRIC%20CAR%20COMPANY?format=json",
+      "CLASSIC SPORTS CARS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CLASSIC%20SPORTS%20CARS?format=json",
+      "LA EXOTICS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/LA%20EXOTICS?format=json",
+      "SF MOTORS INC.: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/SF%20MOTORS%20INC.?format=json",
+      "SCUDERIA CAMERON GLICKENHAUS (SCG): HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/SCUDERIA%20CAMERON%20GLICKENHAUS%20%28SCG%29?format=json",
+      "VINTAGE CRUISER: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/VINTAGE%20CRUISER?format=json",
+      "VINTAGE MICROBUS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/VINTAGE%20MICROBUS?format=json",
+      "VINTAGE ROVER: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/VINTAGE%20ROVER?format=json",
+      "LITE CAR: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/LITE%20CAR?format=json",
+      "CZINGER: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CZINGER?format=json",
+      "POLESTAR: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/POLESTAR?format=json"
+    ],
+    "sources": [
+      "project_collection",
+      "project_vehicles",
+      "project_iran_vehicles",
+      "nhtsa_vpic"
+    ]
+  },
+  "candidate_notes": [
+    {
+      "repo": "jeanpx/glb-cars",
+      "status": "candidate_not_acquired",
+      "reason": "4 real-brand GLBs (Audi Q7, Lamborghini Gallardo, Chevrolet Corvette ZR1 x2) but repository states no licence."
+    },
+    {
+      "repo": "harmasctl/3dmodel-car",
+      "status": "candidate_not_acquired",
+      "reason": "BMW 1M and BMW M4 F82 GLBs, but no licence file or README licence statement."
+    },
+    {
+      "repo": "moizahmad418/aventador-3d-configurator",
+      "status": "candidate_not_acquired",
+      "reason": "MIT repository licence, but README says model files came from tf3dm.com; per-model asset licence not established."
+    },
+    {
+      "repo": "sebastianvasquezechavarria1234/car-showcase-3d-three.js",
+      "status": "candidate_not_acquired",
+      "reason": "Ford Mustang GT3-77 GLB; no licence stated."
+    },
+    {
+      "repo": "Touhid-HZ/shooter-asset-library",
+      "status": "candidate_not_acquired_bulk",
+      "reason": "CC0 library with 480 generic low-poly vehicles; kept separate from real production vehicles and not bulk-downloaded in this run."
+    }
+  ]
+}

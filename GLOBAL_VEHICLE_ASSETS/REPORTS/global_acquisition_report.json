@@ -1,0 +1,751 @@
+{
+  "schema_version": "1.0",
+  "generated_on": "2026-12-22T10:16:00Z",
+  "counts": {
+    "total_records": 175,
+    "preserved_existing_records": 175,
+    "new_acquired_records": 0,
+    "total_real_vehicle_models": 175,
+    "complete_real_vehicle_models": 102,
+    "partial_real_vehicle_models": 73,
+    "generic_vehicle_models": 0,
+    "concept_vehicle_models": 0,
+    "unique_manufacturers": 23,
+    "unique_generations": 8,
+    "unique_model_years": 37,
+    "commercially_usable_assets": 111,
+    "non_commercial_assets": 64,
+    "missing_vehicles": 3807,
+    "catalog_vehicles": 3958,
+    "failed_downloads": 0,
+    "broken_asset_urls": 0,
+    "verified_glb_bytes": 285138792,
+    "verified_glb_bytes_mb": 271.93,
+    "valid_glb_files": 175,
+    "low_poly_real_vehicles": 6,
+    "game_ready_vehicles": 0
+  },
+  "rejections": [
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "street_hatchback_bombom",
+      "source_name": "Bombom 1.3",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "street_wagon_rapadura",
+      "source_name": "Rapadura 1.6",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "street_coupe_dengo",
+      "source_name": "Dengo 1.6",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_xodo",
+      "source_name": "Xodó 1.0",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "ahnuchen-auto-atlas",
+      "source_candidate_id": "tesla-model-3-2018",
+      "source_name": "Tesla Model 3 2018",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "street_hatchback_cocada",
+      "source_name": "Cocada 1.0",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_pickup_cuscuz",
+      "source_name": "Cuscuz 1.4",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_wagon_pipoca",
+      "source_name": "Pipoca 1.3",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_miudo",
+      "source_name": "Miúdo 1.4",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "street_hatchback_pirulito",
+      "source_name": "Pirulito 1.0",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_van_cafune",
+      "source_name": "Cafuné 1.0",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "street_minivan_pudim",
+      "source_name": "Pudim 1.6",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_sedan_quindim",
+      "source_name": "Quindim 1.6",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_convertible_canjica",
+      "source_name": "Canjica 1.6",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "street_hatchback_jujuba",
+      "source_name": "Jujuba 1.0",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "street_hatchback_brigadeiro",
+      "source_name": "Brigadeiro 1.8",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_guri",
+      "source_name": "Guri 1.4",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_chuchu",
+      "source_name": "Chuchu 1.6",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_suv_pamonha",
+      "source_name": "Pamonha 1.6",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_minivan_pacoca",
+      "source_name": "Paçoca 1.4",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "street_hatchback_rastilho",
+      "source_name": "Rastilho 18",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "street_hatchback_lampejo",
+      "source_name": "Lampejo 20",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "street_hatchback_fosforo",
+      "source_name": "Fósforo 16",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_faisca",
+      "source_name": "Faísca KC",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_convertible_pirilampo",
+      "source_name": "Pirilampo 18",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_fagulha",
+      "source_name": "Fagulha 20",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_coupe_chispa",
+      "source_name": "Chispa 18",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "street_hatchback_polvora",
+      "source_name": "Pólvora 18",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_centelha",
+      "source_name": "Centelha 2.0",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_pickup_isqueiro",
+      "source_name": "Isqueiro 18",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_wagon_estopim",
+      "source_name": "Estopim 1.8",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_minivan_tocha",
+      "source_name": "Tocha 20",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_sedan_pavio",
+      "source_name": "Pavio 2.0",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_labareda",
+      "source_name": "Labareda 2.0",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_coupe_brasa",
+      "source_name": "Brasa 24",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_pickup_ticao",
+      "source_name": "Tição 30",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_coupe_braseiro",
+      "source_name": "Braseiro 25",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_rojao",
+      "source_name": "Rojão 2.0",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_van_borralho",
+      "source_name": "Borralho 30",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_caldeira",
+      "source_name": "Caldeira 28",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_convertible_fornalha",
+      "source_name": "Fornalha 28",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_wagon_forja",
+      "source_name": "Forja 26",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_sedan_candeia",
+      "source_name": "Candeia 30",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_coupe_lampiao",
+      "source_name": "Lampião 32",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_suv_rescaldo",
+      "source_name": "Rescaldo 32",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_sedan_relampago",
+      "source_name": "Relâmpago 20",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_wagon_trovoada",
+      "source_name": "Trovoada 22",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_coupe_fogareiro",
+      "source_name": "Fogareiro 35",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_sedan_trovao",
+      "source_name": "Trovão 4T",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_convertible_rajada",
+      "source_name": "Rajada 20",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_coupe_temporal",
+      "source_name": "Temporal 20",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_pickup_granizo",
+      "source_name": "Granizo 22",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_minivan_aguaceiro",
+      "source_name": "Aguaceiro 20",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_wagon_tormenta",
+      "source_name": "Tormenta 25",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_corisco",
+      "source_name": "Corisco 20",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_suv_borrasca",
+      "source_name": "Borrasca 20",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_coupe_basalto",
+      "source_name": "Basalto 16",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_van_chuvarada",
+      "source_name": "Chuvarada 25",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_quartzo",
+      "source_name": "Quartzo 16",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_sedan_granito",
+      "source_name": "Granito 16",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_turmalina",
+      "source_name": "Turmalina 16",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_pickup_obsidiana",
+      "source_name": "Obsidiana 16",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_wagon_jaspe",
+      "source_name": "Jaspe 16",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_minivan_malaquita",
+      "source_name": "Malaquita 16",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_agata",
+      "source_name": "Ágata 16",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_suv_citrino",
+      "source_name": "Citrino 16",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_turquesa",
+      "source_name": "Turquesa R5",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_vendaval",
+      "source_name": "Vendaval B",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_ventania",
+      "source_name": "Ventania 21",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_ametista",
+      "source_name": "Ametista 16",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_lufada",
+      "source_name": "Lufada 24",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_van_lestada",
+      "source_name": "Lestada 22",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_sedan_minuano",
+      "source_name": "Minuano 23",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_minivan_rabanada",
+      "source_name": "Rabanada 24",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_convertible_procela",
+      "source_name": "Procela 25",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_suv_aracati",
+      "source_name": "Aracati 25",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_terral",
+      "source_name": "Terral 27",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_rebojo",
+      "source_name": "Rebojo 26",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_convertible_atoleiro",
+      "source_name": "Atoleiro 31",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_coupe_redemoinho",
+      "source_name": "Redemoinho 22",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_pickup_jararaca",
+      "source_name": "Jararaca 30",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_van_lajedo",
+      "source_name": "Lajedo 32",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_hatchback_baixio",
+      "source_name": "Baixio 28",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_minivan_vereda",
+      "source_name": "Vereda 30",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_wagon_chapada",
+      "source_name": "Chapada 33",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_suv_boqueirao",
+      "source_name": "Boqueirão 34",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_pickup_grota",
+      "source_name": "Grota 35",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_pickup_tabuleiro",
+      "source_name": "Tabuleiro 37",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_suv_caatinga",
+      "source_name": "Caatinga 36",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "source_candidate_id": "rally_coupe_serrote",
+      "source_name": "Serrote 32",
+      "reason": "worker error: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+      "download_status": "error",
+      "validation_status": "rejected"
+    }
+  ],
+  "duplicates": []
+}
