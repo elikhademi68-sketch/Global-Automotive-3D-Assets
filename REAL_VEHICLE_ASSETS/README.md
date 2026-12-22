@@ -35,6 +35,10 @@ REAL_VEHICLE_ASSETS/
 └── REPORTS/
     ├── MILESTONE_2_REPORT.md
     ├── downloaded_sources.md
+    ├── licence_report.json
+    ├── coverage_report.json
+    ├── quality_report.json
+    ├── incomplete_models_report.json
     ├── validation_report.json
     ├── release_asset_manifest.json
     ├── release_upload_files.json
@@ -52,13 +56,15 @@ inventing a year or trim.
 - Source: the public [`cadusr/obd-car-models`](https://github.com/cadusr/obd-car-models)
   catalogue of real-brand car GLBs, with each entry's own Sketchfab source page,
   author, licence and SHA-256. Its README states the models are third-party CC
-  BY / CC BY-SA / CC0 models adapted for mobile use.
-- Only licences that allow redistribution and commercial use are acquired:
-  **CC-BY-4.0**, **CC-BY-SA-4.0** and **CC0-1.0**. Non-commercial entries are
-  recorded as rejected, not downloaded. Unknown licensing is never assumed
-  permitted.
-- CC BY and CC BY-SA models keep their attribution and, for CC BY-SA, their
-  share-alike terms; each record states the licence, licence URL, author and
+  BY / CC BY-SA / CC0 / CC BY-NC / CC BY-NC-SA models adapted for mobile use.
+- Only licences that allow redistribution are acquired: **CC-BY-4.0**,
+  **CC-BY-SA-4.0**, **CC0-1.0**, **CC-BY-NC-4.0** and **CC-BY-NC-SA-4.0**.
+  The two non-commercial variants are explicitly recorded with
+  `commercial_use_allowed: false`; CC BY / CC BY-SA / CC0 allow commercial use.
+  Unknown licensing is never assumed permitted.
+- CC BY, CC BY-SA and CC BY-NC models keep their attribution; CC BY-SA and
+  CC BY-NC-SA also keep their share-alike terms, and CC BY-NC / CC BY-NC-SA are
+  non-commercial only. Each record states the licence, licence URL, author and
   original source page. CC0 models do not require attribution.
 - A real Sketchfab preview thumbnail is downloaded through the public Sketchfab
   API when available and stored under `THUMBNAILS/`; it is a preview of the

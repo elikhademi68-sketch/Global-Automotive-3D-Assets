@@ -2,8 +2,8 @@
 """Milestone 2: acquire, convert/validate and publish real vehicle GLB models.
 
 The pipeline reads the public ``cadusr/obd-car-models`` catalogue of real-brand
-car GLBs, downloads each model whose own licence allows redistribution and
-commercial use, verifies the upstream SHA-256, parses the GLB container,
+car GLBs, downloads each model whose own licence allows redistribution (CC BY,
+CC BY-SA, CC0, CC BY-NC or CC BY-NC-SA), verifies the upstream SHA-256, parses the GLB container,
 classifies it as complete / partial / rejected, downloads the model's real
 Sketchfab preview image, organises it into ``REAL_VEHICLE_ASSETS`` and writes
 machine-readable manifests, a viewer/garage index and reports.
@@ -85,6 +85,16 @@ ALLOWED_LICENSES = {
         "name": "CC0 1.0", "commercial_use_allowed": True,
         "redistribution_allowed": True, "attribution_required": False,
         "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+    "CC-BY-NC-4.0": {
+        "name": "CC BY-NC 4.0", "commercial_use_allowed": False,
+        "redistribution_allowed": True, "attribution_required": True,
+        "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    },
+    "CC-BY-NC-SA-4.0": {
+        "name": "CC BY-NC-SA 4.0", "commercial_use_allowed": False,
+        "redistribution_allowed": True, "attribution_required": True,
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     },
 }
 
@@ -300,8 +310,10 @@ def license_info(label: object, url: object = None, slug_value: object = None) -
     info = ALLOWED_LICENSES.get(licence_id or "")
     if info:
         return {"license": licence_id, "license_id": licence_id,
-                "license_url": info["license_url"], "commercial_use_allowed": True,
-                "redistribution_allowed": True, "attribution_required": info["attribution_required"],
+                "license_url": info["license_url"],
+                "commercial_use_allowed": info["commercial_use_allowed"],
+                "redistribution_allowed": info["redistribution_allowed"],
+                "attribution_required": info["attribution_required"],
                 "in_allowed_set": True}
     if licence_id and licence_id.startswith("CC-BY-NC"):
         return {"license": licence_id, "license_id": licence_id, "license_url": link or None,
@@ -579,7 +591,7 @@ def process_candidate(candidate: dict[str, Any], staging: Path, max_file: int) -
             "license_url": info["license_url"],
             "commercial_use_allowed": info["commercial_use_allowed"],
             "redistribution_allowed": info["redistribution_allowed"],
-            "reason": ("licence is non-commercial or outside the selected CC BY / CC BY-SA / CC0 set"
+            "reason": ("licence is unknown or outside the selected redistributable CC set"
                        if info["license_id"] else "licence unknown, not assumed permitted"),
             "download_status": "not_downloaded_licence_not_selected",
             "validation_status": "rejected",
@@ -745,7 +757,8 @@ def process_candidate(candidate: dict[str, Any], staging: Path, max_file: int) -
         "licence_evidence": (
             "Upstream catalogue cadusr/obd-car-models (catalog.json + README) records this entry's "
             "licence and a Sketchfab source URL; the repository README states CC BY / CC BY-SA / CC0 "
-            "models permit redistribution with attribution."
+            "models permit redistribution with attribution, and its CC BY-NC / CC BY-NC-SA entries "
+            "are redistributed with attribution for non-commercial use."
         ),
         "licence_evidence_date": EVIDENCE_DATE,
         "sketchfab_api_checked": bool(api_result.get("api_checked")),
@@ -913,7 +926,7 @@ def build_report(manifest: dict[str, Any], validation: dict[str, Any] | None = N
         "",
         f"- Acquisition catalogue checked: **{c['sources_checked']}** (`{UPSTREAM_REPO}`).",
         f"- Upstream catalogue entries: **{c['upstream_catalog_entries']}**.",
-        f"- Entries with a licence in the selected CC BY / CC BY-SA / CC0 set: **{c['licence_eligible_candidates']}**.",
+        f"- Entries with a licence in the selected redistributable CC set: **{c['licence_eligible_candidates']}** (CC BY, CC BY-SA, CC0, CC BY-NC, CC BY-NC-SA).",
         f"- Sketchfab model pages checked through the public API: **{c['sketchfab_api_checked']}**.",
         f"- Milestone 1 registry sources already reviewed: **23** (see `07_TOOLS_AND_CONVERSION/Real_Vehicles/data/source_discovery.json`).",
         "",
@@ -981,6 +994,9 @@ def build_report(manifest: dict[str, Any], validation: dict[str, Any] | None = N
     lines += ["", "| Category | Valid GLBs |", "| --- | ---: |"]
     for category, total in sorted(manifest.get("by_category", {}).items()):
         lines.append(f"| {category} | {total} |")
+    lines += ["", "| Licence | Valid GLBs |", "| --- | ---: |"]
+    for licence, total in sorted(manifest.get("by_license", {}).items()):
+        lines.append(f"| {licence} | {total} |")
     lines += [
         "",
         "## 13. Viewer and Garage connection",
@@ -1014,7 +1030,7 @@ def build_report(manifest: dict[str, Any], validation: dict[str, Any] | None = N
         "",
         "- No model is marked X-Ray Ready: interior, engine, gearbox and other internal parts are not separated yet.",
         "- Complete means full-car geometry was validated; it is not an OEM manufacturing-data verification.",
-        "- CC BY / CC BY-SA models require attribution and share-alike as stated in each record; CC0 models do not.",
+        "- CC BY / CC BY-SA / CC BY-NC models require attribution; CC BY-SA / CC BY-NC-SA keep share-alike and CC BY-NC / CC BY-NC-SA are non-commercial only as stated in each record; CC0 models do not require attribution.",
         "- Release-only models are stored as GitHub Release assets; the inline subset is also committed under `REAL_VEHICLE_ASSETS/`.",
     ]
     if validation and validation.get("errors"):
@@ -1025,13 +1041,77 @@ def build_report(manifest: dict[str, Any], validation: dict[str, Any] | None = N
 
 def write_manifest_and_indexes(manifest: dict[str, Any], records: list[dict[str, Any]]) -> None:
     write_json(MANIFESTS / "real_vehicle_manifest.json", manifest)
+    write_json(REPORTS / "licence_report.json", {
+        "schema_version": "1.0",
+        "generated_on": manifest["generated_on"],
+        "evidence_date": manifest["evidence_date"],
+        "note": "One entry per acquired model: licence id, licence URL, author, attribution requirement and upstream evidence. Unknown licensing is never in the acquired list.",
+        "records": [{
+            "vehicle_id": r.get("vehicle_id"), "filename": r.get("filename"),
+            "brand": r.get("brand"), "model": r.get("model"),
+            "licence": r.get("licence"), "licence_url": r.get("licence_url"),
+            "author": r.get("author"), "credit": r.get("credit"),
+            "source_url": r.get("source_url"), "download_url": r.get("download_url"),
+            "commercial_use_allowed": r.get("commercial_use_allowed"),
+            "redistribution_allowed": r.get("redistribution_allowed"),
+            "attribution_required": r.get("attribution_required"),
+            "licence_evidence": r.get("licence_evidence"),
+            "licence_evidence_date": r.get("licence_evidence_date"),
+            "sketchfab_api_checked": r.get("sketchfab_api_checked"),
+            "sketchfab_api_license": r.get("sketchfab_api_license"),
+            "licence_consistent_with_sketchfab": r.get("licence_consistent_with_sketchfab"),
+        } for r in records],
+    })
+    write_json(REPORTS / "coverage_report.json", {
+        "schema_version": "1.0",
+        "generated_on": manifest["generated_on"],
+        "counts": manifest.get("counts", {}),
+        "by_brand": manifest.get("by_brand", {}),
+        "by_brand_complete": manifest.get("by_brand_complete", {}),
+        "by_brand_partial": manifest.get("by_brand_partial", {}),
+        "by_country": manifest.get("by_country", {}),
+        "by_category": manifest.get("by_category", {}),
+        "by_category_folder": manifest.get("by_category_folder", {}),
+        "by_license": manifest.get("by_license", {}),
+    })
+    write_json(REPORTS / "quality_report.json", {
+        "schema_version": "1.0",
+        "generated_on": manifest["generated_on"],
+        "note": "Per-file geometry and quality evidence. X-Ray Ready is false for every model in Milestone 2.",
+        "files": [{
+            "vehicle_id": r.get("vehicle_id"), "filename": r.get("filename"),
+            "classification": r.get("classification"), "classification_label": r.get("classification_label"),
+            "partial_reasons": r.get("partial_reasons", []),
+            "triangle_count": r.get("triangle_count"), "mesh_count": r.get("mesh_count"),
+            "material_count": r.get("material_count"), "texture_count": r.get("texture_count"),
+            "texture_available": r.get("texture_available"),
+            "bounding_box": r.get("bounding_box"),
+            "x_ray_ready": r.get("x_ray_ready"),
+            "thumbnail_path": r.get("thumbnail_path"),
+            "storage": r.get("storage"), "sha256": r.get("sha256"),
+        } for r in records],
+    })
+    write_json(REPORTS / "incomplete_models_report.json", {
+        "schema_version": "1.0",
+        "generated_on": manifest["generated_on"],
+        "count": sum(1 for r in records if r.get("classification") == "B_partial"),
+        "note": "Partial Vehicle Models are real files that fail the complete threshold (triangles or car-size bounds); they are never counted as Complete.",
+        "models": [{
+            "vehicle_id": r.get("vehicle_id"), "filename": r.get("filename"),
+            "brand": r.get("brand"), "model": r.get("model"),
+            "partial_reasons": r.get("partial_reasons", []),
+            "triangle_count": r.get("triangle_count"),
+            "bounding_box": r.get("bounding_box"),
+            "x_ray_ready": r.get("x_ray_ready"),
+        } for r in records if r.get("classification") == "B_partial"],
+    })
     write_json(MANIFESTS / "acquisition_sources.json", {
         "schema_version": "1.0", "generated_on": manifest["generated_on"],
         "evidence_date": manifest["evidence_date"],
         "sources": manifest.get("sources", []),
         "license_policy": {
-            "accepted": ["CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0"],
-            "note": "Only licences that allow redistribution and commercial use are acquired. UNKNOWN is never assumed permitted.",
+            "accepted": ["CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0"],
+            "note": "All accepted licences allow redistribution; CC BY-NC and CC BY-NC-SA are marked commercial_use_allowed=false. UNKNOWN is never assumed permitted.",
         },
         "counts": manifest.get("counts", {}),
     })
@@ -1178,7 +1258,7 @@ def inventory_only(catalog: dict[str, Any]) -> int:
             rejected.append({
                 "source_candidate_id": candidate.get("id"), "name": candidate.get("name"),
                 "make": candidate.get("make"), "license": candidate.get("license"),
-                "license_id": info["license_id"], "reason": "licence not in selected CC BY / CC BY-SA / CC0 set",
+                "license_id": info["license_id"], "reason": "licence not in selected redistributable CC set",
             })
             continue
         allowed.append({
@@ -1556,14 +1636,14 @@ def acquire(args: argparse.Namespace) -> int:
         "source": {
             "repo": UPSTREAM_REPO, "repo_url": UPSTREAM_REPO_URL,
             "catalog_url": UPSTREAM_CATALOG, "branch": UPSTREAM_BRANCH,
-            "license_filter": ["CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0"],
+            "license_filter": ["CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0"],
         },
         "sources": [{
             "source_id": "cadusr-obd-car-models",
             "name": "obd-car-models — public real-car GLB catalogue",
             "url": UPSTREAM_REPO_URL,
             "catalog_url": UPSTREAM_CATALOG,
-            "license_evidence": "Repository README states models are third-party CC BY / CC BY-SA / CC0, adapted for mobile; catalog.json records each model's licence, author and Sketchfab source URL.",
+            "license_evidence": "Repository README states models are third-party CC BY / CC BY-SA / CC0 / CC BY-NC / CC BY-NC-SA, adapted for mobile; catalog.json records each model's licence, author and Sketchfab source URL.",
             "evidence_date": EVIDENCE_DATE,
             "acquisition_used": True,
         }],
@@ -1600,6 +1680,10 @@ def acquire(args: argparse.Namespace) -> int:
             "acquisition_sources": "REAL_VEHICLE_ASSETS/MANIFESTS/acquisition_sources.json",
             "validation_report": "REAL_VEHICLE_ASSETS/REPORTS/validation_report.json",
             "report": "REAL_VEHICLE_ASSETS/REPORTS/MILESTONE_2_REPORT.md",
+            "licence_report": "REAL_VEHICLE_ASSETS/REPORTS/licence_report.json",
+            "coverage_report": "REAL_VEHICLE_ASSETS/REPORTS/coverage_report.json",
+            "quality_report": "REAL_VEHICLE_ASSETS/REPORTS/quality_report.json",
+            "incomplete_models_report": "REAL_VEHICLE_ASSETS/REPORTS/incomplete_models_report.json",
             "downloaded_sources": "REAL_VEHICLE_ASSETS/REPORTS/downloaded_sources.md",
             "release_upload_files": "REAL_VEHICLE_ASSETS/REPORTS/release_upload_files.json",
             "release_asset_manifest": "REAL_VEHICLE_ASSETS/REPORTS/release_asset_manifest.json",
@@ -1613,7 +1697,7 @@ def acquire(args: argparse.Namespace) -> int:
         "limitations": [
             "No model is X-Ray Ready in Milestone 2; internal parts are not separated yet.",
             "Complete means validated full-car geometry, not OEM manufacturing-data verification.",
-            "CC BY / CC BY-SA models require attribution and share-alike; CC0 models do not.",
+            "CC BY / CC BY-SA / CC BY-NC models require attribution; CC BY-SA / CC BY-NC-SA keep share-alike and CC BY-NC / CC BY-NC-SA are non-commercial only; CC0 models do not require attribution.",
             "Release-only files are GitHub Release assets; the inline subset is also committed under REAL_VEHICLE_ASSETS/.",
         ],
     }

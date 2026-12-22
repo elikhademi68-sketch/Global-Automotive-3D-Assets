@@ -350,7 +350,8 @@ rendered on demand by `acquire_sounds.py --verify-existing` (see
 `REAL_VEHICLE_ASSETS/` holds real-brand vehicle GLBs acquired from the public
 `cadusr/obd-car-models` catalogue, with the upstream SHA-256 verified, the GLB
 parsed and each model classified as complete or partial. Licences are restricted
-to CC BY / CC BY-SA / CC0; every file and thumbnail is a GitHub Release asset
+to CC BY / CC BY-SA / CC0 / CC BY-NC / CC BY-NC-SA; non-commercial variants
+record `commercial_use_allowed: false`. Every file and thumbnail is a GitHub Release asset
 with `asset_url` recorded, and a representative subset is committed inline.
 The viewer and garage both read
 [`REAL_VEHICLE_ASSETS/MANIFESTS/real_vehicle_index.json`](REAL_VEHICLE_ASSETS/MANIFESTS/real_vehicle_index.json);

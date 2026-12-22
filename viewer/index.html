@@ -1917,13 +1917,26 @@ function selectVehicleRecord(id) {
   $('vehicleAttribution').textContent = '';
   if (!v) { host.textContent = 'No vehicle in the collection has this id.'; return; }
   state.vehicleSelected = v.vehicle_id;
-  const label = { images_and_glb: 'images + complete GLB', images_only: 'images only',
-    glb_only: 'complete GLB only', neither: 'no image and no GLB yet' };
+  const label = {
+    images_and_glb: 'images + complete GLB',
+    images_only: 'images only',
+    glb_only: v.classification === 'B_partial' ? 'partial real GLB only'
+      : (v.classification === 'A_complete' ? 'complete real GLB only' : 'complete GLB only'),
+    neither: 'no image and no GLB yet',
+  };
   const badge = document.createElement('span');
-  badge.className = 'badge' + (v.availability === 'images_and_glb' ? ' ok' : v.availability === 'neither' ? ' warn' : '');
+  badge.className = 'badge' + (v.availability === 'images_and_glb' ? ' ok'
+    : (v.availability === 'neither' || v.classification === 'B_partial') ? ' warn' : '');
   badge.textContent = label[v.availability] || v.availability;
   host.appendChild(badge);
   const productionMatch = !!(v.glb && v.catalog_vehicle);
+  const assetClass = v.classification === 'B_partial'
+    ? 'real vehicle GLB (Partial Vehicle Model)'
+    : (v.classification === 'A_complete'
+      ? 'real vehicle GLB (Complete Vehicle Model)'
+      : (!v.glb ? 'no GLB yet' : productionMatch
+        ? 'production vehicle (catalog match)'
+        : 'generic vehicle (complete GLB; not a catalog production-car match)'));
   host.appendChild(kv([
     ['Canonical vehicle id', v.vehicle_id],
     ['Manufacturer', v.manufacturer],
@@ -1937,9 +1950,7 @@ function selectVehicleRecord(id) {
     ['Country', v.country],
     ['Region', v.region],
     ['Photographs', (v.images || []).length],
-    ['Asset class', !v.glb ? 'no GLB yet' : productionMatch
-      ? 'production vehicle (catalog match)'
-      : 'generic vehicle (complete GLB; not a catalog production-car match)'],
+    ['Asset class', assetClass],
     ['Complete GLB', v.glb ? `${v.glb.file} · ${v.glb.triangles} triangles · ${v.glb.licence}` : null],
     ['GLB licence basis', v.glb ? (v.glb.licence_basis || 'not stated') : null],
     ['GLB source', v.glb ? (v.glb.source_page || v.glb.source_url || v.glb.source) : null],
@@ -2007,7 +2018,9 @@ async function loadVehicleGlb(vehicleId) {
     state.loaded = v.glb.file;
     state.status = 'ready';
     $('title').textContent = `${v.brand} ${v.model} ${v.generation || ''}`.trim();
-    $('entityBadge').textContent = 'complete vehicle';
+    const realClass = v.glb.classification;
+    $('entityBadge').textContent = realClass === 'B_partial' ? 'partial real vehicle'
+      : (realClass === 'A_complete' ? 'complete real vehicle' : 'complete vehicle');
     $('info').textContent = [
       `vehicle: ${v.vehicle_id} · ${v.brand} ${v.model} ${v.generation || ''}`,
       `model: ${v.glb.file} · ${v.glb.triangles} triangles · ${v.glb.meshes} meshes · ${v.glb.licence}`,

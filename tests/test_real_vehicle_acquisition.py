@@ -18,7 +18,7 @@ REAL = ROOT / "REAL_VEHICLE_ASSETS"
 MANIFESTS = REAL / "MANIFESTS"
 REPORTS = REAL / "REPORTS"
 VALIDATOR = ROOT / "07_TOOLS_AND_CONVERSION" / "Real_Vehicles" / "validate_real_acquisition.py"
-ALLOWED_LICENSES = {"CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0"}
+ALLOWED_LICENSES = {"CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0"}
 RELEASE_PREFIX = "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/"
 
 sys.path.insert(0, str(ROOT / "07_TOOLS_AND_CONVERSION" / "Real_Vehicles"))
@@ -79,8 +79,11 @@ class RealVehicleAcquisitionTest(unittest.TestCase):
     def test_licences_are_permitted_and_unknown_never_assumed(self) -> None:
         for r in self.vehicles:
             self.assertIn(r["licence"], ALLOWED_LICENSES)
-            self.assertIs(r["commercial_use_allowed"], True)
             self.assertIs(r["redistribution_allowed"], True)
+            if r["licence"].startswith("CC-BY-NC"):
+                self.assertIs(r["commercial_use_allowed"], False)
+            else:
+                self.assertIs(r["commercial_use_allowed"], True)
             self.assertTrue(str(r["licence_evidence"]).strip())
             self.assertTrue(str(r["source_url"]).startswith("https://"))
         for r in self.manifest.get("rejected", []):
@@ -161,6 +164,15 @@ class RealVehicleAcquisitionTest(unittest.TestCase):
                        "Coverage by brand", "Viewer and Garage connection", "CI status"):
             self.assertIn(marker, report)
         self.assertTrue((MANIFESTS / "acquisition_sources.json").is_file())
+        for rel in ("licence_report.json", "coverage_report.json", "quality_report.json",
+                    "incomplete_models_report.json"):
+            self.assertTrue((REPORTS / rel).is_file(), rel)
+        licence_report = load(REPORTS / "licence_report.json")
+        self.assertEqual(len(licence_report["records"]), len(self.vehicles))
+        coverage = load(REPORTS / "coverage_report.json")
+        self.assertEqual(sum(coverage["by_brand"].values()), len(self.vehicles))
+        incomplete = load(REPORTS / "incomplete_models_report.json")
+        self.assertEqual(incomplete["count"], self.counts["partial_vehicles"])
 
 
 if __name__ == "__main__":

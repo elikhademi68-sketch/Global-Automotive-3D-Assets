@@ -29,7 +29,7 @@ if str(GLB_DIR) not in sys.path:
     sys.path.insert(0, str(GLB_DIR))
 from glb_parser import parse_glb  # noqa: E402
 
-ALLOWED_LICENSES = {"CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0"}
+ALLOWED_LICENSES = {"CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0"}
 RELEASE_PREFIX = "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/"
 MIN_TRIANGLES = 1000
 
@@ -128,8 +128,14 @@ def validate() -> tuple[Validator, dict[str, Any]]:
         seen_filename.add(filename)
         licence = r.get("licence")
         v.require(licence in ALLOWED_LICENSES, f"licence_allowed:{label}", str(licence))
-        v.require(r.get("commercial_use_allowed") is True and r.get("redistribution_allowed") is True,
-                  f"licence_permissions:{label}", f"{r.get('commercial_use_allowed')}/{r.get('redistribution_allowed')}")
+        v.require(r.get("redistribution_allowed") is True, f"licence_redistribution:{label}",
+                  str(r.get("redistribution_allowed")))
+        if str(licence).startswith("CC-BY-NC"):
+            v.require(r.get("commercial_use_allowed") is False, f"licence_noncommercial:{label}",
+                      str(r.get("commercial_use_allowed")))
+        else:
+            v.require(r.get("commercial_use_allowed") is True, f"licence_commercial:{label}",
+                      str(r.get("commercial_use_allowed")))
         v.require(str(r.get("licence_evidence") or "").strip() != "", f"licence_evidence:{label}")
         v.require(str(r.get("source_url") or "").startswith("https://"), f"source_url_https:{label}", str(r.get("source_url")))
         v.require(str(r.get("download_url") or "").startswith("https://"), f"download_url_https:{label}", str(r.get("download_url")))
@@ -254,6 +260,10 @@ def validate() -> tuple[Validator, dict[str, Any]]:
         "REAL_VEHICLE_ASSETS/README.md",
         "REAL_VEHICLE_ASSETS/REPORTS/MILESTONE_2_REPORT.md",
         "REAL_VEHICLE_ASSETS/REPORTS/downloaded_sources.md",
+        "REAL_VEHICLE_ASSETS/REPORTS/licence_report.json",
+        "REAL_VEHICLE_ASSETS/REPORTS/coverage_report.json",
+        "REAL_VEHICLE_ASSETS/REPORTS/quality_report.json",
+        "REAL_VEHICLE_ASSETS/REPORTS/incomplete_models_report.json",
         "REAL_VEHICLE_ASSETS/REPORTS/release_upload_files.json",
         "REAL_VEHICLE_ASSETS/REPORTS/release_asset_manifest.json",
         "REAL_VEHICLE_ASSETS/MANIFESTS/acquisition_sources.json",
