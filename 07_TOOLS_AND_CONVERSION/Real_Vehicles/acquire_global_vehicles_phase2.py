@@ -707,6 +707,8 @@ def build_global_index_v2(records: list[dict[str, Any]]) -> dict[str, Any]:
             "asset_id": r.get("asset_id"), "match_kind": "source_catalog_real_brand" if r.get("real_production_vehicle") else "generic_or_concept_source",
             "classification": classification, "x_ray_ready": False,
             "quality_grade": r.get("quality_grade"), "strict_complete": strict_complete,
+            "quality_class": r.get("quality_class"), "x_ray_score": r.get("x_ray_score"),
+            "x_ray_stage": r.get("x_ray_stage"),
         }
         entries.append({
             "vehicle_id": r.get("vehicle_id"), "asset_id": r.get("asset_id"),
@@ -728,6 +730,8 @@ def build_global_index_v2(records: list[dict[str, Any]]) -> dict[str, Any]:
             "triangle_count": r.get("triangle_count"), "polygon_count": r.get("triangle_count"),
             "mesh_count": r.get("mesh_count"), "material_count": r.get("material_count"),
             "texture_count": r.get("texture_count"), "quality_grade": r.get("quality_grade"),
+            "quality_class": r.get("quality_class"), "x_ray_score": r.get("x_ray_score"),
+            "x_ray_stage": r.get("x_ray_stage"),
             "strict_complete": strict_complete,
             "strict_complete_checks": r.get("strict_complete_checks", {}),
             "complete_validation": r.get("complete_validation", {}),

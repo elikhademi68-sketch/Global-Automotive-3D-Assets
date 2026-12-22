@@ -149,6 +149,10 @@
         <select id="vPoly"><option value="">Any polygon count</option><option value="0-20000">≤ 20,000 triangles</option><option value="20000-100000">20,000–100,000 triangles</option><option value="100000-1000000">100,000–1,000,000 triangles</option><option value="1000000-999999999">Over 1,000,000 triangles</option></select>
       </div>
       <div class="row">
+        <select id="vQualityClass"><option value="">Any quality class</option><option value="A">A — Engineering-grade</option><option value="B">B — Manufacturer-grade detailed</option><option value="C">C — Complete visual exterior</option><option value="D">D — Generic/approximate or partial</option></select>
+        <select id="vXray"><option value="">Any X-Ray readiness</option><option value="0">0 — Not complete exterior</option><option value="1">1 — Complete exterior only</option><option value="2">2 — Interior parts identified</option><option value="3">3 — Separated mechanical components</option><option value="4">4 — Mechanical assembly identified</option><option value="5">5 — Separated assembly threshold</option></select>
+      </div>
+      <div class="row">
         <select id="vQuality"><option value="">Any quality grade</option><option value="excellent">Excellent</option><option value="good">Good</option><option value="fair">Fair</option><option value="low">Low</option><option value="not_scored_legacy">Not scored (legacy)</option></select>
         <select id="vLicenseGroup"><option value="">All strict licence groups</option><option value="COMMERCIAL_ALLOWED">Commercial allowed</option><option value="NON_COMMERCIAL_ONLY">Non-commercial only</option><option value="UNKNOWN_OR_UNVERIFIED">Unknown / unverified</option></select>
       </div>
@@ -350,7 +354,7 @@ let currentParser = null;
 let collectionDoc = null;
 // Milestone 2: real-brand vehicle GLBs from REAL_VEHICLE_ASSETS/MANIFESTS/real_vehicle_index.json.
 let realVehicleDoc = null;
-const vehicleFilters = { q: '', brand: '', country: '', category: '', fuel: '', year: '', availability: '', model: '', generation: '', classification: '', licenceGroup: '', licenseGroup: '', body: '', polygon: '', quality: '' };
+const vehicleFilters = { q: '', brand: '', country: '', category: '', fuel: '', year: '', availability: '', model: '', generation: '', classification: '', licenceGroup: '', licenseGroup: '', body: '', polygon: '', quality: '', qualityClass: '', xray: '' };
 const vehicleThumbCache = new Map();
 // Every mesh's own transform at load, so an exploded offset or a reset never
 // accumulates: the original position / rotation / scale is restored exactly.
@@ -1869,6 +1873,12 @@ function renderVehicleList() {
       if (group !== vehicleFilters.licenseGroup) return false;
     }
     if (vehicleFilters.body && String(v.body_style || '').toLowerCase() !== vehicleFilters.body.toLowerCase()) return false;
+    if (vehicleFilters.qualityClass) {
+      const qc = v.quality_class || (v.real_production_vehicle === true
+        ? (v.global_classification === 'COMPLETE_REAL_VEHICLE' ? 'C' : 'D') : 'D');
+      if (qc !== vehicleFilters.qualityClass) return false;
+    }
+    if (vehicleFilters.xray && String(v.x_ray_score ?? 0) !== vehicleFilters.xray) return false;
     if (vehicleFilters.quality && String(v.quality_grade || 'not_scored_legacy') !== vehicleFilters.quality) return false;
     if (vehicleFilters.polygon) {
       const [lo, hi] = vehicleFilters.polygon.split('-').map(Number);
@@ -1950,6 +1960,8 @@ function readVehicleFilters() {
   vehicleFilters.body = $('vBody').value;
   vehicleFilters.polygon = $('vPoly').value;
   vehicleFilters.quality = $('vQuality').value;
+  vehicleFilters.qualityClass = $('vQualityClass').value;
+  vehicleFilters.xray = $('vXray').value;
 }
 
 function vehicleRecordByCanonical(id) {
@@ -2006,6 +2018,8 @@ function selectVehicleRecord(id) {
     ['Asset class', assetClass],
     ['Strict licence group', v.license_group || (v.licence === 'UNKNOWN' ? 'UNKNOWN_OR_UNVERIFIED' : (v.commercial_use_allowed === false ? 'NON_COMMERCIAL_ONLY' : 'COMMERCIAL_ALLOWED'))],
     ['Quality grade', v.quality_grade || 'not scored (legacy)'],
+    ['Quality class', v.quality_class || (v.global_classification === 'COMPLETE_REAL_VEHICLE' ? 'C' : 'D')],
+    ['X-Ray readiness score', `${v.x_ray_score ?? 0} / 5 — ${v.x_ray_stage || 'not assessed'}; X-Ray Ready: ${v.x_ray_ready === true ? 'yes' : 'no (separated assembly rig verification required)'}`],
     ['Polygon count', v.polygon_count ?? v.triangle_count ?? (v.glb ? v.glb.triangles : null)],
     ['Body style', v.body_style],
     ['Strict Complete validation', v.complete_validation ? `${v.complete_validation.all_checks_passed}${v.complete_validation.note ? ' — ' + v.complete_validation.note : ''}` : 'not scored (legacy)'],
@@ -2103,7 +2117,7 @@ function fullscreenCanvas() {
 }
 
 $('vehicleSearch').addEventListener('input', () => { readVehicleFilters(); renderVehicleList(); });
-for (const elementId of ['vBrand', 'vCountry', 'vCategory', 'vFuel', 'vYear', 'vAvail', 'vClass', 'vLicenceGroup', 'vLicenseGroup', 'vBody', 'vPoly', 'vQuality']) {
+for (const elementId of ['vBrand', 'vCountry', 'vCategory', 'vFuel', 'vYear', 'vAvail', 'vClass', 'vLicenceGroup', 'vLicenseGroup', 'vBody', 'vPoly', 'vQuality', 'vQualityClass', 'vXray']) {
   $(elementId).addEventListener('change', () => { readVehicleFilters(); renderVehicleList(); });
 }
 for (const elementId of ['vModel', 'vGeneration']) {
@@ -2298,6 +2312,8 @@ try {
     fillFacet('vYear', 'Any model year', (v) => v.year ? String(v.year) : ((String(v.model_years || '').match(/\d{4}/) || [])[0] || ''));
     fillFacet('vBody', 'All body styles', (v) => v.body_style);
     fillFacet('vQuality', 'Any quality grade', (v) => v.quality_grade || 'not_scored_legacy');
+    fillFacet('vQualityClass', 'Any quality class', (v) => v.quality_class || (v.global_classification === 'COMPLETE_REAL_VEHICLE' ? 'C' : 'D'));
+    fillFacet('vXray', 'Any X-Ray readiness', (v) => String(v.x_ray_score ?? 0));
     fillFacet('vLicenseGroup', 'All strict licence groups', (v) => v.license_group || (v.licence === 'UNKNOWN' ? 'UNKNOWN_OR_UNVERIFIED' : (v.commercial_use_allowed === false ? 'NON_COMMERCIAL_ONLY' : 'COMMERCIAL_ALLOWED')));
   }
   renderVehicleList();

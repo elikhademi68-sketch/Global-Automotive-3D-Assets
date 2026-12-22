@@ -1,22 +1,6 @@
 name: Global vehicle GLB acquisition — Phase 2
 
 on:
-  push:
-    branches: [workstream/obd-ai-diagnostics-prep]
-    paths:
-      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles_phase2.py"
-      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/phase2_engine.py"
-      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_registry.py"
-      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_phase2_registry.py"
-      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/source_registry.json"
-      - "tests/test_global_vehicle_acquisition.py"
-      - "tests/test_global_vehicle_phase2.py"
-      - "viewer/index.html"
-      - "garage/index.html"
-      - "GLOBAL_VEHICLE_ASSETS/README.md"
-      - ".github/workflows/global_vehicle_acquisition.yml"
-  schedule:
-    - cron: "0 4 * * 1"
   workflow_dispatch:
 
 permissions:

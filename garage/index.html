@@ -95,6 +95,10 @@
         <select id="gPoly"><option value="">Any polygon count</option><option value="0-20000">≤ 20,000 triangles</option><option value="20000-100000">20,000–100,000 triangles</option><option value="100000-1000000">100,000–1,000,000 triangles</option><option value="1000000-999999999">Over 1,000,000 triangles</option></select>
       </div>
       <select id="gQuality"><option value="">Any quality grade</option><option value="excellent">Excellent</option><option value="good">Good</option><option value="fair">Fair</option><option value="low">Low</option><option value="not_scored_legacy">Not scored (legacy)</option></select>
+      <div class="row">
+        <select id="gQualityClass"><option value="">Any quality class</option><option value="A">A — Engineering-grade</option><option value="B">B — Manufacturer-grade detailed</option><option value="C">C — Complete visual exterior</option><option value="D">D — Generic/approximate or partial</option></select>
+        <select id="gXray"><option value="">Any X-Ray readiness</option><option value="0">0 — Not complete exterior</option><option value="1">1 — Complete exterior only</option><option value="2">2 — Interior parts identified</option><option value="3">3 — Separated mechanical components</option><option value="4">4 — Mechanical assembly identified</option><option value="5">5 — Separated assembly threshold</option></select>
+      </div>
       <div class="muted" id="garageVehicleStatus"></div>
       <div id="vehicleList"></div>
     </section>
@@ -1374,10 +1378,17 @@ function renderVehicleList() {
   const licenseGroup = console$('gLicenseGroup').value;
   const polygon = console$('gPoly').value;
   const quality = console$('gQuality').value;
+  const qualityClass = console$('gQualityClass').value;
+  const xray = console$('gXray').value;
   list.innerHTML = '';
   const filtered = state.vehicles.filter((vehicle) => {
     if (brand && String(vehicle.brand || '') !== brand) return false;
     if (classification && !(vehicle.classifications || [vehicle.global_classification || '']).includes(classification)) return false;
+    if (qualityClass) {
+      const qc = vehicle.quality_class || (vehicle.global_classification === 'COMPLETE_REAL_VEHICLE' ? 'C' : 'D');
+      if (qc !== qualityClass) return false;
+    }
+    if (xray && String(vehicle.x_ray_score ?? 0) !== xray) return false;
     if (licenseGroup) {
       const group = vehicle.license_group || (vehicle.licence === 'UNKNOWN' ? 'UNKNOWN_OR_UNVERIFIED'
         : (vehicle.commercial_use_allowed === false ? 'NON_COMMERCIAL_ONLY' : 'COMMERCIAL_ALLOWED'));
@@ -1405,7 +1416,7 @@ function renderVehicleList() {
     const group = vehicle.license_group || (vehicle.licence === 'UNKNOWN' ? 'UNKNOWN_OR_UNVERIFIED' : 'known/legacy');
     button.innerHTML = `${vehicle.name}<small>${vehicle.brand || 'unbranded'} · `
       + `${vehicle.global_classification || vehicle.classification || ''} · ${group} · `
-      + `${vehicle.quality_grade || 'not scored'} · ${vehicle.triangle_count ?? vehicle.polygon_count ?? 0} tri · `
+      + `${vehicle.quality_grade || 'not scored'} · class ${vehicle.quality_class || (vehicle.global_classification === 'COMPLETE_REAL_VEHICLE' ? 'C' : 'D')} · X-Ray ${vehicle.x_ray_score ?? 0} · ${vehicle.triangle_count ?? vehicle.polygon_count ?? 0} tri · `
       + `${vehicle.license || vehicle.licence || 'UNKNOWN'}${vehicle.body_style ? ' · ' + vehicle.body_style : ''}</small>`;
     button.addEventListener('click', () => { selectVehicle(vehicle.asset_id); });
     list.appendChild(button);
@@ -1652,7 +1663,7 @@ console$('doorToggle').addEventListener('click', () => {
   applyShutter();
 });
 console$('vehicleSearch').addEventListener('input', renderVehicleList);
-for (const elementId of ['gBrand', 'gClass', 'gLicenseGroup', 'gPoly', 'gQuality']) {
+for (const elementId of ['gBrand', 'gClass', 'gLicenseGroup', 'gPoly', 'gQuality', 'gQualityClass', 'gXray']) {
   console$(elementId).addEventListener('change', renderVehicleList);
 }
 console$('saveBuild').addEventListener('click', saveBuild);
@@ -1729,25 +1740,27 @@ async function boot() {
       : ((vehicleIndex && vehicleIndex.vehicles ? vehicleIndex.vehicles : [])
         .concat(realVehicleIndex && realVehicleIndex.vehicles ? realVehicleIndex.vehicles : [])));
     state.vehicleListLimit = 60;
-    // Phase 2 filters: manufacturer, class, strict licence group, polygon count and quality.
-    if (!globalVehicleIndex) {
-      const facet = (elementId, getter) => {
-        const sel = console$(elementId);
-        const first = sel.options[0];
-        sel.replaceChildren(first);
-        const values = [...new Set(state.vehicles.map(getter).filter((value) => value !== null && value !== undefined && value !== ''))].sort();
-        for (const value of values) {
-          const opt = document.createElement('option');
-          opt.value = String(value);
-          opt.textContent = String(value);
-          sel.appendChild(opt);
-        }
-      };
-      facet('gBrand', (v) => v.brand);
-      facet('gClass', (v) => v.global_classification || v.classification);
-      facet('gLicenseGroup', (v) => v.license_group);
-      facet('gQuality', (v) => v.quality_grade);
-    }
+    // Phase 2/3 filters: manufacturer, class, strict licence group, polygon count, quality, quality class and X-Ray score.
+    // Populate the facets from the global index as well as from the legacy real-vehicle index.
+    const facet = (elementId, getter) => {
+      const sel = console$(elementId);
+      if (!sel) return;
+      const first = sel.options[0];
+      sel.replaceChildren(first);
+      const values = [...new Set(state.vehicles.map(getter).filter((value) => value !== null && value !== undefined && value !== ''))].sort();
+      for (const value of values) {
+        const opt = document.createElement('option');
+        opt.value = String(value);
+        opt.textContent = String(value);
+        sel.appendChild(opt);
+      }
+    };
+    facet('gBrand', (v) => v.brand);
+    facet('gClass', (v) => v.global_classification || v.classification);
+    facet('gLicenseGroup', (v) => v.license_group || (v.licence === 'UNKNOWN' ? 'UNKNOWN_OR_UNVERIFIED' : ''));
+    facet('gQuality', (v) => v.quality_grade || 'not_scored_legacy');
+    facet('gQualityClass', (v) => v.quality_class || (v.global_classification === 'COMPLETE_REAL_VEHICLE' ? 'C' : 'D'));
+    facet('gXray', (v) => String(v.x_ray_score ?? 0));
     state.presets = presets || { paint_colours: [], paint_finishes: [], window_tints: [] };
     state.vehicleIndex = vehicleIndex;
     state.realVehicleIndex = globalVehicleIndex || realVehicleIndex;

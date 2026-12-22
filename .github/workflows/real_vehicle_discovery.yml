@@ -1,16 +1,6 @@
 name: Real vehicle GLB source discovery (Milestone 1)
 
 on:
-  push:
-    branches: [workstream/obd-ai-diagnostics-prep]
-    paths:
-      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/**"
-      - "07_TOOLS_AND_CONVERSION/Discovery/sources.json"
-      - "data/vehicles/index.json"
-      - "data/iran_vehicles/index.json"
-      - "data/collection/index.json"
-      - "tests/test_real_vehicle_sources.py"
-      - ".github/workflows/real_vehicle_discovery.yml"
   workflow_dispatch:
 
 permissions:

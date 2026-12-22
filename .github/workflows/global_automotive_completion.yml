@@ -1,0 +1,264 @@
+name: Global vehicle GLB acquisition — Phase 3 completion
+
+on:
+  push:
+    branches: [workstream/obd-ai-diagnostics-prep]
+    paths:
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles_phase3.py"
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/phase3_engine.py"
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/phase3_reports.py"
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_phase3_registry.py"
+      - "tests/test_global_vehicle_phase3.py"
+      - "viewer/index.html"
+      - "garage/index.html"
+      - ".github/workflows/global_automotive_completion.yml"
+  schedule:
+    - cron: "30 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: global-vehicle-phase3-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: global-vehicle-glb-v3
+  PREVIOUS_GLOBAL_TAG: global-vehicle-glb-v2
+  PREVIOUS_GLOBAL_TAG_V1: global-vehicle-glb-v1
+  MILESTONE_2_TAG: real-vehicle-glb-v1
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  GH_REPO: elikhademi68-sketch/Global-Automotive-3D-Assets
+  STAGING_DIR: /tmp/global_vehicle_phase3_staging
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Check out the workstream branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the Phase 3 discovery, acquisition, conversion, classification and reports
+        id: acquire
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python 07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles_phase3.py \
+            --release-tag "$RELEASE_TAG" \
+            --staging-dir "$STAGING_DIR" \
+            --workers 4 \
+            --batch-size 8 \
+            --retry-failed \
+            --stage all
+
+      - name: Ensure the NEW Phase 3 GitHub Release exists
+        id: release
+        run: |
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" \
+              --title "Global vehicle GLB assets — Phase 3 autonomous completion" \
+              --notes "Phase 3 adds newly discovered and validated real vehicle/other GLBs in a NEW versioned release. Previous releases real-vehicle-glb-v1, global-vehicle-glb-v1 and global-vehicle-glb-v2 are preserved and not overwritten. Global catalog coverage is not complete; remaining limitations and blocked sources are documented in GLOBAL_VEHICLE_ASSETS/REPORTS/. No model is X-Ray Ready." \
+              --target "$GITHUB_SHA"
+          fi
+
+      - name: Upload new Phase 3 GLB assets to the NEW GitHub Release
+        id: upload
+        run: |
+          python - <<'PY'
+          import json
+          import shutil
+          from pathlib import Path
+          doc = json.loads(Path("GLOBAL_VEHICLE_ASSETS/REPORTS/global_phase3_release_upload_files.json").read_text(encoding="utf-8"))
+          outdir = Path("/tmp/global_vehicle_phase3_upload")
+          if outdir.exists():
+              shutil.rmtree(outdir)
+          outdir.mkdir(parents=True, exist_ok=True)
+          paths = []
+          for item in doc.get("uploads", []):
+              src = Path(str(item.get("path") or ""))
+              name = str(item.get("asset_name") or "")
+              if src.is_file() and name:
+                  dst = outdir / name
+                  shutil.copyfile(src, dst)
+                  paths.append(str(dst))
+          Path("/tmp/global_phase3_upload_paths.txt").write_text("\n".join(paths), encoding="utf-8")
+          print(f"{len(paths)} Phase 3 release asset file(s) to upload")
+          PY
+          if [ -s /tmp/global_phase3_upload_paths.txt ]; then
+            mapfile -t all < /tmp/global_phase3_upload_paths.txt
+            for ((i = 0; i < ${#all[@]}; i += 20)); do
+              chunk=("${all[@]:i:20}")
+              gh release upload "$RELEASE_TAG" "${chunk[@]}" --clobber
+            done
+          fi
+
+      - name: Verify Phase 3 release assets, actual download SHA-256, and previous releases
+        id: verify_release
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import subprocess
+          import time
+          import urllib.request
+          from pathlib import Path
+
+          def names(tag: str) -> set[str]:
+              return set(subprocess.check_output(
+                  ["gh", "release", "view", tag, "--json", "assets", "--jq", ".assets[].name"],
+                  text=True).splitlines())
+
+          current = names(os.environ["RELEASE_TAG"])
+          release_doc = json.loads(Path("GLOBAL_VEHICLE_ASSETS/REPORTS/global_phase3_release_asset_manifest.json").read_text(encoding="utf-8"))
+          assets = [a for a in release_doc.get("assets", []) if isinstance(a, dict)]
+          expected = sorted({str(a.get("asset_name")) for a in assets if a.get("asset_name")})
+          missing = [name for name in expected if name not in current]
+          print(f"Phase 3 release {os.environ['RELEASE_TAG']}: {len(expected)} expected, {len(current)} present, {len(missing)} missing.")
+          if missing:
+              for name in missing[:30]:
+                  print("MISSING PHASE 3 ASSET: " + name)
+              raise SystemExit(1)
+
+          # Download every new release asset from its public release URL and verify size and SHA-256.
+          token = os.environ.get("GH_TOKEN") or ""
+          downloaded = 0
+          for asset in assets:
+              url = str(asset.get("asset_url") or "")
+              name = str(asset.get("asset_name") or "")
+              expected_sha = str(asset.get("sha256") or "")
+              expected_size = int(asset.get("size_bytes") or 0)
+              if not url or not name or not expected_sha:
+                  print("INVALID PHASE 3 RELEASE ENTRY: " + json.dumps(asset)[:300])
+                  raise SystemExit(1)
+              last_error = "not attempted"
+              for attempt in range(6):
+                  try:
+                      headers = {"User-Agent": "Global-Automotive-3D-Assets-phase3-verify/1.0"}
+                      if token:
+                          headers["Authorization"] = "Bearer " + token
+                      req = urllib.request.Request(url, headers=headers)
+                      with urllib.request.urlopen(req, timeout=120) as response:
+                          data = response.read(256 * 1024 * 1024)
+                      if len(data) != expected_size:
+                          raise ValueError(f"size {len(data)} != {expected_size}")
+                      actual_sha = hashlib.sha256(data).hexdigest()
+                      if actual_sha != expected_sha:
+                          raise ValueError(f"sha256 {actual_sha} != {expected_sha}")
+                      downloaded += 1
+                      print(f"VERIFIED DOWNLOAD {name}: {len(data)} bytes, sha256 {actual_sha[:16]}…")
+                      last_error = None
+                      break
+                  except Exception as exc:  # noqa: BLE001
+                      last_error = str(exc)
+                      time.sleep(4)
+              if last_error is not None:
+                  print(f"FAILED TO VERIFY DOWNLOAD {name}: {last_error}")
+                  raise SystemExit(1)
+          print(f"Verified {downloaded} Phase 3 release asset download(s) by URL, byte size and SHA-256.")
+
+          v2 = names(os.environ["PREVIOUS_GLOBAL_TAG"])
+          v2_doc = json.loads(Path("GLOBAL_VEHICLE_ASSETS/REPORTS/global_release_asset_manifest_v2.json").read_text(encoding="utf-8"))
+          v2_expected = sorted({str(a.get("asset_name")) for a in v2_doc.get("assets", []) if a.get("asset_name")})
+          v2_missing = [name for name in v2_expected if name not in v2]
+          print(f"Previous release {os.environ['PREVIOUS_GLOBAL_TAG']}: {len(v2_expected)} expected, {len(v2)} present, {len(v2_missing)} missing.")
+          if v2_missing:
+              for name in v2_missing[:30]:
+                  print("MISSING PREVIOUS ASSET: " + name)
+              raise SystemExit(1)
+
+          v1 = names(os.environ["PREVIOUS_GLOBAL_TAG_V1"])
+          v1_doc = json.loads(Path("GLOBAL_VEHICLE_ASSETS/REPORTS/global_release_asset_manifest_v1.json").read_text(encoding="utf-8"))
+          v1_expected = sorted({str(a.get("asset_name")) for a in v1_doc.get("assets", []) if a.get("asset_name")})
+          v1_missing = [name for name in v1_expected if name not in v1]
+          print(f"Previous release {os.environ['PREVIOUS_GLOBAL_TAG_V1']}: {len(v1_expected)} expected, {len(v1)} present, {len(v1_missing)} missing.")
+          if v1_missing:
+              for name in v1_missing[:30]:
+                  print("MISSING V1 ASSET: " + name)
+              raise SystemExit(1)
+
+          m2 = names(os.environ["MILESTONE_2_TAG"])
+          print(f"Milestone 2 release {os.environ['MILESTONE_2_TAG']}: {len(m2)} present (preserved).")
+          if len(m2) == 0:
+              raise SystemExit("Milestone 2 release real-vehicle-glb-v1 has no assets")
+          PY
+
+      - name: Validate the global registry and the Phase 3 registry
+        id: validate
+        run: |
+          python 07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_registry.py --write
+          python 07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_phase3_registry.py \
+            --release-tag "$RELEASE_TAG" \
+            --staging-dir "$STAGING_DIR" \
+            --write
+
+      - name: Run the global vehicle, Phase 2 and Phase 3 tests
+        id: tests
+        run: python -m unittest tests.test_global_vehicle_acquisition tests.test_global_vehicle_phase2 tests.test_global_vehicle_phase3 -v
+
+      - name: Finalize the Phase 3 report with CI evidence
+        id: finalize_phase3
+        run: |
+          python 07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles_phase3.py \
+            --release-tag "$RELEASE_TAG" \
+            --staging-dir "$STAGING_DIR" \
+            --stage finalize \
+            --ci-status passed \
+            --ci-run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --commit-sha "$GITHUB_SHA"
+
+      - name: Validate the Phase 3 registry with strict CI evidence
+        id: validate_phase3
+        run: |
+          python 07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_phase3_registry.py \
+            --release-tag "$RELEASE_TAG" \
+            --staging-dir "$STAGING_DIR" \
+            --write \
+            --ci-status passed
+
+      - name: Finalize the global registry CI status
+        id: finalize
+        if: success()
+        run: python 07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_registry.py --write --ci-status passed
+
+      - name: Upload the Phase 3 acquisition outputs as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-vehicle-phase3-${{ github.run_id }}
+          path: |
+            GLOBAL_VEHICLE_ASSETS
+          if-no-files-found: warn
+
+      - name: Commit the Phase 3 manifests, reports, index and source registry
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/workstream/obd-ai-diagnostics-prep'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A GLOBAL_VEHICLE_ASSETS 07_TOOLS_AND_CONVERSION/Real_Vehicles/source_registry.json
+          if git diff --cached --quiet; then
+            echo "No Phase 3 global vehicle changes to commit."
+            exit 0
+          fi
+          git commit -m "feat(global-vehicles): record Phase 3 autonomous GLB completion, quality/licence/X-Ray reports and blocked assets [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:workstream/obd-ai-diagnostics-prep; then exit 0; fi
+            git fetch origin workstream/obd-ai-diagnostics-prep
+            git rebase origin/workstream/obd-ai-diagnostics-prep || exit 1
+          done
+          echo "could not push the Phase 3 global vehicle commit after 5 attempts"
+          exit 1
+
+      - name: Fail when a Phase 3 step failed
+        if: steps.acquire.outcome == 'failure' || steps.release.outcome == 'failure' || steps.upload.outcome == 'failure' || steps.verify_release.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.tests.outcome == 'failure' || steps.finalize_phase3.outcome == 'failure' || steps.validate_phase3.outcome == 'failure' || steps.finalize.outcome == 'failure'
+        run: exit 1
