@@ -9,13 +9,21 @@ provider failures remain explicit and **BLOCKED** for a live AI result.
 Direct real provider probes on 2026-12-22 (no result invented):
 
 - Pollinations Classic `POST https://text.pollinations.ai/openai` (model
-  `openai-fast`): **HTTP 403** `{"error":"Missing Turnstile token"}`. The real
-  endpoint now requires a Turnstile token for that anonymous request; the app
-  records this as `AI_TURNSTILE_REQUIRED` / provider status `blocked`.
-- LLM7.io `POST https://api.llm7.io/v1/chat/completions` (`gpt-oss:20b`):
-  **HTTP 429** `quota_exceeded`, `retry_after: 3600` ("Your free token
-  allowance has been reached"). The app records `rate_limited` and
-  `retryAfterSeconds: 3600`.
+  `openai-fast`): **HTTP 403** `{"error":"Missing Turnstile token"}` on the
+  direct browser probe; the final CI provider-health probe recorded
+  `pollinations-classic=error HTTP 400` (a real provider-side response).
+  The app records the provider as blocked/error (`AI_TURNSTILE_REQUIRED` when
+  the Turnstile body is returned), never as a valid AI result.
+- LLM7.io `POST https://api.llm7.io/v1/chat/completions` (`gpt-3.5` is not
+  assumed; the model is `gpt-oss:20b`): **HTTP 429** `quota_exceeded`,
+  `retry_after: 3600` ("Your free token allowance has been reached"). The app
+  records `rate_limited` and `retryAfterSeconds: 3600`.
+- Exact final CI evidence (run `51110700650`, job `157829939856` on `3d232ed`):
+  `LIVE AI RATE-LIMITED (real provider response), waiting 60 s once...`;
+  `LIVE AI BLOCKED` with LLM7 HTTP 429 `quota_exceeded`;
+  `LIVE PROVIDER HEALTH CHECK: pollinations-classic=error HTTP 400,
+  llm7=rate_limited HTTP 429 | knowledge: nhtsa-vpic=ok, nhtsa-recalls=ok,
+  wikipedia=ok, duckduckgo=ok, tavily=not_configured, brave=not_configured`.
 - `/api/health/providers` was added and probes these fixed provider endpoints
   with tiny real requests and reports actual statuses (`ok`, `degraded`,
   `rate_limited`, `blocked`, `error`, `timeout`, `not_selected`); it never

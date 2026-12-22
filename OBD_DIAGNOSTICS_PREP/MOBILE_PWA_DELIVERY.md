@@ -20,7 +20,7 @@ hash is in the final response.
 | PWA installability | **MATERIALS PASS, DEVICE INSTALL BLOCKED** | Manifest and all four icon requests passed the in-app self-check over HTTPS. Service Worker is **UNSUPPORTED** in the current iOS WebKit/FreeMilk WebView, so it did not register in that browser. A real Chrome/Safari Home Screen install and Service Worker registration were not performed on a physical Android/iPhone. |
 | Android validation | **BLOCKED** | No physical Android device/Android Chrome was available. The app detects Web Serial/Web Bluetooth when the browser exposes them; no Android-only interactive test or Home Screen install was run. |
 | iPhone validation | **BLOCKED** | The phone viewport browser check ran in an iOS WebKit WebView, not Safari; no Safari Home Screen install or real iPhone adapter connection was tested. Direct Web Bluetooth/Web Serial is not claimed in Safari. |
-| Real AI validation | **BLOCKED** | Real free providers were contacted (CI and direct probe). Pollinations Classic returned HTTP 403 `Missing Turnstile token`; LLM7 returned HTTP 429 `quota_exceeded` with retry 3600 s. No keyed provider key is available. No live AI JSON result is claimed; mocks are labelled. |
+| Real AI validation | **BLOCKED** | Real free providers were contacted (CI and direct probe). CI provider health on `3d232ed` (run `51110700650`, job `157829939856`): `pollinations-classic=error HTTP 400`, `llm7=rate_limited HTTP 429`; live AI call: `LIVE AI RATE-LIMITED`, then `LIVE AI BLOCKED` (LLM7 `quota_exceeded`, retry 3600 s). Direct browser probe: Pollinations HTTP 403 `Missing Turnstile token`. No keyed provider key is available. No live AI JSON result is claimed; mocks are labelled. |
 | Online knowledge retrieval | **PASS in the product server/CI; BLOCKED in the static preview** | The Node product server tests and CI's live retrieval step passed. In the raw.githack static preview `/api/knowledge/search` returns HTTP 404, so browser retrieval needs the deployed backend or a configured API base. |
 | Real hardware validation | **BLOCKED** | No physical ELM327/vehicle was available. Browser simulator session was **SIMULATED PASS** only: 26 PIDs, stored P0300, live polling, automatic reconnect after a simulated loss (attempt 1) and no reconnect after explicit disconnect. It is labelled `Simulator — not a vehicle` and is not hardware validation. |
 | Overall mission | **INCOMPLETE / BLOCKED** | Software is complete and CI-green; the public backend, physical Android/iPhone install checks, real adapter/vehicle test and a real live-AI result are still missing. |
@@ -219,6 +219,18 @@ No API key is ever baked into a file; no vehicle data is stored server-side.
   `157798539297`: Node tests 47 PASS / 0 FAIL; Python tests 12 PASS / 0 FAIL;
   validator PASS; JS syntax PASS; live public VIN/retrieval PASS; live keyless AI
   BLOCKED (recorded, not fabricated); slim build PASS under 100 MB.
+- `3d232ed` — final tool/docs commit with the exact captured CI log: validate
+  job **PASS**, run `51110700650`, job `157829939856`. Exact output: 47 Node
+  tests pass / 0 fail; `LIVE VIN DECODE OK: HONDA Accord 2003` retrieved
+  `2026-12-22T16:33:14.422Z`; `LIVE ONLINE RETRIEVAL OK: 2 sources` (NHTSA
+  vPIC + NHTSA recalls; DuckDuckGo/Wikipedia/NHTSA providers answered;
+  Tavily/Brave skipped); `LIVE AI RATE-LIMITED`, then `LIVE AI BLOCKED`
+  (LLM7 HTTP 429 `quota_exceeded`, retry 3600 s); `LIVE PROVIDER HEALTH
+  CHECK: pollinations-classic=error HTTP 400, llm7=rate_limited HTTP 429 |
+  knowledge: nhtsa-vpic=ok, nhtsa-recalls=ok, wikipedia=ok, duckduckgo=ok,
+  tavily=not_configured, brave=not_configured`; build `dist/`: 6 page files,
+  26 app module/style assets, 1238 JSON files, **67.8 MB** under the 100 MB
+  limit.
 - `0ade03a` — validate job PASS, run `51092219358`, job `157764958989`.
 - Browser checks: phone 440×956 and desktop 1280×800 on raw.githack at
   `c19d7b4`: horizontal overflow 0; 8 mobile-nav buttons and desktop rail; light

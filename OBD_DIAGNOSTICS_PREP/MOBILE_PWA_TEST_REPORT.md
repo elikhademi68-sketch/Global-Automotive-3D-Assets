@@ -1,13 +1,17 @@
 # Mobile PWA Test Report
 
 Mission date: 2026-12-22.
-Verified implementation commit: `c19d7b4aeabdcf0b07e86e0db62e68a81359f4e5`.
-CI run `51101772688`, job `157798539297` (workflow
-`OBD diagnostics Phase 2 validation`):
+Verified app implementation commit: `c19d7b4aeabdcf0b07e86e0db62e68a81359f4e5`.
+Final tool/docs commit on which the exact CI log below was captured:
+`3d232ed` (the app code is identical to `c19d7b4`; the tool retries transient
+public-provider 503s).
+Exact CI run `51110700650`, job `157829939856` (workflow
+`OBD diagnostics Phase 2 validation`), conclusion **success**:
+https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51110700650/job/157829939856
+Earlier implementation CI run `51101772688`, job `157798539297` on `c19d7b4`:
 https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51101772688/job/157798539297
 Earlier PWA implementation job: `157764958989` in run `51092219358` on
-`0ade03a` (PASS); initial CSS/browser fix job was `157798539297` on
-`c19d7b4`.
+`0ade03a` (PASS).
 
 ## Classification used
 
@@ -31,10 +35,50 @@ node OBD_DIAGNOSTICS_PREP/tools/build_pwa_icons.mjs
 node scripts/build-site.js
 ```
 
-The final job `157798539297` completed every step `success` (job API checked:
-steps 1–18 succeeded; step 19 "Fail when..." was skipped as expected). The
-workflow's generated-report commit step added the generated PWA PNG icons to the
-branch; those icons are present at `c19d7b4`.
+The final job `157829939856` completed every step `success`. Exact excerpts
+from that successful CI log:
+
+```
+1..47
+# tests 47
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+LIVE VIN DECODE OK: HONDA Accord 2003 from
+https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValuesExtended/1HGCM82633A004352?format=json
+retrieved 2026-12-22T16:33:14.422Z
+LIVE ONLINE RETRIEVAL OK: 2 sources; providers: tavily=skipped, brave=skipped,
+duckduckgo=ok, wikipedia=ok, nhtsa-vpic=ok, nhtsa-recalls=ok
+LIVE AI RATE-LIMITED (real provider response), waiting 60 s once...
+LIVE AI BLOCKED: ... "AI_RATE_LIMITED" ... "provider":"llm7",
+"model":"gpt-oss:20b","status":429,"retryAfterSeconds":3600 ...
+"quota_exceeded" ...
+LIVE AI STATUS: BLOCKED (not claimed as a successful online AI response; no AI
+result is fabricated).
+LIVE PROVIDER HEALTH CHECK: pollinations-classic=error HTTP 400,
+llm7=rate_limited HTTP 429 | knowledge: nhtsa-vpic=ok, nhtsa-recalls=ok,
+wikipedia=ok, duckduckgo=ok, tavily=not_configured, brave=not_configured
+LIVE PROVIDER HEALTH STATUS: real tiny provider requests were sent; a
+rate-limited/blocked provider is reported as such and is not claimed as a
+successful AI analysis.
+Wrote icon-192.png (192×192, 4850 bytes)
+Wrote icon-512.png (512×512, 15791 bytes)
+Wrote icon-maskable-512.png (512×512, 14866 bytes)
+Wrote apple-touch-icon.png (180×180, 4015 bytes)
+Wrote favicon-32.png (32×32, 926 bytes)
+Built dist/: 6 page files, 26 app module/style assets, 1238 JSON files, 67.8 MB
+Under the 100 MB published-site limit.
+```
+
+The job API also confirms every step 1–18 succeeded on this run (the "Fail when
+a validation step failed" step is skipped as expected). The provider-health
+probe records Pollinations Classic HTTP 400 (real provider-side error; a direct
+browser POST returned HTTP 403 `Missing Turnstile token`) and LLM7 HTTP 429
+`quota_exceeded`; neither is a successful AI diagnosis. The workflow's
+generated-report commit step added the generated PWA PNG icons; those icons are
+present in the repository.
 The site-build-check workflow also passed on `0ade03a` (job `157764958217`,
 build 1m16s) after the icon generator/build change.
 
@@ -46,9 +90,9 @@ build 1m16s) after the icon generator/build change.
 | Python product tests (`tests.test_diagnostics_app`) | **PASS** | **12 PASS / 0 FAIL** in CI (11 existing + new PWA/mobile-navigation/preferences/CORS/WebSocket test). |
 | Architecture validator (`validate_app.py`) | **PASS** | CI step success; now also checks 14 screens, mobile-nav 8 labels, manifest fields/icons, service worker markers, preferences without a stored key. |
 | JS module syntax (`node --check` on app `*.mjs`) | **PASS** | CI step success on all app modules; `sw.js`, `theme-init.js`, `vendor/qrcode.js` also parse (classic scripts; vendor is a vendored MIT file). |
-| Slim published site build | **PASS** | CI step success; build under the 100 MB limit; includes app modules, CSS, manifest, service worker, icons, vendor script and generic reference JSON. |
-| Live public VIN decode and online retrieval (CI) | **PASS** | Step `Verify live public online retrieval and VIN decode` completed success in job `157798539297`; provider health step now prints real keyless provider statuses (the exact log is private to the repo admin, so this report cites the job step result and the direct probe output below). |
-| Live keyless AI result | **BLOCKED** | No successful live AI JSON result. Direct provider responses: Pollinations Classic `HTTP 403 {"error":"Missing Turnstile token"}`; LLM7 `HTTP 429 {"error":{"message":"Your free token allowance has been reached. Please retry in 3600 seconds...","code":"quota_exceeded","retry_after":3600}}`. No AI result fabricated. |
+| Slim published site build | **PASS** | Exact CI output: `Built dist/: 6 page files, 26 app module/style assets, 1238 JSON files, 67.8 MB`; `Under the 100 MB published-site limit.` |
+| Live public VIN decode and online retrieval (CI) | **PASS** | Exact successful job `157829939856`: `LIVE VIN DECODE OK: HONDA Accord 2003` from NHTSA vPIC retrieved `2026-12-22T16:33:14.422Z`; `LIVE ONLINE RETRIEVAL OK: 2 sources` (NHTSA vPIC + NHTSA recalls; DuckDuckGo/Wikipedia/NHTSA providers answered; Tavily/Brave skipped without keys). Real provider 503s are retried a few times and reported BLOCKED if still unavailable. |
+| Live keyless AI result | **BLOCKED** | Exact successful CI output: `LIVE AI RATE-LIMITED (real provider response), waiting 60 s once...`; `LIVE AI BLOCKED` with LLM7 HTTP 429 `quota_exceeded`, `retryAfterSeconds:3600`; `LIVE AI STATUS: BLOCKED`. Provider health: `pollinations-classic=error HTTP 400, llm7=rate_limited HTTP 429`. Direct probe: Pollinations `HTTP 403 {"error":"Missing Turnstile token"}`. No AI result fabricated. |
 | Real Android Chrome/device install | **BLOCKED** | No physical Android device/Chrome. |
 | Real iPhone Safari/Home Screen install | **BLOCKED** | No physical iPhone Safari; only the in-app iOS WebKit WebView was available. |
 | Real ELM327/vehicle | **BLOCKED** | No physical adapter/vehicle. Simulator browser run is **SIMULATED PASS** only. |
