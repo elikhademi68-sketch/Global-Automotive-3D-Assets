@@ -71,6 +71,11 @@ test('multi-frame Mode 09 VIN and CAN framed payloads reassemble without inventi
   assert.equal(reassembled.length, 1);
   assert.equal(reassembled[0].bytes.length, 20);
   assert.deepEqual(reassembled[0].bytes.slice(0, 3), [0x49, 0x02, 0x01]);
+  const multiEcu = reassembleCanFrames(['7E8 04 41 0C 0D 48', '7E9 03 43 03 00']);
+  assert.equal(multiEcu.length, 2);
+  assert.deepEqual(multiEcu.map((p) => p.header), ['7E8', '7E9']);
+  assert.deepEqual(multiEcu[0].bytes, [0x41, 0x0C, 0x0D, 0x48]);
+  assert.deepEqual(multiEcu[1].bytes, [0x43, 0x03, 0x00]);
 });
 
 test('ISO-TP / UDS codecs encode and decode single and multi-frame payloads', () => {
@@ -136,6 +141,24 @@ test('simulator adapter speaks ELM327 and OBD-II end to end', async () => {
   assert.ok(frames.frames[0].readings.some((r) => r.pid === '0C' && r.ok));
   await transport.disconnect();
   elm.detach();
+});
+
+test('ELM327 reports an ECU timeout explicitly and keeps malformed responses distinguishable', async () => {
+  const noResponse = {
+    connected: true, kind: 'fake', label: 'No-response transport', isSimulator: false,
+    onData() { return () => {}; }, onState() { return () => {}; }, async write() {}, async disconnect() { this.connected = false; },
+  };
+  const elm = new Elm327Client({ defaultTimeoutMs: 20 });
+  elm.attach(noResponse);
+  await assert.rejects(() => elm.send('ATZ', { timeoutMs: 20 }), (err) => err.code === 'TIMEOUT' && /within 20 ms/.test(err.message));
+  elm.detach();
+  const partial = parseObdResponse('41 0C 0D\r\r>', { command: '010C' });
+  assert.equal(partial.status, 'ok');
+  assert.equal(partial.payloads[0].bytes.length, 4);
+  const malformed = parseElmResponse('41 0C XY\r\r>', { command: '010C' });
+  assert.ok(Array.isArray(malformed.dataLines));
+  const unsupported = parseElmResponse('61 00\r\r>', { command: '0600' });
+  assert.equal(unsupported.status, 'ok');
 });
 
 test('clear guard blocks low voltage, missing confirmation and empty DTC lists', async () => {

@@ -40,6 +40,7 @@ export class DiagnosticSession {
     this._polling = false;
     this._generation = 0;
     this._closed = false;
+    this._lastConnection = null;
     this.state = this._blankState();
   }
 
@@ -191,6 +192,7 @@ export class DiagnosticSession {
       throw new Error('A session is already ' + this.state.status + '. Disconnect before connecting again.');
     }
     const generation = ++this._generation;
+    this._lastConnection = { transportId, options: { ...(options || {}) }, poll: poll !== false };
     this.state.status = 'connecting';
     this.state.lastError = null;
     this.state.lastDisconnect = null;
@@ -345,7 +347,9 @@ export class DiagnosticSession {
     const hadEphemeral = Boolean(this.state.vehicle || this.state.dtcs || Object.keys(this.state.live || {}).length);
     this.state.closedAt = nowIso();
     this.state.disconnectedAt = nowIso();
-    this.state.lastDisconnect = { at: nowIso(), reason, userInitiated, ephemeralCleared: hadEphemeral, savedWithConsent: Boolean(saved) };
+    const canReconnect = !userInitiated && Boolean(this._lastConnection);
+    if (userInitiated) this._lastConnection = null;
+    this.state.lastDisconnect = { at: nowIso(), reason, userInitiated, ephemeralCleared: hadEphemeral, savedWithConsent: Boolean(saved), canReconnect };
     // Ephemeral vehicle/live/DTC evidence is cleared on disconnect. A saved
     // snapshot, when consent was given, lives only in the local saved list.
     this.state.transport = null;
@@ -382,6 +386,30 @@ export class DiagnosticSession {
     if (this.state.status === 'idle' || this.state.status === 'disconnected') return this.state;
     await this._endConnection({ reason: 'Disconnected by user', userInitiated: true });
     return this.state;
+  }
+
+  async reconnect({ attempts = 2, delayMs = 350 } = {}) {
+    if (this.state.status === 'connected' || this.state.status === 'connecting') return this.state;
+    if (!this._lastConnection) throw new Error('No previous connection is available to reconnect. Connect an adapter first; an explicit user disconnect clears the reconnect target.');
+    const maxAttempts = Math.max(1, Math.min(5, Number(attempts) || 2));
+    const waitMs = Math.max(0, Math.min(5000, Number(delayMs) || 350));
+    let lastError = null;
+    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+      try {
+        await this.connect({ ...this._lastConnection, poll: this._lastConnection.poll !== false });
+        this.state.lastReconnect = { at: nowIso(), status: 'ok', attempt, attempts: maxAttempts, transportId: this._lastConnection ? this._lastConnection.transportId : null };
+        this._log('Reconnect succeeded on attempt ' + attempt + ' of ' + maxAttempts + '. The ephemeral session was rebuilt from a fresh ECU read; it was not restored from a stored vehicle profile.');
+        this._emit('reconnected');
+        return this.state;
+      } catch (err) {
+        lastError = err;
+        this._log('Reconnect attempt ' + attempt + ' of ' + maxAttempts + ' failed: ' + (err && err.message ? err.message : String(err)));
+        if (attempt < maxAttempts && waitMs) await new Promise((resolve) => setTimeout(resolve, waitMs));
+      }
+    }
+    this.state.lastReconnect = { at: nowIso(), status: 'failed', attempt: maxAttempts, attempts: maxAttempts, error: lastError && lastError.code ? lastError.code : 'RECONNECT_FAILED' };
+    this._emit('reconnect-failed');
+    throw lastError || new Error('Could not reconnect the adapter after ' + maxAttempts + ' attempt(s).');
   }
 
   _stopPolling() {
@@ -659,7 +687,12 @@ export class DiagnosticSession {
     const confirmations = this.state.confirmations || [];
     const hypotheses = (analysis.hypotheses || []).map((h) => {
       const match = confirmations.find((c) => c.confirmsFault === true && Number.isFinite(Number(c.value)) && c.serviceLimit != null && String(c.serviceLimit).trim() !== '' && (!c.dtcCode || !h.dtcCode || c.dtcCode === h.dtcCode));
-      return { ...h, confirmed: Boolean(match), confirmationNote: match ? 'Confirmed by a user-recorded test in this session.' : 'Possible cause — not confirmed.' };
+      return {
+        ...h,
+        confirmed: Boolean(match),
+        classification: match ? 'CONFIRMED' : h.classification,
+        confirmationNote: match ? 'Confirmed by a user-recorded test in this session.' : 'Possible cause — not confirmed.',
+      };
     });
     return { ...analysis, hypotheses };
   }

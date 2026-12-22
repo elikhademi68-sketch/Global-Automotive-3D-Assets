@@ -34,8 +34,29 @@ const AI_ALLOWED_HOSTS = new Set([
 ]);
 
 const KEYLESS_AI_BASE = 'https://text.pollinations.ai/openai';
-const KEYLESS_AI_MODEL = 'openai';
+const KEYLESS_AI_MODEL = 'openai-fast';
 const KEYLESS_MAX_PROMPT_CHARS = 15500;
+const DEFAULT_KEYLESS_PROVIDERS = [
+  {
+    id: 'pollinations-classic', name: 'Pollinations Classic', url: KEYLESS_AI_BASE, model: KEYLESS_AI_MODEL,
+    note: 'Free and keyless: one request at a time, about 45 s apart, up to 100 replies a day per IP, best effort; no API key is sent. Its live model list currently names openai-fast.',
+  },
+  {
+    id: 'llm7', name: 'LLM7.io', url: 'https://api.llm7.io/v1/chat/completions', model: 'gpt-oss:20b',
+    note: 'Free anonymous allowance (may report quota_exceeded with a retry time); no API key is required for the free allowance. It is a separate community provider.',
+  },
+];
+
+function selectKeylessProviders(env = process.env) {
+  const requested = String(env.AI_KEYLESS_PROVIDERS || '').split(',').map((s) => s.trim()).filter(Boolean);
+  let list = DEFAULT_KEYLESS_PROVIDERS;
+  if (requested.length) {
+    const chosen = requested.map((id) => DEFAULT_KEYLESS_PROVIDERS.find((p) => p.id === id)).filter(Boolean);
+    if (chosen.length) list = chosen;
+  }
+  const disabled = new Set(String(env.AI_KEYLESS_DISABLE || '').split(',').map((s) => s.trim()).filter(Boolean));
+  return list.filter((p) => !disabled.has(p.id));
+}
 
 const AI_SYSTEM_PROMPT = `You are the online reasoning stage of an OBD-II vehicle diagnostics product. You receive ONLY the evidence JSON supplied by the user's browser: observations read from a connected ECU (DTC modes 03/07/0A, Mode 02 freeze frames, Mode 01 live PIDs, Mode 09 identity), local rule-based triage, and online sources retrieved by the server. You do not have a stored vehicle database and must not invent a vehicle, an ECU, a measurement, a service limit, a source or a confirmation.
 
@@ -43,7 +64,7 @@ Return ONLY a valid JSON object (no markdown fences, no commentary) with this sh
 {
   "summary": "short evidence-based summary",
   "abnormalities": [{"id":"...","title":"...","detail":"...","attention":"info|caution|high","evidenceIds":["ev-..."],"threshold":"..."}],
-  "hypotheses": [{"rank":1,"title":"...","dtcCode":"P0300 or null","system":"...","component":"...","cause":"...","likelihood":"possible|likely|unlikely","confidence":0.0,"evidence":["ev-..."],"confirmingTest":"...","evidenceGaps":["..."],"confirmed":false}],
+  "hypotheses": [{"rank":1,"title":"...","dtcCode":"P0300 or null","system":"...","component":"...","cause":"...","likelihood":"possible|likely|unlikely","classification":"CONFIRMED|STRONGLY_SUPPORTED|POSSIBLE|INSUFFICIENT_EVIDENCE","supportingEvidence":["ev-..."],"contradictingEvidence":["ev-... or empty"],"confirmingTest":"...","evidenceGaps":["..."],"confirmed":false}],
   "nextTests": [{"id":"...","title":"...","how":"...","obdRequest":"...","expected":"...","safety":"...","requiresConfirmation":false,"dtcCode":"P0300 or null"}],
   "repairPlan": [{"forHypothesis":[1],"title":"...","component":"...","evidence":["ev-..."],"confirmingTest":"...","toolsSkills":["..."],"repairMethod":"...","steps":["..."],"drivingRisk":"low|medium|high|unknown","drivingRiskReason":"...","expectedResult":"...","requiresConfirmation":true}],
   "knowledgeGaps": ["..."],
@@ -54,8 +75,8 @@ Return ONLY a valid JSON object (no markdown fences, no commentary) with this sh
 Rules:
 1. Use only evidence IDs that appear in the supplied evidenceIndex. Never cite a PID, DTC, freeze frame, VIN or source that is not in the evidence.
 2. A stored/pending/permanent DTC is an ECU status, not a confirmed component failure. A missing answer (NO DATA / unsupported) is not zero.
-3. Every hypothesis starts confirmed:false. Set confirmed:true ONLY if a user-recorded confirmation test is present in evidence.confirmations with a measured value and a service limit. Clearing a DTC is never proof of a repair.
-4. Possible causes are possibilities. Rank them with evidence and confidence, and name the next test that could confirm or reject each one. Do not give dangerous repair instructions without a confirming test and safety note.
+3. Every hypothesis starts confirmed:false. Set confirmed:true ONLY if a user-recorded confirmation test is present in evidence.confirmations with a measured value and a service limit. Clearing a DTC is never proof of a repair. Do not use a numerical confidence percentage; use the evidence classification (CONFIRMED, STRONGLY_SUPPORTED, POSSIBLE, INSUFFICIENT_EVIDENCE), supportingEvidence and contradictingEvidence. The browser derives the final classification from evidence IDs and user confirmation.
+4. Possible causes are possibilities. Rank them with evidence and an evidence classification, and name the next test that could confirm or reject each one. Do not give dangerous repair instructions without a confirming test and safety note.
 5. Only cite sources supplied in knowledgeSources, with their source id or URL. If no online sources were supplied, say so and list it in knowledgeGaps; do not make up a source.
 6. Respect the simulator label: if transport.isSimulator is true, the data are from a simulator, not a real vehicle. Do not call it hardware validation.
 7. Only recommend OBD commands that the evidence says are supported (protocol, supported PIDs, mode read status, adapter). Mode 04 clear requires explicit user confirmation and voltage >= 12.0 V.
@@ -64,7 +85,7 @@ Rules:
 // Pollinations Classic has a free text API with a 16,000-character prompt
 // limit. Keep the evidence compact (summary fields, no large raw streams) so a
 // real online analysis still fits when the free keyless provider is selected.
-const KEYLESS_SYSTEM_PROMPT = `You are the online reasoning stage of an OBD-II diagnostics product. Use ONLY the supplied evidence JSON and knowledgeSources. Never invent a vehicle, measurement, DTC, service limit, URL or confirmation. A stored/pending/permanent DTC is an ECU status, not a confirmed fault. Every hypothesis starts confirmed:false and only a user-recorded measured value with a service limit in evidence.confirmations can confirm one. Clearing is not a repair. Rank possible causes with confidence, evidence IDs, a confirming test and gaps. Respect transport.isSimulator and never call it hardware validation. Recommend only supported read/OBD commands; Mode 04 needs explicit user confirmation and voltage >=12.0 V. If evidence is insufficient, state what is missing. Return ONLY JSON with: summary, abnormalities, hypotheses, nextTests, repairPlan, knowledgeGaps, sourcesUsed, limitations.`;
+const KEYLESS_SYSTEM_PROMPT = `You are the online reasoning stage of an OBD-II diagnostics product. Use ONLY the supplied evidence JSON and knowledgeSources. Never invent a vehicle, measurement, DTC, service limit, URL or confirmation. A stored/pending/permanent DTC is an ECU status, not a confirmed fault. Every hypothesis starts confirmed:false and only a user-recorded measured value with a service limit in evidence.confirmations can confirm one. Clearing is not a repair. Rank possible causes with supportingEvidence, contradictingEvidence, an evidence classification (CONFIRMED|STRONGLY_SUPPORTED|POSSIBLE|INSUFFICIENT_EVIDENCE), a confirming test and gaps; do not use a numerical confidence percentage. Respect transport.isSimulator and never call it hardware validation. Recommend only supported read/OBD commands; Mode 04 needs explicit user confirmation and voltage >=12.0 V. If evidence is insufficient, state what is missing. Return ONLY JSON with: summary, abnormalities, hypotheses, nextTests, repairPlan, knowledgeGaps, sourcesUsed, limitations.`;
 
 class HttpError extends Error {
   constructor(status, code, message, detail) {
@@ -291,7 +312,7 @@ function compactKeylessEvidence(evidence) {
     label: evidence.localTriage.label || 'local rule-based triage',
     summary: evidence.localTriage.summary || null,
     abnormalities: (evidence.localTriage.abnormalities || []).slice(0, 6).map((a) => ({ id: a.id, title: cleanText(a.title, 120), attention: a.attention, detail: cleanText(a.detail, 240), evidenceIds: (a.evidenceIds || []).slice(0, 4) })),
-    hypotheses: (evidence.localTriage.hypotheses || []).slice(0, 6).map((h) => ({ rank: h.rank, title: cleanText(h.title, 120), dtcCode: h.dtcCode || null, system: h.system || null, component: cleanText(h.component, 100), cause: cleanText(h.cause, 200), likelihood: h.likelihood, confidence: h.confidence, evidence: (h.evidence || []).slice(0, 6), confirmingTest: cleanText(h.confirmingTest, 200), evidenceGaps: (h.evidenceGaps || []).slice(0, 3), confirmed: Boolean(h.confirmed) })),
+    hypotheses: (evidence.localTriage.hypotheses || []).slice(0, 6).map((h) => ({ rank: h.rank, title: cleanText(h.title, 120), dtcCode: h.dtcCode || null, system: h.system || null, component: cleanText(h.component, 100), cause: cleanText(h.cause, 200), likelihood: h.likelihood, classification: h.classification || null, supportingEvidence: (h.supportingEvidence || h.evidence || []).slice(0, 6), contradictingEvidence: (h.contradictingEvidence || []).slice(0, 4), confirmingTest: cleanText(h.confirmingTest, 200), evidenceGaps: (h.evidenceGaps || []).slice(0, 3), confirmed: Boolean(h.confirmed) })),
     nextTests: (evidence.localTriage.nextTests || []).slice(0, 4).map((t) => ({ title: cleanText(t.title, 120), how: cleanText(t.how, 220), obdRequest: cleanText(t.obdRequest, 120), expected: cleanText(t.expected, 180), requiresConfirmation: Boolean(t.requiresConfirmation) })),
     knowledgeGaps: (evidence.localTriage.knowledgeGaps || []).slice(0, 6).map((g) => cleanText(g, 180)),
   } : null;
@@ -338,61 +359,109 @@ function compactKeylessEvidence(evidence) {
   return compact;
 }
 
-async function callKeylessAi({ evidence, fetchImpl, timeoutMs = 50000, queue = null }) {
+async function callKeylessAi({ evidence, fetchImpl, timeoutMs = 50000, queue = null, env = process.env }) {
   const messages = [
     { role: 'system', content: KEYLESS_SYSTEM_PROMPT },
     { role: 'user', content: 'EVIDENCE_JSON:\n' + JSON.stringify(compactKeylessEvidence(evidence)) },
   ];
   const promptChars = messages.reduce((n, m) => n + m.content.length, 0);
   if (promptChars > KEYLESS_MAX_PROMPT_CHARS) {
-    throw new HttpError(413, 'AI_PROMPT_TOO_LARGE', 'The session evidence is too large for the keyless Pollinations Classic provider (16,000-character prompt limit). Trim the evidence or choose a keyed provider.', { promptChars, limit: 16000 });
+    throw new HttpError(413, 'AI_PROMPT_TOO_LARGE', 'The session evidence is too large for the free keyless providers (16,000-character prompt limit). Trim the evidence or choose a keyed provider.', { promptChars, limit: 16000 });
   }
+  const providers = selectKeylessProviders(env);
+  if (!providers.length) throw new HttpError(503, 'AI_KEYLESS_DISABLED', 'No keyless AI provider is enabled. Select one in Settings or configure AI_KEYLESS_PROVIDERS.');
+  const maxRetries = Math.max(0, Math.min(2, Number(env.AI_MAX_RETRIES ?? 1)));
+  const retryDelayMs = Math.max(0, Math.min(2000, Number(env.AI_RETRY_DELAY_MS ?? 250)));
+  const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const execute = async () => {
-    let res;
-    try {
-      res = await fetchWithTimeout(fetchImpl, KEYLESS_AI_BASE, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ model: KEYLESS_AI_MODEL, messages, temperature: 0.2, response_format: { type: 'json_object' } }),
-      }, timeoutMs);
-    } catch (err) {
-      if (err && err.name === 'AbortError') throw new HttpError(504, 'AI_TIMEOUT', 'The keyless AI provider did not answer within ' + Math.round(timeoutMs / 1000) + ' s.');
-      throw new HttpError(502, 'AI_UPSTREAM_ERROR', 'Could not reach the keyless Pollinations Classic provider.', { message: cleanText(err && err.message ? err.message : String(err), 300) });
-    }
-    if (!res.ok) {
-      const text = await res.text().catch(() => '');
-      const retryRaw = res.headers && typeof res.headers.get === 'function' ? res.headers.get('retry-after') : (res.headers ? res.headers['retry-after'] : null);
-      const retryAfterSeconds = Number(retryRaw) || null;
-      if (res.status === 402 || res.status === 429) {
-        throw new HttpError(429, 'AI_RATE_LIMITED', 'The keyless Pollinations Classic provider is rate-limited (one free request at a time, about 45 s apart). Wait for the next free slot or enter a provider key in Settings.', { retryAfterSeconds, provider: 'pollinations-classic', upstreamStatus: res.status, message: cleanText(text, 300) });
+    const failures = [];
+    let rateLimited = null;
+    for (const provider of providers) {
+      let done = false;
+      for (let attempt = 0; attempt <= maxRetries && !done; attempt += 1) {
+        const startedAt = Date.now();
+        try {
+          const res = await fetchWithTimeout(fetchImpl, provider.url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ model: provider.model, messages, temperature: 0.2, response_format: { type: 'json_object' } }),
+          }, timeoutMs);
+          const text = await res.text().catch(() => '');
+          if (!res.ok) {
+            const parsedError = (() => { try { return JSON.parse(text); } catch (err) { return null; } })();
+            const retryHeader = res.headers && typeof res.headers.get === 'function' ? res.headers.get('retry-after') : (res.headers ? res.headers['retry-after'] : null);
+            const retryBody = parsedError && parsedError.error ? (parsedError.error.retry_after ?? parsedError.error.retryAfter) : null;
+            const retryAfterSeconds = Number(retryHeader ?? retryBody) || null;
+            const failure = { provider: provider.id, model: provider.model, status: res.status, retryAfterSeconds, message: cleanText(text, 300), attempts: attempt + 1, durationMs: Date.now() - startedAt };
+            if (res.status === 402 || res.status === 429) {
+              failures.push({ ...failure, kind: 'rate_limited', code: 'AI_RATE_LIMITED' });
+              if (!rateLimited) rateLimited = failure;
+              done = true;
+              continue;
+            }
+            if (res.status >= 500 && attempt < maxRetries) {
+              failures.push({ ...failure, kind: 'retry', code: 'AI_UPSTREAM_ERROR' });
+              await delay(retryDelayMs);
+              continue;
+            }
+            failures.push({ ...failure, kind: res.status === 413 ? 'prompt_too_large' : 'provider_error', code: res.status === 413 ? 'AI_PROMPT_TOO_LARGE' : 'AI_UPSTREAM_ERROR' });
+            done = true;
+            continue;
+          }
+          let payload;
+          try { payload = JSON.parse(text); } catch (err) {
+            failures.push({ provider: provider.id, model: provider.model, status: 200, kind: 'invalid_json', code: 'AI_INVALID_RESPONSE', message: 'The provider response was not JSON.', attempts: attempt + 1, durationMs: Date.now() - startedAt });
+            done = true;
+            continue;
+          }
+          const content = payload && payload.choices && payload.choices[0] && payload.choices[0].message ? payload.choices[0].message.content : null;
+          let analysis;
+          try { analysis = parseJsonFromModel(content); } catch (err) {
+            failures.push({ provider: provider.id, model: provider.model, status: 200, kind: 'invalid_content', code: 'AI_INVALID_RESPONSE', message: 'The provider did not return a valid JSON object.', attempts: attempt + 1, durationMs: Date.now() - startedAt });
+            done = true;
+            continue;
+          }
+          const shape = validateAiObject(analysis);
+          if (!shape.ok) {
+            failures.push({ provider: provider.id, model: provider.model, status: 200, kind: 'invalid_shape', code: 'AI_INVALID_RESPONSE', message: shape.error, attempts: attempt + 1, durationMs: Date.now() - startedAt });
+            done = true;
+            continue;
+          }
+          let host = '';
+          try { host = new URL(provider.url).hostname; } catch (err) { host = ''; }
+          return {
+            ok: true,
+            source: 'online_ai_keyless',
+            provider: { mode: 'keyless-' + provider.id, id: provider.id, host, model: provider.model, note: provider.note },
+            model: provider.model,
+            generatedAt: new Date().toISOString(),
+            analysis,
+            usage: payload.usage || null,
+            promptChars,
+            providerAttempts: [...failures, { provider: provider.id, model: provider.model, status: 200, kind: 'ok', attempts: attempt + 1, durationMs: Date.now() - startedAt }],
+            note: 'Real online AI provider response. Model output is a hypothesis aid; the browser enforces that confirmed=true requires a user-recorded measured test and service limit.',
+          };
+        } catch (err) {
+          const timedOut = err && err.name === 'AbortError';
+          const failure = { provider: provider.id, model: provider.model, status: timedOut ? 'TIMEOUT' : 'NETWORK_ERROR', kind: timedOut ? 'timeout' : 'network_error', code: timedOut ? 'AI_TIMEOUT' : 'AI_UPSTREAM_ERROR', message: cleanText(err && err.message ? err.message : String(err), 300), attempts: attempt + 1, durationMs: Date.now() - startedAt };
+          if (!timedOut && attempt < maxRetries) {
+            failures.push({ ...failure, kind: 'retry' });
+            await delay(retryDelayMs);
+            continue;
+          }
+          failures.push(failure);
+          done = true;
+        }
       }
-      if (res.status === 413) throw new HttpError(413, 'AI_PROMPT_TOO_LARGE', 'The keyless Pollinations Classic provider refused the prompt as too large.', { message: cleanText(text, 300) });
-      if (res.status === 422) throw new HttpError(502, 'AI_INVALID_RESPONSE', 'The keyless provider reply was cut off or did not contain valid JSON.', { message: cleanText(text, 300) });
-      throw new HttpError(502, 'AI_UPSTREAM_ERROR', 'The keyless AI provider returned HTTP ' + res.status + '.', { status: res.status, message: cleanText(text, 400) });
     }
-    let payload;
-    try { payload = await res.json(); } catch (err) { throw new HttpError(502, 'AI_INVALID_RESPONSE', 'The keyless provider response was not JSON.'); }
-    const content = payload && payload.choices && payload.choices[0] && payload.choices[0].message ? payload.choices[0].message.content : null;
-    let analysis;
-    try { analysis = parseJsonFromModel(content); } catch (err) {
-      throw new HttpError(502, 'AI_INVALID_RESPONSE', 'The keyless provider did not return a valid JSON object.', { message: cleanText(err && err.message ? err.message : String(err), 200) });
+    if (rateLimited && failures.some((f) => f.kind === 'rate_limited')) {
+      throw new HttpError(429, 'AI_RATE_LIMITED', 'All configured keyless AI providers are currently rate-limited. Wait for the next free slot or enter a provider key in Settings.', { providers: failures.filter((f) => f.kind === 'rate_limited'), retryAfterSeconds: rateLimited.retryAfterSeconds });
     }
-    const shape = validateAiObject(analysis);
-    if (!shape.ok) throw new HttpError(502, 'AI_INVALID_RESPONSE', shape.error);
-    return {
-      ok: true,
-      source: 'online_ai_keyless',
-      provider: {
-        mode: 'keyless-pollinations-classic', host: 'text.pollinations.ai', model: KEYLESS_AI_MODEL,
-        note: 'Free keyless Pollinations Classic: one request at a time, about 45 s apart, 100 per day per IP, best effort, no uptime guarantee. No API key is sent.',
-      },
-      model: KEYLESS_AI_MODEL,
-      generatedAt: new Date().toISOString(),
-      analysis,
-      usage: payload.usage || null,
-      promptChars,
-      note: 'Real online AI provider response. Model output is a hypothesis aid; the browser enforces that confirmed=true requires a user-recorded measured test and service limit.',
-    };
+    if (failures.some((f) => f.code === 'AI_PROMPT_TOO_LARGE')) {
+      throw new HttpError(413, 'AI_PROMPT_TOO_LARGE', 'A keyless provider refused the prompt as too large.', { providers: failures });
+    }
+    if (failures.some((f) => f.kind === 'timeout')) throw new HttpError(504, 'AI_TIMEOUT', 'The keyless AI providers did not answer in time.', { providers: failures });
+    throw new HttpError(502, 'AI_UPSTREAM_ERROR', 'No configured keyless AI provider returned a valid analysis.', { providers: failures });
   };
   return queue ? queue(execute) : execute();
 }
@@ -444,6 +513,111 @@ function queryFromPayload(payload) {
   const dtcs = Array.isArray(payload.dtcs) ? payload.dtcs.map((c) => cleanText(c, 8).toUpperCase()).filter((c) => /^[PCBU][0-9A-F]{4}$/.test(c)).slice(0, 6) : [];
   if (dtcs.length) parts.push('OBD-II ' + dtcs.join(' '));
   return cleanText(parts.join(' · '), 260);
+}
+
+export function classifyKnowledgeQuery(payload) {
+  const dtcs = Array.isArray(payload && payload.dtcs) ? payload.dtcs.map((c) => cleanText(c, 8).toUpperCase()).filter((c) => /^[PCBU][0-9A-F]{4}$/.test(c)).slice(0, 8) : [];
+  const vin = payload && payload.vin ? String(payload.vin).trim().toUpperCase() : null;
+  const vehicle = payload && payload.vehicle && typeof payload.vehicle === 'object' ? payload.vehicle : null;
+  const q = cleanText(payload && payload.query, 220);
+  const hasVehicle = Boolean(vehicle && (cleanText(vehicle.make, 40) || cleanText(vehicle.model, 40) || validYear(vehicle.modelYear ?? vehicle.year)));
+  if (vin) return { type: 'vin_decode', labels: ['VIN decode', 'vehicle information'], dtcs, hasVin: true, hasVehicle, hasQuery: Boolean(q), note: 'VIN decode is vehicle information, not proof of complete compatibility.' };
+  if (dtcs.length) return { type: 'dtc_diagnostic', labels: ['DTC definition', 'diagnostic procedure', 'sensor evidence'], dtcs, hasVin: false, hasVehicle, hasQuery: Boolean(q), note: 'Stored/pending/permanent codes are ECU statuses, not confirmed faults.' };
+  if (hasVehicle) return { type: 'vehicle_information', labels: ['vehicle information', 'recalls', 'technical documentation'], dtcs, hasVin: false, hasVehicle: true, hasQuery: Boolean(q) };
+  if (q && /(rough|idle|misfire|stall|noise|knock|smoke|overheat|coolant|oil pressure|brake|shudder|vibrat|hesitat|warning|code|sensor|dtc|obd|uds)/i.test(q)) {
+    return { type: 'symptom_diagnostic', labels: ['symptom', 'DTC', 'sensor evidence', 'diagnostic test'], dtcs, hasVin: false, hasVehicle, hasQuery: true };
+  }
+  if (q) return { type: 'technical_query', labels: ['technical documentation', 'vehicle information'], dtcs, hasVin: false, hasVehicle, hasQuery: true };
+  return { type: 'general', labels: [], dtcs, hasVin: false, hasVehicle, hasQuery: false };
+}
+
+function providerReliability(provider) {
+  const p = String(provider || '').toLowerCase();
+  if (p.includes('nhtsa') || p.includes('vpic') || p.includes('recall')) return { level: 'high', basis: 'Official US government NHTSA public API.' };
+  if (p.includes('wikipedia')) return { level: 'medium', basis: 'Tertiary encyclopedia with citations; not an OEM document.' };
+  if (p.includes('duckduckgo')) return { level: 'medium', basis: 'Public instant-answer/search snippet; verify the cited page.' };
+  if (p.includes('tavily') || p.includes('brave')) return { level: 'unrated', basis: 'Third-party search provider; source page must be checked.' };
+  return { level: 'unrated', basis: 'Provider reliability is not classified.' };
+}
+
+function lexicalRelevance(query, source) {
+  const text = [source.title, source.snippet].filter(Boolean).join(' ').toLowerCase();
+  const terms = String(query || '').toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length >= 3);
+  if (!terms.length) return { level: 'unrated', basis: 'No query text was supplied.' };
+  const unique = [...new Set(terms)];
+  const hits = unique.filter((t) => text.includes(t)).length;
+  if (hits >= 2) return { level: 'high', basis: hits + ' query terms matched the returned title/snippet.' };
+  if (hits === 1) return { level: 'medium', basis: 'One query term matched the returned title/snippet.' };
+  return { level: 'low', basis: 'No query term matched the returned title/snippet.' };
+}
+
+export function validateSource(source) {
+  const reasons = [];
+  if (!source || typeof source !== 'object') return { valid: false, reasons: ['Source is not an object.'] };
+  if (!source.title || !String(source.title).trim()) reasons.push('Title is missing.');
+  if (!source.url) reasons.push('URL is missing.');
+  else {
+    let url = null;
+    try { url = new URL(source.url); } catch (err) { url = null; }
+    if (!url) reasons.push('URL is not valid.');
+    else if (url.protocol !== 'https:') reasons.push('URL is not HTTPS.');
+    else if (['localhost', '127.0.0.1', '::1'].includes(url.hostname)) reasons.push('URL is local, not online.');
+  }
+  if (!source.provider || !String(source.provider).trim()) reasons.push('Provider is missing.');
+  if (!source.retrievedAt || Number.isNaN(new Date(source.retrievedAt).getTime())) reasons.push('A valid retrieval timestamp is missing.');
+  return { valid: reasons.length === 0, reasons };
+}
+
+export function detectSourceConflicts(sources) {
+  const byUnit = new Map();
+  for (const s of sources || []) {
+    const text = [s.title, s.snippet].filter(Boolean).join(' ');
+    const pattern = /(-?\d+(?:\.\d+)?)\s*(°C|kPa|rpm|km\/h|MPa|bar|psi|\bV\b)/gi;
+    let m;
+    while ((m = pattern.exec(text))) {
+      const unit = m[2].replace(/\s+/g, '').replace('°C', '°C').toUpperCase();
+      const key = unit.toLowerCase();
+      if (!byUnit.has(key)) byUnit.set(key, []);
+      byUnit.get(key).push({ id: s.id || s.url, title: s.title, url: s.url, value: Number(m[1]), unit: m[2], snippet: cleanResultSnippet(s.snippet || s.title || '', 180) });
+    }
+  }
+  const conflicts = [];
+  for (const [unit, items] of byUnit) {
+    const distinct = [...new Set(items.map((i) => i.value))];
+    if (distinct.length < 2) continue;
+    let overlaps = false;
+    for (let i = 0; i < items.length && !overlaps; i += 1) {
+      for (let j = i + 1; j < items.length; j += 1) {
+        const a = String(items[i].snippet || '').toLowerCase().split(/\W+/).filter((w) => w.length >= 4);
+        const b = String(items[j].snippet || '').toLowerCase().split(/\W+/).filter((w) => w.length >= 4);
+        const shared = a.filter((w) => b.includes(w)).length;
+        if (shared >= 2 && items[i].value !== items[j].value) overlaps = true;
+      }
+    }
+    if (overlaps) conflicts.push({ unit, values: distinct, sources: items.slice(0, 6), note: 'The returned snippets state different ' + unit + ' values in a similar context. Treat this as a potential conflict to verify in the cited pages, not a resolved fact.' });
+  }
+  return conflicts;
+}
+
+export function rankAndAnnotateSources(sources, query, warnings = []) {
+  const annotated = [];
+  for (const s of sources) {
+    const validation = validateSource(s);
+    if (!validation.valid) {
+      warnings.push('A returned source failed validation (' + validation.reasons.join(' ') + ') and is marked invalid.');
+    }
+    annotated.push({
+      ...s,
+      validation,
+      reliability: providerReliability(s.provider),
+      relevance: lexicalRelevance(query, s),
+      evidence: { excerpt: cleanResultSnippet(s.snippet || s.title || '', 280), retrieval: s.retrievedAt || null, provider: s.provider || null, sourceUrl: s.url || null },
+    });
+  }
+  const order = { high: 3, medium: 2, low: 1, unrated: 0 };
+  annotated.sort((a, b) => (order[b.reliability.level] - order[a.reliability.level]) || (order[b.relevance.level] - order[a.relevance.level]));
+  const conflicts = detectSourceConflicts(annotated);
+  return { sources: annotated, conflicts };
 }
 
 async function retrieveKnowledge(payload, { fetchImpl, env }) {
@@ -637,20 +811,30 @@ async function retrieveKnowledge(payload, { fetchImpl, env }) {
     seen.add(key);
     unique.push(s);
   }
+  const classification = classifyKnowledgeQuery(payload);
+  const ranked = rankAndAnnotateSources(unique, query, warnings);
+  const annotated = ranked.sources;
+  const conflicts = ranked.conflicts;
   const okProviders = providers.filter((p) => p.status === 'ok' && p.id !== 'skipped');
   const errors = providers.filter((p) => p.status === 'error');
-  if (!unique.length && errors.length) warnings.push('No online source could be retrieved. The product says so instead of inventing one.');
+  if (!annotated.length && errors.length) warnings.push('No online source could be retrieved. The product says so instead of inventing one.');
+  if (conflicts.length) warnings.push('Potential conflict detected across ' + conflicts.length + ' unit value(s); it requires citation checks and is not resolved automatically.');
+  const reliabilityCounts = {};
+  for (const s of annotated) reliabilityCounts[s.reliability.level] = (reliabilityCounts[s.reliability.level] || 0) + 1;
   return {
     ok: true,
-    online: unique.length > 0,
+    online: annotated.length > 0,
+    classification,
     query: query || null,
     vin: vin || null,
     vehicle: make && modelName && year ? { make, model: modelName, modelYear: year } : null,
     retrievedAt: new Date().toISOString(),
     providers,
-    sources: unique,
+    sources: annotated,
+    sourceQuality: { countsByReliability: reliabilityCounts, validated: annotated.filter((s) => s.validation.valid).length, invalid: annotated.filter((s) => !s.validation.valid).length, conflicts: conflicts.length },
+    conflicts,
     warnings,
-    note: unique.length ? 'Retrieved sources are listed with their provider, URL and retrieval time. Verify each source before relying on it.' : 'No online sources were retrieved in this request; the UI must show that state.',
+    note: annotated.length ? 'Retrieved sources are ranked by provider reliability and lexical relevance, with URL, retrieval timestamp, validation, excerpt and any potential conflict. Verify each cited page before relying on it.' : 'No online sources were retrieved in this request; the UI must show that state.',
   };
 }
 
@@ -702,6 +886,7 @@ export function createApp(options = {}) {
   const aiBaseDefault = env.AI_BASE_URL || DEFAULT_AI_BASE;
   const aiModelDefault = env.AI_MODEL || DEFAULT_AI_MODEL;
   const aiTimeoutMs = Math.max(10, Number(env.AI_TIMEOUT_MS) || 50000);
+  const keylessProviders = selectKeylessProviders(env);
   let keylessQueue = Promise.resolve();
   const enqueueKeyless = (task) => {
     const p = keylessQueue.then(task, task);
@@ -726,14 +911,15 @@ export function createApp(options = {}) {
             defaultModel: aiModelDefault,
             baseHost: (() => { try { return new URL(aiBaseDefault).hostname; } catch (err) { return null; } })(),
             keyEntry: 'Default: keyless Pollinations Classic (no key). Enter a provider key in Settings or set AI_API_KEY on the server.',
-            keylessAvailable: true,
+            keylessAvailable: keylessProviders.length > 0,
             keyless: {
-              provider: 'Pollinations Classic',
-              host: 'text.pollinations.ai',
-              model: KEYLESS_AI_MODEL,
+              provider: keylessProviders.map((p) => p.name).join(' / ') || 'none enabled',
+              host: keylessProviders.map((p) => { try { return new URL(p.url).hostname; } catch (err) { return ''; } }).filter(Boolean).join(', ') || null,
+              model: keylessProviders.map((p) => p.model).join(' / ') || null,
+              providers: keylessProviders.map((p) => ({ id: p.id, name: p.name, model: p.model, host: (() => { try { return new URL(p.url).hostname; } catch (err) { return null; } })(), note: p.note })),
               mode: 'keyless',
               maxPromptChars: 16000,
-              note: 'Free and keyless: one request at a time, about 45 s apart, up to 100 replies a day per IP, best effort with no uptime guarantee.',
+              note: 'Free keyless providers are tried in order; provider failures fail over to the next one. Pollinations Classic is rate-limited and its current model name is openai-fast; LLM7.io has an anonymous free allowance that may itself report quota_exceeded. No key is sent.',
             },
             note: hasEnvKey ? 'The server has an AI key. A key typed in the tab overrides it for this request only.' : 'No keyed provider key is set on the server; the UI defaults to the real keyless provider. Choosing a keyed provider without a key returns AI_KEY_MISSING.',
           },
@@ -771,7 +957,7 @@ export function createApp(options = {}) {
         const evidence = validateEvidenceShape(await readJsonBody(req));
         const provider = cleanText(String(req.headers['x-ai-provider'] || '').trim().toLowerCase(), 24);
         if (provider === 'keyless') {
-          const result = await callKeylessAi({ evidence, fetchImpl, timeoutMs: aiTimeoutMs, queue: enqueueKeyless });
+          const result = await callKeylessAi({ evidence, fetchImpl, timeoutMs: aiTimeoutMs, queue: enqueueKeyless, env });
           sendJson(res, 200, result);
           return;
         }

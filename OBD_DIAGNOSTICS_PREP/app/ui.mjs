@@ -11,16 +11,16 @@ import { liveSummary } from './core/analysis.mjs';
 import { reportToMarkdown } from './core/report.mjs';
 
 export const SCREENS = [
-  { id: 'home', num: 1, title: 'Connect & Overview', nav: 'Home', desc: 'Discover an adapter, connect to the vehicle and read the ECU. Nothing is preloaded from a vehicle database.' },
-  { id: 'vehicle', num: 2, title: 'Vehicle & ECU Identity', nav: 'Vehicle', desc: 'Identity read over Mode 09 and an optional online NHTSA vPIC VIN decode.' },
-  { id: 'live', num: 3, title: 'Live Sensor Dashboard', nav: 'Live', desc: 'Supported Mode 01 PIDs streamed from the connected ECU, with age and staleness shown.' },
-  { id: 'ai', num: 4, title: 'AI Analysis', nav: 'AI Analysis', desc: 'Online AI reasoning over the observed evidence, with online sources and a separately labelled local triage.' },
-  { id: 'rootcause', num: 5, title: 'Root Cause', nav: 'Root Cause', desc: 'Ranked possible causes with evidence references, missing evidence and the next confirming test.' },
-  { id: 'visual', num: 6, title: '3D Component View', nav: '3D Components', desc: 'Generic stored component models shown as a visual reference only — not a fitment, wiring or physical fault-location claim.' },
-  { id: 'repair', num: 7, title: 'Repair Guide', nav: 'Repair Guide', desc: 'Repair guidance, tools, driving risk and expected post-repair result. A cause is confirmed only by a recorded measured test.' },
-  { id: 'commands', num: 8, title: 'OBD Commands', nav: 'Commands', desc: 'Read-only requests plus the explicit, guarded Mode 04 clear. Every command and raw answer is logged.' },
-  { id: 'recheck', num: 9, title: 'Post-Repair Recheck', nav: 'Recheck', desc: 'Re-read the ECU after a repair or clear and record a measured confirmation test. Clearing a code is not a repair.' },
-  { id: 'report', num: 10, title: 'Session Report', nav: 'Report', desc: 'Export the observed session evidence, analysis, sources and hardware-validation state.' },
+  { id: 'home', num: 1, title: 'Adapter Connection & Diagnostics', nav: 'Connection', desc: 'Connect an adapter, diagnose the connection/init state and read the ECU. Nothing is preloaded from a vehicle database.' },
+  { id: 'vehicle', num: 2, title: 'Vehicle Identification', nav: 'Vehicle', desc: 'Vehicle and ECU identity read over Mode 09, plus an optional online NHTSA vPIC VIN decode.' },
+  { id: 'live', num: 3, title: 'Live Vehicle Data', nav: 'Live Data', desc: 'Supported Mode 01 PIDs streamed from the connected ECU, with age and staleness shown; never filled in with fake values.' },
+  { id: 'ai', num: 4, title: 'AI Diagnostic Analysis', nav: 'AI Analysis', desc: 'Online AI reasoning over the observed evidence, plus evidence/source details and a separately labelled local triage.' },
+  { id: 'rootcause', num: 5, title: 'Recommended Next Actions', nav: 'Next Actions', desc: 'Ranked possible causes with evidence classifications, supporting/contradicting evidence, gaps and the next confirming test.' },
+  { id: 'visual', num: 6, title: '3D Evidence & Component View', nav: '3D View', desc: 'Generic stored component models shown as a visual reference only — not a fitment, wiring or physical fault-location claim.' },
+  { id: 'repair', num: 7, title: 'Repair Guidance', nav: 'Repair', desc: 'Repair guidance, tools, driving risk and expected post-repair result. A cause is confirmed only by a recorded measured test.' },
+  { id: 'commands', num: 8, title: 'DTC Scanning & OBD Commands', nav: 'DTC Scan', desc: 'DTC scanning (Mode 03/07/0A), read-only requests and the explicit, guarded Mode 04 clear. Every command and raw answer is logged.' },
+  { id: 'recheck', num: 9, title: 'Recheck & Verification', nav: 'Recheck', desc: 'Re-read the ECU after a repair or clear and record a measured confirmation test. Clearing a code is not a repair.' },
+  { id: 'report', num: 10, title: 'Diagnostic Report', nav: 'Report', desc: 'Export the observed session evidence, evidence/source details, analysis and hardware-validation state.' },
 ];
 
 function h(tag, attrs, ...kids) {
@@ -168,16 +168,16 @@ export function mountUi(session, roots = {}) {
     provider.value = ['keyless', 'openai', 'openrouter', 'groq', 'custom'].includes(current.provider) ? current.provider : 'keyless';
     const key = h('input', { class: 'input', type: 'password', autocomplete: 'off', spellcheck: 'false', placeholder: current.apiKey ? 'Key is loaded in this tab; edit to replace' : 'Paste an AI provider API key' });
     key.value = current.apiKey || '';
-    const model = h('input', { class: 'input', type: 'text', autocomplete: 'off', placeholder: 'openai' });
+    const model = h('input', { class: 'input', type: 'text', autocomplete: 'off', placeholder: 'openai-fast' });
     model.value = current.model || '';
     const base = h('input', { class: 'input', type: 'url', autocomplete: 'off', placeholder: 'https://api.openai.com/v1' });
     base.value = current.baseUrl || '';
     const providerNote = h('div', { class: 'small muted' });
     function syncProviderNote() {
       if (provider.value === 'keyless') {
-        providerNote.textContent = 'Keyless Pollinations Classic is a real online AI provider: free, no key, one request at a time, about 45 s apart, up to 100 replies a day per IP, best effort with no uptime guarantee. Vehicle evidence is sent to text.pollinations.ai only when you press Analyse.';
+        providerNote.textContent = 'Keyless mode tries the real free providers in order (Pollinations Classic, then LLM7.io): no key, Pollinations is limited to one request about every 45 s / 100 a day, and LLM7 may report quota_exceeded. Both are best effort; if both fail the UI shows AI_RATE_LIMITED/AI_UPSTREAM_ERROR. Vehicle evidence is sent only when you press Analyse.';
         key.placeholder = 'No key needed in keyless mode';
-        model.placeholder = 'openai';
+        model.placeholder = 'openai-fast';
         base.placeholder = 'Not used in keyless mode';
       } else {
         providerNote.textContent = 'The key is required for this provider. You can leave it empty only if AI_API_KEY is set on the product server. A key entered here overrides it for this tab only.';
@@ -375,6 +375,9 @@ export function mountUi(session, roots = {}) {
     const browserNote = transports.filter((t) => !t.isSupported).map((t) => t.label + ' is not available in this browser').join(' · ');
     const errorAlert = st.lastError ? h('div', { class: 'alert err' }, h('strong', { text: st.lastError.code + ': ' }), st.lastError.message) : null;
     const disconnectAlert = st.lastDisconnect ? h('div', { class: 'alert ' + (st.lastDisconnect.savedWithConsent ? 'ok' : 'info') }, (st.lastDisconnect.reason || 'Disconnected') + '. ' + (st.lastDisconnect.ephemeralCleared ? 'Ephemeral vehicle and live data were cleared.' : '') + (st.lastDisconnect.savedWithConsent ? ' A snapshot was saved locally because save consent was on.' : ' Nothing was saved.')) : null;
+    const reconnectNode = !connected && st.lastDisconnect && st.lastDisconnect.canReconnect
+      ? h('div', { class: 'alert info' }, 'The adapter disconnected unexpectedly. ', h('button', { type: 'button', class: 'btn small primary', disabled: Boolean(ui.busy), onclick: () => runAction('Reconnecting adapter', () => session.reconnect()) }, 'Reconnect adapter'), ' A fresh ECU read rebuilds the ephemeral session; it is not restored from a stored vehicle profile.')
+      : null;
 
     const hero = h('section', { class: 'card hero' },
       h('div', { class: 'eyebrow' }, h('span', { class: 'dot info' }), 'OBD-II · real ECU data · online AI'),
@@ -387,7 +390,7 @@ export function mountUi(session, roots = {}) {
         connected ? h('button', { type: 'button', class: 'btn danger', disabled: Boolean(ui.busy), onclick: () => runAction('Disconnecting', () => session.disconnect()) }, 'Disconnect') : null,
         h('button', { type: 'button', class: 'btn ghost', onclick: openSettings }, 'Online AI settings')
       ),
-      errorAlert, disconnectAlert,
+      errorAlert, disconnectAlert, reconnectNode,
       st.lastError ? h('div', { class: 'mt8 small muted', text: 'Fix the connection issue above, then try again. No reading is shown while the connection is in error.' }) : null
     );
 
@@ -585,11 +588,13 @@ export function mountUi(session, roots = {}) {
     return h('div', {}, ...list.map((hyp) => h('div', { class: 'finding' },
       h('div', { class: 'row spread wrap start' },
         h('div', {}, h('h4', { text: (hyp.rank ? hyp.rank + '. ' : '') + (hyp.title || 'Hypothesis') }), hyp.dtcCode ? h('div', { class: 'small mono muted', text: hyp.dtcCode }) : null),
-        h('div', { class: 'pill-list' }, badge(hyp.confirmed ? 'Confirmed by user test' : 'Possible cause — not confirmed', hyp.confirmed ? 'ok' : 'warn'), hyp.confidence != null ? badge('confidence ' + pct(hyp.confidence), hyp.confidence >= 0.6 ? 'info' : '') : null)
+        h('div', { class: 'pill-list' }, badge(hyp.confirmed ? 'Confirmed by user test' : 'Possible cause — not confirmed', hyp.confirmed ? 'ok' : 'warn'), hyp.classification ? badge('evidence: ' + hyp.classification, hyp.classification === 'CONFIRMED' ? 'ok' : hyp.classification === 'STRONGLY_SUPPORTED' ? 'info' : hyp.classification === 'POSSIBLE' ? 'warn' : '') : null)
       ),
       h('div', { class: 'cause', text: hyp.cause || 'No cause stated.' }),
       h('div', { class: 'meta' }, hyp.system ? badge('System: ' + hyp.system) : null, hyp.component ? badge('Component: ' + hyp.component) : null, hyp.likelihood ? badge('Likelihood: ' + hyp.likelihood) : null, hyp.confirmationNote ? badge(hyp.confirmationNote, hyp.confirmed ? 'ok' : 'warn') : null),
-      hyp.evidence && hyp.evidence.length ? h('div', { class: 'small muted' }, 'Evidence: ', ...hyp.evidence.map((id) => h('span', { class: 'evidence-ref', text: id }))) : h('div', { class: 'small muted', text: 'No evidence reference attached.' }),
+      hyp.supportingEvidence && hyp.supportingEvidence.length ? h('div', { class: 'small muted' }, 'Supporting evidence: ', ...hyp.supportingEvidence.map((id) => h('span', { class: 'evidence-ref', text: id }))) : h('div', { class: 'small muted', text: 'No supporting evidence reference attached.' }),
+      hyp.contradictingEvidence && hyp.contradictingEvidence.length ? h('div', { class: 'small warn' }, 'Contradicting evidence: ', ...hyp.contradictingEvidence.map((id) => h('span', { class: 'evidence-ref', text: id }))) : h('div', { class: 'small muted', text: 'No contradicting evidence recorded.' }),
+      hyp.sourceReferences && hyp.sourceReferences.length ? h('div', { class: 'small muted' }, 'Source references: ', ...hyp.sourceReferences.map((id) => h('span', { class: 'evidence-ref', text: id }))) : null,
       hyp.confirmingTest ? h('div', { class: 'small mt8' }, h('strong', { text: 'Confirming test: ' }), hyp.confirmingTest) : null,
       hyp.evidenceGaps && hyp.evidenceGaps.length ? h('div', { class: 'small muted mt4', text: 'Evidence gaps: ' + hyp.evidenceGaps.join(' ') }) : null
     )));

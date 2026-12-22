@@ -70,7 +70,10 @@ test('health reports real server capability state without exposing a key', async
     assert.equal(r.json.ok, true);
     assert.equal(r.json.ai.configuredOnServer, false);
     assert.equal(r.json.ai.keylessAvailable, true);
-    assert.equal(r.json.ai.keyless.host, 'text.pollinations.ai');
+    assert.match(r.json.ai.keyless.host, /text\.pollinations\.ai/);
+    assert.match(r.json.ai.keyless.host, /api\.llm7\.io/);
+    assert.equal(r.json.ai.keyless.providers.length, 2);
+    assert.equal(r.json.ai.keyless.providers[0].model, 'openai-fast');
     assert.match(r.json.ai.keyEntry, /Settings|AI_API_KEY/);
     assert.ok(r.json.knowledge.providers.includes('NHTSA vPIC'));
     assert.equal(JSON.stringify(r.json).includes('sk-'), false);
@@ -241,14 +244,14 @@ test('keyless Pollinations Classic calls a real provider endpoint without any ke
     assert.equal(r.json.source, 'online_ai_keyless');
     assert.equal(r.json.provider.mode, 'keyless-pollinations-classic');
     assert.equal(r.json.provider.host, 'text.pollinations.ai');
-    assert.equal(r.json.provider.model, 'openai');
+    assert.equal(r.json.provider.model, 'openai-fast');
     assert.equal(r.json.analysis.summary, analysis.summary);
     assert.match(r.json.note, /Real online AI provider response/i);
     assert.equal(calls.length, 1);
     assert.equal(calls[0].url, 'https://text.pollinations.ai/openai');
     assert.equal(calls[0].opts.headers.Authorization, undefined);
     const body = JSON.parse(calls[0].opts.body);
-    assert.equal(body.model, 'openai');
+    assert.equal(body.model, 'openai-fast');
     assert.match(body.messages[0].content, /Never invent a vehicle/i);
     assert.match(body.messages[0].content, /confirmed:false/);
     assert.match(body.messages[1].content, /TEST-SESSION/);
@@ -263,7 +266,8 @@ test('keyless provider reports rate limits and keyed provider timeouts explicitl
     assert.equal(r.status, 429);
     assert.equal(r.json.error.code, 'AI_RATE_LIMITED');
     assert.equal(r.json.error.detail.retryAfterSeconds, 45);
-    assert.equal(r.json.error.detail.provider, 'pollinations-classic');
+    assert.equal(r.json.error.detail.providers.length, 2);
+    assert.ok(r.json.error.detail.providers.every((p) => p.kind === 'rate_limited' && p.retryAfterSeconds === 45));
   } finally { limited.server.close(); }
 
   const slowFetch = async (url, opts) => new Promise((resolve, reject) => {
@@ -275,6 +279,43 @@ test('keyless provider reports rate limits and keyed provider timeouts explicitl
     assert.equal(r.status, 504);
     assert.equal(r.json.error.code, 'AI_TIMEOUT');
   } finally { timeout.server.close(); }
+});
+
+test('online knowledge classifies the query, validates/ranks sources and detects a potential conflict', async () => {
+  const fetchImpl = async (url) => {
+    const u = String(url);
+    if (u.includes('en.wikipedia.org')) {
+      return jsonResponse({ query: { search: [
+        { title: 'P0300 coolant note', pageid: 1, snippet: 'P0300 misfire with coolant temperature 88 °C recorded on one source.' },
+        { title: 'P0300 misfire note', pageid: 2, snippet: 'P0300 misfire with coolant temperature 105 °C recorded on another source.' },
+      ] } });
+    }
+    if (u.includes('duckduckgo.com')) return jsonResponse({ RelatedTopics: [] });
+    return jsonResponse({});
+  };
+  const ctx = await start(fetchImpl, {});
+  try {
+    const r = await call(ctx.base, '/api/knowledge/search', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: { query: 'OBD-II P0300 misfire coolant temperature', dtcs: ['P0300'] },
+    });
+    assert.equal(r.status, 200);
+    assert.equal(r.json.classification.type, 'dtc_diagnostic');
+    assert.equal(r.json.sources.length, 2);
+    for (const s of r.json.sources) {
+      assert.equal(s.validation.valid, true);
+      assert.equal(s.reliability.level, 'medium');
+      assert.equal(s.relevance.level, 'high');
+      assert.ok(s.evidence.excerpt.length > 0);
+      assert.ok(s.retrievedAt);
+    }
+    assert.equal(r.json.sourceQuality.conflicts, 1);
+    assert.equal(r.json.conflicts.length, 1);
+    assert.equal(r.json.conflicts[0].unit, '°C');
+    assert.deepEqual(r.json.conflicts[0].values, [88, 105]);
+    assert.match(r.json.conflicts[0].note, /potential conflict/i);
+    assert.ok(r.json.warnings.some((w) => /Potential conflict/i.test(w)));
+  } finally { ctx.server.close(); }
 });
 
 test('server reads AI_API_KEY from the environment and reports it in health', async () => {

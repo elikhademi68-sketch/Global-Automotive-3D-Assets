@@ -205,6 +205,29 @@ test('live polling stays bounded over repeated cycles and an abrupt transport lo
   }
 });
 
+test('adapter can reconnect after an abrupt loss but not after an explicit user disconnect', async () => {
+  const session = await connectedSession(makeOnline(), new MemoryStorage());
+  try {
+    session.transport._emitState({ state: 'disconnected', reason: 'Adapter unplugged' });
+    await new Promise((resolve) => setImmediate(resolve));
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(session.getState().status, 'disconnected');
+    assert.equal(session.getState().lastDisconnect.canReconnect, true);
+    const state = await session.reconnect({ attempts: 2, delayMs: 1 });
+    assert.equal(state.status, 'connected');
+    assert.equal(state.lastReconnect.status, 'ok');
+    assert.equal(state.lastReconnect.attempt, 1);
+    assert.equal(state.transport.isSimulator, true);
+    assert.equal(state.vehicle.vin, 'S1MULAT0R00000017');
+    assert.ok(Object.values(state.live).some((r) => r.samples.length > 0));
+    await session.disconnect();
+    assert.equal(session.getState().lastDisconnect.canReconnect, false);
+    await assert.rejects(() => session.reconnect({ attempts: 1, delayMs: 1 }), /No previous connection is available/);
+  } finally {
+    await session.disconnect();
+  }
+});
+
 test('online VIN decode and online knowledge retrieval are only used on request and are labelled', async () => {
   const session = await connectedSession(makeOnline(), new MemoryStorage());
   try {

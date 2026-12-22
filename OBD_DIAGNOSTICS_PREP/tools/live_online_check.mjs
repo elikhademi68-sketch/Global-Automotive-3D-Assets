@@ -84,7 +84,7 @@ try {
     if (!ai.json.analysis || typeof ai.json.analysis.summary !== 'string' || !Array.isArray(ai.json.analysis.hypotheses)) {
       throw new Error('Live keyless AI returned an invalid analysis shape: ' + JSON.stringify(ai).slice(0, 900));
     }
-    if (ai.json.source !== 'online_ai_keyless' || ai.json.provider.host !== 'text.pollinations.ai') {
+    if (ai.json.source !== 'online_ai_keyless' || !String(ai.json.provider.mode || '').startsWith('keyless-')) {
       throw new Error('Live keyless AI response was not labelled with its provider: ' + JSON.stringify(ai).slice(0, 700));
     }
     console.log('LIVE AI OK:', ai.json.provider.mode, ai.json.provider.model, 'generated', ai.json.generatedAt, '| summary:', String(ai.json.analysis.summary).slice(0, 240), '| hypotheses:', ai.json.analysis.hypotheses.length);

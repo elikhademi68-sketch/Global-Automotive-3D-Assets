@@ -157,7 +157,7 @@ export function reportToMarkdown(report) {
     md += '- Active DTCs: ' + (local.summary.activeDtcCodes.length ? local.summary.activeDtcCodes.join(', ') : 'none in answered modes') + '\n';
     md += '- Hypotheses (possible causes, not confirmed):\n';
     if (!local.hypotheses.length) md += '  - None formed.\n';
-    for (const h of local.hypotheses) md += '  ' + h.rank + '. **' + h.title + '** — ' + h.cause + ' (confidence ' + Math.round((h.confidence || 0) * 100) + '%, ' + (h.confirmed ? 'confirmed by user test' : 'possible — not confirmed') + ')\n';
+    for (const h of local.hypotheses) md += '  ' + h.rank + '. **' + h.title + '** — ' + h.cause + ' (evidence: ' + (h.classification || (h.confirmed ? 'CONFIRMED' : 'POSSIBLE')) + ', ' + (h.confirmed ? 'confirmed by user test' : 'possible — not confirmed') + '; supporting ' + ((h.supportingEvidence || h.evidence || []).join(', ') || 'none') + '; contradicting ' + ((h.contradictingEvidence || []).join(', ') || 'none recorded') + ')\n';
   }
   md += '\n## Online AI analysis\n\n';
   const ai = report.onlineAI;
@@ -169,7 +169,7 @@ export function reportToMarkdown(report) {
     md += '- Abnormalities:\n';
     for (const a of ai.analysis.abnormalities) md += '  - ' + a.title + ' (' + a.attention + '): ' + a.detail + '\n';
     md += '- Hypotheses (possible, unless a user test confirmed one):\n';
-    for (const h of ai.analysis.hypotheses) md += '  ' + h.rank + '. **' + h.title + '** — ' + h.cause + ' (' + (h.confirmed ? 'confirmed by user test' : 'possible — not confirmed') + ', confidence ' + (h.confidence == null ? 'not scored' : Math.round(h.confidence * 100) + '%') + ')\n';
+    for (const h of ai.analysis.hypotheses) md += '  ' + h.rank + '. **' + h.title + '** — ' + h.cause + ' (' + (h.confirmed ? 'confirmed by user test' : 'possible — not confirmed') + ', evidence: ' + (h.classification || 'INSUFFICIENT_EVIDENCE') + '; supporting ' + ((h.supportingEvidence || h.evidence || []).join(', ') || 'none') + '; contradicting ' + ((h.contradictingEvidence || []).join(', ') || 'none recorded') + ')\n';
     md += '- Next tests:\n';
     for (const t of ai.analysis.nextTests) md += '  - ' + t.title + ': ' + t.how + ' Expected: ' + t.expected + (t.requiresConfirmation ? ' (active test — confirmation required)' : '') + '\n';
     md += '- Limitations: ' + ai.analysis.limitations.join(' ') + '\n';

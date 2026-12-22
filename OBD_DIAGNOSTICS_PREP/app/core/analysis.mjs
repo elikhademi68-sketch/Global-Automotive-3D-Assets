@@ -232,11 +232,16 @@ export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buil
         component: null,
         cause: 'The generic knowledge base has no record for this code. No cause is invented here.',
         likelihood: 'possible',
-        confidence: 0.2,
+        classification: 'INSUFFICIENT_EVIDENCE',
+        classificationModel: 'local-evidence-v2',
+        classificationBasis: { dtcStatuses: dtcStatusText, freezeFrameAvailable: Boolean(freeze && freeze.ok), relatedLivePidSamples: relatedLive.length, corroboratingAnomaly: false, userConfirmationTest: false, contradictingEvidenceCount: 0, note: 'No generic cause is recorded and no user measured test is recorded.' },
+        supportingEvidence: dtcEvidenceIds,
+        contradictingEvidence: [],
         evidence: dtcEvidenceIds,
         confirmingTest: 'Check the OEM definition for this code and record a measured test before assigning a cause.',
         evidenceGaps: ['No generic DTC definition recorded', 'No vehicle-specific measured test recorded'],
         confirmed: false,
+        sourceReferences: [],
         source: 'local triage',
       });
       continue;
@@ -253,11 +258,16 @@ export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buil
         component: (rec.related_components || [])[0] ? rec.related_components[0].name : null,
         cause: 'The generic record lists no causes; a guided test is needed before a cause can be named.',
         likelihood: 'possible',
-        confidence: 0.25,
+        classification: 'INSUFFICIENT_EVIDENCE',
+        classificationModel: 'local-evidence-v2',
+        classificationBasis: { dtcStatuses: dtcStatusText, freezeFrameAvailable: Boolean(freeze && freeze.ok), relatedLivePidSamples: relatedLive.length, corroboratingAnomaly: false, userConfirmationTest: false, contradictingEvidenceCount: 0, note: 'The generic record lists no cause and no user measured test is recorded.' },
+        supportingEvidence: dtcEvidenceIds,
+        contradictingEvidence: [],
         evidence: dtcEvidenceIds,
         confirmingTest: 'Use the generic procedure and record a measured value against a service limit.',
         evidenceGaps: ['No generic cause recorded'],
         confirmed: false,
+        sourceReferences: (rec.source_refs || rec.source_ids || []).slice(0, 6),
         source: 'local triage / ' + rec.code,
       });
     }
@@ -266,17 +276,22 @@ export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buil
       if (freeze && freeze.ok) evidenceIds.push('ev-freeze-' + (freeze.requestedFor || item.code));
       for (const p of relatedLive) evidenceIds.push('ev-live-' + p);
       const match = (evidence.confirmations || []).find((c) => c && c.confirmsFault === true && Number.isFinite(Number(c.value)) && c.serviceLimit != null && String(c.serviceLimit).trim() !== '' && (!c.dtcCode || c.dtcCode === item.code));
-      const breakdown = {
-        base: 0.2,
-        dtcStatus: primary.mode === 'stored' ? 0.05 : primary.mode === 'permanent' ? 0.04 : 0.03,
-        freezeFrame: freeze && freeze.ok ? 0.12 : 0,
-        relatedLivePids: relatedLive.length ? Math.min(0.2, relatedLive.length * 0.06) : 0,
-        corroboratingAnomaly: anomalies.some((a) => relatedPids.includes(a.pid)) ? 0.08 : 0,
-        userConfirmedTest: match ? 0.35 : 0,
+      const correlatedAnomaly = anomalies.some((a) => relatedPids.includes(a.pid));
+      const classificationBasis = {
+        dtcStatuses: dtcStatusText,
+        freezeFrameAvailable: Boolean(freeze && freeze.ok),
+        relatedLivePidSamples: relatedLive.length,
+        corroboratingAnomaly: correlatedAnomaly,
+        userConfirmationTest: Boolean(match),
+        contradictingEvidenceCount: 0,
+        note: 'Evidence classification is based on the observed DTC status, freeze-frame/live/related evidence and any user-recorded measured test. It is not a numerical confidence percentage.',
       };
-      const rawScore = Object.values(breakdown).reduce((n, v) => n + v, 0);
-      const confidence = Math.max(0.1, Math.min(match ? 0.95 : 0.75, round(rawScore, 2)));
-      const confidenceLevel = confidence >= 0.7 ? 'high' : confidence >= 0.45 ? 'medium' : 'low';
+      let classification = 'INSUFFICIENT_EVIDENCE';
+      if (match) classification = 'CONFIRMED';
+      else if (freeze && freeze.ok && relatedLive.length >= 2) classification = 'STRONGLY_SUPPORTED';
+      else if ((freeze && freeze.ok) || relatedLive.length > 0 || correlatedAnomaly) classification = 'POSSIBLE';
+      const supportingEvidence = match ? [...evidenceIds, 'ev-confirmation'] : evidenceIds;
+      const contradictingEvidence = [];
       const gaps = [];
       if (!freeze || !freeze.ok) gaps.push('No freeze frame was captured for this code.');
       if (!relatedLive.length) gaps.push('No related live PID was sampled.');
@@ -291,15 +306,17 @@ export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buil
         component: (rec.related_components || []).find((c) => (cause.cause || '').toLowerCase().split(/\s+/).some((w) => w.length > 4 && String(c.name || '').toLowerCase().includes(w)))?.name || (rec.related_components || [])[0]?.name || null,
         cause: cause.cause,
         likelihood: match ? 'likely' : 'possible',
-        confidence,
-        confidenceLevel,
-        confidenceBreakdown: breakdown,
-        confidenceModel: 'local-evidence-v2',
-        evidence: match ? [...evidenceIds, 'ev-confirmation'] : evidenceIds,
+        classification,
+        classificationModel: 'local-evidence-v2',
+        classificationBasis,
+        supportingEvidence,
+        contradictingEvidence,
+        evidence: supportingEvidence,
         confirmingTest: match ? match.testTitle + ' — measured ' + match.value + (match.unit ? ' ' + match.unit : '') + ' vs ' + match.serviceLimit : (cause.note || 'Perform a guided test and record the measured value against the service limit.'),
         evidenceGaps: gaps,
         confirmed: Boolean(match),
         confirmationNote: match ? 'Confirmed by a user-recorded measured test in this session.' : 'Possible cause — not confirmed.',
+        sourceReferences: (rec.source_refs || rec.source_ids || []).slice(0, 6),
         source: 'generic KB ' + rec.code + '; local triage',
       });
     }
@@ -355,8 +372,11 @@ export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buil
   if (!evidence.knowledgeSources || !evidence.knowledgeSources.length) missing.push('Online technical sources have not been retrieved in this session.');
   if (!evidence.confirmations || !evidence.confirmations.length) missing.push('No user-recorded confirmation test with a measured value and service limit.');
 
-  hypotheses.sort((a, b) => b.confidence - a.confidence || a.rank - b.rank);
+  const classificationOrder = { CONFIRMED: 4, STRONGLY_SUPPORTED: 3, POSSIBLE: 2, INSUFFICIENT_EVIDENCE: 1 };
+  hypotheses.sort((a, b) => (classificationOrder[b.classification] - classificationOrder[a.classification]) || ((b.supportingEvidence || []).length - (a.supportingEvidence || []).length) || a.rank - b.rank);
   hypotheses.forEach((h, i) => { h.rank = i + 1; });
+  const classificationCounts = { CONFIRMED: 0, STRONGLY_SUPPORTED: 0, POSSIBLE: 0, INSUFFICIENT_EVIDENCE: 0 };
+  for (const h of hypotheses) classificationCounts[h.classification] = (classificationCounts[h.classification] || 0) + 1;
 
   const sorted = [];
   for (const h of hypotheses) {
@@ -367,16 +387,18 @@ export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buil
   for (const p of repairPlan) p.forHypothesis = hypotheses.filter((h) => p.title.includes('(' + h.dtcCode + ')') || h.component === p.component).map((h) => h.rank);
 
   const rootCause = {
-    status: hypotheses.length ? 'possible_hypotheses_only' : active.length ? 'dtc_present_no_hypothesis' : 'no_confirmed_root_cause',
+    status: classificationCounts.CONFIRMED > 0 ? 'confirmed_by_user_recorded_test' : hypotheses.length ? 'possible_hypotheses_only' : active.length ? 'dtc_present_no_hypothesis' : 'no_confirmed_root_cause',
     summary: hypotheses.length
-      ? 'Most likely possibilities are listed in order; none is confirmed until a measured test with a service limit is recorded.'
+      ? (classificationCounts.CONFIRMED > 0
+        ? 'At least one cause is CONFIRMED by a user-recorded measured test; other causes remain hypotheses with their evidence classification.'
+        : 'All causes remain hypotheses; a cause becomes CONFIRMED only when a user-recorded measured test with a service limit is recorded. Classifications use evidence levels, not numerical confidence percentages.')
       : active.length
         ? 'DTC evidence is present but no generic hypothesis could be formed.'
         : evidence.connection && evidence.connection.status === 'connected'
           ? 'The ECU has been read; no DTCs were reported in the answered modes. No fault is invented.'
           : 'No ECU session is connected, so no root cause is claimed.',
-    confirmed: (evidence.confirmations || []).some((c) => c && c.confirmsFault === true && Number.isFinite(Number(c.value)) && c.serviceLimit != null && String(c.serviceLimit).trim() !== ''),
-    leadingHypotheses: hypotheses.slice(0, 3).map((h) => ({ rank: h.rank, title: h.title, cause: h.cause, confidence: h.confidence, confirmed: h.confirmed })),
+    confirmed: classificationCounts.CONFIRMED > 0,
+    leadingHypotheses: hypotheses.slice(0, 3).map((h) => ({ rank: h.rank, title: h.title, cause: h.cause, classification: h.classification, supportingEvidence: h.supportingEvidence, contradictingEvidence: h.contradictingEvidence, confirmed: h.confirmed })),
   };
 
   const abnormalCheck = anomalies.length ? 'attention_threshold_active' : 'no_generic_threshold_triggered';
@@ -386,7 +408,8 @@ export function runLocalAnalysis(session, knowledge, assetIndex, evidence = buil
     observations: observations.length,
     anomalies: anomalies.length,
     hypotheses: hypotheses.length,
-    confirmedFaults: evidence.confirmations ? evidence.confirmations.filter((c) => c.confirmsFault).length : 0,
+    classificationCounts,
+    confirmedFaults: classificationCounts.CONFIRMED,
     rootCauseStatus: rootCause.status,
     dtcReadState,
     liveSampleCount: Object.values(live).reduce((n, s) => n + s.samples, 0),
@@ -444,11 +467,20 @@ export function validateAiAnalysis(raw, evidence) {
   }
   const confirmations = evidence.confirmations || [];
   const canConfirm = (h) => confirmations.some((c) => c && c.confirmsFault === true && Number.isFinite(Number(c.value)) && c.serviceLimit != null && String(c.serviceLimit).trim() !== '' && (!h.dtcCode || !c.dtcCode || c.dtcCode === h.dtcCode));
+  const evidenceTypeById = new Map(flattenEvidenceIndex(evidence).map((entry) => [entry.id, entry.type]));
   const cleanEvidence = (ids) => {
     const arr = asStringArray(ids);
     const good = arr.filter((id) => evidenceIds.has(id));
     if (good.length !== arr.length) warnings.push('AI referenced ' + (arr.length - good.length) + ' evidence id(s) that were not in the supplied evidence; unused references were removed.');
-    return good.length ? good : ['ev-connection'];
+    return good;
+  };
+  const classifyHypothesis = (ids, confirmed) => {
+    if (confirmed) return 'CONFIRMED';
+    const types = ids.map((id) => evidenceTypeById.get(id));
+    const liveCount = types.filter((t) => t === 'live').length;
+    if (types.includes('freeze') && liveCount >= 2) return 'STRONGLY_SUPPORTED';
+    if (ids.some((id) => evidenceTypeById.get(id) && id !== 'ev-connection')) return 'POSSIBLE';
+    return 'INSUFFICIENT_EVIDENCE';
   };
   const hypotheses = [];
   for (const h of Array.isArray(raw.hypotheses) ? raw.hypotheses : []) {
@@ -459,6 +491,9 @@ export function validateAiAnalysis(raw, evidence) {
       confirmed = false;
       warnings.push('AI marked a hypothesis confirmed without a user-recorded measured test and service limit; it was kept as possible.');
     }
+    const supportingEvidence = cleanEvidence(h.supportingEvidence || h.evidence);
+    const contradictingEvidence = cleanEvidence(h.contradictingEvidence || h.contradictions);
+    const classification = classifyHypothesis(supportingEvidence, confirmed);
     hypotheses.push({
       rank: hypotheses.length + 1,
       title: asText(h.title, 'AI hypothesis'),
@@ -467,8 +502,17 @@ export function validateAiAnalysis(raw, evidence) {
       component: asText(h.component, '') || null,
       cause: asText(h.cause, 'No cause stated'),
       likelihood: ['possible', 'likely', 'unlikely'].includes(h.likelihood) ? h.likelihood : 'possible',
-      confidence: Number.isFinite(Number(h.confidence)) ? Math.max(0, Math.min(1, Number(h.confidence))) : null,
-      evidence: cleanEvidence(h.evidence),
+      classification,
+      classificationModel: 'evidence-level-v2',
+      classificationBasis: {
+        evidenceTypes: supportingEvidence.map((id) => evidenceTypeById.get(id)).filter(Boolean),
+        userConfirmationTest: confirmed,
+        contradictingEvidenceCount: contradictingEvidence.length,
+        note: 'Classification is derived from supplied evidence IDs and user confirmation, not from an AI numerical confidence percentage.',
+      },
+      supportingEvidence,
+      contradictingEvidence,
+      evidence: supportingEvidence,
       confirmingTest: asText(h.confirmingTest, 'Record a measured test against the service limit.'),
       evidenceGaps: asStringArray(h.evidenceGaps),
       confirmed,
