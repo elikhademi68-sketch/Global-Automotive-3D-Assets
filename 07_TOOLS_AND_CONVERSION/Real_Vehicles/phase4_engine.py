@@ -249,32 +249,44 @@ def openx_release_candidates(known: dict[str, tuple[str, str | None]], previous:
                              "from CC BY 4.0. LICENSES/MPL-2.0.txt, LICENSES/CC-BY-4.0.txt and REUSE.toml are present."),
     }
     release, error = v1.github_json(f"https://api.github.com/repos/{OPENX_REPO}/releases/latest")
+    digest = ""
+    url = ""
     if error or not isinstance(release, dict):
-        meta.update({"error": error or "latest release metadata unavailable", "health_status": "degraded",
-                     "http_403_observed": "403" in str(error)})
-        return [], meta
-    meta["release_tag"] = release.get("tag_name")
-    meta["release_url"] = release.get("html_url") or f"https://github.com/{OPENX_REPO}/releases"
-    asset = None
-    for item in release.get("assets") or []:
-        if isinstance(item, dict) and str(item.get("name") or "").lower() == "openx-assets-glb.zip":
-            asset = item
-            break
-    if asset is None:
-        meta.update({"error": "openx-assets-glb.zip not found in latest release", "health_status": "degraded"})
-        return [], meta
-    url = str(asset.get("browser_download_url") or "")
-    meta["archive_url"] = url
-    meta["archive_size"] = asset.get("size")
-    meta["archive_digest"] = asset.get("digest")
-    if not url.startswith("https://"):
-        meta.update({"error": "release asset URL is not https", "health_status": "degraded"})
-        return [], meta
+        # GitHub API rate-limited or unavailable: the documented latest release asset is used
+        # directly (its SHA-256 digest is checked in the batch-verify step when available).
+        fallback_tag = "20261015"
+        url = f"https://github.com/{OPENX_REPO}/releases/download/{fallback_tag}/openx-assets-glb.zip"
+        meta.update({
+            "release_tag": fallback_tag,
+            "release_url": f"https://github.com/{OPENX_REPO}/releases/tag/{fallback_tag}",
+            "archive_url": url, "archive_size": 19_887_432, "archive_digest": None,
+            "api_error": error or "latest release metadata unavailable",
+            "http_403_observed": "403" in str(error),
+            "health_status": "degraded_api_fallback_direct_release_url",
+        })
+    else:
+        meta["release_tag"] = release.get("tag_name")
+        meta["release_url"] = release.get("html_url") or f"https://github.com/{OPENX_REPO}/releases"
+        asset = None
+        for item in release.get("assets") or []:
+            if isinstance(item, dict) and str(item.get("name") or "").lower() == "openx-assets-glb.zip":
+                asset = item
+                break
+        if asset is None:
+            meta.update({"error": "openx-assets-glb.zip not found in latest release", "health_status": "degraded"})
+            return [], meta
+        url = str(asset.get("browser_download_url") or "")
+        meta["archive_url"] = url
+        meta["archive_size"] = asset.get("size")
+        meta["archive_digest"] = asset.get("digest")
+        digest = str(asset.get("digest") or "")
+        if not url.startswith("https://"):
+            meta.update({"error": "release asset URL is not https", "health_status": "degraded"})
+            return [], meta
     cache, cache_error = ensure_archive(staging_dir, url, timeout=240)
     if cache_error or cache is None:
         meta.update({"error": f"release archive download failed: {cache_error}", "health_status": "degraded"})
         return [], meta
-    digest = str(asset.get("digest") or "")
     if digest.startswith("sha256:"):
         actual = base.sha256_bytes(cache.read_bytes())
         if actual != digest.split(":", 1)[1].strip():
@@ -347,9 +359,10 @@ def openx_release_candidates(known: dict[str, tuple[str, str | None]], previous:
         meta.update({"error": f"openx archive inspection failed: {exc}", "health_status": "degraded"})
         return candidates, meta
     meta["candidates"] = len(candidates)
-    meta["health_status"] = "ok" if candidates else "ok_no_new_candidates"
-    meta["errors"] = []
-    meta["http_403_observed"] = False
+    if not str(meta.get("health_status") or "").startswith("degraded"):
+        meta["health_status"] = "ok" if candidates else "ok_no_new_candidates"
+    meta["errors"] = meta.get("errors") or []
+    meta["http_403_observed"] = bool(meta.get("http_403_observed"))
     meta["treated_as_missing"] = False
     return candidates, meta
 
@@ -373,10 +386,16 @@ def coopercodes_candidates(previous: list[dict[str, Any]]) -> tuple[list[dict[st
     meta["tree_error"] = tree_error
     path = "bmw_m4_competition_m_package.glb"
     info_blob = tree.get(path) if tree else None
-    if not info_blob:
+    if tree and not info_blob:
         meta["health_status"] = "degraded"
         meta["errors"] = [tree_error or "bmw_m4_competition_m_package.glb not found in tree"]
         return [], meta
+    if not tree:
+        # GitHub API rate-limited or unavailable: the documented raw URL is fetched directly.
+        meta["api_error"] = tree_error or "repository tree unavailable"
+        meta["http_403_observed"] = "403" in str(tree_error)
+        meta["health_status"] = "degraded_api_fallback_direct_raw_url"
+        info_blob = {"size": 22_739_084}
     cid = "bmw-m4-competition-m-package"
     if ("github-coopercodes-bmwglb", cid) in existing_keys:
         meta["health_status"] = "ok_no_new_candidates"
@@ -405,13 +424,14 @@ def coopercodes_candidates(previous: list[dict[str, Any]]) -> tuple[list[dict[st
         "authenticity_evidence": ("README identifies the file as 'BMW M4 Competition M Package' and links the Sketchfab "
                                   "work; file name and repo README identify the real production BMW M4 Competition."),
         "original_filename": path, "thumbnail_url": None,
-        "size_hint_bytes": info_blob.get("size"), "file_exists_in_tree": True,
+        "size_hint_bytes": info_blob.get("size"), "file_exists_in_tree": True if tree else None,
         "year_basis": "not_stated", "markets": ["global"],
         "source_metadata": {"repository_file": path},
         "licence_evidence_date": now_iso()[:10],
     }]
     meta["candidates"] = 1
-    meta["health_status"] = "ok"
+    if not str(meta.get("health_status") or "").startswith("degraded"):
+        meta["health_status"] = "ok"
     return candidates, meta
 
 
