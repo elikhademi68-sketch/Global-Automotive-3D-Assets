@@ -179,6 +179,32 @@ test('Mode 04 clear requires typed CLEAR, records pre-clear codes and never mark
   }
 });
 
+test('live polling stays bounded over repeated cycles and an abrupt transport loss clears ephemeral data', async () => {
+  const session = await connectedSession(makeOnline(), new MemoryStorage());
+  try {
+    session.stopPolling();
+    for (let i = 0; i < 130; i += 1) await session.pollOnce();
+    const live = session.getState().live;
+    assert.ok(live['0C'], 'engine RPM should have samples after the stability cycles');
+    assert.ok(live['0C'].samples.length <= 120, 'live history must stay bounded to 120 samples');
+    assert.equal(live['0C'].samples.length, 120);
+    assert.ok(session.getState().localAnalysis, 'local triage remains available during polling stability cycles');
+    // Simulate the OBD adapter being unplugged by the transport event.
+    session.transport._emitState({ state: 'disconnected', reason: 'Adapter unplugged' });
+    await new Promise((resolve) => setImmediate(resolve));
+    await new Promise((resolve) => setImmediate(resolve));
+    const st = session.getState();
+    assert.equal(st.status, 'disconnected');
+    assert.equal(st.vehicle, null);
+    assert.equal(st.dtcs, null);
+    assert.deepEqual(st.live, {});
+    assert.match(st.lastDisconnect.reason, /Adapter unplugged/);
+    assert.equal(st.lastDisconnect.ephemeralCleared, true);
+  } finally {
+    await session.disconnect();
+  }
+});
+
 test('online VIN decode and online knowledge retrieval are only used on request and are labelled', async () => {
   const session = await connectedSession(makeOnline(), new MemoryStorage());
   try {
