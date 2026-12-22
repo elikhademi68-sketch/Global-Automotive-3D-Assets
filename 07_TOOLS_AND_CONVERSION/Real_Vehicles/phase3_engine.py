@@ -324,19 +324,19 @@ def curated_phase3_candidates(known: dict[str, tuple[str, str | None]],
 # Broader dynamic GitHub discovery
 # --------------------------------------------------------------------------
 PHASE3_QUERIES = [
-    "car glb model", "vehicle glb model", "car 3d model glb", "supercar glb",
-    "ferrari glb", "lamborghini glb", "porsche glb", "bmw glb", "mercedes glb",
+    "ferrari glb", "lamborghini glb", "porsche glb", "bmw glb", "mercedes benz glb",
     "audi glb", "tesla glb", "toyota glb", "honda glb", "nissan glb",
     "mustang glb", "corvette glb", "ford glb", "chevrolet glb", "volkswagen glb",
-    "car gltf model", "vehicle gltf model", "car obj model", "car stl model",
-    "real car 3d model", "car 3d assets", "automotive glb", "sports car glb",
-    "racing car glb", "classic car glb", "suv glb", "pickup glb", "motorcycle glb",
+    "real car glb", "real vehicle glb", "car glb model", "vehicle glb model",
+    "car 3d model glb", "supercar glb", "car gltf model", "vehicle gltf model",
+    "car obj model", "car stl model", "car 3d assets", "automotive glb",
+    "sports car glb", "racing car glb",
 ]
 
 
 def dynamic_phase3_candidates(known: dict[str, tuple[str, str | None]],
-                                skip_repos: set[str], max_repos: int = 18,
-                                max_candidates: int = 24) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+                                skip_repos: set[str], max_repos: int = 48,
+                                max_candidates: int = 32) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
     sources: list[dict[str, Any]] = []
     real_candidates: list[dict[str, Any]] = []
     other_candidates: list[dict[str, Any]] = []
@@ -355,6 +355,7 @@ def dynamic_phase3_candidates(known: dict[str, tuple[str, str | None]],
         if error or not isinstance(data, dict):
             query_log.append(item_log)
             continue
+        query_repos = 0
         for item in data.get("items") or []:
             if not isinstance(item, dict):
                 continue
@@ -364,8 +365,11 @@ def dynamic_phase3_candidates(known: dict[str, tuple[str, str | None]],
             low = full.lower()
             if low in seen_repos or low in known_repo_keys or low in manual_keys:
                 continue
+            if query_repos >= 2:
+                break
             seen_repos.add(low)
             item_log["repositories"].append(full)
+            query_repos += 1
             if len(seen_repos) >= max_repos or len(real_candidates) + len(other_candidates) >= max_candidates:
                 break
             repo_meta, meta_error = eng._repo_meta(full)
@@ -432,10 +436,13 @@ def dynamic_phase3_candidates(known: dict[str, tuple[str, str | None]],
                 if not name:
                     continue
                 brand, model, country, is_real = v1.identify_vehicle(name, known)
+                if is_real and base.norm_text(model) == base.norm_text(brand):
+                    # A bare brand file name (e.g. ferrari.glb) does not identify a model;
+                    # keep it as a generic vehicle rather than inventing a real model name.
+                    is_real = False
                 cand_id = Path(path).stem
                 if cand_id in seen_candidate_ids:
                     continue
-                is_generic_name = brand == "Generic"
                 cand = {
                     "source_id": source_id, "source_repo": full, "source_branch": branch,
                     "source_candidate_id": cand_id, "source_name": name,
@@ -464,7 +471,7 @@ def dynamic_phase3_candidates(known: dict[str, tuple[str, str | None]],
                     "licence_evidence_date": now_iso()[:10],
                 }
                 repo_added.append(cand)
-                if len(real_candidates) + len(other_candidates) >= max_candidates:
+                if len(repo_added) >= 4:
                     break
             if repo_added:
                 for cand in repo_added:
@@ -518,7 +525,7 @@ def collect_raw_discovery(known: dict[str, tuple[str, str | None]],
     if include_dynamic:
         try:
             dyn, dyn_sources, query_log = dynamic_phase3_candidates(
-                known, previous_repos | curated_repos, max_repos=18, max_candidates=24)
+                known, previous_repos | curated_repos, max_repos=48, max_candidates=32)
             candidates.extend(dyn)
             sources.extend(dyn_sources)
         except Exception as exc:  # noqa: BLE001
