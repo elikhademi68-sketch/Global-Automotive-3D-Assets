@@ -1,14 +1,14 @@
 # Licence Classification Report
 
-Generated: 2026-12-22T19:18:42Z
+Generated: 2026-12-22T19:28:58Z
 
 ## Strict licence groups
 
 | Licence class | All assets | Phase 3 new |
 | --- | ---: | ---: |
-| Commercially permitted | 350 | 3 |
+| Commercially permitted | 353 | 6 |
 | Non-commercial only | 68 | 1 |
-| Unknown/unverified | 15 | 2 |
+| Unknown/unverified | 18 | 5 |
 
 Unknown licensing is never assumed commercial. For UNKNOWN_OR_UNVERIFIED, `commercial_use_allowed` and `redistribution_allowed` stay null and the availability groups include `unknown_or_unverified`.
 
@@ -38,6 +38,30 @@ Unknown licensing is never assumed commercial. For UNKNOWN_OR_UNVERIFIED, `comme
   - Evidence: GitHub API repository licence MIT; tree contains LICENSE; persisted per-file evidence. Repository-level licence covers this file and is recorded; any per-model author credit is kept in the record. File path: public/models/car.glb.
   - Author/credit: akshaygadadharan — akshaygadadharan/apex-loop-racing — MIT (known)
   - Licence URL: https://opensource.org/license/mit; source: https://github.com/akshaygadadharan/apex-loop-racing/blob/main/public/models/car.glb
+- `generic-github-octopodas-carkit-classic-saloon` — licence `MIT`, group `COMMERCIAL_ALLOWED`, commercial_use_allowed=True, redistribution_allowed=True, attribution_required=True, share_alike_required=False
+  - Evidence: GitHub API repository licence MIT; tree contains LICENSE; persisted per-file evidence. Repository-level licence covers this file and is recorded; any per-model author credit is kept in the record. File path: build/final/classic-saloon/classic-saloon.glb.
+  - Author/credit: octopodas — octopodas/carKit — MIT (known)
+  - Licence URL: https://opensource.org/license/mit; source: https://github.com/octopodas/carKit/blob/main/build/final/classic-saloon/classic-saloon.glb
+- `generic-github-octopodas-carkit-classic-saloon-portable` — licence `MIT`, group `COMMERCIAL_ALLOWED`, commercial_use_allowed=True, redistribution_allowed=True, attribution_required=True, share_alike_required=False
+  - Evidence: GitHub API repository licence MIT; tree contains LICENSE; persisted per-file evidence. Repository-level licence covers this file and is recorded; any per-model author credit is kept in the record. File path: build/final/classic-saloon/classic-saloon-portable.glb.
+  - Author/credit: octopodas — octopodas/carKit — MIT (known)
+  - Licence URL: https://opensource.org/license/mit; source: https://github.com/octopodas/carKit/blob/main/build/final/classic-saloon/classic-saloon-portable.glb
+- `generic-github-minaryhub-wind-tunnel-3d-car-concept` — licence `UNKNOWN`, group `UNKNOWN_OR_UNVERIFIED`, commercial_use_allowed=None, redistribution_allowed=None, attribution_required=None, share_alike_required=None
+  - Evidence: GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. File path: models/car_concept.glb.
+  - Author/credit: MinaryHub — MinaryHub/wind-tunnel-3d — licence not stated (unknown)
+  - Licence URL: https://github.com/MinaryHub/wind-tunnel-3d/blob/main/models/car_concept.glb; source: https://github.com/MinaryHub/wind-tunnel-3d/blob/main/models/car_concept.glb
+- `generic-github-manashwebdev-mustang-car` — licence `UNKNOWN`, group `UNKNOWN_OR_UNVERIFIED`, commercial_use_allowed=None, redistribution_allowed=None, attribution_required=None, share_alike_required=None
+  - Evidence: GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. File path: public/models/car.glb.
+  - Author/credit: manashwebdev — manashwebdev/mustang — licence not stated (unknown)
+  - Licence URL: https://github.com/manashwebdev/mustang/blob/main/public/models/car.glb; source: https://github.com/manashwebdev/mustang/blob/main/public/models/car.glb
+- `generic-github-coffeeeeffoc-carding-car-assets-model` — licence `UNKNOWN`, group `UNKNOWN_OR_UNVERIFIED`, commercial_use_allowed=None, redistribution_allowed=None, attribution_required=None, share_alike_required=None
+  - Evidence: GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. File path: expansion/vehicles/classic-kart/model.glb.
+  - Author/credit: coffeeeeffoc — coffeeeeffoc/carding-car-assets — licence not stated (unknown)
+  - Licence URL: https://github.com/coffeeeeffoc/carding-car-assets/blob/main/expansion/vehicles/classic-kart/model.glb; source: https://github.com/coffeeeeffoc/carding-car-assets/blob/main/expansion/vehicles/classic-kart/model.glb
+- `generic-github-metasongi-automotive-factory-twin-world-forklift` — licence `MIT`, group `COMMERCIAL_ALLOWED`, commercial_use_allowed=True, redistribution_allowed=True, attribution_required=True, share_alike_required=False
+  - Evidence: GitHub API repository licence MIT; tree contains LICENSE; persisted per-file evidence. Repository-level licence covers this file and is recorded; any per-model author credit is kept in the record. File path: forklift.glb.
+  - Author/credit: MetaSonGi — MetaSonGi/automotive-factory-twin-world — MIT (known)
+  - Licence URL: https://opensource.org/license/mit; source: https://github.com/MetaSonGi/automotive-factory-twin-world/blob/main/forklift.glb
 
 ## Licence names
 
@@ -49,8 +73,8 @@ Unknown licensing is never assumed commercial. For UNKNOWN_OR_UNVERIFIED, `comme
 | CC-BY-NC-SA-4.0 | 54 |
 | CC-BY-SA-4.0 | 1 |
 | CC0-1.0 | 161 |
-| MIT | 3 |
-| UNKNOWN | 15 |
+| MIT | 6 |
+| UNKNOWN | 18 |
 
 Commercially permitted in this report means the licence evidence explicitly allows commercial use; it is not a legal permission for every jurisdiction. Non-commercial only assets must not be claimed commercial. Unknown-licence assets remain separate and are never assumed permitted.
 

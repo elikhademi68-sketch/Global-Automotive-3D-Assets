@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0",
-  "generated_on": "2026-12-22T19:18:42Z",
+  "generated_on": "2026-12-22T19:28:58Z",
   "strict_groups": [
     "COMMERCIAL_ALLOWED",
     "NON_COMMERCIAL_ONLY",
     "UNKNOWN_OR_UNVERIFIED"
   ],
   "by_license_group": {
-    "COMMERCIAL_ALLOWED": 350,
+    "COMMERCIAL_ALLOWED": 353,
     "NON_COMMERCIAL_ONLY": 68,
-    "UNKNOWN_OR_UNVERIFIED": 15
+    "UNKNOWN_OR_UNVERIFIED": 18
   },
   "by_license": {
     "Apache-2.0": 1,
@@ -18,13 +18,13 @@
     "CC-BY-NC-SA-4.0": 54,
     "CC-BY-SA-4.0": 1,
     "CC0-1.0": 161,
-    "MIT": 3,
-    "UNKNOWN": 15
+    "MIT": 6,
+    "UNKNOWN": 18
   },
   "by_licence_class": {
-    "commercial_permitted": 350,
+    "commercial_permitted": 353,
     "non_commercial_only": 68,
-    "unknown_or_unverified": 15
+    "unknown_or_unverified": 18
   },
   "records": [
     {
@@ -5655,6 +5655,84 @@
       "commercial_use_allowed": true,
       "redistribution_allowed": true,
       "licence_evidence": "GitHub API repository licence MIT; tree contains LICENSE; persisted per-file evidence. Repository-level licence covers this file and is recorded; any per-model author credit is kept in the record. File path: public/models/car.glb."
+    },
+    {
+      "vehicle_id": "generic-github-octopodas-carkit-classic-saloon",
+      "asset_id": "GLOBAL-GITHUB_OCTOPODAS_CARKIT-CLASSIC_SALOON",
+      "brand": "Generic",
+      "model": "classic saloon",
+      "license_group": "COMMERCIAL_ALLOWED",
+      "licence": "MIT",
+      "licence_url": "https://opensource.org/license/mit",
+      "licence_class": "commercial_permitted",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "licence_evidence": "GitHub API repository licence MIT; tree contains LICENSE; persisted per-file evidence. Repository-level licence covers this file and is recorded; any per-model author credit is kept in the record. File path: build/final/classic-saloon/classic-saloon.glb."
+    },
+    {
+      "vehicle_id": "generic-github-octopodas-carkit-classic-saloon-portable",
+      "asset_id": "GLOBAL-GITHUB_OCTOPODAS_CARKIT-CLASSIC_SALOON_PORTABLE",
+      "brand": "Generic",
+      "model": "classic saloon portable",
+      "license_group": "COMMERCIAL_ALLOWED",
+      "licence": "MIT",
+      "licence_url": "https://opensource.org/license/mit",
+      "licence_class": "commercial_permitted",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "licence_evidence": "GitHub API repository licence MIT; tree contains LICENSE; persisted per-file evidence. Repository-level licence covers this file and is recorded; any per-model author credit is kept in the record. File path: build/final/classic-saloon/classic-saloon-portable.glb."
+    },
+    {
+      "vehicle_id": "generic-github-minaryhub-wind-tunnel-3d-car-concept",
+      "asset_id": "GLOBAL-GITHUB_MINARYHUB_WIND_TUNNEL_3D-CAR_CONCEPT",
+      "brand": "Generic",
+      "model": "car concept",
+      "license_group": "UNKNOWN_OR_UNVERIFIED",
+      "licence": "UNKNOWN",
+      "licence_url": "https://github.com/MinaryHub/wind-tunnel-3d/blob/main/models/car_concept.glb",
+      "licence_class": "unknown_or_unverified",
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "licence_evidence": "GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. File path: models/car_concept.glb."
+    },
+    {
+      "vehicle_id": "generic-github-manashwebdev-mustang-car",
+      "asset_id": "GLOBAL-GITHUB_MANASHWEBDEV_MUSTANG-CAR",
+      "brand": "Generic",
+      "model": "car",
+      "license_group": "UNKNOWN_OR_UNVERIFIED",
+      "licence": "UNKNOWN",
+      "licence_url": "https://github.com/manashwebdev/mustang/blob/main/public/models/car.glb",
+      "licence_class": "unknown_or_unverified",
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "licence_evidence": "GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. File path: public/models/car.glb."
+    },
+    {
+      "vehicle_id": "generic-github-coffeeeeffoc-carding-car-assets-model",
+      "asset_id": "GLOBAL-GITHUB_COFFEEEEFFOC_CARDING_CAR_ASSETS-MODEL",
+      "brand": "Generic",
+      "model": "model",
+      "license_group": "UNKNOWN_OR_UNVERIFIED",
+      "licence": "UNKNOWN",
+      "licence_url": "https://github.com/coffeeeeffoc/carding-car-assets/blob/main/expansion/vehicles/classic-kart/model.glb",
+      "licence_class": "unknown_or_unverified",
+      "commercial_use_allowed": null,
+      "redistribution_allowed": null,
+      "licence_evidence": "GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. File path: expansion/vehicles/classic-kart/model.glb."
+    },
+    {
+      "vehicle_id": "generic-github-metasongi-automotive-factory-twin-world-forklift",
+      "asset_id": "GLOBAL-GITHUB_METASONGI_AUTOMOTIVE_FACTORY_TWIN_WORLD-FORKLIFT",
+      "brand": "Generic",
+      "model": "forklift",
+      "license_group": "COMMERCIAL_ALLOWED",
+      "licence": "MIT",
+      "licence_url": "https://opensource.org/license/mit",
+      "licence_class": "commercial_permitted",
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true,
+      "licence_evidence": "GitHub API repository licence MIT; tree contains LICENSE; persisted per-file evidence. Repository-level licence covers this file and is recorded; any per-model author credit is kept in the record. File path: forklift.glb."
     }
   ]
 }

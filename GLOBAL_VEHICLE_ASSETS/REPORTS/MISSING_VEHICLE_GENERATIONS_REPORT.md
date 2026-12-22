@@ -1,6 +1,6 @@
 # Missing Vehicle Generations Report
 
-Generated: 2026-12-22T19:18:42Z
+Generated: 2026-12-22T19:28:58Z
 
 - Missing catalog vehicle entries: **3964** of **4138**
 - Missing generations/gaps flagged: **91**

@@ -1,6 +1,6 @@
 # X-Ray Readiness Report
 
-Generated: 2026-12-22T19:18:42Z
+Generated: 2026-12-22T19:28:58Z
 
 ## Readiness scale
 
@@ -9,8 +9,8 @@ Generated: 2026-12-22T19:18:42Z
 A readiness score is not the same as X-Ray Ready. X-Ray Ready is only claimed after part separation, hierarchy, pivots/transforms and rig evidence are verified. No model is marked X-Ray Ready merely because the opacity slider works.
 
 - Actual X-Ray Ready vehicles: **0**
-- All-record X-Ray score distribution: {"0": 431, "1": 2, "2": 0, "3": 0, "4": 0, "5": 0}
-- Phase 3 new X-Ray score distribution: {"0": 4, "1": 2, "2": 0, "3": 0, "4": 0, "5": 0}
+- All-record X-Ray score distribution: {"0": 436, "1": 3, "2": 0, "3": 0, "4": 0, "5": 0}
+- Phase 3 new X-Ray score distribution: {"0": 9, "1": 3, "2": 0, "3": 0, "4": 0, "5": 0}
 
 ## Phase 3 new models — explicit readiness
 
@@ -20,6 +20,12 @@ A readiness score is not the same as X-Ray Ready. X-Ray Ready is only claimed af
 - `real-github-esmailkeyhan24-car-showroom-3d-peugeot-207-saloon` (Peugeot 207 Saloon): score **0** — stage `not_complete_exterior`; ready=False; separated groups: none; named parts: Cube.049, Plane.100, Plane.101, Plane.105, Plane.106, Plane.107, Plane.109, Plane.154, Plane.166, Cube.050, Plane.112, Plane.118, Plane.119, Plane.120, Cylinder.010, Cylinder.011, Plane.114, Cylinder.012, Plane.116, Plane.117, Mesh, Cube.067, Cube.068, Cube.069, Cube.070, Cube.085, Cube.086, Cube.087, Cube.089, Cube.064, Cube.065, Cube.066, Mesh, Mesh, Plane.155, Plane.156, Cube.072, Cube.073, Cube.074, Cube.075
 - `real-github-crazycompanyinc-nexus-3d-showcase-nissan-skyline-gt-r` (Nissan Skyline GT-R): score **0** — stage `not_complete_exterior`; ready=False; separated groups: none; named parts: Object_0, Object_1, Object_2, Object_3, Object_4, Object_5, Object_6, Object_7, Object_8, Object_9, Object_10, Object_11, Object_12, Object_13, Object_14, Object_15, Object_16, Object_17, Object_18, Object_19, Object_20, Object_21, Object_22, Object_23
 - `generic-github-akshaygadadharan-apex-loop-racing-car` (Generic car): score **0** — stage `not_complete_exterior`; ready=False; separated groups: wheels_tyres; named parts: Lamborghini_Aventador_Body_1, Lamborghini_Aventador_Glass_1, Lamborghini_Aventador_Wheel_FL_1, Lamborghini_Aventador_Wheel_FR_1, Lamborghini_Aventador_Wheel_RL_1, Lamborghini_Aventador_Wheel_RR_1
+- `generic-github-octopodas-carkit-classic-saloon` (Generic classic saloon): score **0** — stage `not_complete_exterior`; ready=False; separated groups: interior, engine_bay, doors_movable_parts, wheels_tyres; named parts: Body shell, Door skin, Door skin.001, Bonnet, Door skin.002, Door skin.003, Steering wheel rim, Tail lid, Wheel tyre, Wheel tyre.002, Wheel tyre.001, Wheel tyre.003
+- `generic-github-octopodas-carkit-classic-saloon-portable` (Generic classic saloon portable): score **1** — stage `complete_exterior_only`; ready=False; separated groups: interior, engine_bay, doors_movable_parts, wheels_tyres; named parts: Body shell, Door skin, Door skin.001, Bonnet, Door skin.002, Door skin.003, Steering wheel rim, Tail lid, Wheel tyre, Wheel tyre.002, Wheel tyre.001, Wheel tyre.003
+- `generic-github-minaryhub-wind-tunnel-3d-car-concept` (Generic car concept): score **0** — stage `not_complete_exterior`; ready=False; separated groups: none; named parts: CarConceptExterior
+- `generic-github-manashwebdev-mustang-car` (Generic car): score **0** — stage `not_complete_exterior`; ready=False; separated groups: suspension_brakes, lights_mirrors; named parts: paint, glass, gloss, gloss, gloss, gloss, gloss, matte, matte, matte, matte, matte, metal, metal, metal, metal, metal, chrome, lamp, caliper
+- `generic-github-coffeeeeffoc-carding-car-assets-model` (Generic model): score **0** — stage `not_complete_exterior`; ready=False; separated groups: none; named parts: model
+- `generic-github-metasongi-automotive-factory-twin-world-forklift` (Generic forklift): score **0** — stage `not_complete_exterior`; ready=False; separated groups: none; named parts: Cylinder.002
 
 ## What would be required before X-Ray Ready
 

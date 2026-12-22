@@ -1,10 +1,10 @@
 # Viewer and Garage Validation Report
 
-Generated: 2026-12-22T19:18:42Z
+Generated: 2026-12-22T19:28:58Z
 
 ## Index integration
 
-- Index vehicle count: **433**; manifest records: **433**
+- Index vehicle count: **439**; manifest records: **439**
 - Index entries missing from manifest: none
 - Manifest records missing from index: none
 - Index field errors: none
@@ -36,14 +36,14 @@ Generated: 2026-12-22T19:18:42Z
 
 - CI status: `pending`
 - CI run URL: not provided
-- Commit SHA: `b9d2b227840e7c9907abc8245d646e5e9db04499`
+- Commit SHA: `23b024e6c02ac97e5b6b17f0d3be28a7a1487733`
 - Release URL: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v3
 - Phase 3 validator and offline tests were executed in this workflow after the pipeline wrote the reports.
 
 ## Final CI evidence
 
 - CI status: `passed`
-- CI run URL: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51146837164
-- Commit SHA: `b9d2b227840e7c9907abc8245d646e5e9db04499`
+- CI run URL: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51148974088
+- Commit SHA: `23b024e6c02ac97e5b6b17f0d3be28a7a1487733`
 - Release URL: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v3
 - Phase 3 validator and offline tests were executed in this workflow after the pipeline wrote the reports.

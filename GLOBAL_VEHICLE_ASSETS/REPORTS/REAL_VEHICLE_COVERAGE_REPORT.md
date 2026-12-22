@@ -1,6 +1,6 @@
 # Real Vehicle Coverage Report
 
-Generated: 2026-12-22T19:18:42Z
+Generated: 2026-12-22T19:28:58Z
 
 ## Required coverage statistics
 
@@ -8,17 +8,17 @@ Generated: 2026-12-22T19:18:42Z
 - Real vehicles with GLBs: **243**
 - Complete exterior models: **140**
 - Partial models: **103**
-- Generic assets: **100**
+- Generic assets: **106**
 - Concept assets: **90**
 - Missing vehicles: **3964**
 - Missing generations: **91**
-- Downloaded and validated GLB count: **433**
-- Commercially permitted assets: **350**
-- Unknown-licence assets: **15**
+- Downloaded and validated GLB count: **439**
+- Commercially permitted assets: **353**
+- Unknown-licence assets: **18**
 - Actual X-Ray Ready vehicles: **0**
-- Quality classes: A=1, B=0, C=139, D=293
+- Quality classes: A=1, B=0, C=139, D=299
 - Strict-reverified Complete real assets (with full Phase 2/3 strict check evidence): **3**
-- Verified GLB bytes: **645554280** (615.65 MiB)
+- Verified GLB bytes: **680334640** (648.82 MiB)
 - Phase 3 new real vehicles: **4** (Complete exterior: 1, Partial: 3)
 
 Complete exterior is based on body, front/rear design, doors, windows, wheels/tyres, lights, mirrors and model-specific exterior details; interior, engine or gearbox completeness is tracked separately. Generic and concept assets are never counted as real.
@@ -323,7 +323,7 @@ Complete exterior is based on body, front/rear design, doors, windows, wheels/ty
 
 - Complete exterior real: 140
 - Partial real: 103
-- Generic: 100
+- Generic: 106
 - Concept: 90
 
 The catalog is the 4,138-entry catalog built from the project data and NHTSA vPIC; it is metadata coverage, not proof of an acquired GLB. A missing entry is never claimed covered. See `GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_vehicle_missing.json` and `MISSING_VEHICLE_GENERATIONS_REPORT.md`.

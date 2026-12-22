@@ -1,6 +1,6 @@
 # Blocked Assets Report
 
-Generated: 2026-12-22T19:18:42Z
+Generated: 2026-12-22T19:28:58Z
 
 This report lists sources/assets that could not be obtained or verified, with the exact reason. Blocked assets are NOT missing coverage; a missing catalog entry and a blocked source are separate.
 

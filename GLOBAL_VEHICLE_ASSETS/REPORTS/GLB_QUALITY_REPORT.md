@@ -1,6 +1,6 @@
 # GLB Quality Report
 
-Generated: 2026-12-22T19:18:42Z
+Generated: 2026-12-22T19:28:58Z
 
 ## Quality classes
 
@@ -12,7 +12,7 @@ Generated: 2026-12-22T19:18:42Z
 - A: **1** (new: 1)
 - B: **0** (new: 0)
 - C: **139** (new: 0)
-- D: **293** (new: 5)
+- D: **299** (new: 11)
 - Strict-reverified Complete real assets: **3**
 
 Strict Complete exterior checks cover: GLB container validity, geometry validity, >=1,000 triangles, plausible car bounding box, vehicle scale, positive dimensions, body part, wheels/tyres, major exterior parts, textures or materials, and render-performance budget. Interior/engine/gearbox accuracy is NOT required for Complete exterior and is tracked separately in `mechanical_completeness`.
@@ -72,6 +72,60 @@ Strict Complete exterior checks cover: GLB container validity, geometry validity
 - Named parts: Lamborghini_Aventador_Body_1, Lamborghini_Aventador_Glass_1, Lamborghini_Aventador_Wheel_FL_1, Lamborghini_Aventador_Wheel_FR_1, Lamborghini_Aventador_Wheel_RL_1, Lamborghini_Aventador_Wheel_RR_1
 - Mechanical completeness (tracked separately): separated groups = wheels_tyres; interior=False; engine bay=False
 - SHA-256: `c04bb20bce55ea878e4b340ed23492a1d6834bd40fdafc5512c06abd7c7079eb`; asset: `GENERIC_CAR_YEAR_UNKNOWN_UNSPECIFIED.glb`
+
+### Generic classic saloon — `generic-github-octopodas-carkit-classic-saloon`
+- Classification: GENERIC_VEHICLE; quality class: D; quality grade: good; exterior: not_applicable_generic_or_concept
+- Triangles: 269362; meshes: 12; materials: 18; textures: 2; images: 2; bytes: 4105064
+- GLB generator: glTF-Transform v4.5.1; glTF version: 2.0
+- Strict Complete exterior checks failed: bounding_box_plausible_car_size, vehicle_scale_meters
+- Named parts: Body shell, Door skin, Door skin.001, Bonnet, Door skin.002, Door skin.003, Steering wheel rim, Tail lid, Wheel tyre, Wheel tyre.002, Wheel tyre.001, Wheel tyre.003
+- Mechanical completeness (tracked separately): separated groups = interior, engine_bay, doors_movable_parts, wheels_tyres; interior=True; engine bay=True
+- SHA-256: `78520b8f70894b3f698a63ef48bd9c6062e2c590571dd60a905d36ecf4dce91a`; asset: `GENERIC_CLASSIC_SALOON_YEAR_UNKNOWN_UNSPECIFIED.glb`
+
+### Generic classic saloon portable — `generic-github-octopodas-carkit-classic-saloon-portable`
+- Classification: GENERIC_VEHICLE; quality class: D; quality grade: excellent; exterior: not_applicable_generic_or_concept
+- Triangles: 269362; meshes: 12; materials: 18; textures: 18; images: 2; bytes: 21358692
+- GLB generator: Khronos glTF Blender I/O v5.2.40; glTF version: 2.0
+- Strict Complete exterior checks failed: none
+- Named parts: Body shell, Door skin, Door skin.001, Bonnet, Door skin.002, Door skin.003, Steering wheel rim, Tail lid, Wheel tyre, Wheel tyre.002, Wheel tyre.001, Wheel tyre.003
+- Mechanical completeness (tracked separately): separated groups = interior, engine_bay, doors_movable_parts, wheels_tyres; interior=True; engine bay=True
+- SHA-256: `04e2ca84e91610d791e1b5d366dfba7388c15608ae9781b3364592d4ea56fd7b`; asset: `GENERIC_CLASSIC_SALOON_PORTABLE_YEAR_UNKNOWN_UNSPECIFIED.glb`
+
+### Generic car concept — `generic-github-minaryhub-wind-tunnel-3d-car-concept`
+- Classification: GENERIC_VEHICLE; quality class: D; quality grade: good; exterior: not_applicable_generic_or_concept
+- Triangles: 168668; meshes: 1; materials: 16; textures: 0; images: 0; bytes: 4082800
+- GLB generator: AERO LAB 3D Exterior Optimizer; glTF version: 2.0
+- Strict Complete exterior checks failed: wheels_tires, major_exterior_parts
+- Named parts: CarConceptExterior
+- Mechanical completeness (tracked separately): separated groups = none; interior=False; engine bay=False
+- SHA-256: `ac9a165a371ba50df904797da77ecf521ddfdd4d729c9c8ba831b8cfd9502096`; asset: `GENERIC_CAR_CONCEPT_YEAR_UNKNOWN_UNSPECIFIED.glb`
+
+### Generic car — `generic-github-manashwebdev-mustang-car`
+- Classification: GENERIC_VEHICLE; quality class: D; quality grade: good; exterior: not_applicable_generic_or_concept
+- Triangles: 71002; meshes: 20; materials: 8; textures: 0; images: 0; bytes: 1723432
+- GLB generator: None; glTF version: 2.0
+- Strict Complete exterior checks failed: wheels_tires
+- Named parts: paint, glass, gloss, gloss, gloss, gloss, gloss, matte, matte, matte, matte, matte, metal, metal, metal, metal, metal, chrome, lamp, caliper
+- Mechanical completeness (tracked separately): separated groups = suspension_brakes, lights_mirrors; interior=False; engine bay=False
+- SHA-256: `0edead756a37c3a5310b4beed3c5c41edfd14560f4ad15a0edfac417a36b7302`; asset: `GENERIC_CAR_YEAR_UNKNOWN_UNSPECIFIED_0EDEAD75.glb`
+
+### Generic model — `generic-github-coffeeeeffoc-carding-car-assets-model`
+- Classification: GENERIC_VEHICLE; quality class: D; quality grade: good; exterior: not_applicable_generic_or_concept
+- Triangles: 5000; meshes: 1; materials: 1; textures: 1; images: 1; bytes: 3372808
+- GLB generator: Khronos glTF Blender I/O v4.3.47; glTF version: 2.0
+- Strict Complete exterior checks failed: body_parts, wheels_tires, major_exterior_parts
+- Named parts: model
+- Mechanical completeness (tracked separately): separated groups = none; interior=False; engine bay=False
+- SHA-256: `f3b7860d3c2bdde4b434502816fd7d718c088bc4ebdd55ea3af91b3234accbfa`; asset: `GENERIC_MODEL_YEAR_UNKNOWN_UNSPECIFIED.glb`
+
+### Generic forklift — `generic-github-metasongi-automotive-factory-twin-world-forklift`
+- Classification: GENERIC_VEHICLE; quality class: D; quality grade: good; exterior: not_applicable_generic_or_concept
+- Triangles: 1590; meshes: 1; materials: 4; textures: 0; images: 0; bytes: 137564
+- GLB generator: FBX2glTF v0.9.7; glTF version: 2.0
+- Strict Complete exterior checks failed: bounding_box_plausible_car_size, vehicle_scale_meters, body_parts, wheels_tires, major_exterior_parts
+- Named parts: Cylinder.002
+- Mechanical completeness (tracked separately): separated groups = none; interior=False; engine bay=False
+- SHA-256: `beb36c008b8af3e361b18eb3d5d5e1f2efd5a33d533795daed1836242c26ce91`; asset: `GENERIC_FORKLIFT_YEAR_UNKNOWN_UNSPECIFIED_BEB36C00.glb`
 
 ## Honesty notes
 
