@@ -22,10 +22,57 @@ was checked at phone/desktop. Real hardware and a live-AI result remain
 no keyed key), so no simulator or mock result is counted as those tests. See
 [`FINAL_ACCEPTANCE_REPORT.md`](FINAL_ACCEPTANCE_REPORT.md).
 
+## Mobile PWA mission — latest status (2026-12-22)
+
+**IMPLEMENTATION COMPLETE; WEB DEPLOYMENT PARTIAL; MISSION INCOMPLETE /
+BLOCKED.** The product is now a mobile-first installable PWA with dark/light/
+system themes and persistent preferences, an 8-item mobile navigation, Dashboard,
+Connect Vehicle, Settings and Diagnostic Testing Dashboard screens, manifest,
+Service Worker, generated PNG icons, in-app QR code, opt-in CORS, `/ws/health`
+WebSocket health, and real provider-health probes. The 10 original diagnostic
+screens and the evidence policy are preserved.
+
+- Implementation commit: `c19d7b4`; CI run `51101772688`, job `157798539297`
+  (all steps **PASS**): **47 Node tests, 12 Python tests**, validator/syntax/
+  build PASS, live public VIN/retrieval step PASS; live keyless AI **BLOCKED**
+  (Pollinations 403 `Missing Turnstile token`; LLM7 429 `quota_exceeded`).
+- Public HTTPS app-shell URL (verified phone 440×956 and desktop 1280×800):
+  https://raw.githack.com/elikhademi68-sketch/Global-Automotive-3D-Assets/c19d7b4/OBD_DIAGNOSTICS_PREP/app/index.html
+  — static preview only; `/api` returns 404 there. The top-level Dockerfile is
+  ready for FreeMilk **Publish** or a Docker HTTPS host for the same-origin
+  backend; no host account/Publish action was available in this chat.
+- Browser checks at `c19d7b4`: horizontal overflow 0; 8 mobile destinations;
+  light/dark themes; QR SVG drawn; self-check over HTTPS reports manifest/icons
+  **PASS**, Service Worker **UNSUPPORTED** in the iOS WebView, backend/WebSocket
+  **FAIL** (HTTP 404 static preview), providers **BLOCKED**, adapter **NOT RUN**.
+  Simulator browser session: 26 PIDs, P0300, live polling; automatic reconnect
+  after simulated loss succeeded on attempt 1; explicit disconnect cleared the
+  reconnect target. These are browser/simulator results, not physical Android/
+  iPhone or hardware validation.
+- **BLOCKED:** a published same-origin backend, physical Android/iPhone Home
+  Screen install and Safari/Chrome Service Worker registration, a real
+  live-AI result, and real ELM327/vehicle evidence.
+
+The Phase 3 paragraphs below record the earlier Phase 3 snapshot (35 Node/11
+Python tests, 10 screens, commit `b738b84`); they remain historical evidence
+and are superseded by the mobile PWA counts/status above. See
+[`MOBILE_PWA_DELIVERY.md`](MOBILE_PWA_DELIVERY.md),
+[`MOBILE_PWA_TEST_REPORT.md`](MOBILE_PWA_TEST_REPORT.md) and
+[`MOBILE_CONNECTIVITY_COMPATIBILITY.md`](MOBILE_CONNECTIVITY_COMPATIBILITY.md).
+
 ## Read first
 
+- [`MOBILE_PWA_DELIVERY.md`](MOBILE_PWA_DELIVERY.md) — latest delivery report:
+  final status by area, public HTTPS URL/QR, Android/iPhone install steps,
+  deployment options and remaining blockers.
+- [`MOBILE_PWA_TEST_REPORT.md`](MOBILE_PWA_TEST_REPORT.md) — exact commands,
+  **47 Node/12 Python** totals, CI job links and phone/desktop browser results.
+- [`MOBILE_CONNECTIVITY_COMPATIBILITY.md`](MOBILE_CONNECTIVITY_COMPATIBILITY.md)
+  — real Web Serial/Web Bluetooth/WebSocket/platform compatibility and the
+  iPhone Safari limits.
 - [`FINAL_ACCEPTANCE_REPORT.md`](FINAL_ACCEPTANCE_REPORT.md) — Phase 3
-  acceptance criteria with `IMPLEMENTATION COMPLETE / MISSION BLOCKED`.
+  acceptance criteria with `IMPLEMENTATION COMPLETE / MISSION BLOCKED` (see the
+  mobile PWA report for the latest mission status).
 - [`PHASE3_IMPLEMENTATION_REPORT.md`](PHASE3_IMPLEMENTATION_REPORT.md),
   [`PHASE3_TEST_REPORT.md`](PHASE3_TEST_REPORT.md) and
   [`PHASE3_EXECUTION_PLAN.md`](PHASE3_EXECUTION_PLAN.md) — Phase 3 changes,

@@ -4,6 +4,38 @@ This is the full product app under `OBD_DIAGNOSTICS_PREP/app/`. It is a modular
 browser app plus a small Node server; it does not load a fixed vehicle database
 and it never displays simulator data as a real vehicle read.
 
+## Mobile PWA additions (latest)
+
+- `manifest.webmanifest`, `sw.js`, `theme-init.js`, `icons/` and
+  `vendor/qrcode.js` make it an installable, mobile-first PWA. The Service
+  Worker caches the app shell and generic reference JSON only; `/api/` and
+  `/ws/health` stay live-only, and cached interface is not live vehicle data.
+- Dark/light/system themes and persistent UI preferences are in
+  `core/preferences.mjs` (theme, reconnect, install hint, AI provider/model/
+  base, API base). The AI key is never stored there: tab memory only.
+- `MOBILE_NAV` has the 8 required mobile destinations (Dashboard, Connect
+  Vehicle, Live Diagnostics, AI Diagnosis, Fault Codes, Vehicle Information,
+  Reports, Settings). The 10 original diagnostic screens remain as `SCREENS`,
+  plus Dashboard, Connect Vehicle, Settings and Diagnostic Testing Dashboard
+  (14 screens total).
+- `core/pwa.mjs` detects browser APIs honestly (unsupported is shown as
+  UNSUPPORTED), explains iPhone Safari's lack of Web Serial/Web Bluetooth and
+  `wss://` ELM327 bridge options, draws the QR of the current page URL, tests
+  WebSocket health and handles Service Worker/update state.
+- `core/session.mjs` adds bounded automatic reconnect after unexpected loss
+  (default on; attempts 1–5; delay 0–5000 ms; fresh ECU read; explicit user
+  disconnect cancels it). `tests/obd_product/pwa.test.mjs`,
+  `server_pwa.test.mjs` and `session.test.mjs` cover these paths.
+- `server.mjs` adds opt-in CORS via `CORS_ORIGINS` (same-origin by default,
+  no credentials), `/api/health/providers` real tiny provider/knowledge probes,
+  `/ws/health` health-only WebSocket, `X-Request-Id` and structured 5xx logs
+  without bodies/headers/keys.
+- Public HTTPS static preview: raw.githack at the commit; the same-origin
+  backend must be deployed from the top-level Dockerfile (FreeMilk Publish or a
+  Docker host) or entered as the HTTPS API base in Settings. Real Android/
+  iPhone install, a live AI result and real adapter/vehicle validation remain
+  BLOCKED. See [`../MOBILE_PWA_DELIVERY.md`](../MOBILE_PWA_DELIVERY.md).
+
 ## What is implemented
 
 - **Native OBD communication layer** — `core/elm327.mjs` (command queue, prompt
@@ -204,13 +236,15 @@ successful response.
 `validate_app.py` checks architecture wiring and generic reference files.
 `tests/obd_product/` covers protocol decoding, transports, session lifecycle,
 reconnect, evidence classification, consent/clear/recheck, knowledge
-classification/validation/ranking/conflicts and server endpoint behaviour with
-deterministic stubs; `tests/test_diagnostics_app.py` checks the source wiring.
-Server tests use a mock upstream and are not live provider tests. In CI (job
-`157623130829`, run `51051099537`) the Node suite passed **35/35**, Python
-**11/11**, live public retrieval/VIN decode passed, live AI is **BLOCKED**, and
-the build was 54.9 MB. Real hardware validation needs a real OBD adapter and
-vehicle; see
+classification/validation/ranking/conflicts, PWA preferences/capabilities/
+WebSocket helper, CORS/WS/provider health and server endpoint behaviour.
+`tests/test_diagnostics_app.py` checks the source wiring, manifest/SW/mobile
+navigation and validator. Node tests use a mock upstream and are not live
+provider tests: **47 Node PASS / 0 FAIL, 12 Python PASS** in CI job
+`157798539297` (run `51101772688`, `c19d7b4`); the live retrieval step passed
+and live keyless AI is **BLOCKED** (Pollinations 403 Turnstile; LLM7 429
+quota), so no live AI result is claimed. The slim build passes under 100 MB.
+Real hardware validation needs a real OBD adapter and vehicle; see
 [`../validation/REAL_HARDWARE_TEST_RUNBOOK.md`](../validation/REAL_HARDWARE_TEST_RUNBOOK.md).
 
 ## Real-hardware state

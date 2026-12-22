@@ -1,5 +1,37 @@
 # Real AI Validation — Phase 3
 
+## Mobile PWA provider update (2026-12-22)
+
+Latest implementation commit: `c19d7b4`; CI run `51101772688`, job
+`157798539297` — live retrieval/provider-health step **PASS**; the real
+provider failures remain explicit and **BLOCKED** for a live AI result.
+
+Direct real provider probes on 2026-12-22 (no result invented):
+
+- Pollinations Classic `POST https://text.pollinations.ai/openai` (model
+  `openai-fast`): **HTTP 403** `{"error":"Missing Turnstile token"}`. The real
+  endpoint now requires a Turnstile token for that anonymous request; the app
+  records this as `AI_TURNSTILE_REQUIRED` / provider status `blocked`.
+- LLM7.io `POST https://api.llm7.io/v1/chat/completions` (`gpt-oss:20b`):
+  **HTTP 429** `quota_exceeded`, `retry_after: 3600` ("Your free token
+  allowance has been reached"). The app records `rate_limited` and
+  `retryAfterSeconds: 3600`.
+- `/api/health/providers` was added and probes these fixed provider endpoints
+  with tiny real requests and reports actual statuses (`ok`, `degraded`,
+  `rate_limited`, `blocked`, `error`, `timeout`, `not_selected`); it never
+  reports a blocked provider as PASS. The product-tests mock the upstream and
+  are labelled MOCK PASS.
+- Keyed provider live result: **BLOCKED / NOT RUN** (no provider key was
+  available); key handling/non-echo/timeout/shape remains tested with mocks.
+- Live AI diagnosis: **BLOCKED** — no live AI JSON result is claimed. A keyed
+  provider key in Settings or `AI_API_KEY` on the product server is needed; or
+  a free provider when its Turnstile/quota allows.
+- The automatic reconnect browser check and OBD simulator session are separate
+  from AI validation; they are SIMULATED browser results, not live-AI results.
+
+The Phase 3 provider evidence below (invalid model alias, prior 400/429 runs)
+remains historical and is consistent with the current provider-side block.
+
 Starting commit: `2170d03fe3881c5f014f8dc4de23fce56b59bc77`.
 Verified Phase 3 implementation commit: `7cc589d`; merge commit: `b738b84`.
 Final CI job (PASS, all steps):

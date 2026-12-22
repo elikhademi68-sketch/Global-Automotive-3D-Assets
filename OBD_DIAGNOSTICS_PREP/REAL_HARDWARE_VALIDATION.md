@@ -1,5 +1,37 @@
 # Real Hardware Validation
 
+## Mobile PWA browser validation (2026-12-22)
+
+Latest implementation commit: `c19d7b4`; CI run `51101772688`, job
+`157798539297` — validate **PASS** (all steps). Real hardware remains
+**BLOCKED** (no physical ELM327 or vehicle).
+
+What was actually exercised in the browser (FreeMilk iOS WebKit WebView on
+raw.githack at phone 440×956 and desktop 1280×800) — **SIMULATED browser
+result, not hardware validation**:
+
+- Simulator transport connected: 26 supported PIDs, VIN `S1MULAT0R00000017`,
+  stored `P0300`, live polling; labelled `Simulator (not a vehicle)`.
+- Unexpected-loss injection: ephemeral vehicle/live cleared, status
+  `disconnected`, `canReconnect=true`, automatic reconnect status `waiting`;
+  automatic reconnect succeeded on attempt 1 with a fresh ECU read
+  (`lastReconnect.status="ok"`, simulator VIN/PIDs/live restored).
+- Explicit user disconnect: `canReconnect=false`, `autoReconnect="idle"`, no
+  further reconnect after a wait.
+- Testing Dashboard self-check: HTTPS **PASS**, manifest/icons **PASS**;
+  Service Worker **UNSUPPORTED** in this iOS WebView; backend **FAIL** (HTTP
+  404 static preview); WebSocket **FAIL** (static preview); provider health
+  **BLOCKED** (no backend); adapter **NOT RUN**; last ECU communication
+  **NOT RUN**. No unsupported API was marked PASS.
+- Physical Android Chrome/Home Screen install, physical iPhone Safari/Share →
+  Add to Home Screen, Service Worker registration and real adapter/vehicle
+  evidence were **NOT RUN / BLOCKED**.
+- `REAL_HARDWARE_VALIDATION` remains **BLOCKED**; the simulator is never
+  counted as real hardware. A real ELM327/vehicle test and validated evidence
+  file are still required.
+
+## Phase 3 hardware status (historical)
+
 Starting commit: `2170d03fe3881c5f014f8dc4de23fce56b59bc77`.
 Verified implementation commit: `7cc589d`; merge/browser commit: `b738b84`.
 Final CI job (PASS, all steps):

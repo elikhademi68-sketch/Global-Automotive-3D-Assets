@@ -138,6 +138,55 @@ presented as a live provider result.
     `X-Forwarded-For` value is used for rate limiting; a tab-entered AI key
     lives in page JavaScript memory; the server `AI_API_KEY` can be spent by
     unauthenticated callers of `/api/ai/analyze` within the per-IP limit;
-    `window.__obdApp` is exposed for browser verification; CORS is not enabled;
-    there is no product authentication; Action/base-image pinning is tag-level;
-    no independent penetration test was run.
+    `window.__obdApp` is exposed for browser verification; CORS is opt-in
+    (`CORS_ORIGINS`, same-origin by default, wildcard only if configured); there
+    is no product authentication; Action/base-image pinning is tag-level; no
+    independent penetration test was run. The provider-health endpoint can
+    spend free-provider requests within its rate limit.
+
+## Mobile PWA, install and public backend
+
+30. **Same-origin public backend is not deployed from this environment.**
+    The verified public HTTPS URL is a raw.githack app-shell preview; `/api/*`
+    and `/ws/health` return 404 there. The top-level `Dockerfile` is ready for
+    FreeMilk Publish or any Docker HTTPS host, but no host account/Publish
+    action was available here. Static-preview Settings can set an HTTPS API base
+    when a separate backend is deployed; the backend must allow the page origin
+    in `CORS_ORIGINS`.
+31. **Physical Android and iPhone install validation is BLOCKED.** No physical
+    Android Chrome device/Home Screen install or physical iPhone Safari/Share →
+    Add to Home Screen install was performed. The current phone check is an iOS
+    WebKit WebView browser check, not Safari; it reports Service Worker
+    **UNSUPPORTED** and no Home Screen install state. The manifest and all four
+    icon requests did pass the in-app self-check over HTTPS.
+32. **Service Worker registration is not verified in Chrome/Safari.** The
+    worker is implemented and its shell/API caching policy is reviewed/tested by
+    source checks, but the preview WebView did not expose the API. The cached
+    offline app shell is therefore not demonstrated on a real installed PWA;
+    live ECU data and online AI/retrieval still need the adapter/network.
+33. **Automatic reconnect is verified on the simulator only.** Browser and Node
+    tests cover bounded waiting/reconnect, fresh ECU read and explicit-disconnect
+    cancellation; no physical adapter drop/OS port loss/BLE or Wi-Fi reconnect
+    was tested on hardware.
+34. **Provider-side AI block remains.** Pollinations Classic returned HTTP 403
+    `Missing Turnstile token` for the server-side anonymous request and LLM7
+    returned HTTP 429 `quota_exceeded` (retry 3600 s) during this mission. No
+    keyed provider key was available; no live AI JSON result is claimed.
+    Free-provider Turnstile/quota/terms can change.
+35. **WebSocket health is not an adapter bridge.** `/ws/health` only sends
+    server health frames and answers ping; it does not tunnel ELM327 traffic.
+    The ELM327 WiFi bridge URL is separate user infrastructure, and BLE in
+    Safari still needs Bluefy (when its API is exposed) or a BLE-to-`wss://`
+    bridge. No BLE bridge is bundled.
+36. **QR code reflects the current page URL.** On the raw.githack preview it
+    encodes the static app-shell URL; the backend status next to it says whether
+    a backend is reachable. Once published at a same-origin HTTPS URL, the
+    in-app QR encodes that URL. The QR is not proof of backend/PWA install
+    success.
+37. **PWA installability depends on the browser.** Manifest fields, HTTPS,
+    icons and a registered Service Worker are browser-dependent; an unsupported
+    API is shown as UNSUPPORTED, not PASS. iOS Safari has no install prompt
+    event, so the app shows Share → Add to Home Screen instructions.
+38. **No large-scale/multi-hour PWA or provider-load test was run.** The
+    provider probes are tiny real requests with a 12/min per-IP limit; they are
+    not a diagnostic AI result and do not prove provider capacity.

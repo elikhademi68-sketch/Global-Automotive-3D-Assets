@@ -1,5 +1,23 @@
 # Final Acceptance Report — Phase 3
 
+> **Mobile PWA mission update (2026-12-22):** the product now also includes an
+> installable mobile-first PWA (manifest, Service Worker, generated PNG icons,
+> dark/light themes with persistent preferences, 8-item mobile navigation,
+> Dashboard/Connect Vehicle/Settings/Testing Dashboard, in-app QR, opt-in CORS,
+> `/ws/health` WebSocket and real provider-health probes). Latest implementation
+> commit: `c19d7b4`; CI run `51101772688`, job `157798539297` passed every
+> step: **47 Node tests, 12 Python tests**, validator/syntax/build and live
+> public VIN/retrieval. Public HTTPS app shell: raw.githack at `c19d7b4` (static
+> preview; `/api` is 404 there). Physical Android/iPhone install, a published
+> same-origin backend, a live AI result and real ELM327/vehicle evidence remain
+> **BLOCKED**. Mobile mission status: **IMPLEMENTATION COMPLETE / WEB DEPLOYMENT
+> PARTIAL / MISSION INCOMPLETE**. See
+> [MOBILE_PWA_DELIVERY.md](MOBILE_PWA_DELIVERY.md),
+> [MOBILE_PWA_TEST_REPORT.md](MOBILE_PWA_TEST_REPORT.md) and
+> [MOBILE_CONNECTIVITY_COMPATIBILITY.md](MOBILE_CONNECTIVITY_COMPATIBILITY.md).
+> The Phase 3 table below is the earlier Phase 3 snapshot (35 Node/11 Python
+> tests, 10 screens) and remains historical evidence.
+
 Starting commit: `2170d03fe3881c5f014f8dc4de23fce56b59bc77`.
 Phase 3 implementation commits: `79da8cb`, `6c3ebf7`, `7cc589d`.
 Final implementation / merge commit: `b738b84`.

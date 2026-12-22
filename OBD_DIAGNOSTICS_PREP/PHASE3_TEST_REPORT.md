@@ -1,5 +1,12 @@
 # Phase 3 Test Report
 
+> **Mobile PWA mission update (2026-12-22):** later tests added 12 Node tests
+> (47 PASS / 0 FAIL total) and 1 Python test (12 PASS / 0 FAIL total); latest
+> implementation `c19d7b4`, CI run `51101772688`, job `157798539297`, all
+> steps PASS. See [MOBILE_PWA_TEST_REPORT.md](MOBILE_PWA_TEST_REPORT.md). The
+> 35 Node / 11 Python results below are the Phase 3 snapshot and remain
+> historical evidence.
+
 Starting commit: `2170d03fe3881c5f014f8dc4de23fce56b59bc77`.
 Phase 3 implementation commits: `79da8cb`, `6c3ebf7`, `7cc589d`.
 Merge / browser-verified commit: `b738b84`.
