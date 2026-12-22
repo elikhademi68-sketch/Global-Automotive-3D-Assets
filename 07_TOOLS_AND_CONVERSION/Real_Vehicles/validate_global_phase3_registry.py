@@ -65,7 +65,7 @@ REQUIRED = [
     "REPORTS/global_phase3_release_upload_files.json",
     "REPORTS/global_phase3_release_checksums.json",
     "REPORTS/global_phase3_run.json",
-    "REPORTS/global_phase2_report.json",
+    "REPORTS/global_vehicle_phase2_report.json",
     "REPORTS/global_release_asset_manifest_v1.json",
     "REPORTS/global_release_asset_manifest_v2.json",
     "REPORTS/global_release_upload_files.json",
