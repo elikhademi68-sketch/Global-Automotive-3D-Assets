@@ -135,6 +135,27 @@ jobs:
             fi
           done < /tmp/orphan_release_assets.txt
 
+      - name: Verify every manifest Release asset exists on GitHub
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+          doc = json.loads(Path("REAL_VEHICLE_ASSETS/REPORTS/release_asset_manifest.json").read_text(encoding="utf-8"))
+          keep = sorted({str(a.get("asset_name")) for a in doc.get("assets", []) if a.get("asset_name")})
+          release = set(subprocess.check_output(
+              ["gh", "release", "view", os.environ["RELEASE_TAG"], "--json", "assets", "--jq", ".assets[].name"],
+              text=True,
+          ).splitlines())
+          missing = [name for name in keep if name not in release]
+          print(f"Release assets: {len(keep)} expected, {len(release)} present, {len(missing)} missing.")
+          if missing:
+              for name in missing[:30]:
+                  print("MISSING: " + name)
+              raise SystemExit(1)
+          PY
+
       - name: Upload the real vehicle outputs as an artifact
         if: always()
         uses: actions/upload-artifact@v4

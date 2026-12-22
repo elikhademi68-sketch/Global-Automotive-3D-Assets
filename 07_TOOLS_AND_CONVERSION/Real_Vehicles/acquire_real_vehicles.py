@@ -1310,12 +1310,8 @@ def acquire(args: argparse.Namespace) -> int:
     existing_asset_names: set[str] = set()
     if existing_names_file and existing_names_file.is_file():
         existing_asset_names = {line.strip() for line in existing_names_file.read_text(encoding="utf-8").splitlines() if line.strip()}
-    for rec in existing_records:
-        for key in ("release_asset_name", "thumbnail_asset_name"):
-            if rec.get(key):
-                existing_asset_names.add(str(rec[key]))
     print(f"Starting acquisition: {len(models)} upstream entries, {len(existing_records)} existing records, "
-          f"{len(existing_asset_names)} release asset names already present.")
+          f"{len(existing_asset_names)} release asset names actually present on GitHub.")
 
     valid_candidates: list[dict[str, Any]] = []
     rejected: list[dict[str, Any]] = []
@@ -1515,6 +1511,34 @@ def acquire(args: argparse.Namespace) -> int:
                 except OSError:
                     pass
 
+    # Repair a missing GitHub Release asset for a reused record without
+    # re-downloading records whose Release asset is actually present.
+    repaired_assets: list[str] = []
+    for record in valid_records:
+        asset_name = str(record.get("release_asset_name") or record.get("filename") or "")
+        if not asset_name or asset_name in existing_asset_names:
+            continue
+        has_path = ((record.get("local_path") and (ROOT / str(record["local_path"])).is_file())
+                    or (record.get("_staging_glb") and Path(str(record["_staging_glb"])).is_file()))
+        if has_path:
+            continue
+        url = str(record.get("download_url") or "")
+        expected_sha = str(record.get("sha256") or "")
+        if not url:
+            continue
+        print(f"Release asset missing on GitHub; repairing {asset_name} from {url}")
+        data, error = request_bytes(url, max_bytes=args.max_file_bytes, timeout=90, retries=4)
+        if error is not None or data is None:
+            print(f"WARNING: repair download failed for {asset_name}: {error}")
+            continue
+        if sha256_bytes(data) != expected_sha:
+            print(f"WARNING: repair download SHA-256 mismatch for {asset_name}")
+            continue
+        repair_path = staging / f"repair_{lower_slug(record.get('vehicle_id'))}.glb"
+        repair_path.write_bytes(data)
+        record["_staging_glb"] = str(repair_path)
+        repaired_assets.append(asset_name)
+
     # Build Release upload list (new assets and any asset name not already on the Release).
     uploads: list[dict[str, Any]] = []
     release_manifest: list[dict[str, Any]] = []
@@ -1559,7 +1583,9 @@ def acquire(args: argparse.Namespace) -> int:
                             sha256_file(Path(path)) if Path(path).is_file() else None),
                         "vehicle_id": record.get("vehicle_id"),
                     })
-    write_json(REPORTS / "release_upload_files.json", {"uploads": uploads, "count": len(uploads)})
+    write_json(REPORTS / "release_upload_files.json", {
+        "uploads": uploads, "count": len(uploads), "repaired_asset_names": repaired_assets,
+    })
     write_json(REPORTS / "release_asset_manifest.json", {
         "schema_version": "1.0", "generated_on": now_iso(), "release_tag": args.release_tag,
         "count": len(release_manifest), "assets": release_manifest,
