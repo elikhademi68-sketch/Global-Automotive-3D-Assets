@@ -58,9 +58,17 @@ live provider test in this environment unless explicitly recorded.
 - [`validation/REAL_HARDWARE_TEST_RUNBOOK.md`](validation/REAL_HARDWARE_TEST_RUNBOOK.md)
   — real adapter/vehicle test procedure, pass criteria and an evidence
   template. Hardware validation has not yet been performed in this environment.
-- [`PRODUCT_DELIVERY_REPORT.md`](PRODUCT_DELIVERY_REPORT.md) — final product
-  re-architecture report: what changed, what was tested, what is blocked and
-  whether the product is ready to release.
+- [`PRODUCT_DELIVERY_REPORT.md`](PRODUCT_DELIVERY_REPORT.md) — delivery report:
+  what changed, what was tested, what is blocked and release readiness.
+- [`REAL_AI_VALIDATION.md`](REAL_AI_VALIDATION.md) — real keyless-provider
+  request, keyed provider key status, mock proxy contract and PASS/BLOCKED table.
+- [`REAL_HARDWARE_VALIDATION.md`](REAL_HARDWARE_VALIDATION.md) — real adapter/
+  vehicle status and the hardware evidence validator.
+- [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md) — all remaining technical,
+  evidence and environment limitations.
+- [`FINAL_ACCEPTANCE_REPORT.md`](FINAL_ACCEPTANCE_REPORT.md) — the mandatory
+  acceptance criteria with explicit PASS/FAIL/BLOCKED/NOT TESTED statuses; the
+  project is not marked COMPLETE while real hardware and live AI remain open.
 - [`reports/EVIDENCE_REPORT.md`](reports/EVIDENCE_REPORT.md) — consolidated evidence
   register, what is verified/repository-record/secondary/missing, conflicts and
   limitations.
@@ -158,16 +166,21 @@ node OBD_DIAGNOSTICS_PREP/tools/live_online_check.mjs
 node scripts/build-site.js
 ```
 
-The final product CI run (job `157574405893` in
-[run 51036751526](https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51036751526),
-commit `121a882`) passed: 27/27 Node tests, 0 Node failures, 11 Python tests
+The final product CI run (job `157588977585` in
+[run 51041037748](https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51041037748),
+commit `71569d4`) passed: 32/32 Node tests, 0 Node failures, 11 Python tests
 (including the architecture validator), JavaScript syntax check, live public
 NHTSA vPIC VIN decode and live public online retrieval (DuckDuckGo, NHTSA vPIC,
-NHTSA recalls, Wikipedia), and the slim site build (54.4 MB under the 100 MB
-limit). Live AI was skipped by the runner because `AI_API_KEY` is not set; the
-server returns `AI_KEY_MISSING` and the AI proxy path is covered by unit tests
-with a mock provider. The current verification details and remaining hardware
-blocker are in [`PRODUCT_DELIVERY_REPORT.md`](PRODUCT_DELIVERY_REPORT.md).
+NHTSA recalls, Wikipedia), and the slim site build (54.9 MB under the 100 MB
+limit). The live keyless AI provider request reached the real Pollinations
+Classic endpoint but that provider returned HTTP 400 for its own invalid model
+alias, so live AI is **BLOCKED** and no AI result is fabricated; the keyed proxy
+contract, key-missing, timeout, rate-limit and output-validation paths pass in
+unit tests with a mock provider. The full statuses and remaining hardware
+blocker are in [FINAL_ACCEPTANCE_REPORT.md](FINAL_ACCEPTANCE_REPORT.md),
+[REAL_AI_VALIDATION.md](REAL_AI_VALIDATION.md),
+[REAL_HARDWARE_VALIDATION.md](REAL_HARDWARE_VALIDATION.md) and
+[KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
 The Phase 2 validation run passed with 12/12 schema checks, 0 errors and 0 warnings
 (the first run's only warning was the missing `phase2` section in the manifest;

@@ -29,11 +29,18 @@ simulator data as a real vehicle read.
   `possible` until a user records a measured value and service limit. Clearing
   a DTC never marks a mechanical fault repaired.
 - **Online AI reasoning** — `core/online.mjs` + `server.mjs` `/api/ai/analyze`:
-  OpenAI-compatible Chat Completions proxy. The AI receives only the session
-  evidence and source list; the server validates the provider output shape;
-  the browser validates evidence references and forces `confirmed` back to
-  false unless a user-recorded test exists. Missing key / missing server is
-  reported as `AI_KEY_MISSING` / unreachable, never fabricated.
+  the default **keyless** mode calls the real Pollinations Classic
+  OpenAI-compatible endpoint (`model: openai`) with a compact evidence summary,
+  no key and explicit rate-limit/best-effort limits. Keyed OpenAI-compatible
+  providers use an API key from Settings or `AI_API_KEY`; missing keys report
+  `AI_KEY_MISSING`, timeouts `AI_TIMEOUT`, rate limits `AI_RATE_LIMITED`,
+  oversized evidence `AI_PROMPT_TOO_LARGE`. The server validates the provider
+  output shape; the browser validates evidence references and forces
+  `confirmed` back to false unless a user-recorded test exists. No result is
+  invented when a provider fails. The live CI check reached the real keyless
+  endpoint but the provider currently returned HTTP 400 for its own invalid
+  model alias, so live AI is recorded as BLOCKED; see
+  [`../REAL_AI_VALIDATION.md`](../REAL_AI_VALIDATION.md).
 - **Online technical knowledge retrieval** — `server.mjs`
   `/api/knowledge/search`: real calls to NHTSA vPIC (VIN decode), NHTSA recalls,
   Wikipedia search, DuckDuckGo Instant Answer and optional Tavily / Brave when
