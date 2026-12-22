@@ -9,10 +9,10 @@ This milestone documents the source registry, licence evidence and coverage gaps
 - Sources registered: **23** (direct no-account: 11, account/paid: 11)
 - Sources with clear verified licence evidence: **9**; unverified/unknown licence: **14**
 - Acquisition-ready sources: **6**
-- Discovered candidates (not downloaded): **5**; duplicates detected: **7**
+- Discovered candidates (not downloaded): **9**; duplicates detected: **7**
 - Real complete vehicle GLBs acquired: **0**; X-Ray Ready real vehicles: **0**
 - Project vehicles without a real model: **852** of 852
-- Remote check errors recorded: **6** (errors are evidence gaps, not verified assets)
+- Remote check errors recorded: **4** (errors are evidence gaps, not verified assets)
 
 ## Source ranking (discovery readiness, not vehicle authenticity)
 
