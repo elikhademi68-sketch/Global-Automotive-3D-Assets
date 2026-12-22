@@ -2,25 +2,39 @@
   "schema_version": "1.0",
   "generated_by": "07_TOOLS_AND_CONVERSION/Intelligence/workflow_reliability.py",
   "note": "Workflow reliability checks and a real idempotence test of the builders: the builders were run again and every file under data/ and reports/ was hashed before and after.",
-  "workflows_checked": 8,
+  "workflows_checked": 11,
   "workflows": [
     {
       "workflow": "acquire.yml",
-      "concurrency_group": "acquire-assets",
+      "concurrency_group": "repo-writer",
       "cancel_in_progress": true,
       "commits_to_main": true,
       "push_retry_loop": true
     },
     {
       "workflow": "acquire_release_assets.yml",
-      "concurrency_group": "acquire-release-assets",
+      "concurrency_group": "repo-writer",
+      "cancel_in_progress": true,
+      "commits_to_main": true,
+      "push_retry_loop": true
+    },
+    {
+      "workflow": "audio_acquire.yml",
+      "concurrency_group": "audio-writer",
+      "cancel_in_progress": true,
+      "commits_to_main": true,
+      "push_retry_loop": true
+    },
+    {
+      "workflow": "audio_qa.yml",
+      "concurrency_group": "audio-qa-writer",
       "cancel_in_progress": true,
       "commits_to_main": true,
       "push_retry_loop": true
     },
     {
       "workflow": "collect_vehicles.yml",
-      "concurrency_group": "collect-vehicles",
+      "concurrency_group": "repo-writer",
       "cancel_in_progress": true,
       "commits_to_main": true,
       "push_retry_loop": true
@@ -31,6 +45,13 @@
       "cancel_in_progress": true,
       "commits_to_main": true,
       "push_retry_loop": true
+    },
+    {
+      "workflow": "garage_discovery.yml",
+      "concurrency_group": "repo-writer",
+      "cancel_in_progress": true,
+      "commits_to_main": false,
+      "push_retry_loop": null
     },
     {
       "workflow": "oem_discovery.yml",
@@ -62,9 +83,8 @@
     }
   ],
   "concurrency_groups": [
-    "acquire-assets",
-    "acquire-release-assets",
-    "collect-vehicles",
+    "audio-qa-writer",
+    "audio-writer",
     "repo-writer"
   ],
   "shared_writer_group": false,
@@ -73,13 +93,8 @@
     "build_phase5.py",
     "deep_inspect.py"
   ],
-  "files_hashed": 197,
-  "idempotent": false,
-  "changed_files": [
-    "data/inspection/classes.json",
-    "data/inspection/index.json",
-    "reports/phase4/MISSING_ASSETS_REPORT.md",
-    "reports/phase5_7/DEEP_INSPECTION_REPORT.md"
-  ],
+  "files_hashed": 766,
+  "idempotent": true,
+  "changed_files": [],
   "errors": []
 }
