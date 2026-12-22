@@ -77,6 +77,19 @@ for (const rel of HTML_PAGES) {
   pages += 1;
 }
 
+// The OBD diagnostics app is now a small module app (plain ES modules, no
+// bundler): copy its HTML shell, styles and JavaScript modules next to it so
+// the Node product server can serve them from dist/ with correct MIME types.
+const appFiles = [];
+walk('OBD_DIAGNOSTICS_PREP/app', appFiles);
+let appAssets = 0;
+for (const rel of appFiles) {
+  if (!/(\.mjs|\.js|\.css)$/i.test(rel)) continue;
+  if (rel.endsWith('/server.mjs')) continue;
+  copyOne(rel);
+  appAssets += 1;
+}
+
 const allFiles = [];
 walk('', allFiles);
 const jsonFiles = allFiles.filter((rel) => rel.toLowerCase().endsWith('.json'));
@@ -84,7 +97,7 @@ for (const rel of jsonFiles) copyOne(rel);
 
 const bytes = totalBytes(DIST);
 const mb = bytes / 1048576;
-const summary = `Built dist/: ${pages} page files, ${jsonFiles.length} JSON files, ${mb.toFixed(1)} MB`;
+const summary = `Built dist/: ${pages} page files, ${appAssets} app module/style assets, ${jsonFiles.length} JSON files, ${mb.toFixed(1)} MB`;
 console.log(summary);
 if (mb > MAX_MB) {
   console.error(

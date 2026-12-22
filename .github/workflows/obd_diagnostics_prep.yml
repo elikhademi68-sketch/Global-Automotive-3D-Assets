@@ -8,6 +8,10 @@ on:
       - "index.html"
       - "package.json"
       - "scripts/**"
+      - "tests/obd_product/**"
+      - "tests/test_diagnostics_app.py"
+      - "Dockerfile"
+      - ".dockerignore"
       - ".github/workflows/obd_diagnostics_prep.yml"
   workflow_dispatch:
 
@@ -76,9 +80,24 @@ jobs:
         continue-on-error: true
         run: python OBD_DIAGNOSTICS_PREP/tools/phase2_validate.py
 
-      - name: Validate the read-only diagnostics app wiring (Step 1)
-        id: app
+      - name: Validate the OBD product architecture and data bindings
+        id: app_architecture
         run: python OBD_DIAGNOSTICS_PREP/tools/validate_app.py
+
+      - name: Run OBD product Python tests
+        id: app_python_tests
+        run: python -m unittest tests.test_diagnostics_app
+
+      - name: Run OBD product Node tests (protocol, transports, session, server)
+        id: product_tests
+        run: node --test tests/obd_product/*.test.mjs
+
+      - name: Check JavaScript module syntax
+        id: app_syntax
+        run: |
+          for f in $(find OBD_DIAGNOSTICS_PREP/app -name '*.mjs' -type f); do
+            node --check "$f"
+          done
 
       - name: Build the slim published site (dist/) and enforce the 100 MB limit
         id: site
@@ -105,5 +124,5 @@ jobs:
           exit 1
 
       - name: Fail when a validation or generation step failed
-        if: steps.phase1.outcome == 'failure' || steps.audit.outcome == 'failure' || steps.dtc.outcome == 'failure' || steps.matrix.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.app.outcome == 'failure' || steps.site.outcome == 'failure'
+        if: steps.phase1.outcome == 'failure' || steps.audit.outcome == 'failure' || steps.dtc.outcome == 'failure' || steps.matrix.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.app_architecture.outcome == 'failure' || steps.app_python_tests.outcome == 'failure' || steps.product_tests.outcome == 'failure' || steps.app_syntax.outcome == 'failure' || steps.site.outcome == 'failure'
         run: exit 1
