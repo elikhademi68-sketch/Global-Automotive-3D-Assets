@@ -60,6 +60,7 @@ jobs:
             --staging-dir "$STAGING_DIR" \
             --workers 4 \
             --batch-size 8 \
+            --retry-failed \
             --stage all
 
       - name: Ensure the NEW Phase 2 GitHub Release exists

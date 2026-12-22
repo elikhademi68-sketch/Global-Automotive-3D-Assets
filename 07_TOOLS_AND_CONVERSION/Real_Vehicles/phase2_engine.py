@@ -78,9 +78,11 @@ TEVY_TOKENS = {
     "motorcycle", "supercar", "buggy", "hatchback", "roadster", "wagon", "limousine",
 }
 TEVY_EXCLUDE = {"car-seat-bench", "car-door-shield-barricade", "car-ferry", "carousel",
-                "bumper-car-pavilion", "abandoned-fuel-station", "fuel-station", "fire-station",
-                "bus-stop", "bus-shelter", "car-wash", "gas-tanks", "grain-silos", "cargo-bicycle",
-                "fire-hydrant", "engine-hoist-stand", "delivery-truck-fleet", "forklift-charger"}
+                "bumper-car-pavilion", "bumper-cars", "abandoned-fuel-station", "fuel-station",
+                "fire-station", "bus-stop", "bus-stop-drive-through", "bus-shelter", "car-wash",
+                "gas-tanks", "grain-silos", "cargo-bicycle", "fire-hydrant", "engine-hoist-stand",
+                "delivery-truck-fleet", "forklift-charger", "frontier-wagon-wheel",
+                "truck-stop-canopy", "rail-tank-wagon", "covered-freight-wagon"}
 MANUAL_REPOS = {
     "jeanpx/glb-cars", "harmasctl/3dmodel-car",
     "sebastianvasquezechavarria1234/car-showcase-3d-three.js",
@@ -657,6 +659,8 @@ def tevy_raw_candidates(limit: int = 60) -> tuple[list[dict[str, Any]], dict[str
         norm = base.norm_text(slug)
         if slug in TEVY_EXCLUDE or any(base.has_token(norm, token) for token in NON_ROAD_TOKENS):
             continue
+        if "debris" in slug or "wagon-wheel" in slug:
+            continue
         if slug in TEVY_EXTRA_VEHICLES or any(base.has_token(norm, token) for token in TEVY_TOKENS):
             if slug in {"car-seat-bench", "car-door-shield-barricade", "car-ferry", "carousel"}:
                 continue
@@ -670,19 +674,19 @@ def tevy_raw_candidates(limit: int = 60) -> tuple[list[dict[str, Any]], dict[str
             "source_candidate_id": slug, "source_name": name, "brand": "Generic", "model": name,
             "year": None, "generation": None, "variant": None, "country_hint": None,
             "is_real": False, "is_concept": False, "source_kind": "cc0_generic_vehicle",
-            "file_path": f"models/{slug}/v2/lod0.glb",
-            "download_url": f"https://tevy.dev/models/{slug}/v2/lod0.glb",
+            "file_path": f"models/{slug}/lod0.glb",
+            "download_url": f"https://tevy.dev/models/{slug}/lod0.glb",
             "source_url": f"https://tevy.dev/models/{slug}",
             "source_page": f"https://tevy.dev/models/{slug}", "author": "tevy.dev",
             "credit": f"{name} — tevy.dev — CC0 1.0",
             "license_raw": "CC0 1.0", "license_group": "COMMERCIAL_ALLOWED",
             "licence_info": v1.global_license_info("CC0-1.0"),
-            "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; pinned v2 URL never changes.",
+            "licence_evidence": "tevy.dev README: 'Models: CC0 1.0'; model page: 'free CC0 3D model'; published lod0.glb URL used, with SHA-256 recorded in the manifest and the immutable copy uploaded to the GitHub Release.",
             "authenticity_evidence": "Generic vehicle model made by tevy.dev; not claimed as a real production vehicle.",
             "original_filename": f"{slug}.glb", "thumbnail_url": None, "size_hint_bytes": None,
         })
     meta.update({"candidates": len(candidates), "slugs_scanned": len(slugs),
-                 "note": "All tevy.dev models are CC0 1.0; vehicle-keyword slugs only; pinned v2 lod0.glb."})
+                 "note": "All tevy.dev models are CC0 1.0; vehicle-keyword slugs only; published lod0.glb URLs are SHA-256 recorded and uploaded as immutable Release assets."})
     return candidates, meta
 
 

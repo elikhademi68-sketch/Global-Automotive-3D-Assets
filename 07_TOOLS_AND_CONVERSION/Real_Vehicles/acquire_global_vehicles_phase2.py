@@ -372,6 +372,11 @@ def _stage_acquire(args: argparse.Namespace, cp: dict[str, Any]) -> None:
                     item = result["item"]
                     items.append(item)
                     have.add(str(item.get("candidate_key")))
+                    # A previous download failure that has now succeeded is no longer a rejection.
+                    solved = (str(item.get("source_id")), str(item.get("source_candidate_id")))
+                    rejections = [r for r in rejections
+                                  if not (r.get("download_status") == "download_failed"
+                                          and (str(r.get("source_id")), str(r.get("source_candidate_id"))) == solved)]
                 else:
                     rejections.append(result["rejection"])
         downloaded.update({"items": items, "rejections": rejections,
@@ -403,14 +408,31 @@ def _stage_convert(args: argparse.Namespace, cp: dict[str, Any]) -> None:
     if not isinstance(acquired, dict):
         acquired = {"schema_version": "1.0", "records": [], "rejections": []}
     records: list[dict[str, Any]] = [x for x in acquired.get("records") or [] if isinstance(x, dict)]
-    rejections: list[dict[str, Any]] = [x for x in acquired.get("rejections") or [] if isinstance(x, dict)]
-    # Preserve download rejections for the audit report, but do not duplicate them.
+    downloaded_keys = {str(x.get("candidate_key")) for x in downloaded.get("items") or []
+                       if isinstance(x, dict) and x.get("candidate_key")}
+    record_keys = {str(r.get("source_id")) + "/" + str(r.get("source_candidate_id")) for r in records}
+    # Preserve earlier conversion/validation rejections, but drop stale download
+    # failures whose candidate is now downloaded or already in the registry.
+    rejections: list[dict[str, Any]] = []
+    for rej in acquired.get("rejections") or []:
+        if not isinstance(rej, dict):
+            continue
+        key = str(rej.get("source_id")) + "/" + str(rej.get("source_candidate_id"))
+        if rej.get("download_status") == "download_failed" and (key in downloaded_keys or key in record_keys):
+            continue
+        rejections.append(rej)
     seen_rej = {(str(x.get("source_id")), str(x.get("source_candidate_id"))) for x in rejections}
     for rej in downloaded.get("rejections") or []:
+        if not isinstance(rej, dict):
+            continue
         key = (str(rej.get("source_id")), str(rej.get("source_candidate_id")))
-        if key not in seen_rej:
-            rejections.append(rej)
-            seen_rej.add(key)
+        if key in seen_rej:
+            continue
+        if rej.get("download_status") == "download_failed" and (
+                str(rej.get("source_id")) + "/" + str(rej.get("source_candidate_id"))) in record_keys:
+            continue
+        rejections.append(rej)
+        seen_rej.add(key)
     previous = _base_previous_records(args.release_tag)
     used_asset_ids, used_vehicle_ids, used_filenames = _record_asset_id_set(previous + records)
     by_key = {str(c.get("source_id")) + "/" + str(c.get("source_candidate_id")): c
