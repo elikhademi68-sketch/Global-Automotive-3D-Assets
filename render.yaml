@@ -1,0 +1,39 @@
+# Render Blueprint — same-origin OBD-II diagnostics backend + PWA.
+# This prepares a production HTTPS service; deploying it requires the user's
+# Render account/approval. No secret values are stored here: sync:false prompts
+# for values in Render. The static page is served by the same service at
+# /OBD_DIAGNOSTICS_PREP/app/index.html, and /api/* + /ws/health are same-origin.
+services:
+  - type: web
+    name: obd-ai-diagnostics
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: AI_PROVIDER_PRIORITY
+        value: "openai,gemini,anthropic,groq,openrouter"
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: API_ACCESS_TOKEN
+        sync: false
+      - key: AI_KEYLESS_PROVIDERS
+        value: "pollinations-classic,llm7"
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: BRAVE_SEARCH_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

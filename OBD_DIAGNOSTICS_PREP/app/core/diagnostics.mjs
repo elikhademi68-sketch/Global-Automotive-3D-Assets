@@ -131,9 +131,9 @@ export function evidenceConfidence({
   score += Math.min(0.06, Math.max(0, Number(liveSamples) || 0) * 0.01);
   if (anomalies > 0) score += 0.02;
   score -= Math.min(0.2, contradicting * 0.05);
-  if (confirmed) score = Math.max(score, 0.95);
+  if (confirmed) score = 0.95;
   else score = Math.min(score, 0.85);
-  score = Math.max(0.05, Math.min(confirmed ? 1 : 0.85, round2(score)));
+  score = Math.max(0.05, Math.min(0.95, round2(score)));
   return {
     score,
     model: DIAGNOSTIC_MODELS.confidence,
@@ -311,7 +311,7 @@ export function sensorPlausibilityChecks(live = {}, { anomalies = [] } = {}) {
     return { model: 'sensor-plausibility-v1', checks: [], note: 'No live numeric samples are available; no plausibility check is invented.' };
   }
   const coolant = liveValue(live, '05');
-  if (coolant != null && (coolant < -40 || coolant > 150)) add('plaus-coolant-range', 'Coolant temperature is outside a broad generic range', 'caution', `Reported coolant temperature is ${coolant} °C; outside the broad -40…150 °C generic range. Check sensor/wiring and compare with ambient/engine state.`, 'Broad generic range only; not an OEM limit.', ['05']);
+  if (coolant != null && (coolant < -40 || coolant > 115)) add('plaus-coolant-range', 'Coolant temperature is outside a broad generic range', 'caution', `Reported coolant temperature is ${coolant} °C; outside the broad -40…115 °C generic range. Check sensor/wiring and compare with ambient/engine state.`, 'Broad generic range only; not an OEM limit.', ['05']);
   const intake = liveValue(live, '0F');
   if (intake != null && (intake < -40 || intake > 120)) add('plaus-intake-range', 'Intake air temperature is outside a broad generic range', 'caution', `Reported intake air temperature is ${intake} °C; outside the broad -40…120 °C generic range.`, 'Broad generic range only; not an OEM limit.', ['0F']);
   const rpm = liveValue(live, '0C');

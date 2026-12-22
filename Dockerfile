@@ -17,5 +17,7 @@ RUN npm run build
 ENV PORT=8080
 ENV HOST=0.0.0.0
 EXPOSE 8080
+STOPSIGNAL SIGTERM
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 CMD node -e "const http=require('http'); http.get({host:'127.0.0.1',port:process.env.PORT||8080,path:'/api/health'}, r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"
 USER node
 CMD ["node", "OBD_DIAGNOSTICS_PREP/app/server.mjs"]

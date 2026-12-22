@@ -802,7 +802,7 @@ export function mountUi(session, roots = {}, runtime = {}) {
   function providerTone(status) {
     if (['ok', 'AI_PROVIDER_OK', 'KNOWLEDGE_PROVIDER_OK'].includes(status)) return 'ok';
     if (['rate_limited', 'blocked', 'degraded', 'configured_not_probed'].includes(status)) return 'warn';
-    if (['error', 'timeout', 'AI_INVALID_RESPONSE', 'AI_TURNSTILE_REQUIRED', 'KNOWLEDGE_PROVIDER_ERROR', 'KNOWLEDGE_INVALID_RESPONSE', 'KNOWLEDGE_TIMEOUT'].includes(status)) return 'err';
+    if (['error', 'timeout', 'auth_error', 'AI_INVALID_RESPONSE', 'AI_TURNSTILE_REQUIRED', 'KNOWLEDGE_PROVIDER_ERROR', 'KNOWLEDGE_INVALID_RESPONSE', 'KNOWLEDGE_TIMEOUT'].includes(status)) return 'err';
     return 'info';
   }
 

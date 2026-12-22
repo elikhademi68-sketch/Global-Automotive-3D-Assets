@@ -8,7 +8,7 @@
 
 export const PREFS_STORAGE_KEY = 'g3d.obd.ai.preferences.v1';
 export const THEME_VALUES = ['dark', 'light', 'system'];
-export const AI_PROVIDERS = ['keyless', 'openai', 'openrouter', 'groq', 'custom'];
+export const AI_PROVIDERS = ['keyless', 'openai', 'gemini', 'anthropic', 'groq', 'openrouter', 'custom'];
 
 export function defaultPreferences() {
   return {

@@ -95,10 +95,11 @@ export function providerConfigured(provider, env = process.env) {
 export function providerRegistry(env = process.env) {
   return KEYED_PROVIDER_IDS.map((id) => {
     const p = KEYED_PROVIDERS[id];
+    const baseUrl = p.baseUrl || (p.id === 'openai' ? (env.AI_BASE_URL || p.baseUrl) : null);
     return {
       id: p.id, name: p.name, protocol: p.protocol,
-      baseUrl: p.baseUrl || (p.id === 'openai' ? (env.AI_BASE_URL || p.baseUrl) : null),
-      host: (() => { try { return new URL(p.baseUrl || env.AI_BASE_URL || p.baseUrl || 'https://invalid').hostname; } catch (err) { return null; } })(),
+      baseUrl,
+      host: (() => { if (!baseUrl) return null; try { return new URL(baseUrl).hostname; } catch (err) { return null; } })(),
       defaultModel: p.defaultModel,
       keyEnv: p.keyEnv,
       configured: providerConfigured(p, env),

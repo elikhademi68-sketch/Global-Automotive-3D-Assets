@@ -1,0 +1,47 @@
+name: OBD Phase 4 container build check
+
+on:
+  push:
+    branches: [workstream/obd-ai-diagnostics-prep, phase4/obd-production-activation]
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "package.json"
+      - "scripts/**"
+      - "OBD_DIAGNOSTICS_PREP/**"
+      - "tests/obd_product/**"
+      - ".github/workflows/obd_phase4_container.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.ref }}
+
+      - name: Build the production image
+        run: docker build -t obd-ai-diagnostics:ci .
+
+      - name: Start the container and verify health + PWA/WebSocket configuration
+        run: |
+          set -e
+          docker run -d --name obd-ci -p 8080:8080 -e PORT=8080 -e HOST=0.0.0.0 obd-ai-diagnostics:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/api/health -o /tmp/health.json; then break; fi
+            sleep 1
+          done
+          test -s /tmp/health.json
+          node -e "const h=require('/tmp/health.json'); if(!h.ok||h.version!=='4.0.0') process.exit(1); if(!h.features.pwa.serviceWorker||h.features.realtime.webSocketPath!=='/ws/health') process.exit(1); console.log('CONTAINER HEALTH OK:', h.version, 'apiAuthConfigured=' + h.apiAuthConfigured);"
+          curl -fsS -I http://127.0.0.1:8080/OBD_DIAGNOSTICS_PREP/app/index.html | head -n 5
+          curl -fsS -I http://127.0.0.1:8080/OBD_DIAGNOSTICS_PREP/app/manifest.webmanifest | head -n 5
+          curl -fsS -I http://127.0.0.1:8080/OBD_DIAGNOSTICS_PREP/app/sw.js | head -n 5
+          docker logs --tail 40 obd-ci
+          docker rm -f obd-ci
