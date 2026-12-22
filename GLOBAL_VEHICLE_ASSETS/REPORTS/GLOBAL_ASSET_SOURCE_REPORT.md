@@ -1,34 +1,97 @@
 # Global Asset Source Report
 
-Generated: 2026-12-22T11:01:59Z
+Generated: 2026-12-22T12:17:54Z
 
 ## Acquisition sources
 
-| Source | URL | Used | Licence/evidence | Models acquired |
-| --- | --- | --- | --- | ---: |
-| cadusr-obd-car-models | https://github.com/cadusr/obd-car-models | True | Per-model CC licences in catalog.json; README states third-party CC BY / CC BY-SA / CC0 / CC BY-NC / CC BY-NC-SA. | 175 |
-| ibnuyahya-pack1 | https://github.com/ibnuyahya/sim-models-pack1 | True | CREDITS.md gives each model's own CC licence, creator and Sketchfab source; README lists Indonesian vehicles. | 37 |
-| ibnuyahya-pack2 | https://github.com/ibnuyahya/sim-models-pack2 | True | CREDITS.md gives each model's own CC/MIT/ Apache licence, creator and Sketchfab source; README lists OpenX/global vehicles. | 40 |
-| ahnuchen-auto-atlas | https://github.com/ahnuchen/auto-atlas | True | src/data/models.ts declares Tesla Model 3 2018 CC BY 4.0 with Sketchfab source; BMW duplicate/Chery unverified licence not acquired. | 1 |
-| kayquer-rally-cars | https://github.com/kayquer/rally-cars-low-poly-3d-models | True | README/LICENSE state CC0 1.0 and explicitly say all cars/brands/names are fictional; classified CONCEPT_VEHICLE. | 89 |
+| Source | URL | Used | Licence/evidence | Models acquired | Health |
+| --- | --- | --- | --- | ---: | --- |
+| ibnuyahya-pack1 | https://github.com/ibnuyahya/sim-models-pack1 | True | CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded. | 37 | ok |
+| ibnuyahya-pack2 | https://github.com/ibnuyahya/sim-models-pack2 | True | CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded. | 40 | ok |
+| ahnuchen-auto-atlas | https://github.com/ahnuchen/auto-atlas | True | ahnuchen/auto-atlas src/data/models.ts declares the Tesla Model 3 2018 model CC BY 4.0 and links the Sketchfab source; repository README lists the same model. | 1 | ok |
+| kayquer-rally-cars | https://github.com/kayquer/rally-cars-low-poly-3d-models | True | All 89 are fictional low-poly rally cars; classified CONCEPT_VEHICLE, never counted as real production vehicles. | 89 | ok |
+| github-jeanpx-glb-cars | https://github.com/jeanpx/glb-cars | True | Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none. | 3 | ok |
+| github-harmasctl-3dmodel-car | https://github.com/harmasctl/3dmodel-car | True | Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none. | 2 | ok |
+| github-sebastianvasquezechavarria1234-car-showcase-3d-three-js | https://github.com/sebastianvasquezechavarria1234/car-showcase-3d-three.js | True | Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none. | 1 | ok |
+| github-moizahmad418-aventador-3d-configurator | https://github.com/moizahmad418/aventador-3d-configurator | True | Repository LICENSE is MIT, but README credits tf3dm.com for the model; per-model asset licence is not established, so it stays UNKNOWN_OR_UNVERIFIED. GitHub API license: MIT; LICENSE file(s): LICENSE. | 1 | ok |
+| github-guoxk-me-car-model | https://github.com/guoxk-me/car-model | True | Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none. | 1 | ok |
+| github-adambit27-3d-ferrari-spyder-car-model-glb | https://github.com/adambit27/3D-Ferrari-Spyder-Car-Model-GLB | True | Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none. | 1 | ok |
+| arnayg-redline | https://github.com/ArnayG/redline | False | README/tree list real manufacturer low-poly car shapes built in JavaScript; no exported GLB files and no licence statement observed. | 0 | ok |
+| touhid-shooter-asset-library | https://github.com/Touhid-HZ/shooter-asset-library | True | Repository README/LICENSE states CC0; models are generic low-poly game assets, not real production vehicles. | 24 | ok |
+| tevy-dev | https://tevy.dev | True | tevy.dev README: Models CC0 1.0 for any use. | 2 | ok |
+| khronos-gltf-sample-assets | https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar | True | Models/ToyCar/LICENSE.md: all model files are CC0-1.0; metadocumentation is CC-BY-4.0; this model is a Toy Car, generic, not a real production vehicle. | 1 | ok |
+| github-noidex0-fh6-model-tools | https://github.com/noidex0/fh6-model-tools | False | GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. | 0 | ok |
+| github-bomberman30-advance3d-for-cardputer-zero | https://github.com/bomberman30/Advance3D-for-Cardputer-Zero | False | GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB. | 0 | ok |
+| github-joegaffey-car-model-workbench | https://github.com/joegaffey/car-model-workbench | False | GitHub API reports repository license Apache-2.0; tree contains LICENSE-APACHE, LICENSE-MIT. Repository-level license is used as per-file evidence for this discovered GLB. | 0 | ok |
+| github-salochi-oth-car-toolkit | https://github.com/Salochi/oth-car-toolkit | False | GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB. | 0 | ok |
+| github-koenhendriks-tesla-model-extractor | https://github.com/koenhendriks/tesla-model-extractor | False | GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. | 0 | ok |
+| github-kayquer-kit-cidade-lowpoly | https://github.com/kayquer/kit-cidade-lowpoly | True | GitHub API reports repository license CC0-1.0; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB. | 1 | ok |
+| github-lingziyu186-coder-tidal-drive | https://github.com/lingziyu186-coder/Tidal-drive | False | GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE.md, LICENSE_SCOPE.md. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. | 0 | ok |
+| github-tiagoagueda-opengfx3d | https://github.com/tiagoagueda/OpenGFX3D | True | GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. | 3 | ok |
+| github-lincheoll-3d-card-generator | https://github.com/lincheoll/3d-card-generator | False | GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB. | 0 | ok |
+| github-supercar3d-supercar-3d-asssets | https://github.com/supercar3d/supercar_3D_asssets | False | GitHub API license: none; LICENSE files in tree: advanced/ferrari/Purosangue-2023/license.txt, advanced/lamborghini/lanzador-2023/license.txt, advanced/mclaren/elva-2021/license.txt, basic/bmw/m2/license.txt, basic/bmw/m3/license.txt, basic/bmw/m4/license.txt, basic/bmw/m5/license.txt, basic/ferrari/F1-2019/license.txt, basic/ferrari/P45/license.txt, basic/ferrari/Purosangue-2023/license.txt, basic/ferrari/SF90-2023/license.txt, basic/ferrari/cilindri/license.txt, basic/ferrari/f40/license.txt, basic/ferrari/f430/license.txt, basic/ferrari/f488/license.txt, basic/ferrari/f812/license.txt, basic/ferrari/laferrari/license.txt, basic/ferrari/roma-2020/license.txt, basic/ferrari/sf90/license.txt, basic/ferrari/sp38/license.txt, basic/lamborghini/aventador/license.txt, basic/lamborghini/estoque-2008/license.txt, basic/lamborghini/ferzor/license.txt, basic/lamborghini/gallardo/license.txt, basic/lamborghini/huracan/license.txt, basic/lamborghini/lanzador-2023/license.txt, basic/lamborghini/revuelto/license.txt, basic/lamborghini/temerario/license.txt, basic/lamborghini/urus-2019/license.txt, basic/lamborghini/urus-2025/license.txt, basic/mclaren/570s-2016/license.txt, basic/mclaren/artura-2023/license.txt, basic/mclaren/elva-2021/license.txt, basic/mclaren/f1lm/license.txt, basic/mclaren/gt-2020/license.txt, basic/porsche/nine11/license.txt. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. | 0 | ok |
+| github-bagiolanang7890-sketch-supercar-3d-assets | https://github.com/bagiolanang7890-sketch/supercar-3d-assets | False | GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. | 0 | ok |
+| github-abhiraj747singh-geargrab | https://github.com/abhiraj747singh/GearGrab | False | GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. | 0 | ok |
+| github-gundlururajasekhar-raja-3d-car-race-game | https://github.com/GundluruRajasekhar/RAJA-3D-CAR-RACE-GAME | False | GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. | 0 | ok |
+| github-coopercodes-bmwglb | https://github.com/coopercodes/bmwGLB | False | GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. | 0 | ok |
+| github-hadikachmar-bmwm3glb | https://github.com/HadiKachmar/bmwm3glb | False | GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. | 0 | ok |
+| github-khushveer007-bmw-m70b50-engine-explorer | https://github.com/khushveer007/bmw-m70b50-engine-explorer | False | GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. | 0 | ok |
+| github-crimson-coral-x-handtrack-3d-showroom | https://github.com/Crimson-Coral-X/handtrack-3d-showroom | False | GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. | 0 | ok |
+| github-12goodmorning98-png-stickman-3d-demo | https://github.com/12goodmorning98-png/stickman-3d-demo | True | GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. | 1 | ok |
+| nhtsa_vpic | https://vpic.nhtsa.dot.gov/api/ | False | NHTSA vPIC API is used for vehicle catalog metadata only; HTTP 403 is a source-health error, not missing coverage. | 0 | degraded |
+| cadusr-obd-car-models |  | True | Record-level licence evidence preserved from the previous manifest. | 175 | ok |
 
 ## Automated discovery queries
 
-GitHub repository queries run: **10**.
+GitHub repository queries logged: **7**.
 Hugging Face datasets returned: **2**.
 Sketchfab downloadable-car total reported: **None**.
-Wikimedia Commons hits: **0**.
 
-## Candidate sources not acquired
+## Candidate sources not acquired or queued
 
-- `jeanpx/glb-cars` — candidate_not_acquired: 4 real-brand GLBs (Audi Q7, Lamborghini Gallardo, Chevrolet Corvette ZR1 x2) but repository states no licence.
-- `harmasctl/3dmodel-car` — candidate_not_acquired: BMW 1M and BMW M4 F82 GLBs, but no licence file or README licence statement.
-- `moizahmad418/aventador-3d-configurator` — candidate_not_acquired: MIT repository licence, but README says model files came from tf3dm.com; per-model asset licence not established.
-- `sebastianvasquezechavarria1234/car-showcase-3d-three.js` — candidate_not_acquired: Ford Mustang GT3-77 GLB; no licence stated.
-- `Touhid-HZ/shooter-asset-library` — candidate_not_acquired_bulk: CC0 library with 480 generic low-poly vehicles; kept separate from real production vehicles and not bulk-downloaded in this run.
+- `ArnayG/redline` — discovered_not_acquired: 53 real manufacturer names are JavaScript shape definitions, not exported GLBs; licence not stated and executing JS geometry builders is not a reliable standard-library conversion.
+- `iruizsalinas/tevy` — acquired_via_tevy_dev_catalogue: README says models are CC0 1.0 for any use and assets are published on tevy.dev (not in git); vehicle-like slugs are acquired from the pinned v2 lod0.glb URLs.
+- `Touhid-HZ/shooter-asset-library` — acquired_generic_subset: CC0 library; vehicle-like GLBs are acquired as GENERIC_VEHICLE, never counted as real production vehicles.
+- `arnayg-redline-notes` — queue: Coverage queue item: converting JavaScript car shapes to verified GLBs needs an evidence-preserving converter; remains a documented gap.
+- `tevy-dev` — discovered_and_acquired_subset: All models are CC0 1.0; vehicle-like slugs from the sitemap are acquired with pinned v2 lod0.glb URLs; generic, not real.
+- `KhronosGroup/glTF-Sample-Assets` — acquired_single_generic_asset: ToyCar model files are CC0-1.0 per Models/ToyCar/LICENSE.md; generic toy car, not real.
+- `github dynamic discovery` — queue: Additional repositories discovered through GitHub search are queued and acquired only when license and vehicle evidence pass; coverage queue remains open.
 
-## Source status
+## Source health
 
-- Poly Haven API — checked: models API available; mostly props/environments, no production car catalogue found in this run.
-- Poly Pizza — api_key_required_or_not_automated: public site/library investigated; no unauthenticated bulk acquisition adapter added in this run.
-- Poly Haven / ambientCG / Blend Swap / CGTrader / TurboSquid / Sketchfab / Free3D / Hum3D / GrabCAD / TraceParts / 3Dfindit / SketchUp 3D Warehouse / OEM portals — reviewed_in_milestone_1_or_candidate_only: licence or login checks required before redistribution; not counted as acquired.
+| Source | Health | 403 observed | Treated as missing | Evidence |
+| --- | --- | --- | --- | --- |
+| ibnuyahya-pack1 | ok | False | False | CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded. |
+| ibnuyahya-pack2 | ok | False | False | CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded. |
+| ahnuchen-auto-atlas | ok | False | False | ahnuchen/auto-atlas src/data/models.ts declares the Tesla Model 3 2018 model CC BY 4.0 and links the Sketchfab source; repository README lists the same model. |
+| kayquer-rally-cars | ok | False | False | All 89 are fictional low-poly rally cars; classified CONCEPT_VEHICLE, never counted as real production vehicles. |
+| github-jeanpx-glb-cars | ok | False | False | Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none. |
+| github-harmasctl-3dmodel-car | ok | False | False | Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none. |
+| github-sebastianvasquezechavarria1234-car-showcase-3d-three-js | ok | False | False | Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none. |
+| github-moizahmad418-aventador-3d-configurator | ok | False | False | Repository LICENSE is MIT, but README credits tf3dm.com for the model; per-model asset licence is not established, so it stays UNKNOWN_OR_UNVERIFIED. GitHub API license: MIT; LICENSE file(s): LICENSE. |
+| github-guoxk-me-car-model | ok | False | False | Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none. |
+| github-adambit27-3d-ferrari-spyder-car-model-glb | ok | False | False | Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none. |
+| arnayg-redline | ok | False | False | README/tree list real manufacturer low-poly car shapes built in JavaScript; no exported GLB files and no licence statement observed. |
+| touhid-shooter-asset-library | ok | False | False | Repository README/LICENSE states CC0; models are generic low-poly game assets, not real production vehicles. |
+| tevy-dev | ok | False | False | tevy.dev README: Models CC0 1.0 for any use. |
+| khronos-gltf-sample-assets | ok | False | False | Models/ToyCar/LICENSE.md: all model files are CC0-1.0; metadocumentation is CC-BY-4.0; this model is a Toy Car, generic, not a real production vehicle. |
+| github-noidex0-fh6-model-tools | ok | False | False | GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. |
+| github-bomberman30-advance3d-for-cardputer-zero | ok | False | False | GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB. |
+| github-joegaffey-car-model-workbench | ok | False | False | GitHub API reports repository license Apache-2.0; tree contains LICENSE-APACHE, LICENSE-MIT. Repository-level license is used as per-file evidence for this discovered GLB. |
+| github-salochi-oth-car-toolkit | ok | False | False | GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB. |
+| github-koenhendriks-tesla-model-extractor | ok | False | False | GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. |
+| github-kayquer-kit-cidade-lowpoly | ok | False | False | GitHub API reports repository license CC0-1.0; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB. |
+| github-lingziyu186-coder-tidal-drive | ok | False | False | GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE.md, LICENSE_SCOPE.md. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. |
+| github-tiagoagueda-opengfx3d | ok | False | False | GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. |
+| github-lincheoll-3d-card-generator | ok | False | False | GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB. |
+| github-supercar3d-supercar-3d-asssets | ok | False | False | GitHub API license: none; LICENSE files in tree: advanced/ferrari/Purosangue-2023/license.txt, advanced/lamborghini/lanzador-2023/license.txt, advanced/mclaren/elva-2021/license.txt, basic/bmw/m2/license.txt, basic/bmw/m3/license.txt, basic/bmw/m4/license.txt, basic/bmw/m5/license.txt, basic/ferrari/F1-2019/license.txt, basic/ferrari/P45/license.txt, basic/ferrari/Purosangue-2023/license.txt, basic/ferrari/SF90-2023/license.txt, basic/ferrari/cilindri/license.txt, basic/ferrari/f40/license.txt, basic/ferrari/f430/license.txt, basic/ferrari/f488/license.txt, basic/ferrari/f812/license.txt, basic/ferrari/laferrari/license.txt, basic/ferrari/roma-2020/license.txt, basic/ferrari/sf90/license.txt, basic/ferrari/sp38/license.txt, basic/lamborghini/aventador/license.txt, basic/lamborghini/estoque-2008/license.txt, basic/lamborghini/ferzor/license.txt, basic/lamborghini/gallardo/license.txt, basic/lamborghini/huracan/license.txt, basic/lamborghini/lanzador-2023/license.txt, basic/lamborghini/revuelto/license.txt, basic/lamborghini/temerario/license.txt, basic/lamborghini/urus-2019/license.txt, basic/lamborghini/urus-2025/license.txt, basic/mclaren/570s-2016/license.txt, basic/mclaren/artura-2023/license.txt, basic/mclaren/elva-2021/license.txt, basic/mclaren/f1lm/license.txt, basic/mclaren/gt-2020/license.txt, basic/porsche/nine11/license.txt. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. |
+| github-bagiolanang7890-sketch-supercar-3d-assets | ok | False | False | GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. |
+| github-abhiraj747singh-geargrab | ok | False | False | GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. |
+| github-gundlururajasekhar-raja-3d-car-race-game | ok | False | False | GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. |
+| github-coopercodes-bmwglb | ok | False | False | GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. |
+| github-hadikachmar-bmwm3glb | ok | False | False | GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. |
+| github-khushveer007-bmw-m70b50-engine-explorer | ok | False | False | GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. |
+| github-crimson-coral-x-handtrack-3d-showroom | ok | False | False | GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. |
+| github-12goodmorning98-png-stickman-3d-demo | ok | False | False | GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. |
+| nhtsa_vpic | degraded | True | False | NHTSA vPIC API is used for vehicle catalog metadata only; HTTP 403 is a source-health error, not missing coverage. |
+| cadusr-obd-car-models | ok | False | False | Record-level licence evidence preserved from the previous manifest. |

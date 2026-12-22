@@ -1,15 +1,26 @@
 # Global GLB Quality Report
 
-Generated: 2026-12-22T11:01:59Z
+Generated: 2026-12-22T12:17:54Z
 
-- Validated GLB files: **342**
+- Validated GLB files: **383**
 - Complete real: **137**
-- Partial real: **93**
-- Generic: **23**; Concept/fictional: **89**
+- Partial real: **102**
+- Generic: **55**; Concept/fictional: **89**
 - Low-poly real tag: **18**; Game-ready tag: **25**
 - X-Ray Ready: **0** (internal parts not separated yet)
-- Verified bytes: **332398412**
+- Verified bytes: **550373424**
+- Phase 2 new real Complete/Partial: **0** / **9**
 
+## Quality grades
+
+| Grade | Models |
+| --- | ---: |
+| good | 13 |
+| low | 28 |
+| not_scored_legacy | 342 |
+
+Strict Complete checks require GLB validity, >=1000 triangles, plausible car bounding box,
+body/bodywork, wheels/tires, major exterior parts, textures/materials and render budget.
 `x_ray_ready` is false for every file; no hollow model is claimed X-Ray Ready.
 
-See `global_quality_report.json` for every file's triangle/mesh/material/texture/bounds values.
+See `global_quality_report.json` for every file's triangle/mesh/material/texture/bounds and strict checks.

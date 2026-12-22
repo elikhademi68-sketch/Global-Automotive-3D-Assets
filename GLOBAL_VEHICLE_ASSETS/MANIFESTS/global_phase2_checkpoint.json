@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "release_tag": "global-vehicle-glb-v2",
+  "stages": {
+    "discover": {
+      "status": "completed",
+      "completed_on": "2026-12-22T12:17:40Z",
+      "detail": {
+        "raw_candidates": 257,
+        "sources": 32
+      }
+    },
+    "identify": {
+      "status": "completed",
+      "completed_on": "2026-12-22T12:17:40Z",
+      "detail": {
+        "identified": 90,
+        "skipped_existing": 167,
+        "skipped": 0
+      }
+    },
+    "license": {
+      "status": "completed",
+      "completed_on": "2026-12-22T12:17:40Z",
+      "detail": {
+        "licensed": 90,
+        "rejected": 0,
+        "by_license_group": {
+          "UNKNOWN_OR_UNVERIFIED": 14,
+          "COMMERCIAL_ALLOWED": 76
+        }
+      }
+    },
+    "acquire": {
+      "status": "completed",
+      "completed_on": "2026-12-22T12:17:47Z",
+      "detail": {
+        "downloaded": 42,
+        "rejections": 48
+      }
+    },
+    "convert": {
+      "status": "completed",
+      "completed_on": "2026-12-22T12:17:48Z",
+      "detail": {
+        "records": 42,
+        "rejections": 48
+      }
+    },
+    "dedupe": {
+      "status": "completed",
+      "completed_on": "2026-12-22T12:17:48Z",
+      "detail": {
+        "accepted": 41,
+        "duplicates": 1
+      }
+    },
+    "validate": {
+      "status": "completed",
+      "completed_on": "2026-12-22T12:17:49Z",
+      "detail": {
+        "validated": 41,
+        "rejected": 48,
+        "verified_bytes": 217975012
+      }
+    },
+    "classify": {
+      "status": "completed",
+      "completed_on": "2026-12-22T12:17:49Z",
+      "detail": {
+        "previous": 342,
+        "new": 41,
+        "total": 383
+      }
+    },
+    "index": {
+      "status": "completed",
+      "completed_on": "2026-12-22T12:17:49Z",
+      "detail": {
+        "vehicles": 383,
+        "real": 239,
+        "complete_real": 137,
+        "partial_real": 102,
+        "generic": 55,
+        "concept": 89,
+        "commercial_allowed": 303,
+        "non_commercial_only": 67,
+        "unknown_or_unverified": 13,
+        "x_ray_ready": 0
+      }
+    },
+    "release": {
+      "status": "completed",
+      "completed_on": "2026-12-22T12:17:49Z",
+      "detail": {
+        "v1_assets": 167,
+        "v2_assets": 41,
+        "uploads": 41
+      }
+    },
+    "report": {
+      "status": "completed",
+      "completed_on": "2026-12-22T12:17:54Z",
+      "detail": {
+        "records": 383,
+        "new_real": 9,
+        "missing": 3965
+      }
+    },
+    "finalize": {
+      "status": "completed",
+      "completed_on": "2026-12-22T12:18:18Z",
+      "detail": {
+        "phase_complete": true,
+        "ci_status": "passed"
+      }
+    }
+  },
+  "processed": {},
+  "failed": {},
+  "updated_on": "2026-12-22T12:18:18Z"
+}

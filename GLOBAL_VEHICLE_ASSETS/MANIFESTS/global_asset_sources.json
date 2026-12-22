@@ -1,44 +1,1324 @@
 {
   "schema_version": "1.0",
-  "generated_on": "2026-12-22T11:01:59Z",
+  "generated_on": "2026-12-22T12:17:54Z",
   "acquisition_sources": [
-    {
-      "source_id": "cadusr-obd-car-models",
-      "url": "https://github.com/cadusr/obd-car-models",
-      "acquisition_used": true,
-      "license_evidence": "Per-model CC licences in catalog.json; README states third-party CC BY / CC BY-SA / CC0 / CC BY-NC / CC BY-NC-SA.",
-      "acquired_models": 175
-    },
     {
       "source_id": "ibnuyahya-pack1",
       "url": "https://github.com/ibnuyahya/sim-models-pack1",
       "acquisition_used": true,
-      "license_evidence": "CREDITS.md gives each model's own CC licence, creator and Sketchfab source; README lists Indonesian vehicles.",
-      "acquired_models": 37
+      "license_evidence": "CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded.",
+      "acquired_models": 37,
+      "health_status": "ok"
     },
     {
       "source_id": "ibnuyahya-pack2",
       "url": "https://github.com/ibnuyahya/sim-models-pack2",
       "acquisition_used": true,
-      "license_evidence": "CREDITS.md gives each model's own CC/MIT/ Apache licence, creator and Sketchfab source; README lists OpenX/global vehicles.",
-      "acquired_models": 40
+      "license_evidence": "CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded.",
+      "acquired_models": 40,
+      "health_status": "ok"
     },
     {
       "source_id": "ahnuchen-auto-atlas",
       "url": "https://github.com/ahnuchen/auto-atlas",
       "acquisition_used": true,
-      "license_evidence": "src/data/models.ts declares Tesla Model 3 2018 CC BY 4.0 with Sketchfab source; BMW duplicate/Chery unverified licence not acquired.",
-      "acquired_models": 1
+      "license_evidence": "ahnuchen/auto-atlas src/data/models.ts declares the Tesla Model 3 2018 model CC BY 4.0 and links the Sketchfab source; repository README lists the same model.",
+      "acquired_models": 1,
+      "health_status": "ok"
     },
     {
       "source_id": "kayquer-rally-cars",
       "url": "https://github.com/kayquer/rally-cars-low-poly-3d-models",
       "acquisition_used": true,
-      "license_evidence": "README/LICENSE state CC0 1.0 and explicitly say all cars/brands/names are fictional; classified CONCEPT_VEHICLE.",
-      "acquired_models": 89
+      "license_evidence": "All 89 are fictional low-poly rally cars; classified CONCEPT_VEHICLE, never counted as real production vehicles.",
+      "acquired_models": 89,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-jeanpx-glb-cars",
+      "url": "https://github.com/jeanpx/glb-cars",
+      "acquisition_used": true,
+      "license_evidence": "Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none.",
+      "acquired_models": 3,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-harmasctl-3dmodel-car",
+      "url": "https://github.com/harmasctl/3dmodel-car",
+      "acquisition_used": true,
+      "license_evidence": "Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none.",
+      "acquired_models": 2,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-sebastianvasquezechavarria1234-car-showcase-3d-three-js",
+      "url": "https://github.com/sebastianvasquezechavarria1234/car-showcase-3d-three.js",
+      "acquisition_used": true,
+      "license_evidence": "Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none.",
+      "acquired_models": 1,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-moizahmad418-aventador-3d-configurator",
+      "url": "https://github.com/moizahmad418/aventador-3d-configurator",
+      "acquisition_used": true,
+      "license_evidence": "Repository LICENSE is MIT, but README credits tf3dm.com for the model; per-model asset licence is not established, so it stays UNKNOWN_OR_UNVERIFIED. GitHub API license: MIT; LICENSE file(s): LICENSE.",
+      "acquired_models": 1,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-guoxk-me-car-model",
+      "url": "https://github.com/guoxk-me/car-model",
+      "acquisition_used": true,
+      "license_evidence": "Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none.",
+      "acquired_models": 1,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-adambit27-3d-ferrari-spyder-car-model-glb",
+      "url": "https://github.com/adambit27/3D-Ferrari-Spyder-Car-Model-GLB",
+      "acquisition_used": true,
+      "license_evidence": "Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none.",
+      "acquired_models": 1,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "arnayg-redline",
+      "url": "https://github.com/ArnayG/redline",
+      "acquisition_used": false,
+      "license_evidence": "README/tree list real manufacturer low-poly car shapes built in JavaScript; no exported GLB files and no licence statement observed.",
+      "acquired_models": 0,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "touhid-shooter-asset-library",
+      "url": "https://github.com/Touhid-HZ/shooter-asset-library",
+      "acquisition_used": true,
+      "license_evidence": "Repository README/LICENSE states CC0; models are generic low-poly game assets, not real production vehicles.",
+      "acquired_models": 24,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "tevy-dev",
+      "url": "https://tevy.dev",
+      "acquisition_used": true,
+      "license_evidence": "tevy.dev README: Models CC0 1.0 for any use.",
+      "acquired_models": 2,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "khronos-gltf-sample-assets",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar",
+      "acquisition_used": true,
+      "license_evidence": "Models/ToyCar/LICENSE.md: all model files are CC0-1.0; metadocumentation is CC-BY-4.0; this model is a Toy Car, generic, not a real production vehicle.",
+      "acquired_models": 1,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-noidex0-fh6-model-tools",
+      "url": "https://github.com/noidex0/fh6-model-tools",
+      "acquisition_used": false,
+      "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "acquired_models": 0,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-bomberman30-advance3d-for-cardputer-zero",
+      "url": "https://github.com/bomberman30/Advance3D-for-Cardputer-Zero",
+      "acquisition_used": false,
+      "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
+      "acquired_models": 0,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-joegaffey-car-model-workbench",
+      "url": "https://github.com/joegaffey/car-model-workbench",
+      "acquisition_used": false,
+      "license_evidence": "GitHub API reports repository license Apache-2.0; tree contains LICENSE-APACHE, LICENSE-MIT. Repository-level license is used as per-file evidence for this discovered GLB.",
+      "acquired_models": 0,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-salochi-oth-car-toolkit",
+      "url": "https://github.com/Salochi/oth-car-toolkit",
+      "acquisition_used": false,
+      "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
+      "acquired_models": 0,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-koenhendriks-tesla-model-extractor",
+      "url": "https://github.com/koenhendriks/tesla-model-extractor",
+      "acquisition_used": false,
+      "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "acquired_models": 0,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-kayquer-kit-cidade-lowpoly",
+      "url": "https://github.com/kayquer/kit-cidade-lowpoly",
+      "acquisition_used": true,
+      "license_evidence": "GitHub API reports repository license CC0-1.0; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
+      "acquired_models": 1,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-lingziyu186-coder-tidal-drive",
+      "url": "https://github.com/lingziyu186-coder/Tidal-drive",
+      "acquisition_used": false,
+      "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE.md, LICENSE_SCOPE.md. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "acquired_models": 0,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-tiagoagueda-opengfx3d",
+      "url": "https://github.com/tiagoagueda/OpenGFX3D",
+      "acquisition_used": true,
+      "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "acquired_models": 3,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-lincheoll-3d-card-generator",
+      "url": "https://github.com/lincheoll/3d-card-generator",
+      "acquisition_used": false,
+      "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
+      "acquired_models": 0,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-supercar3d-supercar-3d-asssets",
+      "url": "https://github.com/supercar3d/supercar_3D_asssets",
+      "acquisition_used": false,
+      "license_evidence": "GitHub API license: none; LICENSE files in tree: advanced/ferrari/Purosangue-2023/license.txt, advanced/lamborghini/lanzador-2023/license.txt, advanced/mclaren/elva-2021/license.txt, basic/bmw/m2/license.txt, basic/bmw/m3/license.txt, basic/bmw/m4/license.txt, basic/bmw/m5/license.txt, basic/ferrari/F1-2019/license.txt, basic/ferrari/P45/license.txt, basic/ferrari/Purosangue-2023/license.txt, basic/ferrari/SF90-2023/license.txt, basic/ferrari/cilindri/license.txt, basic/ferrari/f40/license.txt, basic/ferrari/f430/license.txt, basic/ferrari/f488/license.txt, basic/ferrari/f812/license.txt, basic/ferrari/laferrari/license.txt, basic/ferrari/roma-2020/license.txt, basic/ferrari/sf90/license.txt, basic/ferrari/sp38/license.txt, basic/lamborghini/aventador/license.txt, basic/lamborghini/estoque-2008/license.txt, basic/lamborghini/ferzor/license.txt, basic/lamborghini/gallardo/license.txt, basic/lamborghini/huracan/license.txt, basic/lamborghini/lanzador-2023/license.txt, basic/lamborghini/revuelto/license.txt, basic/lamborghini/temerario/license.txt, basic/lamborghini/urus-2019/license.txt, basic/lamborghini/urus-2025/license.txt, basic/mclaren/570s-2016/license.txt, basic/mclaren/artura-2023/license.txt, basic/mclaren/elva-2021/license.txt, basic/mclaren/f1lm/license.txt, basic/mclaren/gt-2020/license.txt, basic/porsche/nine11/license.txt. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "acquired_models": 0,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-bagiolanang7890-sketch-supercar-3d-assets",
+      "url": "https://github.com/bagiolanang7890-sketch/supercar-3d-assets",
+      "acquisition_used": false,
+      "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "acquired_models": 0,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-abhiraj747singh-geargrab",
+      "url": "https://github.com/abhiraj747singh/GearGrab",
+      "acquisition_used": false,
+      "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "acquired_models": 0,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-gundlururajasekhar-raja-3d-car-race-game",
+      "url": "https://github.com/GundluruRajasekhar/RAJA-3D-CAR-RACE-GAME",
+      "acquisition_used": false,
+      "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "acquired_models": 0,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-coopercodes-bmwglb",
+      "url": "https://github.com/coopercodes/bmwGLB",
+      "acquisition_used": false,
+      "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "acquired_models": 0,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-hadikachmar-bmwm3glb",
+      "url": "https://github.com/HadiKachmar/bmwm3glb",
+      "acquisition_used": false,
+      "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "acquired_models": 0,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-khushveer007-bmw-m70b50-engine-explorer",
+      "url": "https://github.com/khushveer007/bmw-m70b50-engine-explorer",
+      "acquisition_used": false,
+      "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "acquired_models": 0,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-crimson-coral-x-handtrack-3d-showroom",
+      "url": "https://github.com/Crimson-Coral-X/handtrack-3d-showroom",
+      "acquisition_used": false,
+      "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "acquired_models": 0,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "github-12goodmorning98-png-stickman-3d-demo",
+      "url": "https://github.com/12goodmorning98-png/stickman-3d-demo",
+      "acquisition_used": true,
+      "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "acquired_models": 1,
+      "health_status": "ok"
+    },
+    {
+      "source_id": "nhtsa_vpic",
+      "url": "https://vpic.nhtsa.dot.gov/api/",
+      "acquisition_used": false,
+      "license_evidence": "NHTSA vPIC API is used for vehicle catalog metadata only; HTTP 403 is a source-health error, not missing coverage.",
+      "acquired_models": 0,
+      "health_status": "degraded"
+    },
+    {
+      "source_id": "cadusr-obd-car-models",
+      "url": "",
+      "acquisition_used": true,
+      "license_evidence": "Record-level licence evidence preserved from the previous manifest.",
+      "acquired_models": 175,
+      "health_status": "ok"
     }
   ],
   "source_discovery": {
+    "generated_on": "2026-12-22T12:17:04Z",
+    "queries": [
+      {
+        "query": "car glb model",
+        "error": null,
+        "repositories": [
+          "noidex0/fh6-model-tools",
+          "bomberman30/Advance3D-for-Cardputer-Zero",
+          "joegaffey/car-model-workbench",
+          "Salochi/oth-car-toolkit"
+        ]
+      },
+      {
+        "query": "vehicle glb model",
+        "error": null,
+        "repositories": [
+          "koenhendriks/tesla-model-extractor",
+          "kayquer/kit-cidade-lowpoly",
+          "lingziyu186-coder/Tidal-drive",
+          "tiagoagueda/OpenGFX3D"
+        ]
+      },
+      {
+        "query": "car 3d model glb",
+        "error": null,
+        "repositories": [
+          "lincheoll/3d-card-generator"
+        ]
+      },
+      {
+        "query": "supercar glb",
+        "error": null,
+        "repositories": [
+          "supercar3d/supercar_3D_asssets",
+          "bagiolanang7890-sketch/supercar-3d-assets",
+          "abhiraj747singh/GearGrab"
+        ]
+      },
+      {
+        "query": "porsche glb",
+        "error": null,
+        "repositories": [
+          "GundluruRajasekhar/RAJA-3D-CAR-RACE-GAME"
+        ]
+      },
+      {
+        "query": "bmw glb",
+        "error": null,
+        "repositories": [
+          "coopercodes/bmwGLB",
+          "HadiKachmar/bmwm3glb",
+          "khushveer007/bmw-m70b50-engine-explorer",
+          "Crimson-Coral-X/handtrack-3d-showroom"
+        ]
+      },
+      {
+        "query": "ferrari glb",
+        "error": null,
+        "repositories": [
+          "12goodmorning98-png/stickman-3d-demo",
+          "kaqo2023-design/ferrari_812_gts.glb"
+        ]
+      }
+    ],
+    "source_errors": [],
+    "notes": [
+      {
+        "source_id": "ibnuyahya-pack1",
+        "repo": "ibnuyahya/sim-models-pack1",
+        "credits_url": "https://raw.githubusercontent.com/ibnuyahya/sim-models-pack1/main/CREDITS.md",
+        "rows": 60,
+        "candidates": 37,
+        "skipped_rows": 23,
+        "skipped_sample": [
+          {
+            "source_id": "ibnuyahya-pack1",
+            "row": "`id_pinisi`",
+            "reason": "non-road, unsupported licence or missing file"
+          },
+          {
+            "source_id": "ibnuyahya-pack1",
+            "row": "`id_kai_cc202`",
+            "reason": "non-road, unsupported licence or missing file"
+          },
+          {
+            "source_id": "ibnuyahya-pack1",
+            "row": "`id_ptdi_n219`",
+            "reason": "non-road, unsupported licence or missing file"
+          },
+          {
+            "source_id": "ibnuyahya-pack1",
+            "row": "`id_garuda_a300`",
+            "reason": "non-road, unsupported licence or missing file"
+          },
+          {
+            "source_id": "ibnuyahya-pack1",
+            "row": "`id_kai_cc201`",
+            "reason": "non-road, unsupported licence or missing file"
+          },
+          {
+            "source_id": "ibnuyahya-pack1",
+            "row": "`id_kai_bb201`",
+            "reason": "non-road, unsupported licence or missing file"
+          },
+          {
+            "source_id": "ibnuyahya-pack1",
+            "row": "`id_kri_martadinata`",
+            "reason": "non-road, unsupported licence or missing file"
+          },
+          {
+            "source_id": "ibnuyahya-pack1",
+            "row": "`id_kri_bung_tomo`",
+            "reason": "non-road, unsupported licence or missing file"
+          },
+          {
+            "source_id": "ibnuyahya-pack1",
+            "row": "`id_kri_golok`",
+            "reason": "non-road, unsupported licence or missing file"
+          },
+          {
+            "source_id": "ibnuyahya-pack1",
+            "row": "`id_jukung_cadik`",
+            "reason": "non-road, unsupported licence or missing file"
+          },
+          {
+            "source_id": "ibnuyahya-pack1",
+            "row": "`id_ri1_737`",
+            "reason": "non-road, unsupported licence or missing file"
+          },
+          {
+            "source_id": "ibnuyahya-pack1",
+            "row": "`id_tniau_c130j`",
+            "reason": "non-road, unsupported licence or missing file"
+          }
+        ],
+        "tree_files": 150
+      },
+      {
+        "source_id": "ibnuyahya-pack2",
+        "repo": "ibnuyahya/sim-models-pack2",
+        "credits_url": "https://raw.githubusercontent.com/ibnuyahya/sim-models-pack2/main/CREDITS.md",
+        "rows": 46,
+        "candidates": 40,
+        "skipped_rows": 6,
+        "skipped_sample": [
+          {
+            "source_id": "ibnuyahya-pack2",
+            "row": "`ph_tall_ship_medium`",
+            "reason": "non-road, unsupported licence or missing file"
+          },
+          {
+            "source_id": "ibnuyahya-pack2",
+            "row": "`ph_tall_ship_large`",
+            "reason": "non-road, unsupported licence or missing file"
+          },
+          {
+            "source_id": "ibnuyahya-pack2",
+            "row": "`sdr_helicopter`",
+            "reason": "non-road, unsupported licence or missing file"
+          },
+          {
+            "source_id": "ibnuyahya-pack2",
+            "row": "`sdr_f15`",
+            "reason": "non-road, unsupported licence or missing file"
+          },
+          {
+            "source_id": "ibnuyahya-pack2",
+            "row": "`sdr_glider`",
+            "reason": "non-road, unsupported licence or missing file"
+          },
+          {
+            "source_id": "ibnuyahya-pack2",
+            "row": "`cesium_drone`",
+            "reason": "non-road, unsupported licence or missing file"
+          }
+        ],
+        "tree_files": 49
+      }
+    ],
+    "dynamic_candidates": 5,
+    "automated_discovery": {
+      "github_search_queries": [
+        {
+          "query": "car glb",
+          "total_count": 110,
+          "top_repositories": [
+            {
+              "full_name": "LearnPrompt/carl-3d-ppt",
+              "html_url": "https://github.com/LearnPrompt/carl-3d-ppt",
+              "description": "Turn any talk into a 100% offline single-file 3D HTML presentation (Three.js + Blender GLB + Style Lock CS-1 + multi-style scenes)",
+              "license": "MIT",
+              "size_kb": 141132,
+              "pushed_at": "2026-12-13T17:06:06Z"
+            },
+            {
+              "full_name": "jiaxiantao/3d-car-viewing",
+              "html_url": "https://github.com/jiaxiantao/3d-car-viewing",
+              "description": "3D 看车交互演示 · Next.js · R3F · Three.js · GLB 部件识别与几何回退",
+              "license": "MIT",
+              "size_kb": 257803,
+              "pushed_at": "2026-10-15T08:47:34Z"
+            },
+            {
+              "full_name": "noidex0/fh6-model-tools",
+              "html_url": "https://github.com/noidex0/fh6-model-tools",
+              "description": "Convert Forza Horizon 6 car models to glTF 2.0 (GLB), OBJ, and DDS. Python 3 stdlib only.",
+              "license": "NOASSERTION",
+              "size_kb": 46,
+              "pushed_at": "2026-07-20T03:02:42Z"
+            },
+            {
+              "full_name": "lukaizj/car-mod-saas",
+              "html_url": "https://github.com/lukaizj/car-mod-saas",
+              "description": "基于 Next.js、React Three Fiber 和 Blender/GLB 工作流的 3D 汽车改装 SaaS 平台",
+              "license": null,
+              "size_kb": 21418,
+              "pushed_at": "2026-08-24T03:22:47Z"
+            },
+            {
+              "full_name": "ahnuchen/auto-atlas",
+              "html_url": "https://github.com/ahnuchen/auto-atlas",
+              "description": "交互式汽车 3D 爆炸图鉴：真实 GLB 车模，支持多车型切换、零件拾取、爆炸→货架布局、日/夜主题，内置 Meshopt 优化管线 | Interactive 3D exploded-view atlas of real car GLB models: part picking, explode-to-shelf slider, day/night themes, Meshopt pipeline.",
+              "license": null,
+              "size_kb": 7814,
+              "pushed_at": "2026-09-15T12:16:45Z"
+            }
+          ]
+        },
+        {
+          "query": "vehicle glb models",
+          "total_count": 11,
+          "top_repositories": [
+            {
+              "full_name": "koenhendriks/tesla-model-extractor",
+              "html_url": "https://github.com/koenhendriks/tesla-model-extractor",
+              "description": "Extract the 3D vehicle models, materials and animations from your own copy of the Tesla app: GLB for Unreal / Blender / any glTF importer, or asset packs for the Tesla View Home Assistant card",
+              "license": "NOASSERTION",
+              "size_kb": 570,
+              "pushed_at": "2026-11-04T09:02:33Z"
+            },
+            {
+              "full_name": "kayquer/kit-cidade-lowpoly",
+              "html_url": "https://github.com/kayquer/kit-cidade-lowpoly",
+              "description": "Low Poly City Kit: 207 free CC0 low poly 3D models in glTF/GLB for city builders (houses, shops, transport, farms, modular roads and terrain, vehicles, street furniture, Brazilian trees), with CNAE building data. Docs in English, Português and Español.",
+              "license": "CC0-1.0",
+              "size_kb": 11427,
+              "pushed_at": "2026-12-09T22:16:25Z"
+            },
+            {
+              "full_name": "Touhid-HZ/shooter-asset-library",
+              "html_url": "https://github.com/Touhid-HZ/shooter-asset-library",
+              "description": "3,300+ free CC0 3D game assets for shooter/FPS games — weapons, characters, enemies, vehicles, city & nature environments. Every model is .glb with a rendered preview and an interactive 3D viewer (GitHub Pages).",
+              "license": "NOASSERTION",
+              "size_kb": 274779,
+              "pushed_at": "2026-11-21T05:25:25Z"
+            },
+            {
+              "full_name": "lingziyu186-coder/Tidal-drive",
+              "html_url": "https://github.com/lingziyu186-coder/Tidal-drive",
+              "description": "An experimental browser-based ocean-driving game featuring massive waves, nitro boosts, multiple vehicles, and a built-in GLB model workbench.",
+              "license": "NOASSERTION",
+              "size_kb": 251039,
+              "pushed_at": "2026-10-23T11:10:37Z"
+            },
+            {
+              "full_name": "tugguhhh/DRModelSwap",
+              "html_url": "https://github.com/tugguhhh/DRModelSwap",
+              "description": "Put your own 3D models (glb, gltf, obj, fbx via Blender) into Dead Rising: weapons, drivable vehicles with working wheels and seats, and auto-rigged characters. No Blender skills needed.",
+              "license": "MIT",
+              "size_kb": 1113,
+              "pushed_at": "2026-11-01T07:24:55Z"
+            }
+          ]
+        },
+        {
+          "query": "car 3d models glb",
+          "total_count": 28,
+          "top_repositories": [
+            {
+              "full_name": "ahnuchen/auto-atlas",
+              "html_url": "https://github.com/ahnuchen/auto-atlas",
+              "description": "交互式汽车 3D 爆炸图鉴：真实 GLB 车模，支持多车型切换、零件拾取、爆炸→货架布局、日/夜主题，内置 Meshopt 优化管线 | Interactive 3D exploded-view atlas of real car GLB models: part picking, explode-to-shelf slider, day/night themes, Meshopt pipeline.",
+              "license": null,
+              "size_kb": 7814,
+              "pushed_at": "2026-09-15T12:16:45Z"
+            },
+            {
+              "full_name": "bomberman30/Advance3D-for-Cardputer-Zero",
+              "html_url": "https://github.com/bomberman30/Advance3D-for-Cardputer-Zero",
+              "description": "A lightweight 3D model viewer built with C++ and Raylib for Cardputer Zero and desktop platforms. Supports GLTF, GLB, OBJ and FBX models, automatic camera framing, zoom controls, model animations, adjustable directional lighting, and multiple rendering modes including Material, Clay, and Wireframe.",
+              "license": "MIT",
+              "size_kb": 137,
+              "pushed_at": "2026-12-21T22:25:58Z"
+            },
+            {
+              "full_name": "lincheoll/3d-card-generator",
+              "html_url": "https://github.com/lincheoll/3d-card-generator",
+              "description": "Turn any pair of card images into an interactive 3D card, inspect both sides, separate its layers, and download the result as a textured GLB model.",
+              "license": "MIT",
+              "size_kb": 486,
+              "pushed_at": "2026-08-12T01:41:39Z"
+            },
+            {
+              "full_name": "sebastianvasquezechavarria1234/car-showcase-3d-three.js",
+              "html_url": "https://github.com/sebastianvasquezechavarria1234/car-showcase-3d-three.js",
+              "description": "🏎️🔥A real-time 3D Mustang GT3 experience created with Three.js, showcasing detailed model visualization, interactive navigation, and modern WebGL rendering.",
+              "license": null,
+              "size_kb": 233613,
+              "pushed_at": "2026-06-03T13:38:48Z"
+            },
+            {
+              "full_name": "moizahmad418/aventador-3d-configurator",
+              "html_url": "https://github.com/moizahmad418/aventador-3d-configurator",
+              "description": "An interactive 3D Lamborghini Aventador car configurator built with Three.js and WebGL, featuring real-time customization, GLTF models, interactive camera controls, and optimized 3D rendering.",
+              "license": "MIT",
+              "size_kb": 25882,
+              "pushed_at": "2026-08-18T06:25:01Z"
+            }
+          ]
+        },
+        {
+          "query": "car gltf models",
+          "total_count": 33,
+          "top_repositories": [
+            {
+              "full_name": "rendercodeninja/automotive-configurator",
+              "html_url": "https://github.com/rendercodeninja/automotive-configurator",
+              "description": "A web demo app for configuring the visual look of a retail car using WebGL rendering. The project was created using ThreeJS WebGL library with model formats in glTF.",
+              "license": "MIT",
+              "size_kb": 33564,
+              "pushed_at": "2024-02-21T12:52:09Z"
+            },
+            {
+              "full_name": "Jaagrav/raycast-vehicle-engine",
+              "html_url": "https://github.com/Jaagrav/raycast-vehicle-engine",
+              "description": "Drive your favorite 3D car in your threejs world just by uploading the GLTF Model and generating code all on the browser itself!",
+              "license": null,
+              "size_kb": 25967,
+              "pushed_at": "2026-12-21T18:40:14Z"
+            },
+            {
+              "full_name": "octopodas/carKit",
+              "html_url": "https://github.com/octopodas/carKit",
+              "description": "Procedural Blender vehicle workshop for game-ready car models",
+              "license": "MIT",
+              "size_kb": 22594,
+              "pushed_at": "2026-12-15T13:03:51Z"
+            },
+            {
+              "full_name": "Arcodiant/carve",
+              "html_url": "https://github.com/Arcodiant/carve",
+              "description": "A 3D modelling tool for Claude agents, served over MCP: define meshes by coordinates, see them through offscreen Vulkan renders, export glTF for games.",
+              "license": "MIT",
+              "size_kb": 30801,
+              "pushed_at": "2026-12-22T08:38:50Z"
+            },
+            {
+              "full_name": "noidex0/fh6-model-tools",
+              "html_url": "https://github.com/noidex0/fh6-model-tools",
+              "description": "Convert Forza Horizon 6 car models to glTF 2.0 (GLB), OBJ, and DDS. Python 3 stdlib only.",
+              "license": "NOASSERTION",
+              "size_kb": 46,
+              "pushed_at": "2026-07-20T03:02:42Z"
+            }
+          ]
+        },
+        {
+          "query": "vehicle gltf",
+          "total_count": 34,
+          "top_repositories": [
+            {
+              "full_name": "Jaagrav/raycast-vehicle-engine",
+              "html_url": "https://github.com/Jaagrav/raycast-vehicle-engine",
+              "description": "Drive your favorite 3D car in your threejs world just by uploading the GLTF Model and generating code all on the browser itself!",
+              "license": null,
+              "size_kb": 25967,
+              "pushed_at": "2026-12-21T18:40:14Z"
+            },
+            {
+              "full_name": "matthewmain/bus_derby",
+              "html_url": "https://github.com/matthewmain/bus_derby",
+              "description": " A 3D vehicle derby video game rendered in three.js and run on a physi.js physics engine. UV maps designed in Adobe Illustrator; meshes created in Blender and imported as glTF.",
+              "license": null,
+              "size_kb": 1238,
+              "pushed_at": "2019-10-30T15:32:34Z"
+            },
+            {
+              "full_name": "munimtechnologies/munim-maps",
+              "html_url": "https://github.com/munimtechnologies/munim-maps",
+              "description": "React Native Maps for MapKit, Google Maps, Mapbox, MapLibre (OpenStreetMap) and Cesium on iOS and Android, with every engine's features and animated 3D built in: vehicles, people on their floor, rocket launches, satellites on the globe. Expo and Swift Package Manager. Powered by Nitro Modules.",
+              "license": "Apache-2.0",
+              "size_kb": 49703,
+              "pushed_at": "2026-12-06T22:36:31Z"
+            },
+            {
+              "full_name": "koenhendriks/tesla-model-extractor",
+              "html_url": "https://github.com/koenhendriks/tesla-model-extractor",
+              "description": "Extract the 3D vehicle models, materials and animations from your own copy of the Tesla app: GLB for Unreal / Blender / any glTF importer, or asset packs for the Tesla View Home Assistant card",
+              "license": "NOASSERTION",
+              "size_kb": 570,
+              "pushed_at": "2026-11-04T09:02:33Z"
+            },
+            {
+              "full_name": "octopodas/carKit",
+              "html_url": "https://github.com/octopodas/carKit",
+              "description": "Procedural Blender vehicle workshop for game-ready car models",
+              "license": "MIT",
+              "size_kb": 22594,
+              "pushed_at": "2026-12-15T13:03:51Z"
+            }
+          ]
+        },
+        {
+          "query": "low poly cars glb",
+          "total_count": 4,
+          "top_repositories": [
+            {
+              "full_name": "mediageni/LowPolyCarGenerator",
+              "html_url": "https://github.com/mediageni/LowPolyCarGenerator",
+              "description": "Free low poly 3D car generator with customizable models and GLB and OBJ export.",
+              "license": "MIT",
+              "size_kb": 615,
+              "pushed_at": "2026-10-01T07:32:11Z"
+            },
+            {
+              "full_name": "kayquer/rally-cars-low-poly-3d-models",
+              "html_url": "https://github.com/kayquer/rally-cars-low-poly-3d-models",
+              "description": "89 free low poly rally and street cars in glTF/GLB: 7 classes, opening doors, wheels that spin and steer. CC0",
+              "license": "CC0-1.0",
+              "size_kb": 39396,
+              "pushed_at": "2026-12-13T20:58:16Z"
+            },
+            {
+              "full_name": "Vuena/free-low-poly-toy-cars-cc0",
+              "html_url": "https://github.com/Vuena/free-low-poly-toy-cars-cc0",
+              "description": "5 free CC0 low-poly toy cars with separate wheels: muscle car, police car, fire truck, ice cream van, monster truck. GLB + FBX for Godot, Unity and Unreal.",
+              "license": "CC0-1.0",
+              "size_kb": 3631,
+              "pushed_at": "2026-11-27T11:50:00Z"
+            },
+            {
+              "full_name": "kayquer/car-parts-low-poly-3d-models",
+              "html_url": "https://github.com/kayquer/car-parts-low-poly-3d-models",
+              "description": "190 free low poly car parts in glTF/GLB (CC0): 31 part types (turbo, gearbox, suspension, brakes, roll cage, rear wing...) from stock to full rally build. Game-ready 3D models.",
+              "license": "CC0-1.0",
+              "size_kb": 19167,
+              "pushed_at": "2026-12-13T12:41:45Z"
+            }
+          ]
+        },
+        {
+          "query": "car pack glb",
+          "total_count": 1,
+          "top_repositories": [
+            {
+              "full_name": "roman0102/choro-sin-assets",
+              "html_url": "https://github.com/roman0102/choro-sin-assets",
+              "description": "Choro-Q designer-toy 3D transforming cyber-racer open-source asset pack (11 GPX SIN cars, pilot-free hard-surface rigs) managed & verified by Kirino Go v0.9 (E01-E06+ / 5-Engine Sync). Non-commercial fan & 3D pipeline demo.",
+              "license": null,
+              "size_kb": 1279,
+              "pushed_at": "2026-12-15T15:45:26Z"
+            }
+          ]
+        },
+        {
+          "query": "racing car 3d model",
+          "total_count": 39,
+          "top_repositories": [
+            {
+              "full_name": "SSubhnil/RacingCARLA",
+              "html_url": "https://github.com/SSubhnil/RacingCARLA",
+              "description": "Learning Model Predictive Control (LMPC) for autonomous racing in CARLA 3D environment.",
+              "license": "MIT",
+              "size_kb": 1793,
+              "pushed_at": "2021-05-25T14:08:57Z"
+            },
+            {
+              "full_name": "Vedantroy475/My-Unreal-Engine-Game-Project",
+              "html_url": "https://github.com/Vedantroy475/My-Unreal-Engine-Game-Project",
+              "description": "Created a hyper-realistic car racing game from scratch using Unreal Engine 5! This repository contains all the files necessary to play the game locally on your PC.  Developed as part of a course on Udemy, this project showcases skills in game development, 3D modeling, and Unreal Engine. Feel free to explore the project.",
+              "license": null,
+              "size_kb": 9,
+              "pushed_at": "2024-05-11T10:43:01Z"
+            },
+            {
+              "full_name": "nafargi/Car-game",
+              "html_url": "https://github.com/nafargi/Car-game",
+              "description": "An interactive 3D car racing game built with the Three.js library. Features smooth controls, realistic animations, and immersive graphics. This project showcases my skills in 3D modeling, JavaScript, and web-based game development.",
+              "license": null,
+              "size_kb": 13,
+              "pushed_at": "2024-04-28T20:03:20Z"
+            },
+            {
+              "full_name": "An3Dev/RacingGame",
+              "html_url": "https://github.com/An3Dev/RacingGame",
+              "description": "A 3D car racing game with multiple cars and maps. I made this with the support and feedback of a few friends.  Everything in the game was made from scratch(with the Unity Engine), including the 3D models, UI, and code. I learned so much making this game. Especially about organizing and structuring large programs, and developing for multiplayer.",
+              "license": null,
+              "size_kb": 165121,
+              "pushed_at": "2021-07-12T02:49:58Z"
+            },
+            {
+              "full_name": "ArnayG/redline",
+              "html_url": "https://github.com/ArnayG/redline",
+              "description": "Zero-dependency browser car builder + 3D racing, drift and arcade stunt game with online multiplayer and a phone steering wheel. 53 real cars as low-poly models.",
+              "license": null,
+              "size_kb": 17000,
+              "pushed_at": "2026-11-01T23:19:35Z"
+            }
+          ]
+        },
+        {
+          "query": "car 3d model free",
+          "total_count": 24,
+          "top_repositories": [
+            {
+              "full_name": "Nishant-Wadhwani/Intelligent-Infotainment-System-for-Automobiles",
+              "html_url": "https://github.com/Nishant-Wadhwani/Intelligent-Infotainment-System-for-Automobiles",
+              "description": "# Intellifotainment assist” – Smart HMI for passenger cars  To run the program, download all files and save them in the same directory. After that, simply run 'Master.py' in the terminal.  At the moment, the program will only run in linux based systems.    # The Idea Infotainment systems have come a long way since the first set of dashboards installed in cars. Through our idea, we aim to create a Human Machine interaction model that takes infotainment systems to a new level. The driver tends to get distracted from the road while performing secondary tasks such as changing the music track, locking/unlocking the door while driving etc. Our system shall enable the driver to focus only on driving. Controlling the secondary tasks will be much easier. Our product primarily comprises of 5 modules:  1)  Attention and drowsiness detection: - A camera shall be present on the dashboard, in front of the driver, behind the steering wheel. Through digital image processing techniques , using hough circle algorithm and haarcascade of an eye, we shall keep track of the driver’s sight. If he or she is looking away from the road while driving for more than a specified amount of time, we shall alert the driver to focus. We shall map the head orientation and iris position to accurately identify the driver’s attention.   2) Infotainment control features using blink combination: Through a combination of blinks, the driver can turn on or of the headlights, tail lights as well as indicators. Blinking of the eyes shall be detected using ‘dlib’ features in python. This shall give extremely accurate results.   3)  Voice commands to control wipers, car lock, music system and windows A simple, yet extremely useful idea that would make the life of the driver a whole lot easy. Enabling the driver to speak to his car infotainment system would allow him to control and navigate these functionalities with great ease. The car will be enabled with a virtual assistant.     4) Automatic rear view mirror adjustment scheme: Using the camera placed in front of the driver, the system shall detect the position of the driver’s head. This shall also be done using image processing techniques and we shall identify the coordinates of the driver head in 3D space.  There will be a mapping between the head position and mirror adjustment scheme. The mirrors will adjust their position using servo motors and shall do so automatically by identifying the head position.     5)  A revolutionary reverse-assistance algorithm for smart parking and general reversing: Probably the highlight of our model, this feature shall make driving the car in and out of a parking spot, or rather, even reversing a car in general, far easier and safer than what it already is.   Like most other modern cars, our model shall also have a camera installed at the back and the corresponding image displayed at the infotainment screen for parking assistance. Upon activating the reverse gear, the screen shall trace the line of motion of the car corresponding to the current position of the steering wheel. Because of this feature, the driver gets an idea of whether or not he’ll hit an obstacle while reversing if the steering wheel is kept at that position.   Taking this feature to another level, the rear camera, after capturing the live video feed from the back of the car, shall perform image processing and machine learning algorithms to find a safe, obstacle-free path for reversing and indicate the driver to move the steering wheel accordingly. So instead of relying solely on the drivers judgement, our system shall actually find the path to be taken while reversing, such that other cars and other obstacles will be avoided, and accordingly recommend the driver to steer the wheel in that direction. This feature shall be extremely useful for new drivers/ learners.   During the initial phase, to prevent errors from creeping in, we will always have a manual override button. After a good amount of testing, further modifications and refinements can be made. Our systems adds new dimensions to both precautionary safety measures, as well as convenience. If implemented properly, we are confident that our project will reach new heights of HMI and driver assistance technology. It will give drivers several less reasons to worry about.",
+              "license": null,
+              "size_kb": 23814,
+              "pushed_at": "2022-01-16T07:46:56Z"
+            },
+            {
+              "full_name": "Vedantroy475/My-Unreal-Engine-Game-Project",
+              "html_url": "https://github.com/Vedantroy475/My-Unreal-Engine-Game-Project",
+              "description": "Created a hyper-realistic car racing game from scratch using Unreal Engine 5! This repository contains all the files necessary to play the game locally on your PC.  Developed as part of a course on Udemy, this project showcases skills in game development, 3D modeling, and Unreal Engine. Feel free to explore the project.",
+              "license": null,
+              "size_kb": 9,
+              "pushed_at": "2024-05-11T10:43:01Z"
+            },
+            {
+              "full_name": "iruizsalinas/tevy",
+              "html_url": "https://github.com/iruizsalinas/tevy",
+              "description": "Free, high-quality 3D models for the web: cars, trees, rocks and more, sized for the browser.",
+              "license": "NOASSERTION",
+              "size_kb": 229,
+              "pushed_at": "2026-11-20T16:49:27Z"
+            },
+            {
+              "full_name": "PrintYourVehicle/printyourvehicle.com",
+              "html_url": "https://github.com/PrintYourVehicle/printyourvehicle.com",
+              "description": "Source for printyourvehicle.com: free 3D vehicle meshes and ready-to-print car models. SvelteKit on Cloudflare Workers + R2.",
+              "license": "AGPL-3.0",
+              "size_kb": 6520,
+              "pushed_at": "2026-12-19T04:34:03Z"
+            },
+            {
+              "full_name": "dikeckaan/forza-horizon-6-telemetry-dashboard",
+              "html_url": "https://github.com/dikeckaan/forza-horizon-6-telemetry-dashboard",
+              "description": "Free real-time Forza Horizon 6 telemetry dashboard: tachometer, live 3D car with real models, track map, charts, lap & sprint timing, recording/replay. Windows, macOS, Linux, Android, iOS, iPad.",
+              "license": "NOASSERTION",
+              "size_kb": 20238,
+              "pushed_at": "2026-09-27T22:03:16Z"
+            }
+          ]
+        },
+        {
+          "query": "automotive 3d models glb",
+          "total_count": 1,
+          "top_repositories": [
+            {
+              "full_name": "moizahmad418/aventador-3d-configurator",
+              "html_url": "https://github.com/moizahmad418/aventador-3d-configurator",
+              "description": "An interactive 3D Lamborghini Aventador car configurator built with Three.js and WebGL, featuring real-time customization, GLTF models, interactive camera controls, and optimized 3D rendering.",
+              "license": "MIT",
+              "size_kb": 25882,
+              "pushed_at": "2026-08-18T06:25:01Z"
+            }
+          ]
+        }
+      ],
+      "huggingface": {
+        "error": null,
+        "datasets": [
+          {
+            "id": "ininini/Car3-Dataset",
+            "tags": [
+              "size_categories:1K<n<10K",
+              "format:parquet",
+              "modality:text",
+              "library:datasets",
+              "library:pandas",
+              "library:mlcroissant",
+              "library:polars",
+              "region:us"
+            ],
+            "downloads": 9
+          },
+          {
+            "id": "3del-AI/car_roof_checkpoints",
+            "tags": [
+              "region:us"
+            ],
+            "downloads": 5
+          }
+        ]
+      },
+      "sketchfab": {
+        "error": null,
+        "total_count": null,
+        "note": "Downloadable Sketchfab models generally require an authenticated download; the public API is used for metadata/thumbnail evidence only."
+      },
+      "wikimedia_commons": {
+        "error": null,
+        "total_hits": 0
+      },
+      "other_sources_checked": [
+        {
+          "source": "Poly Haven API",
+          "status": "checked",
+          "note": "models API available; mostly props/environments, no production car catalogue found in this run."
+        },
+        {
+          "source": "Poly Pizza",
+          "status": "api_key_required_or_not_automated",
+          "note": "public site/library investigated; no unauthenticated bulk acquisition adapter added in this run."
+        },
+        {
+          "source": "Poly Haven / ambientCG / Blend Swap / CGTrader / TurboSquid / Sketchfab / Free3D / Hum3D / GrabCAD / TraceParts / 3Dfindit / SketchUp 3D Warehouse / OEM portals",
+          "status": "reviewed_in_milestone_1_or_candidate_only",
+          "note": "licence or login checks required before redistribution; not counted as acquired."
+        }
+      ]
+    },
+    "raw_candidates": 257,
+    "sources_checked": 32,
+    "source_status": [
+      {
+        "source_id": "ibnuyahya-pack1",
+        "repo": "ibnuyahya/sim-models-pack1",
+        "url": "https://github.com/ibnuyahya/sim-models-pack1",
+        "kind": "existing_vehicle_pack",
+        "license_status": "per_model_known",
+        "license_evidence": "CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded.",
+        "checked_on": "2026-12-22T12:17:05Z",
+        "candidates": 37,
+        "error": null,
+        "rows": 60
+      },
+      {
+        "source_id": "ibnuyahya-pack2",
+        "repo": "ibnuyahya/sim-models-pack2",
+        "url": "https://github.com/ibnuyahya/sim-models-pack2",
+        "kind": "existing_vehicle_pack",
+        "license_status": "per_model_known",
+        "license_evidence": "CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded.",
+        "checked_on": "2026-12-22T12:17:05Z",
+        "candidates": 40,
+        "error": null,
+        "rows": 46
+      },
+      {
+        "source_id": "ahnuchen-auto-atlas",
+        "repo": "ahnuchen/auto-atlas",
+        "url": "https://github.com/ahnuchen/auto-atlas",
+        "kind": "existing_single_asset",
+        "license_status": "known",
+        "license_evidence": "ahnuchen/auto-atlas src/data/models.ts declares the Tesla Model 3 2018 model CC BY 4.0 and links the Sketchfab source; repository README lists the same model.",
+        "checked_on": "2026-12-22T12:17:06Z",
+        "candidates": 1
+      },
+      {
+        "source_id": "kayquer-rally-cars",
+        "repo": "kayquer/rally-cars-low-poly-3d-models",
+        "url": "https://github.com/kayquer/rally-cars-low-poly-3d-models",
+        "kind": "fictional_low_poly_pack",
+        "license_status": "known",
+        "license_evidence": "All 89 are fictional low-poly rally cars; classified CONCEPT_VEHICLE, never counted as real production vehicles.",
+        "checked_on": "2026-12-22T12:17:06Z",
+        "candidates": 89,
+        "error": null
+      },
+      {
+        "source_id": "github-jeanpx-glb-cars",
+        "repo": "jeanpx/glb-cars",
+        "branch": "main",
+        "url": "https://github.com/jeanpx/glb-cars",
+        "kind": "github_manual_unknown_license",
+        "license_status": "unknown",
+        "license_evidence": "Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none.",
+        "api_spdx": "",
+        "tree_error": null,
+        "repo_meta_error": null,
+        "license_files": [],
+        "candidates": 4,
+        "checked_on": "2026-12-22T12:17:07Z"
+      },
+      {
+        "source_id": "github-harmasctl-3dmodel-car",
+        "repo": "harmasctl/3dmodel-car",
+        "branch": "main",
+        "url": "https://github.com/harmasctl/3dmodel-car",
+        "kind": "github_manual_unknown_license",
+        "license_status": "unknown",
+        "license_evidence": "Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none.",
+        "api_spdx": "",
+        "tree_error": null,
+        "repo_meta_error": null,
+        "license_files": [],
+        "candidates": 2,
+        "checked_on": "2026-12-22T12:17:08Z"
+      },
+      {
+        "source_id": "github-sebastianvasquezechavarria1234-car-showcase-3d-three-js",
+        "repo": "sebastianvasquezechavarria1234/car-showcase-3d-three.js",
+        "branch": "main",
+        "url": "https://github.com/sebastianvasquezechavarria1234/car-showcase-3d-three.js",
+        "kind": "github_manual_unknown_license",
+        "license_status": "unknown",
+        "license_evidence": "Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none.",
+        "api_spdx": "",
+        "tree_error": null,
+        "repo_meta_error": null,
+        "license_files": [],
+        "candidates": 1,
+        "checked_on": "2026-12-22T12:17:09Z"
+      },
+      {
+        "source_id": "github-moizahmad418-aventador-3d-configurator",
+        "repo": "moizahmad418/aventador-3d-configurator",
+        "branch": "main",
+        "url": "https://github.com/moizahmad418/aventador-3d-configurator",
+        "kind": "github_manual_unknown_license",
+        "license_status": "unknown",
+        "license_evidence": "Repository LICENSE is MIT, but README credits tf3dm.com for the model; per-model asset licence is not established, so it stays UNKNOWN_OR_UNVERIFIED. GitHub API license: MIT; LICENSE file(s): LICENSE.",
+        "api_spdx": "MIT",
+        "tree_error": null,
+        "repo_meta_error": null,
+        "license_files": [
+          "LICENSE"
+        ],
+        "candidates": 1,
+        "checked_on": "2026-12-22T12:17:10Z"
+      },
+      {
+        "source_id": "github-guoxk-me-car-model",
+        "repo": "guoxk-me/car-model",
+        "branch": "main",
+        "url": "https://github.com/guoxk-me/car-model",
+        "kind": "github_manual_unknown_license",
+        "license_status": "unknown",
+        "license_evidence": "Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none.",
+        "api_spdx": "",
+        "tree_error": null,
+        "repo_meta_error": null,
+        "license_files": [],
+        "candidates": 1,
+        "checked_on": "2026-12-22T12:17:10Z"
+      },
+      {
+        "source_id": "github-adambit27-3d-ferrari-spyder-car-model-glb",
+        "repo": "adambit27/3D-Ferrari-Spyder-Car-Model-GLB",
+        "branch": "main",
+        "url": "https://github.com/adambit27/3D-Ferrari-Spyder-Car-Model-GLB",
+        "kind": "github_manual_unknown_license",
+        "license_status": "unknown",
+        "license_evidence": "Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none.",
+        "api_spdx": "",
+        "tree_error": null,
+        "repo_meta_error": null,
+        "license_files": [],
+        "candidates": 1,
+        "checked_on": "2026-12-22T12:17:11Z"
+      },
+      {
+        "source_id": "arnayg-redline",
+        "repo": "ArnayG/redline",
+        "branch": "main",
+        "url": "https://github.com/ArnayG/redline",
+        "kind": "javascript_shape_catalogue",
+        "license_status": "unknown",
+        "license_evidence": "README/tree list real manufacturer low-poly car shapes built in JavaScript; no exported GLB files and no licence statement observed.",
+        "tree_error": null,
+        "repo_meta_error": null,
+        "license_files": [
+          "vendor/mediapipe/tasks-vision-0.10.35/LICENSE"
+        ],
+        "candidate_note": "53 real manufacturer names as JS shape definitions (not GLB); conversion needs executing JS geometry builders, so no GLB counted yet.",
+        "checked_on": "2026-12-22T12:17:12Z"
+      },
+      {
+        "source_id": "touhid-shooter-asset-library",
+        "repo": "Touhid-HZ/shooter-asset-library",
+        "branch": "main",
+        "url": "https://github.com/Touhid-HZ/shooter-asset-library",
+        "kind": "cc0_generic_low_poly_library",
+        "license_status": "known",
+        "license_evidence": "Repository README/LICENSE states CC0; models are generic low-poly game assets, not real production vehicles.",
+        "tree_error": null,
+        "repo_meta_error": null,
+        "license_files": [
+          "LICENSE"
+        ],
+        "candidates": 24,
+        "candidate_note": "202 GLB paths matched a vehicle keyword; generic only, not counted as real.",
+        "checked_on": "2026-12-22T12:17:14Z"
+      },
+      {
+        "source_id": "tevy-dev",
+        "url": "https://tevy.dev",
+        "kind": "cc0_generic_vehicles",
+        "license_status": "known",
+        "license_evidence": "tevy.dev README: Models CC0 1.0 for any use.",
+        "checked_on": "2026-12-22T12:17:14Z",
+        "candidates": 50,
+        "error": null
+      },
+      {
+        "source_id": "khronos-gltf-sample-assets",
+        "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar",
+        "kind": "cc0_gltf_sample_asset",
+        "license_status": "known",
+        "license_evidence": "Models/ToyCar/LICENSE.md: all model files are CC0-1.0; metadocumentation is CC-BY-4.0; this model is a Toy Car, generic, not a real production vehicle.",
+        "checked_on": "2026-12-22T12:17:14Z",
+        "candidates": 1
+      },
+      {
+        "source_id": "github-noidex0-fh6-model-tools",
+        "repo": "noidex0/fh6-model-tools",
+        "branch": "main",
+        "url": "https://github.com/noidex0/fh6-model-tools",
+        "kind": "github_discovery",
+        "license_status": "unknown",
+        "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+        "tree_error": null,
+        "checked_on": "2026-12-22T12:17:15Z",
+        "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
+      },
+      {
+        "source_id": "github-bomberman30-advance3d-for-cardputer-zero",
+        "repo": "bomberman30/Advance3D-for-Cardputer-Zero",
+        "branch": "main",
+        "url": "https://github.com/bomberman30/Advance3D-for-Cardputer-Zero",
+        "kind": "github_discovery",
+        "license_status": "known",
+        "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
+        "tree_error": null,
+        "checked_on": "2026-12-22T12:17:16Z",
+        "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
+      },
+      {
+        "source_id": "github-joegaffey-car-model-workbench",
+        "repo": "joegaffey/car-model-workbench",
+        "branch": "main",
+        "url": "https://github.com/joegaffey/car-model-workbench",
+        "kind": "github_discovery",
+        "license_status": "known",
+        "license_evidence": "GitHub API reports repository license Apache-2.0; tree contains LICENSE-APACHE, LICENSE-MIT. Repository-level license is used as per-file evidence for this discovered GLB.",
+        "tree_error": null,
+        "checked_on": "2026-12-22T12:17:17Z",
+        "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
+      },
+      {
+        "source_id": "github-salochi-oth-car-toolkit",
+        "repo": "Salochi/oth-car-toolkit",
+        "branch": "main",
+        "url": "https://github.com/Salochi/oth-car-toolkit",
+        "kind": "github_discovery",
+        "license_status": "known",
+        "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
+        "tree_error": null,
+        "checked_on": "2026-12-22T12:17:18Z",
+        "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
+      },
+      {
+        "source_id": "github-koenhendriks-tesla-model-extractor",
+        "repo": "koenhendriks/tesla-model-extractor",
+        "branch": "main",
+        "url": "https://github.com/koenhendriks/tesla-model-extractor",
+        "kind": "github_discovery",
+        "license_status": "unknown",
+        "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+        "tree_error": null,
+        "checked_on": "2026-12-22T12:17:19Z",
+        "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
+      },
+      {
+        "source_id": "github-kayquer-kit-cidade-lowpoly",
+        "repo": "kayquer/kit-cidade-lowpoly",
+        "branch": "main",
+        "url": "https://github.com/kayquer/kit-cidade-lowpoly",
+        "kind": "github_discovery",
+        "license_status": "known",
+        "license_evidence": "GitHub API reports repository license CC0-1.0; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
+        "tree_error": null,
+        "repo_license_api": "CC0-1.0",
+        "license_files": [
+          "LICENSE"
+        ],
+        "candidates": 1,
+        "checked_on": "2026-12-22T12:17:21Z"
+      },
+      {
+        "source_id": "github-lingziyu186-coder-tidal-drive",
+        "repo": "lingziyu186-coder/Tidal-drive",
+        "branch": "main",
+        "url": "https://github.com/lingziyu186-coder/Tidal-drive",
+        "kind": "github_discovery",
+        "license_status": "unknown",
+        "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE.md, LICENSE_SCOPE.md. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+        "tree_error": null,
+        "checked_on": "2026-12-22T12:17:22Z",
+        "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
+      },
+      {
+        "source_id": "github-tiagoagueda-opengfx3d",
+        "repo": "tiagoagueda/OpenGFX3D",
+        "branch": "main",
+        "url": "https://github.com/tiagoagueda/OpenGFX3D",
+        "kind": "github_discovery",
+        "license_status": "unknown",
+        "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+        "tree_error": null,
+        "repo_license_api": "NOASSERTION",
+        "license_files": [
+          "LICENSE"
+        ],
+        "candidates": 3,
+        "checked_on": "2026-12-22T12:17:22Z"
+      },
+      {
+        "source_id": "github-lincheoll-3d-card-generator",
+        "repo": "lincheoll/3d-card-generator",
+        "branch": "main",
+        "url": "https://github.com/lincheoll/3d-card-generator",
+        "kind": "github_discovery",
+        "license_status": "known",
+        "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
+        "tree_error": null,
+        "checked_on": "2026-12-22T12:17:24Z",
+        "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
+      },
+      {
+        "source_id": "github-supercar3d-supercar-3d-asssets",
+        "repo": "supercar3d/supercar_3D_asssets",
+        "branch": "main",
+        "url": "https://github.com/supercar3d/supercar_3D_asssets",
+        "kind": "github_discovery",
+        "license_status": "unknown",
+        "license_evidence": "GitHub API license: none; LICENSE files in tree: advanced/ferrari/Purosangue-2023/license.txt, advanced/lamborghini/lanzador-2023/license.txt, advanced/mclaren/elva-2021/license.txt, basic/bmw/m2/license.txt, basic/bmw/m3/license.txt, basic/bmw/m4/license.txt, basic/bmw/m5/license.txt, basic/ferrari/F1-2019/license.txt, basic/ferrari/P45/license.txt, basic/ferrari/Purosangue-2023/license.txt, basic/ferrari/SF90-2023/license.txt, basic/ferrari/cilindri/license.txt, basic/ferrari/f40/license.txt, basic/ferrari/f430/license.txt, basic/ferrari/f488/license.txt, basic/ferrari/f812/license.txt, basic/ferrari/laferrari/license.txt, basic/ferrari/roma-2020/license.txt, basic/ferrari/sf90/license.txt, basic/ferrari/sp38/license.txt, basic/lamborghini/aventador/license.txt, basic/lamborghini/estoque-2008/license.txt, basic/lamborghini/ferzor/license.txt, basic/lamborghini/gallardo/license.txt, basic/lamborghini/huracan/license.txt, basic/lamborghini/lanzador-2023/license.txt, basic/lamborghini/revuelto/license.txt, basic/lamborghini/temerario/license.txt, basic/lamborghini/urus-2019/license.txt, basic/lamborghini/urus-2025/license.txt, basic/mclaren/570s-2016/license.txt, basic/mclaren/artura-2023/license.txt, basic/mclaren/elva-2021/license.txt, basic/mclaren/f1lm/license.txt, basic/mclaren/gt-2020/license.txt, basic/porsche/nine11/license.txt. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+        "tree_error": null,
+        "checked_on": "2026-12-22T12:17:25Z",
+        "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
+      },
+      {
+        "source_id": "github-bagiolanang7890-sketch-supercar-3d-assets",
+        "repo": "bagiolanang7890-sketch/supercar-3d-assets",
+        "branch": "main",
+        "url": "https://github.com/bagiolanang7890-sketch/supercar-3d-assets",
+        "kind": "github_discovery",
+        "license_status": "unknown",
+        "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+        "tree_error": null,
+        "checked_on": "2026-12-22T12:17:26Z",
+        "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
+      },
+      {
+        "source_id": "github-abhiraj747singh-geargrab",
+        "repo": "abhiraj747singh/GearGrab",
+        "branch": "main",
+        "url": "https://github.com/abhiraj747singh/GearGrab",
+        "kind": "github_discovery",
+        "license_status": "unknown",
+        "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+        "tree_error": null,
+        "checked_on": "2026-12-22T12:17:27Z",
+        "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
+      },
+      {
+        "source_id": "github-gundlururajasekhar-raja-3d-car-race-game",
+        "repo": "GundluruRajasekhar/RAJA-3D-CAR-RACE-GAME",
+        "branch": "main",
+        "url": "https://github.com/GundluruRajasekhar/RAJA-3D-CAR-RACE-GAME",
+        "kind": "github_discovery",
+        "license_status": "unknown",
+        "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+        "tree_error": null,
+        "checked_on": "2026-12-22T12:17:28Z",
+        "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
+      },
+      {
+        "source_id": "github-coopercodes-bmwglb",
+        "repo": "coopercodes/bmwGLB",
+        "branch": "main",
+        "url": "https://github.com/coopercodes/bmwGLB",
+        "kind": "github_discovery",
+        "license_status": "unknown",
+        "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+        "tree_error": null,
+        "checked_on": "2026-12-22T12:17:29Z",
+        "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
+      },
+      {
+        "source_id": "github-hadikachmar-bmwm3glb",
+        "repo": "HadiKachmar/bmwm3glb",
+        "branch": "main",
+        "url": "https://github.com/HadiKachmar/bmwm3glb",
+        "kind": "github_discovery",
+        "license_status": "unknown",
+        "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+        "tree_error": null,
+        "checked_on": "2026-12-22T12:17:30Z",
+        "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
+      },
+      {
+        "source_id": "github-khushveer007-bmw-m70b50-engine-explorer",
+        "repo": "khushveer007/bmw-m70b50-engine-explorer",
+        "branch": "main",
+        "url": "https://github.com/khushveer007/bmw-m70b50-engine-explorer",
+        "kind": "github_discovery",
+        "license_status": "unknown",
+        "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+        "tree_error": null,
+        "checked_on": "2026-12-22T12:17:31Z",
+        "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
+      },
+      {
+        "source_id": "github-crimson-coral-x-handtrack-3d-showroom",
+        "repo": "Crimson-Coral-X/handtrack-3d-showroom",
+        "branch": "main",
+        "url": "https://github.com/Crimson-Coral-X/handtrack-3d-showroom",
+        "kind": "github_discovery",
+        "license_status": "unknown",
+        "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+        "tree_error": null,
+        "checked_on": "2026-12-22T12:17:32Z",
+        "candidate_note": "tree inspected; no vehicle-like GLB/glTF/OBJ/STL file matched"
+      },
+      {
+        "source_id": "github-12goodmorning98-png-stickman-3d-demo",
+        "repo": "12goodmorning98-png/stickman-3d-demo",
+        "branch": "main",
+        "url": "https://github.com/12goodmorning98-png/stickman-3d-demo",
+        "kind": "github_discovery",
+        "license_status": "unknown",
+        "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+        "tree_error": null,
+        "repo_license_api": null,
+        "license_files": [],
+        "candidates": 1,
+        "checked_on": "2026-12-22T12:17:33Z"
+      }
+    ],
     "github_search_queries": [
       {
         "query": "car glb",
@@ -428,144 +1708,713 @@
           }
         ]
       }
-    ],
-    "huggingface": {
-      "error": null,
-      "datasets": [
-        {
-          "id": "ininini/Car3-Dataset",
-          "tags": [
-            "size_categories:1K<n<10K",
-            "format:parquet",
-            "modality:text",
-            "library:datasets",
-            "library:pandas",
-            "library:mlcroissant",
-            "library:polars",
-            "region:us"
-          ],
-          "downloads": 9
-        },
-        {
-          "id": "3del-AI/car_roof_checkpoints",
-          "tags": [
-            "region:us"
-          ],
-          "downloads": 5
-        }
-      ]
-    },
-    "sketchfab": {
-      "error": null,
-      "total_count": null,
-      "note": "Downloadable Sketchfab models generally require an authenticated download; the public API is used for metadata/thumbnail evidence only."
-    },
-    "wikimedia_commons": {
-      "error": null,
-      "total_hits": 0
-    },
-    "other_sources_checked": [
-      {
-        "source": "Poly Haven API",
-        "status": "checked",
-        "note": "models API available; mostly props/environments, no production car catalogue found in this run."
-      },
-      {
-        "source": "Poly Pizza",
-        "status": "api_key_required_or_not_automated",
-        "note": "public site/library investigated; no unauthenticated bulk acquisition adapter added in this run."
-      },
-      {
-        "source": "Poly Haven / ambientCG / Blend Swap / CGTrader / TurboSquid / Sketchfab / Free3D / Hum3D / GrabCAD / TraceParts / 3Dfindit / SketchUp 3D Warehouse / OEM portals",
-        "status": "reviewed_in_milestone_1_or_candidate_only",
-        "note": "licence or login checks required before redistribution; not counted as acquired."
-      }
-    ],
-    "candidate_notes": [
-      {
-        "repo": "jeanpx/glb-cars",
-        "status": "candidate_not_acquired",
-        "reason": "4 real-brand GLBs (Audi Q7, Lamborghini Gallardo, Chevrolet Corvette ZR1 x2) but repository states no licence."
-      },
-      {
-        "repo": "harmasctl/3dmodel-car",
-        "status": "candidate_not_acquired",
-        "reason": "BMW 1M and BMW M4 F82 GLBs, but no licence file or README licence statement."
-      },
-      {
-        "repo": "moizahmad418/aventador-3d-configurator",
-        "status": "candidate_not_acquired",
-        "reason": "MIT repository licence, but README says model files came from tf3dm.com; per-model asset licence not established."
-      },
-      {
-        "repo": "sebastianvasquezechavarria1234/car-showcase-3d-three.js",
-        "status": "candidate_not_acquired",
-        "reason": "Ford Mustang GT3-77 GLB; no licence stated."
-      },
-      {
-        "repo": "Touhid-HZ/shooter-asset-library",
-        "status": "candidate_not_acquired_bulk",
-        "reason": "CC0 library with 480 generic low-poly vehicles; kept separate from real production vehicles and not bulk-downloaded in this run."
-      }
     ]
   },
   "catalog_build": {
-    "entries": 3966,
+    "entries": 4138,
     "nhtsa_makes": 195,
     "nhtsa_errors": [
       "GULLWING INTERNATIONAL MOTORS, LTD.: invalid JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
-      "PHOENIX SPORTS CARS, INC.: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/PHOENIX%20SPORTS%20CARS%2C%20INC.?format=json",
-      "ELECTRIC CAR COMPANY: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/ELECTRIC%20CAR%20COMPANY?format=json",
-      "CX AUTOMOTIVE: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CX%20AUTOMOTIVE?format=json",
-      "LA EXOTICS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/LA%20EXOTICS?format=json",
-      "CLASSIC SPORTS CARS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CLASSIC%20SPORTS%20CARS?format=json",
-      "SF MOTORS INC.: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/SF%20MOTORS%20INC.?format=json",
-      "SCUDERIA CAMERON GLICKENHAUS (SCG): HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/SCUDERIA%20CAMERON%20GLICKENHAUS%20%28SCG%29?format=json",
-      "VINTAGE CRUISER: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/VINTAGE%20CRUISER?format=json",
-      "VINTAGE MICROBUS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/VINTAGE%20MICROBUS?format=json",
-      "WESTFALL MOTORS CORP.: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/WESTFALL%20MOTORS%20CORP.?format=json",
-      "POLESTAR: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/POLESTAR?format=json",
-      "VINTAGE ROVER: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/VINTAGE%20ROVER?format=json",
-      "LITE CAR: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/LITE%20CAR?format=json",
-      "CZINGER: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CZINGER?format=json",
-      "DONGFENG: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/DONGFENG?format=json",
-      "CRUISE: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CRUISE?format=json",
-      "GLICKENHAUS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/GLICKENHAUS?format=json",
-      "LUCID: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/LUCID?format=json",
-      "CALMOTORS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CALMOTORS?format=json"
+      "PHOENIX SPORTS CARS, INC.: invalid JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+      "CREATIVE COACHWORKS INC.: invalid JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+      "WESTFALL MOTORS CORP.: invalid JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+      "SF MOTORS INC.: invalid JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+      "SHELBY: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/SHELBY?format=json",
+      "FISKER: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/FISKER?format=json",
+      "RIMAC: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/RIMAC?format=json",
+      "ZOOX: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/ZOOX?format=json",
+      "ECOCAR: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/ECOCAR?format=json",
+      "SUPERCAR SYSTEM: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/SUPERCAR%20SYSTEM?format=json",
+      "RUF: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/RUF?format=json",
+      "KINDIG: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/KINDIG?format=json",
+      "SSC NORTH AMERICA: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/SSC%20NORTH%20AMERICA?format=json",
+      "BALLISTIC: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/BALLISTIC?format=json",
+      "MEYERS MANX: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/MEYERS%20MANX?format=json",
+      "1955 CUSTOM BELAIR: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/1955%20CUSTOM%20BELAIR?format=json",
+      "ELKINGTON: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/ELKINGTON?format=json",
+      "MK SPORTSCARS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/MK%20SPORTSCARS?format=json",
+      "DELOREAN: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/DELOREAN?format=json",
+      "SHAY REPRODUCTION: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/SHAY%20REPRODUCTION?format=json",
+      "CLENET COACHWORKS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CLENET%20COACHWORKS?format=json",
+      "BERTONE: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/BERTONE?format=json",
+      "CHECKER: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CHECKER?format=json",
+      "CAMELOT: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CAMELOT?format=json",
+      "ZEEKR: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/ZEEKR?format=json",
+      "BACKDRAFT: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/BACKDRAFT?format=json",
+      "FALCON MOTORS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/FALCON%20MOTORS?format=json",
+      "MAYHEM AUTOWORKZ: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/MAYHEM%20AUTOWORKZ?format=json",
+      "RENAULT: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/RENAULT?format=json",
+      "HEDLEY STUDIOS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/HEDLEY%20STUDIOS?format=json"
     ],
+    "nhtsa_error_count": 31,
+    "cache_stats": {
+      "hits": 0,
+      "misses": 1,
+      "makes_cached": 195,
+      "model_cache_entries": 195
+    },
     "sources": [
       "project_collection",
       "project_vehicles",
       "project_iran_vehicles",
       "nhtsa_vpic"
-    ]
+    ],
+    "http_403_observed": true,
+    "rate_limit_policy": "retries in base.request_json; cached makes/models retained; HTTP 403 recorded, never treated as missing coverage"
   },
   "candidate_notes": [
     {
-      "repo": "jeanpx/glb-cars",
-      "status": "candidate_not_acquired",
-      "reason": "4 real-brand GLBs (Audi Q7, Lamborghini Gallardo, Chevrolet Corvette ZR1 x2) but repository states no licence."
+      "repo": "ArnayG/redline",
+      "status": "discovered_not_acquired",
+      "reason": "53 real manufacturer names are JavaScript shape definitions, not exported GLBs; licence not stated and executing JS geometry builders is not a reliable standard-library conversion."
     },
     {
-      "repo": "harmasctl/3dmodel-car",
-      "status": "candidate_not_acquired",
-      "reason": "BMW 1M and BMW M4 F82 GLBs, but no licence file or README licence statement."
-    },
-    {
-      "repo": "moizahmad418/aventador-3d-configurator",
-      "status": "candidate_not_acquired",
-      "reason": "MIT repository licence, but README says model files came from tf3dm.com; per-model asset licence not established."
-    },
-    {
-      "repo": "sebastianvasquezechavarria1234/car-showcase-3d-three.js",
-      "status": "candidate_not_acquired",
-      "reason": "Ford Mustang GT3-77 GLB; no licence stated."
+      "repo": "iruizsalinas/tevy",
+      "status": "acquired_via_tevy_dev_catalogue",
+      "reason": "README says models are CC0 1.0 for any use and assets are published on tevy.dev (not in git); vehicle-like slugs are acquired from the pinned v2 lod0.glb URLs."
     },
     {
       "repo": "Touhid-HZ/shooter-asset-library",
-      "status": "candidate_not_acquired_bulk",
-      "reason": "CC0 library with 480 generic low-poly vehicles; kept separate from real production vehicles and not bulk-downloaded in this run."
+      "status": "acquired_generic_subset",
+      "reason": "CC0 library; vehicle-like GLBs are acquired as GENERIC_VEHICLE, never counted as real production vehicles."
+    },
+    {
+      "repo": "arnayg-redline-notes",
+      "status": "queue",
+      "reason": "Coverage queue item: converting JavaScript car shapes to verified GLBs needs an evidence-preserving converter; remains a documented gap."
+    },
+    {
+      "repo": "tevy-dev",
+      "status": "discovered_and_acquired_subset",
+      "reason": "All models are CC0 1.0; vehicle-like slugs from the sitemap are acquired with pinned v2 lod0.glb URLs; generic, not real."
+    },
+    {
+      "repo": "KhronosGroup/glTF-Sample-Assets",
+      "status": "acquired_single_generic_asset",
+      "reason": "ToyCar model files are CC0-1.0 per Models/ToyCar/LICENSE.md; generic toy car, not real."
+    },
+    {
+      "repo": "github dynamic discovery",
+      "status": "queue",
+      "reason": "Additional repositories discovered through GitHub search are queued and acquired only when license and vehicle evidence pass; coverage queue remains open."
+    }
+  ],
+  "source_health": [
+    {
+      "source_id": "ibnuyahya-pack1",
+      "repo": "ibnuyahya/sim-models-pack1",
+      "url": "https://github.com/ibnuyahya/sim-models-pack1",
+      "kind": "existing_vehicle_pack",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "per_model_known",
+      "license_evidence": "CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded.",
+      "candidates_found": 37,
+      "acquired_models": 37,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:05Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "ibnuyahya-pack2",
+      "repo": "ibnuyahya/sim-models-pack2",
+      "url": "https://github.com/ibnuyahya/sim-models-pack2",
+      "kind": "existing_vehicle_pack",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "per_model_known",
+      "license_evidence": "CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded.",
+      "candidates_found": 40,
+      "acquired_models": 40,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:05Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "ahnuchen-auto-atlas",
+      "repo": "ahnuchen/auto-atlas",
+      "url": "https://github.com/ahnuchen/auto-atlas",
+      "kind": "existing_single_asset",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "known",
+      "license_evidence": "ahnuchen/auto-atlas src/data/models.ts declares the Tesla Model 3 2018 model CC BY 4.0 and links the Sketchfab source; repository README lists the same model.",
+      "candidates_found": 1,
+      "acquired_models": 1,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:06Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "kayquer-rally-cars",
+      "repo": "kayquer/rally-cars-low-poly-3d-models",
+      "url": "https://github.com/kayquer/rally-cars-low-poly-3d-models",
+      "kind": "fictional_low_poly_pack",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "known",
+      "license_evidence": "All 89 are fictional low-poly rally cars; classified CONCEPT_VEHICLE, never counted as real production vehicles.",
+      "candidates_found": 89,
+      "acquired_models": 89,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:06Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-jeanpx-glb-cars",
+      "repo": "jeanpx/glb-cars",
+      "url": "https://github.com/jeanpx/glb-cars",
+      "kind": "github_manual_unknown_license",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none.",
+      "candidates_found": 4,
+      "acquired_models": 3,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:07Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-harmasctl-3dmodel-car",
+      "repo": "harmasctl/3dmodel-car",
+      "url": "https://github.com/harmasctl/3dmodel-car",
+      "kind": "github_manual_unknown_license",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none.",
+      "candidates_found": 2,
+      "acquired_models": 2,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:08Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-sebastianvasquezechavarria1234-car-showcase-3d-three-js",
+      "repo": "sebastianvasquezechavarria1234/car-showcase-3d-three.js",
+      "url": "https://github.com/sebastianvasquezechavarria1234/car-showcase-3d-three.js",
+      "kind": "github_manual_unknown_license",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none.",
+      "candidates_found": 1,
+      "acquired_models": 1,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:09Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-moizahmad418-aventador-3d-configurator",
+      "repo": "moizahmad418/aventador-3d-configurator",
+      "url": "https://github.com/moizahmad418/aventador-3d-configurator",
+      "kind": "github_manual_unknown_license",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "Repository LICENSE is MIT, but README credits tf3dm.com for the model; per-model asset licence is not established, so it stays UNKNOWN_OR_UNVERIFIED. GitHub API license: MIT; LICENSE file(s): LICENSE.",
+      "candidates_found": 1,
+      "acquired_models": 1,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:10Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-guoxk-me-car-model",
+      "repo": "guoxk-me/car-model",
+      "url": "https://github.com/guoxk-me/car-model",
+      "kind": "github_manual_unknown_license",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none.",
+      "candidates_found": 1,
+      "acquired_models": 1,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:10Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-adambit27-3d-ferrari-spyder-car-model-glb",
+      "repo": "adambit27/3D-Ferrari-Spyder-Car-Model-GLB",
+      "url": "https://github.com/adambit27/3D-Ferrari-Spyder-Car-Model-GLB",
+      "kind": "github_manual_unknown_license",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "Per-asset licence has not been established from a licence file or a README licence statement; kept in UNKNOWN_OR_UNVERIFIED. GitHub API license: none; LICENSE file(s): none.",
+      "candidates_found": 1,
+      "acquired_models": 1,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:11Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "arnayg-redline",
+      "repo": "ArnayG/redline",
+      "url": "https://github.com/ArnayG/redline",
+      "kind": "javascript_shape_catalogue",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "README/tree list real manufacturer low-poly car shapes built in JavaScript; no exported GLB files and no licence statement observed.",
+      "candidates_found": 0,
+      "acquired_models": 0,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:12Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "touhid-shooter-asset-library",
+      "repo": "Touhid-HZ/shooter-asset-library",
+      "url": "https://github.com/Touhid-HZ/shooter-asset-library",
+      "kind": "cc0_generic_low_poly_library",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "known",
+      "license_evidence": "Repository README/LICENSE states CC0; models are generic low-poly game assets, not real production vehicles.",
+      "candidates_found": 24,
+      "acquired_models": 24,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:14Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "tevy-dev",
+      "repo": "https://tevy.dev",
+      "url": "https://tevy.dev",
+      "kind": "cc0_generic_vehicles",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "known",
+      "license_evidence": "tevy.dev README: Models CC0 1.0 for any use.",
+      "candidates_found": 50,
+      "acquired_models": 2,
+      "rejected": 48,
+      "checked_on": "2026-12-22T12:17:14Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "khronos-gltf-sample-assets",
+      "repo": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar",
+      "kind": "cc0_gltf_sample_asset",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "known",
+      "license_evidence": "Models/ToyCar/LICENSE.md: all model files are CC0-1.0; metadocumentation is CC-BY-4.0; this model is a Toy Car, generic, not a real production vehicle.",
+      "candidates_found": 1,
+      "acquired_models": 1,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:14Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-noidex0-fh6-model-tools",
+      "repo": "noidex0/fh6-model-tools",
+      "url": "https://github.com/noidex0/fh6-model-tools",
+      "kind": "github_discovery",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "candidates_found": 0,
+      "acquired_models": 0,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:15Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-bomberman30-advance3d-for-cardputer-zero",
+      "repo": "bomberman30/Advance3D-for-Cardputer-Zero",
+      "url": "https://github.com/bomberman30/Advance3D-for-Cardputer-Zero",
+      "kind": "github_discovery",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "known",
+      "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
+      "candidates_found": 0,
+      "acquired_models": 0,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:16Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-joegaffey-car-model-workbench",
+      "repo": "joegaffey/car-model-workbench",
+      "url": "https://github.com/joegaffey/car-model-workbench",
+      "kind": "github_discovery",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "known",
+      "license_evidence": "GitHub API reports repository license Apache-2.0; tree contains LICENSE-APACHE, LICENSE-MIT. Repository-level license is used as per-file evidence for this discovered GLB.",
+      "candidates_found": 0,
+      "acquired_models": 0,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:17Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-salochi-oth-car-toolkit",
+      "repo": "Salochi/oth-car-toolkit",
+      "url": "https://github.com/Salochi/oth-car-toolkit",
+      "kind": "github_discovery",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "known",
+      "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
+      "candidates_found": 0,
+      "acquired_models": 0,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:18Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-koenhendriks-tesla-model-extractor",
+      "repo": "koenhendriks/tesla-model-extractor",
+      "url": "https://github.com/koenhendriks/tesla-model-extractor",
+      "kind": "github_discovery",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "candidates_found": 0,
+      "acquired_models": 0,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:19Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-kayquer-kit-cidade-lowpoly",
+      "repo": "kayquer/kit-cidade-lowpoly",
+      "url": "https://github.com/kayquer/kit-cidade-lowpoly",
+      "kind": "github_discovery",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "known",
+      "license_evidence": "GitHub API reports repository license CC0-1.0; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
+      "candidates_found": 1,
+      "acquired_models": 1,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:21Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-lingziyu186-coder-tidal-drive",
+      "repo": "lingziyu186-coder/Tidal-drive",
+      "url": "https://github.com/lingziyu186-coder/Tidal-drive",
+      "kind": "github_discovery",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE.md, LICENSE_SCOPE.md. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "candidates_found": 0,
+      "acquired_models": 0,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:22Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-tiagoagueda-opengfx3d",
+      "repo": "tiagoagueda/OpenGFX3D",
+      "url": "https://github.com/tiagoagueda/OpenGFX3D",
+      "kind": "github_discovery",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "candidates_found": 3,
+      "acquired_models": 3,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:22Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-lincheoll-3d-card-generator",
+      "repo": "lincheoll/3d-card-generator",
+      "url": "https://github.com/lincheoll/3d-card-generator",
+      "kind": "github_discovery",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "known",
+      "license_evidence": "GitHub API reports repository license MIT; tree contains LICENSE. Repository-level license is used as per-file evidence for this discovered GLB.",
+      "candidates_found": 0,
+      "acquired_models": 0,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:24Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-supercar3d-supercar-3d-asssets",
+      "repo": "supercar3d/supercar_3D_asssets",
+      "url": "https://github.com/supercar3d/supercar_3D_asssets",
+      "kind": "github_discovery",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "GitHub API license: none; LICENSE files in tree: advanced/ferrari/Purosangue-2023/license.txt, advanced/lamborghini/lanzador-2023/license.txt, advanced/mclaren/elva-2021/license.txt, basic/bmw/m2/license.txt, basic/bmw/m3/license.txt, basic/bmw/m4/license.txt, basic/bmw/m5/license.txt, basic/ferrari/F1-2019/license.txt, basic/ferrari/P45/license.txt, basic/ferrari/Purosangue-2023/license.txt, basic/ferrari/SF90-2023/license.txt, basic/ferrari/cilindri/license.txt, basic/ferrari/f40/license.txt, basic/ferrari/f430/license.txt, basic/ferrari/f488/license.txt, basic/ferrari/f812/license.txt, basic/ferrari/laferrari/license.txt, basic/ferrari/roma-2020/license.txt, basic/ferrari/sf90/license.txt, basic/ferrari/sp38/license.txt, basic/lamborghini/aventador/license.txt, basic/lamborghini/estoque-2008/license.txt, basic/lamborghini/ferzor/license.txt, basic/lamborghini/gallardo/license.txt, basic/lamborghini/huracan/license.txt, basic/lamborghini/lanzador-2023/license.txt, basic/lamborghini/revuelto/license.txt, basic/lamborghini/temerario/license.txt, basic/lamborghini/urus-2019/license.txt, basic/lamborghini/urus-2025/license.txt, basic/mclaren/570s-2016/license.txt, basic/mclaren/artura-2023/license.txt, basic/mclaren/elva-2021/license.txt, basic/mclaren/f1lm/license.txt, basic/mclaren/gt-2020/license.txt, basic/porsche/nine11/license.txt. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "candidates_found": 0,
+      "acquired_models": 0,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:25Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-bagiolanang7890-sketch-supercar-3d-assets",
+      "repo": "bagiolanang7890-sketch/supercar-3d-assets",
+      "url": "https://github.com/bagiolanang7890-sketch/supercar-3d-assets",
+      "kind": "github_discovery",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "candidates_found": 0,
+      "acquired_models": 0,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:26Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-abhiraj747singh-geargrab",
+      "repo": "abhiraj747singh/GearGrab",
+      "url": "https://github.com/abhiraj747singh/GearGrab",
+      "kind": "github_discovery",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "candidates_found": 0,
+      "acquired_models": 0,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:27Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-gundlururajasekhar-raja-3d-car-race-game",
+      "repo": "GundluruRajasekhar/RAJA-3D-CAR-RACE-GAME",
+      "url": "https://github.com/GundluruRajasekhar/RAJA-3D-CAR-RACE-GAME",
+      "kind": "github_discovery",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "candidates_found": 0,
+      "acquired_models": 0,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:28Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-coopercodes-bmwglb",
+      "repo": "coopercodes/bmwGLB",
+      "url": "https://github.com/coopercodes/bmwGLB",
+      "kind": "github_discovery",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "candidates_found": 0,
+      "acquired_models": 0,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:29Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-hadikachmar-bmwm3glb",
+      "repo": "HadiKachmar/bmwm3glb",
+      "url": "https://github.com/HadiKachmar/bmwm3glb",
+      "kind": "github_discovery",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "candidates_found": 0,
+      "acquired_models": 0,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:30Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-khushveer007-bmw-m70b50-engine-explorer",
+      "repo": "khushveer007/bmw-m70b50-engine-explorer",
+      "url": "https://github.com/khushveer007/bmw-m70b50-engine-explorer",
+      "kind": "github_discovery",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "candidates_found": 0,
+      "acquired_models": 0,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:31Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-crimson-coral-x-handtrack-3d-showroom",
+      "repo": "Crimson-Coral-X/handtrack-3d-showroom",
+      "url": "https://github.com/Crimson-Coral-X/handtrack-3d-showroom",
+      "kind": "github_discovery",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "candidates_found": 0,
+      "acquired_models": 0,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:32Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "github-12goodmorning98-png-stickman-3d-demo",
+      "repo": "12goodmorning98-png/stickman-3d-demo",
+      "url": "https://github.com/12goodmorning98-png/stickman-3d-demo",
+      "kind": "github_discovery",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "unknown",
+      "license_evidence": "GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial.",
+      "candidates_found": 1,
+      "acquired_models": 1,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:33Z",
+      "rate_limit_policy": "retry with backoff, response cache; 403 recorded and never counted as missing coverage"
+    },
+    {
+      "source_id": "nhtsa_vpic",
+      "repo": "nhtsa_vpic",
+      "url": "https://vpic.nhtsa.dot.gov/api/",
+      "kind": "catalog_only_source",
+      "health_status": "degraded",
+      "errors": [
+        "GULLWING INTERNATIONAL MOTORS, LTD.: invalid JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+        "PHOENIX SPORTS CARS, INC.: invalid JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+        "CREATIVE COACHWORKS INC.: invalid JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+        "WESTFALL MOTORS CORP.: invalid JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+        "SF MOTORS INC.: invalid JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+        "SHELBY: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/SHELBY?format=json",
+        "FISKER: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/FISKER?format=json",
+        "RIMAC: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/RIMAC?format=json",
+        "ZOOX: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/ZOOX?format=json",
+        "ECOCAR: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/ECOCAR?format=json",
+        "SUPERCAR SYSTEM: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/SUPERCAR%20SYSTEM?format=json",
+        "RUF: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/RUF?format=json",
+        "KINDIG: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/KINDIG?format=json",
+        "SSC NORTH AMERICA: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/SSC%20NORTH%20AMERICA?format=json",
+        "BALLISTIC: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/BALLISTIC?format=json",
+        "MEYERS MANX: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/MEYERS%20MANX?format=json",
+        "1955 CUSTOM BELAIR: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/1955%20CUSTOM%20BELAIR?format=json",
+        "ELKINGTON: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/ELKINGTON?format=json",
+        "MK SPORTSCARS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/MK%20SPORTSCARS?format=json",
+        "DELOREAN: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/DELOREAN?format=json",
+        "SHAY REPRODUCTION: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/SHAY%20REPRODUCTION?format=json",
+        "CLENET COACHWORKS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CLENET%20COACHWORKS?format=json",
+        "BERTONE: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/BERTONE?format=json",
+        "CHECKER: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CHECKER?format=json",
+        "CAMELOT: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/CAMELOT?format=json",
+        "ZEEKR: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/ZEEKR?format=json",
+        "BACKDRAFT: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/BACKDRAFT?format=json",
+        "FALCON MOTORS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/FALCON%20MOTORS?format=json",
+        "MAYHEM AUTOWORKZ: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/MAYHEM%20AUTOWORKZ?format=json",
+        "RENAULT: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/RENAULT?format=json",
+        "HEDLEY STUDIOS: HTTP 403 for https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/HEDLEY%20STUDIOS?format=json"
+      ],
+      "http_403_observed": true,
+      "treated_as_missing": false,
+      "license_status": "public_government_data",
+      "license_evidence": "NHTSA vPIC API is used for vehicle catalog metadata only; HTTP 403 is a source-health error, not missing coverage.",
+      "candidates_found": 4138,
+      "acquired_models": 0,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:54Z",
+      "rate_limit_policy": "persistent response cache, retries and backoff; 403 never treated as missing vehicle evidence",
+      "cache_stats": {
+        "hits": 0,
+        "misses": 1,
+        "makes_cached": 195,
+        "model_cache_entries": 195
+      }
+    },
+    {
+      "source_id": "cadusr-obd-car-models",
+      "repo": "cadusr-obd-car-models",
+      "url": "",
+      "kind": "existing_manifest_source",
+      "health_status": "ok",
+      "errors": [],
+      "http_403_observed": false,
+      "treated_as_missing": false,
+      "license_status": "per_record_evidence",
+      "license_evidence": "Record-level licence evidence preserved from the previous manifest.",
+      "candidates_found": 175,
+      "acquired_models": 175,
+      "rejected": 0,
+      "checked_on": "2026-12-22T12:17:54Z",
+      "rate_limit_policy": "not applicable (already acquired)"
     }
   ]
 }
