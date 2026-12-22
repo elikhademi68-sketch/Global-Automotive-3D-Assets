@@ -1002,17 +1002,26 @@ export function mountUi(session, roots = {}, runtime = {}) {
         const missing = required.filter((k) => !manifest[k] || (k === 'icons' && !icons.length));
         if (missing.length) throw new Error('Manifest fields missing: ' + missing.join(', '));
         const failures = [];
-        let checked = 0;
-        for (const icon of icons.slice(0, 4)) {
-          if (!icon || !icon.src) continue;
-          checked += 1;
+        const optionalFailures = [];
+        const checks = await Promise.all(icons.slice(0, 4).filter((icon) => icon && icon.src).map(async (icon) => {
+          const isSvg = /\.svg(?:\?|$)/i.test(String(icon.src));
           try {
-            const ir = await fetchCheck(new URL(icon.src, location.href).href, { cache: 'no-store' });
-            if (!ir.ok) failures.push(icon.src + ' HTTP ' + ir.status);
-          } catch (err) { failures.push(icon.src + ' ' + (err && err.message ? err.message : 'failed')); }
+            const ir = await fetchCheck(new URL(icon.src, location.href).href, { cache: 'no-store' }, 15000);
+            return { icon, ok: ir.ok, detail: ir.ok ? '' : icon.src + ' HTTP ' + ir.status, optional: isSvg };
+          } catch (err) {
+            return { icon, ok: false, detail: icon.src + ' ' + (err && err.message ? err.message : 'failed'), optional: isSvg };
+          }
+        }));
+        const requiredChecks = checks.filter((c) => !c.optional);
+        for (const c of checks) {
+          if (c.ok) continue;
+          if (c.optional) optionalFailures.push(c.detail);
+          else failures.push(c.detail);
         }
-        if (failures.length) throw new Error('Icon(s) unreachable: ' + failures.join('; '));
-        add('manifest', 'PWA manifest and icons', 'PASS', 'Manifest parsed (name, short_name, start_url, display, ' + icons.length + ' icon entries); ' + checked + ' icon request(s) returned OK. Installability also depends on the browser and HTTPS.');
+        if (!requiredChecks.length) throw new Error('No 192x192/512x512 PNG installability icon is declared in the manifest.');
+        if (failures.length) throw new Error('Required PNG icon(s) unreachable: ' + failures.join('; '));
+        const checked = checks.length - optionalFailures.length;
+        add('manifest', 'PWA manifest and icons', 'PASS', 'Manifest parsed (name, short_name, start_url, display, ' + icons.length + ' icon entries); ' + checked + ' icon request(s) returned OK' + (optionalFailures.length ? '; optional SVG check failed (' + optionalFailures.join('; ') + '), the PNG installability icons are reachable' : '') + '. Installability also depends on the browser and HTTPS.');
       } catch (err) {
         add('manifest', 'PWA manifest and icons', 'FAIL', 'Manifest or icon check failed: ' + (err && err.message ? err.message : String(err)));
       }
@@ -1051,20 +1060,26 @@ export function mountUi(session, roots = {}, runtime = {}) {
       try {
         const ph = await session.refreshProviderHealth();
         ui.providerHealth = ph;
-        const aiList = Array.isArray(ph.ai) ? ph.ai : [];
-        const kList = Array.isArray(ph.knowledge) ? ph.knowledge : [];
-        const aiOk = aiList.filter((p) => p.status === 'ok' || p.status === 'degraded').length;
-        const aiLimited = aiList.filter((p) => p.status === 'rate_limited' || p.status === 'blocked').length;
-        const aiError = aiList.filter((p) => p.status === 'error' || p.status === 'timeout').length;
-        const aiStatus = ph.status === 'checked' ? (aiOk > 0 ? 'PASS' : aiLimited > 0 ? 'BLOCKED' : 'FAIL') : 'FAIL';
-        add('ai-providers', 'AI provider health', aiStatus, 'Real provider check: ' + aiList.length + ' provider(s); ' + aiOk + ' returned a valid reply, ' + aiLimited + ' rate-limited/blocked, ' + aiError + ' error/timeout. No live AI diagnosis is claimed by this health check.');
-        const kOk = kList.filter((p) => p.status === 'ok' || p.status === 'degraded').length;
-        const kError = kList.filter((p) => p.status === 'error' || p.status === 'timeout').length;
-        const kStatus = ph.status === 'checked' ? (kOk > 0 ? 'PASS' : 'FAIL') : 'FAIL';
-        add('knowledge-providers', 'Online knowledge source health', kStatus, 'Real public endpoint check: ' + kList.length + ' source(s); ' + kOk + ' returned JSON, ' + kError + ' error/timeout. Optional keyed providers are listed as configured/not configured without spending a key.');
+        if (ph.status !== 'checked') {
+          const why = (ph.error && (ph.error.code ? ph.error.code + ' — ' : '') + (ph.error.message || 'provider health check unavailable')) || 'the product server could not be reached';
+          add('ai-providers', 'AI provider health', 'BLOCKED', 'No real provider check was made: ' + why + '. This is not a provider PASS and no AI result is claimed.');
+          add('knowledge-providers', 'Online knowledge source health', 'BLOCKED', 'No real public endpoint check was made: ' + why + '. This is not a source PASS and no source list is invented.');
+        } else {
+          const aiList = Array.isArray(ph.ai) ? ph.ai : [];
+          const kList = Array.isArray(ph.knowledge) ? ph.knowledge : [];
+          const aiOk = aiList.filter((p) => p.status === 'ok' || p.status === 'degraded').length;
+          const aiLimited = aiList.filter((p) => p.status === 'rate_limited' || p.status === 'blocked').length;
+          const aiError = aiList.filter((p) => p.status === 'error' || p.status === 'timeout').length;
+          const aiStatus = aiOk > 0 ? 'PASS' : aiLimited > 0 ? 'BLOCKED' : 'FAIL';
+          add('ai-providers', 'AI provider health', aiStatus, 'Real provider check: ' + aiList.length + ' provider(s); ' + aiOk + ' returned a valid reply, ' + aiLimited + ' rate-limited/blocked, ' + aiError + ' error/timeout. No live AI diagnosis is claimed by this health check.');
+          const kOk = kList.filter((p) => p.status === 'ok' || p.status === 'degraded').length;
+          const kError = kList.filter((p) => p.status === 'error' || p.status === 'timeout').length;
+          const kStatus = kOk > 0 ? 'PASS' : 'FAIL';
+          add('knowledge-providers', 'Online knowledge source health', kStatus, 'Real public endpoint check: ' + kList.length + ' source(s); ' + kOk + ' returned JSON, ' + kError + ' error/timeout. Optional keyed providers are listed as configured/not configured without spending a key.');
+        }
       } catch (err) {
-        add('ai-providers', 'AI provider health', 'FAIL', err && err.message ? err.message : String(err));
-        add('knowledge-providers', 'Online knowledge source health', 'FAIL', 'Provider health check failed: ' + (err && err.message ? err.message : String(err)));
+        add('ai-providers', 'AI provider health', 'BLOCKED', 'The provider health request could not run: ' + (err && err.message ? err.message : String(err)) + '. No provider result is invented.');
+        add('knowledge-providers', 'Online knowledge source health', 'BLOCKED', 'The provider health request could not run: ' + (err && err.message ? err.message : String(err)) + '. No source result is invented.');
       }
 
       // Adapter connection / ECU evidence state (do not fake when absent).
