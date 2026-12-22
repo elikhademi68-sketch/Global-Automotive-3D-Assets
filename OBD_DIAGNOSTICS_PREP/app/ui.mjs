@@ -681,7 +681,12 @@ export function mountUi(session, roots = {}) {
     const st = session.state;
     const local = st.localAnalysis;
     const ai = st.ai;
-    const aiDisabled = ui.busy || st.server.status !== 'ok' || !st.consent ? false : false;
+    const aiStatusTone = ai.status === 'ok' ? 'ok' : ai.status === 'loading' ? 'info' : 'err';
+    const aiStatusText = ai.status === 'ok'
+      ? 'Generated ' + formatTime(ai.generatedAt) + ' · ' + (ai.provider || '') + (ai.model ? ' / ' + ai.model : '')
+      : (ai.error ? (ai.error.code + ': ' + ai.error.message) : (ai.note || 'No online AI result yet.'));
+    const aiStatusNode = ai.status === 'not_run' ? null : h('div', { class: 'alert ' + aiStatusTone + ' mt12' },
+      h('strong', { text: 'Online AI status: ' + ai.status + '. ' }), aiStatusText);
     return [
       card('Analysis controls',
         h('p', { class: 'small muted', text: 'The online AI receives only the evidence from this session. It is not a stored vehicle database. Local triage is rule-based and is labelled separately; it is not the online model.' }),
@@ -693,7 +698,7 @@ export function mountUi(session, roots = {}) {
           h('button', { type: 'button', class: 'btn', disabled: Boolean(ui.busy), onclick: () => runAction('Running local triage', () => session.ensureLocalAnalysis()) }, 'Run local rule-based triage'),
           h('button', { type: 'button', class: 'btn ghost', onclick: openSettings }, 'Online AI settings')
         ),
-        ai.status !== 'not_run' ? h('div', { class: 'alert ' + (ai.status === 'ok' ? 'ok' : ai.status === 'loading' ? 'info' : 'err') + ' mt12' }, h('strong', { text: 'Online AI status: ' + ai.status + '. ' }), ai.status === 'ok' ? 'Generated ' + formatTime(ai.generatedAt) + ' · ' + (ai.provider || '') + (ai.model ? ' / ' + ai.model : '') : (ai.error ? ai.error.code + ': ' + ai.error.message : ai.note || 'No online AI result yet.'))) : null,
+        aiStatusNode,
         st.ai.error && st.ai.error.code === 'AI_KEY_MISSING' ? h('div', { class: 'alert warn mt8' }, 'Online AI reported AI_KEY_MISSING. Enter a key in Settings or set AI_API_KEY on the server; nothing is invented while the key is missing.') : null,
         st.ai.error && st.ai.error.code !== 'AI_KEY_MISSING' && ai.status === 'error' ? h('div', { class: 'alert err mt8', text: ai.error.message }) : null,
         h('div', { class: 'small muted mt8', text: 'A hypothesis marked “Confirmed by user test” is confirmed only by a measured value and service limit recorded on the Recheck page. The AI itself cannot set confirmed=true without that evidence.' })
