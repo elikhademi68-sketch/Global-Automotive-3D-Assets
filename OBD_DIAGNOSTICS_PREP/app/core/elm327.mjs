@@ -141,7 +141,7 @@ const ERROR_MARKERS = [
 // Parse the text between the command and the '>' prompt.
 export function parseElmResponse(text, { command = '', at = false } = {}) {
   const raw = String(text || '');
-  const lines = raw.split(/\r?\n/).map(normaliseLine).filter(Boolean);
+  const lines = raw.split(/[\r\n]+/).map(normaliseLine).filter(Boolean);
   const infoLines = [];
   const dataLines = [];
   const cmdNorm = String(command || '').replace(/\s+/g, '').toUpperCase();

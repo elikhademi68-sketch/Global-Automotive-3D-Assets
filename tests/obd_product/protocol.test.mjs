@@ -34,7 +34,8 @@ test('supported PID bitmaps round-trip and use the documented bit order', () => 
   const pids = ['0C', '0D', '05', '42', '5C'];
   const bits = buildSupportedBitmap('40', pids);
   assert.deepEqual(parseSupportedBitmap('40', bits), ['42', '5C']);
-  assert.deepEqual(parseSupportedBitmap('00', buildSupportedBitmap('00', ['01', '0C', '0D', '2F', '4B'])), ['01', '0C', '0D', '2F', '4B']);
+  assert.deepEqual(parseSupportedBitmap('00', buildSupportedBitmap('00', ['01', '0C', '0D', '1F', '20'])), ['01', '0C', '0D', '1F', '20']);
+  assert.deepEqual(parseSupportedBitmap('20', buildSupportedBitmap('20', ['21', '2F', '33', '40'])), ['21', '2F', '33', '40']);
 });
 
 test('ELM327 text parser distinguishes data, NO DATA, errors and protocol metadata', () => {

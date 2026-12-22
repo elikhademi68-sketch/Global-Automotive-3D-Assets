@@ -331,7 +331,7 @@ export class DiagnosticSession {
     const wasConnected = this.state.status === 'connected';
     let saved = null;
     if (this.state.consent.persist && wasConnected) {
-      try { saved = this saveCurrentSession({ auto: true }); } catch (err) { this._log('Auto-save failed: ' + (err && err.message ? err.message : String(err))); }
+      try { saved = this.saveCurrentSession({ auto: true }); } catch (err) { this._log('Auto-save failed: ' + (err && err.message ? err.message : String(err))); }
     }
     this.state.status = 'disconnecting';
     try { this.elm.detach(); } catch (err) { /* ignore */ }
