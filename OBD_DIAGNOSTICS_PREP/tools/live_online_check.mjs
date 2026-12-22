@@ -89,11 +89,20 @@ try {
     }
     console.log('LIVE AI OK:', ai.json.provider.mode, ai.json.provider.model, 'generated', ai.json.generatedAt, '| summary:', String(ai.json.analysis.summary).slice(0, 240), '| hypotheses:', ai.json.analysis.hypotheses.length);
     console.log('LIVE AI evidence label: the ECU/DTC/live inputs were labelled simulator data; the provider reply is a real online AI response, not a real-vehicle diagnosis and not a hardware validation.');
-  } else if (ai.status === 429 || (ai.json.error && ai.json.error.code === 'AI_UPSTREAM_ERROR')) {
-    console.log('LIVE AI BLOCKED: the real keyless provider returned a real upstream failure:', JSON.stringify(ai.json.error).slice(0, 600));
+  } else if (ai.status === 429 || (ai.json.error && ['AI_UPSTREAM_ERROR', 'AI_PROVIDER_BLOCKED'].includes(ai.json.error.code))) {
+    console.log('LIVE AI BLOCKED: the real keyless provider returned a real upstream failure:', JSON.stringify(ai.json.error).slice(0, 900));
     console.log('LIVE AI STATUS: BLOCKED (not claimed as a successful online AI response; no AI result is fabricated).');
   } else {
     throw new Error('Live keyless AI failed: ' + JSON.stringify(ai).slice(0, 900));
+  }
+
+  const providerRes = await fetch(base + '/api/health/providers', { headers: { accept: 'application/json' } });
+  const providerJson = await providerRes.json();
+  if (providerRes.status !== 200 || !providerJson.ok) {
+    console.log('LIVE PROVIDER HEALTH CHECK: not available (HTTP ' + providerRes.status + '); no provider status is invented.');
+  } else {
+    console.log('LIVE PROVIDER HEALTH CHECK:', providerJson.ai.map((p) => p.id + '=' + p.status + (p.httpStatus ? ' HTTP ' + p.httpStatus : '')).join(', '), '| knowledge:', providerJson.knowledge.map((p) => p.id + '=' + p.status).join(', '));
+    console.log('LIVE PROVIDER HEALTH STATUS: real tiny provider requests were sent; a rate-limited/blocked provider is reported as such and is not claimed as a successful AI analysis.');
   }
 } finally {
   server.close();

@@ -480,6 +480,11 @@ async function callKeylessAi({ evidence, fetchImpl, timeoutMs = 50000, queue = n
               done = true;
               continue;
             }
+            if (res.status === 403 && /turnstile/i.test(text)) {
+              failures.push({ ...failure, kind: 'blocked', code: 'AI_TURNSTILE_REQUIRED', message: 'The anonymous provider requires a browser Turnstile token.' });
+              done = true;
+              continue;
+            }
             if (res.status >= 500 && attempt < maxRetries) {
               failures.push({ ...failure, kind: 'retry', code: 'AI_UPSTREAM_ERROR' });
               await delay(retryDelayMs);
@@ -536,10 +541,14 @@ async function callKeylessAi({ evidence, fetchImpl, timeoutMs = 50000, queue = n
       }
     }
     if (rateLimited && failures.some((f) => f.kind === 'rate_limited')) {
-      throw new HttpError(429, 'AI_RATE_LIMITED', 'All configured keyless AI providers are currently rate-limited. Wait for the next free slot or enter a provider key in Settings.', { providers: failures.filter((f) => f.kind === 'rate_limited'), retryAfterSeconds: rateLimited.retryAfterSeconds });
+      const blockedCount = failures.filter((f) => f.kind === 'blocked').length;
+      throw new HttpError(429, 'AI_RATE_LIMITED', 'No configured keyless AI provider returned a valid analysis; at least one is rate-limited' + (blockedCount ? ' and ' + blockedCount + ' is blocked by a Turnstile requirement' : '') + '. Wait for the next free slot, use the provider health check, or enter a provider key in Settings.', { providers: failures.filter((f) => f.kind === 'rate_limited' || f.kind === 'blocked'), retryAfterSeconds: rateLimited.retryAfterSeconds });
     }
     if (failures.some((f) => f.code === 'AI_PROMPT_TOO_LARGE')) {
       throw new HttpError(413, 'AI_PROMPT_TOO_LARGE', 'A keyless provider refused the prompt as too large.', { providers: failures });
+    }
+    if (failures.some((f) => f.kind === 'blocked') && !failures.some((f) => f.kind === 'timeout')) {
+      throw new HttpError(503, 'AI_PROVIDER_BLOCKED', 'The configured keyless AI providers were reached but are blocked (for example a browser Turnstile requirement). No AI result is invented; enter a provider key in Settings or use the provider health check.', { providers: failures });
     }
     if (failures.some((f) => f.kind === 'timeout')) throw new HttpError(504, 'AI_TIMEOUT', 'The keyless AI providers did not answer in time.', { providers: failures });
     throw new HttpError(502, 'AI_UPSTREAM_ERROR', 'No configured keyless AI provider returned a valid analysis.', { providers: failures });

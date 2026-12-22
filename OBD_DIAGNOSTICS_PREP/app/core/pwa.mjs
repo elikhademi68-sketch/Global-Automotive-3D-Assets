@@ -23,6 +23,7 @@ export function detectBrowser(nav = {}) {
   if (/Chrome\//i.test(ua)) return { id: 'chrome', label: 'Google Chrome', engine: 'Chromium', note: 'Chromium-based browser.' };
   if (/Firefox\//i.test(ua)) return { id: 'firefox', label: 'Mozilla Firefox', engine: 'Gecko', note: 'Gecko-based browser.' };
   if (/Safari\//i.test(ua)) return { id: 'safari', label: 'Safari', engine: 'WebKit', note: 'Safari/WebKit browser.' };
+  if (/AppleWebKit/i.test(ua) && /iPhone|iPad|iPod|Mobile/i.test(ua)) return { id: 'ios-webview', label: 'iOS WebKit browser / WebView', engine: 'WebKit', note: 'This iOS browser/user agent does not identify Safari or Chrome. Check the API availability above; an in-app WebView may expose fewer APIs than Safari.' };
   return { id: 'unknown', label: 'Unknown browser', engine: 'unknown', note: 'Browser could not be identified from its user agent.' };
 }
 

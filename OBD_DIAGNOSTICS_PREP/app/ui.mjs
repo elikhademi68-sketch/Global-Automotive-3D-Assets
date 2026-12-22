@@ -1838,7 +1838,7 @@ export function mountUi(session, roots = {}, runtime = {}) {
       console.error('screen render failed', err);
       body = [h('div', { class: 'alert err' }, 'This screen could not be rendered: ' + (err && err.message ? err.message : String(err)))];
     }
-    main.replaceChildren(head, updateBanner, ...body.flat(Infinity).filter(Boolean));
+    main.replaceChildren(...[head, updateBanner, ...body.flat(Infinity)].filter(Boolean));
     if (ui.drawerOpen) { buildShell(); updateShell(); }
   }
 
