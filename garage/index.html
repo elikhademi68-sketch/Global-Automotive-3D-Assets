@@ -174,7 +174,8 @@ function glbUrl(entry) {
 function dataUrl(path) {
   const value = String(path || '');
   if (!value) return value;
-  return value.startsWith('data/') || value.startsWith('assets/') ? `../${value}` : value;
+  return value.startsWith('data/') || value.startsWith('assets/') || value.startsWith('REAL_VEHICLE_ASSETS/')
+    ? `../${value}` : value;
 }
 
 const state = window.__garageState = {
@@ -1644,7 +1645,7 @@ window.__garageApi = {
 async function boot() {
   try {
     const [index, equipmentDoc, customizationDoc, vehicleIndex, presets, acquiredEquipmentDoc,
-           acquiredMaterialsDoc, functionsDoc] = await Promise.all([
+           acquiredMaterialsDoc, functionsDoc, realVehicleIndex] = await Promise.all([
       fetchJson('../data/garage/index.json'),
       fetchJson('../data/garage/equipment.json').catch(() => null),
       fetchJson('../data/garage/customization.json').catch(() => null),
@@ -1654,14 +1655,17 @@ async function boot() {
       fetchJson('../data/garage/acquired/equipment.json').catch(() => null),
       fetchJson('../data/garage/acquired/materials.json').catch(() => null),
       fetchJson('../data/garage/equipment_functions.json').catch(() => null),
+      fetchJson('../REAL_VEHICLE_ASSETS/MANIFESTS/real_vehicle_index.json').catch(() => null),
     ]);
     state.index = index;
     state.room = index.room;
     state.equipmentDoc = equipmentDoc || { equipment: [] };
     state.customizationDoc = customizationDoc || { features: [], libraries: [] };
-    state.vehicles = (vehicleIndex && vehicleIndex.vehicles) || [];
+    state.vehicles = (vehicleIndex && vehicleIndex.vehicles ? vehicleIndex.vehicles : [])
+      .concat(realVehicleIndex && realVehicleIndex.vehicles ? realVehicleIndex.vehicles : []);
     state.presets = presets || { paint_colours: [], paint_finishes: [], window_tints: [] };
     state.vehicleIndex = vehicleIndex;
+    state.realVehicleIndex = realVehicleIndex;
     // Phase 6.1: real acquired assets, kept apart from the generated placeholders.
     state.acquiredEquipment = (acquiredEquipmentDoc && acquiredEquipmentDoc.equipment) || [];
     state.acquiredMaterials = (acquiredMaterialsDoc && acquiredMaterialsDoc.materials) || [];
@@ -1693,7 +1697,7 @@ async function boot() {
     state.dataFiles.index = true;
     state.dataFiles.equipment = !!equipmentDoc;
     state.dataFiles.customization = !!customizationDoc;
-    state.dataFiles.vehicles = !!vehicleIndex;
+    state.dataFiles.vehicles = !!(vehicleIndex || realVehicleIndex);
     state.dataFiles.presets = !!presets;
     state.designs = (index.designs || []).length;
     state.categories = (index.categories || []).length;

@@ -1,0 +1,141 @@
+name: Real vehicle GLB acquisition (Milestone 2)
+
+on:
+  push:
+    branches: [workstream/obd-ai-diagnostics-prep]
+    paths:
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_real_vehicles.py"
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_real_acquisition.py"
+      - "tests/test_real_vehicle_acquisition.py"
+      - "REAL_VEHICLE_ASSETS/README.md"
+      - ".github/workflows/real_vehicle_acquisition.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: real-vehicle-acquisition-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: real-vehicle-glb-v1
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  GH_REPO: elikhademi68-sketch/Global-Automotive-3D-Assets
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out the workstream branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read existing release asset names
+        run: |
+          mkdir -p /tmp/real_vehicle_staging
+          if gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' > /tmp/existing_release_assets.txt 2>/dev/null; then
+            echo "Existing release assets: $(wc -l < /tmp/existing_release_assets.txt)"
+          else
+            : > /tmp/existing_release_assets.txt
+            echo "No existing release found for $RELEASE_TAG"
+          fi
+
+      - name: Acquire, validate and classify real vehicle GLB files
+        id: acquire
+        run: |
+          python 07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_real_vehicles.py \
+            --release-tag "$RELEASE_TAG" \
+            --existing-release-assets-file /tmp/existing_release_assets.txt \
+            --staging-dir /tmp/real_vehicle_staging \
+            --workers 4
+
+      - name: Ensure the GitHub Release exists
+        id: release
+        run: |
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" \
+              --title "Real vehicle GLB assets — Milestone 2" \
+              --notes "Real-brand vehicle GLBs acquired and validated in Milestone 2. See REAL_VEHICLE_ASSETS/REPORTS/MILESTONE_2_REPORT.md. No model is X-Ray Ready." \
+              --target "$GITHUB_SHA"
+          fi
+
+      - name: Upload new GLB and thumbnail assets to the GitHub Release
+        id: upload
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          doc = json.loads(Path("REAL_VEHICLE_ASSETS/REPORTS/release_upload_files.json").read_text(encoding="utf-8"))
+          paths = []
+          for item in doc.get("uploads", []):
+              path = Path(str(item.get("path") or ""))
+              if path.is_file():
+                  paths.append(str(path))
+          Path("/tmp/upload_paths.txt").write_text("\n".join(paths), encoding="utf-8")
+          print(f"{len(paths)} release asset file(s) to upload")
+          PY
+          if [ -s /tmp/upload_paths.txt ]; then
+            mapfile -t all < /tmp/upload_paths.txt
+            for ((i = 0; i < ${#all[@]}; i += 20)); do
+              chunk=("${all[@]:i:20}")
+              gh release upload "$RELEASE_TAG" "${chunk[@]}" --clobber
+            done
+          fi
+
+      - name: Validate the whole real-vehicle asset registry (dedicated CI stage)
+        id: validate
+        run: python 07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_real_acquisition.py --write
+
+      - name: Run the automated acquisition tests
+        id: tests
+        run: python -m unittest tests.test_real_vehicle_acquisition -v
+
+      - name: Finalize the Milestone 2 report with the CI status
+        id: finalize
+        run: |
+          python 07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_real_vehicles.py \
+            --finalize --ci-status passed
+
+      - name: Upload the real vehicle outputs as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-vehicle-acquisition-${{ github.run_id }}
+          path: |
+            REAL_VEHICLE_ASSETS
+          if-no-files-found: warn
+
+      - name: Commit the acquired real vehicle files and manifests
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/workstream/obd-ai-diagnostics-prep'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A REAL_VEHICLE_ASSETS 07_TOOLS_AND_CONVERSION/Real_Vehicles \
+            tests/test_real_vehicle_acquisition.py viewer/index.html garage/index.html \
+            .github/workflows/real_vehicle_acquisition.yml
+          git add -f REAL_VEHICLE_ASSETS
+          if git diff --cached --quiet; then
+            echo "No real vehicle acquisition changes to commit."
+            exit 0
+          fi
+          git commit -m "feat(real-vehicles): acquire real vehicle GLB files, validate and publish [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:workstream/obd-ai-diagnostics-prep; then exit 0; fi
+            git fetch origin workstream/obd-ai-diagnostics-prep
+            git rebase origin/workstream/obd-ai-diagnostics-prep || exit 1
+          done
+          echo "could not push the real vehicle acquisition commit after 5 attempts"
+          exit 1
+
+      - name: Fail when validation or tests failed
+        if: steps.validate.outcome == 'failure' || steps.tests.outcome == 'failure'
+        run: exit 1

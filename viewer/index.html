@@ -273,7 +273,8 @@ const state = window.__viewerState = {
   collection: null, collectionCounts: null, vehicleSelected: null, vehicleDetail: null,
   vehicleGlbLoaded: null, vehicleListLimit: 100,
   dataFiles: { vehicles: false, manufacturers: false, compatibility: false, exploded: false, hierarchy: false,
-               iranian: false, systems: false, oem: false, mechanical: false, engine: false, collection: false }
+               iranian: false, systems: false, oem: false, mechanical: false, engine: false, collection: false,
+               realVehicles: false }
 };
 
 const canvas = document.getElementById('c');
@@ -330,6 +331,8 @@ let engineDoc = null;
 // real node index, which is a reliable reference into the exploded record.
 let currentParser = null;
 let collectionDoc = null;
+// Milestone 2: real-brand vehicle GLBs from REAL_VEHICLE_ASSETS/MANIFESTS/real_vehicle_index.json.
+let realVehicleDoc = null;
 const vehicleFilters = { q: '', brand: '', country: '', category: '', fuel: '', year: '', availability: '' };
 // Every mesh's own transform at load, so an exploded offset or a reset never
 // accumulates: the original position / rotation / scale is restored exactly.
@@ -1825,11 +1828,12 @@ async function showIranRecord(vehicleId) {
 function renderVehicleList() {
   const host = $('vehicleList');
   host.replaceChildren();
-  if (!collectionDoc) {
-    host.textContent = 'Vehicle collection data unavailable (data/collection/index.json).';
+  const all = (collectionDoc ? (collectionDoc.vehicles || []) : [])
+    .concat(realVehicleDoc ? (realVehicleDoc.vehicles || []) : []);
+  if (!collectionDoc && !realVehicleDoc) {
+    host.textContent = 'Vehicle collection data unavailable (data/collection/index.json or REAL_VEHICLE_ASSETS/MANIFESTS/real_vehicle_index.json).';
     return;
   }
-  const all = collectionDoc.vehicles || [];
   const q = vehicleFilters.q.toLowerCase();
   const filtered = all.filter((v) => {
     if (vehicleFilters.brand && v.brand !== vehicleFilters.brand) return false;
@@ -1852,13 +1856,14 @@ function renderVehicleList() {
   });
   state.vehicleFilteredCount = filtered.length;
   const limit = state.vehicleListLimit || 100;
-  const countDoc = collectionDoc.counts || {};
+  const countDoc = (collectionDoc && collectionDoc.counts) || {};
+  const realCountDoc = (realVehicleDoc && realVehicleDoc.counts) || {};
   const realPhotos = countDoc.real_photographs ?? countDoc.images ?? 0;
   const previewPhotos = countDoc.preview_images ?? Math.max(0, (countDoc.images || 0) - realPhotos);
   const catalogNote = countDoc.catalog_vehicles
     ? ` · catalog: ${countDoc.catalog_vehicles_with_photographs ?? 0} of ${countDoc.catalog_vehicles} with photographs, ${countDoc.catalog_vehicles_with_glb ?? 0} with a GLB`
     : '';
-  $('vehicleCountNote').textContent = `${filtered.length} of ${all.length} vehicle(s) — real photographs ${realPhotos}, model preview images ${previewPhotos}, complete GLB ${countDoc.glb_models ?? 0}${catalogNote}`;
+  $('vehicleCountNote').textContent = `${filtered.length} of ${all.length} vehicle(s) — real photographs ${realPhotos}, model preview images ${previewPhotos}, complete GLB ${countDoc.glb_models ?? 0}${catalogNote} · real-vehicle GLBs ${realCountDoc.vehicles ?? 0}`;
   const label = { images_and_glb: 'images + GLB', images_only: 'images only', glb_only: 'GLB only', neither: 'neither' };
   for (const v of filtered.slice(0, limit)) {
     const button = document.createElement('button');
@@ -1895,7 +1900,9 @@ function readVehicleFilters() {
 }
 
 function vehicleRecordByCanonical(id) {
-  return collectionDoc ? (collectionDoc.vehicles || []).find((v) => v.vehicle_id === id) || null : null;
+  const fromCollection = collectionDoc ? (collectionDoc.vehicles || []).find((v) => v.vehicle_id === id) : null;
+  if (fromCollection) return fromCollection;
+  return realVehicleDoc ? (realVehicleDoc.vehicles || []).find((v) => v.vehicle_id === id) || null : null;
 }
 
 function selectVehicleRecord(id) {
@@ -1955,7 +1962,21 @@ function selectVehicleRecord(id) {
   attrib.className = 'muted';
   attrib.textContent = (v.images || []).length
     ? 'Tap a photograph to open it. Each image carries its own licence and source page.'
-    : (v.glb ? 'No photograph yet; the complete GLB model is available.' : 'No photograph and no complete GLB yet for this vehicle.');
+    : (v.thumbnail_url ? 'Real source preview thumbnail; the complete GLB model is available.'
+      : (v.glb ? 'No photograph yet; the complete GLB model is available.' : 'No photograph and no complete GLB yet for this vehicle.'));
+  if (v.thumbnail_url && !(v.images || []).length) {
+    const preview = document.createElement('img');
+    preview.className = 'thumb';
+    preview.loading = 'lazy';
+    preview.alt = `${v.brand} ${v.model} real source preview`;
+    preview.src = v.thumbnail_url;
+    preview.addEventListener('click', () => {
+      big.src = preview.src;
+      big.classList.add('shown');
+      $('vehicleAttribution').textContent = `${v.glb ? v.glb.licence : 'licence not stated'}${v.glb && v.glb.source_page ? ' · ' + v.glb.source_page : ''} · source thumbnail`;
+    });
+    gallery.appendChild(preview);
+  }
   gallery.appendChild(attrib);
   state.vehicleDetail = { vehicle_id: v.vehicle_id, availability: v.availability,
     images: (v.images || []).length, glb: v.glb ? v.glb.file : null };
@@ -1966,7 +1987,8 @@ async function loadVehicleGlb(vehicleId) {
   if (!v || !v.glb) return false;
   $('status').textContent = `loading ${v.glb.file}…`;
   try {
-    const gltf = await loader.loadAsync(RAW_BASE + v.glb.file.split('/').map(encodeURIComponent).join('/'));
+    const modelUrl = v.glb.asset_url || (RAW_BASE + v.glb.file.split('/').map(encodeURIComponent).join('/'));
+    const gltf = await loader.loadAsync(modelUrl);
     if (compareGroup) { scene.remove(compareGroup); disposeObject(compareGroup); compareGroup = null; }
     if (current) { scene.remove(current); disposeObject(current); }
     originalTransforms.clear();
@@ -2021,7 +2043,7 @@ $('vehicleFullscreen').addEventListener('click', fullscreenCanvas);
 // ------------------------------------------------------------------ boot
 try {
   const [index, vehicleIndex, makerIndex, compatIndex, exploded, hierarchy, assemblies, iranIndex,
-    systems, oem, mechanical, engine, collection, inspection] = await Promise.all([
+    systems, oem, mechanical, engine, collection, inspection, realVehicles] = await Promise.all([
     fetchJson('../ASSET_INDEX.json'),
     fetchJson('../data/vehicles/index.json').catch(() => null),
     fetchJson('../data/manufacturers/index.json').catch(() => null),
@@ -2035,8 +2057,11 @@ try {
     fetchJson('../data/mechanical/validation.json').catch(() => null),
     fetchJson('../data/compatibility/engine.json').catch(() => null),
     fetchJson('../data/collection/index.json').catch(() => null),
-    fetchJson('../data/inspection/classes.json').catch(() => null)
+    fetchJson('../data/inspection/classes.json').catch(() => null),
+    fetchJson('../REAL_VEHICLE_ASSETS/MANIFESTS/real_vehicle_index.json').catch(() => null)
   ]);
+  realVehicleDoc = realVehicles;
+  state.dataFiles.realVehicles = !!realVehicles;
   inspectionClasses = inspection || { assets: {} };
   state.dataFiles.inspection = !!inspection;
   assets = index.assets || [];
