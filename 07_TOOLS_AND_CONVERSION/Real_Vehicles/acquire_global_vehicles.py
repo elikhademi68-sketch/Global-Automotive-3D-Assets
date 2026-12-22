@@ -750,7 +750,7 @@ def build_catalog(known: dict[str, tuple[str, str | None]]) -> tuple[list[dict[s
             if error:
                 errors.append(f"{make}: {error}")
                 continue
-            brand, country, _ = identify_vehicle(make, known)
+            brand, _model_name, country, _is_real = identify_vehicle(make, known)
             for model_name in names:
                 add_entry(brand or make.title(), model_name, None, None, "Car", None, country, "nhtsa_vpic")
     return list(entries.values()), {
@@ -1078,13 +1078,16 @@ def main() -> int:
     source_meta: list[dict[str, Any]] = []
     pack1, meta1 = build_pack_candidates("ibnuyahya/sim-models-pack1", "main", "ibnuyahya-pack1", known)
     candidates.extend(pack1); source_meta.append(meta1)
+    print("Pack1:", json.dumps(meta1, ensure_ascii=False)[:400])
     pack2, meta2 = build_pack_candidates("ibnuyahya/sim-models-pack2", "main", "ibnuyahya-pack2", known)
     candidates.extend(pack2); source_meta.append(meta2)
+    print("Pack2:", json.dumps(meta2, ensure_ascii=False)[:400])
     candidates.append(auto_atlas_candidate(known))
     source_meta.append({"source_id": "ahnuchen-auto-atlas", "repo": "ahnuchen/auto-atlas", "candidates": 1,
                         "note": "Tesla Model 3 2018 with explicit CC BY 4.0 in src/data/models.ts; BMW M3 E30 duplicate and Chery license 'see model page' not acquired."})
     kay, meta_kay = kayquer_candidates(known)
     candidates.extend(kay); source_meta.append(meta_kay)
+    print("Kayquer:", json.dumps(meta_kay, ensure_ascii=False)[:400])
     new_candidates = []
     skipped_existing = 0
     for cand in candidates:
