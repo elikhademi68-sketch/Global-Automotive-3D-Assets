@@ -7,21 +7,44 @@ under `OBD_DIAGNOSTICS_PREP/` plus one dedicated workflow
 `.github/workflows/obd_diagnostics_prep.yml` on the dedicated branch
 `workstream/obd-ai-diagnostics-prep`. No existing shared CI workflow was modified.
 
-Evidence date: 2026-12-18. Status: the product architecture is now the online
-OBD-II AI diagnostics app in `OBD_DIAGNOSTICS_PREP/app/` plus the Node product
-server in `OBD_DIAGNOSTICS_PREP/app/server.mjs`. The Phase 1/2 preparation data
-and reports below remain as generic reference evidence. The old Step 1
-read-only vehicle-profile page was replaced; no fixed vehicle database is
-loaded by the app. Automated tests cover protocol, transports, session and
-server behaviour. Real-hardware validation is **not yet performed**: no OBD
-adapter or vehicle was available in this build environment; see
-[`validation/REAL_HARDWARE_TEST_RUNBOOK.md`](validation/REAL_HARDWARE_TEST_RUNBOOK.md).
-Online AI needs a provider key (Settings for this tab or `AI_API_KEY` on the
-server); online retrieval needs network and the product server. Neither was a
-live provider test in this environment unless explicitly recorded.
+Evidence date: 2026-12-22. Status: **IMPLEMENTATION COMPLETE / MISSION
+BLOCKED**. The Phase 3 product is the online OBD-II AI diagnostics app in
+`OBD_DIAGNOSTICS_PREP/app/` plus the Node product server in
+`OBD_DIAGNOSTICS_PREP/app/server.mjs`. Phase 3 added real keyless AI provider
+failover (Pollinations Classic `openai-fast` + LLM7.io), dynamic online
+knowledge validation/ranking/potential conflicts, bounded adapter reconnect,
+ECU timeout/multiple-ECU/partial-response handling, evidence-classified
+hypotheses, and a desktop overflow fix. The final CI job (run 51051099537,
+job 157623130829, commit `b738b84`) passed **35/35 Node tests, 11 Python
+tests**, live public VIN decode/retrieval, and the 54.9 MB build; browser UI
+was checked at phone/desktop. Real hardware and a live-AI result remain
+**BLOCKED** (no adapter/vehicle; real keyless providers returned HTTP 400/429,
+no keyed key), so no simulator or mock result is counted as those tests. See
+[`FINAL_ACCEPTANCE_REPORT.md`](FINAL_ACCEPTANCE_REPORT.md).
 
 ## Read first
 
+- [`FINAL_ACCEPTANCE_REPORT.md`](FINAL_ACCEPTANCE_REPORT.md) — Phase 3
+  acceptance criteria with `IMPLEMENTATION COMPLETE / MISSION BLOCKED`.
+- [`PHASE3_IMPLEMENTATION_REPORT.md`](PHASE3_IMPLEMENTATION_REPORT.md),
+  [`PHASE3_TEST_REPORT.md`](PHASE3_TEST_REPORT.md) and
+  [`PHASE3_EXECUTION_PLAN.md`](PHASE3_EXECUTION_PLAN.md) — Phase 3 changes,
+  exact commands, CI runs and PASS/FAIL/BLOCKED evidence.
+- [`REAL_AI_VALIDATION.md`](REAL_AI_VALIDATION.md) — real provider diagnosis,
+  keyless failover/rate-limit evidence, keyed key status and live AI BLOCKED.
+- [`ONLINE_KNOWLEDGE_VALIDATION.md`](ONLINE_KNOWLEDGE_VALIDATION.md) — live
+  public VIN decode/retrieval with URLs/timestamps and knowledge validation.
+- [`ADVANCED_DIAGNOSTICS_VALIDATION.md`](ADVANCED_DIAGNOSTICS_VALIDATION.md) —
+  evidence classifications, UDS 0x19/ISO-TP codec audit, reconnect tests and
+  no physical UDS probe.
+- [`SECURITY_AUDIT.md`](SECURITY_AUDIT.md) — Phase 3 security review and low
+  residuals.
+- [`REAL_HARDWARE_VALIDATION.md`](REAL_HARDWARE_VALIDATION.md) — real adapter/
+  vehicle status (BLOCKED), hardware evidence validator and runbook.
+- [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md) — all remaining technical,
+  evidence and environment limitations.
+- [`PRODUCT_DELIVERY_REPORT.md`](PRODUCT_DELIVERY_REPORT.md) — Phase 3 delivery
+  report: what changed, what was tested, what is blocked and release readiness.
 - [`phase2/PHASE2_READINESS_REPORT.md`](phase2/PHASE2_READINESS_REPORT.md) —
   Phase 2 readiness gate, what passed, what remains missing and whether
   production integration can start.
@@ -58,17 +81,6 @@ live provider test in this environment unless explicitly recorded.
 - [`validation/REAL_HARDWARE_TEST_RUNBOOK.md`](validation/REAL_HARDWARE_TEST_RUNBOOK.md)
   — real adapter/vehicle test procedure, pass criteria and an evidence
   template. Hardware validation has not yet been performed in this environment.
-- [`PRODUCT_DELIVERY_REPORT.md`](PRODUCT_DELIVERY_REPORT.md) — delivery report:
-  what changed, what was tested, what is blocked and release readiness.
-- [`REAL_AI_VALIDATION.md`](REAL_AI_VALIDATION.md) — real keyless-provider
-  request, keyed provider key status, mock proxy contract and PASS/BLOCKED table.
-- [`REAL_HARDWARE_VALIDATION.md`](REAL_HARDWARE_VALIDATION.md) — real adapter/
-  vehicle status and the hardware evidence validator.
-- [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md) — all remaining technical,
-  evidence and environment limitations.
-- [`FINAL_ACCEPTANCE_REPORT.md`](FINAL_ACCEPTANCE_REPORT.md) — the mandatory
-  acceptance criteria with explicit PASS/FAIL/BLOCKED/NOT TESTED statuses; the
-  project is not marked COMPLETE while real hardware and live AI remain open.
 - [`reports/EVIDENCE_REPORT.md`](reports/EVIDENCE_REPORT.md) — consolidated evidence
   register, what is verified/repository-record/secondary/missing, conflicts and
   limitations.
@@ -166,21 +178,33 @@ node OBD_DIAGNOSTICS_PREP/tools/live_online_check.mjs
 node scripts/build-site.js
 ```
 
-The final product CI run (job `157588977585` in
-[run 51041037748](https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51041037748),
-commit `71569d4`) passed: 32/32 Node tests, 0 Node failures, 11 Python tests
-(including the architecture validator), JavaScript syntax check, live public
-NHTSA vPIC VIN decode and live public online retrieval (DuckDuckGo, NHTSA vPIC,
-NHTSA recalls, Wikipedia), and the slim site build (54.9 MB under the 100 MB
-limit). The live keyless AI provider request reached the real Pollinations
-Classic endpoint but that provider returned HTTP 400 for its own invalid model
-alias, so live AI is **BLOCKED** and no AI result is fabricated; the keyed proxy
-contract, key-missing, timeout, rate-limit and output-validation paths pass in
-unit tests with a mock provider. The full statuses and remaining hardware
-blocker are in [FINAL_ACCEPTANCE_REPORT.md](FINAL_ACCEPTANCE_REPORT.md),
+The final Phase 3 CI run (job `157623130829` in
+[run 51051099537](https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51051099537),
+commit `b738b84`) passed every step: **35/35 Node tests, 0 Node failures, 11
+Python tests** (including the architecture validator), JavaScript syntax check,
+live public NHTSA vPIC VIN decode and live public online retrieval
+(DuckDuckGo, NHTSA vPIC, NHTSA recalls, Wikipedia), and the slim site build
+(54.9 MB under the 100 MB limit). The implementation run (job `157616671480`
+in [run 51049191819](https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51049191819),
+commit `6c3ebf7`) printed the exact live evidence: NHTSA vPIC decoded HONDA
+Accord 2003, 2 real sources were retrieved, and the real keyless AI providers
+returned HTTP 400 (Pollinations Classic invalid model alias) and HTTP 429
+(`quota_exceeded`, LLM7.io), so live AI is **BLOCKED** (`LIVE AI BLOCKED`) and
+no AI result is fabricated. The first Phase 3 run (`79da8cb`, run 51048174303,
+job 157613230169) had 33 pass / 2 fail (partial payload length and conflict
+unit case); both were fixed in `6c3ebf7` and re-ran green. The keyed proxy
+contract, key-missing, timeout, rate-limit/failover and
+output-validation paths pass in unit tests with mock upstreams. The full
+statuses and remaining hardware/live-AI blockers are in
+[FINAL_ACCEPTANCE_REPORT.md](FINAL_ACCEPTANCE_REPORT.md),
+[PHASE3_TEST_REPORT.md](PHASE3_TEST_REPORT.md),
 [REAL_AI_VALIDATION.md](REAL_AI_VALIDATION.md),
+[ONLINE_KNOWLEDGE_VALIDATION.md](ONLINE_KNOWLEDGE_VALIDATION.md),
+[ADVANCED_DIAGNOSTICS_VALIDATION.md](ADVANCED_DIAGNOSTICS_VALIDATION.md),
 [REAL_HARDWARE_VALIDATION.md](REAL_HARDWARE_VALIDATION.md) and
-[KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+[KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md). The workflow name still says
+"OBD diagnostics Phase 2 validation"; it is the same dedicated workstream
+workflow.
 
 The Phase 2 validation run passed with 12/12 schema checks, 0 errors and 0 warnings
 (the first run's only warning was the missing `phase2` section in the manifest;

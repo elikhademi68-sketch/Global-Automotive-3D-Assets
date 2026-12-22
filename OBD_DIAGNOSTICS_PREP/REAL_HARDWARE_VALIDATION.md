@@ -1,7 +1,11 @@
 # Real Hardware Validation
 
-Verified implementation commit: `71569d4`.
-CI job: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51041037748/job/157588977585
+Starting commit: `2170d03fe3881c5f014f8dc4de23fce56b59bc77`.
+Verified implementation commit: `7cc589d`; merge/browser commit: `b738b84`.
+Final CI job (PASS, all steps):
+https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51051099537/job/157623130829
+Test-evidence CI job (PASS, Node 35/35):
+https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51049191819/job/157616671480
 
 **Hardware verdict: BLOCKED.** No physical OBD adapter or vehicle was available
 to this build environment. The simulator is explicitly labelled and is never
@@ -15,22 +19,28 @@ not been performed.
 | ELM327 command queue, prompt detection, timeouts and error classes | **PASS** | Node protocol/transport tests; product server tests; simulator end-to-end test. This is parser/adapter software, not a physical ELM327 test. |
 | ELM327 protocol name mapping (J1850, ISO 9141-2, KWP, CAN, J1939) | **PASS** | `describeProtocol` unit tests and parser logic; protocol detection from `ATDPN`. Not verified on physical adapters. |
 | Mode 01/02/03/07/09/0A/04 OBD phone layer | **PASS** | Node tests and labelled simulator end-to-end test cover supported bitmaps, PID decode, freeze frames, DTC modes, identity and guarded Mode 04. |
-| UDS ISO-TP codec and UDS 0x19 ReadDTCInformation codec | **PASS** | Node test `ISO-TP / UDS codecs...` covers 0x22 ReadDataByIdentifier, positive/negative response and 0x19 codec. No physical UDS probe was run. |
-| Simulator end-to-end | **PASS (simulator only)** | Node test `simulator is deterministic...` and browser simulator session: VIN `S1MULAT0R00000017`, 26 supported PIDs, stored P0300, 19 live samples, local triage. It is labelled `Simulator — not a vehicle`. |
-| Web Serial transport: connect/write/receive prompt/disconnect | **PASS (mocked browser API)** | Node transport test supplies a real Web Serial-shaped mock port; honest unsupported error is also tested. |
-| Web Bluetooth transport: API-absent and bridge URL errors | **PASS (error paths)** | Node transport test; no BLE hardware was available. |
-| WebSocket bridge: HTTPS / `ws://` mixed-content rejection and missing URL | **PASS** | Node transport test. A real ELM327 WiFi bridge was not available. |
-| Browser support/UI on phone and desktop | **PASS** | raw.githack static checks on commits `6c0877f` / `71569d4`: 10 screens render; no script errors; Web Serial and Web Bluetooth show explicit "Not supported here" in that build browser. |
+| UDS ISO-TP codec and UDS 0x19 ReadDTCInformation codec | **PASS (codec tests)** | Node test `ISO-TP / UDS codecs encode and decode single and multi-frame payloads` covers 0x22 ReadDataByIdentifier, positive/negative response, 0x19 request and positive/negative/empty/short parsing. No physical UDS probe was run. |
+| ECU timeout and malformed/partial/unsupported responses | **PASS (software)** | Test with a fake no-response transport: `elm.send('ATZ', { timeoutMs: 20 })` rejects with `TIMEOUT`; partial `41 0C 0D` is 3 bytes and `decodePid` returns `null`; malformed `41 0C XY` and unsupported `61 00` stay distinguishable. Not verified on a real adapter. |
+| Multiple ECU headers (`7E8` / `7E9`) | **PASS (software)** | Protocol test reassembles two ECU headers into separate payloads and asserts headers `['7E8','7E9']` and their own bytes. Not verified on a real multi-ECU vehicle. |
+| Reconnect after abrupt adapter loss | **PASS (software)** | `session.test.mjs`: after unexpected loss `lastDisconnect.canReconnect = true`; `reconnect()` reconnects and rebuilds the ephemeral session from a fresh ECU read with `lastReconnect.status = 'ok'`. Simulator/fake transport only, not a physical adapter drop. |
+| No reconnect after explicit user disconnect | **PASS (software)** | Same test: user disconnect clears the reconnect target, `canReconnect = false`, and `reconnect()` rejects. |
+| Simulator end-to-end | **PASS (SIMULATED PASS only)** | Node test `simulator is deterministic...` and browser simulator session: VIN `S1MULAT0R00000017`, 26 supported PIDs, stored P0300, 19 live samples, local triage. Labelled `Simulator — not a vehicle`. |
+| Web Serial transport: connect/write/receive prompt/disconnect | **PASS (MOCK PASS — mocked browser API)** | Node transport test supplies a Web Serial-shaped mock port; honest unsupported error is also tested. |
+| Web Bluetooth transport: API-absent and bridge URL errors | **PASS (error paths only)** | Node transport test; no BLE hardware was available. |
+| WebSocket bridge: HTTPS / `ws://` mixed-content rejection and missing URL | **PASS (software)** | Node transport test. A real ELM327 WiFi bridge was not available. |
+| Browser support/UI on phone and desktop | **PASS (manual UI check)** | FreeMilk browser on raw.githack at `b738b84`: 10 screens render; no script errors; desktop/phone horizontal overflow 0; Web Serial and Web Bluetooth showed explicit "not supported here" in that build browser. |
 | Hardware evidence validator | **PASS** | Node tests reject simulator evidence as `INVALID_SIMULATOR`, list missing checks as `INCOMPLETE`, and accept a complete real-transport fixture. The fixture is a test fixture, not vehicle proof. |
 | Real USB/serial adapter connection | **BLOCKED** | No adapter attached in this build environment. |
 | Real Bluetooth LE adapter connection | **BLOCKED** | No BLE adapter attached. |
 | Real WebSocket ELM327 WiFi bridge connection | **BLOCKED** | No bridge/adapter attached. |
-| Real vehicle VIN / CALID / CVN / ECU name / protocol read | **BLOCKED** | No vehicle connected; no Mode 09 read from real ECU. |
+| Real physical adapter-loss and reconnect | **NOT TESTED** | Reconnect was exercised only with fake/mock/simulator transports. |
+| Real vehicle VIN / CALID / CVN / ECU name / protocol read | **BLOCKED** | No vehicle connected; no Mode 09 read from a real ECU. |
 | Real vehicle supported PID bitmap | **BLOCKED** | No real Mode 01 PID 00 response. |
 | Real vehicle stored/pending/permanent DTC read | **BLOCKED** | No real Mode 03/07/0A response. |
 | Real vehicle freeze frame (Mode 02) | **BLOCKED** | No real freeze-frame response. |
 | Real vehicle live PID samples | **BLOCKED** | No real Mode 01 samples. |
 | Real diagnostic services and confirmation of supported services | **BLOCKED** | No physical adapter/vehicle service probing. |
+| Live physical UDS probe (0x19 / 0x22) | **BLOCKED** | Codec/tests only; no physical probe was sent. |
 | Guarded Mode 04 clear on a real ECU | **BLOCKED** | No real clear was sent/acknowledged. |
 | Real hardware evidence file | **NOT TESTED** | [`validation/hardware_validation_evidence.template.json`](validation/hardware_validation_evidence.template.json) is a template with `status: "not_run"` and null fields; it is not evidence. |
 
@@ -52,8 +62,15 @@ It must record at least:
   be labelled; it is not zero);
 - real freeze-frame result;
 - at least one real live PID sample;
-- real online retrieval and online AI statuses (missing key/offline is recorded,
-  not fabricated);
+- any ECU timeout or malformed/partial/unsupported response observed, recorded
+  as returned (not converted to zero);
+- if multiple ECU headers answer, which ECU/header supplied identity, PIDs and
+  codes;
+- if the adapter disconnects unexpectedly, the reconnect attempt/result and the
+  fresh ECU read; if the user disconnects explicitly, that no reconnect is
+  offered;
+- real online retrieval and online AI statuses (missing key/offline/provider
+  failure is recorded, not fabricated);
 - any clear/recheck and the exported report files;
 - `performed: true`, `status: "passed"` and `is_simulator: false`.
 
