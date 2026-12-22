@@ -1,0 +1,82 @@
+name: Real vehicle GLB source discovery (Milestone 1)
+
+on:
+  push:
+    branches: [workstream/obd-ai-diagnostics-prep]
+    paths:
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/**"
+      - "07_TOOLS_AND_CONVERSION/Discovery/sources.json"
+      - "data/vehicles/index.json"
+      - "data/iran_vehicles/index.json"
+      - "data/collection/index.json"
+      - "tests/test_real_vehicle_sources.py"
+      - ".github/workflows/real_vehicle_discovery.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: real-vehicle-discovery-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out the workstream branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Discover and register real vehicle GLB sources (API/HEAD metadata only; no asset downloads)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python 07_TOOLS_AND_CONVERSION/Real_Vehicles/discover_real_sources.py --verify-remote
+
+      - name: Validate the source registry, licensing and coverage matrices
+        id: validate
+        run: python 07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_real_registry.py --write
+
+      - name: Run the automated registry tests
+        run: python -m unittest tests.test_real_vehicle_sources -v
+
+      - name: Upload the discovery data and reports as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-vehicle-discovery-${{ github.run_id }}
+          path: |
+            07_TOOLS_AND_CONVERSION/Real_Vehicles/data
+            07_TOOLS_AND_CONVERSION/Real_Vehicles/reports
+          if-no-files-found: warn
+
+      - name: Commit the milestone 1 discovery outputs only
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/workstream/obd-ai-diagnostics-prep'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 07_TOOLS_AND_CONVERSION/Real_Vehicles/data 07_TOOLS_AND_CONVERSION/Real_Vehicles/reports
+          if git diff --cached --quiet; then
+            echo "No discovery output changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(real-vehicles): record Milestone 1 source discovery, licensing and coverage [skip ci]"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:workstream/obd-ai-diagnostics-prep; then exit 0; fi
+            git fetch origin workstream/obd-ai-diagnostics-prep
+            git rebase origin/workstream/obd-ai-diagnostics-prep || exit 1
+          done
+          echo "could not push the Milestone 1 discovery outputs after 4 attempts"
+          exit 1
+
+      - name: Fail when validation or tests failed
+        if: steps.validate.outcome == 'failure'
+        run: exit 1
