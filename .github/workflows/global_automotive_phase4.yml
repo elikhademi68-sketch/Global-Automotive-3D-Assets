@@ -207,8 +207,8 @@ jobs:
       - name: Install Playwright Chromium for the real headless rendering check
         id: playwright
         run: |
-          npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install --with-deps chromium
+          npm install --no-save --no-package-lock playwright@latest
+          npx playwright install --with-deps chromium || npx playwright install chromium || echo "Playwright browser download skipped; the check will use the runner's installed Google Chrome."
 
       - name: Serve the repository and run the real headless-browser viewer and garage render check
         id: browser

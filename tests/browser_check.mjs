@@ -154,10 +154,16 @@ async function main() {
   if (!selection.candidates.length) {
     throw new Error('no Phase 4 real release GLB is present in the index');
   }
-  const browser = await chromium.launch({
-    headless: true,
-    args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'],
-  });
+  const launchArgs = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'];
+  let browser = null;
+  try {
+    // GitHub's ubuntu runners ship Google Chrome; prefer it when the bundled Chromium
+    // build of this Playwright version does not match the runner's Ubuntu release.
+    browser = await chromium.launch({ headless: true, channel: 'chrome', args: launchArgs });
+  } catch (channelError) {
+    console.log('system Chrome channel unavailable (' + String((channelError && channelError.message) || channelError) + '); using bundled Chromium.');
+    browser = await chromium.launch({ headless: true, args: launchArgs });
+  }
   const chromiumVersion = browser.version();
   const attempts = [];
   let chosen = null;
