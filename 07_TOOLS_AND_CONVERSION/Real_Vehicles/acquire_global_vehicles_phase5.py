@@ -30,6 +30,7 @@ import acquire_global_vehicles as v1  # noqa: E402
 import phase2_engine as eng  # noqa: E402
 import phase3_engine as p3  # noqa: E402
 import acquire_global_vehicles_phase3 as p3a  # noqa: E402
+import acquire_global_vehicles_phase4 as p4a  # noqa: E402
 import phase4_engine as p4  # noqa: E402
 import phase5_engine as p5  # noqa: E402
 import phase5_reports as p5r  # noqa: E402
@@ -113,6 +114,17 @@ def _configure_reuse() -> None:
     p4.PHASE4_RELEASE_MANIFEST = PHASE5_RELEASE_MANIFEST
     p4.PHASE4_UPLOAD_FILES = PHASE5_UPLOAD_FILES
     p4.PHASE4_CHECKSUMS = PHASE5_CHECKSUMS
+    # The Phase 4 acquire/dedupe stages read these module globals at call time.
+    p4a.LICENSED_FILE = LICENSED_FILE
+    p4a.DOWNLOADED_FILE = DOWNLOADED_FILE
+    p4a.ACQUIRED_FILE = ACQUIRED_FILE
+    p4a.DUPLICATES_FILE = DUPLICATES_FILE
+    p4a.CHECKPOINT_FILE = CHECKPOINT_FILE
+    p4a.MANIFEST_FILE = MANIFEST_FILE
+    p4a.INDEX_FILE = INDEX_FILE
+    p4a.SNAPSHOT_FILE = SNAPSHOT_FILE
+    p4a.RECON_FILE = RECON_FILE
+    p4a.DISCOVERY_FILE = DISCOVERY_FILE
     p3.PHASE3_ORIGIN = p5.PHASE5_ORIGIN
     p4.PHASE4_ORIGIN = p5.PHASE5_ORIGIN
     p3.make_record = p5.make_record
@@ -534,7 +546,7 @@ def _stage_finalize(args: argparse.Namespace, cp: dict[str, Any]) -> None:
 def _stage_fn(stage: str) -> Any:
     return {
         "discover": _stage_discover, "identify": p3a._stage_identify, "license": p3a._stage_license,
-        "acquire": p4._stage_acquire, "convert": p3a._stage_convert, "dedupe": p4._stage_dedupe,
+        "acquire": p4a._stage_acquire, "convert": p3a._stage_convert, "dedupe": p4a._stage_dedupe,
         "validate": p3a._stage_validate, "classify": _stage_classify_phase5,
         "index": p3a._stage_index, "release": _stage_release, "report": _stage_report,
         "finalize": _stage_finalize,
