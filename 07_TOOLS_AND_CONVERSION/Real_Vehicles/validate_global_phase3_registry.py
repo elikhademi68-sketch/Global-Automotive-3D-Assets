@@ -313,7 +313,8 @@ def validate(release_tag: str, staging_dir: Path | None, ci_status: str | None) 
     # The Phase 3 report JSON is frozen Phase 3 evidence. A later phase (for example Phase 4)
     # only appends records, so the report figures are compared with the Phase 3-era records
     # (every record that is not a later-phase addition); coverage may only have grown since.
-    phase3_scope = [r for r in records if r.get("asset_origin") != "global_completion_phase4"]
+    phase3_scope = [r for r in records
+                    if r.get("asset_origin") not in {"global_completion_phase4", "global_completion_phase5"}]
     scope_real = [r for r in phase3_scope if r.get("real_production_vehicle") is True]
     scope_complete = [r for r in scope_real if r.get("global_classification") == "COMPLETE_REAL_VEHICLE"]
     scope_partial = [r for r in scope_real if r.get("global_classification") == "PARTIAL_REAL_VEHICLE"]

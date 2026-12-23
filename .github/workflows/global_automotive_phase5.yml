@@ -1,0 +1,467 @@
+name: Global vehicle GLB acquisition — Phase 5 multi-source completion
+
+on:
+  push:
+    branches:
+      - workstream/obd-ai-diagnostics-prep
+    paths:
+      - ".github/workflows/global_automotive_phase5.yml"
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles_phase5.py"
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/phase5_engine.py"
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/phase5_reports.py"
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_phase5_registry.py"
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_phase4_registry.py"
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_phase3_registry.py"
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles_phase4.py"
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/phase4_engine.py"
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles_phase3.py"
+      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/phase2_engine.py"
+      - "tests/test_global_vehicle_phase5.py"
+      - "tests/browser_check_phase5.mjs"
+      - "viewer/index.html"
+      - "garage/index.html"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: global-vehicle-phase5-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: global-vehicle-glb-v5
+  PREVIOUS_TAG_V4: global-vehicle-glb-v4
+  PREVIOUS_TAG_V3: global-vehicle-glb-v3
+  PREVIOUS_TAG_V2: global-vehicle-glb-v2
+  PREVIOUS_TAG_V1: global-vehicle-glb-v1
+  MILESTONE_2_TAG: real-vehicle-glb-v1
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  GH_REPO: elikhademi68-sketch/Global-Automotive-3D-Assets
+  STAGING_DIR: /tmp/global_vehicle_phase5_staging
+  PREVIEW_BASE: http://127.0.0.1:8765
+  WORK_BRANCH: workstream/obd-ai-diagnostics-prep
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Check out the workstream branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the Phase 5 discovery, bulk re-check, Khronos samples, conversion, classification and reports
+        id: acquire
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python 07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles_phase5.py \
+            --release-tag "$RELEASE_TAG" \
+            --staging-dir "$STAGING_DIR" \
+            --workers 12 \
+            --batch-size 24 \
+            --retry-failed \
+            --stage all
+
+      - name: Ensure the NEW Phase 5 GitHub Release exists and upload the new Phase 5 GLB assets
+        id: release
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import time
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+          from pathlib import Path
+
+          repo = os.environ["GH_REPO"]
+          tag = os.environ["RELEASE_TAG"]
+          token = os.environ.get("GH_TOKEN") or ""
+          sha = os.environ.get("GITHUB_SHA", "")
+          NOTES = (
+              "Phase 5 continues the automatic multi-source global vehicle GLB acquisition in a NEW versioned "
+              "release: the verified bulk libraries are re-checked (already-acquired candidates are skipped), "
+              "the KhronosGroup/glTF-Sample-Assets vehicle samples (CesiumMilkTruck, CarConcept, ToyCar) are "
+              "read with their own model README licence evidence and recorded as generic sample assets (never "
+              "real production vehicles), and a wider dynamic GitHub search runs with new queries. "
+              "Previous releases real-vehicle-glb-v1, global-vehicle-glb-v1, global-vehicle-glb-v2, "
+              "global-vehicle-glb-v3 and global-vehicle-glb-v4 are preserved and not overwritten. "
+              "Global catalog coverage is NOT complete; remaining limitations, unknown licences and "
+              "blocked/deferred sources are documented in GLOBAL_VEHICLE_ASSETS/REPORTS/ (PHASE5_* reports). "
+              "No model is X-Ray Ready and no incomplete model is marked Complete."
+          )
+
+          def api_headers():
+              return {
+                  "Authorization": "Bearer " + token,
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "Global-Automotive-3D-Assets-phase5/1.0",
+                  "X-GitHub-Api-Version": "2022-11-28",
+              }
+
+          def api(method, url, body=None):
+              headers = api_headers()
+              data = None
+              if body is not None:
+                  data = json.dumps(body).encode("utf-8")
+                  headers["Content-Type"] = "application/json"
+              last = "not attempted"
+              for attempt in range(90):
+                  try:
+                      req = urllib.request.Request(url, data=data, headers=headers, method=method)
+                      with urllib.request.urlopen(req, timeout=90) as resp:
+                          payload = resp.read()
+                          return resp.status, (json.loads(payload) if payload else {})
+                  except urllib.error.HTTPError as exc:
+                      last = f"HTTP {exc.code}"
+                      if exc.code == 404:
+                          return 404, {}
+                      if exc.code not in (403, 429, 500, 502, 503, 504):
+                          raise
+                  except Exception as exc:  # noqa: BLE001
+                      last = str(exc)
+                  time.sleep(min(45, 8 + attempt * 2))
+              raise SystemExit(f"GitHub API request failed after retries: {method} {url}: {last}")
+
+          status, rel = api("GET", f"https://api.github.com/repos/{repo}/releases/tags/{tag}")
+          if status == 404:
+              status, rel = api("POST", f"https://api.github.com/repos/{repo}/releases", body={
+                  "tag_name": tag,
+                  "target_commitish": sha,
+                  "name": "Global vehicle GLB assets — Phase 5 multi-source completion",
+                  "body": NOTES,
+                  "draft": False,
+                  "prerelease": False,
+              })
+              print(f"Created release {tag} (id {rel.get('id')}).")
+          else:
+              print(f"Release {tag} exists (id {rel.get('id')}).")
+          if not isinstance(rel, dict) or not rel.get("id"):
+              raise SystemExit("could not create or read the Phase 5 release")
+          release_id = int(rel["id"])
+          assets = {str(a.get("name")): a for a in rel.get("assets") or [] if isinstance(a, dict)}
+
+          manifest = json.loads(Path("GLOBAL_VEHICLE_ASSETS/REPORTS/global_phase5_release_upload_files.json").read_text(encoding="utf-8"))
+          todo = []
+          skipped = 0
+          for item in manifest.get("uploads", []):
+              name = str(item.get("asset_name") or "")
+              src = Path(str(item.get("path") or ""))
+              size = int(item.get("size_bytes") or 0)
+              if not (name and src.is_file()):
+                  continue
+              existing = assets.get(name)
+              if existing is not None and int(existing.get("size") or -1) == size and size > 0:
+                  skipped += 1
+                  continue
+              todo.append({"name": name, "src": src,
+                           "replace_id": existing.get("id") if isinstance(existing, dict) else None})
+          print(f"{len(todo)} Phase 5 asset file(s) to upload; {skipped} already present with the same byte size (SHA-256 is verified in the next step).")
+
+          def upload(entry):
+              name = entry["name"]
+              if entry["replace_id"]:
+                  api("DELETE", f"https://api.github.com/repos/{repo}/releases/assets/{int(entry['replace_id'])}")
+              data = entry["src"].read_bytes()
+              url = "https://uploads.github.com/repos/" + repo + "/releases/" + str(release_id) + "/assets?name=" + urllib.parse.quote(name)
+              last = "not attempted"
+              for attempt in range(90):
+                  headers = api_headers()
+                  headers["Content-Type"] = "application/octet-stream"
+                  try:
+                      req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+                      with urllib.request.urlopen(req, timeout=600) as resp:
+                          resp.read()
+                          return name
+                  except urllib.error.HTTPError as exc:
+                      last = f"HTTP {exc.code}"
+                      if exc.code == 422:
+                          # An asset with this name already exists (for example from an interrupted run):
+                          # find it, delete it and retry the upload.
+                          _status, again = api("GET", f"https://api.github.com/repos/{repo}/releases/tags/{tag}")
+                          for asset in again.get("assets") or []:
+                              if isinstance(asset, dict) and str(asset.get("name")) == name:
+                                  api("DELETE", f"https://api.github.com/repos/{repo}/releases/assets/{int(asset['id'])}")
+                                  break
+                          time.sleep(3)
+                          continue
+                      if exc.code not in (403, 429, 500, 502, 503, 504):
+                          raise
+                  except Exception as exc:  # noqa: BLE001
+                      last = str(exc)
+                  time.sleep(min(45, 8 + attempt * 2))
+              raise RuntimeError(f"{name}: {last}")
+
+          failures = []
+          uploaded = 0
+          with ThreadPoolExecutor(max_workers=6) as pool:
+              futures = {pool.submit(upload, entry): entry for entry in todo}
+              for future in as_completed(futures):
+                  entry = futures[future]
+                  try:
+                      future.result()
+                      uploaded += 1
+                      if uploaded % 25 == 0 or uploaded == len(todo):
+                          print(f"UPLOADED {uploaded}/{len(todo)} (last {entry['name']})")
+                  except Exception as exc:  # noqa: BLE001
+                      failures.append(str(exc))
+                      print("UPLOAD FAILED: " + str(exc))
+          if failures:
+              for item in failures[:30]:
+                  print("UPLOAD FAILED: " + item)
+              raise SystemExit(1)
+          print(f"Uploaded {uploaded} Phase 5 release asset(s); {skipped} skipped as already present with matching size.")
+          PY
+
+      - name: Verify Phase 5 release assets, actual downloads, SHA-256 and previous releases
+        id: verify_release
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import time
+          import urllib.error
+          import urllib.request
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+          from pathlib import Path
+
+          token = os.environ.get("GH_TOKEN") or ""
+          release_doc = json.loads(Path("GLOBAL_VEHICLE_ASSETS/REPORTS/global_phase5_release_asset_manifest.json").read_text(encoding="utf-8"))
+          assets = [a for a in release_doc.get("assets", []) if isinstance(a, dict)]
+          print(f"Phase 5 release {os.environ['RELEASE_TAG']}: {len(assets)} asset(s) expected by the release manifest.")
+
+          def fetch(url: str, max_bytes: int):
+              last_error = "not attempted"
+              for attempt in range(8):
+                  try:
+                      headers = {"User-Agent": "Global-Automotive-3D-Assets-phase5-verify/1.0"}
+                      if token:
+                          headers["Authorization"] = "Bearer " + token
+                      req = urllib.request.Request(url, headers=headers)
+                      with urllib.request.urlopen(req, timeout=300) as response:
+                          return response.read(max_bytes)
+                  except Exception as exc:  # noqa: BLE001
+                      last_error = str(exc)
+                      time.sleep(4 + attempt * 2)
+              raise RuntimeError(f"{url}: {last_error}")
+
+          def verify(asset: dict) -> str:
+              url = str(asset.get("asset_url") or "")
+              name = str(asset.get("asset_name") or "")
+              expected_sha = str(asset.get("sha256") or "")
+              expected_size = int(asset.get("size_bytes") or 0)
+              if not url or not name or not expected_sha:
+                  raise ValueError("invalid Phase 5 release entry: " + json.dumps(asset)[:300])
+              data = fetch(url, 256 * 1024 * 1024)
+              if len(data) != expected_size:
+                  raise ValueError(f"{name}: size {len(data)} != {expected_size}")
+              actual_sha = hashlib.sha256(data).hexdigest()
+              if actual_sha != expected_sha:
+                  raise ValueError(f"{name}: sha256 {actual_sha} != {expected_sha}")
+              return name
+
+          verified = 0
+          failures = []
+          with ThreadPoolExecutor(max_workers=12) as pool:
+              futures = {pool.submit(verify, asset): asset for asset in assets}
+              for future in as_completed(futures):
+                  try:
+                      name = future.result()
+                      verified += 1
+                      if verified % 25 == 0 or verified == len(assets):
+                          print(f"VERIFIED {verified}/{len(assets)} downloads (last {name})")
+                  except Exception as exc:  # noqa: BLE001
+                      failures.append(str(exc))
+          if failures:
+              for item in failures[:30]:
+                  print("FAILED TO VERIFY DOWNLOAD: " + item)
+              raise SystemExit(1)
+          print(f"Verified {verified} Phase 5 release asset download(s) by URL, byte size and SHA-256.")
+
+          def present(asset: dict) -> bool:
+              url = str(asset.get("asset_url") or "")
+              if not url:
+                  return False
+              try:
+                  headers = {"User-Agent": "Global-Automotive-3D-Assets-phase5-verify/1.0"}
+                  if token:
+                      headers["Authorization"] = "Bearer " + token
+                  req = urllib.request.Request(url, headers=headers)
+                  with urllib.request.urlopen(req, timeout=120) as response:
+                      response.read(65536)
+                      return True
+              except Exception as exc:  # noqa: BLE001
+                  print(f"PREVIOUS ASSET NOT REACHABLE {url}: {exc}")
+                  return False
+
+          for tag, manifest_name, label in (
+              (os.environ["PREVIOUS_TAG_V4"], "global_phase4_release_asset_manifest.json", "v4"),
+              (os.environ["PREVIOUS_TAG_V3"], "global_phase3_release_asset_manifest.json", "v3"),
+              (os.environ["PREVIOUS_TAG_V2"], "global_release_asset_manifest_v2.json", "v2"),
+              (os.environ["PREVIOUS_TAG_V1"], "global_release_asset_manifest_v1.json", "v1"),
+          ):
+              doc = json.loads(Path("GLOBAL_VEHICLE_ASSETS/REPORTS/" + manifest_name).read_text(encoding="utf-8"))
+              wanted = [a for a in doc.get("assets", []) if isinstance(a, dict) and a.get("asset_url")]
+              gone = []
+              with ThreadPoolExecutor(max_workers=12) as pool:
+                  futures = {pool.submit(present, asset): asset for asset in wanted}
+                  for future in as_completed(futures):
+                      asset = futures[future]
+                      if not future.result():
+                          gone.append(str(asset.get("asset_name")))
+              print(f"Previous release {tag}: {len(wanted)} expected, {len(wanted) - len(gone)} reachable, {len(gone)} missing.")
+              if gone:
+                  for name in gone[:30]:
+                      print(f"MISSING {label.upper()} ASSET: " + str(name))
+                  raise SystemExit(1)
+
+          def api_get(url: str):
+              last = "not attempted"
+              for attempt in range(90):
+                  try:
+                      headers = {"Accept": "application/vnd.github+json",
+                                 "User-Agent": "Global-Automotive-3D-Assets-phase5-verify/1.0",
+                                 "X-GitHub-Api-Version": "2022-11-28"}
+                      if token:
+                          headers["Authorization"] = "Bearer " + token
+                      req = urllib.request.Request(url, headers=headers)
+                      with urllib.request.urlopen(req, timeout=90) as resp:
+                          return json.loads(resp.read() or b"{}")
+                  except urllib.error.HTTPError as exc:
+                      last = f"HTTP {exc.code}"
+                      if exc.code not in (403, 429, 500, 502, 503, 504):
+                          return {}
+                  except Exception as exc:  # noqa: BLE001
+                      last = str(exc)
+                  time.sleep(min(45, 8 + attempt * 2))
+              print("Milestone 2 release lookup failed after retries: " + last)
+              return {}
+
+          m2 = api_get(f"https://api.github.com/repos/{os.environ['GH_REPO']}/releases/tags/{os.environ['MILESTONE_2_TAG']}")
+          m2_assets = [a for a in m2.get("assets") or [] if isinstance(a, dict)]
+          print(f"Milestone 2 release {os.environ['MILESTONE_2_TAG']}: {len(m2_assets)} asset(s) present (preserved).")
+          if not m2_assets:
+              raise SystemExit("Milestone 2 release real-vehicle-glb-v1 has no readable assets")
+          PY
+
+      - name: Install Playwright Chromium for the real headless rendering check
+        id: playwright
+        run: |
+          npm install --no-save --no-package-lock playwright@latest
+          npx playwright install --with-deps chromium || npx playwright install chromium || echo "Playwright browser download skipped; the check will use the runner's installed Google Chrome."
+
+      - name: Serve the repository and run the real headless-browser viewer and garage render check
+        id: browser
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/phase5_http.log 2>&1 &
+          echo $! >/tmp/phase5_http.pid
+          ready=0
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8765/viewer/index.html >/dev/null 2>&1; then ready=1; break; fi
+            sleep 2
+          done
+          if [ "$ready" != "1" ]; then
+            cat /tmp/phase5_http.log || true
+            kill "$(cat /tmp/phase5_http.pid)" || true
+            echo "local static server did not start"
+            exit 1
+          fi
+          set +e
+          node tests/browser_check_phase5.mjs
+          status=$?
+          set -e
+          kill "$(cat /tmp/phase5_http.pid)" || true
+          if [ "$status" != "0" ]; then
+            echo "Phase 5 headless-browser check failed"
+            cat GLOBAL_VEHICLE_ASSETS/REPORTS/global_phase5_browser_check.json || true
+            exit 1
+          fi
+
+      - name: Finalize the Phase 5 reports with CI and browser evidence
+        id: finalize_phase5
+        run: |
+          python 07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles_phase5.py \
+            --release-tag "$RELEASE_TAG" \
+            --staging-dir "$STAGING_DIR" \
+            --stage finalize \
+            --ci-status passed \
+            --ci-run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --commit-sha "$GITHUB_SHA"
+
+      - name: Validate the global, Phase 2, Phase 3, Phase 4 and Phase 5 registries with strict CI evidence
+        id: validate
+        run: |
+          python 07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_registry.py --write
+          python 07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_phase3_registry.py \
+            --release-tag "$PREVIOUS_TAG_V3" \
+            --ci-status passed \
+            --write
+          python 07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_phase4_registry.py \
+            --release-tag "$PREVIOUS_TAG_V4" \
+            --ci-status passed \
+            --write
+          python 07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_phase5_registry.py \
+            --release-tag "$RELEASE_TAG" \
+            --staging-dir "$STAGING_DIR" \
+            --write \
+            --ci-status passed
+
+      - name: Run the global vehicle, Phase 2, Phase 3, Phase 4 and Phase 5 tests
+        id: tests
+        run: |
+          python -m unittest \
+            tests.test_global_vehicle_acquisition \
+            tests.test_global_vehicle_phase2 \
+            tests.test_global_vehicle_phase3 \
+            tests.test_global_vehicle_phase4 \
+            tests.test_global_vehicle_phase5 -v
+
+      - name: Finalize the global registry status after the tests
+        id: finalize
+        if: success()
+        run: python 07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_registry.py --write
+
+      - name: Upload the Phase 5 acquisition outputs as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-vehicle-phase5-${{ github.run_id }}
+          path: GLOBAL_VEHICLE_ASSETS
+          if-no-files-found: warn
+
+      - name: Commit the Phase 5 manifests, reports, index, thumbnails and source registry
+        if: success() && github.ref == 'refs/heads/workstream/obd-ai-diagnostics-prep'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # -f also adds the Phase 5 software thumbnails (GLOBAL_VEHICLE_ASSETS/THUMBNAILS/ is in
+          # .gitignore so SVG cards are not uploaded to the web-app preview, but they stay tracked
+          # evidence referenced by every Phase 5 record).
+          git add -f -A GLOBAL_VEHICLE_ASSETS 07_TOOLS_AND_CONVERSION/Real_Vehicles/source_registry.json
+          if git diff --cached --quiet; then
+            echo "No Phase 5 global vehicle changes to commit."
+            exit 0
+          fi
+          git commit -m "feat(global-vehicles): record Phase 5 multi-source GLB acquisition, Khronos generic samples, browser rendering evidence and reports [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:workstream/obd-ai-diagnostics-prep; then exit 0; fi
+            git fetch origin workstream/obd-ai-diagnostics-prep
+            git rebase origin/workstream/obd-ai-diagnostics-prep || exit 1
+          done
+          echo "could not push the Phase 5 global vehicle commit after 5 attempts"
+          exit 1
+
+      - name: Fail when a Phase 5 step failed
+        if: steps.acquire.outcome == 'failure' || steps.release.outcome == 'failure' || steps.verify_release.outcome == 'failure' || steps.playwright.outcome == 'failure' || steps.browser.outcome == 'failure' || steps.finalize_phase5.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.tests.outcome == 'failure' || steps.finalize.outcome == 'failure'
+        run: exit 1

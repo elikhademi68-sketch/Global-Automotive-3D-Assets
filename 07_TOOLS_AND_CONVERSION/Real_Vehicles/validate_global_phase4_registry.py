@@ -326,21 +326,37 @@ def validate(release_tag: str, staging_dir: Path | None, ci_status: str | None) 
     missing_pairs = {(norm(m.get("brand")), norm(m.get("model"))) for m in missing}
     v.require(acquired_pairs.isdisjoint(missing_pairs), "acquired_not_listed_missing")
     stats = phase4.get("counts") if isinstance(phase4, dict) and isinstance(phase4.get("counts"), dict) else {}
+    # The Phase 4 report JSON is frozen Phase 4 evidence. A later phase (Phase 5) only
+    # appends records, so the report figures are compared with the Phase 4-era records
+    # (every record that is not a Phase 5 addition) and with the Phase 4-era catalog and
+    # missing snapshots that Phase 5 preserves before it replaces those lists.
+    phase4_scope = [r for r in records if r.get("asset_origin") != "global_completion_phase5"]
+    scope_real = [r for r in phase4_scope if r.get("real_production_vehicle") is True]
+    scope_complete = [r for r in scope_real if r.get("global_classification") == "COMPLETE_REAL_VEHICLE"]
+    scope_partial = [r for r in scope_real if r.get("global_classification") == "PARTIAL_REAL_VEHICLE"]
+    scope_generic = [r for r in phase4_scope if r.get("global_classification") == "GENERIC_VEHICLE"]
+    scope_concept = [r for r in phase4_scope if r.get("global_classification") == "CONCEPT_VEHICLE"]
+    prev_missing_path = MANIFESTS / "global_phase5_previous_missing.json"
+    prev_catalog_path = MANIFESTS / "global_phase5_previous_catalog.json"
+    report_missing = len([e for e in (load(prev_missing_path).get("vehicles") or []) if isinstance(e, dict)]) \
+        if prev_missing_path.is_file() else len(missing)
+    report_catalog = len([e for e in (load(prev_catalog_path).get("vehicles") or []) if isinstance(e, dict)]) \
+        if prev_catalog_path.is_file() else len(catalog)
     checks_pairs = [
-        ("total_records", len(records)), ("validated_glb_count", len(records)),
-        ("real_vehicles_with_glb", len(real)), ("complete_exterior_models", len(complete)),
-        ("partial_models", len(partial)), ("generic_assets", len(generic)), ("concept_assets", len(concept)),
-        ("missing_vehicles", len(missing)), ("total_catalog_vehicles", len(catalog)),
+        ("total_records", len(phase4_scope)), ("validated_glb_count", len(phase4_scope)),
+        ("real_vehicles_with_glb", len(scope_real)), ("complete_exterior_models", len(scope_complete)),
+        ("partial_models", len(scope_partial)), ("generic_assets", len(scope_generic)), ("concept_assets", len(scope_concept)),
+        ("missing_vehicles", report_missing), ("total_catalog_vehicles", report_catalog),
         ("phase4_new_records", len(phase4_records)), ("phase4_new_real_vehicles", len(phase4_real)),
         ("phase4_new_complete_exterior_models", len(phase4_complete)),
         ("phase4_new_partial_models", len(phase4_partial)),
         ("phase4_new_generic_assets", len(phase4_generic)), ("phase4_new_concept_assets", len(phase4_concept)),
-        ("total_acquired_bytes", sum(int(r.get("size_bytes") or 0) for r in records)),
+        ("total_acquired_bytes", sum(int(r.get("size_bytes") or 0) for r in phase4_scope)),
         ("phase4_new_glb_bytes", sum(int(r.get("size_bytes") or 0) for r in phase4_records)),
-        ("commercially_permitted_assets", sum(1 for r in records if r.get("license_group") == "COMMERCIAL_ALLOWED")),
-        ("non_commercial_assets", sum(1 for r in records if r.get("license_group") == "NON_COMMERCIAL_ONLY")),
-        ("unknown_licence_assets", sum(1 for r in records if r.get("license_group") == "UNKNOWN_OR_UNVERIFIED")),
-        ("x_ray_ready_actual", sum(1 for r in records if r.get("x_ray_ready") is True)),
+        ("commercially_permitted_assets", sum(1 for r in phase4_scope if r.get("license_group") == "COMMERCIAL_ALLOWED")),
+        ("non_commercial_assets", sum(1 for r in phase4_scope if r.get("license_group") == "NON_COMMERCIAL_ONLY")),
+        ("unknown_licence_assets", sum(1 for r in phase4_scope if r.get("license_group") == "UNKNOWN_OR_UNVERIFIED")),
+        ("x_ray_ready_actual", sum(1 for r in phase4_scope if r.get("x_ray_ready") is True)),
     ]
     for key, expected in checks_pairs:
         v.require(int(stats.get(key) or 0) == expected, f"phase4_report_{key}", f"{stats.get(key)} != {expected}")

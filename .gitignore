@@ -44,6 +44,15 @@ GLOBAL_VEHICLE_ASSETS/REPORTS/global_vehicle_manifest.json
 GLOBAL_VEHICLE_ASSETS/REPORTS/global_vehicle_index.json
 GLOBAL_VEHICLE_ASSETS/REPORTS/global_vehicle_phase4_report.json
 GLOBAL_VEHICLE_ASSETS/THUMBNAILS/
+# Global vehicle Phase 5 evidence JSON (stage snapshots, the manifest snapshot, the
+# Phase 5 report JSON and the release/validation evidence) is repository evidence that
+# no page fetches; viewer and garage read only the global index. Keeping it out of the
+# FreeMilk upload avoids adding to the 100 MB site limit. It stays tracked in git
+# (the Phase 5 workflow adds it with `git add -f`).
+GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_phase5_*.json
+GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_phase0_reconciliation_phase5.json
+GLOBAL_VEHICLE_ASSETS/REPORTS/global_vehicle_phase5_report.json
+GLOBAL_VEHICLE_ASSETS/REPORTS/global_phase5_*.json
 metadata.json
 *.glb
 *.gltf

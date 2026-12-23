@@ -1,22 +1,8 @@
 name: Global vehicle GLB acquisition — Phase 4 mass completion
 
+# Phase 5 continues this campaign in its own workflow (global_automotive_phase5.yml),
+# so this Phase 4 workflow no longer triggers on push and never races a Phase 5 run.
 on:
-  push:
-    branches:
-      - workstream/obd-ai-diagnostics-prep
-    paths:
-      - ".github/workflows/global_automotive_phase4.yml"
-      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles_phase4.py"
-      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/phase4_engine.py"
-      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/phase4_reports.py"
-      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_phase4_registry.py"
-      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/validate_global_phase3_registry.py"
-      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/acquire_global_vehicles_phase3.py"
-      - "07_TOOLS_AND_CONVERSION/Real_Vehicles/phase2_engine.py"
-      - "tests/test_global_vehicle_phase4.py"
-      - "tests/browser_check.mjs"
-      - "viewer/index.html"
-      - "garage/index.html"
   workflow_dispatch:
 
 permissions:
