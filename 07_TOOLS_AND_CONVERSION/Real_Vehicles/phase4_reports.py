@@ -577,7 +577,7 @@ def write_initial_reports(*, args: Any, records: list[dict[str, Any]], phase4_re
     # 9. FAILED_ACQUISITION_REPORT.md
     failed_lines = [
         "# Failed Acquisition Report", "", f"Generated: {generated}", "",
-        "Nothing unsupported or unavailable is silently discarded. A failed acquisition is not counted as an acquired GLB; blocked/deferred sources are not counted as missing vehicles.",
+        "Nothing unsupported or unavailable is silently discarded: failed acquisitions are not silently discarded either and keep their exact reason. A failed acquisition is not counted as an acquired GLB; blocked/deferred sources are not counted as missing vehicles.",
         "",
         f"- Failed acquisitions total (all recorded rejections): **{len(rejections)}**; download failures: **{len([r for r in rejections if r.get('download_status') == 'download_failed'])}**",
         f"- Phase 4 rejected/failed: **{len(phase4_rejections)}**; Phase 4 download failures: **{len([r for r in phase4_rejections if r.get('download_status') == 'download_failed'])}**",
