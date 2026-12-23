@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "tested_on": "2026-12-23T13:46:44Z",
+  "preview_base": "http://127.0.0.1:8765",
+  "chromium_version": "159.0.8154.58",
+  "index_vehicle_count": 1017,
+  "phase5_glb_count": 15,
+  "phase5_real_glb_count": 2,
+  "viewer_screenshot": "/tmp/phase5_browser_viewer.png",
+  "garage_screenshot": "/tmp/phase5_browser_garage.png",
+  "release_fetch": "The GLB bytes were fetched over the network from the vehicle's real GitHub Release download URL by the browser route (route.fetch follows GitHub's redirect to objects.githubusercontent.com) and returned to the page with Access-Control-Allow-Origin: * because GitHub release redirects send no CORS header for the local http://127.0.0.1:8765 origin. No GLB is mocked or substituted.",
+  "attempts": [
+    {
+      "vehicle_id": "real-github-rohitnivale-3d-sports-car-2014-lamborghini-veneno-roadster",
+      "surface": "viewer+garage",
+      "ok": true
+    }
+  ],
+  "status": "passed",
+  "asset_origin": "global_completion_phase5",
+  "vehicle_id": "real-github-rohitnivale-3d-sports-car-2014-lamborghini-veneno-roadster",
+  "asset_id": "GLOBAL-GITHUB_ROHITNIVALE_3D_SPORTS_CAR-2014_LAMBORGHINI_VENENO_ROADSTER",
+  "brand": "Lamborghini",
+  "model": "2014 veneno roadster",
+  "real_production_vehicle": false,
+  "global_classification": "COMPLETE_REAL_VEHICLE",
+  "source_id": "github-rohitnivale-3d-sports-car",
+  "release_tag": null,
+  "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/global-vehicle-glb-v5/LAMBORGHINI_2014_VENENO_ROADSTER_2014_UNSPECIFIED.glb",
+  "size_bytes": 11442284,
+  "viewer": {
+    "loaded": true,
+    "contextLost": false,
+    "triangles": 370356,
+    "calls": 1534,
+    "uniqueColors": 108,
+    "nonBlankPixels": 6170,
+    "samplePixels": 6912,
+    "width": 460,
+    "height": 800
+  },
+  "garage": {
+    "loaded": true,
+    "contextLost": false,
+    "triangles": 386896,
+    "calls": 2037,
+    "uniqueColors": 125,
+    "nonBlankPixels": 6076,
+    "samplePixels": 6912,
+    "width": 460,
+    "height": 800,
+    "vehicleMeshes": 997,
+    "roomMeshes": 1
+  }
+}
