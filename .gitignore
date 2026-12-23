@@ -27,8 +27,21 @@ Thumbs.db
 # on main, so FreeMilk does not upload them with the web app (100 MB site limit).
 # They stay tracked in git; asset workflows use `git add -f` so new downloads are
 # still committed.
+#
+# Global vehicle Phase 4 evidence JSON (manifest, stage snapshots and the duplicated
+# report copies) is repository evidence that no page fetches: viewer and garage read
+# GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_vehicle_index.json only. Keeping these out
+# of the FreeMilk upload keeps the web app under the 100 MB site limit; they stay
+# tracked in git, so new phase files are added with `git add -f`.
 assets/
 OBD_AUTOMOTIVE_AUDIO/
+GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_phase4_acquired.json
+GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_phase4_classified.json
+GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_phase4_validated.json
+GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_phase4_previous_manifest.json
+GLOBAL_VEHICLE_ASSETS/REPORTS/global_vehicle_manifest.json
+GLOBAL_VEHICLE_ASSETS/REPORTS/global_vehicle_index.json
+GLOBAL_VEHICLE_ASSETS/REPORTS/global_vehicle_phase4_report.json
 metadata.json
 *.glb
 *.gltf
