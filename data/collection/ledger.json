@@ -10,19 +10,19 @@
     "generations": 819,
     "vehicles": 819,
     "catalog_vehicles": 96,
-    "images": 432,
-    "glb_models": 244,
-    "vehicles_with_images": 242,
-    "vehicles_with_glb": 244,
-    "vehicles_with_both": 150,
-    "vehicles_with_neither": 483,
-    "complete_vehicles_verified": 244,
+    "images": 444,
+    "glb_models": 256,
+    "vehicles_with_images": 254,
+    "vehicles_with_glb": 256,
+    "vehicles_with_both": 162,
+    "vehicles_with_neither": 471,
+    "complete_vehicles_verified": 256,
     "rejected_incomplete_models": 1,
     "resolved_rejections": 17,
-    "image_bytes": 85108513,
-    "glb_bytes": 303953324,
+    "image_bytes": 85237719,
+    "glb_bytes": 320366260,
     "real_photographs": 285,
-    "preview_images": 147,
+    "preview_images": 159,
     "vehicles_with_real_photographs": 95,
     "catalog_vehicles_with_photographs": 95,
     "catalog_vehicles_with_glb": 3,
@@ -32,7 +32,7 @@
   },
   "sources": {
     "wikimedia_commons": {
-      "searched": 213,
+      "searched": 215,
       "candidates": 307,
       "acquired": 285,
       "rejected_licence": 19,
@@ -43,23 +43,23 @@
       "bytes": 82646015
     },
     "repository_complete_vehicles": {
-      "considered": 8608,
+      "considered": 9317,
       "copied": 95,
-      "skipped_existing": 1820,
-      "skipped_too_large": 24,
+      "skipped_existing": 2047,
+      "skipped_too_large": 26,
       "rejected_incomplete_model": 0,
       "bytes": 23660408
     },
     "mint_free_3d_models": {
-      "considered": 949,
-      "downloaded": 132,
+      "considered": 1092,
+      "downloaded": 144,
       "failed": 0,
       "rejected_incomplete_model": 0,
-      "bytes": 260261272
+      "bytes": 276674208
     },
     "github_discovered_vehicles": {
-      "search_queries": 604,
-      "repositories": 771,
+      "search_queries": 744,
+      "repositories": 956,
       "considered": 65,
       "downloaded": 17,
       "partial_vehicles": 9,
@@ -71,36 +71,36 @@
       "skipped_existing": 1,
       "skipped_duplicate": 24,
       "skipped_too_large": 2,
-      "skipped_cached": 379,
-      "failed": 25,
+      "skipped_cached": 504,
+      "failed": 32,
       "bytes": 20473636
     },
     "huggingface_datasets": {
-      "search_queries": 262,
-      "datasets": 100,
+      "search_queries": 301,
+      "datasets": 111,
       "considered": 0,
       "downloaded": 0,
       "partial_vehicles": 0,
       "converted_from_gltf": 0,
       "rejected_part": 0,
       "rejected_irrelevant": 0,
-      "rejected_licence": 45,
+      "rejected_licence": 48,
       "rejected_incomplete_model": 0,
       "skipped_existing": 0,
       "skipped_duplicate": 0,
       "skipped_too_large": 0,
-      "skipped_cached": 10,
-      "skipped_gated": 35,
+      "skipped_cached": 12,
+      "skipped_gated": 40,
       "failed": 0,
       "bytes": 0
     },
     "sketchfab_discovered": {
-      "search_queries": 606,
-      "models_recorded": 437,
-      "compatible_licence_models": 247,
+      "search_queries": 705,
+      "models_recorded": 438,
+      "compatible_licence_models": 248,
       "downloaded": 0,
       "converted_from_gltf": 0,
-      "not_downloaded": 247,
+      "not_downloaded": 248,
       "rejected_incomplete_model": 0,
       "failed": 0,
       "bytes": 0
@@ -274,6 +274,20 @@
       "recovered_glbs": 0,
       "converted_from_gltf": 0,
       "bytes": 22361396
+    },
+    {
+      "run_id": "51254440800",
+      "date": "2026-12-23",
+      "images": 0,
+      "repository_glbs": 0,
+      "release_glbs": 12,
+      "github_glbs": 0,
+      "huggingface_glbs": 0,
+      "sketchfab_glbs": 0,
+      "partial_glbs": 0,
+      "recovered_glbs": 0,
+      "converted_from_gltf": 0,
+      "bytes": 16412936
     }
   ],
   "vehicles": {
@@ -16703,8 +16717,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Dump-Truck/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Dump-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "38c0776d95fa51318664e5677710aaea276653c3d250596182609b5ed69b0111",
+          "bytes": 12646,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/cartoon-dump-truck",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-dump-truck.glb",
+          "acquired_on": "2026-12-23",
+          "run_id": "51254440800"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Dump-Truck/unspecified/3d/mint-originals-Cartoon-Dump-Truck.glb",
+        "sha256": "c90211b66fd5abca6b2c12fdee97e4d0dfb9bc653eae0d35c6bd489ded98fb42",
+        "bytes": 1377260,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18846,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-CARTOON-DUMP-TRUCK",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-dump-truck",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-dump-truck.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Cartoon_Dump_Truck_MintAI/metadata.json",
+        "acquired_on": "2026-12-23",
+        "run_id": "51254440800"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Dump-Truck/unspecified/metadata.json"
     },
     "mint-originals-Cartoon-Farm-Tractor": {
@@ -16723,8 +16769,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Farm-Tractor/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Farm-Tractor/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "a0f4b89d9b002e8f21462a0e13d531e0128d783d028da9c7b45a61b73a998130",
+          "bytes": 10146,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/cartoon-farm-tractor",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-farm-tractor.glb",
+          "acquired_on": "2026-12-23",
+          "run_id": "51254440800"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Farm-Tractor/unspecified/3d/mint-originals-Cartoon-Farm-Tractor.glb",
+        "sha256": "5563bef9c5f71cbea98daefdd5940c7e895f5c8019718cef722b60cb066c9fac",
+        "bytes": 1370144,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19960,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-CARTOON-FARM-TRACTOR",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-farm-tractor",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-farm-tractor.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Cartoon_Farm_Tractor_MintAI/metadata.json",
+        "acquired_on": "2026-12-23",
+        "run_id": "51254440800"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Farm-Tractor/unspecified/metadata.json"
     },
     "mint-originals-Cartoon-Fire-Truck": {
@@ -16743,8 +16821,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Fire-Truck/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Fire-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "05ef8dbc6550c200ba229a958b91cc54d352813513e21f2b587929cd582282a6",
+          "bytes": 12364,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/cartoon-fire-truck",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-fire-truck.glb",
+          "acquired_on": "2026-12-23",
+          "run_id": "51254440800"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Fire-Truck/unspecified/3d/mint-originals-Cartoon-Fire-Truck.glb",
+        "sha256": "bbc3220c3c620201cfa99d7a37b71d134ad32568ea4295c1955176235ce50b45",
+        "bytes": 1372152,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19864,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-CARTOON-FIRE-TRUCK",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-fire-truck",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-fire-truck.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Cartoon_Fire_Truck_MintAI/metadata.json",
+        "acquired_on": "2026-12-23",
+        "run_id": "51254440800"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Fire-Truck/unspecified/metadata.json"
     },
     "mint-originals-Cartoon-Garbage-Truck": {
@@ -16763,8 +16873,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Garbage-Truck/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Garbage-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "d13b065638d795466dc1853755828d3f4ab3eb151e23ca147a082b35e78fa370",
+          "bytes": 9294,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/cartoon-garbage-truck",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-garbage-truck.glb",
+          "acquired_on": "2026-12-23",
+          "run_id": "51254440800"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Garbage-Truck/unspecified/3d/mint-originals-Cartoon-Garbage-Truck.glb",
+        "sha256": "0dcb0e5ff9f00c2733982640fa9801d8c17a35d2303dd61711ca06b9ddfaf57f",
+        "bytes": 1391496,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19038,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-CARTOON-GARBAGE-TRUCK",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-garbage-truck",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-garbage-truck.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Cartoon_Garbage_Truck_MintAI/metadata.json",
+        "acquired_on": "2026-12-23",
+        "run_id": "51254440800"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Garbage-Truck/unspecified/metadata.json"
     },
     "mint-originals-Cartoon-Gas-Pump": {
@@ -16783,8 +16925,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Gas-Pump/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Gas-Pump/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "3e394266b60580848328201e4df0b362230d9d90922c88c0561962bf01b1a980",
+          "bytes": 7930,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/cartoon-gas-pump",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-gas-pump.glb",
+          "acquired_on": "2026-12-23",
+          "run_id": "51254440800"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Gas-Pump/unspecified/3d/mint-originals-Cartoon-Gas-Pump.glb",
+        "sha256": "17f5af89edcdf7d4459d2a94ce2e2f0e6ca9c4a68ed230f5b7dd9b2477d27f80",
+        "bytes": 1267040,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19150,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-CARTOON-GAS-PUMP",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-gas-pump",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-gas-pump.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Cartoon_Gas_Pump_MintAI/metadata.json",
+        "acquired_on": "2026-12-23",
+        "run_id": "51254440800"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Gas-Pump/unspecified/metadata.json"
     },
     "mint-originals-Cartoon-Go-Kart": {
@@ -16803,8 +16977,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Go-Kart/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Go-Kart/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "8a5cb271e4c0f37a6267bd22ef22c024e4aa5604493fe2ed12ce2865b9991a6f",
+          "bytes": 9454,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/cartoon-go-kart",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-go-kart.glb",
+          "acquired_on": "2026-12-23",
+          "run_id": "51254440800"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Go-Kart/unspecified/3d/mint-originals-Cartoon-Go-Kart.glb",
+        "sha256": "65e0a012b7f5478f7b3dcd9a4ba16a0c79a2e43aab5518680e95ff1f1d1e7edb",
+        "bytes": 1324752,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18854,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-CARTOON-GO-KART",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-go-kart",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-go-kart.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Cartoon_Go_Kart_MintAI/metadata.json",
+        "acquired_on": "2026-12-23",
+        "run_id": "51254440800"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Go-Kart/unspecified/metadata.json"
     },
     "mint-originals-Cartoon-Motorcycle": {
@@ -16823,8 +17029,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Motorcycle/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Motorcycle/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "52516a7847da693170e8b5e979fbcada83cb8e4743d00b9b95e4d4f9b9e0c209",
+          "bytes": 8966,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/cartoon-motorcycle",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-motorcycle.glb",
+          "acquired_on": "2026-12-23",
+          "run_id": "51254440800"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Motorcycle/unspecified/3d/mint-originals-Cartoon-Motorcycle.glb",
+        "sha256": "ffd072d3c863c1c8ebb4dfe28ab5b0a949c0969e43ed26ecb5577607c2428398",
+        "bytes": 1437040,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18626,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-CARTOON-MOTORCYCLE",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-motorcycle",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-motorcycle.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Cartoon_Motorcycle_MintAI/metadata.json",
+        "acquired_on": "2026-12-23",
+        "run_id": "51254440800"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Motorcycle/unspecified/metadata.json"
     },
     "mint-originals-Cartoon-Pickup-Truck": {
@@ -16843,8 +17081,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Pickup-Truck/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Pickup-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "50357f3e9a2793ae4ac37a4ec43b9f5d12b7b3754c0b3dad8e8634b29651345d",
+          "bytes": 11084,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/cartoon-pickup-truck",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-pickup-truck.glb",
+          "acquired_on": "2026-12-23",
+          "run_id": "51254440800"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Pickup-Truck/unspecified/3d/mint-originals-Cartoon-Pickup-Truck.glb",
+        "sha256": "793d8573bc7ee84ada96db775172ae0d31ab57e4c404db6ba93a231259a8c5b2",
+        "bytes": 1374264,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19586,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-CARTOON-PICKUP-TRUCK",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-pickup-truck",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-pickup-truck.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Cartoon_Pickup_Truck_MintAI/metadata.json",
+        "acquired_on": "2026-12-23",
+        "run_id": "51254440800"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Pickup-Truck/unspecified/metadata.json"
     },
     "mint-originals-Cartoon-Police-Car": {
@@ -16863,8 +17133,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Police-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Police-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "1cb59070ab1917c292e3ca47097c897dafbb099f27cdf7db6ad63375a69f4480",
+          "bytes": 11340,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/cartoon-police-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-police-car.glb",
+          "acquired_on": "2026-12-23",
+          "run_id": "51254440800"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Police-Car/unspecified/3d/mint-originals-Cartoon-Police-Car.glb",
+        "sha256": "2be7a5b7d5fe1207c71cad17a02eba61475fcea9dd42237d8a14dbe8c21b9dc7",
+        "bytes": 1345536,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18564,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-CARTOON-POLICE-CAR",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-police-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-police-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Cartoon_Police_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-23",
+        "run_id": "51254440800"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Police-Car/unspecified/metadata.json"
     },
     "mint-originals-Cartoon-Quad-Bike": {
@@ -16883,8 +17185,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Quad-Bike/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Quad-Bike/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "06f00894c8de0eacd5a0a426c0dd63659d373b8b31f89deb7d996693f2ee7d8d",
+          "bytes": 9116,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/cartoon-quad-bike",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-quad-bike.glb",
+          "acquired_on": "2026-12-23",
+          "run_id": "51254440800"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Quad-Bike/unspecified/3d/mint-originals-Cartoon-Quad-Bike.glb",
+        "sha256": "d2f05b627fa119e4173096cb025d1be5a4dac32592b65791c9d39dde024fc78d",
+        "bytes": 1156432,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19332,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-CARTOON-QUAD-BIKE",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-quad-bike",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-quad-bike.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Cartoon_Quad_Bike_MintAI/metadata.json",
+        "acquired_on": "2026-12-23",
+        "run_id": "51254440800"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Quad-Bike/unspecified/metadata.json"
     },
     "mint-originals-Cartoon-Race-Car": {
@@ -16903,8 +17237,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Race-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Race-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "5d007b27d15cc76590c2e3b56a4af013ebea9974aac57a9e2a0f60ee6d906885",
+          "bytes": 14004,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/cartoon-race-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-race-car.glb",
+          "acquired_on": "2026-12-23",
+          "run_id": "51254440800"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Race-Car/unspecified/3d/mint-originals-Cartoon-Race-Car.glb",
+        "sha256": "81a6f6f79874811d32883c0fb7c98d23c7f51871891d7a2056d473081435c888",
+        "bytes": 1451576,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18868,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-CARTOON-RACE-CAR",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-race-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-race-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Cartoon_Race_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-23",
+        "run_id": "51254440800"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Race-Car/unspecified/metadata.json"
     },
     "mint-originals-Cartoon-Red-Car": {
@@ -16923,8 +17289,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Red-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Red-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "b8c971bf076f318673be09fcc324a80d4a96d4b97c5ab4520ae9859cbd16cd03",
+          "bytes": 12862,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/cartoon-red-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-red-car.glb",
+          "acquired_on": "2026-12-23",
+          "run_id": "51254440800"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Red-Car/unspecified/3d/mint-originals-Cartoon-Red-Car.glb",
+        "sha256": "2c1f6c694488bb83fbb33007bd244a595bc80b07056dcfb5ec244b8576d4492a",
+        "bytes": 1545244,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19380,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-CARTOON-RED-CAR",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-red-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/cartoon-red-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Cartoon_Red_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-23",
+        "run_id": "51254440800"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Red-Car/unspecified/metadata.json"
     },
     "mint-originals-Cartoon-School-Bus": {
@@ -29200,6 +29598,41 @@
     {
       "stage": "github_tree",
       "repository": "alexisi7973/fiche-technique-de-Lamborghini-Hurac-n.com",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "calernhendrix-afk/used-cars-near-me",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "Acura01NSX/Acura01NSX",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "rkeskin/LSTM-GRU-Fuel-consumption-Vehicle-emission-prediction",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "PIETROCHAVES9B/ferrari-488-gtb",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "Seirgueil/f488",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "alexisi7973/fiche-technique-de-Lamborghini-Hurac-n.com",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "calvinsam2023/Volvo-XC90",
       "error": "HTTPError: HTTP Error 409: Conflict"
     },
     {

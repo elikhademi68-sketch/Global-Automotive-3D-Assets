@@ -3,11 +3,11 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py",
   "note": "Verified asset-to-vehicle mapping of the complete GLB collection. Every complete GLB is listed once with the vehicle it belongs to and the basis of that match: 'catalog_identity' or 'source_name_brand_and_model_tokens' (a catalog vehicle matched on its brand and model tokens in the source's own name), or 'source_asset_identity' (a vehicle whose identity comes from the source asset itself, not from the curated catalog). A catalog match is a production vehicle; every other complete GLB is a generic vehicle. No GLB is assigned on one weak word.",
   "counts": {
-    "glb_records": 244,
+    "glb_records": 256,
     "catalog_glb_records": 3,
     "production_vehicle_glbs": 3,
-    "generic_vehicle_glbs": 241,
-    "unmatched_catalog_glbs": 241,
+    "generic_vehicle_glbs": 253,
+    "unmatched_catalog_glbs": 253,
     "catalog_vehicles": 96,
     "catalog_vehicles_with_glb": 3,
     "catalog_vehicles_without_glb": 93,
@@ -6800,6 +6800,366 @@
           "source url: https://mint.gg/free-3d-models/cartoon-dirt-bike",
           "asset: G3D-MINT-VEH-CARTOON-DIRT-BIKE",
           "identity: Mint originals (AI-generated vehicles) Cartoon Dirt Bike (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Dump-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Dump Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Dump-Truck/unspecified/3d/mint-originals-Cartoon-Dump-Truck.glb",
+        "sha256": "c90211b66fd5abca6b2c12fdee97e4d0dfb9bc653eae0d35c6bd489ded98fb42",
+        "bytes": 1377260,
+        "triangles": 18846,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-dump-truck",
+        "asset_id": "G3D-MINT-VEH-CARTOON-DUMP-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-dump-truck",
+          "asset: G3D-MINT-VEH-CARTOON-DUMP-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Dump Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Farm-Tractor",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Farm Tractor",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Farm-Tractor/unspecified/3d/mint-originals-Cartoon-Farm-Tractor.glb",
+        "sha256": "5563bef9c5f71cbea98daefdd5940c7e895f5c8019718cef722b60cb066c9fac",
+        "bytes": 1370144,
+        "triangles": 19960,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-farm-tractor",
+        "asset_id": "G3D-MINT-VEH-CARTOON-FARM-TRACTOR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-farm-tractor",
+          "asset: G3D-MINT-VEH-CARTOON-FARM-TRACTOR",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Farm Tractor (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Fire-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Fire Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Fire-Truck/unspecified/3d/mint-originals-Cartoon-Fire-Truck.glb",
+        "sha256": "bbc3220c3c620201cfa99d7a37b71d134ad32568ea4295c1955176235ce50b45",
+        "bytes": 1372152,
+        "triangles": 19864,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-fire-truck",
+        "asset_id": "G3D-MINT-VEH-CARTOON-FIRE-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-fire-truck",
+          "asset: G3D-MINT-VEH-CARTOON-FIRE-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Fire Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Garbage-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Garbage Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Garbage-Truck/unspecified/3d/mint-originals-Cartoon-Garbage-Truck.glb",
+        "sha256": "0dcb0e5ff9f00c2733982640fa9801d8c17a35d2303dd61711ca06b9ddfaf57f",
+        "bytes": 1391496,
+        "triangles": 19038,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-garbage-truck",
+        "asset_id": "G3D-MINT-VEH-CARTOON-GARBAGE-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-garbage-truck",
+          "asset: G3D-MINT-VEH-CARTOON-GARBAGE-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Garbage Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Gas-Pump",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Gas Pump",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Gas-Pump/unspecified/3d/mint-originals-Cartoon-Gas-Pump.glb",
+        "sha256": "17f5af89edcdf7d4459d2a94ce2e2f0e6ca9c4a68ed230f5b7dd9b2477d27f80",
+        "bytes": 1267040,
+        "triangles": 19150,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-gas-pump",
+        "asset_id": "G3D-MINT-VEH-CARTOON-GAS-PUMP"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-gas-pump",
+          "asset: G3D-MINT-VEH-CARTOON-GAS-PUMP",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Gas Pump (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Go-Kart",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Go-Kart",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Go-Kart/unspecified/3d/mint-originals-Cartoon-Go-Kart.glb",
+        "sha256": "65e0a012b7f5478f7b3dcd9a4ba16a0c79a2e43aab5518680e95ff1f1d1e7edb",
+        "bytes": 1324752,
+        "triangles": 18854,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-go-kart",
+        "asset_id": "G3D-MINT-VEH-CARTOON-GO-KART"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-go-kart",
+          "asset: G3D-MINT-VEH-CARTOON-GO-KART",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Go-Kart (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Motorcycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Motorcycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Motorcycle/unspecified/3d/mint-originals-Cartoon-Motorcycle.glb",
+        "sha256": "ffd072d3c863c1c8ebb4dfe28ab5b0a949c0969e43ed26ecb5577607c2428398",
+        "bytes": 1437040,
+        "triangles": 18626,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-motorcycle",
+        "asset_id": "G3D-MINT-VEH-CARTOON-MOTORCYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-motorcycle",
+          "asset: G3D-MINT-VEH-CARTOON-MOTORCYCLE",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Motorcycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Pickup-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Pickup Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Pickup-Truck/unspecified/3d/mint-originals-Cartoon-Pickup-Truck.glb",
+        "sha256": "793d8573bc7ee84ada96db775172ae0d31ab57e4c404db6ba93a231259a8c5b2",
+        "bytes": 1374264,
+        "triangles": 19586,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-pickup-truck",
+        "asset_id": "G3D-MINT-VEH-CARTOON-PICKUP-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-pickup-truck",
+          "asset: G3D-MINT-VEH-CARTOON-PICKUP-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Pickup Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Police-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Police Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Police-Car/unspecified/3d/mint-originals-Cartoon-Police-Car.glb",
+        "sha256": "2be7a5b7d5fe1207c71cad17a02eba61475fcea9dd42237d8a14dbe8c21b9dc7",
+        "bytes": 1345536,
+        "triangles": 18564,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-police-car",
+        "asset_id": "G3D-MINT-VEH-CARTOON-POLICE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-police-car",
+          "asset: G3D-MINT-VEH-CARTOON-POLICE-CAR",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Police Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Quad-Bike",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Quad Bike",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Quad-Bike/unspecified/3d/mint-originals-Cartoon-Quad-Bike.glb",
+        "sha256": "d2f05b627fa119e4173096cb025d1be5a4dac32592b65791c9d39dde024fc78d",
+        "bytes": 1156432,
+        "triangles": 19332,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-quad-bike",
+        "asset_id": "G3D-MINT-VEH-CARTOON-QUAD-BIKE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-quad-bike",
+          "asset: G3D-MINT-VEH-CARTOON-QUAD-BIKE",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Quad Bike (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Race-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Race Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Race-Car/unspecified/3d/mint-originals-Cartoon-Race-Car.glb",
+        "sha256": "81a6f6f79874811d32883c0fb7c98d23c7f51871891d7a2056d473081435c888",
+        "bytes": 1451576,
+        "triangles": 18868,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-race-car",
+        "asset_id": "G3D-MINT-VEH-CARTOON-RACE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-race-car",
+          "asset: G3D-MINT-VEH-CARTOON-RACE-CAR",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Race Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Red-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Red Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Red-Car/unspecified/3d/mint-originals-Cartoon-Red-Car.glb",
+        "sha256": "2c1f6c694488bb83fbb33007bd244a595bc80b07056dcfb5ec244b8576d4492a",
+        "bytes": 1545244,
+        "triangles": 19380,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-red-car",
+        "asset_id": "G3D-MINT-VEH-CARTOON-RED-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-red-car",
+          "asset: G3D-MINT-VEH-CARTOON-RED-CAR",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Red Car (from the source asset, not from the catalog)"
         ]
       }
     },
@@ -14170,6 +14530,366 @@
           "source url: https://mint.gg/free-3d-models/cartoon-dirt-bike",
           "asset: G3D-MINT-VEH-CARTOON-DIRT-BIKE",
           "identity: Mint originals (AI-generated vehicles) Cartoon Dirt Bike (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Dump-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Dump Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Dump-Truck/unspecified/3d/mint-originals-Cartoon-Dump-Truck.glb",
+        "sha256": "c90211b66fd5abca6b2c12fdee97e4d0dfb9bc653eae0d35c6bd489ded98fb42",
+        "bytes": 1377260,
+        "triangles": 18846,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-dump-truck",
+        "asset_id": "G3D-MINT-VEH-CARTOON-DUMP-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-dump-truck",
+          "asset: G3D-MINT-VEH-CARTOON-DUMP-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Dump Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Farm-Tractor",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Farm Tractor",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Farm-Tractor/unspecified/3d/mint-originals-Cartoon-Farm-Tractor.glb",
+        "sha256": "5563bef9c5f71cbea98daefdd5940c7e895f5c8019718cef722b60cb066c9fac",
+        "bytes": 1370144,
+        "triangles": 19960,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-farm-tractor",
+        "asset_id": "G3D-MINT-VEH-CARTOON-FARM-TRACTOR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-farm-tractor",
+          "asset: G3D-MINT-VEH-CARTOON-FARM-TRACTOR",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Farm Tractor (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Fire-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Fire Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Fire-Truck/unspecified/3d/mint-originals-Cartoon-Fire-Truck.glb",
+        "sha256": "bbc3220c3c620201cfa99d7a37b71d134ad32568ea4295c1955176235ce50b45",
+        "bytes": 1372152,
+        "triangles": 19864,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-fire-truck",
+        "asset_id": "G3D-MINT-VEH-CARTOON-FIRE-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-fire-truck",
+          "asset: G3D-MINT-VEH-CARTOON-FIRE-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Fire Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Garbage-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Garbage Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Garbage-Truck/unspecified/3d/mint-originals-Cartoon-Garbage-Truck.glb",
+        "sha256": "0dcb0e5ff9f00c2733982640fa9801d8c17a35d2303dd61711ca06b9ddfaf57f",
+        "bytes": 1391496,
+        "triangles": 19038,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-garbage-truck",
+        "asset_id": "G3D-MINT-VEH-CARTOON-GARBAGE-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-garbage-truck",
+          "asset: G3D-MINT-VEH-CARTOON-GARBAGE-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Garbage Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Gas-Pump",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Gas Pump",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Gas-Pump/unspecified/3d/mint-originals-Cartoon-Gas-Pump.glb",
+        "sha256": "17f5af89edcdf7d4459d2a94ce2e2f0e6ca9c4a68ed230f5b7dd9b2477d27f80",
+        "bytes": 1267040,
+        "triangles": 19150,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-gas-pump",
+        "asset_id": "G3D-MINT-VEH-CARTOON-GAS-PUMP"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-gas-pump",
+          "asset: G3D-MINT-VEH-CARTOON-GAS-PUMP",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Gas Pump (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Go-Kart",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Go-Kart",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Go-Kart/unspecified/3d/mint-originals-Cartoon-Go-Kart.glb",
+        "sha256": "65e0a012b7f5478f7b3dcd9a4ba16a0c79a2e43aab5518680e95ff1f1d1e7edb",
+        "bytes": 1324752,
+        "triangles": 18854,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-go-kart",
+        "asset_id": "G3D-MINT-VEH-CARTOON-GO-KART"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-go-kart",
+          "asset: G3D-MINT-VEH-CARTOON-GO-KART",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Go-Kart (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Motorcycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Motorcycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Motorcycle/unspecified/3d/mint-originals-Cartoon-Motorcycle.glb",
+        "sha256": "ffd072d3c863c1c8ebb4dfe28ab5b0a949c0969e43ed26ecb5577607c2428398",
+        "bytes": 1437040,
+        "triangles": 18626,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-motorcycle",
+        "asset_id": "G3D-MINT-VEH-CARTOON-MOTORCYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-motorcycle",
+          "asset: G3D-MINT-VEH-CARTOON-MOTORCYCLE",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Motorcycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Pickup-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Pickup Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Pickup-Truck/unspecified/3d/mint-originals-Cartoon-Pickup-Truck.glb",
+        "sha256": "793d8573bc7ee84ada96db775172ae0d31ab57e4c404db6ba93a231259a8c5b2",
+        "bytes": 1374264,
+        "triangles": 19586,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-pickup-truck",
+        "asset_id": "G3D-MINT-VEH-CARTOON-PICKUP-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-pickup-truck",
+          "asset: G3D-MINT-VEH-CARTOON-PICKUP-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Pickup Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Police-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Police Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Police-Car/unspecified/3d/mint-originals-Cartoon-Police-Car.glb",
+        "sha256": "2be7a5b7d5fe1207c71cad17a02eba61475fcea9dd42237d8a14dbe8c21b9dc7",
+        "bytes": 1345536,
+        "triangles": 18564,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-police-car",
+        "asset_id": "G3D-MINT-VEH-CARTOON-POLICE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-police-car",
+          "asset: G3D-MINT-VEH-CARTOON-POLICE-CAR",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Police Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Quad-Bike",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Quad Bike",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Quad-Bike/unspecified/3d/mint-originals-Cartoon-Quad-Bike.glb",
+        "sha256": "d2f05b627fa119e4173096cb025d1be5a4dac32592b65791c9d39dde024fc78d",
+        "bytes": 1156432,
+        "triangles": 19332,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-quad-bike",
+        "asset_id": "G3D-MINT-VEH-CARTOON-QUAD-BIKE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-quad-bike",
+          "asset: G3D-MINT-VEH-CARTOON-QUAD-BIKE",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Quad Bike (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Race-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Race Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Race-Car/unspecified/3d/mint-originals-Cartoon-Race-Car.glb",
+        "sha256": "81a6f6f79874811d32883c0fb7c98d23c7f51871891d7a2056d473081435c888",
+        "bytes": 1451576,
+        "triangles": 18868,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-race-car",
+        "asset_id": "G3D-MINT-VEH-CARTOON-RACE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-race-car",
+          "asset: G3D-MINT-VEH-CARTOON-RACE-CAR",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Race Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cartoon-Red-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cartoon Red Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cartoon-Red-Car/unspecified/3d/mint-originals-Cartoon-Red-Car.glb",
+        "sha256": "2c1f6c694488bb83fbb33007bd244a595bc80b07056dcfb5ec244b8576d4492a",
+        "bytes": 1545244,
+        "triangles": 19380,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cartoon-red-car",
+        "asset_id": "G3D-MINT-VEH-CARTOON-RED-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cartoon-red-car",
+          "asset: G3D-MINT-VEH-CARTOON-RED-CAR",
+          "identity: Mint originals (AI-generated vehicles) Cartoon Red Car (from the source asset, not from the catalog)"
         ]
       }
     },
