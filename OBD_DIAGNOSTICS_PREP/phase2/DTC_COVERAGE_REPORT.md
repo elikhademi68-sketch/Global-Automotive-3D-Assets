@@ -1,6 +1,6 @@
 # DTC Coverage Report — Phase 2
 
-Generated: 2026-12-22. Evidence date: 2026-12-18.
+Generated: 2026-12-23. Evidence date: 2026-12-18.
 
 Base KB: **36** records. Expanded Phase 4 KB: **3768** records (3732 added). OBDex reviewed generic codes available: **9533**.
 
