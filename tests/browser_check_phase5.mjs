@@ -25,7 +25,7 @@ const OUT_PATH = resolve(ROOT, 'GLOBAL_VEHICLE_ASSETS/REPORTS/global_phase5_brow
 const BASE = (process.env.PREVIEW_BASE || 'http://127.0.0.1:8765').replace(/\/+$/, '');
 const RELEASE_PREFIX = 'https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/';
 const PHASE5_ORIGIN = 'global_completion_phase5';
-const MAX_ATTEMPTS = 8;
+const MAX_ATTEMPTS = 12;
 const MAX_CANDIDATE_BYTES = 32 * 1024 * 1024;
 const SKIP_SOURCES = new Set(['github-coopercodes-bmwglb']);
 const VIEWER_SHOT = '/tmp/phase5_browser_viewer.png';
@@ -48,7 +48,10 @@ function loadCandidates() {
     && v.glb.asset_url.startsWith(RELEASE_PREFIX)
     && Number(v.glb.bytes || 0) > 0);
   const phase5Real = phase5.filter(isReal);
-  const rank = (v) => [isReal(v) ? 0 : 1, isToy(v) ? 1 : 0, Number(v.glb.bytes || 0)];
+  // Prefer a textured model (a flat single-material mesh cannot show distinct colours),
+  // then a real production vehicle, then a non-toy model, then the smallest file.
+  const isTextured = (v) => Number(v.texture_count || 0) > 0 || Number(v.glb.textures || 0) > 0;
+  const rank = (v) => [isTextured(v) ? 0 : 1, isReal(v) ? 0 : 1, isToy(v) ? 1 : 0, Number(v.glb.bytes || 0)];
   const candidates = phase5
     .filter((v) => !SKIP_SOURCES.has(String(v.source_id || ''))
       && Number(v.glb.bytes) <= MAX_CANDIDATE_BYTES)
@@ -262,6 +265,7 @@ async function main() {
     writeFileSync(OUT_PATH, JSON.stringify(failed, null, 2) + '\n', 'utf-8');
     throw new Error('no Phase 5 GLB could be loaded and rendered in both viewer and garage: ' + failed.errors.join(' | '));
   }
+  const releaseMatch = String(chosen.glb.asset_url || '').match(/\/releases\/download\/([^/]+)\//);
   const payload = {
     ...base,
     status: 'passed',
@@ -270,10 +274,12 @@ async function main() {
     asset_id: chosen.asset_id,
     brand: chosen.brand,
     model: chosen.model,
-    real_production_vehicle: chosen.real_production_vehicle === true,
+    real_production_vehicle: chosen.real_production_vehicle === true
+      || chosen.global_classification === 'COMPLETE_REAL_VEHICLE'
+      || chosen.global_classification === 'PARTIAL_REAL_VEHICLE',
     global_classification: chosen.global_classification,
     source_id: chosen.source_id,
-    release_tag: chosen.glb.release_tag || chosen.release_tag || null,
+    release_tag: chosen.glb.release_tag || chosen.release_tag || (releaseMatch ? releaseMatch[1] : null),
     asset_url: chosen.glb.asset_url,
     size_bytes: chosen.glb.bytes,
     viewer: viewerStats,
