@@ -310,16 +310,29 @@ def validate(release_tag: str, staging_dir: Path | None, ci_status: str | None) 
     v.require(acquired_pairs.isdisjoint(missing_pairs), "acquired_not_listed_missing")
     stats = phase3.get("counts") if isinstance(phase3, dict) and isinstance(phase3.get("counts"), dict) else {}
     v.require(isinstance(phase3, dict), "phase3_report_present")
-    v.require(int(stats.get("total_records") or 0) == len(records), "phase3_report_total_records")
-    v.require(int(stats.get("real_vehicles_with_glb") or 0) == len(real), "phase3_report_real_with_glb")
-    v.require(int(stats.get("complete_exterior_models") or 0) == len(complete), "phase3_report_complete_exterior")
-    v.require(int(stats.get("partial_models") or 0) == len(partial), "phase3_report_partial")
-    v.require(int(stats.get("generic_assets") or 0) == len(generic), "phase3_report_generic")
-    v.require(int(stats.get("concept_assets") or 0) == len(concept), "phase3_report_concept")
-    v.require(int(stats.get("missing_vehicles") or 0) == len(missing), "phase3_report_missing")
+    # The Phase 3 report JSON is frozen Phase 3 evidence. A later phase (for example Phase 4)
+    # only appends records, so the report figures are compared with the Phase 3-era records
+    # (every record that is not a later-phase addition); coverage may only have grown since.
+    phase3_scope = [r for r in records if r.get("asset_origin") != "global_completion_phase4"]
+    scope_real = [r for r in phase3_scope if r.get("real_production_vehicle") is True]
+    scope_complete = [r for r in scope_real if r.get("global_classification") == "COMPLETE_REAL_VEHICLE"]
+    scope_partial = [r for r in scope_real if r.get("global_classification") == "PARTIAL_REAL_VEHICLE"]
+    scope_generic = [r for r in phase3_scope if r.get("global_classification") == "GENERIC_VEHICLE"]
+    scope_concept = [r for r in phase3_scope if r.get("global_classification") == "CONCEPT_VEHICLE"]
+    v.require(int(stats.get("total_records") or 0) == len(phase3_scope), "phase3_report_total_records")
+    v.require(int(stats.get("real_vehicles_with_glb") or 0) == len(scope_real), "phase3_report_real_with_glb")
+    v.require(int(stats.get("complete_exterior_models") or 0) == len(scope_complete), "phase3_report_complete_exterior")
+    v.require(int(stats.get("partial_models") or 0) == len(scope_partial), "phase3_report_partial")
+    v.require(int(stats.get("generic_assets") or 0) == len(scope_generic), "phase3_report_generic")
+    v.require(int(stats.get("concept_assets") or 0) == len(scope_concept), "phase3_report_concept")
+    v.require(int(stats.get("missing_vehicles") or 0) >= len(missing), "phase3_report_missing",
+              f"{stats.get('missing_vehicles')} < {len(missing)}")
+    v.require(int(stats.get("missing_vehicles") or 0) <= int(stats.get("total_catalog_vehicles") or 0),
+              "phase3_report_missing_within_catalog")
     v.require(int(stats.get("total_catalog_vehicles") or 0) == len(catalog), "phase3_report_catalog")
-    v.require(int(stats.get("downloaded_and_validated_glb_count") or 0) == len(records), "phase3_report_downloaded_validated")
-    v.require(int(stats.get("x_ray_ready_actual") or 0) == sum(1 for r in records if r.get("x_ray_ready") is True),
+    v.require(int(stats.get("downloaded_and_validated_glb_count") or 0) == len(phase3_scope),
+              "phase3_report_downloaded_validated")
+    v.require(int(stats.get("x_ray_ready_actual") or 0) == sum(1 for r in phase3_scope if r.get("x_ray_ready") is True),
               "phase3_report_x_ray_actual")
     v.require(int(stats.get("phase3_new_records") or 0) == len(phase3_records), "phase3_report_new_records")
     v.require(int(stats.get("phase3_new_real_vehicles") or 0) == len(phase3_real), "phase3_report_new_real")
@@ -329,9 +342,9 @@ def validate(release_tag: str, staging_dir: Path | None, ci_status: str | None) 
     v.require(int(stats.get("phase3_new_generic_assets") or 0) == len(phase3_generic), "phase3_report_new_generic")
     v.require(int(stats.get("phase3_new_concept_assets") or 0) == len(phase3_concept), "phase3_report_new_concept")
     v.require(int(stats.get("commercially_permitted_assets") or 0) == sum(
-        1 for r in records if r.get("license_group") == "COMMERCIAL_ALLOWED"), "phase3_report_commercial")
+        1 for r in phase3_scope if r.get("license_group") == "COMMERCIAL_ALLOWED"), "phase3_report_commercial")
     v.require(int(stats.get("unknown_licence_assets") or 0) == sum(
-        1 for r in records if r.get("license_group") == "UNKNOWN_OR_UNVERIFIED"), "phase3_report_unknown_licence")
+        1 for r in phase3_scope if r.get("license_group") == "UNKNOWN_OR_UNVERIFIED"), "phase3_report_unknown_licence")
     v.require(int(stats.get("phase3_new_glb_bytes") or 0) == sum(int(r.get("size_bytes") or 0) for r in phase3_records),
               "phase3_report_new_bytes")
     v.require(int(stats.get("missing_generations_count") or 0) == len(
