@@ -3281,5 +3281,102 @@
       "GLOBAL_VEHICLE_ASSETS/REPORTS/BLOCKED_ASSETS_REPORT.md"
     ],
     "notes": "Phase 3 adds autonomous discovery, actual acquisition, quality/licence/X-Ray classification and documented blocked sources. Unknown licensing is never assumed permitted."
+  },
+  "phase4_registry": {
+    "generated_on": "2026-12-23T00:36:48Z",
+    "release_tag": "global-vehicle-glb-v4",
+    "release_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v4",
+    "source_families": [
+      "GitHub repository mining",
+      "open game asset mining",
+      "public 3D model archives",
+      "automotive community repositories",
+      "bulk archive discovery"
+    ],
+    "bulk_sources": [
+      {
+        "source_id": "github-pedrosoandre-carros",
+        "url": "https://github.com/pedrosoandre/carros",
+        "declared_models": 532,
+        "declared_bytes": 1883125972,
+        "license": "CC BY 4.0 (one model CC BY-SA 4.0)",
+        "commercial_use": true
+      },
+      {
+        "source_id": "github-vevalabs-openx-assets",
+        "url": "https://github.com/vevalabs/openx-assets",
+        "release_tag": "openx-assets-glb.zip",
+        "license": "MPL-2.0 unless otherwise noted; portions CC BY 4.0",
+        "commercial_use": true
+      },
+      {
+        "source_id": "github-coopercodes-bmwglb",
+        "url": "https://github.com/coopercodes/bmwGLB",
+        "license": "CC BY 4.0",
+        "commercial_use": true
+      }
+    ],
+    "blocked_or_deferred_sources": [
+      {
+        "source_id": "erfanmo77-gltf-research-scenes",
+        "url": "https://github.com/ErfanMo77/gltf-research-scenes",
+        "kind": "github_release_zip_scene_bundle",
+        "status": "deferred_oversized_release_bundle",
+        "reason": "Release v1.4.0 gltf_research_scenes_glb.zip is 1,324,979,446 bytes (61 GLBs / 31 scenes); its two real production vehicle scenes (bmw-m6 CC0-1.0 and pontiac-gto CC0-1.0) were identified but the 1.3 GB aggregate bundle is deferred from this run and not counted as acquired."
+      },
+      {
+        "source_id": "robdegeorge-octave",
+        "url": "https://github.com/RobDeGeorge/OCTAVE",
+        "kind": "multipart_rigged_vehicle_glbs",
+        "status": "blocked_multipart_no_single_complete_glb",
+        "reason": "OCTAVE ships the Jeep TJ and BMW 330i ZHP as multiple part GLBs (body.glb, door_front_left.glb, hood.glb, trunk.glb, wheel_*.glb) plus rig.json; there is no single complete vehicle GLB, and part GLBs are not counted as complete vehicles."
+      },
+      {
+        "source_id": "yassinsolim-nordschleife-racer",
+        "url": "https://github.com/yassinsolim/nordschleife-racer",
+        "kind": "open_source_racing_game",
+        "status": "blocked_models_not_committed",
+        "reason": "The repository is the engine source only; its 9 real-car GLB models are third-party Sketchfab meshes loaded at runtime by the live site and are not committed in the repository, so no model is counted as acquired."
+      },
+      {
+        "source_id": "sketchfab-poly-pizza-etc",
+        "url": "https://sketchfab.com/",
+        "kind": "public_3d_model_archives",
+        "status": "blocked_login_or_api_key",
+        "reason": "Sketchfab original downloads require authentication; Poly Pizza bulk API needs a key; Free3D/GrabCAD/Blend Swap/CGTrader/TurboSquid need login or purchase. Public metadata only is not counted as acquired."
+      },
+      {
+        "source_id": "nvidia-simready",
+        "url": "https://build.nvidia.com/",
+        "kind": "open_simulation_asset_library",
+        "status": "blocked_login_or_licence_checks",
+        "reason": "NVIDIA SimReady asset downloads require an account and per-asset licence checking; no unauthenticated bulk repository was found in this run."
+      }
+    ],
+    "licence_classes": [
+      "commercial_permitted",
+      "non_commercial_only",
+      "restricted",
+      "unknown_or_unverified"
+    ],
+    "quality_grades": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "reports": [
+      "GLOBAL_VEHICLE_ASSETS/REPORTS/PHASE4_FINAL_COMPLETION_REPORT.md",
+      "GLOBAL_VEHICLE_ASSETS/REPORTS/GLOBAL_VEHICLE_COVERAGE_REPORT.md",
+      "GLOBAL_VEHICLE_ASSETS/REPORTS/BRAND_COVERAGE_REPORT.md",
+      "GLOBAL_VEHICLE_ASSETS/REPORTS/GENERATION_COVERAGE_REPORT.md",
+      "GLOBAL_VEHICLE_ASSETS/REPORTS/SOURCE_DISCOVERY_REPORT.md",
+      "GLOBAL_VEHICLE_ASSETS/REPORTS/BULK_ACQUISITION_REPORT.md",
+      "GLOBAL_VEHICLE_ASSETS/REPORTS/GLB_QUALITY_REPORT.md",
+      "GLOBAL_VEHICLE_ASSETS/REPORTS/LICENCE_CLASSIFICATION_REPORT.md",
+      "GLOBAL_VEHICLE_ASSETS/REPORTS/FAILED_ACQUISITION_REPORT.md",
+      "GLOBAL_VEHICLE_ASSETS/REPORTS/REMAINING_MISSING_VEHICLES_REPORT.md"
+    ],
+    "notes": "Phase 4 adds bulk real-vehicle acquisition, archive extraction, Phase 4 quality grades, thumbnail metadata cards and documented failed/deferred sources. Existing records and releases are preserved."
   }
 }

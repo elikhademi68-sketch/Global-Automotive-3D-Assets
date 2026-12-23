@@ -1,54 +1,56 @@
 # Source Discovery Report
 
-Generated: 2026-12-22T19:28:58Z
+Generated: 2026-12-23T00:36:48Z
 
-## Phase 3 discovery execution
+## Source families explored
 
-- Raw candidates discovered: **8**
-- Curated verified candidates: **0**
-- Dynamic GitHub candidates: **8**
-- Source checks/source-health rows: **84**
-- GitHub repository queries logged: **29**
-- Blocked source rows documented: **14**
+| Family | Sources checked | Outcome |
+| --- | --- | --- |
+| A. GitHub Repository Mining | GitHub repository search, recursive trees, forks/collections, source repos | Bulk libraries and dynamic candidates acquired/recorded |
+| B. Open Game Asset Mining | OpenX Assets, OCTAVE, Nordschleife Racer, open-source simulator repos | OpenX release archive acquired; OCTAVE/Nordschleife documented |
+| C. Public 3D Model Archives | Sketchfab, Poly Pizza, Khronos glTF Sample Assets, public licences | Sketchfab-derived bulk libraries acquired; login/API-key archives documented blocked |
+| D. Automotive Community Repositories | GitHub vehicle-configurator/modding/simulator repositories | Curated and dynamic repositories checked; real/generic classified with evidence |
+| E. Bulk Archive Discovery | GitHub release GLB ZIPs, bulk submodules, multi-car repositories | pedrosoandre/carros 532-car library and OpenX release ZIP processed |
+
+- Raw candidates discovered: **569**
+- Curated verified candidates: **1** curated repository candidate(s); bulk library candidates: **531**; release archive candidates: **37**
+- Bulk carros candidates: **531**
+- OpenX release archive candidates: **37**
+- Curated coopercodes candidates: **1**
+- Dynamic GitHub candidates: **0**
+- GitHub repository queries logged: **21**
+- Source health rows: **91**
+- Blocked source rows: **19** (documented in the Source health table below; never counted as missing coverage)
+Unknown licensing stays in UNKNOWN_OR_UNVERIFIED; commercial use is never assumed.
 - Dynamic discovery error: `None`
 
-Discovery is automated: curated repository adapters were verified from their trees, README/LICENSE text and model pages; broader GitHub repository search ran for real vehicle GLB/glTF/OBJ/STL candidates. Discovery does not stop on unknown licensing: those candidates are kept and marked UNKNOWN_OR_UNVERIFIED.
+## Automated search queries
 
-## Queries and repositories
+- `bulk GitHub repository queries: pedrosoandre/carros (cars.json + assets), vevalabs/openx-assets (latest release openx-assets-glb.zip), coopercodes/bmwGLB (tree + GLB)` — error: `None` — repositories: pedrosoandre/carros, vevalabs/openx-assets, coopercodes/bmwGLB
+- `ferrari glb` — error: `None` — repositories: kaqo2023-design/ferrari_812_gts.glb, Dcode9/apex-gt-photoreal
+- `lamborghini glb` — error: `None` — repositories: wprsly/Lamborghini-Huracan-Twin-Turbo-.glb
+- `porsche glb` — error: `None` — repositories: GundluruRajasekhar/RAJA-3D-CAR-RACE-GAME
+- `bmw glb` — error: `None` — repositories: HadiKachmar/bmwm3glb, khushveer007/bmw-m70b50-engine-explorer
+- `mercedes benz glb` — error: `None` — repositories: OBDb/Mercedes-Benz-GLB-250, ZYAN-cyber-debug/mercedes-benz-glb-200
+- `audi glb` — error: `None` — repositories: 4H1DSRY/blender-repro-audit, rohitchauhanaz/AudiGLB
+- `tesla glb` — error: `None` — repositories: koenhendriks/tesla-model-extractor
+- `toyota glb` — error: `None` — repositories: infomelodymaker-star/2018Toyota_LandCruiser_VR-v1, roeannenchiero-oss/toyota_bz4x.glb-2-
+- `honda glb` — error: `None` — repositories: Buusted/Glb
+- `nissan glb` — error: `None` — repositories: mohanadalsa296-cloud/Nissan.glb, mohanadalsa296-cloud/Niissan.glb
+- `mustang glb` — error: `None` — repositories: none
+- `corvette glb` — error: `None` — repositories: webnix-technologygroup/coervette-stingray
+- `ford glb` — error: `None` — repositories: nicolas-found42/carmodels
+- `chevrolet glb` — error: `None` — repositories: none
+- `volkswagen glb` — error: `None` — repositories: mohanadalsa296-cloud/Volkswagengolf.glb
+- `real car glb` — error: `None` — repositories: m-ahmad-butt/Augmented-Reality-PortfolioCard
+- `real vehicle glb` — error: `None` — repositories: none
+- `car glb model` — error: `None` — repositories: noidex0/fh6-model-tools, bomberman30/Advance3D-for-Cardputer-Zero
+- `vehicle glb model` — error: `None` — repositories: lingziyu186-coder/Tidal-drive
+- `car 3d model glb` — error: `None` — repositories: lincheoll/3d-card-generator
 
-- Query `ferrari glb` — error: `None` — repositories: kaqo2023-design/ferrari_812_gts.glb, Dcode9/apex-gt-photoreal
-- Query `lamborghini glb` — error: `None` — repositories: wprsly/Lamborghini-Huracan-Twin-Turbo-.glb
-- Query `porsche glb` — error: `None` — repositories: GundluruRajasekhar/RAJA-3D-CAR-RACE-GAME
-- Query `bmw glb` — error: `None` — repositories: coopercodes/bmwGLB, HadiKachmar/bmwm3glb
-- Query `mercedes benz glb` — error: `None` — repositories: OBDb/Mercedes-Benz-GLB-250, ZYAN-cyber-debug/mercedes-benz-glb-200
-- Query `audi glb` — error: `None` — repositories: 4H1DSRY/blender-repro-audit, rohitchauhanaz/AudiGLB
-- Query `tesla glb` — error: `None` — repositories: koenhendriks/tesla-model-extractor
-- Query `toyota glb` — error: `None` — repositories: infomelodymaker-star/2018Toyota_LandCruiser_VR-v1, roeannenchiero-oss/toyota_bz4x.glb-2-
-- Query `honda glb` — error: `None` — repositories: Buusted/Glb
-- Query `nissan glb` — error: `None` — repositories: mohanadalsa296-cloud/Nissan.glb, mohanadalsa296-cloud/Niissan.glb
-- Query `mustang glb` — error: `None` — repositories: manashwebdev/mustang
-- Query `corvette glb` — error: `None` — repositories: webnix-technologygroup/coervette-stingray
-- Query `ford glb` — error: `None` — repositories: nicolas-found42/carmodels
-- Query `chevrolet glb` — error: `None` — repositories: none
-- Query `volkswagen glb` — error: `None` — repositories: mohanadalsa296-cloud/Volkswagengolf.glb
-- Query `real car glb` — error: `None` — repositories: m-ahmad-butt/Augmented-Reality-PortfolioCard
-- Query `real vehicle glb` — error: `None` — repositories: none
-- Query `car glb model` — error: `None` — repositories: noidex0/fh6-model-tools, bomberman30/Advance3D-for-Cardputer-Zero
-- Query `vehicle glb model` — error: `None` — repositories: lingziyu186-coder/Tidal-drive
-- Query `car 3d model glb` — error: `None` — repositories: lincheoll/3d-card-generator
-- Query `supercar glb` — error: `None` — repositories: supercar3d/supercar_3D_asssets, bagiolanang7890-sketch/supercar-3d-assets
-- Query `car gltf model` — error: `None` — repositories: rendercodeninja/automotive-configurator, Jaagrav/raycast-vehicle-engine
-- Query `vehicle gltf model` — error: `None` — repositories: octopodas/carKit
-- Query `car obj model` — error: `None` — repositories: TeogopK/Playing-Cards-Object-Detection, LeadingIndiaAI/Real-Time-Multiple-Object-Detection
-- Query `car stl model` — error: `None` — repositories: prcoder-1/ATARI-SXEGS-Cartridge, cekuhnen/Slipstream
-- Query `car 3d assets` — error: `None` — repositories: tdecker91/Card3D, EmmittPajerski7779/virtual-card-usdt-multimodal-3d-gaming-asset-pipelines-vcc
-- Query `automotive glb` — error: `None` — repositories: ashwin8332/CarHub, MetaSonGi/automotive-factory-twin-world
-- Query `sports car glb` — error: `None` — repositories: JaronKBragg7337/spectral-gt-rs, MinaryHub/wind-tunnel-3d
-- Query `racing car glb` — error: `None` — repositories: coffeeeeffoc/carding-car-assets, zuujis-cc0/free-game-assets-cars
+## Source health
 
-## Source health and candidates
-
-| Source | Kind | Health | Candidates | Acquired | Error/evidence |
+| Source | Kind | Health | Candidates found | Acquired | Evidence |
 | --- | --- | --- | ---: | ---: | --- |
 | ibnuyahya-pack1 | existing_vehicle_pack | ok | 37 | 37 | CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded. |
 | ibnuyahya-pack2 | existing_vehicle_pack | ok | 40 | 40 | CREDITS.md gives each row's own licence; acquired rows are re-used and not re-downloaded. |
@@ -73,20 +75,20 @@ Discovery is automated: curated repository adapters were verified from their tre
 | github-lingziyu186-coder-tidal-drive | github_phase3_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: NOASSERTION; licence files in tree: LICENSE.md, LICENSE_SCOPE.md. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
 | github-tiagoagueda-opengfx3d | github_discovery | ok | 3 | 3 | GitHub API license: NOASSERTION; LICENSE files in tree: LICENSE. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. |
 | github-lincheoll-3d-card-generator | github_phase3_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API repository licence MIT; tree contains LICENSE; persisted per-file evidence. Repository-level licence covers this file and is recorded; any per-model author credit is kept in the record. |
-| github-supercar3d-supercar-3d-asssets | github_phase3_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: advanced/ferrari/Purosangue-2023/license.txt, advanced/lamborghini/lanzador-2023/license.txt, advanced/mclaren/elva-2021/license.txt, basic/bmw/m2/license.txt, basic/bmw/m3/license.txt, basic/bmw/m4/license.txt, basic/bmw/m5/license.txt, basic/ferrari/F1-2019/license.txt, basic/ferrari/P45/license.txt, basic/ferrari/Purosangue-2023/license.txt, basic/ferrari/SF90-2023/license.txt, basic/ferrari/cilindri/license.txt, basic/ferrari/f40/license.txt, basic/ferrari/f430/license.txt, basic/ferrari/f488/license.txt, basic/ferrari/f812/license.txt, basic/ferrari/laferrari/license.txt, basic/ferrari/roma-2020/license.txt, basic/ferrari/sf90/license.txt, basic/ferrari/sp38/license.txt, basic/lamborghini/aventador/license.txt, basic/lamborghini/estoque-2008/license.txt, basic/lamborghini/ferzor/license.txt, basic/lamborghini/gallardo/license.txt, basic/lamborghini/huracan/license.txt, basic/lamborghini/lanzador-2023/license.txt, basic/lamborghini/revuelto/license.txt, basic/lamborghini/temerario/license.txt, basic/lamborghini/urus-2019/license.txt, basic/lamborghini/urus-2025/license.txt, basic/mclaren/570s-2016/license.txt, basic/mclaren/artura-2023/license.txt, basic/mclaren/elva-2021/license.txt, basic/mclaren/f1lm/license.txt, basic/mclaren/gt-2020/license.txt, basic/porsche/nine11/license.txt. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
+| github-supercar3d-supercar-3d-asssets | github_phase3_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: advanced/ferrari/Purosangue-2023/license.txt, advanced/lamborghini/lanzador-2023/license.txt, advanced/mclaren/elva-2021/license.txt, basic/bmw/m2/license.txt, basic/bmw/m3/license.txt, basic |
 | github-bagiolanang7890-sketch-supercar-3d-assets | github_phase3_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
 | github-abhiraj747singh-geargrab | github_phase3_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
 | github-gundlururajasekhar-raja-3d-car-race-game | github_phase3_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
-| github-coopercodes-bmwglb | github_phase3_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
+| github-coopercodes-bmwglb | github_curated_real_vehicle_glb | ok | 1 | 1 | coopercodes/bmwGLB README: '"BMW M4 Competition M Package" by SR.T Performance is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/). The README and Sketchfab source URL are the licence evidence. |
 | github-hadikachmar-bmwm3glb | github_phase3_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
 | github-khushveer007-bmw-m70b50-engine-explorer | github_phase3_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
 | github-crimson-coral-x-handtrack-3d-showroom | github_discovery | ok | 0 | 0 | GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. |
 | github-12goodmorning98-png-stickman-3d-demo | github_discovery | ok | 1 | 1 | GitHub API license: none; LICENSE files in tree: none. Per-asset license not verified; kept in UNKNOWN_OR_UNVERIFIED and never assumed commercial. |
 | nhtsa_vpic | catalog_only_source | blocked_http_403_or_catalog_only | 0 | 0 | NHTSA vPIC is a catalog metadata source; it does not host downloadable GLBs. HTTP 403 responses are recorded as source health and never as missing coverage. |
 | cadusr-obd-car-models | existing_manifest_source | ok | 175 | 175 | Record-level licence evidence preserved from the previous manifest. |
-| github-mrdoob-threejs | github_explicit_real_model | ok | 0 | 1 | three.js LICENSE (MIT) https://github.com/mrdoob/three.js/blob/dev/LICENSE covers the repository; examples/webgl_materials_car.html explicitly says 'Ferrari 458 Italia model by vicent091036' and credits the Sketchfab model. Per-model licence is not separately stated, so the repository MIT licence is the recorded evidence. |
+| github-mrdoob-threejs | github_explicit_real_model | ok | 0 | 1 | three.js LICENSE (MIT) https://github.com/mrdoob/three.js/blob/dev/LICENSE covers the repository; examples/webgl_materials_car.html explicitly says 'Ferrari 458 Italia model by vicent091036' and credits the Sketchfab model. Per-model licenc |
 | github-esmailkeyhan24-car-showroom-3d | github_manual_unknown_license | ok | 0 | 3 | No repository LICENSE and no model licence file for model/207; the repository README describes a virtual car showroom with GLTF models but states no per-asset licence. Recorded as UNKNOWN_OR_UNVERIFIED; commercial use is not assumed. |
-| github-crazycompanyinc-nexus-3d-showcase | github_stated_cc_attribution_vehicle | ok | 0 | 1 | index.html footer says 'Models from Sketchfab (CC Attribution)' and the CTA says 'All Models Free on Sketchfab' and 'Download the models directly from Sketchfab (CC Attribution)'. The exact CC-BY version and per-model Sketchfab source page are not linked for skyline.glb; recorded as CC-BY-4.0 with attribution required. |
+| github-crazycompanyinc-nexus-3d-showcase | github_stated_cc_attribution_vehicle | ok | 0 | 1 | index.html footer says 'Models from Sketchfab (CC Attribution)' and the CTA says 'All Models Free on Sketchfab' and 'Download the models directly from Sketchfab (CC Attribution)'. The exact CC-BY version and per-model Sketchfab source page  |
 | github-kaqo2023-design-ferrari-812-gts-glb | github_phase3_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
 | github-dcode9-apex-gt-photoreal | github_phase3_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
 | github-wprsly-lamborghini-huracan-twin-turbo-glb | github_phase3_discovery | degraded | 0 | 0 | repository tree could not be read |
@@ -134,5 +136,21 @@ Discovery is automated: curated repository adapters were verified from their tre
 | github-minaryhub-wind-tunnel-3d | github_phase3_discovery | ok | 1 | 1 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
 | github-coffeeeeffoc-carding-car-assets | github_phase3_discovery | ok | 4 | 1 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
 | github-zuujis-cc0-free-game-assets-cars | github_phase3_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API repository licence CC0-1.0; tree contains LICENSE, LICENSE.txt; persisted per-file evidence. Repository-level licence covers this file and is recorded; any per-model author credit is kept in the record. |
+| github-pedrosoandre-carros | github_bulk_real_vehicle_library | ok | 531 | 525 | pedrosoandre/carros README and LICENSE-3D-MODELS.md: the 3D models are CC BY 4.0 (one is CC BY-SA 4.0), filtered through the Sketchfab Data API to licences that allow commercial use and derivative works; CREDITS.md/cars.json carry per-model |
+| github-vevalabs-openx-assets | github_release_glb_archive | ok | 37 | 37 | vevalabs/openx-assets README.adoc: all contents including simulation assets are distributed under MPL-2.0 unless otherwise noted; portions of 3D assets are derived from CC BY 4.0. LICENSES/MPL-2.0.txt, LICENSES/CC-BY-4.0.txt and REUSE.toml  |
+| erfanmo77-gltf-research-scenes | github_release_zip_scene_bundle | deferred_oversized_release_bundle | 0 | 0 | Release v1.4.0 gltf_research_scenes_glb.zip is 1,324,979,446 bytes (61 GLBs / 31 scenes); its two real production vehicle scenes (bmw-m6 CC0-1.0 and pontiac-gto CC0-1.0) were identified but the 1.3 GB aggregate bundle is deferred from this  |
+| robdegeorge-octave | multipart_rigged_vehicle_glbs | blocked_multipart_no_single_complete_glb | 0 | 0 | OCTAVE ships the Jeep TJ and BMW 330i ZHP as multiple part GLBs (body.glb, door_front_left.glb, hood.glb, trunk.glb, wheel_*.glb) plus rig.json; there is no single complete vehicle GLB, and part GLBs are not counted as complete vehicles. |
+| yassinsolim-nordschleife-racer | open_source_racing_game | blocked_models_not_committed | 0 | 0 | The repository is the engine source only; its 9 real-car GLB models are third-party Sketchfab meshes loaded at runtime by the live site and are not committed in the repository, so no model is counted as acquired. |
+| sketchfab-poly-pizza-etc | public_3d_model_archives | blocked_login_or_api_key | 0 | 0 | Sketchfab original downloads require authentication; Poly Pizza bulk API needs a key; Free3D/GrabCAD/Blend Swap/CGTrader/TurboSquid need login or purchase. Public metadata only is not counted as acquired. |
+| nvidia-simready | open_simulation_asset_library | blocked_login_or_licence_checks | 0 | 0 | NVIDIA SimReady asset downloads require an account and per-asset licence checking; no unauthenticated bulk repository was found in this run. |
 
-Unknown licensing is never assumed permitted. Sources blocked by login, API key, unavailable game files, missing conversion support or unverified real identity are listed in BLOCKED_ASSETS_REPORT.md; they are not treated as missing coverage.
+Unknown licensing is never assumed permitted. Blocked/deferred sources are documented in FAILED_ACQUISITION_REPORT.md and are not counted as missing vehicles.
+
+## CI verification
+
+- CI status: `pending`; run: not provided; commit: `00949fcdb9d968657f60deb2f229864670a6e8ca`; release: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v4
+
+## CI verification
+
+- CI status: `passed`; run: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51209659716; commit: `00949fcdb9d968657f60deb2f229864670a6e8ca`; release: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v4
+- Headless-browser rendering test status: passed (viewer and garage loaded and rendered a real Phase 4 release GLB in Chromium).

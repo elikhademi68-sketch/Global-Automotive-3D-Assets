@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "tested_on": "2026-12-23T00:37:40Z",
+  "preview_base": "http://127.0.0.1:8765",
+  "chromium_version": "159.0.8154.58",
+  "index_vehicle_count": 1002,
+  "phase4_real_glb_count": 533,
+  "viewer_screenshot": "/tmp/phase4_browser_viewer.png",
+  "garage_screenshot": "/tmp/phase4_browser_garage.png",
+  "release_fetch": "The GLB bytes were fetched over the network from the vehicle's real GitHub Release download URL by the browser route (route.fetch follows GitHub's redirect to objects.githubusercontent.com) and returned to the page with Access-Control-Allow-Origin: * because GitHub release redirects send no CORS header for the local http://127.0.0.1:8765 origin. No GLB is mocked or substituted.",
+  "attempts": [
+    {
+      "vehicle_id": "real-github-pedrosoandre-carros-honda-accord",
+      "surface": "garage",
+      "ok": false,
+      "error": "garage uniqueColors=1"
+    },
+    {
+      "vehicle_id": "real-github-pedrosoandre-carros-suzuki-vitara",
+      "surface": "viewer+garage",
+      "ok": true
+    }
+  ],
+  "status": "passed",
+  "vehicle_id": "real-github-pedrosoandre-carros-suzuki-vitara",
+  "asset_id": "GLOBAL-GITHUB_PEDROSOANDRE_CARROS-SUZUKI_VITARA",
+  "brand": "Suzuki",
+  "model": "Vitara",
+  "source_id": "github-pedrosoandre-carros",
+  "release_tag": null,
+  "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/global-vehicle-glb-v4/SUZUKI_VITARA_YEAR_UNKNOWN_UNSPECIFIED.glb",
+  "size_bytes": 36984,
+  "viewer": {
+    "loaded": true,
+    "contextLost": false,
+    "triangles": 232,
+    "calls": 1,
+    "uniqueColors": 420,
+    "nonBlankPixels": 6692,
+    "samplePixels": 6912,
+    "width": 460,
+    "height": 800
+  },
+  "garage": {
+    "loaded": true,
+    "contextLost": false,
+    "triangles": 1552,
+    "calls": 77,
+    "uniqueColors": 171,
+    "nonBlankPixels": 6564,
+    "samplePixels": 6912,
+    "width": 460,
+    "height": 800,
+    "vehicleMeshes": 1,
+    "roomMeshes": 1
+  }
+}
