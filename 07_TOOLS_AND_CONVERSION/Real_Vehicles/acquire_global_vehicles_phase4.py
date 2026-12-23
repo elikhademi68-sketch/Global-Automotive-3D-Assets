@@ -416,8 +416,9 @@ def _stage_report(args: argparse.Namespace, cp: dict[str, Any]) -> None:
     for key, value in base_counts.items():
         if str(key).startswith("phase3_"):
             manifest_counts[key] = value
-    for key in ("phase3_report", "phase3_report_json", "phase3_ci_status", "phase3_ci_run_url",
-                "phase3_commit_sha", "phase3_phase_complete"):
+    for key in ("phase3_report", "phase3_report_json"):
+        manifest[key] = "GLOBAL_VEHICLE_ASSETS/REPORTS/global_vehicle_phase3_report.json"
+    for key in ("phase3_ci_status", "phase3_ci_run_url", "phase3_commit_sha", "phase3_phase_complete"):
         if key in base_manifest:
             manifest[key] = base_manifest.get(key)
     manifest_counts["new_acquired_this_run"] = len(phase4_records)

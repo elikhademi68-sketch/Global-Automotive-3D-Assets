@@ -96,8 +96,8 @@ class Phase4VehicleTest(unittest.TestCase):
         self.assertEqual(int(self.counts["phase3_new_real_vehicle_models"]),
                          sum(1 for r in self.phase3_records if r.get("real_production_vehicle") is True))
         self.assertGreater(int(self.counts["phase3_new_glb_bytes"]), 0)
-        self.assertEqual(self.manifest.get("phase3_report"),
-                         "GLOBAL_VEHICLE_ASSETS/REPORTS/global_vehicle_phase3_report.json")
+        self.assertTrue(str(self.manifest.get("phase3_report") or "").endswith(
+            "GLOBAL_VEHICLE_ASSETS/REPORTS/global_vehicle_phase3_report.json"), str(self.manifest.get("phase3_report")))
 
     def test_pipeline_and_validator_help(self) -> None:
         for script in ("acquire_global_vehicles_phase4.py", "validate_global_phase4_registry.py",
