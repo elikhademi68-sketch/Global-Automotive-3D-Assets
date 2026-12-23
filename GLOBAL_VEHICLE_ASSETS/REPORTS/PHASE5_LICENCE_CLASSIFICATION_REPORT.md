@@ -1,15 +1,15 @@
 # Licence Classification Report — Phase 5
 
-Generated: 2026-12-23T13:45:42Z
+Generated: 2026-12-23T14:09:46Z
 
 ## Licence classes
 
 | Licence class | All assets | Phase 5 new |
 | --- | ---: | ---: |
-| Commercially permitted | 881 | 2 |
+| Commercially permitted | 882 | 3 |
 | Non-commercial only | 68 | 0 |
 | Restricted (blocked/deferred, no asset counted) | 0 records | 0 records |
-| Unknown/unverified | 68 | 13 |
+| Unknown/unverified | 74 | 19 |
 
 Publicly downloadable never means automatically commercially permitted: the recorded licence evidence decides. Unknown licensing is never assumed commercial; unknown assets stay in UNKNOWN_OR_UNVERIFIED with null commercial/redistribution flags.
 
@@ -26,7 +26,8 @@ Publicly downloadable never means automatically commercially permitted: the reco
 | Licence | Phase 5 assets |
 | --- | ---: |
 | CC-BY-4.0 | 2 |
-| UNKNOWN | 13 |
+| MIT | 1 |
+| UNKNOWN | 19 |
 
 ## Source attribution and modification notices preserved
 
@@ -36,9 +37,10 @@ KhronosGroup/glTF-Sample-Assets records keep the model folder README the licence
 
 ## CI verification
 
-- CI status: `pending`; run: not provided; commit: `b90459d333ee793ea0f1b4e5daff07c6f6f3ef07`; release: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v5
+- CI status: `pending`; run: not provided; commit: `21b9fcde2a5d298d8a675e96b9f9271bf0d8a8d7`; release: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v5
+- Headless-browser rendering test status: passed (viewer and garage loaded and rendered a real Phase 5 release GLB in Chromium).
 
 ## CI verification
 
-- CI status: `passed`; run: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51347108309; commit: `b90459d333ee793ea0f1b4e5daff07c6f6f3ef07`; release: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v5
+- CI status: `passed`; run: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51352006700; commit: `21b9fcde2a5d298d8a675e96b9f9271bf0d8a8d7`; release: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v5
 - Headless-browser rendering test status: passed (viewer and garage loaded and rendered a real Phase 5 release GLB in Chromium).

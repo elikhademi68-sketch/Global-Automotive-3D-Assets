@@ -1,6 +1,6 @@
 # Phase 5 Source Discovery Report
 
-Generated: 2026-12-23T13:45:42Z
+Generated: 2026-12-23T14:09:46Z
 
 ## Source families explored
 
@@ -12,14 +12,14 @@ Generated: 2026-12-23T13:45:42Z
 | D. Automotive Community Repositories | GitHub vehicle-configurator/modding/simulator repositories | Curated and dynamic repositories checked; real/generic classified with evidence |
 | E. Bulk Archive Discovery | GitHub release GLB ZIPs, bulk submodules, multi-car repositories | pedrosoandre/carros 531-candidate library re-checked (existing skipped); OpenX release ZIP; coopercodes/bmwGLB |
 
-- Raw candidates discovered (this run): **22**
+- Raw candidates discovered (this run): **13**
 - Bulk carros candidates: **6** (already acquired candidates are skipped, not re-downloaded)
 - OpenX release archive candidates: **0**
 - Curated coopercodes candidates: **0**
-- KhronosGroup/glTF-Sample-Assets generic samples: **2**
-- Dynamic GitHub candidates: **14**
+- KhronosGroup/glTF-Sample-Assets generic samples: **0**
+- Dynamic GitHub candidates: **7**
 - GitHub repository queries logged: **29**
-- Source health rows: **134**
+- Source health rows: **138**
 - Blocked source rows: **19** (documented in the Source health table below; never counted as missing coverage)
 Unknown licensing stays in UNKNOWN_OR_UNVERIFIED; commercial use is never assumed.
 - Dynamic discovery error: `None`
@@ -28,17 +28,17 @@ Unknown licensing stays in UNKNOWN_OR_UNVERIFIED; commercial use is never assume
 
 - `bulk GitHub repository queries: pedrosoandre/carros (cars.json + assets), vevalabs/openx-assets (latest release openx-assets-glb.zip), coopercodes/bmwGLB (tree + GLB), KhronosGroup/glTF-Sample-Assets (Models/<model>/README.md licence)` — error: `None` — repositories: pedrosoandre/carros, vevalabs/openx-assets, coopercodes/bmwGLB, KhronosGroup/glTF-Sample-Assets
 - `3d car models free` — error: `None` — repositories: Nishant-Wadhwani/Intelligent-Infotainment-System-for-Automobiles, Vedantroy475/My-Unreal-Engine-Game-Project, iruizsalinas/tevy
-- `car 3d models collection` — error: `None` — repositories: ViktorVelizarov/Custom-Cars-3D, ProjectNineveh/fruitCarriersRoomL1, Ch1pStar/instrument-cluster-models
-- `race car 3d model` — error: `None` — repositories: nhunguyendev/Threejs-3D-models-GLTF-loader, szlinjia/OpenGL4CarRace, ToplakD/Simple28-Budget-Club-Racer
-- `classic car 3d model` — error: `None` — repositories: AronTorok/por, UtkarshPathrabe/Alfa-Romeo-Stradale-1967-3D-Model, LukeBuss/Rocket88
-- `sports car 3d model` — error: `None` — repositories: RohitNivale/3D_Sports_Car, EngMahmoudMagdy/ar_model, eraofjavascript/sports-car-3d-model
+- `car 3d models collection` — error: `None` — repositories: ProjectNineveh/fruitCarriersRoomL1, Ch1pStar/instrument-cluster-models, MD-Abran-Ahmed/Abran-s-Collection
+- `race car 3d model` — error: `None` — repositories: szlinjia/OpenGL4CarRace, ToplakD/Simple28-Budget-Club-Racer, OneNishitRathod/Machine-Learning-Grand-Prix-Implementing-Reinforcement-Learning-Models-in-AWS-DeepRacer-Cars
+- `classic car 3d model` — error: `None` — repositories: AronTorok/por, UtkarshPathrabe/Alfa-Romeo-Stradale-1967-3D-Model, Cad0ni/OpenGl-Simple-F1-Car-Model
+- `sports car 3d model` — error: `None` — repositories: EngMahmoudMagdy/ar_model, shaikahad-tech/nexus-3d-hypercar
 - `muscle car 3d model` — error: `None` — repositories: Cryptopiy/Claude-Opus-5.5-Muscle-Car-3D-Model-Crash-Sandbox
 - `concept car 3d model` — error: `None` — repositories: ameyskulkarni/Detection-and-Localization-of-traffic-lights-using-RCNNs-on-Bosch-BSTLD-dataset, shadowx29/threejs-3d-model-viewer, RADNUS-GAMES/VELTRON-CAR
 - `low poly car pack` — error: `None` — repositories: Emerson-Foco/EasyToUse-PackCarLowPoly-Unity, JeongJiYoung20190262/-8-, SaebomLee01/8team_20190677
 - `car model pack glb` — error: `None` — repositories: none
 - `automotive 3d models` — error: `None` — repositories: johschmitz/blender-driving-scenario-creator, perryeric91/autodesk-vred-professional-2026, vul-os/kerf
 - `car 3d assets download` — error: `None` — repositories: saeeedsarfraz/Cartoon-Kid-Boy
-- `vehicle 3d assets free` — error: `None` — repositories: zuujis-cc0/free-game-assets-cars, emreasni-collab/traffic-chaos-assets-
+- `vehicle 3d assets free` — error: `None` — repositories: zuujis-cc0/free-game-assets-cars
 - `real car 3d model` — error: `None` — repositories: mika-n/NGPCarMenu, NanaYngvarrdottir/Software-Testing, KrishBharadwaj5678/Car-Studios
 - `suv 3d model glb` — error: `None` — repositories: none
 - `sedan 3d model glb` — error: `None` — repositories: none
@@ -49,7 +49,7 @@ Unknown licensing stays in UNKNOWN_OR_UNVERIFIED; commercial use is never assume
 - `van 3d model glb` — error: `None` — repositories: none
 - `car collection 3d` — error: `None` — repositories: FredZ6/CARTIS, ajayrandhawa/The-Fury-Road, DarkerSun6/compound_eye_carla_nuscenes
 - `vehicle models obj free` — error: `None` — repositories: none
-- `car models gltf free` — error: `None` — repositories: lsk12345/free-glb-3d-destruction-models, kayquer/car-wheels-tires-low-poly-3d-models, kayquer/car-parts-low-poly-3d-models
+- `car models gltf free` — error: `None` — repositories: kayquer/car-wheels-tires-low-poly-3d-models, kayquer/car-parts-low-poly-3d-models
 - `car models obj free` — error: `None` — repositories: SatheeshKS10/3D-car-animation-with-three.js, mediageni/LowPolyCarGenerator
 - `car models stl free` — error: `None` — repositories: PrintYourVehicle/printyourvehicle.com
 - `automotive assets glb` — error: `None` — repositories: elikhademi68-sketch/Global-Automotive-3D-Assets
@@ -151,7 +151,7 @@ Unknown licensing stays in UNKNOWN_OR_UNVERIFIED; commercial use is never assume
 | yassinsolim-nordschleife-racer | open_source_racing_game | blocked_models_not_committed | 0 | 0 | The repository is the engine source only; its 9 real-car GLB models are third-party Sketchfab meshes loaded at runtime by the live site and are not committed in the repository, so no model is counted as acquired. |
 | sketchfab-poly-pizza-etc | public_3d_model_archives | blocked_login_or_api_key | 0 | 0 | Sketchfab original downloads require authentication; Poly Pizza bulk API needs a key; Free3D/GrabCAD/Blend Swap/CGTrader/TurboSquid need login or purchase. Public metadata only is not counted as acquired. |
 | nvidia-simready | open_simulation_asset_library | blocked_login_or_licence_checks | 0 | 0 | NVIDIA SimReady asset downloads require an account and per-asset licence checking; no unauthenticated bulk repository was found in this run. |
-| github-khronos-gltf-sample-assets | github_curated_generic_sample_models | ok | 2 | 2 | KhronosGroup/glTF-Sample-Assets: every model folder has its own README.md with the model's licence; this run reads Models/<model>/README.md and records only the licence it states (CC0, CC BY 4.0, CC BY-SA 4.0, Apache-2.0, MIT), otherwise UN |
+| github-khronos-gltf-sample-assets | github_curated_generic_sample_models | ok_no_new_candidates | 2 | 2 | KhronosGroup/glTF-Sample-Assets: every model folder has its own README.md with the model's licence; this run reads Models/<model>/README.md and records only the licence it states (CC0, CC BY 4.0, CC BY-SA 4.0, Apache-2.0, MIT), otherwise UN |
 | github-nishant-wadhwani-intelligent-infotainment-system-for-automobiles | github_phase5_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
 | github-vedantroy475-my-unreal-engine-game-project | github_phase5_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
 | github-iruizsalinas-tevy | github_phase5_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: NOASSERTION; licence files in tree: LICENSE. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
@@ -169,7 +169,7 @@ Unknown licensing stays in UNKNOWN_OR_UNVERIFIED; commercial use is never assume
 | github-eraofjavascript-sports-car-3d-model | github_phase5_discovery | ok | 1 | 1 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
 | github-cryptopiy-claude-opus-5-5-muscle-car-3d-model-crash-sandbox | github_phase5_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API repository licence MIT; tree contains LICENSE, LICENSE-ASSETS.md; persisted per-file evidence. Repository-level licence covers this file and is recorded; any per-model author credit is kept in the record. |
 | github-ameyskulkarni-detection-and-localization-of-traffic-lights-using-rcnns-on-bosch-bstld-dataset | github_phase5_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
-| github-shadowx29-threejs-3d-model-viewer | github_phase5_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
+| github-shadowx29-threejs-3d-model-viewer | github_phase5_discovery | ok | 1 | 1 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
 | github-radnus-games-veltron-car | github_phase5_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
 | github-emerson-foco-easytouse-packcarlowpoly-unity | github_phase5_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
 | github-jeongjiyoung20190262-8 | github_phase5_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
@@ -189,19 +189,24 @@ Unknown licensing stays in UNKNOWN_OR_UNVERIFIED; commercial use is never assume
 | github-lsk12345-free-glb-3d-destruction-models | github_phase5_discovery | ok | 4 | 1 | GitHub API licence: NOASSERTION; licence files in tree: LICENSE. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
 | github-kayquer-car-wheels-tires-low-poly-3d-models | github_phase5_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API repository licence CC0-1.0; tree contains LICENSE; persisted per-file evidence. Repository-level licence covers this file and is recorded; any per-model author credit is kept in the record. |
 | github-kayquer-car-parts-low-poly-3d-models | github_phase5_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API repository licence CC0-1.0; tree contains LICENSE; persisted per-file evidence. Repository-level licence covers this file and is recorded; any per-model author credit is kept in the record. |
-| github-satheeshks10-3d-car-animation-with-three-js | github_phase5_discovery | ok | 1 | 0 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
+| github-satheeshks10-3d-car-animation-with-three-js | github_phase5_discovery | ok | 1 | 1 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
 | github-mediageni-lowpolycargenerator | github_phase5_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API repository licence MIT; tree contains LICENSE, shared/releases/1.7.0/vendor/LICENSE-gifenc, shared/releases/1.7.0/vendor/LICENSE-meshoptimizer.txt; persisted per-file evidence. Repository-level licence covers this file and is rec |
 | github-printyourvehicle-printyourvehicle-com | github_phase5_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: AGPL-3.0; licence files in tree: LICENSE, LICENSES.md. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
-| github-elikhademi68-sketch-global-automotive-3d-assets | github_phase5_discovery | ok | 4 | 0 | GitHub API licence: NOASSERTION; licence files in tree: 03_GENERIC_AUTOMOTIVE_COMPONENTS/Braking_Components/Big_Brake_Kit_Drilled_Disc_Six_Pot_Caliper_Vinish/LICENSE-ATTRIBUTION.txt, 03_GENERIC_AUTOMOTIVE_COMPONENTS/Braking_Components/Brake |
-| github-sameerabit-godot-vehicle-models | github_phase5_discovery | ok | 1 | 0 | GitHub API repository licence MIT; tree contains LICENSE, addons/vehicle_models/LICENSE, addons/vehicle_models/people/LICENSE.txt; persisted per-file evidence. Repository-level licence covers this file and is recorded; any per-model author  |
+| github-elikhademi68-sketch-global-automotive-3d-assets | github_phase5_discovery | ok | 4 | 4 | GitHub API licence: NOASSERTION; licence files in tree: 03_GENERIC_AUTOMOTIVE_COMPONENTS/Braking_Components/Big_Brake_Kit_Drilled_Disc_Six_Pot_Caliper_Vinish/LICENSE-ATTRIBUTION.txt, 03_GENERIC_AUTOMOTIVE_COMPONENTS/Braking_Components/Brake |
+| github-sameerabit-godot-vehicle-models | github_phase5_discovery | ok | 1 | 1 | GitHub API repository licence MIT; tree contains LICENSE, addons/vehicle_models/LICENSE, addons/vehicle_models/people/LICENSE.txt; persisted per-file evidence. Repository-level licence covers this file and is recorded; any per-model author  |
+| github-md-abran-ahmed-abran-s-collection | github_phase5_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API repository licence MIT; tree contains LICENSE; persisted per-file evidence. Repository-level licence covers this file and is recorded; any per-model author credit is kept in the record. |
+| github-onenishitrathod-machine-learning-grand-prix-implementing-reinforcement-learning-models-in-aws-deepracer-cars | github_phase5_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API repository licence MIT; tree contains LICENSE; persisted per-file evidence. Repository-level licence covers this file and is recorded; any per-model author credit is kept in the record. |
+| github-cad0ni-opengl-simple-f1-car-model | github_phase5_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
+| github-shaikahad-tech-nexus-3d-hypercar | github_phase5_discovery | ok_candidate_only_no_vehicle_file_matched | 0 | 0 | GitHub API licence: none; licence files in tree: none. Per-asset licence not verified; kept in UNKNOWN_OR_UNVERIFIED and commercial use is never assumed. |
 
 Unknown licensing is never assumed permitted. Blocked/deferred sources are documented in PHASE5_FAILED_ACQUISITION_REPORT.md and are not counted as missing vehicles.
 
 ## CI verification
 
-- CI status: `pending`; run: not provided; commit: `b90459d333ee793ea0f1b4e5daff07c6f6f3ef07`; release: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v5
+- CI status: `pending`; run: not provided; commit: `21b9fcde2a5d298d8a675e96b9f9271bf0d8a8d7`; release: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v5
+- Headless-browser rendering test status: passed (viewer and garage loaded and rendered a real Phase 5 release GLB in Chromium).
 
 ## CI verification
 
-- CI status: `passed`; run: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51347108309; commit: `b90459d333ee793ea0f1b4e5daff07c6f6f3ef07`; release: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v5
+- CI status: `passed`; run: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51352006700; commit: `21b9fcde2a5d298d8a675e96b9f9271bf0d8a8d7`; release: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v5
 - Headless-browser rendering test status: passed (viewer and garage loaded and rendered a real Phase 5 release GLB in Chromium).

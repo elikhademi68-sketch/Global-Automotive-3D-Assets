@@ -1,6 +1,6 @@
 # Remaining Missing Vehicles Report — Phase 5
 
-Generated: 2026-12-23T13:45:42Z
+Generated: 2026-12-23T14:09:46Z
 
 - Remaining missing vehicles: **3772** of **4138** catalog entries
 - Missing catalog vehicles: **3772** catalog entries without an acquired real GLB (catalog coverage is not complete)

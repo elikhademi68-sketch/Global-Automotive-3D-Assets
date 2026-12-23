@@ -1,6 +1,6 @@
 # Phase 5 Brand Coverage Report
 
-Generated: 2026-12-23T13:45:42Z
+Generated: 2026-12-23T14:09:46Z
 
 - Real vehicle manufacturers with GLBs: **70**
 - New manufacturers in Phase 5: **0** (none)

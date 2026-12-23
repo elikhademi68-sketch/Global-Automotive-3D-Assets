@@ -1,6 +1,6 @@
 # GLB Quality Report — Phase 5
 
-Generated: 2026-12-23T13:45:42Z
+Generated: 2026-12-23T14:09:46Z
 
 ## Quality grades
 
@@ -12,14 +12,14 @@ Generated: 2026-12-23T13:45:42Z
 - Mechanical completeness is tracked separately in `mechanical_completeness`; it is not required for Complete exterior.
 - Thumbnails: deterministic metadata-card SVGs stored under `GLOBAL_VEHICLE_ASSETS/THUMBNAILS/phase5/`; they are metadata cards, not rendered preview images.
 
-- Phase 5 new: A=**1**, B=**0**, C=**7**, D=**7**
-- All records: A=**27**, B=**139**, C=**239**, D=**612**
+- Phase 5 new: A=**1**, B=**0**, C=**9**, D=**12**
+- All records: A=**27**, B=**139**, C=**241**, D=**617**
 
 ## Separate classifications
 
 - Complete exterior production vehicles: **166**
 - Partial production vehicles: **612**
-- Generic vehicles: **149**
+- Generic vehicles: **156**
 - Concept vehicles: **90**
 - Mechanical component and interior assembly completeness are tracked separately in `mechanical_completeness` on each record; they are not required for Complete exterior.
 
@@ -44,14 +44,22 @@ Strict checks cover GLB container validity, geometry validity, >=1,000 triangles
 - `generic-github-lsk12345-free-glb-3d-destruction-models-08-monorail-car` — Generic 08 Monorail Car · GENERIC_VEHICLE · P5 grade D · 704 tri · 12 mesh · 9 mat · failed checks: geometry_valid, triangles_minimum, bounding_box_plausible_car_size, vehicle_scale_meters, body_parts, wheels_tires, major_exterior_parts · mechanical groups: none
 - `generic-github-lukebuss-rocket88-1-launch-dog` — Generic 1 Launch Dog · GENERIC_VEHICLE · P5 grade D · 572 tri · 1 mesh · 0 mat · failed checks: geometry_valid, triangles_minimum, bounding_box_plausible_car_size, vehicle_scale_meters, body_parts, wheels_tires, major_exterior_parts, textures_or_materials · mechanical groups: none
 - `generic-github-lukebuss-rocket88-1-catchcar` — Generic 1 Catchcar · GENERIC_VEHICLE · P5 grade D · 496 tri · 1 mesh · 0 mat · failed checks: geometry_valid, triangles_minimum, bounding_box_plausible_car_size, vehicle_scale_meters, body_parts, wheels_tires, major_exterior_parts, textures_or_materials · mechanical groups: none
+- `generic-github-elikhademi68-sketch-global-automotive-3d-assets-brakesystem-caliper-b01` — Generic brakesystem caliper b01 · GENERIC_VEHICLE · P5 grade D · 121626 tri · 1 mesh · 8 mat · failed checks: bounding_box_plausible_car_size, vehicle_scale_meters, body_parts, wheels_tires, major_exterior_parts · mechanical groups: suspension_brakes
+- `generic-github-satheeshks10-3d-car-animation-with-three-js-sedan` — Generic sedan · GENERIC_VEHICLE · P5 grade D · 30802 tri · 1 mesh · 0 mat · failed checks: body_parts, wheels_tires, major_exterior_parts, textures_or_materials · mechanical groups: none
+- `generic-github-sameerabit-godot-vehicle-models-driver` — Generic driver · GENERIC_VEHICLE · P5 grade C · 13744 tri · 1 mesh · 2 mat · failed checks: body_parts, wheels_tires, major_exterior_parts · mechanical groups: none
+- `generic-github-shadowx29-threejs-3d-model-viewer-car` — Generic car · GENERIC_VEHICLE · P5 grade C · 3924 tri · 19 mesh · 19 mat · failed checks: body_parts, wheels_tires, major_exterior_parts · mechanical groups: none
+- `generic-github-elikhademi68-sketch-global-automotive-3d-assets-handbrake-n4` — Generic handbrake n4 · GENERIC_VEHICLE · P5 grade D · 274 tri · 1 mesh · 2 mat · failed checks: geometry_valid, triangles_minimum, bounding_box_plausible_car_size, vehicle_scale_meters, body_parts, wheels_tires, major_exterior_parts · mechanical groups: none
+- `generic-github-elikhademi68-sketch-global-automotive-3d-assets-handbrake-n3` — Generic handbrake n3 · GENERIC_VEHICLE · P5 grade D · 242 tri · 1 mesh · 2 mat · failed checks: geometry_valid, triangles_minimum, bounding_box_plausible_car_size, vehicle_scale_meters, body_parts, wheels_tires, major_exterior_parts · mechanical groups: none
+- `generic-github-elikhademi68-sketch-global-automotive-3d-assets-handbrake-n2` — Generic handbrake n2 · GENERIC_VEHICLE · P5 grade D · 184 tri · 1 mesh · 2 mat · failed checks: geometry_valid, triangles_minimum, bounding_box_plausible_car_size, vehicle_scale_meters, body_parts, wheels_tires, major_exterior_parts · mechanical groups: none
 
 No fake GLB, placeholder GLB or rendered thumbnail is counted as an acquired model. Generic/concept assets are never counted in the real vehicle metric.
 
 ## CI verification
 
-- CI status: `pending`; run: not provided; commit: `b90459d333ee793ea0f1b4e5daff07c6f6f3ef07`; release: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v5
+- CI status: `pending`; run: not provided; commit: `21b9fcde2a5d298d8a675e96b9f9271bf0d8a8d7`; release: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v5
+- Headless-browser rendering test status: passed (viewer and garage loaded and rendered a real Phase 5 release GLB in Chromium).
 
 ## CI verification
 
-- CI status: `passed`; run: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51347108309; commit: `b90459d333ee793ea0f1b4e5daff07c6f6f3ef07`; release: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v5
+- CI status: `passed`; run: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51352006700; commit: `21b9fcde2a5d298d8a675e96b9f9271bf0d8a8d7`; release: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v5
 - Headless-browser rendering test status: passed (viewer and garage loaded and rendered a real Phase 5 release GLB in Chromium).

@@ -4,46 +4,46 @@
   "stages": {
     "discover": {
       "status": "completed",
-      "completed_on": "2026-12-23T13:45:35Z",
+      "completed_on": "2026-12-23T14:09:42Z",
       "detail": {
-        "raw_candidates": 22,
-        "sources": 68,
-        "khronos_samples": 2,
-        "dynamic_candidates": 14
+        "raw_candidates": 13,
+        "sources": 65,
+        "khronos_samples": 0,
+        "dynamic_candidates": 7
       }
     },
     "identify": {
       "status": "completed",
-      "completed_on": "2026-12-23T13:45:36Z",
+      "completed_on": "2026-12-23T14:09:43Z",
       "detail": {
-        "identified": 22,
-        "skipped_existing": 0,
+        "identified": 7,
+        "skipped_existing": 6,
         "skipped": 0
       }
     },
     "license": {
       "status": "completed",
-      "completed_on": "2026-12-23T13:45:36Z",
+      "completed_on": "2026-12-23T14:09:43Z",
       "detail": {
-        "licensed": 22,
+        "licensed": 7,
         "rejected": 0,
         "by_license_group": {
-          "COMMERCIAL_ALLOWED": 8,
-          "UNKNOWN_OR_UNVERIFIED": 14
+          "UNKNOWN_OR_UNVERIFIED": 6,
+          "COMMERCIAL_ALLOWED": 1
         }
       }
     },
     "acquire": {
       "status": "completed",
-      "completed_on": "2026-12-23T13:45:37Z",
+      "completed_on": "2026-12-23T14:09:43Z",
       "detail": {
-        "downloaded": 22,
+        "downloaded": 7,
         "rejections": 0
       }
     },
     "convert": {
       "status": "completed",
-      "completed_on": "2026-12-23T13:45:40Z",
+      "completed_on": "2026-12-23T14:09:44Z",
       "detail": {
         "records": 22,
         "rejections": 0
@@ -51,90 +51,90 @@
     },
     "dedupe": {
       "status": "completed",
-      "completed_on": "2026-12-23T13:45:40Z",
+      "completed_on": "2026-12-23T14:09:44Z",
       "detail": {
-        "accepted": 15,
-        "duplicates": 6,
-        "already_present": 1
+        "accepted": 7,
+        "duplicates": 0,
+        "already_present": 15
       }
     },
     "validate": {
       "status": "completed",
-      "completed_on": "2026-12-23T13:45:40Z",
+      "completed_on": "2026-12-23T14:09:44Z",
       "detail": {
-        "validated": 15,
+        "validated": 7,
         "rejected": 0,
-        "verified_bytes": 71978732
+        "verified_bytes": 8196632
       }
     },
     "classify": {
       "status": "completed",
-      "completed_on": "2026-12-23T13:45:40Z",
+      "completed_on": "2026-12-23T14:09:44Z",
       "detail": {
         "previous": 1002,
-        "existing_phase3": 0,
-        "new": 15,
-        "total": 1017
+        "existing_phase3": 15,
+        "new": 7,
+        "total": 1024
       }
     },
     "index": {
       "status": "completed",
-      "completed_on": "2026-12-23T13:45:41Z",
+      "completed_on": "2026-12-23T14:09:45Z",
       "detail": {
-        "vehicles": 1017,
+        "vehicles": 1024,
         "real": 778,
         "real_with_glb": 778,
         "complete_exterior": 29,
         "complete_real": 166,
         "partial_real": 612,
-        "generic": 149,
+        "generic": 156,
         "concept": 90,
         "quality_class_A": 27,
         "quality_class_B": 0,
         "quality_class_C": 2,
-        "quality_class_D": 988,
+        "quality_class_D": 995,
         "x_ray_ready": 0,
-        "x_ray_score_0": 972,
+        "x_ray_score_0": 979,
         "x_ray_score_1": 45,
         "x_ray_score_2": 0,
         "x_ray_score_3": 0,
         "x_ray_score_4": 0,
         "x_ray_score_5": 0,
-        "commercial_allowed": 881,
+        "commercial_allowed": 882,
         "non_commercial_only": 68,
-        "unknown_or_unverified": 68,
+        "unknown_or_unverified": 74,
         "phase4_quality_grade_A": 27,
         "phase4_quality_grade_B": 139,
-        "phase4_quality_grade_C": 239,
-        "phase4_quality_grade_D": 612,
+        "phase4_quality_grade_C": 241,
+        "phase4_quality_grade_D": 617,
         "real_complete_exterior": 166,
         "real_partial_models": 612,
-        "phase5_new_records": 15,
+        "phase5_new_records": 22,
         "phase5_new_real_vehicle_models": 2,
-        "phase5_new_glb_bytes": 71978732
+        "phase5_new_glb_bytes": 80175364
       }
     },
     "release": {
       "status": "completed",
-      "completed_on": "2026-12-23T13:45:41Z",
+      "completed_on": "2026-12-23T14:09:45Z",
       "detail": {
-        "assets": 15,
-        "uploads": 15
+        "assets": 22,
+        "uploads": 7
       }
     },
     "report": {
       "status": "completed",
-      "completed_on": "2026-12-23T13:45:42Z",
+      "completed_on": "2026-12-23T14:09:46Z",
       "detail": {
-        "records": 1017,
-        "phase5_records": 15,
+        "records": 1024,
+        "phase5_records": 22,
         "missing": 3772,
-        "thumbnails": 15
+        "thumbnails": 22
       }
     },
     "finalize": {
       "status": "completed",
-      "completed_on": "2026-12-23T13:46:44Z",
+      "completed_on": "2026-12-23T14:10:52Z",
       "detail": {
         "phase_complete": true,
         "ci_status": "passed",
@@ -144,5 +144,5 @@
   },
   "processed": {},
   "failed": {},
-  "updated_on": "2026-12-23T13:46:44Z"
+  "updated_on": "2026-12-23T14:10:52Z"
 }

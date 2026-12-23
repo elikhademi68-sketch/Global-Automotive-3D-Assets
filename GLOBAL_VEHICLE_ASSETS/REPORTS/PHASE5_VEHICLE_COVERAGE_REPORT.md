@@ -1,19 +1,19 @@
 # Phase 5 Vehicle Coverage Report
 
-Generated: 2026-12-23T13:45:42Z
+Generated: 2026-12-23T14:09:46Z
 
 ## Phase 2-compatible coverage lines
 
 - Total real vehicle models: **778**
 - Complete real vehicle models: **166**
 - Partial real vehicle models: **612**
-- Generic models: **149**
+- Generic models: **156**
 - Concept/fictional models: **90**
 - Unique manufacturers: **70**
 - Unique generations: **22**
 - Unique model years: **58**
 - Missing catalog vehicles: **3772** of **4138**
-- Verified GLB bytes: **2681394456** (2557.18 MiB)
+- Verified GLB bytes: **2689591088** (2564.99 MiB)
 
 ## Phase 5 actual coverage
 
@@ -21,13 +21,13 @@ Generated: 2026-12-23T13:45:42Z
 - Real vehicles with GLBs: **778**
 - Complete exterior production models: **166**
 - Partial production models: **612**
-- Generic assets: **149**
+- Generic assets: **156**
 - Concept assets: **90**
 - Missing vehicles: **3772**
 - Missing generations: **191**
-- Downloaded and validated GLBs: **1017**
+- Downloaded and validated GLBs: **1024**
 - Actual X-Ray Ready vehicles: **0**
-- Records with geometric and mesh-structure evidence: **15**
+- Records with geometric and mesh-structure evidence: **22**
 
 ## Coverage matrix — Manufacturer → Model → Generation → Production years → GLB → Quality → Source
 

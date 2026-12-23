@@ -1,12 +1,12 @@
 # Failed Acquisition Report — Phase 5
 
-Generated: 2026-12-23T13:45:42Z
+Generated: 2026-12-23T14:09:46Z
 
 Nothing unsupported or unavailable is silently discarded: failed acquisitions are not silently discarded either and keep their exact reason. A failed acquisition is not counted as an acquired GLB; blocked/deferred sources are not counted as missing vehicles.
 
 - Failed acquisitions total (all recorded rejections): **4**; download failures: **4**
 - Phase 5 rejected/failed: **0**; Phase 5 download failures: **0**
-- Duplicate rejections: **13** (Phase 5: 6)
+- Duplicate rejections: **13** (Phase 5: 0)
 
 ## Phase 5 failed or rejected candidates
 
@@ -14,14 +14,7 @@ No Phase 5 candidate failed download/conversion/validation in this run.
 
 ## Phase 5 duplicate candidates
 
-| Source | Candidate | Duplicate of | Reason |
-| --- | --- | --- | --- |
-| github-pedrosoandre-carros | renault-duster | real-renault-duster | near_identical_geometry_and_identity |
-| github-pedrosoandre-carros | land-rover-range-rover-velar | real-landrover-range-rover-velar | near_identical_geometry_and_identity |
-| github-pedrosoandre-carros | mitsubishi-l200 | real-mitsubishi-l200 | near_identical_geometry_and_identity |
-| github-pedrosoandre-carros | ford-edge | real-ford-edge | near_identical_geometry_and_identity |
-| github-pedrosoandre-carros | chevrolet-celta | real-gm-celta | near_identical_geometry_and_identity |
-| github-pedrosoandre-carros | renault-kwid | real-renault-kwid | near_identical_geometry_and_identity |
+No Phase 5 candidate was rejected as a duplicate in this run.
 
 ## Blocked or deferred sources (exact reasons)
 
@@ -56,9 +49,10 @@ No Phase 5 candidate failed download/conversion/validation in this run.
 
 ## CI verification
 
-- CI status: `pending`; run: not provided; commit: `b90459d333ee793ea0f1b4e5daff07c6f6f3ef07`; release: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v5
+- CI status: `pending`; run: not provided; commit: `21b9fcde2a5d298d8a675e96b9f9271bf0d8a8d7`; release: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v5
+- Headless-browser rendering test status: passed (viewer and garage loaded and rendered a real Phase 5 release GLB in Chromium).
 
 ## CI verification
 
-- CI status: `passed`; run: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51347108309; commit: `b90459d333ee793ea0f1b4e5daff07c6f6f3ef07`; release: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v5
+- CI status: `passed`; run: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/actions/runs/51352006700; commit: `21b9fcde2a5d298d8a675e96b9f9271bf0d8a8d7`; release: https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/tag/global-vehicle-glb-v5
 - Headless-browser rendering test status: passed (viewer and garage loaded and rendered a real Phase 5 release GLB in Chromium).
