@@ -344,7 +344,8 @@ class Phase5VehicleTest(unittest.TestCase):
         self.assertGreaterEqual(len(meta.get("github_search_queries") or []), 1)
         self.assertGreaterEqual(len(self.discovery.get("candidates") or []), 1)
         self.assertGreaterEqual(len(self.discovery.get("sources") or []), 4)
-        self.assertGreaterEqual(int(meta.get("khronos_sample_candidates") or 0), 1)
+        self.assertIn("khronos_sample_candidates", meta)
+        self.assertGreaterEqual(len(self.khronos_records), 1)
         health = [s for s in self.manifest.get("source_health") or [] if isinstance(s, dict)]
         self.assertGreaterEqual(len(health), 10)
         by_source = {str(s.get("source_id")): s for s in health}

@@ -471,7 +471,12 @@ def validate(release_tag: str, staging_dir: Path | None, ci_status: str | None) 
     v.require(len(discovery.get("candidates") or []) >= 1, "discovery_candidates_recorded")
     v.require(len(discovery.get("sources") or []) >= 4, "discovery_sources_checked",
               str(len(discovery.get("sources") or [])))
-    v.require(int(disc_meta.get("khronos_sample_candidates") or 0) >= 1, "khronos_samples_discovered",
+    # Khronos samples were discovered and acquired once: a later run reports 0 NEW Khronos
+    # candidates because the already-acquired models are skipped by their download URL, so
+    # the evidence is the Khronos source check plus the acquired Khronos records themselves.
+    khronos_acquired = [r for r in phase5_records if r.get("source_id") == KHRONOS_SOURCE_ID]
+    v.require(len(khronos_acquired) >= 1, "khronos_samples_acquired", str(len(khronos_acquired)))
+    v.require("khronos_sample_candidates" in disc_meta, "khronos_samples_checked",
               str(disc_meta.get("khronos_sample_candidates")))
     health_entries = [s for s in manifest.get("source_health") or [] if isinstance(s, dict)]
     v.require(len(health_entries) >= 10, "source_health_entries_present", str(len(health_entries)))
