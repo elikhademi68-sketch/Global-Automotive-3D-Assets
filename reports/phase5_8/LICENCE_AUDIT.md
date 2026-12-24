@@ -16,7 +16,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | Licence | Complete GLBs |
 | --- | --- |
 | CC-BY-4.0 | 4 |
-| CC0-1.0 | 252 |
+| CC0-1.0 | 264 |
 
 ## Rejected on licence
 
@@ -64,6 +64,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | Koretion/Astra-H-Launcher | gpl-3.0 | not in the allowed licence set |
 | GitHub repository | LunaFennec/Renault-Visteon-Radio | no licence file | not in the allowed licence set |
 | GitHub repository | LxveAce/Civic-SI-Build | no licence file | not in the allowed licence set |
+| GitHub repository | M-Gilly/lightning-ford-cruise-logs | no licence file | not in the allowed licence set |
 | GitHub repository | NFI-279/AstraLink | no licence file | not in the allowed licence set |
 | GitHub repository | PIETROCHAVES9B/ferrari-488gtb | no licence file | not in the allowed licence set |
 | GitHub repository | PIETROCHAVES9B/ferrari-488gtb2 | no licence file | not in the allowed licence set |
@@ -78,6 +79,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | SkaiKruw/obd208 | no licence file | not in the allowed licence set |
 | GitHub repository | Steve524/hood-hilux | no licence file | not in the allowed licence set |
 | GitHub repository | StrixEvo/lew1x-bmw-x5m-f85-sounds | no licence file | not in the allowed licence set |
+| GitHub repository | SzymonPobiega/esp32-car | no licence file | not in the allowed licence set |
 | GitHub repository | SzymonStach19/horology-cluster | noassertion | not in the allowed licence set |
 | GitHub repository | ThanawatSSS/web-model-gallery | no licence file | not in the allowed licence set |
 | GitHub repository | Toy-Chang/Smart451-OS | no licence file | not in the allowed licence set |
@@ -110,6 +112,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | edmundcmchan/forza-horizon-5-fan-pages | no licence file | not in the allowed licence set |
 | GitHub repository | elizaelcezar/auracar | no licence file | not in the allowed licence set |
 | GitHub repository | elrioesrio/AllGenFree | no licence file | not in the allowed licence set |
+| GitHub repository | enesmalikyo/ventgauge-golf-7-ota-test | no licence file | not in the allowed licence set |
 | GitHub repository | enesthedev/porsche-digital-cluster | noassertion | not in the allowed licence set |
 | GitHub repository | fesilvajacquier/practica-examen-manejo | no licence file | not in the allowed licence set |
 | GitHub repository | flobz/psa_car_controller | gpl-3.0 | not in the allowed licence set |
@@ -126,7 +129,9 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | lauranysanbekova/kolikhub | no licence file | not in the allowed licence set |
 | GitHub repository | leonxia3/apex-studio | no licence file | not in the allowed licence set |
 | GitHub repository | lezof/lezof-auto-services | no licence file | not in the allowed licence set |
+| GitHub repository | magetron/911-992-pcm-5-auto-stopstart-disable | noassertion | not in the allowed licence set |
 | GitHub repository | manump97/LapTimeSimulation_in_MATLAB | no licence file | not in the allowed licence set |
+| GitHub repository | matteogaglione/a4-assistant-updates | no licence file | not in the allowed licence set |
 | GitHub repository | mattylll/hcf-aston-martin-2026-q3-02-aston-martin-finance-used | no licence file | not in the allowed licence set |
 | GitHub repository | mitzaeldelacruz/civic-2022-precios | no licence file | not in the allowed licence set |
 | GitHub repository | moiz-exe/landcruiser-simulator | no licence file | not in the allowed licence set |
@@ -134,13 +139,16 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | morcibacsi/PSAVanCanBridge | no licence file | not in the allowed licence set |
 | GitHub repository | mraiv990/INST377-F150-Market-Analysis | no licence file | not in the allowed licence set |
 | GitHub repository | mxhm11cr/vw-mib2-emulator | no licence file | not in the allowed licence set |
+| GitHub repository | nagyakosde/passat-3bg-knowledge | no licence file | not in the allowed licence set |
 | GitHub repository | nargikadro-star/georgian-police-cars-showcase | no licence file | not in the allowed licence set |
 | GitHub repository | nickles-lee/hkg_SCOURGE | noassertion | not in the allowed licence set |
 | GitHub repository | nulz-org/08it | noassertion | not in the allowed licence set |
+| GitHub repository | olosnoks/hon-diy-data | no licence file | not in the allowed licence set |
 | GitHub repository | pan51/landcruiser-idle-up | no licence file | not in the allowed licence set |
 | GitHub repository | perjoa-ux/Smed-OBD | no licence file | not in the allowed licence set |
 | GitHub repository | phummy1337/svr-watch | no licence file | not in the allowed licence set |
 | GitHub repository | pzn9527/q50-dash | no licence file | not in the allowed licence set |
+| GitHub repository | qualia-poiesis/audi-a4-avant-2009-silver | noassertion | not in the allowed licence set |
 | GitHub repository | raja-yami/intent-clarifier | no licence file | not in the allowed licence set |
 | GitHub repository | rithin-0769/bugatti-chiron-teardown | no licence file | not in the allowed licence set |
 | GitHub repository | rootBrz/SagaTweaks | gpl-3.0 | not in the allowed licence set |
@@ -151,6 +159,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | sapeka013/AFMods-GTR-R35 | no licence file | not in the allowed licence set |
 | GitHub repository | saritmishiev-design/ariel-charger-game | no licence file | not in the allowed licence set |
 | GitHub repository | sebcorse/peugeot-e208-telemetry | gpl-3.0 | not in the allowed licence set |
+| GitHub repository | seopol/ioniq5n-mirror | noassertion | not in the allowed licence set |
 | GitHub repository | shams-in/bmw-g05-coding | no licence file | not in the allowed licence set |
 | GitHub repository | siigna/leaf-gw | noassertion | not in the allowed licence set |
 | GitHub repository | smcameron/twid | unlicense | not in the allowed licence set |
