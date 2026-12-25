@@ -16,7 +16,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | Licence | Complete GLBs |
 | --- | --- |
 | CC-BY-4.0 | 4 |
-| CC0-1.0 | 264 |
+| CC0-1.0 | 276 |
 
 ## Rejected on licence
 
@@ -31,6 +31,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | Brazenproducts/jlscrambler.com | no licence file | not in the allowed licence set |
 | GitHub repository | Brazenproducts/jlseatcover.com | no licence file | not in the allowed licence set |
 | GitHub repository | Brazenproducts/lightninginterior.com | no licence file | not in the allowed licence set |
+| GitHub repository | CassieFox23/entune3-headunits | gpl-3.0 | not in the allowed licence set |
 | GitHub repository | Chris-Karampagias/corolla | no licence file | not in the allowed licence set |
 | GitHub repository | CommodoreCanadia64/Ionlink | noassertion | not in the allowed licence set |
 | GitHub repository | CorsairCat/mhi2-pcm4-carplay-alt-cluster | gpl-3.0 | not in the allowed licence set |
@@ -96,6 +97,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | advix-digital/Used-Jaguar-F-Type-Transmission-For-Sale-In-UAE | no licence file | not in the allowed licence set |
 | GitHub repository | advix-digital/Used-Lamborghini-Hurac-n-Transmission-For-Sale-In-UAE | no licence file | not in the allowed licence set |
 | GitHub repository | advix-digital/Used-Maserati-Ghibli-Transmission-For-Sale-In-UAE | no licence file | not in the allowed licence set |
+| GitHub repository | affandimunif6-jpg/Bugatti-Chiron-rendering | no licence file | not in the allowed licence set |
 | GitHub repository | ahmadrashad1/acura-nsx-animation--site | no licence file | not in the allowed licence set |
 | GitHub repository | alebarzal/mi-passat | no licence file | not in the allowed licence set |
 | GitHub repository | aniag8043-debug/subscription-audit | no licence file | not in the allowed licence set |
@@ -136,6 +138,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | mitzaeldelacruz/civic-2022-precios | no licence file | not in the allowed licence set |
 | GitHub repository | moiz-exe/landcruiser-simulator | no licence file | not in the allowed licence set |
 | GitHub repository | moizahmad418/aventador-3d-configurator | mit | not in the allowed licence set |
+| GitHub repository | morcant/wican-f150-2017 | no licence file | not in the allowed licence set |
 | GitHub repository | morcibacsi/PSAVanCanBridge | no licence file | not in the allowed licence set |
 | GitHub repository | mraiv990/INST377-F150-Market-Analysis | no licence file | not in the allowed licence set |
 | GitHub repository | mxhm11cr/vw-mib2-emulator | no licence file | not in the allowed licence set |
@@ -346,6 +349,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | Sketchfab model | DODGE CHARGER SRT (POLICE) | CC Attribution-NonCommercial | licence label not in the allowed set |
 | Sketchfab model | FREE - McLaren P1 MSO | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2011 Porsche Cayenne | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
+| Sketchfab model | BMW Style 12 wheel (unofficial) | Free Standard | licence label not in the allowed set |
 | Sketchfab model | Mazda MX-5 ND RF Miata White - Splat to Mesh | CC Attribution-NonCommercial | licence label not in the allowed set |
 | Sketchfab model | 2007 Mazda Mazdaspeed 3 | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | Honda NSX (NC1) | Free Standard | licence label not in the allowed set |

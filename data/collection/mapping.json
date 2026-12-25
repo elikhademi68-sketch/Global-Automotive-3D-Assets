@@ -3,11 +3,11 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py",
   "note": "Verified asset-to-vehicle mapping of the complete GLB collection. Every complete GLB is listed once with the vehicle it belongs to and the basis of that match: 'catalog_identity' or 'source_name_brand_and_model_tokens' (a catalog vehicle matched on its brand and model tokens in the source's own name), or 'source_asset_identity' (a vehicle whose identity comes from the source asset itself, not from the curated catalog). A catalog match is a production vehicle; every other complete GLB is a generic vehicle. No GLB is assigned on one weak word.",
   "counts": {
-    "glb_records": 268,
+    "glb_records": 280,
     "catalog_glb_records": 3,
     "production_vehicle_glbs": 3,
-    "generic_vehicle_glbs": 265,
-    "unmatched_catalog_glbs": 265,
+    "generic_vehicle_glbs": 277,
+    "unmatched_catalog_glbs": 277,
     "catalog_vehicles": 96,
     "catalog_vehicles_with_glb": 3,
     "catalog_vehicles_without_glb": 93,
@@ -7520,6 +7520,366 @@
           "source url: https://mint.gg/free-3d-models/cartoon-yellow-car",
           "asset: G3D-MINT-VEH-CARTOON-YELLOW-CAR",
           "identity: Mint originals (AI-generated vehicles) Cartoon Yellow Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cement-Mixer-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cement Mixer Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cement-Mixer-Truck/unspecified/3d/mint-originals-Cement-Mixer-Truck.glb",
+        "sha256": "1a6b5bb1283d1786b686d0778e13b2940047698db2efe12f03d453ed6c3a2e4b",
+        "bytes": 2122472,
+        "triangles": 18798,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cement-mixer-truck",
+        "asset_id": "G3D-MINT-VEH-CEMENT-MIXER-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cement-mixer-truck",
+          "asset: G3D-MINT-VEH-CEMENT-MIXER-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Cement Mixer Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Champagne-Gold-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Champagne Gold SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Champagne-Gold-SUV/unspecified/3d/mint-originals-Champagne-Gold-SUV.glb",
+        "sha256": "ab89a07990bdac4d613e68261e186f92f39a548e9e2971728052ac3dbeb277ff",
+        "bytes": 2106512,
+        "triangles": 19886,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/champagne-gold-suv",
+        "asset_id": "G3D-MINT-VEH-CHAMPAGNE-GOLD-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/champagne-gold-suv",
+          "asset: G3D-MINT-VEH-CHAMPAGNE-GOLD-SUV",
+          "identity: Mint originals (AI-generated vehicles) Champagne Gold SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Champagne-Luxury-Sedan",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Champagne Luxury Sedan",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Champagne-Luxury-Sedan/unspecified/3d/mint-originals-Champagne-Luxury-Sedan.glb",
+        "sha256": "54cd36123a3b65c010699ff05f04305703cca7bab2288344e47c10488cf10f5f",
+        "bytes": 2050436,
+        "triangles": 19996,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/champagne-luxury-sedan",
+        "asset_id": "G3D-MINT-VEH-CHAMPAGNE-LUXURY-SEDAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/champagne-luxury-sedan",
+          "asset: G3D-MINT-VEH-CHAMPAGNE-LUXURY-SEDAN",
+          "identity: Mint originals (AI-generated vehicles) Champagne Luxury Sedan (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Chopper-Motorcycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Chopper Motorcycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Chopper-Motorcycle/unspecified/3d/mint-originals-Chopper-Motorcycle.glb",
+        "sha256": "cdd96e1d0f76871cd3f55e7ac51093f66cc8749d738caa9ae779fcbdcc9ba438",
+        "bytes": 3205712,
+        "triangles": 19482,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/chopper-motorcycle",
+        "asset_id": "G3D-MINT-VEH-CHOPPER-MOTORCYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/chopper-motorcycle",
+          "asset: G3D-MINT-VEH-CHOPPER-MOTORCYCLE",
+          "identity: Mint originals (AI-generated vehicles) Chopper Motorcycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-City-Commuter-Bicycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "City Commuter Bicycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/City-Commuter-Bicycle/unspecified/3d/mint-originals-City-Commuter-Bicycle.glb",
+        "sha256": "ee6b397d28170c0bd067be0b088a09b2e37a1e7f39fd495b2adeb9dc90a5f4ed",
+        "bytes": 2239132,
+        "triangles": 19042,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/city-commuter-bicycle",
+        "asset_id": "G3D-MINT-VEH-CITY-COMMUTER-BICYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/city-commuter-bicycle",
+          "asset: G3D-MINT-VEH-CITY-COMMUTER-BICYCLE",
+          "identity: Mint originals (AI-generated vehicles) City Commuter Bicycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-City-Transit-Bus",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "City Transit Bus",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/City-Transit-Bus/unspecified/3d/mint-originals-City-Transit-Bus.glb",
+        "sha256": "2498c2f138bc887eabe8faaaef969f859dd99b82ba788be438095f773dac713f",
+        "bytes": 1769064,
+        "triangles": 19446,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/city-transit-bus",
+        "asset_id": "G3D-MINT-VEH-CITY-TRANSIT-BUS"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/city-transit-bus",
+          "asset: G3D-MINT-VEH-CITY-TRANSIT-BUS",
+          "identity: Mint originals (AI-generated vehicles) City Transit Bus (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Class-C-Motorhome",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Class C Motorhome",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Class-C-Motorhome/unspecified/3d/mint-originals-Class-C-Motorhome.glb",
+        "sha256": "2e6db27c173ea3b0d6c767b82ebfda0e193b98ddbc56e641d383b008b365353b",
+        "bytes": 1988264,
+        "triangles": 19168,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/class-c-motorhome",
+        "asset_id": "G3D-MINT-VEH-CLASS-C-MOTORHOME"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/class-c-motorhome",
+          "asset: G3D-MINT-VEH-CLASS-C-MOTORHOME",
+          "identity: Mint originals (AI-generated vehicles) Class C Motorhome (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Classic-Indian-Sedan-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Classic Indian Sedan Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Classic-Indian-Sedan-Car/unspecified/3d/mint-originals-Classic-Indian-Sedan-Car.glb",
+        "sha256": "9ebe01d0b4a2b403eb3247b6aa4cf8070e2241cd83339c17e76f6600a69b6058",
+        "bytes": 1788520,
+        "triangles": 19774,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/classic-indian-sedan-car",
+        "asset_id": "G3D-MINT-VEH-CLASSIC-INDIAN-SEDAN-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/classic-indian-sedan-car",
+          "asset: G3D-MINT-VEH-CLASSIC-INDIAN-SEDAN-CAR",
+          "identity: Mint originals (AI-generated vehicles) Classic Indian Sedan Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Classic-Mini-City-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Classic Mini City Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Classic-Mini-City-Car/unspecified/3d/mint-originals-Classic-Mini-City-Car.glb",
+        "sha256": "51a029b9eac8ae33020cc616af3f4492e1555e104cacd50940d7a2b7594bb359",
+        "bytes": 2075932,
+        "triangles": 19018,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/classic-mini-city-car",
+        "asset_id": "G3D-MINT-VEH-CLASSIC-MINI-CITY-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/classic-mini-city-car",
+          "asset: G3D-MINT-VEH-CLASSIC-MINI-CITY-CAR",
+          "identity: Mint originals (AI-generated vehicles) Classic Mini City Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Classic-Rally-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Classic Rally Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Classic-Rally-Car/unspecified/3d/mint-originals-Classic-Rally-Car.glb",
+        "sha256": "d5d9ea2e17951143df69b86da690c2a60a8bf31a7a50673158a94909ca5b0aad",
+        "bytes": 1905244,
+        "triangles": 19804,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/classic-rally-car",
+        "asset_id": "G3D-MINT-VEH-CLASSIC-RALLY-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/classic-rally-car",
+          "asset: G3D-MINT-VEH-CLASSIC-RALLY-CAR",
+          "identity: Mint originals (AI-generated vehicles) Classic Rally Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Classic-Roadster-Bicycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Classic Roadster Bicycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Classic-Roadster-Bicycle/unspecified/3d/mint-originals-Classic-Roadster-Bicycle.glb",
+        "sha256": "5381eeb7335445f8a662c222448fbd919bde42e51c6766b95a8a2176759fd1cb",
+        "bytes": 2138716,
+        "triangles": 19226,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/classic-roadster-bicycle",
+        "asset_id": "G3D-MINT-VEH-CLASSIC-ROADSTER-BICYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/classic-roadster-bicycle",
+          "asset: G3D-MINT-VEH-CLASSIC-ROADSTER-BICYCLE",
+          "identity: Mint originals (AI-generated vehicles) Classic Roadster Bicycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Coach-Tour-Bus",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Coach Tour Bus",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Coach-Tour-Bus/unspecified/3d/mint-originals-Coach-Tour-Bus.glb",
+        "sha256": "d8144d100a91e244098f50d270401cabd2f12c64b44ce07df49d85d7c80e92d2",
+        "bytes": 1554672,
+        "triangles": 19642,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/coach-tour-bus",
+        "asset_id": "G3D-MINT-VEH-COACH-TOUR-BUS"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/coach-tour-bus",
+          "asset: G3D-MINT-VEH-COACH-TOUR-BUS",
+          "identity: Mint originals (AI-generated vehicles) Coach Tour Bus (from the source asset, not from the catalog)"
         ]
       }
     },
@@ -15610,6 +15970,366 @@
           "source url: https://mint.gg/free-3d-models/cartoon-yellow-car",
           "asset: G3D-MINT-VEH-CARTOON-YELLOW-CAR",
           "identity: Mint originals (AI-generated vehicles) Cartoon Yellow Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cement-Mixer-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cement Mixer Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cement-Mixer-Truck/unspecified/3d/mint-originals-Cement-Mixer-Truck.glb",
+        "sha256": "1a6b5bb1283d1786b686d0778e13b2940047698db2efe12f03d453ed6c3a2e4b",
+        "bytes": 2122472,
+        "triangles": 18798,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cement-mixer-truck",
+        "asset_id": "G3D-MINT-VEH-CEMENT-MIXER-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cement-mixer-truck",
+          "asset: G3D-MINT-VEH-CEMENT-MIXER-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Cement Mixer Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Champagne-Gold-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Champagne Gold SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Champagne-Gold-SUV/unspecified/3d/mint-originals-Champagne-Gold-SUV.glb",
+        "sha256": "ab89a07990bdac4d613e68261e186f92f39a548e9e2971728052ac3dbeb277ff",
+        "bytes": 2106512,
+        "triangles": 19886,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/champagne-gold-suv",
+        "asset_id": "G3D-MINT-VEH-CHAMPAGNE-GOLD-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/champagne-gold-suv",
+          "asset: G3D-MINT-VEH-CHAMPAGNE-GOLD-SUV",
+          "identity: Mint originals (AI-generated vehicles) Champagne Gold SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Champagne-Luxury-Sedan",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Champagne Luxury Sedan",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Champagne-Luxury-Sedan/unspecified/3d/mint-originals-Champagne-Luxury-Sedan.glb",
+        "sha256": "54cd36123a3b65c010699ff05f04305703cca7bab2288344e47c10488cf10f5f",
+        "bytes": 2050436,
+        "triangles": 19996,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/champagne-luxury-sedan",
+        "asset_id": "G3D-MINT-VEH-CHAMPAGNE-LUXURY-SEDAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/champagne-luxury-sedan",
+          "asset: G3D-MINT-VEH-CHAMPAGNE-LUXURY-SEDAN",
+          "identity: Mint originals (AI-generated vehicles) Champagne Luxury Sedan (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Chopper-Motorcycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Chopper Motorcycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Chopper-Motorcycle/unspecified/3d/mint-originals-Chopper-Motorcycle.glb",
+        "sha256": "cdd96e1d0f76871cd3f55e7ac51093f66cc8749d738caa9ae779fcbdcc9ba438",
+        "bytes": 3205712,
+        "triangles": 19482,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/chopper-motorcycle",
+        "asset_id": "G3D-MINT-VEH-CHOPPER-MOTORCYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/chopper-motorcycle",
+          "asset: G3D-MINT-VEH-CHOPPER-MOTORCYCLE",
+          "identity: Mint originals (AI-generated vehicles) Chopper Motorcycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-City-Commuter-Bicycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "City Commuter Bicycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/City-Commuter-Bicycle/unspecified/3d/mint-originals-City-Commuter-Bicycle.glb",
+        "sha256": "ee6b397d28170c0bd067be0b088a09b2e37a1e7f39fd495b2adeb9dc90a5f4ed",
+        "bytes": 2239132,
+        "triangles": 19042,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/city-commuter-bicycle",
+        "asset_id": "G3D-MINT-VEH-CITY-COMMUTER-BICYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/city-commuter-bicycle",
+          "asset: G3D-MINT-VEH-CITY-COMMUTER-BICYCLE",
+          "identity: Mint originals (AI-generated vehicles) City Commuter Bicycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-City-Transit-Bus",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "City Transit Bus",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/City-Transit-Bus/unspecified/3d/mint-originals-City-Transit-Bus.glb",
+        "sha256": "2498c2f138bc887eabe8faaaef969f859dd99b82ba788be438095f773dac713f",
+        "bytes": 1769064,
+        "triangles": 19446,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/city-transit-bus",
+        "asset_id": "G3D-MINT-VEH-CITY-TRANSIT-BUS"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/city-transit-bus",
+          "asset: G3D-MINT-VEH-CITY-TRANSIT-BUS",
+          "identity: Mint originals (AI-generated vehicles) City Transit Bus (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Class-C-Motorhome",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Class C Motorhome",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Class-C-Motorhome/unspecified/3d/mint-originals-Class-C-Motorhome.glb",
+        "sha256": "2e6db27c173ea3b0d6c767b82ebfda0e193b98ddbc56e641d383b008b365353b",
+        "bytes": 1988264,
+        "triangles": 19168,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/class-c-motorhome",
+        "asset_id": "G3D-MINT-VEH-CLASS-C-MOTORHOME"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/class-c-motorhome",
+          "asset: G3D-MINT-VEH-CLASS-C-MOTORHOME",
+          "identity: Mint originals (AI-generated vehicles) Class C Motorhome (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Classic-Indian-Sedan-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Classic Indian Sedan Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Classic-Indian-Sedan-Car/unspecified/3d/mint-originals-Classic-Indian-Sedan-Car.glb",
+        "sha256": "9ebe01d0b4a2b403eb3247b6aa4cf8070e2241cd83339c17e76f6600a69b6058",
+        "bytes": 1788520,
+        "triangles": 19774,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/classic-indian-sedan-car",
+        "asset_id": "G3D-MINT-VEH-CLASSIC-INDIAN-SEDAN-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/classic-indian-sedan-car",
+          "asset: G3D-MINT-VEH-CLASSIC-INDIAN-SEDAN-CAR",
+          "identity: Mint originals (AI-generated vehicles) Classic Indian Sedan Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Classic-Mini-City-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Classic Mini City Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Classic-Mini-City-Car/unspecified/3d/mint-originals-Classic-Mini-City-Car.glb",
+        "sha256": "51a029b9eac8ae33020cc616af3f4492e1555e104cacd50940d7a2b7594bb359",
+        "bytes": 2075932,
+        "triangles": 19018,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/classic-mini-city-car",
+        "asset_id": "G3D-MINT-VEH-CLASSIC-MINI-CITY-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/classic-mini-city-car",
+          "asset: G3D-MINT-VEH-CLASSIC-MINI-CITY-CAR",
+          "identity: Mint originals (AI-generated vehicles) Classic Mini City Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Classic-Rally-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Classic Rally Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Classic-Rally-Car/unspecified/3d/mint-originals-Classic-Rally-Car.glb",
+        "sha256": "d5d9ea2e17951143df69b86da690c2a60a8bf31a7a50673158a94909ca5b0aad",
+        "bytes": 1905244,
+        "triangles": 19804,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/classic-rally-car",
+        "asset_id": "G3D-MINT-VEH-CLASSIC-RALLY-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/classic-rally-car",
+          "asset: G3D-MINT-VEH-CLASSIC-RALLY-CAR",
+          "identity: Mint originals (AI-generated vehicles) Classic Rally Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Classic-Roadster-Bicycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Classic Roadster Bicycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Classic-Roadster-Bicycle/unspecified/3d/mint-originals-Classic-Roadster-Bicycle.glb",
+        "sha256": "5381eeb7335445f8a662c222448fbd919bde42e51c6766b95a8a2176759fd1cb",
+        "bytes": 2138716,
+        "triangles": 19226,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/classic-roadster-bicycle",
+        "asset_id": "G3D-MINT-VEH-CLASSIC-ROADSTER-BICYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/classic-roadster-bicycle",
+          "asset: G3D-MINT-VEH-CLASSIC-ROADSTER-BICYCLE",
+          "identity: Mint originals (AI-generated vehicles) Classic Roadster Bicycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Coach-Tour-Bus",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Coach Tour Bus",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Coach-Tour-Bus/unspecified/3d/mint-originals-Coach-Tour-Bus.glb",
+        "sha256": "d8144d100a91e244098f50d270401cabd2f12c64b44ce07df49d85d7c80e92d2",
+        "bytes": 1554672,
+        "triangles": 19642,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/coach-tour-bus",
+        "asset_id": "G3D-MINT-VEH-COACH-TOUR-BUS"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/coach-tour-bus",
+          "asset: G3D-MINT-VEH-COACH-TOUR-BUS",
+          "identity: Mint originals (AI-generated vehicles) Coach Tour Bus (from the source asset, not from the catalog)"
         ]
       }
     },
