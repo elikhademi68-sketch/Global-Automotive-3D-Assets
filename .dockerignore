@@ -25,3 +25,11 @@ dist
 OBD_AUTOMOTIVE_AUDIO/audio
 OBD_AUTOMOTIVE_AUDIO/reports
 reports
+# Global vehicle evidence JSON is not fetched by any page (viewer and garage read only
+# GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_vehicle_index.json, which build-site.js copies
+# into dist/), so it stays out of the Docker build context and the upload stays under
+# the 100 MB limit. The files remain tracked in git.
+GLOBAL_VEHICLE_ASSETS/MANIFESTS/*.json
+!GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_vehicle_index.json
+GLOBAL_VEHICLE_ASSETS/REPORTS/*.json
+GLOBAL_VEHICLE_ASSETS/THUMBNAILS/

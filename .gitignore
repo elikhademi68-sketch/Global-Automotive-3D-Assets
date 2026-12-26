@@ -24,35 +24,21 @@ Thumbs.db
 *.part
 
 # Binary 3D, audio and preview payloads are loaded from raw.githubusercontent.com
-# on main, so FreeMilk does not upload them with the web app (100 MB site limit).
+# on main, so FreeMilk does not upload them with the web app (100 MB limit).
 # They stay tracked in git; asset workflows use `git add -f` so new downloads are
 # still committed.
 #
-# Global vehicle Phase 4 evidence JSON (manifest, stage snapshots and the duplicated
-# report copies) is repository evidence that no page fetches: viewer and garage read
-# GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_vehicle_index.json only. Keeping these out
-# of the FreeMilk upload keeps the web app under the 100 MB site limit; they stay
-# tracked in git, so new phase files are added with `git add -f`.
+# Global vehicle evidence JSON (manifest, catalog, stage snapshots, release and
+# validation evidence, report copies) is repository evidence that no page fetches:
+# the viewer and garage read only GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_vehicle_index.json.
+# Keeping it out of the FreeMilk upload keeps the web app under the 100 MB limit.
+# It stays tracked in git; the global-vehicle workflows add new files with `git add -f`.
 assets/
 OBD_AUTOMOTIVE_AUDIO/
-GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_vehicle_manifest.json
-GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_phase4_acquired.json
-GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_phase4_classified.json
-GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_phase4_validated.json
-GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_phase4_previous_manifest.json
-GLOBAL_VEHICLE_ASSETS/REPORTS/global_vehicle_manifest.json
-GLOBAL_VEHICLE_ASSETS/REPORTS/global_vehicle_index.json
-GLOBAL_VEHICLE_ASSETS/REPORTS/global_vehicle_phase4_report.json
+GLOBAL_VEHICLE_ASSETS/MANIFESTS/*.json
+!GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_vehicle_index.json
+GLOBAL_VEHICLE_ASSETS/REPORTS/*.json
 GLOBAL_VEHICLE_ASSETS/THUMBNAILS/
-# Global vehicle Phase 5 evidence JSON (stage snapshots, the manifest snapshot, the
-# Phase 5 report JSON and the release/validation evidence) is repository evidence that
-# no page fetches; viewer and garage read only the global index. Keeping it out of the
-# FreeMilk upload avoids adding to the 100 MB site limit. It stays tracked in git
-# (the Phase 5 workflow adds it with `git add -f`).
-GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_phase5_*.json
-GLOBAL_VEHICLE_ASSETS/MANIFESTS/global_phase0_reconciliation_phase5.json
-GLOBAL_VEHICLE_ASSETS/REPORTS/global_vehicle_phase5_report.json
-GLOBAL_VEHICLE_ASSETS/REPORTS/global_phase5_*.json
 metadata.json
 *.glb
 *.gltf
