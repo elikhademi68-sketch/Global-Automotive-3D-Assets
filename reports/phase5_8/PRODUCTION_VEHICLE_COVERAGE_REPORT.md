@@ -13,10 +13,10 @@ curated catalog and the collection records. No number here is predicted.
 | Catalog vehicles with photographs | 95 |
 | Catalog vehicles with both | 3 |
 | Catalog vehicles with neither | 1 |
-| Complete GLBs in the collection | 280 |
+| Complete GLBs in the collection | 292 |
 | Production vehicle GLBs (catalog matches) | 3 |
-| Generic vehicle GLBs (not catalog matches) | 277 |
-| Photographs | 468 |
+| Generic vehicle GLBs (not catalog matches) | 289 |
+| Photographs | 480 |
 | Partial vehicle models | 9 |
 
 ## Asset classes kept separate
@@ -24,7 +24,7 @@ curated catalog and the collection records. No number here is predicted.
 | Class | Count | Where it is recorded |
 | --- | --- | --- |
 | production_vehicle | 3 | mapping.json entries with catalog_vehicle true; asset_class production_vehicle |
-| generic_vehicle | 277 | mapping.json entries with catalog_vehicle false; asset_class generic_vehicle |
+| generic_vehicle | 289 | mapping.json entries with catalog_vehicle false; asset_class generic_vehicle |
 | vehicle_component | 737 | ASSET_INDEX.json asset_type component (generic components, not vehicles) |
 | incomplete_vehicle | 9 | data/collection/ledger.json partial_models (outside the collection) |
 

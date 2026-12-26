@@ -3,11 +3,11 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py",
   "note": "Verified asset-to-vehicle mapping of the complete GLB collection. Every complete GLB is listed once with the vehicle it belongs to and the basis of that match: 'catalog_identity' or 'source_name_brand_and_model_tokens' (a catalog vehicle matched on its brand and model tokens in the source's own name), or 'source_asset_identity' (a vehicle whose identity comes from the source asset itself, not from the curated catalog). A catalog match is a production vehicle; every other complete GLB is a generic vehicle. No GLB is assigned on one weak word.",
   "counts": {
-    "glb_records": 280,
+    "glb_records": 292,
     "catalog_glb_records": 3,
     "production_vehicle_glbs": 3,
-    "generic_vehicle_glbs": 277,
-    "unmatched_catalog_glbs": 277,
+    "generic_vehicle_glbs": 289,
+    "unmatched_catalog_glbs": 289,
     "catalog_vehicles": 96,
     "catalog_vehicles_with_glb": 3,
     "catalog_vehicles_without_glb": 93,
@@ -7884,6 +7884,126 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-Combine-Harvester",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Combine Harvester",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Combine-Harvester/unspecified/3d/mint-originals-Combine-Harvester.glb",
+        "sha256": "8ec9b9a18262b3df678b6f815353e18a37924a9d6125418ba53510a082bf15a4",
+        "bytes": 2202908,
+        "triangles": 19126,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/combine-harvester",
+        "asset_id": "G3D-MINT-VEH-COMBINE-HARVESTER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/combine-harvester",
+          "asset: G3D-MINT-VEH-COMBINE-HARVESTER",
+          "identity: Mint originals (AI-generated vehicles) Combine Harvester (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Compact-Boxy-Minivan",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Compact Boxy Minivan",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Compact-Boxy-Minivan/unspecified/3d/mint-originals-Compact-Boxy-Minivan.glb",
+        "sha256": "1124cf6ecad781a5ed08346211069e31b02f21c07a35b95ed51fc6c4073bc096",
+        "bytes": 1794320,
+        "triangles": 19488,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/compact-boxy-minivan",
+        "asset_id": "G3D-MINT-VEH-COMPACT-BOXY-MINIVAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/compact-boxy-minivan",
+          "asset: G3D-MINT-VEH-COMPACT-BOXY-MINIVAN",
+          "identity: Mint originals (AI-generated vehicles) Compact Boxy Minivan (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Compact-Cargo-Van",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Compact Cargo Van",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Compact-Cargo-Van/unspecified/3d/mint-originals-Compact-Cargo-Van.glb",
+        "sha256": "28e48e7df2bb5918cfff8d2aafd4024f975952b9313e075fec28ebbf682939f1",
+        "bytes": 1629200,
+        "triangles": 19082,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/compact-cargo-van",
+        "asset_id": "G3D-MINT-VEH-COMPACT-CARGO-VAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/compact-cargo-van",
+          "asset: G3D-MINT-VEH-COMPACT-CARGO-VAN",
+          "identity: Mint originals (AI-generated vehicles) Compact Cargo Van (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Compact-Pickup-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Compact Pickup Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Compact-Pickup-Truck/unspecified/3d/mint-originals-Compact-Pickup-Truck.glb",
+        "sha256": "3ee430109dae76a253373dfb9e26de74872feb66ab81ca96e4e53bf31e43d3f5",
+        "bytes": 1871300,
+        "triangles": 19786,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/compact-pickup-truck",
+        "asset_id": "G3D-MINT-VEH-COMPACT-PICKUP-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/compact-pickup-truck",
+          "asset: G3D-MINT-VEH-COMPACT-PICKUP-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Compact Pickup Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-Complete-vehicle-exterior-SUV-body-glass-wheels",
       "catalog_vehicle": false,
       "asset_class": "generic_vehicle",
@@ -8030,6 +8150,246 @@
           "source url: https://mint.gg/free-3d-models/sport-hatchback",
           "asset: G3D-MINT-GEN-HATCH-LOWPOLY-001",
           "identity: Mint originals (AI-generated vehicles) Complete vehicle: low-poly hatchback body and wheels (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Container-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Container Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Container-Truck/unspecified/3d/mint-originals-Container-Truck.glb",
+        "sha256": "285fd27433507261a70b667078b572c521e94225806a70aeb0c5b0132b348de9",
+        "bytes": 2367604,
+        "triangles": 19496,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/container-truck",
+        "asset_id": "G3D-MINT-VEH-CONTAINER-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/container-truck",
+          "asset: G3D-MINT-VEH-CONTAINER-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Container Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Copper-Coupe-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Copper Coupe Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Copper-Coupe-Car/unspecified/3d/mint-originals-Copper-Coupe-Car.glb",
+        "sha256": "f1b8055bca81134dda8568a791a8abdb8b5129fab63b21531873c0af5e708585",
+        "bytes": 1648108,
+        "triangles": 19720,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/copper-coupe-car",
+        "asset_id": "G3D-MINT-VEH-COPPER-COUPE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/copper-coupe-car",
+          "asset: G3D-MINT-VEH-COPPER-COUPE-CAR",
+          "identity: Mint originals (AI-generated vehicles) Copper Coupe Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Covered-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Covered Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Covered-Car/unspecified/3d/mint-originals-Covered-Car.glb",
+        "sha256": "31d6889fb1f606ed8d8ae53fc1eac02f8bc1d372d28350beb1039ce632c5d2df",
+        "bytes": 590752,
+        "triangles": 12592,
+        "meshes": 5,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/covered-car",
+        "asset_id": "G3D-MINT-VEH-COVERED-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/covered-car",
+          "asset: G3D-MINT-VEH-COVERED-CAR",
+          "identity: Mint originals (AI-generated vehicles) Covered Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Covered-Pioneer-Wagon",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Covered Pioneer Wagon",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Covered-Pioneer-Wagon/unspecified/3d/mint-originals-Covered-Pioneer-Wagon.glb",
+        "sha256": "c60658e16939b085da9d131a58a4080e8e9aebcc306f90ae40c2dc801c66a50d",
+        "bytes": 2425628,
+        "triangles": 19726,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/covered-pioneer-wagon",
+        "asset_id": "G3D-MINT-VEH-COVERED-PIONEER-WAGON"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/covered-pioneer-wagon",
+          "asset: G3D-MINT-VEH-COVERED-PIONEER-WAGON",
+          "identity: Mint originals (AI-generated vehicles) Covered Pioneer Wagon (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cream-Hatchback-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cream Hatchback Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cream-Hatchback-Car/unspecified/3d/mint-originals-Cream-Hatchback-Car.glb",
+        "sha256": "4f4632281d3c509180d3e8f04626b5f3e6d73d5505830a474dee2456c6a32ddb",
+        "bytes": 2208004,
+        "triangles": 18636,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cream-hatchback-car",
+        "asset_id": "G3D-MINT-VEH-CREAM-HATCHBACK-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cream-hatchback-car",
+          "asset: G3D-MINT-VEH-CREAM-HATCHBACK-CAR",
+          "identity: Mint originals (AI-generated vehicles) Cream Hatchback Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Crop-Sprayer",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Crop Sprayer",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Crop-Sprayer/unspecified/3d/mint-originals-Crop-Sprayer.glb",
+        "sha256": "40d9d60712821c3a8fe5a2df3b6a6821b5fa33a8aa16346329cd0f7da4f7908d",
+        "bytes": 2339864,
+        "triangles": 18850,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/crop-sprayer",
+        "asset_id": "G3D-MINT-VEH-CROP-SPRAYER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/crop-sprayer",
+          "asset: G3D-MINT-VEH-CROP-SPRAYER",
+          "identity: Mint originals (AI-generated vehicles) Crop Sprayer (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cyberpunk-Motorcycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cyberpunk Motorcycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cyberpunk-Motorcycle/unspecified/3d/mint-originals-Cyberpunk-Motorcycle.glb",
+        "sha256": "141301db911e0e85a39cc3b0c682d8391dc7cc5912594053ce5ad89fd2494a0f",
+        "bytes": 1838472,
+        "triangles": 19970,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cyberpunk-motorcycle",
+        "asset_id": "G3D-MINT-VEH-CYBERPUNK-MOTORCYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cyberpunk-motorcycle",
+          "asset: G3D-MINT-VEH-CYBERPUNK-MOTORCYCLE",
+          "identity: Mint originals (AI-generated vehicles) Cyberpunk Motorcycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cyberpunk-Sports-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cyberpunk Sports Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cyberpunk-Sports-Car/unspecified/3d/mint-originals-Cyberpunk-Sports-Car.glb",
+        "sha256": "3c04723b20dac895ed29264d3bd1790fd41ce1ba3d9ee04bac6c9e942507f358",
+        "bytes": 1289540,
+        "triangles": 19258,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cyberpunk-sports-car",
+        "asset_id": "G3D-MINT-VEH-CYBERPUNK-SPORTS-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cyberpunk-sports-car",
+          "asset: G3D-MINT-VEH-CYBERPUNK-SPORTS-CAR",
+          "identity: Mint originals (AI-generated vehicles) Cyberpunk Sports Car (from the source asset, not from the catalog)"
         ]
       }
     },
@@ -16334,6 +16694,126 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-Combine-Harvester",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Combine Harvester",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Combine-Harvester/unspecified/3d/mint-originals-Combine-Harvester.glb",
+        "sha256": "8ec9b9a18262b3df678b6f815353e18a37924a9d6125418ba53510a082bf15a4",
+        "bytes": 2202908,
+        "triangles": 19126,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/combine-harvester",
+        "asset_id": "G3D-MINT-VEH-COMBINE-HARVESTER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/combine-harvester",
+          "asset: G3D-MINT-VEH-COMBINE-HARVESTER",
+          "identity: Mint originals (AI-generated vehicles) Combine Harvester (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Compact-Boxy-Minivan",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Compact Boxy Minivan",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Compact-Boxy-Minivan/unspecified/3d/mint-originals-Compact-Boxy-Minivan.glb",
+        "sha256": "1124cf6ecad781a5ed08346211069e31b02f21c07a35b95ed51fc6c4073bc096",
+        "bytes": 1794320,
+        "triangles": 19488,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/compact-boxy-minivan",
+        "asset_id": "G3D-MINT-VEH-COMPACT-BOXY-MINIVAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/compact-boxy-minivan",
+          "asset: G3D-MINT-VEH-COMPACT-BOXY-MINIVAN",
+          "identity: Mint originals (AI-generated vehicles) Compact Boxy Minivan (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Compact-Cargo-Van",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Compact Cargo Van",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Compact-Cargo-Van/unspecified/3d/mint-originals-Compact-Cargo-Van.glb",
+        "sha256": "28e48e7df2bb5918cfff8d2aafd4024f975952b9313e075fec28ebbf682939f1",
+        "bytes": 1629200,
+        "triangles": 19082,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/compact-cargo-van",
+        "asset_id": "G3D-MINT-VEH-COMPACT-CARGO-VAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/compact-cargo-van",
+          "asset: G3D-MINT-VEH-COMPACT-CARGO-VAN",
+          "identity: Mint originals (AI-generated vehicles) Compact Cargo Van (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Compact-Pickup-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Compact Pickup Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Compact-Pickup-Truck/unspecified/3d/mint-originals-Compact-Pickup-Truck.glb",
+        "sha256": "3ee430109dae76a253373dfb9e26de74872feb66ab81ca96e4e53bf31e43d3f5",
+        "bytes": 1871300,
+        "triangles": 19786,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/compact-pickup-truck",
+        "asset_id": "G3D-MINT-VEH-COMPACT-PICKUP-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/compact-pickup-truck",
+          "asset: G3D-MINT-VEH-COMPACT-PICKUP-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Compact Pickup Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-Complete-vehicle-exterior-SUV-body-glass-wheels",
       "catalog_vehicle": false,
       "asset_class": "generic_vehicle",
@@ -16480,6 +16960,246 @@
           "source url: https://mint.gg/free-3d-models/sport-hatchback",
           "asset: G3D-MINT-GEN-HATCH-LOWPOLY-001",
           "identity: Mint originals (AI-generated vehicles) Complete vehicle: low-poly hatchback body and wheels (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Container-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Container Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Container-Truck/unspecified/3d/mint-originals-Container-Truck.glb",
+        "sha256": "285fd27433507261a70b667078b572c521e94225806a70aeb0c5b0132b348de9",
+        "bytes": 2367604,
+        "triangles": 19496,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/container-truck",
+        "asset_id": "G3D-MINT-VEH-CONTAINER-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/container-truck",
+          "asset: G3D-MINT-VEH-CONTAINER-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Container Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Copper-Coupe-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Copper Coupe Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Copper-Coupe-Car/unspecified/3d/mint-originals-Copper-Coupe-Car.glb",
+        "sha256": "f1b8055bca81134dda8568a791a8abdb8b5129fab63b21531873c0af5e708585",
+        "bytes": 1648108,
+        "triangles": 19720,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/copper-coupe-car",
+        "asset_id": "G3D-MINT-VEH-COPPER-COUPE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/copper-coupe-car",
+          "asset: G3D-MINT-VEH-COPPER-COUPE-CAR",
+          "identity: Mint originals (AI-generated vehicles) Copper Coupe Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Covered-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Covered Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Covered-Car/unspecified/3d/mint-originals-Covered-Car.glb",
+        "sha256": "31d6889fb1f606ed8d8ae53fc1eac02f8bc1d372d28350beb1039ce632c5d2df",
+        "bytes": 590752,
+        "triangles": 12592,
+        "meshes": 5,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/covered-car",
+        "asset_id": "G3D-MINT-VEH-COVERED-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/covered-car",
+          "asset: G3D-MINT-VEH-COVERED-CAR",
+          "identity: Mint originals (AI-generated vehicles) Covered Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Covered-Pioneer-Wagon",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Covered Pioneer Wagon",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Covered-Pioneer-Wagon/unspecified/3d/mint-originals-Covered-Pioneer-Wagon.glb",
+        "sha256": "c60658e16939b085da9d131a58a4080e8e9aebcc306f90ae40c2dc801c66a50d",
+        "bytes": 2425628,
+        "triangles": 19726,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/covered-pioneer-wagon",
+        "asset_id": "G3D-MINT-VEH-COVERED-PIONEER-WAGON"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/covered-pioneer-wagon",
+          "asset: G3D-MINT-VEH-COVERED-PIONEER-WAGON",
+          "identity: Mint originals (AI-generated vehicles) Covered Pioneer Wagon (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cream-Hatchback-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cream Hatchback Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cream-Hatchback-Car/unspecified/3d/mint-originals-Cream-Hatchback-Car.glb",
+        "sha256": "4f4632281d3c509180d3e8f04626b5f3e6d73d5505830a474dee2456c6a32ddb",
+        "bytes": 2208004,
+        "triangles": 18636,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cream-hatchback-car",
+        "asset_id": "G3D-MINT-VEH-CREAM-HATCHBACK-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cream-hatchback-car",
+          "asset: G3D-MINT-VEH-CREAM-HATCHBACK-CAR",
+          "identity: Mint originals (AI-generated vehicles) Cream Hatchback Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Crop-Sprayer",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Crop Sprayer",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Crop-Sprayer/unspecified/3d/mint-originals-Crop-Sprayer.glb",
+        "sha256": "40d9d60712821c3a8fe5a2df3b6a6821b5fa33a8aa16346329cd0f7da4f7908d",
+        "bytes": 2339864,
+        "triangles": 18850,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/crop-sprayer",
+        "asset_id": "G3D-MINT-VEH-CROP-SPRAYER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/crop-sprayer",
+          "asset: G3D-MINT-VEH-CROP-SPRAYER",
+          "identity: Mint originals (AI-generated vehicles) Crop Sprayer (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cyberpunk-Motorcycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cyberpunk Motorcycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cyberpunk-Motorcycle/unspecified/3d/mint-originals-Cyberpunk-Motorcycle.glb",
+        "sha256": "141301db911e0e85a39cc3b0c682d8391dc7cc5912594053ce5ad89fd2494a0f",
+        "bytes": 1838472,
+        "triangles": 19970,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cyberpunk-motorcycle",
+        "asset_id": "G3D-MINT-VEH-CYBERPUNK-MOTORCYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cyberpunk-motorcycle",
+          "asset: G3D-MINT-VEH-CYBERPUNK-MOTORCYCLE",
+          "identity: Mint originals (AI-generated vehicles) Cyberpunk Motorcycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Cyberpunk-Sports-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Cyberpunk Sports Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Cyberpunk-Sports-Car/unspecified/3d/mint-originals-Cyberpunk-Sports-Car.glb",
+        "sha256": "3c04723b20dac895ed29264d3bd1790fd41ce1ba3d9ee04bac6c9e942507f358",
+        "bytes": 1289540,
+        "triangles": 19258,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/cyberpunk-sports-car",
+        "asset_id": "G3D-MINT-VEH-CYBERPUNK-SPORTS-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/cyberpunk-sports-car",
+          "asset: G3D-MINT-VEH-CYBERPUNK-SPORTS-CAR",
+          "identity: Mint originals (AI-generated vehicles) Cyberpunk Sports Car (from the source asset, not from the catalog)"
         ]
       }
     },

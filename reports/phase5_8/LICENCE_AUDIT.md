@@ -16,7 +16,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | Licence | Complete GLBs |
 | --- | --- |
 | CC-BY-4.0 | 4 |
-| CC0-1.0 | 276 |
+| CC0-1.0 | 288 |
 
 ## Rejected on licence
 
@@ -79,6 +79,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | ShubhRajGupta/corvette-c7-motion-in-black | no licence file | not in the allowed licence set |
 | GitHub repository | SkaiKruw/obd208 | no licence file | not in the allowed licence set |
 | GitHub repository | Steve524/hood-hilux | no licence file | not in the allowed licence set |
+| GitHub repository | Steve524/hood-land-cruiser-79 | no licence file | not in the allowed licence set |
 | GitHub repository | StrixEvo/lew1x-bmw-x5m-f85-sounds | no licence file | not in the allowed licence set |
 | GitHub repository | SzymonPobiega/esp32-car | no licence file | not in the allowed licence set |
 | GitHub repository | SzymonStach19/horology-cluster | noassertion | not in the allowed licence set |
@@ -100,17 +101,20 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | affandimunif6-jpg/Bugatti-Chiron-rendering | no licence file | not in the allowed licence set |
 | GitHub repository | ahmadrashad1/acura-nsx-animation--site | no licence file | not in the allowed licence set |
 | GitHub repository | alebarzal/mi-passat | no licence file | not in the allowed licence set |
+| GitHub repository | amar-hussain/honda-civic-archive | no licence file | not in the allowed licence set |
 | GitHub repository | aniag8043-debug/subscription-audit | no licence file | not in the allowed licence set |
 | GitHub repository | arthurzhuchaolin-creator/clio-v-habitacle-fos | no licence file | not in the allowed licence set |
 | GitHub repository | avrgc0der/nfc-garage | no licence file | not in the allowed licence set |
 | GitHub repository | behzadmehri18-ux/peugeot206-racing | no licence file | not in the allowed licence set |
 | GitHub repository | behzadmehri18-ux/peugeot206-racing-peugeot206-racing | no licence file | not in the allowed licence set |
 | GitHub repository | binomial0418/car_led_with_obd2 | no licence file | not in the allowed licence set |
+| GitHub repository | carlosq51/hilux-hmi | no licence file | not in the allowed licence set |
 | GitHub repository | chamodlashan007-pixel/BugattiChironGame | no licence file | not in the allowed licence set |
 | GitHub repository | charwxxxmy/acc_skin_720sgt3evo_cinnamoroll | no licence file | not in the allowed licence set |
 | GitHub repository | chetanpujari5105/mclaren-720s-spider-fury | no licence file | not in the allowed licence set |
 | GitHub repository | chunying/audimux | no licence file | not in the allowed licence set |
 | GitHub repository | dianakoeki/e208-trajets | no licence file | not in the allowed licence set |
+| GitHub repository | dsvipeer/Nissan-GTR-R35-GTA6 | no licence file | not in the allowed licence set |
 | GitHub repository | edmundcmchan/forza-horizon-5-fan-pages | no licence file | not in the allowed licence set |
 | GitHub repository | elizaelcezar/auracar | no licence file | not in the allowed licence set |
 | GitHub repository | elrioesrio/AllGenFree | no licence file | not in the allowed licence set |
@@ -118,6 +122,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | enesthedev/porsche-digital-cluster | noassertion | not in the allowed licence set |
 | GitHub repository | fesilvajacquier/practica-examen-manejo | no licence file | not in the allowed licence set |
 | GitHub repository | flobz/psa_car_controller | gpl-3.0 | not in the allowed licence set |
+| GitHub repository | foxtoid09/Mist-Edit | no licence file | not in the allowed licence set |
 | GitHub repository | gabrik/nd-gauges | gpl-3.0 | not in the allowed licence set |
 | GitHub repository | hibbes/Sternwarte-451 | gpl-3.0 | not in the allowed licence set |
 | GitHub repository | hungvietdo/lexus-rx | no licence file | not in the allowed licence set |
@@ -126,6 +131,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | junoh-moon/mazda-nd-cluster-fuel-unit-kml | noassertion | not in the allowed licence set |
 | GitHub repository | kairosimports01-beep/garagem-3d-customizer | no licence file | not in the allowed licence set |
 | GitHub repository | kartik2112/bmw-x5-garage | no licence file | not in the allowed licence set |
+| GitHub repository | keremnur89/hdj100-trip-computer | no licence file | not in the allowed licence set |
 | GitHub repository | lalosinterlude/bmw3-series-watch | no licence file | not in the allowed licence set |
 | GitHub repository | lasyamajeti0801/Lamborghini-Hurac-n | no licence file | not in the allowed licence set |
 | GitHub repository | lauranysanbekova/kolikhub | no licence file | not in the allowed licence set |
@@ -141,10 +147,12 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | morcant/wican-f150-2017 | no licence file | not in the allowed licence set |
 | GitHub repository | morcibacsi/PSAVanCanBridge | no licence file | not in the allowed licence set |
 | GitHub repository | mraiv990/INST377-F150-Market-Analysis | no licence file | not in the allowed licence set |
+| GitHub repository | muhia-kelvin254/The-Ressey-tours-car-hire | no licence file | not in the allowed licence set |
 | GitHub repository | mxhm11cr/vw-mib2-emulator | no licence file | not in the allowed licence set |
 | GitHub repository | nagyakosde/passat-3bg-knowledge | no licence file | not in the allowed licence set |
 | GitHub repository | nargikadro-star/georgian-police-cars-showcase | no licence file | not in the allowed licence set |
 | GitHub repository | nickles-lee/hkg_SCOURGE | noassertion | not in the allowed licence set |
+| GitHub repository | nisitmatrixsoft/esp32-obd2-phev | no licence file | not in the allowed licence set |
 | GitHub repository | nulz-org/08it | noassertion | not in the allowed licence set |
 | GitHub repository | olosnoks/hon-diy-data | no licence file | not in the allowed licence set |
 | GitHub repository | pan51/landcruiser-idle-up | no licence file | not in the allowed licence set |
@@ -173,6 +181,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | spanconstant5/tss3-corolla-research | no licence file | not in the allowed licence set |
 | GitHub repository | st3phd3r0m/swgb-scenario-toolkit | no licence file | not in the allowed licence set |
 | GitHub repository | stef2826/mclaren-720s | no licence file | not in the allowed licence set |
+| GitHub repository | stevenkong-lab/nd-spec-lab | no licence file | not in the allowed licence set |
 | GitHub repository | strcoder4007/sagebrook-street-circuit | no licence file | not in the allowed licence set |
 | GitHub repository | suhasnimtharu/Nissan-GTR-R35 | no licence file | not in the allowed licence set |
 | GitHub repository | sulaimanvali/maisto-ble-rccar | no licence file | not in the allowed licence set |
@@ -254,6 +263,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | Sketchfab model | 2002 Volkswagen Golf R32 Mk4 | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2018 Nissan Sylphy EV Zero Emission | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | Ford F150 Raptor | CC Attribution-NonCommercial | licence label not in the allowed set |
+| Sketchfab model | Jeep Wrangler Sport S 1941 (2025) | Free Standard | licence label not in the allowed set |
 | Sketchfab model | 2002 Mercedes-Benz E320 W210 4Matic Sedan | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | Rettungswagen Simulator 2012 Traffic vehicles | CC Attribution-NonCommercial | licence label not in the allowed set |
 | Sketchfab model | Ford Mustang 1965 | CC Attribution-NonCommercial | licence label not in the allowed set |
