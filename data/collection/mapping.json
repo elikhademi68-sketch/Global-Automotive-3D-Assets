@@ -3,11 +3,11 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py",
   "note": "Verified asset-to-vehicle mapping of the complete GLB collection. Every complete GLB is listed once with the vehicle it belongs to and the basis of that match: 'catalog_identity' or 'source_name_brand_and_model_tokens' (a catalog vehicle matched on its brand and model tokens in the source's own name), or 'source_asset_identity' (a vehicle whose identity comes from the source asset itself, not from the curated catalog). A catalog match is a production vehicle; every other complete GLB is a generic vehicle. No GLB is assigned on one weak word.",
   "counts": {
-    "glb_records": 292,
+    "glb_records": 304,
     "catalog_glb_records": 3,
     "production_vehicle_glbs": 3,
-    "generic_vehicle_glbs": 289,
-    "unmatched_catalog_glbs": 289,
+    "generic_vehicle_glbs": 301,
+    "unmatched_catalog_glbs": 301,
     "catalog_vehicles": 96,
     "catalog_vehicles_with_glb": 3,
     "catalog_vehicles_without_glb": 93,
@@ -8390,6 +8390,366 @@
           "source url: https://mint.gg/free-3d-models/cyberpunk-sports-car",
           "asset: G3D-MINT-VEH-CYBERPUNK-SPORTS-CAR",
           "identity: Mint originals (AI-generated vehicles) Cyberpunk Sports Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Day-Cab-Semi-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Day Cab Semi Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Day-Cab-Semi-Truck/unspecified/3d/mint-originals-Day-Cab-Semi-Truck.glb",
+        "sha256": "2995578ef78f6f1b3aa2401103bfc051194ed8b691dcb979c0ecdeda133e39c8",
+        "bytes": 2157524,
+        "triangles": 19010,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/day-cab-semi-truck",
+        "asset_id": "G3D-MINT-VEH-DAY-CAB-SEMI-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/day-cab-semi-truck",
+          "asset: G3D-MINT-VEH-DAY-CAB-SEMI-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Day Cab Semi Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Delivery-Motorcycle-With-Box",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Delivery Motorcycle With Box",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Delivery-Motorcycle-With-Box/unspecified/3d/mint-originals-Delivery-Motorcycle-With-Box.glb",
+        "sha256": "8002b4a78c7f5f9b2d4550e5691983120478dbf070f26d553f6dbceb8ce49ff0",
+        "bytes": 1969776,
+        "triangles": 19314,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/delivery-motorcycle-with-box",
+        "asset_id": "G3D-MINT-VEH-DELIVERY-MOTORCYCLE-WITH-BOX"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/delivery-motorcycle-with-box",
+          "asset: G3D-MINT-VEH-DELIVERY-MOTORCYCLE-WITH-BOX",
+          "identity: Mint originals (AI-generated vehicles) Delivery Motorcycle With Box (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Demolition-Derby-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Demolition Derby Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Demolition-Derby-Car/unspecified/3d/mint-originals-Demolition-Derby-Car.glb",
+        "sha256": "4ca7d993ec2acfb822e502ca981c46cc2ecb357d6ab408793083cb6ca4e6e5f0",
+        "bytes": 2255864,
+        "triangles": 19354,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/demolition-derby-car",
+        "asset_id": "G3D-MINT-VEH-DEMOLITION-DERBY-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/demolition-derby-car",
+          "asset: G3D-MINT-VEH-DEMOLITION-DERBY-CAR",
+          "identity: Mint originals (AI-generated vehicles) Demolition Derby Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Dirt-Track-Sprint-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Dirt Track Sprint Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Dirt-Track-Sprint-Car/unspecified/3d/mint-originals-Dirt-Track-Sprint-Car.glb",
+        "sha256": "ecce5d54068f201414102497c0e4985a2a8cdc7288d10a3433ad6b29220f52d7",
+        "bytes": 2181804,
+        "triangles": 18772,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/dirt-track-sprint-car",
+        "asset_id": "G3D-MINT-VEH-DIRT-TRACK-SPRINT-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/dirt-track-sprint-car",
+          "asset: G3D-MINT-VEH-DIRT-TRACK-SPRINT-CAR",
+          "identity: Mint originals (AI-generated vehicles) Dirt Track Sprint Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Disc-Harrow",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Disc Harrow",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Disc-Harrow/unspecified/3d/mint-originals-Disc-Harrow.glb",
+        "sha256": "9db427a9852d1e88cf17684be4517811cb51f74801ee89f21117626da492a828",
+        "bytes": 2076576,
+        "triangles": 19344,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/disc-harrow",
+        "asset_id": "G3D-MINT-VEH-DISC-HARROW"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/disc-harrow",
+          "asset: G3D-MINT-VEH-DISC-HARROW",
+          "identity: Mint originals (AI-generated vehicles) Disc Harrow (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Donkey-Cart",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Donkey Cart",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Donkey-Cart/unspecified/3d/mint-originals-Donkey-Cart.glb",
+        "sha256": "6b212bf268dbff4d4a041ec2b2486da2fcc901b5bc1cfb711d6f6e9503832264",
+        "bytes": 2780340,
+        "triangles": 19660,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/donkey-cart",
+        "asset_id": "G3D-MINT-VEH-DONKEY-CART"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/donkey-cart",
+          "asset: G3D-MINT-VEH-DONKEY-CART",
+          "identity: Mint originals (AI-generated vehicles) Donkey Cart (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Drag-Racing-Muscle-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Drag Racing Muscle Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Drag-Racing-Muscle-Car/unspecified/3d/mint-originals-Drag-Racing-Muscle-Car.glb",
+        "sha256": "46e2184b1eac1c074518725731d3d91fbaf3f71c6c729b91d401289fbf322681",
+        "bytes": 2262904,
+        "triangles": 19956,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/drag-racing-muscle-car",
+        "asset_id": "G3D-MINT-VEH-DRAG-RACING-MUSCLE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/drag-racing-muscle-car",
+          "asset: G3D-MINT-VEH-DRAG-RACING-MUSCLE-CAR",
+          "identity: Mint originals (AI-generated vehicles) Drag Racing Muscle Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Drift-Sedan",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Drift Sedan",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Drift-Sedan/unspecified/3d/mint-originals-Drift-Sedan.glb",
+        "sha256": "bae9511c3dc86f4270ba5fbec7241bb0378932434387e3f764675e1124411353",
+        "bytes": 1956544,
+        "triangles": 18946,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/drift-sedan",
+        "asset_id": "G3D-MINT-VEH-DRIFT-SEDAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/drift-sedan",
+          "asset: G3D-MINT-VEH-DRIFT-SEDAN",
+          "identity: Mint originals (AI-generated vehicles) Drift Sedan (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Egyptian-Microbus",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Egyptian Microbus",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Egyptian-Microbus/unspecified/3d/mint-originals-Egyptian-Microbus.glb",
+        "sha256": "b7c91b8f576cb8ce8f88eb62e5382a442a515aacf51d35bee196a59dab9fd8bd",
+        "bytes": 2271344,
+        "triangles": 19398,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/egyptian-microbus",
+        "asset_id": "G3D-MINT-VEH-EGYPTIAN-MICROBUS"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/egyptian-microbus",
+          "asset: G3D-MINT-VEH-EGYPTIAN-MICROBUS",
+          "identity: Mint originals (AI-generated vehicles) Egyptian Microbus (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Bike",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Bike",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Bike/unspecified/3d/mint-originals-Electric-Bike.glb",
+        "sha256": "ea2ab267cb89ae1d8379c2f81c4b5019b7b39309916c36867117ca0bda4113b9",
+        "bytes": 1997080,
+        "triangles": 19898,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-bike",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-BIKE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-bike",
+          "asset: G3D-MINT-VEH-ELECTRIC-BIKE",
+          "identity: Mint originals (AI-generated vehicles) Electric Bike (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Camper-Van",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Camper Van",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Camper-Van/unspecified/3d/mint-originals-Electric-Camper-Van.glb",
+        "sha256": "7a123e9e92f4f3145b32968fb4d46e021c57fa10e4390c53e24c2527dd54ce79",
+        "bytes": 1741576,
+        "triangles": 19816,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-camper-van",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-CAMPER-VAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-camper-van",
+          "asset: G3D-MINT-VEH-ELECTRIC-CAMPER-VAN",
+          "identity: Mint originals (AI-generated vehicles) Electric Camper Van (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Fairground-Bumper-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Fairground Bumper Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fairground-Bumper-Car/unspecified/3d/mint-originals-Fairground-Bumper-Car.glb",
+        "sha256": "6d8ddaee67fc2407b841056d1523efdce33d96f1f351bcf6aaed4e8ac81699cf",
+        "bytes": 1473028,
+        "triangles": 19672,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/fairground-bumper-car",
+        "asset_id": "G3D-MINT-VEH-FAIRGROUND-BUMPER-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/fairground-bumper-car",
+          "asset: G3D-MINT-VEH-FAIRGROUND-BUMPER-CAR",
+          "identity: Mint originals (AI-generated vehicles) Fairground Bumper Car (from the source asset, not from the catalog)"
         ]
       }
     },
@@ -17200,6 +17560,366 @@
           "source url: https://mint.gg/free-3d-models/cyberpunk-sports-car",
           "asset: G3D-MINT-VEH-CYBERPUNK-SPORTS-CAR",
           "identity: Mint originals (AI-generated vehicles) Cyberpunk Sports Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Day-Cab-Semi-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Day Cab Semi Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Day-Cab-Semi-Truck/unspecified/3d/mint-originals-Day-Cab-Semi-Truck.glb",
+        "sha256": "2995578ef78f6f1b3aa2401103bfc051194ed8b691dcb979c0ecdeda133e39c8",
+        "bytes": 2157524,
+        "triangles": 19010,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/day-cab-semi-truck",
+        "asset_id": "G3D-MINT-VEH-DAY-CAB-SEMI-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/day-cab-semi-truck",
+          "asset: G3D-MINT-VEH-DAY-CAB-SEMI-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Day Cab Semi Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Delivery-Motorcycle-With-Box",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Delivery Motorcycle With Box",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Delivery-Motorcycle-With-Box/unspecified/3d/mint-originals-Delivery-Motorcycle-With-Box.glb",
+        "sha256": "8002b4a78c7f5f9b2d4550e5691983120478dbf070f26d553f6dbceb8ce49ff0",
+        "bytes": 1969776,
+        "triangles": 19314,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/delivery-motorcycle-with-box",
+        "asset_id": "G3D-MINT-VEH-DELIVERY-MOTORCYCLE-WITH-BOX"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/delivery-motorcycle-with-box",
+          "asset: G3D-MINT-VEH-DELIVERY-MOTORCYCLE-WITH-BOX",
+          "identity: Mint originals (AI-generated vehicles) Delivery Motorcycle With Box (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Demolition-Derby-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Demolition Derby Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Demolition-Derby-Car/unspecified/3d/mint-originals-Demolition-Derby-Car.glb",
+        "sha256": "4ca7d993ec2acfb822e502ca981c46cc2ecb357d6ab408793083cb6ca4e6e5f0",
+        "bytes": 2255864,
+        "triangles": 19354,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/demolition-derby-car",
+        "asset_id": "G3D-MINT-VEH-DEMOLITION-DERBY-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/demolition-derby-car",
+          "asset: G3D-MINT-VEH-DEMOLITION-DERBY-CAR",
+          "identity: Mint originals (AI-generated vehicles) Demolition Derby Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Dirt-Track-Sprint-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Dirt Track Sprint Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Dirt-Track-Sprint-Car/unspecified/3d/mint-originals-Dirt-Track-Sprint-Car.glb",
+        "sha256": "ecce5d54068f201414102497c0e4985a2a8cdc7288d10a3433ad6b29220f52d7",
+        "bytes": 2181804,
+        "triangles": 18772,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/dirt-track-sprint-car",
+        "asset_id": "G3D-MINT-VEH-DIRT-TRACK-SPRINT-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/dirt-track-sprint-car",
+          "asset: G3D-MINT-VEH-DIRT-TRACK-SPRINT-CAR",
+          "identity: Mint originals (AI-generated vehicles) Dirt Track Sprint Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Disc-Harrow",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Disc Harrow",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Disc-Harrow/unspecified/3d/mint-originals-Disc-Harrow.glb",
+        "sha256": "9db427a9852d1e88cf17684be4517811cb51f74801ee89f21117626da492a828",
+        "bytes": 2076576,
+        "triangles": 19344,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/disc-harrow",
+        "asset_id": "G3D-MINT-VEH-DISC-HARROW"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/disc-harrow",
+          "asset: G3D-MINT-VEH-DISC-HARROW",
+          "identity: Mint originals (AI-generated vehicles) Disc Harrow (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Donkey-Cart",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Donkey Cart",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Donkey-Cart/unspecified/3d/mint-originals-Donkey-Cart.glb",
+        "sha256": "6b212bf268dbff4d4a041ec2b2486da2fcc901b5bc1cfb711d6f6e9503832264",
+        "bytes": 2780340,
+        "triangles": 19660,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/donkey-cart",
+        "asset_id": "G3D-MINT-VEH-DONKEY-CART"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/donkey-cart",
+          "asset: G3D-MINT-VEH-DONKEY-CART",
+          "identity: Mint originals (AI-generated vehicles) Donkey Cart (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Drag-Racing-Muscle-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Drag Racing Muscle Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Drag-Racing-Muscle-Car/unspecified/3d/mint-originals-Drag-Racing-Muscle-Car.glb",
+        "sha256": "46e2184b1eac1c074518725731d3d91fbaf3f71c6c729b91d401289fbf322681",
+        "bytes": 2262904,
+        "triangles": 19956,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/drag-racing-muscle-car",
+        "asset_id": "G3D-MINT-VEH-DRAG-RACING-MUSCLE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/drag-racing-muscle-car",
+          "asset: G3D-MINT-VEH-DRAG-RACING-MUSCLE-CAR",
+          "identity: Mint originals (AI-generated vehicles) Drag Racing Muscle Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Drift-Sedan",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Drift Sedan",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Drift-Sedan/unspecified/3d/mint-originals-Drift-Sedan.glb",
+        "sha256": "bae9511c3dc86f4270ba5fbec7241bb0378932434387e3f764675e1124411353",
+        "bytes": 1956544,
+        "triangles": 18946,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/drift-sedan",
+        "asset_id": "G3D-MINT-VEH-DRIFT-SEDAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/drift-sedan",
+          "asset: G3D-MINT-VEH-DRIFT-SEDAN",
+          "identity: Mint originals (AI-generated vehicles) Drift Sedan (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Egyptian-Microbus",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Egyptian Microbus",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Egyptian-Microbus/unspecified/3d/mint-originals-Egyptian-Microbus.glb",
+        "sha256": "b7c91b8f576cb8ce8f88eb62e5382a442a515aacf51d35bee196a59dab9fd8bd",
+        "bytes": 2271344,
+        "triangles": 19398,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/egyptian-microbus",
+        "asset_id": "G3D-MINT-VEH-EGYPTIAN-MICROBUS"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/egyptian-microbus",
+          "asset: G3D-MINT-VEH-EGYPTIAN-MICROBUS",
+          "identity: Mint originals (AI-generated vehicles) Egyptian Microbus (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Bike",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Bike",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Bike/unspecified/3d/mint-originals-Electric-Bike.glb",
+        "sha256": "ea2ab267cb89ae1d8379c2f81c4b5019b7b39309916c36867117ca0bda4113b9",
+        "bytes": 1997080,
+        "triangles": 19898,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-bike",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-BIKE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-bike",
+          "asset: G3D-MINT-VEH-ELECTRIC-BIKE",
+          "identity: Mint originals (AI-generated vehicles) Electric Bike (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Camper-Van",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Camper Van",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Camper-Van/unspecified/3d/mint-originals-Electric-Camper-Van.glb",
+        "sha256": "7a123e9e92f4f3145b32968fb4d46e021c57fa10e4390c53e24c2527dd54ce79",
+        "bytes": 1741576,
+        "triangles": 19816,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-camper-van",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-CAMPER-VAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-camper-van",
+          "asset: G3D-MINT-VEH-ELECTRIC-CAMPER-VAN",
+          "identity: Mint originals (AI-generated vehicles) Electric Camper Van (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Fairground-Bumper-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Fairground Bumper Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fairground-Bumper-Car/unspecified/3d/mint-originals-Fairground-Bumper-Car.glb",
+        "sha256": "6d8ddaee67fc2407b841056d1523efdce33d96f1f351bcf6aaed4e8ac81699cf",
+        "bytes": 1473028,
+        "triangles": 19672,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/fairground-bumper-car",
+        "asset_id": "G3D-MINT-VEH-FAIRGROUND-BUMPER-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/fairground-bumper-car",
+          "asset: G3D-MINT-VEH-FAIRGROUND-BUMPER-CAR",
+          "identity: Mint originals (AI-generated vehicles) Fairground Bumper Car (from the source asset, not from the catalog)"
         ]
       }
     },

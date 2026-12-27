@@ -16,7 +16,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | Licence | Complete GLBs |
 | --- | --- |
 | CC-BY-4.0 | 4 |
-| CC0-1.0 | 288 |
+| CC0-1.0 | 300 |
 
 ## Rejected on licence
 
@@ -66,6 +66,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | LunaFennec/Renault-Visteon-Radio | no licence file | not in the allowed licence set |
 | GitHub repository | LxveAce/Civic-SI-Build | no licence file | not in the allowed licence set |
 | GitHub repository | M-Gilly/lightning-ford-cruise-logs | no licence file | not in the allowed licence set |
+| GitHub repository | MundeepL/w205-oem-plus-ambient | no licence file | not in the allowed licence set |
 | GitHub repository | NFI-279/AstraLink | no licence file | not in the allowed licence set |
 | GitHub repository | PIETROCHAVES9B/ferrari-488gtb | no licence file | not in the allowed licence set |
 | GitHub repository | PIETROCHAVES9B/ferrari-488gtb2 | no licence file | not in the allowed licence set |
@@ -108,6 +109,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | behzadmehri18-ux/peugeot206-racing | no licence file | not in the allowed licence set |
 | GitHub repository | behzadmehri18-ux/peugeot206-racing-peugeot206-racing | no licence file | not in the allowed licence set |
 | GitHub repository | binomial0418/car_led_with_obd2 | no licence file | not in the allowed licence set |
+| GitHub repository | carl0sra1n/CivicAltScreen | no licence file | not in the allowed licence set |
 | GitHub repository | carlosq51/hilux-hmi | no licence file | not in the allowed licence set |
 | GitHub repository | chamodlashan007-pixel/BugattiChironGame | no licence file | not in the allowed licence set |
 | GitHub repository | charwxxxmy/acc_skin_720sgt3evo_cinnamoroll | no licence file | not in the allowed licence set |
@@ -190,6 +192,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | time4cs/mercedes-ntg6-hu6-research | no licence file | not in the allowed licence set |
 | GitHub repository | user2047/Senior-Research-Project | no licence file | not in the allowed licence set |
 | GitHub repository | wargaelanor/leafapp | no licence file | not in the allowed licence set |
+| GitHub repository | yuschkof/HondaTrip | no licence file | not in the allowed licence set |
 | Hugging Face dataset | Grandmasterhaile/Text-to-3D-Vehicles | no licence tag | not in the allowed licence set |
 | Hugging Face dataset | MisterMango23/mclaren_720s_dataset | artistic-2.0 | not in the allowed licence set |
 | Hugging Face dataset | Waiders/gtav-vehicles-3d | no licence tag | not in the allowed licence set |
