@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-21T07:14:42Z",
+  "generated_utc": "2026-12-28T07:16:17Z",
   "note": "Inventory only: no model file was downloaded. Licences still need to be verified per asset before any acquisition.",
   "huggingface_simready": {
     "glb_file_count": 2595,
@@ -1396,13 +1396,13 @@
     }
   },
   "mint_catalog": {
-    "csv_rows": 659,
-    "unstored_count": 0,
-    "unstored_bytes": 0,
+    "csv_rows": 655,
+    "unstored_count": 2,
+    "unstored_bytes": 756208,
     "unstored_by_size": {
       "<=1MB": {
-        "count": 0,
-        "bytes": 0
+        "count": 2,
+        "bytes": 756208
       },
       "1-2MB": {
         "count": 0,
@@ -1435,9 +1435,14 @@
         "samples": []
       },
       "engine": {
-        "count": 16,
-        "bytes": 34916484,
+        "count": 17,
+        "bytes": 35338788,
         "samples": [
+          {
+            "name": "Engine Camshaft",
+            "slug": "engine-camshaft",
+            "bytes": 422304
+          },
           {
             "name": "Engine Crankshaft",
             "slug": "engine-crankshaft",
@@ -1492,11 +1497,6 @@
             "name": "Four-Stroke Engine Cutaway",
             "slug": "four-stroke-engine-cutaway",
             "bytes": 2085428
-          },
-          {
-            "name": "Vintage Fire Engine",
-            "slug": "vintage-fire-engine",
-            "bytes": 2845568
           }
         ]
       },
@@ -1527,14 +1527,27 @@
         ]
       }
     },
-    "smallest_unstored": []
+    "smallest_unstored": [
+      {
+        "slug": "motorcycle-rear-shock-absorber",
+        "name": "Motorcycle Rear Shock Absorber",
+        "bytes": 333904,
+        "glb_url": "https://mint.gg/examples/machine-parts/motorcycle-rear-shock-absorber.glb"
+      },
+      {
+        "slug": "engine-camshaft",
+        "name": "Engine Camshaft",
+        "bytes": 422304,
+        "glb_url": "https://mint.gg/examples/machine-parts/engine-camshaft.glb"
+      }
+    ]
   },
   "kayquer_repos": [
     {
       "repo": "kit-cidade-lowpoly",
       "license": "CC0-1.0",
-      "glb_count": 207,
-      "glb_bytes": 11896128,
+      "glb_count": 813,
+      "glb_bytes": 158058868,
       "description": "Low Poly City Kit: 207 free CC0 low poly 3D models in glTF/GLB for city builders (houses, shops, transport, farms, modular roads and terrain, vehicles, street f"
     },
     {
@@ -1545,18 +1558,18 @@
       "description": "190 free low poly car parts in glTF/GLB (CC0): 31 part types (turbo, gearbox, suspension, brakes, roll cage, rear wing...) from stock to full rally build. Game-"
     },
     {
+      "repo": "rally-cars-low-poly-3d-models",
+      "license": "CC0-1.0",
+      "glb_count": 160,
+      "glb_bytes": 33158944,
+      "description": "160 free low poly rally and street cars in glTF/GLB (CC0). Explore 11 body styles and 7 classes in a 3D gallery with paint options and 39 wheel sets."
+    },
+    {
       "repo": "car-wheels-tires-low-poly-3d-models",
       "license": "CC0-1.0",
       "glb_count": 153,
       "glb_bytes": 14614648,
       "description": "39 rims, 36 tires in 9 types and 39 wheel and tire sets, low poly glTF/GLB with a retro 64-bit look. Free, CC0."
-    },
-    {
-      "repo": "rally-cars-low-poly-3d-models",
-      "license": "CC0-1.0",
-      "glb_count": 89,
-      "glb_bytes": 17554032,
-      "description": "89 free low poly rally and street cars in glTF/GLB: 7 classes, opening doors, wheels that spin and steer. CC0"
     },
     {
       "repo": "retro-town-buildings-low-poly-3d",
@@ -1577,7 +1590,7 @@
       "license": "MIT",
       "glb_count": 0,
       "glb_bytes": 0,
-      "description": "Skill do Claude Code que remove padrões de escrita de IA de textos em português (PT-BR) e inglês: cita cada padrão com o ID da regra, reescreve e relê. Também r"
+      "description": "Skill e prompt para revisar e humanizar textos em português brasileiro e inglês. Identifica padrões de escrita de IA, explica cada ajuste e reescreve preservand"
     }
   ],
   "github_brand_search": {
@@ -2179,10 +2192,10 @@
   },
   "ambientcg": {
     "materials": {
-      "asset_count": 2072
+      "asset_count": 2075
     },
     "models_3d": {
-      "asset_count": 2970
+      "asset_count": 2975
     },
     "license": "CC0-1.0",
     "license_evidence_url": "https://docs.ambientcg.com/license/",
