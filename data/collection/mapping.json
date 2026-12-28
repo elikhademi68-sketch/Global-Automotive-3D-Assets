@@ -3,11 +3,11 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py",
   "note": "Verified asset-to-vehicle mapping of the complete GLB collection. Every complete GLB is listed once with the vehicle it belongs to and the basis of that match: 'catalog_identity' or 'source_name_brand_and_model_tokens' (a catalog vehicle matched on its brand and model tokens in the source's own name), or 'source_asset_identity' (a vehicle whose identity comes from the source asset itself, not from the curated catalog). A catalog match is a production vehicle; every other complete GLB is a generic vehicle. No GLB is assigned on one weak word.",
   "counts": {
-    "glb_records": 304,
+    "glb_records": 316,
     "catalog_glb_records": 3,
     "production_vehicle_glbs": 3,
-    "generic_vehicle_glbs": 301,
-    "unmatched_catalog_glbs": 301,
+    "generic_vehicle_glbs": 313,
+    "unmatched_catalog_glbs": 313,
     "catalog_vehicles": 96,
     "catalog_vehicles_with_glb": 3,
     "catalog_vehicles_without_glb": 93,
@@ -8720,6 +8720,366 @@
           "source url: https://mint.gg/free-3d-models/electric-camper-van",
           "asset: G3D-MINT-VEH-ELECTRIC-CAMPER-VAN",
           "identity: Mint originals (AI-generated vehicles) Electric Camper Van (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Cargo-Tricycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Cargo Tricycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Cargo-Tricycle/unspecified/3d/mint-originals-Electric-Cargo-Tricycle.glb",
+        "sha256": "f61cb2bd0c6aa547980731d1e173d99a7440dfc4fede80cae5f4edb8a8b2b9b0",
+        "bytes": 1968032,
+        "triangles": 19794,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-cargo-tricycle",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-CARGO-TRICYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-cargo-tricycle",
+          "asset: G3D-MINT-VEH-ELECTRIC-CARGO-TRICYCLE",
+          "identity: Mint originals (AI-generated vehicles) Electric Cargo Tricycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Convertible",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Convertible",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Convertible/unspecified/3d/mint-originals-Electric-Convertible.glb",
+        "sha256": "5c169af5196312fd519d51777d9a791f7bac0fd1bba5a5e6668eb59382f4fe09",
+        "bytes": 1907612,
+        "triangles": 18796,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-convertible",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-CONVERTIBLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-convertible",
+          "asset: G3D-MINT-VEH-ELECTRIC-CONVERTIBLE",
+          "identity: Mint originals (AI-generated vehicles) Electric Convertible (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Coupe",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Coupe",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Coupe/unspecified/3d/mint-originals-Electric-Coupe.glb",
+        "sha256": "38a820d26d2183afb64e96dc97d91c620d78ead77a051a8638aec71c82cc4400",
+        "bytes": 1653912,
+        "triangles": 19790,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-coupe",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-COUPE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-coupe",
+          "asset: G3D-MINT-VEH-ELECTRIC-COUPE",
+          "identity: Mint originals (AI-generated vehicles) Electric Coupe (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Delivery-Van",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Delivery Van",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Delivery-Van/unspecified/3d/mint-originals-Electric-Delivery-Van.glb",
+        "sha256": "bb59d6dc7d8de50d388b19ad4645c216b7f5c2a032fef4301da3c3fe0f7a2ed8",
+        "bytes": 1641948,
+        "triangles": 19730,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-delivery-van",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-DELIVERY-VAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-delivery-van",
+          "asset: G3D-MINT-VEH-ELECTRIC-DELIVERY-VAN",
+          "identity: Mint originals (AI-generated vehicles) Electric Delivery Van (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Hypercar",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Hypercar",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Hypercar/unspecified/3d/mint-originals-Electric-Hypercar.glb",
+        "sha256": "9bace58a8a328a121f97b7ed231571a6e73b50161a1b52c2146e2519e7bf9216",
+        "bytes": 1530680,
+        "triangles": 19330,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-hypercar",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-HYPERCAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-hypercar",
+          "asset: G3D-MINT-VEH-ELECTRIC-HYPERCAR",
+          "identity: Mint originals (AI-generated vehicles) Electric Hypercar (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Kick-Scooter",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Kick Scooter",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Kick-Scooter/unspecified/3d/mint-originals-Electric-Kick-Scooter.glb",
+        "sha256": "28999ce983fd9b6562a4315b98c917a0ee30a7589adf7bff38d20af183ec8205",
+        "bytes": 1532824,
+        "triangles": 19676,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-kick-scooter",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-KICK-SCOOTER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-kick-scooter",
+          "asset: G3D-MINT-VEH-ELECTRIC-KICK-SCOOTER",
+          "identity: Mint originals (AI-generated vehicles) Electric Kick Scooter (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Minivan",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Minivan",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Minivan/unspecified/3d/mint-originals-Electric-Minivan.glb",
+        "sha256": "9d46c375de7a49c5960ff9f890ab1a34e58776fe9ee07969edaba95802f1bd84",
+        "bytes": 1592456,
+        "triangles": 19698,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-minivan",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-MINIVAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-minivan",
+          "asset: G3D-MINT-VEH-ELECTRIC-MINIVAN",
+          "identity: Mint originals (AI-generated vehicles) Electric Minivan (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Motorcycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Motorcycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Motorcycle/unspecified/3d/mint-originals-Electric-Motorcycle.glb",
+        "sha256": "cd136883c7126cd1bd16ed599a899c68adfc01715e8fe9df2495e62ff56dd979",
+        "bytes": 1725616,
+        "triangles": 19412,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-motorcycle",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-MOTORCYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-motorcycle",
+          "asset: G3D-MINT-VEH-ELECTRIC-MOTORCYCLE",
+          "identity: Mint originals (AI-generated vehicles) Electric Motorcycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Pickup-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Pickup Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Pickup-Truck/unspecified/3d/mint-originals-Electric-Pickup-Truck.glb",
+        "sha256": "97c150274a7f670d17b349bf46e1589c7da77baea4e3b537cfc5edd621db10a1",
+        "bytes": 1552248,
+        "triangles": 19796,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-pickup-truck",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-PICKUP-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-pickup-truck",
+          "asset: G3D-MINT-VEH-ELECTRIC-PICKUP-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Electric Pickup Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Rickshaw",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Rickshaw",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Rickshaw/unspecified/3d/mint-originals-Electric-Rickshaw.glb",
+        "sha256": "b69e7fd82dad612e8210f09252267d0c01daa4e92eb9addf790fe9cfdbf7c285",
+        "bytes": 2015956,
+        "triangles": 19692,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-rickshaw",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-RICKSHAW"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-rickshaw",
+          "asset: G3D-MINT-VEH-ELECTRIC-RICKSHAW",
+          "identity: Mint originals (AI-generated vehicles) Electric Rickshaw (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-School-Bus",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric School Bus",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-School-Bus/unspecified/3d/mint-originals-Electric-School-Bus.glb",
+        "sha256": "82208456d2196291d3265048a207cc23c2802416abc5c70875c4e3c884dbdc75",
+        "bytes": 2235164,
+        "triangles": 19906,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-school-bus",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-SCHOOL-BUS"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-school-bus",
+          "asset: G3D-MINT-VEH-ELECTRIC-SCHOOL-BUS",
+          "identity: Mint originals (AI-generated vehicles) Electric School Bus (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Semi-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Semi Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Semi-Truck/unspecified/3d/mint-originals-Electric-Semi-Truck.glb",
+        "sha256": "083490ca1bbddc33b64c5c3f452b1b60b13cfe254548e676ed193646f9bc05d2",
+        "bytes": 1589712,
+        "triangles": 19440,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-semi-truck",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-SEMI-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-semi-truck",
+          "asset: G3D-MINT-VEH-ELECTRIC-SEMI-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Electric Semi Truck (from the source asset, not from the catalog)"
         ]
       }
     },
@@ -17890,6 +18250,366 @@
           "source url: https://mint.gg/free-3d-models/electric-camper-van",
           "asset: G3D-MINT-VEH-ELECTRIC-CAMPER-VAN",
           "identity: Mint originals (AI-generated vehicles) Electric Camper Van (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Cargo-Tricycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Cargo Tricycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Cargo-Tricycle/unspecified/3d/mint-originals-Electric-Cargo-Tricycle.glb",
+        "sha256": "f61cb2bd0c6aa547980731d1e173d99a7440dfc4fede80cae5f4edb8a8b2b9b0",
+        "bytes": 1968032,
+        "triangles": 19794,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-cargo-tricycle",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-CARGO-TRICYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-cargo-tricycle",
+          "asset: G3D-MINT-VEH-ELECTRIC-CARGO-TRICYCLE",
+          "identity: Mint originals (AI-generated vehicles) Electric Cargo Tricycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Convertible",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Convertible",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Convertible/unspecified/3d/mint-originals-Electric-Convertible.glb",
+        "sha256": "5c169af5196312fd519d51777d9a791f7bac0fd1bba5a5e6668eb59382f4fe09",
+        "bytes": 1907612,
+        "triangles": 18796,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-convertible",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-CONVERTIBLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-convertible",
+          "asset: G3D-MINT-VEH-ELECTRIC-CONVERTIBLE",
+          "identity: Mint originals (AI-generated vehicles) Electric Convertible (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Coupe",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Coupe",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Coupe/unspecified/3d/mint-originals-Electric-Coupe.glb",
+        "sha256": "38a820d26d2183afb64e96dc97d91c620d78ead77a051a8638aec71c82cc4400",
+        "bytes": 1653912,
+        "triangles": 19790,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-coupe",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-COUPE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-coupe",
+          "asset: G3D-MINT-VEH-ELECTRIC-COUPE",
+          "identity: Mint originals (AI-generated vehicles) Electric Coupe (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Delivery-Van",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Delivery Van",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Delivery-Van/unspecified/3d/mint-originals-Electric-Delivery-Van.glb",
+        "sha256": "bb59d6dc7d8de50d388b19ad4645c216b7f5c2a032fef4301da3c3fe0f7a2ed8",
+        "bytes": 1641948,
+        "triangles": 19730,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-delivery-van",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-DELIVERY-VAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-delivery-van",
+          "asset: G3D-MINT-VEH-ELECTRIC-DELIVERY-VAN",
+          "identity: Mint originals (AI-generated vehicles) Electric Delivery Van (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Hypercar",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Hypercar",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Hypercar/unspecified/3d/mint-originals-Electric-Hypercar.glb",
+        "sha256": "9bace58a8a328a121f97b7ed231571a6e73b50161a1b52c2146e2519e7bf9216",
+        "bytes": 1530680,
+        "triangles": 19330,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-hypercar",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-HYPERCAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-hypercar",
+          "asset: G3D-MINT-VEH-ELECTRIC-HYPERCAR",
+          "identity: Mint originals (AI-generated vehicles) Electric Hypercar (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Kick-Scooter",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Kick Scooter",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Kick-Scooter/unspecified/3d/mint-originals-Electric-Kick-Scooter.glb",
+        "sha256": "28999ce983fd9b6562a4315b98c917a0ee30a7589adf7bff38d20af183ec8205",
+        "bytes": 1532824,
+        "triangles": 19676,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-kick-scooter",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-KICK-SCOOTER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-kick-scooter",
+          "asset: G3D-MINT-VEH-ELECTRIC-KICK-SCOOTER",
+          "identity: Mint originals (AI-generated vehicles) Electric Kick Scooter (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Minivan",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Minivan",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Minivan/unspecified/3d/mint-originals-Electric-Minivan.glb",
+        "sha256": "9d46c375de7a49c5960ff9f890ab1a34e58776fe9ee07969edaba95802f1bd84",
+        "bytes": 1592456,
+        "triangles": 19698,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-minivan",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-MINIVAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-minivan",
+          "asset: G3D-MINT-VEH-ELECTRIC-MINIVAN",
+          "identity: Mint originals (AI-generated vehicles) Electric Minivan (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Motorcycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Motorcycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Motorcycle/unspecified/3d/mint-originals-Electric-Motorcycle.glb",
+        "sha256": "cd136883c7126cd1bd16ed599a899c68adfc01715e8fe9df2495e62ff56dd979",
+        "bytes": 1725616,
+        "triangles": 19412,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-motorcycle",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-MOTORCYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-motorcycle",
+          "asset: G3D-MINT-VEH-ELECTRIC-MOTORCYCLE",
+          "identity: Mint originals (AI-generated vehicles) Electric Motorcycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Pickup-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Pickup Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Pickup-Truck/unspecified/3d/mint-originals-Electric-Pickup-Truck.glb",
+        "sha256": "97c150274a7f670d17b349bf46e1589c7da77baea4e3b537cfc5edd621db10a1",
+        "bytes": 1552248,
+        "triangles": 19796,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-pickup-truck",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-PICKUP-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-pickup-truck",
+          "asset: G3D-MINT-VEH-ELECTRIC-PICKUP-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Electric Pickup Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Rickshaw",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Rickshaw",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Rickshaw/unspecified/3d/mint-originals-Electric-Rickshaw.glb",
+        "sha256": "b69e7fd82dad612e8210f09252267d0c01daa4e92eb9addf790fe9cfdbf7c285",
+        "bytes": 2015956,
+        "triangles": 19692,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-rickshaw",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-RICKSHAW"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-rickshaw",
+          "asset: G3D-MINT-VEH-ELECTRIC-RICKSHAW",
+          "identity: Mint originals (AI-generated vehicles) Electric Rickshaw (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-School-Bus",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric School Bus",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-School-Bus/unspecified/3d/mint-originals-Electric-School-Bus.glb",
+        "sha256": "82208456d2196291d3265048a207cc23c2802416abc5c70875c4e3c884dbdc75",
+        "bytes": 2235164,
+        "triangles": 19906,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-school-bus",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-SCHOOL-BUS"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-school-bus",
+          "asset: G3D-MINT-VEH-ELECTRIC-SCHOOL-BUS",
+          "identity: Mint originals (AI-generated vehicles) Electric School Bus (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Semi-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Semi Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Semi-Truck/unspecified/3d/mint-originals-Electric-Semi-Truck.glb",
+        "sha256": "083490ca1bbddc33b64c5c3f452b1b60b13cfe254548e676ed193646f9bc05d2",
+        "bytes": 1589712,
+        "triangles": 19440,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-semi-truck",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-SEMI-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-semi-truck",
+          "asset: G3D-MINT-VEH-ELECTRIC-SEMI-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Electric Semi Truck (from the source asset, not from the catalog)"
         ]
       }
     },

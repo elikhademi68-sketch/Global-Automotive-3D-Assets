@@ -10,19 +10,19 @@
     "generations": 819,
     "vehicles": 819,
     "catalog_vehicles": 96,
-    "images": 492,
-    "glb_models": 304,
-    "vehicles_with_images": 302,
-    "vehicles_with_glb": 304,
-    "vehicles_with_both": 210,
-    "vehicles_with_neither": 423,
-    "complete_vehicles_verified": 304,
+    "images": 504,
+    "glb_models": 316,
+    "vehicles_with_images": 314,
+    "vehicles_with_glb": 316,
+    "vehicles_with_both": 222,
+    "vehicles_with_neither": 411,
+    "complete_vehicles_verified": 316,
     "rejected_incomplete_models": 1,
     "resolved_rejections": 17,
-    "image_bytes": 85769563,
-    "glb_bytes": 410736148,
+    "image_bytes": 85887509,
+    "glb_bytes": 431682308,
     "real_photographs": 285,
-    "preview_images": 207,
+    "preview_images": 219,
     "vehicles_with_real_photographs": 95,
     "catalog_vehicles_with_photographs": 95,
     "catalog_vehicles_with_glb": 3,
@@ -32,7 +32,7 @@
   },
   "sources": {
     "wikimedia_commons": {
-      "searched": 223,
+      "searched": 225,
       "candidates": 307,
       "acquired": 285,
       "rejected_licence": 19,
@@ -43,23 +43,23 @@
       "bytes": 82646015
     },
     "repository_complete_vehicles": {
-      "considered": 12153,
+      "considered": 12862,
       "copied": 95,
-      "skipped_existing": 3075,
-      "skipped_too_large": 34,
+      "skipped_existing": 3362,
+      "skipped_too_large": 36,
       "rejected_incomplete_model": 0,
       "bytes": 23660408
     },
     "mint_free_3d_models": {
-      "considered": 1802,
-      "downloaded": 192,
+      "considered": 2005,
+      "downloaded": 204,
       "failed": 0,
       "rejected_incomplete_model": 0,
-      "bytes": 367044096
+      "bytes": 387990256
     },
     "github_discovered_vehicles": {
-      "search_queries": 1180,
-      "repositories": 1547,
+      "search_queries": 1288,
+      "repositories": 1695,
       "considered": 69,
       "downloaded": 17,
       "partial_vehicles": 9,
@@ -71,32 +71,32 @@
       "skipped_existing": 1,
       "skipped_duplicate": 24,
       "skipped_too_large": 2,
-      "skipped_cached": 855,
-      "failed": 57,
+      "skipped_cached": 943,
+      "failed": 63,
       "bytes": 20473636
     },
     "huggingface_datasets": {
-      "search_queries": 457,
-      "datasets": 155,
+      "search_queries": 496,
+      "datasets": 166,
       "considered": 0,
       "downloaded": 0,
       "partial_vehicles": 0,
       "converted_from_gltf": 0,
       "rejected_part": 0,
       "rejected_irrelevant": 0,
-      "rejected_licence": 60,
+      "rejected_licence": 63,
       "rejected_incomplete_model": 0,
       "skipped_existing": 0,
       "skipped_duplicate": 0,
       "skipped_too_large": 0,
-      "skipped_cached": 18,
-      "skipped_gated": 59,
+      "skipped_cached": 21,
+      "skipped_gated": 63,
       "failed": 0,
       "bytes": 0
     },
     "sketchfab_discovered": {
-      "search_queries": 1101,
-      "models_recorded": 440,
+      "search_queries": 1200,
+      "models_recorded": 446,
       "compatible_licence_models": 248,
       "downloaded": 0,
       "converted_from_gltf": 0,
@@ -344,6 +344,20 @@
       "recovered_glbs": 0,
       "converted_from_gltf": 0,
       "bytes": 25124360
+    },
+    {
+      "run_id": "52232256950",
+      "date": "2026-12-28",
+      "images": 0,
+      "repository_glbs": 0,
+      "release_glbs": 12,
+      "github_glbs": 0,
+      "huggingface_glbs": 0,
+      "sketchfab_glbs": 0,
+      "partial_glbs": 0,
+      "recovered_glbs": 0,
+      "converted_from_gltf": 0,
+      "bytes": 20946160
     }
   ],
   "vehicles": {
@@ -19893,8 +19907,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Cargo-Tricycle/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Cargo-Tricycle/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "954f565f9c46853841b2536b9c531f7dc179e82152c429dddf9f45213ab3e0e2",
+          "bytes": 10106,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/electric-cargo-tricycle",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-cargo-tricycle.glb",
+          "acquired_on": "2026-12-28",
+          "run_id": "52232256950"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Cargo-Tricycle/unspecified/3d/mint-originals-Electric-Cargo-Tricycle.glb",
+        "sha256": "f61cb2bd0c6aa547980731d1e173d99a7440dfc4fede80cae5f4edb8a8b2b9b0",
+        "bytes": 1968032,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19794,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-CARGO-TRICYCLE",
+        "source_url": "https://mint.gg/free-3d-models/electric-cargo-tricycle",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-cargo-tricycle.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Electric_Cargo_Tricycle_MintAI/metadata.json",
+        "acquired_on": "2026-12-28",
+        "run_id": "52232256950"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Cargo-Tricycle/unspecified/metadata.json"
     },
     "mint-originals-Electric-Convertible": {
@@ -19913,8 +19959,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Convertible/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Convertible/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "eab208b996786d213f36e3d51734a713fdfb8559102061e9eaab59baadf7fb29",
+          "bytes": 8358,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/electric-convertible",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-convertible.glb",
+          "acquired_on": "2026-12-28",
+          "run_id": "52232256950"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Convertible/unspecified/3d/mint-originals-Electric-Convertible.glb",
+        "sha256": "5c169af5196312fd519d51777d9a791f7bac0fd1bba5a5e6668eb59382f4fe09",
+        "bytes": 1907612,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18796,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-CONVERTIBLE",
+        "source_url": "https://mint.gg/free-3d-models/electric-convertible",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-convertible.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Electric_Convertible_MintAI/metadata.json",
+        "acquired_on": "2026-12-28",
+        "run_id": "52232256950"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Convertible/unspecified/metadata.json"
     },
     "mint-originals-Electric-Coupe": {
@@ -19933,8 +20011,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Coupe/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Coupe/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "4f12e562acbbb7eaaacc698d745904e1e36d7374f82984204451ab497781fb26",
+          "bytes": 9010,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/electric-coupe",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-coupe.glb",
+          "acquired_on": "2026-12-28",
+          "run_id": "52232256950"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Coupe/unspecified/3d/mint-originals-Electric-Coupe.glb",
+        "sha256": "38a820d26d2183afb64e96dc97d91c620d78ead77a051a8638aec71c82cc4400",
+        "bytes": 1653912,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19790,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-COUPE",
+        "source_url": "https://mint.gg/free-3d-models/electric-coupe",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-coupe.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Electric_Coupe_MintAI/metadata.json",
+        "acquired_on": "2026-12-28",
+        "run_id": "52232256950"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Coupe/unspecified/metadata.json"
     },
     "mint-originals-Electric-Delivery-Van": {
@@ -19953,8 +20063,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Delivery-Van/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Delivery-Van/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "c1956378c9a0b293d3e208763a3edea3ebecbfda12a8bbcafe1d5be00f649de1",
+          "bytes": 11008,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/electric-delivery-van",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-delivery-van.glb",
+          "acquired_on": "2026-12-28",
+          "run_id": "52232256950"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Delivery-Van/unspecified/3d/mint-originals-Electric-Delivery-Van.glb",
+        "sha256": "bb59d6dc7d8de50d388b19ad4645c216b7f5c2a032fef4301da3c3fe0f7a2ed8",
+        "bytes": 1641948,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19730,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-DELIVERY-VAN",
+        "source_url": "https://mint.gg/free-3d-models/electric-delivery-van",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-delivery-van.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Electric_Delivery_Van_MintAI/metadata.json",
+        "acquired_on": "2026-12-28",
+        "run_id": "52232256950"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Delivery-Van/unspecified/metadata.json"
     },
     "mint-originals-Electric-Hypercar": {
@@ -19973,8 +20115,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Hypercar/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Hypercar/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "29c246eff6ce0a0bdc3b6efea81237f1fd36270c58dc8b5cdd33842836667ea7",
+          "bytes": 9648,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/electric-hypercar",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-hypercar.glb",
+          "acquired_on": "2026-12-28",
+          "run_id": "52232256950"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Hypercar/unspecified/3d/mint-originals-Electric-Hypercar.glb",
+        "sha256": "9bace58a8a328a121f97b7ed231571a6e73b50161a1b52c2146e2519e7bf9216",
+        "bytes": 1530680,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19330,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-HYPERCAR",
+        "source_url": "https://mint.gg/free-3d-models/electric-hypercar",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-hypercar.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Electric_Hypercar_MintAI/metadata.json",
+        "acquired_on": "2026-12-28",
+        "run_id": "52232256950"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Hypercar/unspecified/metadata.json"
     },
     "mint-originals-Electric-Kick-Scooter": {
@@ -19993,8 +20167,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Kick-Scooter/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Kick-Scooter/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "683bb94346d6075af5f1db1bed2cb76cc22a0e73d505a627d4e3346bf9b4b81e",
+          "bytes": 5442,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/electric-kick-scooter",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-kick-scooter.glb",
+          "acquired_on": "2026-12-28",
+          "run_id": "52232256950"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Kick-Scooter/unspecified/3d/mint-originals-Electric-Kick-Scooter.glb",
+        "sha256": "28999ce983fd9b6562a4315b98c917a0ee30a7589adf7bff38d20af183ec8205",
+        "bytes": 1532824,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19676,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-KICK-SCOOTER",
+        "source_url": "https://mint.gg/free-3d-models/electric-kick-scooter",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-kick-scooter.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Electric_Kick_Scooter_MintAI/metadata.json",
+        "acquired_on": "2026-12-28",
+        "run_id": "52232256950"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Kick-Scooter/unspecified/metadata.json"
     },
     "mint-originals-Electric-Minivan": {
@@ -20013,8 +20219,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Minivan/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Minivan/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "5531dc3577ecc0dfc5f59b1eecb52ea2f63f8d524d41833beb35501cc4a06910",
+          "bytes": 10794,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/electric-minivan",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-minivan.glb",
+          "acquired_on": "2026-12-28",
+          "run_id": "52232256950"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Minivan/unspecified/3d/mint-originals-Electric-Minivan.glb",
+        "sha256": "9d46c375de7a49c5960ff9f890ab1a34e58776fe9ee07969edaba95802f1bd84",
+        "bytes": 1592456,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19698,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-MINIVAN",
+        "source_url": "https://mint.gg/free-3d-models/electric-minivan",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-minivan.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Electric_Minivan_MintAI/metadata.json",
+        "acquired_on": "2026-12-28",
+        "run_id": "52232256950"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Minivan/unspecified/metadata.json"
     },
     "mint-originals-Electric-Motorcycle": {
@@ -20033,8 +20271,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Motorcycle/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Motorcycle/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "ffd8bf5dfcf5354fe452c78814803f8d805588374ddf6f8a86499f9ffb2647c6",
+          "bytes": 8396,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/electric-motorcycle",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-motorcycle.glb",
+          "acquired_on": "2026-12-28",
+          "run_id": "52232256950"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Motorcycle/unspecified/3d/mint-originals-Electric-Motorcycle.glb",
+        "sha256": "cd136883c7126cd1bd16ed599a899c68adfc01715e8fe9df2495e62ff56dd979",
+        "bytes": 1725616,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19412,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-MOTORCYCLE",
+        "source_url": "https://mint.gg/free-3d-models/electric-motorcycle",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-motorcycle.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Electric_Motorcycle_MintAI/metadata.json",
+        "acquired_on": "2026-12-28",
+        "run_id": "52232256950"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Motorcycle/unspecified/metadata.json"
     },
     "mint-originals-Electric-Pickup-Truck": {
@@ -20053,8 +20323,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Pickup-Truck/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Pickup-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "993c261567b43bd8c871d8b3804119301d921e09142bb21f313a93b7fb1b61fa",
+          "bytes": 9220,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/electric-pickup-truck",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-pickup-truck.glb",
+          "acquired_on": "2026-12-28",
+          "run_id": "52232256950"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Pickup-Truck/unspecified/3d/mint-originals-Electric-Pickup-Truck.glb",
+        "sha256": "97c150274a7f670d17b349bf46e1589c7da77baea4e3b537cfc5edd621db10a1",
+        "bytes": 1552248,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19796,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-PICKUP-TRUCK",
+        "source_url": "https://mint.gg/free-3d-models/electric-pickup-truck",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-pickup-truck.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Electric_Pickup_Truck_MintAI/metadata.json",
+        "acquired_on": "2026-12-28",
+        "run_id": "52232256950"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Pickup-Truck/unspecified/metadata.json"
     },
     "mint-originals-Electric-Rickshaw": {
@@ -20073,8 +20375,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Rickshaw/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Rickshaw/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "fbe05cb42b4728c42d2235d56d6c1478b6255c133d1bbeba31aa58f8dafa2a01",
+          "bytes": 14084,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/electric-rickshaw",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-rickshaw.glb",
+          "acquired_on": "2026-12-28",
+          "run_id": "52232256950"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Rickshaw/unspecified/3d/mint-originals-Electric-Rickshaw.glb",
+        "sha256": "b69e7fd82dad612e8210f09252267d0c01daa4e92eb9addf790fe9cfdbf7c285",
+        "bytes": 2015956,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19692,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-RICKSHAW",
+        "source_url": "https://mint.gg/free-3d-models/electric-rickshaw",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-rickshaw.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Electric_Rickshaw_MintAI/metadata.json",
+        "acquired_on": "2026-12-28",
+        "run_id": "52232256950"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Rickshaw/unspecified/metadata.json"
     },
     "mint-originals-Electric-School-Bus": {
@@ -20093,8 +20427,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-School-Bus/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-School-Bus/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "598073c6dfc116389bf6900c0a178dfb87a8ec436d68e26babaa217b879da42c",
+          "bytes": 13964,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/electric-school-bus",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-school-bus.glb",
+          "acquired_on": "2026-12-28",
+          "run_id": "52232256950"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-School-Bus/unspecified/3d/mint-originals-Electric-School-Bus.glb",
+        "sha256": "82208456d2196291d3265048a207cc23c2802416abc5c70875c4e3c884dbdc75",
+        "bytes": 2235164,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19906,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-SCHOOL-BUS",
+        "source_url": "https://mint.gg/free-3d-models/electric-school-bus",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-school-bus.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Electric_School_Bus_MintAI/metadata.json",
+        "acquired_on": "2026-12-28",
+        "run_id": "52232256950"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-School-Bus/unspecified/metadata.json"
     },
     "mint-originals-Electric-Semi-Truck": {
@@ -20113,8 +20479,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Semi-Truck/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Semi-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "9f3f1ddc9f501d9bf088932be34008d1f7ecc54ae9cd3a4bb8edd033eb6ca7a7",
+          "bytes": 7916,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/electric-semi-truck",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-semi-truck.glb",
+          "acquired_on": "2026-12-28",
+          "run_id": "52232256950"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Semi-Truck/unspecified/3d/mint-originals-Electric-Semi-Truck.glb",
+        "sha256": "083490ca1bbddc33b64c5c3f452b1b60b13cfe254548e676ed193646f9bc05d2",
+        "bytes": 1589712,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19440,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-SEMI-TRUCK",
+        "source_url": "https://mint.gg/free-3d-models/electric-semi-truck",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-semi-truck.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Electric_Semi_Truck_MintAI/metadata.json",
+        "acquired_on": "2026-12-28",
+        "run_id": "52232256950"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Semi-Truck/unspecified/metadata.json"
     },
     "mint-originals-Electric-Station-Wagon": {
@@ -31365,6 +31763,36 @@
     {
       "stage": "github_tree",
       "repository": "Acura01NSX/Acura01NSX",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "PIETROCHAVES9B/ferrari-488-gtb",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "Seirgueil/f488",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "alexisi7973/fiche-technique-de-Lamborghini-Hurac-n.com",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "bagasnugroho179-ux/mclaren-720s",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "calvinsam2023/Volvo-XC90",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "calernhendrix-afk/used-cars-near-me",
       "error": "HTTPError: HTTP Error 409: Conflict"
     }
   ]
