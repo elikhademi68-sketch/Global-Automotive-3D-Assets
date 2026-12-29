@@ -16,7 +16,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | Licence | Complete GLBs |
 | --- | --- |
 | CC-BY-4.0 | 4 |
-| CC0-1.0 | 312 |
+| CC0-1.0 | 324 |
 
 ## Rejected on licence
 
@@ -40,6 +40,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | DarkStar1129/xc90-diagnostics | no licence file | not in the allowed licence set |
 | GitHub repository | Dcode9/apex-gt-photoreal | no licence file | not in the allowed licence set |
 | GitHub repository | DonLucasso/donluc_antigravity_webapps | no licence file | not in the allowed licence set |
+| GitHub repository | DrilBiit/tm-posadas-toyota | no licence file | not in the allowed licence set |
 | GitHub repository | EGG-RAMYON/nx4-rtl8188eu-kmod | gpl-2.0 | not in the allowed licence set |
 | GitHub repository | EGG-RAMYON/nx4-rtl8188eu-nemesis | gpl-2.0 | not in the allowed licence set |
 | GitHub repository | EOAPAC/Maserati-Ghibli-Open-Cup | no licence file | not in the allowed licence set |
@@ -119,6 +120,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | chetanpujari5105/mclaren-720s-spider-fury | no licence file | not in the allowed licence set |
 | GitHub repository | chunying/audimux | no licence file | not in the allowed licence set |
 | GitHub repository | dianakoeki/e208-trajets | no licence file | not in the allowed licence set |
+| GitHub repository | diren89/audi-a4-b9-carplay-anleitung | no licence file | not in the allowed licence set |
 | GitHub repository | dsvipeer/Nissan-GTR-R35-GTA6 | no licence file | not in the allowed licence set |
 | GitHub repository | edmundcmchan/forza-horizon-5-fan-pages | no licence file | not in the allowed licence set |
 | GitHub repository | elizaelcezar/auracar | no licence file | not in the allowed licence set |
@@ -132,6 +134,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | gilroymenezes-github/f150-viewer | no licence file | not in the allowed licence set |
 | GitHub repository | hibbes/Sternwarte-451 | gpl-3.0 | not in the allowed licence set |
 | GitHub repository | hungvietdo/lexus-rx | no licence file | not in the allowed licence set |
+| GitHub repository | imomin4drongkol-hub/proton-saga-maintenance-app | no licence file | not in the allowed licence set |
 | GitHub repository | j-necas/ioniq-calc | no licence file | not in the allowed licence set |
 | GitHub repository | jedbenslama/halaland | no licence file | not in the allowed licence set |
 | GitHub repository | junoh-moon/mazda-nd-cluster-fuel-unit-kml | noassertion | not in the allowed licence set |
@@ -164,6 +167,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | pan51/landcruiser-idle-up | no licence file | not in the allowed licence set |
 | GitHub repository | perjoa-ux/Smed-OBD | no licence file | not in the allowed licence set |
 | GitHub repository | phummy1337/svr-watch | no licence file | not in the allowed licence set |
+| GitHub repository | pirnporb-eng/my-saga | gpl-3.0 | not in the allowed licence set |
 | GitHub repository | pzn9527/q50-dash | no licence file | not in the allowed licence set |
 | GitHub repository | qualia-poiesis/audi-a4-avant-2009-silver | noassertion | not in the allowed licence set |
 | GitHub repository | raja-yami/intent-clarifier | no licence file | not in the allowed licence set |
@@ -196,7 +200,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | time4cs/mercedes-ntg6-hu6-research | no licence file | not in the allowed licence set |
 | GitHub repository | user2047/Senior-Research-Project | no licence file | not in the allowed licence set |
 | GitHub repository | wargaelanor/leafapp | no licence file | not in the allowed licence set |
-| GitHub repository | yuschkof/HondaTrip | no licence file | not in the allowed licence set |
+| GitHub repository | wyu6609/ford_unreal_engine | no licence file | not in the allowed licence set |
 | Hugging Face dataset | Grandmasterhaile/Text-to-3D-Vehicles | no licence tag | not in the allowed licence set |
 | Hugging Face dataset | MisterMango23/mclaren_720s_dataset | artistic-2.0 | not in the allowed licence set |
 | Hugging Face dataset | Waiders/gtav-vehicles-3d | no licence tag | not in the allowed licence set |
@@ -217,6 +221,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | Sketchfab model | 2013 Ferrari 458 Italia | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2017 Jaguar F-Type R Convertible | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | Bugatti Chiron Mansory | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
+| Sketchfab model | BMW Style 406 wheel (unofficial) | Free Standard | licence label not in the allowed set |
 | Sketchfab model | Nissan GTRs - Max (NFS Most Wanted BMW Version) | Free Standard | licence label not in the allowed set |
 | Sketchfab model | 2013 Mercedes-Benz C63 AMG Coupe Black Series | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | Gmc Sierra Work Truck | CC Attribution-NonCommercial | licence label not in the allowed set |
@@ -375,8 +380,10 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | Sketchfab model | 2007 Mazda Mazdaspeed 3 | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | Honda NSX (NC1) | Free Standard | licence label not in the allowed set |
 | Sketchfab model | 2015 Mazda MX-5 | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
+| Sketchfab model | 2006 Subaru Impreza WRX STi | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2016 Jaguar F-Type SVR Coupe | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2019 Nissan Altima | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
+| Sketchfab model | Camburg 2.5 inch spring kit | Free Standard | licence label not in the allowed set |
 | Sketchfab model | 2023 Nissan Leaf SV Plus | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2014 Ferrari 458 Speciale | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |
 | Sketchfab model | 2013 Equipped Jeep Wrangler Unlimited Rubicon | CC Attribution-NonCommercial-ShareAlike | licence label not in the allowed set |

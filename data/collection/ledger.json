@@ -10,19 +10,19 @@
     "generations": 819,
     "vehicles": 819,
     "catalog_vehicles": 96,
-    "images": 504,
-    "glb_models": 316,
-    "vehicles_with_images": 314,
-    "vehicles_with_glb": 316,
-    "vehicles_with_both": 222,
-    "vehicles_with_neither": 411,
-    "complete_vehicles_verified": 316,
+    "images": 516,
+    "glb_models": 328,
+    "vehicles_with_images": 326,
+    "vehicles_with_glb": 328,
+    "vehicles_with_both": 234,
+    "vehicles_with_neither": 399,
+    "complete_vehicles_verified": 328,
     "rejected_incomplete_models": 1,
     "resolved_rejections": 17,
-    "image_bytes": 85887509,
-    "glb_bytes": 431682308,
+    "image_bytes": 86020999,
+    "glb_bytes": 454422024,
     "real_photographs": 285,
-    "preview_images": 219,
+    "preview_images": 231,
     "vehicles_with_real_photographs": 95,
     "catalog_vehicles_with_photographs": 95,
     "catalog_vehicles_with_glb": 3,
@@ -32,7 +32,7 @@
   },
   "sources": {
     "wikimedia_commons": {
-      "searched": 225,
+      "searched": 227,
       "candidates": 307,
       "acquired": 285,
       "rejected_licence": 19,
@@ -43,60 +43,60 @@
       "bytes": 82646015
     },
     "repository_complete_vehicles": {
-      "considered": 12862,
+      "considered": 13571,
       "copied": 95,
-      "skipped_existing": 3362,
-      "skipped_too_large": 36,
+      "skipped_existing": 3661,
+      "skipped_too_large": 38,
       "rejected_incomplete_model": 0,
       "bytes": 23660408
     },
     "mint_free_3d_models": {
-      "considered": 2005,
-      "downloaded": 204,
+      "considered": 2221,
+      "downloaded": 216,
       "failed": 0,
       "rejected_incomplete_model": 0,
-      "bytes": 387990256
+      "bytes": 410729972
     },
     "github_discovered_vehicles": {
-      "search_queries": 1288,
-      "repositories": 1695,
-      "considered": 69,
+      "search_queries": 1411,
+      "repositories": 1860,
+      "considered": 71,
       "downloaded": 17,
       "partial_vehicles": 9,
       "converted_from_gltf": 0,
       "rejected_part": 546,
       "rejected_irrelevant": 12,
-      "rejected_licence": 12,
+      "rejected_licence": 14,
       "rejected_incomplete_model": 18,
       "skipped_existing": 1,
       "skipped_duplicate": 24,
       "skipped_too_large": 2,
-      "skipped_cached": 943,
-      "failed": 63,
+      "skipped_cached": 1048,
+      "failed": 71,
       "bytes": 20473636
     },
     "huggingface_datasets": {
-      "search_queries": 496,
-      "datasets": 166,
+      "search_queries": 535,
+      "datasets": 177,
       "considered": 0,
       "downloaded": 0,
       "partial_vehicles": 0,
       "converted_from_gltf": 0,
       "rejected_part": 0,
       "rejected_irrelevant": 0,
-      "rejected_licence": 63,
+      "rejected_licence": 66,
       "rejected_incomplete_model": 0,
       "skipped_existing": 0,
       "skipped_duplicate": 0,
       "skipped_too_large": 0,
-      "skipped_cached": 21,
-      "skipped_gated": 63,
+      "skipped_cached": 24,
+      "skipped_gated": 67,
       "failed": 0,
       "bytes": 0
     },
     "sketchfab_discovered": {
-      "search_queries": 1200,
-      "models_recorded": 446,
+      "search_queries": 1299,
+      "models_recorded": 449,
       "compatible_licence_models": 248,
       "downloaded": 0,
       "converted_from_gltf": 0,
@@ -358,6 +358,20 @@
       "recovered_glbs": 0,
       "converted_from_gltf": 0,
       "bytes": 20946160
+    },
+    {
+      "run_id": "52461225399",
+      "date": "2026-12-29",
+      "images": 0,
+      "repository_glbs": 0,
+      "release_glbs": 12,
+      "github_glbs": 0,
+      "huggingface_glbs": 0,
+      "sketchfab_glbs": 0,
+      "partial_glbs": 0,
+      "recovered_glbs": 0,
+      "converted_from_gltf": 0,
+      "bytes": 22739716
     }
   ],
   "vehicles": {
@@ -20531,8 +20545,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Station-Wagon/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Station-Wagon/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "45b0fab17141a4d83adc8fb1a7a962be49a99a9e15ecbf141699b233fd7bd4bc",
+          "bytes": 9824,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/electric-station-wagon",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-station-wagon.glb",
+          "acquired_on": "2026-12-29",
+          "run_id": "52461225399"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Station-Wagon/unspecified/3d/mint-originals-Electric-Station-Wagon.glb",
+        "sha256": "f6e47b26df67858df542eb11a59fa21c5a1598965a72b028f7ac1f22e7e39e90",
+        "bytes": 1708084,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19106,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-STATION-WAGON",
+        "source_url": "https://mint.gg/free-3d-models/electric-station-wagon",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-station-wagon.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Electric_Station_Wagon_MintAI/metadata.json",
+        "acquired_on": "2026-12-29",
+        "run_id": "52461225399"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Station-Wagon/unspecified/metadata.json"
     },
     "mint-originals-Electric-Taxi-Car": {
@@ -20551,8 +20597,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Taxi-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Taxi-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "2a4294be551c4d9973e2447ebb0bc12620d0259c54150a6e30f8abe7a0e61f9b",
+          "bytes": 11390,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/electric-taxi-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-taxi-car.glb",
+          "acquired_on": "2026-12-29",
+          "run_id": "52461225399"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Taxi-Car/unspecified/3d/mint-originals-Electric-Taxi-Car.glb",
+        "sha256": "39f2fa356914f190438dfe4bc408b4f8b409516e7a706dd3d8d041367b83440d",
+        "bytes": 1871056,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18984,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-TAXI-CAR",
+        "source_url": "https://mint.gg/free-3d-models/electric-taxi-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/electric-taxi-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Electric_Taxi_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-29",
+        "run_id": "52461225399"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Taxi-Car/unspecified/metadata.json"
     },
     "mint-originals-Enclosed-Cargo-Trailer": {
@@ -20571,8 +20649,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Enclosed-Cargo-Trailer/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Enclosed-Cargo-Trailer/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "f359ce54a995bd379a7f7366b23a2c9e0df439b3e5c5ce817e526d4d8efe674b",
+          "bytes": 6486,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/enclosed-cargo-trailer",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/enclosed-cargo-trailer.glb",
+          "acquired_on": "2026-12-29",
+          "run_id": "52461225399"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Enclosed-Cargo-Trailer/unspecified/3d/mint-originals-Enclosed-Cargo-Trailer.glb",
+        "sha256": "93f372b9cf799eda5fe52a07f97d44be992b0d8b65fe1bce30efd607309ec05f",
+        "bytes": 1758032,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19512,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ENCLOSED-CARGO-TRAILER",
+        "source_url": "https://mint.gg/free-3d-models/enclosed-cargo-trailer",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/enclosed-cargo-trailer.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Enclosed_Cargo_Trailer_MintAI/metadata.json",
+        "acquired_on": "2026-12-29",
+        "run_id": "52461225399"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Enclosed-Cargo-Trailer/unspecified/metadata.json"
     },
     "mint-originals-Engine-Hoist-Crane": {
@@ -20591,8 +20701,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Engine-Hoist-Crane/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Engine-Hoist-Crane/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "018db8e337b9449a6cbe36ee2e498ed088c3c1ff89ebc4d9b748f8c9049d13cd",
+          "bytes": 9562,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/engine-hoist-crane",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/engine-hoist-crane.glb",
+          "acquired_on": "2026-12-29",
+          "run_id": "52461225399"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Engine-Hoist-Crane/unspecified/3d/mint-originals-Engine-Hoist-Crane.glb",
+        "sha256": "2e558a02c6e40ab8912a535dec25f70025b4eb53aa684c0c5ad883dec705a2e7",
+        "bytes": 1947420,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19286,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-ENGINE-HOIST-CRANE",
+        "source_url": "https://mint.gg/free-3d-models/engine-hoist-crane",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/engine-hoist-crane.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Engine_Hoist_Crane_MintAI/metadata.json",
+        "acquired_on": "2026-12-29",
+        "run_id": "52461225399"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Engine-Hoist-Crane/unspecified/metadata.json"
     },
     "mint-originals-European-Police-Car": {
@@ -20611,8 +20753,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/European-Police-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/European-Police-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "dc43fc5dbda2e9c52e54394dd00809804a994437a803acd7280d9b3f679f81ef",
+          "bytes": 14626,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/european-police-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/european-police-car.glb",
+          "acquired_on": "2026-12-29",
+          "run_id": "52461225399"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/European-Police-Car/unspecified/3d/mint-originals-European-Police-Car.glb",
+        "sha256": "af304a6dc5b61c27564a08b6da1db000b90f36e8c6b1a433a1e70a743fe0e2d6",
+        "bytes": 1979328,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18858,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-EUROPEAN-POLICE-CAR",
+        "source_url": "https://mint.gg/free-3d-models/european-police-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/european-police-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/European_Police_Car_MintAI/metadata.json",
+        "acquired_on": "2026-12-29",
+        "run_id": "52461225399"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/European-Police-Car/unspecified/metadata.json"
     },
     "mint-originals-Fairground-Bumper-Car": {
@@ -20683,8 +20857,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Farm-Pickup-Truck/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Farm-Pickup-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "15ef6793013432f1452681bba473599b21946e76487b8948153fbe498703e298",
+          "bytes": 10880,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/farm-pickup-truck",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/farm-pickup-truck.glb",
+          "acquired_on": "2026-12-29",
+          "run_id": "52461225399"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Farm-Pickup-Truck/unspecified/3d/mint-originals-Farm-Pickup-Truck.glb",
+        "sha256": "8f62f5eed70ccd2099e2280276a90c153ff7aa5a68787dd6424ff5a984c3e4a6",
+        "bytes": 2445168,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19558,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-FARM-PICKUP-TRUCK",
+        "source_url": "https://mint.gg/free-3d-models/farm-pickup-truck",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/farm-pickup-truck.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Farm_Pickup_Truck_MintAI/metadata.json",
+        "acquired_on": "2026-12-29",
+        "run_id": "52461225399"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Farm-Pickup-Truck/unspecified/metadata.json"
     },
     "mint-originals-Farm-Plow": {
@@ -20703,8 +20909,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Farm-Plow/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Farm-Plow/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "190532ae07e3872ecdadc412fd9d6b49a02168de965f155a2c88aa9505c15de8",
+          "bytes": 10062,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/farm-plow",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/farm-plow.glb",
+          "acquired_on": "2026-12-29",
+          "run_id": "52461225399"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Farm-Plow/unspecified/3d/mint-originals-Farm-Plow.glb",
+        "sha256": "b89444f9d5cd8b3c5c267ed3fd14fad80d051cb8d445c6949c145773292a9b1f",
+        "bytes": 1994264,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19296,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-FARM-PLOW",
+        "source_url": "https://mint.gg/free-3d-models/farm-plow",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/farm-plow.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Farm_Plow_MintAI/metadata.json",
+        "acquired_on": "2026-12-29",
+        "run_id": "52461225399"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Farm-Plow/unspecified/metadata.json"
     },
     "mint-originals-Farm-Tipping-Trailer": {
@@ -20723,8 +20961,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Farm-Tipping-Trailer/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Farm-Tipping-Trailer/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "d8238e89f28cc6ed64a89e6dd9348a775226a5a7b3ca54cdefdb50a1d70d7b1c",
+          "bytes": 12468,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/farm-tipping-trailer",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/farm-tipping-trailer.glb",
+          "acquired_on": "2026-12-29",
+          "run_id": "52461225399"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Farm-Tipping-Trailer/unspecified/3d/mint-originals-Farm-Tipping-Trailer.glb",
+        "sha256": "e23906eff313329225394c1b4efc7267b8d87fcb5f96fea912b78e95c9216ffb",
+        "bytes": 2246688,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18724,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-FARM-TIPPING-TRAILER",
+        "source_url": "https://mint.gg/free-3d-models/farm-tipping-trailer",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/farm-tipping-trailer.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Farm_Tipping_Trailer_MintAI/metadata.json",
+        "acquired_on": "2026-12-29",
+        "run_id": "52461225399"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Farm-Tipping-Trailer/unspecified/metadata.json"
     },
     "mint-originals-Fifth-Wheel-Trailer": {
@@ -20743,8 +21013,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fifth-Wheel-Trailer/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fifth-Wheel-Trailer/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "04de22ec0c88176cd8766534d6750f4e0ccb9661853db379fb7c25a933c59dac",
+          "bytes": 9132,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/fifth-wheel-trailer",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/fifth-wheel-trailer.glb",
+          "acquired_on": "2026-12-29",
+          "run_id": "52461225399"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fifth-Wheel-Trailer/unspecified/3d/mint-originals-Fifth-Wheel-Trailer.glb",
+        "sha256": "35c4f6f4fe59ff654548f7b2091e9647dc57a3f651b6c37018756b86d8a897d5",
+        "bytes": 2225528,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19864,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-FIFTH-WHEEL-TRAILER",
+        "source_url": "https://mint.gg/free-3d-models/fifth-wheel-trailer",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/fifth-wheel-trailer.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Fifth_Wheel_Trailer_MintAI/metadata.json",
+        "acquired_on": "2026-12-29",
+        "run_id": "52461225399"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fifth-Wheel-Trailer/unspecified/metadata.json"
     },
     "mint-originals-Fire-Chief-SUV": {
@@ -20763,8 +21065,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fire-Chief-SUV/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fire-Chief-SUV/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "18f146ea0eea62deb9badd6c100f8a60797a8330717dc0fdb82f00af0b19e0f9",
+          "bytes": 13202,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/fire-chief-suv",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/fire-chief-suv.glb",
+          "acquired_on": "2026-12-29",
+          "run_id": "52461225399"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fire-Chief-SUV/unspecified/3d/mint-originals-Fire-Chief-SUV.glb",
+        "sha256": "f49c3d846770da3f98e62d893f40ebc932d2e543de879a3d6f29bbd7a88631c1",
+        "bytes": 1864744,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18592,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-FIRE-CHIEF-SUV",
+        "source_url": "https://mint.gg/free-3d-models/fire-chief-suv",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/fire-chief-suv.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Fire_Chief_SUV_MintAI/metadata.json",
+        "acquired_on": "2026-12-29",
+        "run_id": "52461225399"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fire-Chief-SUV/unspecified/metadata.json"
     },
     "mint-originals-Fire-Tanker-Truck": {
@@ -20783,8 +21117,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fire-Tanker-Truck/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fire-Tanker-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "fd6fbe820b76bf3f049dfdef0cd4cbedc5f81ca02e90b5638569d202fa4f5a30",
+          "bytes": 16248,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/fire-tanker-truck",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/fire-tanker-truck.glb",
+          "acquired_on": "2026-12-29",
+          "run_id": "52461225399"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fire-Tanker-Truck/unspecified/3d/mint-originals-Fire-Tanker-Truck.glb",
+        "sha256": "dc6bb47d7342c122857c92fe22d420a586031da547b96014ca20d9821e5761be",
+        "bytes": 2472528,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19430,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-FIRE-TANKER-TRUCK",
+        "source_url": "https://mint.gg/free-3d-models/fire-tanker-truck",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/fire-tanker-truck.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Fire_Tanker_Truck_MintAI/metadata.json",
+        "acquired_on": "2026-12-29",
+        "run_id": "52461225399"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fire-Tanker-Truck/unspecified/metadata.json"
     },
     "mint-originals-Flatbed-Delivery-Van": {
@@ -20803,8 +21169,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Flatbed-Delivery-Van/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Flatbed-Delivery-Van/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "5042172d97a0b51a9c72c033d69aa475e123a404c49d012fb0728f1022864890",
+          "bytes": 9610,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/flatbed-delivery-van",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/flatbed-delivery-van.glb",
+          "acquired_on": "2026-12-29",
+          "run_id": "52461225399"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Flatbed-Delivery-Van/unspecified/3d/mint-originals-Flatbed-Delivery-Van.glb",
+        "sha256": "7228c05b999b72649d881317bc9c09b72e07a53965ed608a7d05f7e0ca125e3d",
+        "bytes": 226876,
+        "nodes": 5,
+        "meshes": 5,
+        "triangles": 2574,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-FLATBED-DELIVERY-VAN",
+        "source_url": "https://mint.gg/free-3d-models/flatbed-delivery-van",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/flatbed-delivery-van.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Flatbed_Delivery_Van_MintAI/metadata.json",
+        "acquired_on": "2026-12-29",
+        "run_id": "52461225399"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Flatbed-Delivery-Van/unspecified/metadata.json"
     },
     "mint-originals-Flatbed-Hauler": {
@@ -31793,6 +32191,46 @@
     {
       "stage": "github_tree",
       "repository": "calernhendrix-afk/used-cars-near-me",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "PIETROCHAVES9B/ferrari-488-gtb",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "Seirgueil/f488",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "alexisi7973/fiche-technique-de-Lamborghini-Hurac-n.com",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "bagasnugroho179-ux/mclaren-720s",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "calvinsam2023/Volvo-XC90",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "calernhendrix-afk/used-cars-near-me",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "Acura01NSX/Acura01NSX",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "rkeskin/LSTM-GRU-Fuel-consumption-Vehicle-emission-prediction",
       "error": "HTTPError: HTTP Error 409: Conflict"
     }
   ]

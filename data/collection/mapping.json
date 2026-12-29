@@ -3,11 +3,11 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py",
   "note": "Verified asset-to-vehicle mapping of the complete GLB collection. Every complete GLB is listed once with the vehicle it belongs to and the basis of that match: 'catalog_identity' or 'source_name_brand_and_model_tokens' (a catalog vehicle matched on its brand and model tokens in the source's own name), or 'source_asset_identity' (a vehicle whose identity comes from the source asset itself, not from the curated catalog). A catalog match is a production vehicle; every other complete GLB is a generic vehicle. No GLB is assigned on one weak word.",
   "counts": {
-    "glb_records": 316,
+    "glb_records": 328,
     "catalog_glb_records": 3,
     "production_vehicle_glbs": 3,
-    "generic_vehicle_glbs": 313,
-    "unmatched_catalog_glbs": 313,
+    "generic_vehicle_glbs": 325,
+    "unmatched_catalog_glbs": 325,
     "catalog_vehicles": 96,
     "catalog_vehicles_with_glb": 3,
     "catalog_vehicles_without_glb": 93,
@@ -9084,6 +9084,156 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-Electric-Station-Wagon",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Station Wagon",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Station-Wagon/unspecified/3d/mint-originals-Electric-Station-Wagon.glb",
+        "sha256": "f6e47b26df67858df542eb11a59fa21c5a1598965a72b028f7ac1f22e7e39e90",
+        "bytes": 1708084,
+        "triangles": 19106,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-station-wagon",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-STATION-WAGON"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-station-wagon",
+          "asset: G3D-MINT-VEH-ELECTRIC-STATION-WAGON",
+          "identity: Mint originals (AI-generated vehicles) Electric Station Wagon (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Taxi-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Taxi Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Taxi-Car/unspecified/3d/mint-originals-Electric-Taxi-Car.glb",
+        "sha256": "39f2fa356914f190438dfe4bc408b4f8b409516e7a706dd3d8d041367b83440d",
+        "bytes": 1871056,
+        "triangles": 18984,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-taxi-car",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-TAXI-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-taxi-car",
+          "asset: G3D-MINT-VEH-ELECTRIC-TAXI-CAR",
+          "identity: Mint originals (AI-generated vehicles) Electric Taxi Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Enclosed-Cargo-Trailer",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Enclosed Cargo Trailer",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Enclosed-Cargo-Trailer/unspecified/3d/mint-originals-Enclosed-Cargo-Trailer.glb",
+        "sha256": "93f372b9cf799eda5fe52a07f97d44be992b0d8b65fe1bce30efd607309ec05f",
+        "bytes": 1758032,
+        "triangles": 19512,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/enclosed-cargo-trailer",
+        "asset_id": "G3D-MINT-VEH-ENCLOSED-CARGO-TRAILER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/enclosed-cargo-trailer",
+          "asset: G3D-MINT-VEH-ENCLOSED-CARGO-TRAILER",
+          "identity: Mint originals (AI-generated vehicles) Enclosed Cargo Trailer (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Engine-Hoist-Crane",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Engine Hoist Crane",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Engine-Hoist-Crane/unspecified/3d/mint-originals-Engine-Hoist-Crane.glb",
+        "sha256": "2e558a02c6e40ab8912a535dec25f70025b4eb53aa684c0c5ad883dec705a2e7",
+        "bytes": 1947420,
+        "triangles": 19286,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/engine-hoist-crane",
+        "asset_id": "G3D-MINT-VEH-ENGINE-HOIST-CRANE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/engine-hoist-crane",
+          "asset: G3D-MINT-VEH-ENGINE-HOIST-CRANE",
+          "identity: Mint originals (AI-generated vehicles) Engine Hoist Crane (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-European-Police-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "European Police Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/European-Police-Car/unspecified/3d/mint-originals-European-Police-Car.glb",
+        "sha256": "af304a6dc5b61c27564a08b6da1db000b90f36e8c6b1a433a1e70a743fe0e2d6",
+        "bytes": 1979328,
+        "triangles": 18858,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/european-police-car",
+        "asset_id": "G3D-MINT-VEH-EUROPEAN-POLICE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/european-police-car",
+          "asset: G3D-MINT-VEH-EUROPEAN-POLICE-CAR",
+          "identity: Mint originals (AI-generated vehicles) European Police Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-Fairground-Bumper-Car",
       "catalog_vehicle": false,
       "asset_class": "generic_vehicle",
@@ -9110,6 +9260,216 @@
           "source url: https://mint.gg/free-3d-models/fairground-bumper-car",
           "asset: G3D-MINT-VEH-FAIRGROUND-BUMPER-CAR",
           "identity: Mint originals (AI-generated vehicles) Fairground Bumper Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Farm-Pickup-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Farm Pickup Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Farm-Pickup-Truck/unspecified/3d/mint-originals-Farm-Pickup-Truck.glb",
+        "sha256": "8f62f5eed70ccd2099e2280276a90c153ff7aa5a68787dd6424ff5a984c3e4a6",
+        "bytes": 2445168,
+        "triangles": 19558,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/farm-pickup-truck",
+        "asset_id": "G3D-MINT-VEH-FARM-PICKUP-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/farm-pickup-truck",
+          "asset: G3D-MINT-VEH-FARM-PICKUP-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Farm Pickup Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Farm-Plow",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Farm Plow",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Farm-Plow/unspecified/3d/mint-originals-Farm-Plow.glb",
+        "sha256": "b89444f9d5cd8b3c5c267ed3fd14fad80d051cb8d445c6949c145773292a9b1f",
+        "bytes": 1994264,
+        "triangles": 19296,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/farm-plow",
+        "asset_id": "G3D-MINT-VEH-FARM-PLOW"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/farm-plow",
+          "asset: G3D-MINT-VEH-FARM-PLOW",
+          "identity: Mint originals (AI-generated vehicles) Farm Plow (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Farm-Tipping-Trailer",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Farm Tipping Trailer",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Farm-Tipping-Trailer/unspecified/3d/mint-originals-Farm-Tipping-Trailer.glb",
+        "sha256": "e23906eff313329225394c1b4efc7267b8d87fcb5f96fea912b78e95c9216ffb",
+        "bytes": 2246688,
+        "triangles": 18724,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/farm-tipping-trailer",
+        "asset_id": "G3D-MINT-VEH-FARM-TIPPING-TRAILER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/farm-tipping-trailer",
+          "asset: G3D-MINT-VEH-FARM-TIPPING-TRAILER",
+          "identity: Mint originals (AI-generated vehicles) Farm Tipping Trailer (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Fifth-Wheel-Trailer",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Fifth Wheel Trailer",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fifth-Wheel-Trailer/unspecified/3d/mint-originals-Fifth-Wheel-Trailer.glb",
+        "sha256": "35c4f6f4fe59ff654548f7b2091e9647dc57a3f651b6c37018756b86d8a897d5",
+        "bytes": 2225528,
+        "triangles": 19864,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/fifth-wheel-trailer",
+        "asset_id": "G3D-MINT-VEH-FIFTH-WHEEL-TRAILER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/fifth-wheel-trailer",
+          "asset: G3D-MINT-VEH-FIFTH-WHEEL-TRAILER",
+          "identity: Mint originals (AI-generated vehicles) Fifth Wheel Trailer (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Fire-Chief-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Fire Chief SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fire-Chief-SUV/unspecified/3d/mint-originals-Fire-Chief-SUV.glb",
+        "sha256": "f49c3d846770da3f98e62d893f40ebc932d2e543de879a3d6f29bbd7a88631c1",
+        "bytes": 1864744,
+        "triangles": 18592,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/fire-chief-suv",
+        "asset_id": "G3D-MINT-VEH-FIRE-CHIEF-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/fire-chief-suv",
+          "asset: G3D-MINT-VEH-FIRE-CHIEF-SUV",
+          "identity: Mint originals (AI-generated vehicles) Fire Chief SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Fire-Tanker-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Fire Tanker Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fire-Tanker-Truck/unspecified/3d/mint-originals-Fire-Tanker-Truck.glb",
+        "sha256": "dc6bb47d7342c122857c92fe22d420a586031da547b96014ca20d9821e5761be",
+        "bytes": 2472528,
+        "triangles": 19430,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/fire-tanker-truck",
+        "asset_id": "G3D-MINT-VEH-FIRE-TANKER-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/fire-tanker-truck",
+          "asset: G3D-MINT-VEH-FIRE-TANKER-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Fire Tanker Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Flatbed-Delivery-Van",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Flatbed Delivery Van",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Flatbed-Delivery-Van/unspecified/3d/mint-originals-Flatbed-Delivery-Van.glb",
+        "sha256": "7228c05b999b72649d881317bc9c09b72e07a53965ed608a7d05f7e0ca125e3d",
+        "bytes": 226876,
+        "triangles": 2574,
+        "meshes": 5,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/flatbed-delivery-van",
+        "asset_id": "G3D-MINT-VEH-FLATBED-DELIVERY-VAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/flatbed-delivery-van",
+          "asset: G3D-MINT-VEH-FLATBED-DELIVERY-VAN",
+          "identity: Mint originals (AI-generated vehicles) Flatbed Delivery Van (from the source asset, not from the catalog)"
         ]
       }
     },
@@ -18614,6 +18974,156 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-Electric-Station-Wagon",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Station Wagon",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Station-Wagon/unspecified/3d/mint-originals-Electric-Station-Wagon.glb",
+        "sha256": "f6e47b26df67858df542eb11a59fa21c5a1598965a72b028f7ac1f22e7e39e90",
+        "bytes": 1708084,
+        "triangles": 19106,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-station-wagon",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-STATION-WAGON"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-station-wagon",
+          "asset: G3D-MINT-VEH-ELECTRIC-STATION-WAGON",
+          "identity: Mint originals (AI-generated vehicles) Electric Station Wagon (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Electric-Taxi-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Electric Taxi Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Electric-Taxi-Car/unspecified/3d/mint-originals-Electric-Taxi-Car.glb",
+        "sha256": "39f2fa356914f190438dfe4bc408b4f8b409516e7a706dd3d8d041367b83440d",
+        "bytes": 1871056,
+        "triangles": 18984,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/electric-taxi-car",
+        "asset_id": "G3D-MINT-VEH-ELECTRIC-TAXI-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/electric-taxi-car",
+          "asset: G3D-MINT-VEH-ELECTRIC-TAXI-CAR",
+          "identity: Mint originals (AI-generated vehicles) Electric Taxi Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Enclosed-Cargo-Trailer",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Enclosed Cargo Trailer",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Enclosed-Cargo-Trailer/unspecified/3d/mint-originals-Enclosed-Cargo-Trailer.glb",
+        "sha256": "93f372b9cf799eda5fe52a07f97d44be992b0d8b65fe1bce30efd607309ec05f",
+        "bytes": 1758032,
+        "triangles": 19512,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/enclosed-cargo-trailer",
+        "asset_id": "G3D-MINT-VEH-ENCLOSED-CARGO-TRAILER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/enclosed-cargo-trailer",
+          "asset: G3D-MINT-VEH-ENCLOSED-CARGO-TRAILER",
+          "identity: Mint originals (AI-generated vehicles) Enclosed Cargo Trailer (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Engine-Hoist-Crane",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Engine Hoist Crane",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Engine-Hoist-Crane/unspecified/3d/mint-originals-Engine-Hoist-Crane.glb",
+        "sha256": "2e558a02c6e40ab8912a535dec25f70025b4eb53aa684c0c5ad883dec705a2e7",
+        "bytes": 1947420,
+        "triangles": 19286,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/engine-hoist-crane",
+        "asset_id": "G3D-MINT-VEH-ENGINE-HOIST-CRANE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/engine-hoist-crane",
+          "asset: G3D-MINT-VEH-ENGINE-HOIST-CRANE",
+          "identity: Mint originals (AI-generated vehicles) Engine Hoist Crane (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-European-Police-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "European Police Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/European-Police-Car/unspecified/3d/mint-originals-European-Police-Car.glb",
+        "sha256": "af304a6dc5b61c27564a08b6da1db000b90f36e8c6b1a433a1e70a743fe0e2d6",
+        "bytes": 1979328,
+        "triangles": 18858,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/european-police-car",
+        "asset_id": "G3D-MINT-VEH-EUROPEAN-POLICE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/european-police-car",
+          "asset: G3D-MINT-VEH-EUROPEAN-POLICE-CAR",
+          "identity: Mint originals (AI-generated vehicles) European Police Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-Fairground-Bumper-Car",
       "catalog_vehicle": false,
       "asset_class": "generic_vehicle",
@@ -18640,6 +19150,216 @@
           "source url: https://mint.gg/free-3d-models/fairground-bumper-car",
           "asset: G3D-MINT-VEH-FAIRGROUND-BUMPER-CAR",
           "identity: Mint originals (AI-generated vehicles) Fairground Bumper Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Farm-Pickup-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Farm Pickup Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Farm-Pickup-Truck/unspecified/3d/mint-originals-Farm-Pickup-Truck.glb",
+        "sha256": "8f62f5eed70ccd2099e2280276a90c153ff7aa5a68787dd6424ff5a984c3e4a6",
+        "bytes": 2445168,
+        "triangles": 19558,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/farm-pickup-truck",
+        "asset_id": "G3D-MINT-VEH-FARM-PICKUP-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/farm-pickup-truck",
+          "asset: G3D-MINT-VEH-FARM-PICKUP-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Farm Pickup Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Farm-Plow",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Farm Plow",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Farm-Plow/unspecified/3d/mint-originals-Farm-Plow.glb",
+        "sha256": "b89444f9d5cd8b3c5c267ed3fd14fad80d051cb8d445c6949c145773292a9b1f",
+        "bytes": 1994264,
+        "triangles": 19296,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/farm-plow",
+        "asset_id": "G3D-MINT-VEH-FARM-PLOW"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/farm-plow",
+          "asset: G3D-MINT-VEH-FARM-PLOW",
+          "identity: Mint originals (AI-generated vehicles) Farm Plow (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Farm-Tipping-Trailer",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Farm Tipping Trailer",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Farm-Tipping-Trailer/unspecified/3d/mint-originals-Farm-Tipping-Trailer.glb",
+        "sha256": "e23906eff313329225394c1b4efc7267b8d87fcb5f96fea912b78e95c9216ffb",
+        "bytes": 2246688,
+        "triangles": 18724,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/farm-tipping-trailer",
+        "asset_id": "G3D-MINT-VEH-FARM-TIPPING-TRAILER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/farm-tipping-trailer",
+          "asset: G3D-MINT-VEH-FARM-TIPPING-TRAILER",
+          "identity: Mint originals (AI-generated vehicles) Farm Tipping Trailer (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Fifth-Wheel-Trailer",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Fifth Wheel Trailer",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fifth-Wheel-Trailer/unspecified/3d/mint-originals-Fifth-Wheel-Trailer.glb",
+        "sha256": "35c4f6f4fe59ff654548f7b2091e9647dc57a3f651b6c37018756b86d8a897d5",
+        "bytes": 2225528,
+        "triangles": 19864,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/fifth-wheel-trailer",
+        "asset_id": "G3D-MINT-VEH-FIFTH-WHEEL-TRAILER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/fifth-wheel-trailer",
+          "asset: G3D-MINT-VEH-FIFTH-WHEEL-TRAILER",
+          "identity: Mint originals (AI-generated vehicles) Fifth Wheel Trailer (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Fire-Chief-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Fire Chief SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fire-Chief-SUV/unspecified/3d/mint-originals-Fire-Chief-SUV.glb",
+        "sha256": "f49c3d846770da3f98e62d893f40ebc932d2e543de879a3d6f29bbd7a88631c1",
+        "bytes": 1864744,
+        "triangles": 18592,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/fire-chief-suv",
+        "asset_id": "G3D-MINT-VEH-FIRE-CHIEF-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/fire-chief-suv",
+          "asset: G3D-MINT-VEH-FIRE-CHIEF-SUV",
+          "identity: Mint originals (AI-generated vehicles) Fire Chief SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Fire-Tanker-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Fire Tanker Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fire-Tanker-Truck/unspecified/3d/mint-originals-Fire-Tanker-Truck.glb",
+        "sha256": "dc6bb47d7342c122857c92fe22d420a586031da547b96014ca20d9821e5761be",
+        "bytes": 2472528,
+        "triangles": 19430,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/fire-tanker-truck",
+        "asset_id": "G3D-MINT-VEH-FIRE-TANKER-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/fire-tanker-truck",
+          "asset: G3D-MINT-VEH-FIRE-TANKER-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Fire Tanker Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Flatbed-Delivery-Van",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Flatbed Delivery Van",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Flatbed-Delivery-Van/unspecified/3d/mint-originals-Flatbed-Delivery-Van.glb",
+        "sha256": "7228c05b999b72649d881317bc9c09b72e07a53965ed608a7d05f7e0ca125e3d",
+        "bytes": 226876,
+        "triangles": 2574,
+        "meshes": 5,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/flatbed-delivery-van",
+        "asset_id": "G3D-MINT-VEH-FLATBED-DELIVERY-VAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/flatbed-delivery-van",
+          "asset: G3D-MINT-VEH-FLATBED-DELIVERY-VAN",
+          "identity: Mint originals (AI-generated vehicles) Flatbed Delivery Van (from the source asset, not from the catalog)"
         ]
       }
     },
