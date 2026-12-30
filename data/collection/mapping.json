@@ -3,11 +3,11 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py",
   "note": "Verified asset-to-vehicle mapping of the complete GLB collection. Every complete GLB is listed once with the vehicle it belongs to and the basis of that match: 'catalog_identity' or 'source_name_brand_and_model_tokens' (a catalog vehicle matched on its brand and model tokens in the source's own name), or 'source_asset_identity' (a vehicle whose identity comes from the source asset itself, not from the curated catalog). A catalog match is a production vehicle; every other complete GLB is a generic vehicle. No GLB is assigned on one weak word.",
   "counts": {
-    "glb_records": 328,
+    "glb_records": 340,
     "catalog_glb_records": 3,
     "production_vehicle_glbs": 3,
-    "generic_vehicle_glbs": 325,
-    "unmatched_catalog_glbs": 325,
+    "generic_vehicle_glbs": 337,
+    "unmatched_catalog_glbs": 337,
     "catalog_vehicles": 96,
     "catalog_vehicles_with_glb": 3,
     "catalog_vehicles_without_glb": 93,
@@ -9470,6 +9470,366 @@
           "source url: https://mint.gg/free-3d-models/flatbed-delivery-van",
           "asset: G3D-MINT-VEH-FLATBED-DELIVERY-VAN",
           "identity: Mint originals (AI-generated vehicles) Flatbed Delivery Van (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Flatbed-Hauler",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Flatbed Hauler",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Flatbed-Hauler/unspecified/3d/mint-originals-Flatbed-Hauler.glb",
+        "sha256": "4ab5eac97b26cb38bf9c7f1971abf31eab0937ac2e7ae25eb55880519ae67bec",
+        "bytes": 219840,
+        "triangles": 2488,
+        "meshes": 5,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/flatbed-hauler",
+        "asset_id": "G3D-MINT-VEH-FLATBED-HAULER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/flatbed-hauler",
+          "asset: G3D-MINT-VEH-FLATBED-HAULER",
+          "identity: Mint originals (AI-generated vehicles) Flatbed Hauler (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Flatbed-Tow-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Flatbed Tow Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Flatbed-Tow-Truck/unspecified/3d/mint-originals-Flatbed-Tow-Truck.glb",
+        "sha256": "35923b29220e4947c2bc93321e8945e5cc64fca118b3a64a401f7ecaf1e9227b",
+        "bytes": 2385752,
+        "triangles": 19138,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/flatbed-tow-truck",
+        "asset_id": "G3D-MINT-VEH-FLATBED-TOW-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/flatbed-tow-truck",
+          "asset: G3D-MINT-VEH-FLATBED-TOW-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Flatbed Tow Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Flatbed-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Flatbed Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Flatbed-Truck/unspecified/3d/mint-originals-Flatbed-Truck.glb",
+        "sha256": "12e6ff74dd9c93e1741d67d772661edd8fe897a253439a6e9d69e3bb25947579",
+        "bytes": 2091644,
+        "triangles": 19000,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/flatbed-truck",
+        "asset_id": "G3D-MINT-VEH-FLATBED-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/flatbed-truck",
+          "asset: G3D-MINT-VEH-FLATBED-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Flatbed Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Folding-Bicycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Folding Bicycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Folding-Bicycle/unspecified/3d/mint-originals-Folding-Bicycle.glb",
+        "sha256": "800e80b614c8fe52798c771cecdf5283ed244e9e876fd2fac4c41cd1f7ed9247",
+        "bytes": 2136808,
+        "triangles": 18582,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/folding-bicycle",
+        "asset_id": "G3D-MINT-VEH-FOLDING-BICYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/folding-bicycle",
+          "asset: G3D-MINT-VEH-FOLDING-BICYCLE",
+          "identity: Mint originals (AI-generated vehicles) Folding Bicycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Food-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Food Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Food-Truck/unspecified/3d/mint-originals-Food-Truck.glb",
+        "sha256": "e90017568fe50a8a294c11bfb65a6a32fb139ce4f47d04f4abeb9e257f2b58c0",
+        "bytes": 1955236,
+        "triangles": 18592,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/food-truck",
+        "asset_id": "G3D-MINT-VEH-FOOD-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/food-truck",
+          "asset: G3D-MINT-VEH-FOOD-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Food Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Formula-Race-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Formula Race Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Formula-Race-Car/unspecified/3d/mint-originals-Formula-Race-Car.glb",
+        "sha256": "63b49edebd7a023a89d90599007d077cc853ea9dded81a243f97e637aaacc01f",
+        "bytes": 1713188,
+        "triangles": 18402,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/formula-race-car",
+        "asset_id": "G3D-MINT-VEH-FORMULA-RACE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/formula-race-car",
+          "asset: G3D-MINT-VEH-FORMULA-RACE-CAR",
+          "identity: Mint originals (AI-generated vehicles) Formula Race Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Four-Door-Convertible",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Four-Door Convertible",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Four-Door-Convertible/unspecified/3d/mint-originals-Four-Door-Convertible.glb",
+        "sha256": "6e88a6a266cb1d8c1d2698f7f15f4dc0bc3bdc8e424698a92558d01ac475a6fa",
+        "bytes": 2087676,
+        "triangles": 18410,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/four-door-convertible",
+        "asset_id": "G3D-MINT-VEH-FOUR-DOOR-CONVERTIBLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/four-door-convertible",
+          "asset: G3D-MINT-VEH-FOUR-DOOR-CONVERTIBLE",
+          "identity: Mint originals (AI-generated vehicles) Four-Door Convertible (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Four-Door-Fastback-Sedan",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Four-Door Fastback Sedan",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Four-Door-Fastback-Sedan/unspecified/3d/mint-originals-Four-Door-Fastback-Sedan.glb",
+        "sha256": "8a23d3c1e16b6bfbc651ba12ea94618769e494ca5579676f96f525916126128f",
+        "bytes": 1782140,
+        "triangles": 19250,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/four-door-fastback-sedan",
+        "asset_id": "G3D-MINT-VEH-FOUR-DOOR-FASTBACK-SEDAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/four-door-fastback-sedan",
+          "asset: G3D-MINT-VEH-FOUR-DOOR-FASTBACK-SEDAN",
+          "identity: Mint originals (AI-generated vehicles) Four-Door Fastback Sedan (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Four-Door-Soft-Top-4x4",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Four-Door Soft-Top 4x4",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Four-Door-Soft-Top-4x4/unspecified/3d/mint-originals-Four-Door-Soft-Top-4x4.glb",
+        "sha256": "215ffd3688b8b130a5a2d7b4f7e6fd4fd3324e98eacf26b6cde10bb2e91483cc",
+        "bytes": 1773132,
+        "triangles": 19154,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/four-door-soft-top-4x4",
+        "asset_id": "G3D-MINT-VEH-FOUR-DOOR-SOFT-TOP-4X4"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/four-door-soft-top-4x4",
+          "asset: G3D-MINT-VEH-FOUR-DOOR-SOFT-TOP-4X4",
+          "identity: Mint originals (AI-generated vehicles) Four-Door Soft-Top 4x4 (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Front-Loader-Garbage-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Front Loader Garbage Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Front-Loader-Garbage-Truck/unspecified/3d/mint-originals-Front-Loader-Garbage-Truck.glb",
+        "sha256": "66f912fbccf2527278532f75edda75fce24727afd9b49ce6eb346ba1de3b3744",
+        "bytes": 2249708,
+        "triangles": 19712,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/front-loader-garbage-truck",
+        "asset_id": "G3D-MINT-VEH-FRONT-LOADER-GARBAGE-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/front-loader-garbage-truck",
+          "asset: G3D-MINT-VEH-FRONT-LOADER-GARBAGE-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Front Loader Garbage Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Front-Loader-Tractor",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Front Loader Tractor",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Front-Loader-Tractor/unspecified/3d/mint-originals-Front-Loader-Tractor.glb",
+        "sha256": "84a1d01aa24c6896bce0bf72dcfecae1ac3dd43e99e6c583faa54ff7c973bce0",
+        "bytes": 234964,
+        "triangles": 2646,
+        "meshes": 6,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/front-loader-tractor",
+        "asset_id": "G3D-MINT-VEH-FRONT-LOADER-TRACTOR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/front-loader-tractor",
+          "asset: G3D-MINT-VEH-FRONT-LOADER-TRACTOR",
+          "identity: Mint originals (AI-generated vehicles) Front Loader Tractor (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Fuel-Tanker-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Fuel Tanker Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fuel-Tanker-Truck/unspecified/3d/mint-originals-Fuel-Tanker-Truck.glb",
+        "sha256": "811fb967f63ca83b59c5b612ea99ccf6396265b05ef8260795ed31ff1fc28bc3",
+        "bytes": 2184284,
+        "triangles": 19712,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/fuel-tanker-truck",
+        "asset_id": "G3D-MINT-VEH-FUEL-TANKER-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/fuel-tanker-truck",
+          "asset: G3D-MINT-VEH-FUEL-TANKER-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Fuel Tanker Truck (from the source asset, not from the catalog)"
         ]
       }
     },
@@ -19360,6 +19720,366 @@
           "source url: https://mint.gg/free-3d-models/flatbed-delivery-van",
           "asset: G3D-MINT-VEH-FLATBED-DELIVERY-VAN",
           "identity: Mint originals (AI-generated vehicles) Flatbed Delivery Van (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Flatbed-Hauler",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Flatbed Hauler",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Flatbed-Hauler/unspecified/3d/mint-originals-Flatbed-Hauler.glb",
+        "sha256": "4ab5eac97b26cb38bf9c7f1971abf31eab0937ac2e7ae25eb55880519ae67bec",
+        "bytes": 219840,
+        "triangles": 2488,
+        "meshes": 5,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/flatbed-hauler",
+        "asset_id": "G3D-MINT-VEH-FLATBED-HAULER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/flatbed-hauler",
+          "asset: G3D-MINT-VEH-FLATBED-HAULER",
+          "identity: Mint originals (AI-generated vehicles) Flatbed Hauler (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Flatbed-Tow-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Flatbed Tow Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Flatbed-Tow-Truck/unspecified/3d/mint-originals-Flatbed-Tow-Truck.glb",
+        "sha256": "35923b29220e4947c2bc93321e8945e5cc64fca118b3a64a401f7ecaf1e9227b",
+        "bytes": 2385752,
+        "triangles": 19138,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/flatbed-tow-truck",
+        "asset_id": "G3D-MINT-VEH-FLATBED-TOW-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/flatbed-tow-truck",
+          "asset: G3D-MINT-VEH-FLATBED-TOW-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Flatbed Tow Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Flatbed-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Flatbed Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Flatbed-Truck/unspecified/3d/mint-originals-Flatbed-Truck.glb",
+        "sha256": "12e6ff74dd9c93e1741d67d772661edd8fe897a253439a6e9d69e3bb25947579",
+        "bytes": 2091644,
+        "triangles": 19000,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/flatbed-truck",
+        "asset_id": "G3D-MINT-VEH-FLATBED-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/flatbed-truck",
+          "asset: G3D-MINT-VEH-FLATBED-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Flatbed Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Folding-Bicycle",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Folding Bicycle",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Folding-Bicycle/unspecified/3d/mint-originals-Folding-Bicycle.glb",
+        "sha256": "800e80b614c8fe52798c771cecdf5283ed244e9e876fd2fac4c41cd1f7ed9247",
+        "bytes": 2136808,
+        "triangles": 18582,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/folding-bicycle",
+        "asset_id": "G3D-MINT-VEH-FOLDING-BICYCLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/folding-bicycle",
+          "asset: G3D-MINT-VEH-FOLDING-BICYCLE",
+          "identity: Mint originals (AI-generated vehicles) Folding Bicycle (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Food-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Food Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Food-Truck/unspecified/3d/mint-originals-Food-Truck.glb",
+        "sha256": "e90017568fe50a8a294c11bfb65a6a32fb139ce4f47d04f4abeb9e257f2b58c0",
+        "bytes": 1955236,
+        "triangles": 18592,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/food-truck",
+        "asset_id": "G3D-MINT-VEH-FOOD-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/food-truck",
+          "asset: G3D-MINT-VEH-FOOD-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Food Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Formula-Race-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Formula Race Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Formula-Race-Car/unspecified/3d/mint-originals-Formula-Race-Car.glb",
+        "sha256": "63b49edebd7a023a89d90599007d077cc853ea9dded81a243f97e637aaacc01f",
+        "bytes": 1713188,
+        "triangles": 18402,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/formula-race-car",
+        "asset_id": "G3D-MINT-VEH-FORMULA-RACE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/formula-race-car",
+          "asset: G3D-MINT-VEH-FORMULA-RACE-CAR",
+          "identity: Mint originals (AI-generated vehicles) Formula Race Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Four-Door-Convertible",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Four-Door Convertible",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Four-Door-Convertible/unspecified/3d/mint-originals-Four-Door-Convertible.glb",
+        "sha256": "6e88a6a266cb1d8c1d2698f7f15f4dc0bc3bdc8e424698a92558d01ac475a6fa",
+        "bytes": 2087676,
+        "triangles": 18410,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/four-door-convertible",
+        "asset_id": "G3D-MINT-VEH-FOUR-DOOR-CONVERTIBLE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/four-door-convertible",
+          "asset: G3D-MINT-VEH-FOUR-DOOR-CONVERTIBLE",
+          "identity: Mint originals (AI-generated vehicles) Four-Door Convertible (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Four-Door-Fastback-Sedan",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Four-Door Fastback Sedan",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Four-Door-Fastback-Sedan/unspecified/3d/mint-originals-Four-Door-Fastback-Sedan.glb",
+        "sha256": "8a23d3c1e16b6bfbc651ba12ea94618769e494ca5579676f96f525916126128f",
+        "bytes": 1782140,
+        "triangles": 19250,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/four-door-fastback-sedan",
+        "asset_id": "G3D-MINT-VEH-FOUR-DOOR-FASTBACK-SEDAN"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/four-door-fastback-sedan",
+          "asset: G3D-MINT-VEH-FOUR-DOOR-FASTBACK-SEDAN",
+          "identity: Mint originals (AI-generated vehicles) Four-Door Fastback Sedan (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Four-Door-Soft-Top-4x4",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Four-Door Soft-Top 4x4",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Four-Door-Soft-Top-4x4/unspecified/3d/mint-originals-Four-Door-Soft-Top-4x4.glb",
+        "sha256": "215ffd3688b8b130a5a2d7b4f7e6fd4fd3324e98eacf26b6cde10bb2e91483cc",
+        "bytes": 1773132,
+        "triangles": 19154,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/four-door-soft-top-4x4",
+        "asset_id": "G3D-MINT-VEH-FOUR-DOOR-SOFT-TOP-4X4"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/four-door-soft-top-4x4",
+          "asset: G3D-MINT-VEH-FOUR-DOOR-SOFT-TOP-4X4",
+          "identity: Mint originals (AI-generated vehicles) Four-Door Soft-Top 4x4 (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Front-Loader-Garbage-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Front Loader Garbage Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Front-Loader-Garbage-Truck/unspecified/3d/mint-originals-Front-Loader-Garbage-Truck.glb",
+        "sha256": "66f912fbccf2527278532f75edda75fce24727afd9b49ce6eb346ba1de3b3744",
+        "bytes": 2249708,
+        "triangles": 19712,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/front-loader-garbage-truck",
+        "asset_id": "G3D-MINT-VEH-FRONT-LOADER-GARBAGE-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/front-loader-garbage-truck",
+          "asset: G3D-MINT-VEH-FRONT-LOADER-GARBAGE-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Front Loader Garbage Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Front-Loader-Tractor",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Front Loader Tractor",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Front-Loader-Tractor/unspecified/3d/mint-originals-Front-Loader-Tractor.glb",
+        "sha256": "84a1d01aa24c6896bce0bf72dcfecae1ac3dd43e99e6c583faa54ff7c973bce0",
+        "bytes": 234964,
+        "triangles": 2646,
+        "meshes": 6,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/front-loader-tractor",
+        "asset_id": "G3D-MINT-VEH-FRONT-LOADER-TRACTOR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/front-loader-tractor",
+          "asset: G3D-MINT-VEH-FRONT-LOADER-TRACTOR",
+          "identity: Mint originals (AI-generated vehicles) Front Loader Tractor (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Fuel-Tanker-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Fuel Tanker Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Fuel-Tanker-Truck/unspecified/3d/mint-originals-Fuel-Tanker-Truck.glb",
+        "sha256": "811fb967f63ca83b59c5b612ea99ccf6396265b05ef8260795ed31ff1fc28bc3",
+        "bytes": 2184284,
+        "triangles": 19712,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/fuel-tanker-truck",
+        "asset_id": "G3D-MINT-VEH-FUEL-TANKER-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/fuel-tanker-truck",
+          "asset: G3D-MINT-VEH-FUEL-TANKER-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Fuel Tanker Truck (from the source asset, not from the catalog)"
         ]
       }
     },

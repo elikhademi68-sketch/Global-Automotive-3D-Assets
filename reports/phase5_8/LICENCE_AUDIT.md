@@ -16,7 +16,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | Licence | Complete GLBs |
 | --- | --- |
 | CC-BY-4.0 | 4 |
-| CC0-1.0 | 324 |
+| CC0-1.0 | 336 |
 
 ## Rejected on licence
 
@@ -49,6 +49,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | EricTurner3/s550-canbus | no licence file | not in the allowed licence set |
 | GitHub repository | Femton02/bmw-f30-320i-guide | no licence file | not in the allowed licence set |
 | GitHub repository | Flippylolz/bmw-f15-waze-hud | no licence file | not in the allowed licence set |
+| GitHub repository | GargeyTarsekar/mustang-s550-3d | no licence file | not in the allowed licence set |
 | GitHub repository | GideonMire/Koenigsegg-Agera | no licence file | not in the allowed licence set |
 | GitHub repository | GideonMire/Project-Ghost | no licence file | not in the allowed licence set |
 | GitHub repository | Golgory/carrot-ioniq5n-patch | no licence file | not in the allowed licence set |
@@ -119,10 +120,12 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | charwxxxmy/acc_skin_720sgt3evo_cinnamoroll | no licence file | not in the allowed licence set |
 | GitHub repository | chetanpujari5105/mclaren-720s-spider-fury | no licence file | not in the allowed licence set |
 | GitHub repository | chunying/audimux | no licence file | not in the allowed licence set |
+| GitHub repository | daszyp/MIBTouch | no licence file | not in the allowed licence set |
 | GitHub repository | dianakoeki/e208-trajets | no licence file | not in the allowed licence set |
 | GitHub repository | diren89/audi-a4-b9-carplay-anleitung | no licence file | not in the allowed licence set |
 | GitHub repository | dsvipeer/Nissan-GTR-R35-GTA6 | no licence file | not in the allowed licence set |
 | GitHub repository | edmundcmchan/forza-horizon-5-fan-pages | no licence file | not in the allowed licence set |
+| GitHub repository | eeuren/gt3-flat-six | no licence file | not in the allowed licence set |
 | GitHub repository | elizaelcezar/auracar | no licence file | not in the allowed licence set |
 | GitHub repository | elrioesrio/AllGenFree | no licence file | not in the allowed licence set |
 | GitHub repository | enesmalikyo/ventgauge-golf-7-ota-test | no licence file | not in the allowed licence set |
@@ -164,6 +167,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | nisitmatrixsoft/esp32-obd2-phev | no licence file | not in the allowed licence set |
 | GitHub repository | nulz-org/08it | noassertion | not in the allowed licence set |
 | GitHub repository | olosnoks/hon-diy-data | no licence file | not in the allowed licence set |
+| GitHub repository | ovicjmol-collab/Outlander-PHEV-Watch7 | no licence file | not in the allowed licence set |
 | GitHub repository | pan51/landcruiser-idle-up | no licence file | not in the allowed licence set |
 | GitHub repository | perjoa-ux/Smed-OBD | no licence file | not in the allowed licence set |
 | GitHub repository | phummy1337/svr-watch | no licence file | not in the allowed licence set |
@@ -176,6 +180,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | rstellhorn/jeep-jl-powernet-scripts | no licence file | not in the allowed licence set |
 | GitHub repository | rudreshhr09-sys/aura-full-webpage | no licence file | not in the allowed licence set |
 | GitHub repository | s1deline70/carplay-activator-camry70 | noassertion | not in the allowed licence set |
+| GitHub repository | saleemashir072-afk/Honda-Civic | no licence file | not in the allowed licence set |
 | GitHub repository | samuelpasierb/chick-hatchery-mini-jame-gam-47 | no licence file | not in the allowed licence set |
 | GitHub repository | sapeka013/AFMods-GTR-R35 | no licence file | not in the allowed licence set |
 | GitHub repository | saritmishiev-design/ariel-charger-game | no licence file | not in the allowed licence set |

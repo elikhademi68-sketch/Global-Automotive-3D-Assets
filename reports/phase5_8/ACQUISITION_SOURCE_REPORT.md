@@ -6,18 +6,18 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 
 | Source | Considered / searched | Acquired | Bytes | Rejected / skipped |
 | --- | --- | --- | --- | --- |
-| github_discovered_vehicles | 2893 | 17 | 20473636 | considered=71, failed=71, partial_vehicles=9, rejected_incomplete_model=18, rejected_irrelevant=12, rejected_licence=14, rejected_part=546, repositories=1860, search_queries=1411, skipped_cached=1048, skipped_duplicate=2 |
-| huggingface_datasets | 1247 | 0 | 0 | datasets=177, rejected_licence=66, search_queries=535, skipped_cached=24, skipped_gated=67 |
-| mint_free_3d_models | 2221 | 216 | 410729972 | considered=2221 |
-| repository_complete_vehicles | 13571 | 95 | 23660408 | considered=13571, skipped_existing=3661, skipped_too_large=38 |
-| sketchfab_discovered | 2598 | 0 | 0 | compatible_licence_models=248, models_recorded=449, not_downloaded=248, search_queries=1299 |
-| wikimedia_commons | 227 | 285 | 82646015 | candidates=307, rejected_duplicate=3, rejected_licence=19, searched=227 |
+| github_discovered_vehicles | 3154 | 17 | 20473636 | considered=76, failed=79, partial_vehicles=9, rejected_incomplete_model=18, rejected_irrelevant=12, rejected_licence=19, rejected_part=546, repositories=2032, search_queries=1539, skipped_cached=1160, skipped_duplicate=2 |
+| huggingface_datasets | 1336 | 0 | 0 | datasets=188, rejected_licence=69, search_queries=574, skipped_cached=27, skipped_gated=71 |
+| mint_free_3d_models | 2449 | 228 | 431544344 | considered=2449 |
+| repository_complete_vehicles | 14280 | 95 | 23660408 | considered=14280, skipped_existing=3972, skipped_too_large=40 |
+| sketchfab_discovered | 2796 | 0 | 0 | compatible_licence_models=248, models_recorded=449, not_downloaded=248, search_queries=1398 |
+| wikimedia_commons | 229 | 285 | 82646015 | candidates=307, rejected_duplicate=3, rejected_licence=19, searched=229 |
 
 ## Discovery cache
 
 | Cache | Entries | With downloads | Rejected on licence |
 | --- | --- | --- | --- |
-| GitHub repositories | 298 | 3 | 179 |
+| GitHub repositories | 306 | 3 | 184 |
 | Hugging Face datasets | 13 | 0 | 4 |
 | Sketchfab models | 449 | 0 | 201 |
 
@@ -27,7 +27,7 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | --- | --- | --- | --- | --- | --- |
 | 12goodmorning98-png/stickman-3d-demo |  | rejected_licence | 1 | 0 | 2026-12-18 |
 | Abdullahi0720006477/game-project |  | rejected_licence | 0 | 0 | 2026-12-20 |
-| Acura01NSX/Acura01NSX |  | partial | 0 | 0 | 2026-12-29 |
+| Acura01NSX/Acura01NSX |  | partial | 0 | 0 | 2026-12-30 |
 | Adityakumar37/astonmartindb11 |  | rejected_licence | 0 | 0 | 2026-12-25 |
 | AlexTibet79/decker-d9-opal-astra-launcher | MIT | scanned | 0 | 0 | 2026-12-29 |
 | An0nym0us-Cr4ck3r/Pi-Agera-Portfolio |  | rejected_licence | 0 | 0 | 2026-12-25 |
@@ -40,7 +40,7 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | CassieFox23/entune3-headunits | gpl-3.0 | rejected_licence | 0 | 0 | 2026-12-25 |
 | Chris-Karampagias/corolla |  | rejected_licence | 0 | 0 | 2026-12-24 |
 | CommodoreCanadia64/Ionlink | noassertion | rejected_licence | 0 | 0 | 2026-12-23 |
-| CorsairCat/mhi2-pcm4-carplay-alt-cluster | gpl-3.0 | rejected_licence | 0 | 0 | 2026-12-29 |
+| CorsairCat/mhi2-pcm4-carplay-alt-cluster | gpl-3.0 | rejected_licence | 0 | 0 | 2026-12-30 |
 | Cyphr0X/SolidWorks_Lamborghini_Aventador_lp700-4 |  | rejected_licence | 0 | 0 | 2026-12-18 |
 | Damdoum75/diag_master |  | rejected_licence | 0 | 0 | 2026-12-27 |
 | DarkStar1129/xc90-diagnostics |  | rejected_licence | 0 | 0 | 2026-12-22 |
@@ -55,7 +55,8 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | EricTurner3/s550-canbus |  | rejected_licence | 0 | 0 | 2026-12-26 |
 | Femton02/bmw-f30-320i-guide |  | rejected_licence | 0 | 0 | 2026-12-25 |
 | Flippylolz/bmw-f15-waze-hud |  | rejected_licence | 0 | 0 | 2026-12-24 |
-| Futyka/Smart451-Waveshare-CANBOX | MIT | scanned | 0 | 0 | 2026-12-22 |
+| Futyka/Smart451-Waveshare-CANBOX | MIT | scanned | 0 | 0 | 2026-12-30 |
+| GargeyTarsekar/mustang-s550-3d |  | rejected_licence | 5 | 0 | 2026-12-30 |
 | GideonMire/Koenigsegg-Agera |  | rejected_licence | 0 | 0 | 2026-12-25 |
 | GideonMire/Project-Ghost |  | rejected_licence | 0 | 0 | 2026-12-25 |
 | Golgory/carrot-ioniq5n-patch |  | rejected_licence | 0 | 0 | 2026-12-28 |
@@ -66,12 +67,12 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | IBahaaaldin/hero-porsche-911-gt3-rs | MIT | scanned | 0 | 0 | 2026-12-26 |
 | Ice302/shelby_gt500_hycade_2024 |  | rejected_licence | 0 | 0 | 2026-12-29 |
 | Infiltrator-Projects/Mercedes-Benz-C207 |  | rejected_licence | 0 | 0 | 2026-12-25 |
-| ItzVonux/interchange |  | rejected_licence | 0 | 0 | 2026-12-26 |
+| ItzVonux/interchange |  | rejected_licence | 0 | 0 | 2026-12-30 |
 | JFern1235/2013-Lamborghini-Aventador-LP700-4-Roadster |  | rejected_licence | 0 | 0 | 2026-12-18 |
 | JLpensador/Jogo_da_Memoria |  | rejected_licence | 0 | 0 | 2026-12-27 |
 | JaredReabow/ioniq-5-Reverse-Engineering |  | rejected_licence | 0 | 0 | 2026-12-28 |
 | JaviSVJ/HondaCivic |  | rejected_licence | 0 | 0 | 2026-12-22 |
-| JoaoVitorSCS1999/script-hook-linux-strikes-back |  | rejected_licence | 0 | 0 | 2026-12-23 |
+| JoaoVitorSCS1999/script-hook-linux-strikes-back |  | rejected_licence | 0 | 0 | 2026-12-30 |
 | Kalash08-hub/honda-civic-8-rag |  | rejected_licence | 0 | 0 | 2026-12-28 |
 | Kennethe10000/Charger-R-T-cluster | MIT | scanned | 0 | 0 | 2026-12-26 |
 | KnightR77/Mi-Mijia-Walkie-Talkie-2-Center-Console-Mount-for-Golf-MK7-5G-AU- |  | rejected_licence | 0 | 0 | 2026-12-25 |
@@ -81,20 +82,21 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | LunaFennec/Renault-Visteon-Radio |  | rejected_licence | 0 | 0 | 2026-12-26 |
 | LxveAce/Civic-SI-Build |  | rejected_licence | 0 | 0 | 2026-12-19 |
 | M-Gilly/lightning-ford-cruise-logs |  | rejected_licence | 0 | 0 | 2026-12-25 |
-| MundeepL/Mercedes-NTG5S2-Ambient |  | rejected_licence | 0 | 0 | 2026-12-29 |
+| Mchacky-Theyang/lv-fleet-maintenance-kit | MIT | scanned | 0 | 0 | 2026-12-30 |
+| MundeepL/Mercedes-NTG5S2-Ambient |  | rejected_licence | 0 | 0 | 2026-12-30 |
 | MundeepL/w205-oem-plus-ambient |  | rejected_licence | 0 | 0 | 2026-12-27 |
 | NFI-279/AstraLink |  | rejected_licence | 0 | 0 | 2026-12-29 |
 | OBDb/Audi-A4 | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-24 |
-| OBDb/BMW-3-Series | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-24 |
-| OBDb/BMW-3-Series-eDrive | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-24 |
+| OBDb/BMW-3-Series | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-30 |
+| OBDb/BMW-3-Series-eDrive | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-30 |
 | OBDb/BMW-X5 | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-24 |
 | OBDb/Dodge-Charger | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-28 |
-| OBDb/Ford-F-150 | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-29 |
-| OBDb/Ford-F-150-Lightning | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-28 |
-| OBDb/Honda-Civic | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-29 |
-| OBDb/Hyundai-IONIQ-5 | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-29 |
+| OBDb/Ford-F-150 | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-30 |
+| OBDb/Ford-F-150-Lightning | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-30 |
+| OBDb/Honda-Civic | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-30 |
+| OBDb/Hyundai-IONIQ-5 | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-30 |
 | OBDb/Jaguar-F-TYPE | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-28 |
-| OBDb/Lexus-RX | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-28 |
+| OBDb/Lexus-RX | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-30 |
 | OBDb/Lexus-RX-350L | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-28 |
 | OBDb/Maserati-Ghibli | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-29 |
 | OBDb/Mercedes-Benz-C-Class | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-26 |
@@ -107,7 +109,7 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | OBDb/Mercedes-Benz-SLK-Class | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-21 |
 | OBDb/Mitsubishi-Outlander | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-28 |
 | OBDb/Mitsubishi-Outlander-PHEV | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-28 |
-| OBDb/Mitsubishi-Outlander-Sport | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-29 |
+| OBDb/Mitsubishi-Outlander-Sport | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-30 |
 | OBDb/Peugeot-206 | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-28 |
 | OBDb/Peugeot-208 | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-29 |
 | OBDb/Peugeot-e-208 | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-28 |
@@ -115,12 +117,12 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | OBDb/Ram-1500 | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-24 |
 | OBDb/Ram-1500-Classic | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-21 |
 | OBDb/Renault-Clio-V | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-28 |
-| OBDb/Toyota-Corolla | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-29 |
+| OBDb/Toyota-Corolla | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-30 |
 | OBDb/Toyota-Corolla-Cross | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-25 |
-| OBDb/Toyota-Corolla-Hybrid | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-29 |
+| OBDb/Toyota-Corolla-Hybrid | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-30 |
 | OBDb/Toyota-Corolla-iM | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-28 |
 | OBDb/Toyota-GR-Corolla | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-28 |
-| OBDb/Toyota-Hilux | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-28 |
+| OBDb/Toyota-Hilux | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-30 |
 | OBDb/Toyota-Land-Cruiser | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-28 |
 | OBDb/Toyota-Land-Cruiser-Hybrid | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-28 |
 | OBDb/Toyota-Land-Cruiser-Prado | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-28 |
@@ -129,20 +131,21 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | OBDb/Volkswagen-Passat-B8 | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-28 |
 | OBDb/Volkswagen-Passat-Variant | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-24 |
 | OBDb/Volkswagen-e-Golf | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-23 |
-| OBDb/Volvo-XC90 | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-29 |
-| OBDb/smart-fortwo | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-22 |
-| OldJobobo/omarchy-alpine-60-theme | MIT | scanned | 0 | 0 | 2026-12-19 |
-| PIETROCHAVES9B/ferrari-488-gtb |  | partial | 0 | 0 | 2026-12-29 |
+| OBDb/Volvo-XC90 | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-30 |
+| OBDb/smart-fortwo | CC-BY-SA-4.0 | scanned | 0 | 0 | 2026-12-30 |
+| OldJobobo/omarchy-alpine-60-theme | MIT | scanned | 0 | 0 | 2026-12-30 |
+| PIETROCHAVES9B/ferrari-488-gtb |  | partial | 0 | 0 | 2026-12-30 |
 | PIETROCHAVES9B/ferrari-488gtb |  | rejected_licence | 0 | 0 | 2026-12-25 |
 | PIETROCHAVES9B/ferrari-488gtb2 |  | rejected_licence | 0 | 0 | 2026-12-25 |
-| RWL-Dittrich/nachmi | gpl-3.0 | rejected_licence | 0 | 0 | 2026-12-24 |
-| RaceHarness/gt3r |  | rejected_licence | 0 | 0 | 2026-12-23 |
+| RWL-Dittrich/nachmi | gpl-3.0 | rejected_licence | 0 | 0 | 2026-12-30 |
+| RaceHarness/gt3r |  | rejected_licence | 0 | 0 | 2026-12-30 |
 | RashmithaPathirana/automotive-customer-intelligence |  | rejected_licence | 0 | 0 | 2026-12-23 |
 | Reaobaka56/racing-game-in--three-js |  | rejected_licence | 0 | 0 | 2026-12-25 |
-| SHill1289/Cruiser-scout |  | rejected_licence | 0 | 0 | 2026-12-29 |
+| RockJesus/ha-fordpass-cn | MIT | scanned | 0 | 0 | 2026-12-30 |
+| SHill1289/Cruiser-scout |  | rejected_licence | 0 | 0 | 2026-12-30 |
 | Santosh02244/mclaren-720sbnadb |  | rejected_licence | 0 | 0 | 2026-12-25 |
 | SebastianS85/TucsonMK4Cluster | Apache-2.0 | scanned | 0 | 0 | 2026-12-27 |
-| Seirgueil/f488 |  | partial | 0 | 0 | 2026-12-29 |
+| Seirgueil/f488 |  | partial | 0 | 0 | 2026-12-30 |
 | Sgw32/DigifizReplica | MIT | scanned | 0 | 0 | 2026-12-24 |
 | ShaneM73/volvo-xc90 | MIT | scanned | 0 | 0 | 2026-12-28 |
 | Shrey-Gadhiya/last-year-project- |  | rejected_licence | 0 | 0 | 2026-12-26 |
@@ -156,8 +159,9 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | SzymonStach19/horology-cluster | noassertion | rejected_licence | 0 | 0 | 2026-12-27 |
 | ThanawatSSS/web-model-gallery |  | rejected_licence | 0 | 0 | 2026-12-25 |
 | Theralley/volvodiag | MIT | scanned | 0 | 0 | 2026-12-26 |
+| TomTuTHub/mitsubishi-outlander-card | MIT | scanned | 0 | 0 | 2026-12-30 |
 | Tomek4861/CarPriceAnalysisPrediction | MIT | scanned | 0 | 0 | 2026-12-25 |
-| Toy-Chang/Smart451-OS |  | rejected_licence | 0 | 0 | 2026-12-22 |
+| Toy-Chang/Smart451-OS |  | rejected_licence | 0 | 0 | 2026-12-30 |
 | Vuena/free-game-assets-mega-starter-cc0 | CC0-1.0 | scanned | 5 | 0 | 2026-12-18 |
 | Vuena/free-low-poly-toy-cars-cc0 | CC0-1.0 | scanned | 0 | 0 | 2026-12-18 |
 | WARMW00D/HUD-Audi-A4-B9-MLB-Evo-ESP32-S3-SuperMini-LCD-2.79-NV3007-BLE | MIT | scanned | 0 | 0 | 2026-12-18 |
@@ -175,7 +179,7 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | ZCWUB/cayenne-used-price |  | rejected_licence | 0 | 0 | 2026-12-18 |
 | ZYAN-cyber-debug/mercedes-glb-200-auto |  | rejected_licence | 0 | 0 | 2026-12-18 |
 | ZuinigeRijder/OBDII | MIT | scanned | 0 | 0 | 2026-12-27 |
-| abmwm4-byte/cayenne-shortlist |  | rejected_licence | 0 | 0 | 2026-12-29 |
+| abmwm4-byte/cayenne-shortlist |  | rejected_licence | 0 | 0 | 2026-12-30 |
 | adambit27/3D-Ferrari-Spyder-Car-Model-GLB |  | rejected_licence | 0 | 0 | 2026-12-18 |
 | adityanimbalkar9699-max/shelby-mustang-gt500-experience |  | rejected_licence | 0 | 0 | 2026-12-29 |
 | adityanimbalkar9699-max/shelby-mustang-gt500-luxury |  | rejected_licence | 0 | 0 | 2026-12-29 |
@@ -187,49 +191,51 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | ahmadrashad1/acura-nsx-animation--site |  | rejected_licence | 0 | 0 | 2026-12-29 |
 | ahnuchen/auto-atlas | README.md licence statement | scanned | 2 | 2 | 2026-12-18 |
 | alebarzal/mi-passat |  | rejected_licence | 2 | 0 | 2026-12-29 |
-| alexisi7973/fiche-technique-de-Lamborghini-Hurac-n.com |  | partial | 0 | 0 | 2026-12-29 |
+| alexisi7973/fiche-technique-de-Lamborghini-Hurac-n.com |  | partial | 0 | 0 | 2026-12-30 |
 | amar-hussain/honda-civic-archive |  | rejected_licence | 0 | 0 | 2026-12-26 |
 | andrewkeithly/homebridge-hatch-white-noise | MIT | scanned | 0 | 0 | 2026-12-25 |
 | aniag8043-debug/subscription-audit |  | rejected_licence | 0 | 0 | 2026-12-23 |
 | ar-usa-26/911-dashcam | MIT | scanned | 0 | 0 | 2026-12-18 |
 | arthurzhuchaolin-creator/clio-v-habitacle-fos |  | rejected_licence | 0 | 0 | 2026-12-26 |
 | avrgc0der/nfc-garage |  | rejected_licence | 0 | 0 | 2026-12-29 |
-| bagasnugroho179-ux/mclaren-720s |  | partial | 0 | 0 | 2026-12-29 |
+| bagasnugroho179-ux/mclaren-720s |  | partial | 0 | 0 | 2026-12-30 |
 | behzadmehri18-ux/peugeot206-racing |  | rejected_licence | 0 | 0 | 2026-12-26 |
 | behzadmehri18-ux/peugeot206-racing-peugeot206-racing |  | rejected_licence | 0 | 0 | 2026-12-26 |
 | binomial0418/car_led_with_obd2 |  | rejected_licence | 0 | 0 | 2026-12-27 |
 | brovynrecho01/r35-godzilla-underground-showcase | MIT | scanned | 0 | 0 | 2026-12-27 |
-| calernhendrix-afk/used-cars-near-me |  | partial | 0 | 0 | 2026-12-29 |
-| calvinsam2023/Volvo-XC90 |  | partial | 0 | 0 | 2026-12-29 |
+| calernhendrix-afk/used-cars-near-me |  | partial | 0 | 0 | 2026-12-30 |
+| calvinsam2023/Volvo-XC90 |  | partial | 0 | 0 | 2026-12-30 |
 | carl0sra1n/CivicAltScreen |  | rejected_licence | 0 | 0 | 2026-12-27 |
-| carlosq51/hilux-hmi |  | rejected_licence | 4 | 0 | 2026-12-29 |
+| carlosq51/hilux-hmi |  | rejected_licence | 4 | 0 | 2026-12-30 |
 | cconsta1/tamagotchi | MIT | scanned | 0 | 0 | 2026-12-22 |
 | chamodlashan007-pixel/BugattiChironGame |  | rejected_licence | 0 | 0 | 2026-12-28 |
 | charwxxxmy/acc_skin_720sgt3evo_cinnamoroll |  | rejected_licence | 0 | 0 | 2026-12-18 |
 | chetanpujari5105/mclaren-720s-spider-fury |  | rejected_licence | 0 | 0 | 2026-12-25 |
 | chunying/audimux |  | rejected_licence | 0 | 0 | 2026-12-27 |
-| dahlb/ha_hatch | MIT | scanned | 0 | 0 | 2026-12-28 |
+| dahlb/ha_hatch | MIT | scanned | 0 | 0 | 2026-12-30 |
+| daszyp/MIBTouch |  | rejected_licence | 0 | 0 | 2026-12-30 |
 | dianakoeki/e208-trajets |  | rejected_licence | 0 | 0 | 2026-12-19 |
 | diren89/audi-a4-b9-carplay-anleitung |  | rejected_licence | 0 | 0 | 2026-12-29 |
 | dspl1236/PCM-Forge | MIT | scanned | 0 | 0 | 2026-12-22 |
 | dsvipeer/Nissan-GTR-R35-GTA6 |  | rejected_licence | 0 | 0 | 2026-12-29 |
 | edmundcmchan/forza-horizon-5-fan-pages |  | rejected_licence | 0 | 0 | 2026-12-29 |
 | edwork/gti-clark-theme | MIT | scanned | 0 | 0 | 2026-12-25 |
+| eeuren/gt3-flat-six |  | rejected_licence | 0 | 0 | 2026-12-30 |
 | elizaelcezar/auracar |  | rejected_licence | 0 | 0 | 2026-12-25 |
 | elrioesrio/AllGenFree |  | rejected_licence | 0 | 0 | 2026-12-21 |
 | enesmalikyo/ventgauge-golf-7-ota-test |  | rejected_licence | 0 | 0 | 2026-12-24 |
-| enesthedev/porsche-digital-cluster | noassertion | rejected_licence | 0 | 0 | 2026-12-23 |
+| enesthedev/porsche-digital-cluster | noassertion | rejected_licence | 0 | 0 | 2026-12-30 |
 | fesilvajacquier/practica-examen-manejo |  | rejected_licence | 0 | 0 | 2026-12-19 |
 | fkorhone/simppeliTCU | MIT | scanned | 0 | 0 | 2026-12-28 |
-| flobz/psa_car_controller | gpl-3.0 | rejected_licence | 0 | 0 | 2026-12-29 |
+| flobz/psa_car_controller | gpl-3.0 | rejected_licence | 0 | 0 | 2026-12-30 |
 | foxtoid09/Mist-Edit |  | rejected_licence | 0 | 0 | 2026-12-26 |
 | gabrik/nd-gauges | gpl-3.0 | rejected_licence | 0 | 0 | 2026-12-27 |
 | gilddelgado/aurelion | README.md licence statement | scanned | 1 | 1 | 2026-12-18 |
 | gilroymenezes-github/f150-viewer |  | rejected_licence | 0 | 0 | 2026-12-28 |
-| guthriealexander/land-cruiser-100 | MIT | scanned | 0 | 0 | 2026-12-28 |
+| guthriealexander/land-cruiser-100 | MIT | scanned | 0 | 0 | 2026-12-30 |
 | heidrickla/vehicle-tuner | MIT | scanned | 0 | 0 | 2026-12-26 |
-| hibbes/Sternwarte-451 | gpl-3.0 | rejected_licence | 0 | 0 | 2026-12-22 |
-| hungvietdo/lexus-rx |  | rejected_licence | 0 | 0 | 2026-12-28 |
+| hibbes/Sternwarte-451 | gpl-3.0 | rejected_licence | 0 | 0 | 2026-12-30 |
+| hungvietdo/lexus-rx |  | rejected_licence | 0 | 0 | 2026-12-30 |
 | ibizara/BD-P1500-RAM-Diagnostic | MIT | scanned | 0 | 0 | 2026-12-23 |
 | imomin4drongkol-hub/proton-saga-maintenance-app |  | rejected_licence | 0 | 0 | 2026-12-29 |
 | j-necas/ioniq-calc |  | rejected_licence | 0 | 0 | 2026-12-22 |
@@ -244,7 +250,7 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | kayquer/kit-cidade-lowpoly | CC0-1.0 | scanned | 9 | 0 | 2026-12-18 |
 | kayquer/rally-cars-low-poly-3d-models | CC0-1.0 | partial | 82 | 0 | 2026-12-18 |
 | keremnur89/hdj100-trip-computer |  | rejected_licence | 0 | 0 | 2026-12-26 |
-| lalosinterlude/bmw3-series-watch |  | rejected_licence | 0 | 0 | 2026-12-24 |
+| lalosinterlude/bmw3-series-watch |  | rejected_licence | 0 | 0 | 2026-12-30 |
 | lasyamajeti0801/Lamborghini-Hurac-n |  | rejected_licence | 0 | 0 | 2026-12-25 |
 | lauranysanbekova/kolikhub |  | rejected_licence | 0 | 0 | 2026-12-26 |
 | leonxia3/apex-studio |  | rejected_licence | 0 | 0 | 2026-12-25 |
@@ -254,7 +260,7 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | manump97/LapTimeSimulation_in_MATLAB |  | rejected_licence | 0 | 0 | 2026-12-28 |
 | matteogaglione/a4-assistant-updates |  | rejected_licence | 0 | 0 | 2026-12-24 |
 | mattylll/hcf-aston-martin-2026-q3-02-aston-martin-finance-used |  | rejected_licence | 0 | 0 | 2026-12-25 |
-| mehrdadmb2/peugeot-206-garage | MIT | scanned | 0 | 0 | 2026-12-29 |
+| mehrdadmb2/peugeot-206-garage | MIT | scanned | 0 | 0 | 2026-12-30 |
 | mintdotgg/free-3d-models | CC0-1.0 | scanned | 0 | 0 | 2026-12-18 |
 | mitzaeldelacruz/civic-2022-precios |  | rejected_licence | 0 | 0 | 2026-12-23 |
 | moiz-exe/landcruiser-simulator |  | rejected_licence | 0 | 0 | 2026-12-29 |
@@ -270,25 +276,27 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | nisitmatrixsoft/esp32-obd2-phev |  | rejected_licence | 0 | 0 | 2026-12-26 |
 | nulz-org/08it | noassertion | rejected_licence | 0 | 0 | 2026-12-29 |
 | oibospy-blip/nissan-leaf-ble | MIT | scanned | 0 | 0 | 2026-12-27 |
-| olosnoks/hon-diy-data |  | rejected_licence | 0 | 0 | 2026-12-29 |
+| olosnoks/hon-diy-data |  | rejected_licence | 0 | 0 | 2026-12-30 |
+| ovicjmol-collab/Outlander-PHEV-Watch7 |  | rejected_licence | 0 | 0 | 2026-12-30 |
 | pan51/landcruiser-idle-up |  | rejected_licence | 0 | 0 | 2026-12-22 |
 | pchambre/PC1500ExpansionModule | Apache-2.0 | scanned | 0 | 0 | 2026-12-21 |
 | perjoa-ux/Smed-OBD |  | rejected_licence | 0 | 0 | 2026-12-27 |
 | phummy1337/svr-watch |  | rejected_licence | 0 | 0 | 2026-12-25 |
-| pirnporb-eng/my-saga | gpl-3.0 | rejected_licence | 0 | 0 | 2026-12-29 |
-| pzn9527/q50-dash |  | rejected_licence | 0 | 0 | 2026-12-29 |
+| pirnporb-eng/my-saga | gpl-3.0 | rejected_licence | 0 | 0 | 2026-12-30 |
+| pzn9527/q50-dash |  | rejected_licence | 0 | 0 | 2026-12-30 |
 | qualia-poiesis/audi-a4-avant-2009-silver | noassertion | rejected_licence | 0 | 0 | 2026-12-24 |
-| r1vak/bugatti-chiron-studio | MIT | scanned | 0 | 0 | 2026-12-18 |
+| r1vak/bugatti-chiron-studio | MIT | scanned | 0 | 0 | 2026-12-30 |
 | raja-yami/intent-clarifier |  | rejected_licence | 0 | 0 | 2026-12-26 |
 | ramdt-openpilot/openpilot | MIT | scanned | 0 | 0 | 2026-12-29 |
 | rithin-0769/bugatti-chiron-teardown |  | rejected_licence | 0 | 0 | 2026-12-29 |
-| rkeskin/LSTM-GRU-Fuel-consumption-Vehicle-emission-prediction |  | partial | 0 | 0 | 2026-12-29 |
-| rootBrz/SagaTweaks | gpl-3.0 | rejected_licence | 0 | 0 | 2026-12-29 |
+| rkeskin/LSTM-GRU-Fuel-consumption-Vehicle-emission-prediction |  | partial | 0 | 0 | 2026-12-30 |
+| rootBrz/SagaTweaks | gpl-3.0 | rejected_licence | 0 | 0 | 2026-12-30 |
 | rstellhorn/jeep-jl-powernet-scripts |  | rejected_licence | 0 | 0 | 2026-12-29 |
 | rudreshhr09-sys/aura-full-webpage |  | rejected_licence | 1 | 0 | 2026-12-25 |
-| s1deline70/carplay-activator-camry70 | noassertion | rejected_licence | 0 | 0 | 2026-12-23 |
+| s1deline70/carplay-activator-camry70 | noassertion | rejected_licence | 0 | 0 | 2026-12-30 |
+| saleemashir072-afk/Honda-Civic |  | rejected_licence | 0 | 0 | 2026-12-30 |
 | samuelpasierb/chick-hatchery-mini-jame-gam-47 |  | rejected_licence | 0 | 0 | 2026-12-26 |
-| sapeka013/AFMods-GTR-R35 |  | rejected_licence | 0 | 0 | 2026-12-23 |
+| sapeka013/AFMods-GTR-R35 |  | rejected_licence | 0 | 0 | 2026-12-30 |
 | saritmishiev-design/ariel-charger-game |  | rejected_licence | 0 | 0 | 2026-12-26 |
 | sebcorse/peugeot-e208-telemetry | gpl-3.0 | rejected_licence | 0 | 0 | 2026-12-28 |
 | seopol/ioniq5n-mirror | noassertion | rejected_licence | 0 | 0 | 2026-12-26 |
@@ -310,15 +318,15 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | thelonekite/nd2cn |  | rejected_licence | 0 | 0 | 2026-12-27 |
 | tigerzhang20252025-blip/project-apex-drive-online | MIT | scanned | 0 | 0 | 2026-12-20 |
 | timanders22/LoxBerry-Plugin-VolkswagenID | MIT | scanned | 0 | 0 | 2026-12-24 |
-| time4cs/mercedes-ntg6-hu6-research |  | rejected_licence | 0 | 0 | 2026-12-29 |
+| time4cs/mercedes-ntg6-hu6-research |  | rejected_licence | 0 | 0 | 2026-12-30 |
 | ufnalski/ford_mustang_cluster_h503rb | MIT | scanned | 0 | 0 | 2026-12-26 |
 | ufnalski/lin_bus_bmw_f30_climatronic_panel_g431kb | MIT | scanned | 0 | 0 | 2026-12-25 |
 | user2047/Senior-Research-Project |  | rejected_licence | 0 | 0 | 2026-12-25 |
 | vidar7979/ESP32-Acura-NSX-GT3-Dashboard_For_iRacing | MIT | scanned | 0 | 0 | 2026-12-29 |
-| wargaelanor/leafapp |  | rejected_licence | 0 | 0 | 2026-12-23 |
-| wojtaczu/myautostats | MIT | scanned | 0 | 0 | 2026-12-25 |
+| wargaelanor/leafapp |  | rejected_licence | 0 | 0 | 2026-12-30 |
+| wojtaczu/myautostats | MIT | scanned | 0 | 0 | 2026-12-30 |
 | wrngwrld/a4-carmenu-mod | MIT | scanned | 0 | 0 | 2026-12-23 |
-| wrngwrld/mmi-car-customizer | MIT | scanned | 0 | 0 | 2026-12-29 |
+| wrngwrld/mmi-car-customizer | MIT | scanned | 0 | 0 | 2026-12-30 |
 | wyu6609/ford_unreal_engine |  | rejected_licence | 0 | 0 | 2026-12-29 |
 | yety-ua/qd513-qd515-carplay-screen-audi-a4-b9 | MIT | scanned | 0 | 0 | 2026-12-18 |
 | yuschkof/HondaTrip | MIT | scanned | 0 | 0 | 2026-12-29 |
@@ -329,18 +337,18 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | Dataset | Licence tag | Licence | Status | Checked |
 | --- | --- | --- | --- | --- |
 | EdBergJr/Porsche911 | mit | MIT | scanned | 2026-12-25 |
-| Grandmasterhaile/Text-to-3D-Vehicles |  |  | rejected_licence | 2026-12-29 |
-| MisterMango23/mclaren_720s_dataset | artistic-2.0 |  | rejected_licence | 2026-12-29 |
-| Waiders/gtav-vehicles-3d |  |  | rejected_licence | 2026-12-29 |
-| model-ai/korean-vehicles-3d | cc-by-sa-4.0 | CC-BY-SA-4.0 | gated | 2026-12-29 |
+| Grandmasterhaile/Text-to-3D-Vehicles |  |  | rejected_licence | 2026-12-30 |
+| MisterMango23/mclaren_720s_dataset | artistic-2.0 |  | rejected_licence | 2026-12-30 |
+| Waiders/gtav-vehicles-3d |  |  | rejected_licence | 2026-12-30 |
+| model-ai/korean-vehicles-3d | cc-by-sa-4.0 | CC-BY-SA-4.0 | gated | 2026-12-30 |
 | model-ai/korean-vehicles-3d-v0.1 | other |  | gated | 2026-12-18 |
 | nvidia/PhysicalAI-Autonomous-Vehicle-Cosmos-Drive-Dreams | cc-by-4.0 | CC-BY-4.0 | scanned | 2026-12-27 |
-| nvidia/PhysicalAI-Autonomous-Vehicles | other |  | gated | 2026-12-29 |
+| nvidia/PhysicalAI-Autonomous-Vehicles | other |  | gated | 2026-12-30 |
 | nvidia/PhysicalAI-Autonomous-Vehicles-Foundation4D | other |  | gated | 2026-12-26 |
-| nvidia/PhysicalAI-Autonomous-Vehicles-Halos-Scenario-Transfer | other |  | gated | 2026-12-29 |
-| nvidia/PhysicalAI-Autonomous-Vehicles-NuRec | other |  | gated | 2026-12-29 |
+| nvidia/PhysicalAI-Autonomous-Vehicles-Halos-Scenario-Transfer | other |  | gated | 2026-12-30 |
+| nvidia/PhysicalAI-Autonomous-Vehicles-NuRec | other |  | gated | 2026-12-30 |
 | stevenalbert10/Toyota-Corolla-Car-Parts | apache-2.0 | Apache-2.0 | scanned | 2026-12-25 |
-| tubecam00001/aurum-3d-cars |  |  | rejected_licence | 2026-12-29 |
+| tubecam00001/aurum-3d-cars |  |  | rejected_licence | 2026-12-30 |
 
 ### Sketchfab models recorded (public search)
 
@@ -492,6 +500,7 @@ Generated from `data/collection/ledger.json` and `data/collection/discovery.json
 | 52061174122 | 2026-12-27 | 0 | 0 | 12 | 0 | 0 | 0 | 25124360 |
 | 52232256950 | 2026-12-28 | 0 | 0 | 12 | 0 | 0 | 0 | 20946160 |
 | 52461225399 | 2026-12-29 | 0 | 0 | 12 | 0 | 0 | 0 | 22739716 |
+| 52685989435 | 2026-12-30 | 0 | 0 | 12 | 0 | 0 | 0 | 20814372 |
 
 ## How the catalog is searched
 
