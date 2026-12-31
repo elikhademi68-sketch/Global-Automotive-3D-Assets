@@ -3,11 +3,11 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py",
   "note": "Verified asset-to-vehicle mapping of the complete GLB collection. Every complete GLB is listed once with the vehicle it belongs to and the basis of that match: 'catalog_identity' or 'source_name_brand_and_model_tokens' (a catalog vehicle matched on its brand and model tokens in the source's own name), or 'source_asset_identity' (a vehicle whose identity comes from the source asset itself, not from the curated catalog). A catalog match is a production vehicle; every other complete GLB is a generic vehicle. No GLB is assigned on one weak word.",
   "counts": {
-    "glb_records": 340,
+    "glb_records": 353,
     "catalog_glb_records": 3,
     "production_vehicle_glbs": 3,
-    "generic_vehicle_glbs": 337,
-    "unmatched_catalog_glbs": 337,
+    "generic_vehicle_glbs": 350,
+    "unmatched_catalog_glbs": 350,
     "catalog_vehicles": 96,
     "catalog_vehicles_with_glb": 3,
     "catalog_vehicles_without_glb": 93,
@@ -9834,6 +9834,156 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-Futuristic-Concept-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Futuristic Concept Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Futuristic-Concept-Car/unspecified/3d/mint-originals-Futuristic-Concept-Car.glb",
+        "sha256": "d20945dd432c8bf478a5719337997ef309061c67b9f4cdc20cd9fb8c520bb8a2",
+        "bytes": 1454312,
+        "triangles": 19708,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/futuristic-concept-car",
+        "asset_id": "G3D-MINT-VEH-FUTURISTIC-CONCEPT-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/futuristic-concept-car",
+          "asset: G3D-MINT-VEH-FUTURISTIC-CONCEPT-CAR",
+          "identity: Mint originals (AI-generated vehicles) Futuristic Concept Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Futuristic-Electric-Pickup",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Futuristic Electric Pickup",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Futuristic-Electric-Pickup/unspecified/3d/mint-originals-Futuristic-Electric-Pickup.glb",
+        "sha256": "304caa308fcedf3650eb9786ebf9274ff86e3f2333f102a3322c7c12a7076a9c",
+        "bytes": 1448008,
+        "triangles": 19618,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/futuristic-electric-pickup",
+        "asset_id": "G3D-MINT-VEH-FUTURISTIC-ELECTRIC-PICKUP"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/futuristic-electric-pickup",
+          "asset: G3D-MINT-VEH-FUTURISTIC-ELECTRIC-PICKUP",
+          "identity: Mint originals (AI-generated vehicles) Futuristic Electric Pickup (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Futuristic-Flying-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Futuristic Flying Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Futuristic-Flying-Car/unspecified/3d/mint-originals-Futuristic-Flying-Car.glb",
+        "sha256": "1537ad5e0d9283df7d217bb6cacf00f67f0ecac24a21afe9f78ee942ac625e0a",
+        "bytes": 1754736,
+        "triangles": 19668,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/futuristic-flying-car",
+        "asset_id": "G3D-MINT-VEH-FUTURISTIC-FLYING-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/futuristic-flying-car",
+          "asset: G3D-MINT-VEH-FUTURISTIC-FLYING-CAR",
+          "identity: Mint originals (AI-generated vehicles) Futuristic Flying Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Futuristic-Police-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Futuristic Police Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Futuristic-Police-Car/unspecified/3d/mint-originals-Futuristic-Police-Car.glb",
+        "sha256": "b04eb31d3b97daf89ccd6a3d017195a90d1b63be0e03e4c05605f7f7c5bc2a05",
+        "bytes": 1548180,
+        "triangles": 19082,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/futuristic-police-car",
+        "asset_id": "G3D-MINT-VEH-FUTURISTIC-POLICE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/futuristic-police-car",
+          "asset: G3D-MINT-VEH-FUTURISTIC-POLICE-CAR",
+          "identity: Mint originals (AI-generated vehicles) Futuristic Police Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Futuristic-Track-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Futuristic Track Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Futuristic-Track-Car/unspecified/3d/mint-originals-Futuristic-Track-Car.glb",
+        "sha256": "949cbfaf282d8c2ff176e7a3cc4fffe3338edeaa59d8cf0f6a82af65f0fd1856",
+        "bytes": 185548,
+        "triangles": 2068,
+        "meshes": 5,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/futuristic-track-car",
+        "asset_id": "G3D-MINT-VEH-FUTURISTIC-TRACK-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/futuristic-track-car",
+          "asset: G3D-MINT-VEH-FUTURISTIC-TRACK-CAR",
+          "identity: Mint originals (AI-generated vehicles) Futuristic Track Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-Go-Kart-with-Driver",
       "catalog_vehicle": false,
       "asset_class": "generic_vehicle",
@@ -9860,6 +10010,216 @@
           "source url: https://mint.gg/free-3d-models/driver-go-kart",
           "asset: G3D-MINT-VEH-DRIVER-GO-KART",
           "identity: Mint originals (AI-generated vehicles) Go-Kart with Driver (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Gold-Hatchback-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Gold Hatchback Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gold-Hatchback-Car/unspecified/3d/mint-originals-Gold-Hatchback-Car.glb",
+        "sha256": "abb05ec6c7870ceaaf56baa80e30f11b787dc734c4bbe54e2c60a708961e6ccb",
+        "bytes": 1903784,
+        "triangles": 19574,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/gold-hatchback-car",
+        "asset_id": "G3D-MINT-VEH-GOLD-HATCHBACK-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/gold-hatchback-car",
+          "asset: G3D-MINT-VEH-GOLD-HATCHBACK-CAR",
+          "identity: Mint originals (AI-generated vehicles) Gold Hatchback Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Gold-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Gold SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gold-SUV/unspecified/3d/mint-originals-Gold-SUV.glb",
+        "sha256": "88bd8fee1f1fdd8a3506c1aa84281f01df7a992252e6ba3d33d8d94fff0a90c3",
+        "bytes": 2161464,
+        "triangles": 19238,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/gold-suv",
+        "asset_id": "G3D-MINT-VEH-GOLD-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/gold-suv",
+          "asset: G3D-MINT-VEH-GOLD-SUV",
+          "identity: Mint originals (AI-generated vehicles) Gold SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Gold-Sedan-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Gold Sedan Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gold-Sedan-Car/unspecified/3d/mint-originals-Gold-Sedan-Car.glb",
+        "sha256": "8ab5e3bf7d628fc991f7d8085d2cfe6e6db03a40f65957ca4a3800d18139dc24",
+        "bytes": 1975508,
+        "triangles": 19538,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/gold-sedan-car",
+        "asset_id": "G3D-MINT-VEH-GOLD-SEDAN-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/gold-sedan-car",
+          "asset: G3D-MINT-VEH-GOLD-SEDAN-CAR",
+          "identity: Mint originals (AI-generated vehicles) Gold Sedan Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Gold-Sports-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Gold Sports Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gold-Sports-Car/unspecified/3d/mint-originals-Gold-Sports-Car.glb",
+        "sha256": "5952ebea8f2a97154316f45876bfe6936bf51a3745d1edfb709d0343c9c66de1",
+        "bytes": 1929232,
+        "triangles": 19974,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/gold-sports-car",
+        "asset_id": "G3D-MINT-VEH-GOLD-SPORTS-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/gold-sports-car",
+          "asset: G3D-MINT-VEH-GOLD-SPORTS-CAR",
+          "identity: Mint originals (AI-generated vehicles) Gold Sports Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Golf-Cart",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Golf Cart",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Golf-Cart/unspecified/3d/mint-originals-Golf-Cart.glb",
+        "sha256": "9fc58e5c107cdf4b17689562a2aabf1743e9ef1e1d49d3f21f8419973fcf1f4f",
+        "bytes": 1572076,
+        "triangles": 18670,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/golf-cart",
+        "asset_id": "G3D-MINT-VEH-GOLF-CART"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/golf-cart",
+          "asset: G3D-MINT-VEH-GOLF-CART",
+          "identity: Mint originals (AI-generated vehicles) Golf Cart (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Grand-Tourer-Coupe",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Grand Tourer Coupe",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Grand-Tourer-Coupe/unspecified/3d/mint-originals-Grand-Tourer-Coupe.glb",
+        "sha256": "729367d413187093fb18690ba0d78be9f53f9943e6a4388e68d1fda7a464439d",
+        "bytes": 1931680,
+        "triangles": 19884,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/grand-tourer-coupe",
+        "asset_id": "G3D-MINT-VEH-GRAND-TOURER-COUPE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/grand-tourer-coupe",
+          "asset: G3D-MINT-VEH-GRAND-TOURER-COUPE",
+          "identity: Mint originals (AI-generated vehicles) Grand Tourer Coupe (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Gray-Crossover-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Gray Crossover SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gray-Crossover-SUV/unspecified/3d/mint-originals-Gray-Crossover-SUV.glb",
+        "sha256": "7c25fd9eacce1fd243f268b446086ba296400128bd85ceca126a5b162bde7077",
+        "bytes": 1996980,
+        "triangles": 19228,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/gray-crossover-suv",
+        "asset_id": "G3D-MINT-VEH-GRAY-CROSSOVER-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/gray-crossover-suv",
+          "asset: G3D-MINT-VEH-GRAY-CROSSOVER-SUV",
+          "identity: Mint originals (AI-generated vehicles) Gray Crossover SUV (from the source asset, not from the catalog)"
         ]
       }
     },
@@ -9894,6 +10254,36 @@
           "licence: CC-BY-4.0 (README.md licence statement: | Tesla Model 3 (2018) | 162 | 684k | Ameer Studio (uchiha.321abc) | CC BY 4.0 |)",
           "source: github_discovered_vehicles",
           "asset: github:ahnuchen/auto-atlas:public/models/tesla_2018_model_3.glb"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "unbranded-gh-ioniq-5-home-assistant-car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Unbranded",
+      "model": "Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Unbranded/Car/unspecified/3d/unbranded-gh-ioniq-5-home-assistant-car.glb",
+        "sha256": "1067bd5bc833bb20c1d310f76f417a4e7a4811cea9e04a395e758bbaebb6db36",
+        "bytes": 150056,
+        "triangles": 14373,
+        "meshes": 35,
+        "licence": "MIT",
+        "source": "github_discovered_vehicles",
+        "source_url": "https://raw.githubusercontent.com/pbuckley4192/ioniq-5-home-assistant/main/src/car.glb",
+        "asset_id": "github:pbuckley4192/ioniq-5-home-assistant:src/car.glb"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: github_discovered_vehicles",
+          "source url: https://raw.githubusercontent.com/pbuckley4192/ioniq-5-home-assistant/main/src/car.glb",
+          "asset: github:pbuckley4192/ioniq-5-home-assistant:src/car.glb",
+          "identity: Unbranded Car (from the source asset, not from the catalog)"
         ]
       }
     },
@@ -20084,6 +20474,156 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-Futuristic-Concept-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Futuristic Concept Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Futuristic-Concept-Car/unspecified/3d/mint-originals-Futuristic-Concept-Car.glb",
+        "sha256": "d20945dd432c8bf478a5719337997ef309061c67b9f4cdc20cd9fb8c520bb8a2",
+        "bytes": 1454312,
+        "triangles": 19708,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/futuristic-concept-car",
+        "asset_id": "G3D-MINT-VEH-FUTURISTIC-CONCEPT-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/futuristic-concept-car",
+          "asset: G3D-MINT-VEH-FUTURISTIC-CONCEPT-CAR",
+          "identity: Mint originals (AI-generated vehicles) Futuristic Concept Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Futuristic-Electric-Pickup",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Futuristic Electric Pickup",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Futuristic-Electric-Pickup/unspecified/3d/mint-originals-Futuristic-Electric-Pickup.glb",
+        "sha256": "304caa308fcedf3650eb9786ebf9274ff86e3f2333f102a3322c7c12a7076a9c",
+        "bytes": 1448008,
+        "triangles": 19618,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/futuristic-electric-pickup",
+        "asset_id": "G3D-MINT-VEH-FUTURISTIC-ELECTRIC-PICKUP"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/futuristic-electric-pickup",
+          "asset: G3D-MINT-VEH-FUTURISTIC-ELECTRIC-PICKUP",
+          "identity: Mint originals (AI-generated vehicles) Futuristic Electric Pickup (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Futuristic-Flying-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Futuristic Flying Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Futuristic-Flying-Car/unspecified/3d/mint-originals-Futuristic-Flying-Car.glb",
+        "sha256": "1537ad5e0d9283df7d217bb6cacf00f67f0ecac24a21afe9f78ee942ac625e0a",
+        "bytes": 1754736,
+        "triangles": 19668,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/futuristic-flying-car",
+        "asset_id": "G3D-MINT-VEH-FUTURISTIC-FLYING-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/futuristic-flying-car",
+          "asset: G3D-MINT-VEH-FUTURISTIC-FLYING-CAR",
+          "identity: Mint originals (AI-generated vehicles) Futuristic Flying Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Futuristic-Police-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Futuristic Police Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Futuristic-Police-Car/unspecified/3d/mint-originals-Futuristic-Police-Car.glb",
+        "sha256": "b04eb31d3b97daf89ccd6a3d017195a90d1b63be0e03e4c05605f7f7c5bc2a05",
+        "bytes": 1548180,
+        "triangles": 19082,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/futuristic-police-car",
+        "asset_id": "G3D-MINT-VEH-FUTURISTIC-POLICE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/futuristic-police-car",
+          "asset: G3D-MINT-VEH-FUTURISTIC-POLICE-CAR",
+          "identity: Mint originals (AI-generated vehicles) Futuristic Police Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Futuristic-Track-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Futuristic Track Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Futuristic-Track-Car/unspecified/3d/mint-originals-Futuristic-Track-Car.glb",
+        "sha256": "949cbfaf282d8c2ff176e7a3cc4fffe3338edeaa59d8cf0f6a82af65f0fd1856",
+        "bytes": 185548,
+        "triangles": 2068,
+        "meshes": 5,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/futuristic-track-car",
+        "asset_id": "G3D-MINT-VEH-FUTURISTIC-TRACK-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/futuristic-track-car",
+          "asset: G3D-MINT-VEH-FUTURISTIC-TRACK-CAR",
+          "identity: Mint originals (AI-generated vehicles) Futuristic Track Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-Go-Kart-with-Driver",
       "catalog_vehicle": false,
       "asset_class": "generic_vehicle",
@@ -20110,6 +20650,246 @@
           "source url: https://mint.gg/free-3d-models/driver-go-kart",
           "asset: G3D-MINT-VEH-DRIVER-GO-KART",
           "identity: Mint originals (AI-generated vehicles) Go-Kart with Driver (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Gold-Hatchback-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Gold Hatchback Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gold-Hatchback-Car/unspecified/3d/mint-originals-Gold-Hatchback-Car.glb",
+        "sha256": "abb05ec6c7870ceaaf56baa80e30f11b787dc734c4bbe54e2c60a708961e6ccb",
+        "bytes": 1903784,
+        "triangles": 19574,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/gold-hatchback-car",
+        "asset_id": "G3D-MINT-VEH-GOLD-HATCHBACK-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/gold-hatchback-car",
+          "asset: G3D-MINT-VEH-GOLD-HATCHBACK-CAR",
+          "identity: Mint originals (AI-generated vehicles) Gold Hatchback Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Gold-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Gold SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gold-SUV/unspecified/3d/mint-originals-Gold-SUV.glb",
+        "sha256": "88bd8fee1f1fdd8a3506c1aa84281f01df7a992252e6ba3d33d8d94fff0a90c3",
+        "bytes": 2161464,
+        "triangles": 19238,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/gold-suv",
+        "asset_id": "G3D-MINT-VEH-GOLD-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/gold-suv",
+          "asset: G3D-MINT-VEH-GOLD-SUV",
+          "identity: Mint originals (AI-generated vehicles) Gold SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Gold-Sedan-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Gold Sedan Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gold-Sedan-Car/unspecified/3d/mint-originals-Gold-Sedan-Car.glb",
+        "sha256": "8ab5e3bf7d628fc991f7d8085d2cfe6e6db03a40f65957ca4a3800d18139dc24",
+        "bytes": 1975508,
+        "triangles": 19538,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/gold-sedan-car",
+        "asset_id": "G3D-MINT-VEH-GOLD-SEDAN-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/gold-sedan-car",
+          "asset: G3D-MINT-VEH-GOLD-SEDAN-CAR",
+          "identity: Mint originals (AI-generated vehicles) Gold Sedan Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Gold-Sports-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Gold Sports Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gold-Sports-Car/unspecified/3d/mint-originals-Gold-Sports-Car.glb",
+        "sha256": "5952ebea8f2a97154316f45876bfe6936bf51a3745d1edfb709d0343c9c66de1",
+        "bytes": 1929232,
+        "triangles": 19974,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/gold-sports-car",
+        "asset_id": "G3D-MINT-VEH-GOLD-SPORTS-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/gold-sports-car",
+          "asset: G3D-MINT-VEH-GOLD-SPORTS-CAR",
+          "identity: Mint originals (AI-generated vehicles) Gold Sports Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Golf-Cart",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Golf Cart",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Golf-Cart/unspecified/3d/mint-originals-Golf-Cart.glb",
+        "sha256": "9fc58e5c107cdf4b17689562a2aabf1743e9ef1e1d49d3f21f8419973fcf1f4f",
+        "bytes": 1572076,
+        "triangles": 18670,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/golf-cart",
+        "asset_id": "G3D-MINT-VEH-GOLF-CART"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/golf-cart",
+          "asset: G3D-MINT-VEH-GOLF-CART",
+          "identity: Mint originals (AI-generated vehicles) Golf Cart (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Grand-Tourer-Coupe",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Grand Tourer Coupe",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Grand-Tourer-Coupe/unspecified/3d/mint-originals-Grand-Tourer-Coupe.glb",
+        "sha256": "729367d413187093fb18690ba0d78be9f53f9943e6a4388e68d1fda7a464439d",
+        "bytes": 1931680,
+        "triangles": 19884,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/grand-tourer-coupe",
+        "asset_id": "G3D-MINT-VEH-GRAND-TOURER-COUPE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/grand-tourer-coupe",
+          "asset: G3D-MINT-VEH-GRAND-TOURER-COUPE",
+          "identity: Mint originals (AI-generated vehicles) Grand Tourer Coupe (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Gray-Crossover-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Gray Crossover SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gray-Crossover-SUV/unspecified/3d/mint-originals-Gray-Crossover-SUV.glb",
+        "sha256": "7c25fd9eacce1fd243f268b446086ba296400128bd85ceca126a5b162bde7077",
+        "bytes": 1996980,
+        "triangles": 19228,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/gray-crossover-suv",
+        "asset_id": "G3D-MINT-VEH-GRAY-CROSSOVER-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/gray-crossover-suv",
+          "asset: G3D-MINT-VEH-GRAY-CROSSOVER-SUV",
+          "identity: Mint originals (AI-generated vehicles) Gray Crossover SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "unbranded-gh-ioniq-5-home-assistant-car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Unbranded",
+      "model": "Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Unbranded/Car/unspecified/3d/unbranded-gh-ioniq-5-home-assistant-car.glb",
+        "sha256": "1067bd5bc833bb20c1d310f76f417a4e7a4811cea9e04a395e758bbaebb6db36",
+        "bytes": 150056,
+        "triangles": 14373,
+        "meshes": 35,
+        "licence": "MIT",
+        "source": "github_discovered_vehicles",
+        "source_url": "https://raw.githubusercontent.com/pbuckley4192/ioniq-5-home-assistant/main/src/car.glb",
+        "asset_id": "github:pbuckley4192/ioniq-5-home-assistant:src/car.glb"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: github_discovered_vehicles",
+          "source url: https://raw.githubusercontent.com/pbuckley4192/ioniq-5-home-assistant/main/src/car.glb",
+          "asset: github:pbuckley4192/ioniq-5-home-assistant:src/car.glb",
+          "identity: Unbranded Car (from the source asset, not from the catalog)"
         ]
       }
     },
