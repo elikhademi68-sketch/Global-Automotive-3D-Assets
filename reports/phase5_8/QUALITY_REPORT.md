@@ -19,9 +19,9 @@ the materials / textures / images counters; it is not a zero.
 
 | Measure | Value |
 | --- | --- |
-| Complete GLBs with a parsed triangle count | 353 |
+| Complete GLBs with a parsed triangle count | 365 |
 | Smallest triangle count | 1028 |
-| Median triangle count | 19150 |
+| Median triangle count | 19158 |
 | Largest triangle count | 1037826 |
 | Complete GLBs under 1000 triangles | 0 |
 | Partial vehicle models (outside the collection) | 9 |
@@ -29,7 +29,7 @@ the materials / textures / images counters; it is not a zero.
 
 ## Preview images
 
-- Stored photographs: **540** (real Commons photographs 285, model preview images 255).
+- Stored photographs: **552** (real Commons photographs 285, model preview images 267).
 - A GLB taken from a source that ships its own preview image stores that image with the
   model's licence; otherwise no preview is claimed.
 - The viewer's Vehicles tab shows a model with its own GLB even when it has no photograph.

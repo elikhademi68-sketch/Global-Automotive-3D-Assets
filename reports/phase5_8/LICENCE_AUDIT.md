@@ -16,7 +16,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | Licence | Complete GLBs |
 | --- | --- |
 | CC-BY-4.0 | 4 |
-| CC0-1.0 | 348 |
+| CC0-1.0 | 360 |
 | MIT | 1 |
 
 ## Rejected on licence
@@ -143,6 +143,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | flobz/psa_car_controller | gpl-3.0 | not in the allowed licence set |
 | GitHub repository | foxtoid09/Mist-Edit | no licence file | not in the allowed licence set |
 | GitHub repository | gabrik/nd-gauges | gpl-3.0 | not in the allowed licence set |
+| GitHub repository | gauravgupta1556/Koenigsegg-Agera-Web-Showcase | no licence file | not in the allowed licence set |
 | GitHub repository | gilroymenezes-github/f150-viewer | no licence file | not in the allowed licence set |
 | GitHub repository | hibbes/Sternwarte-451 | gpl-3.0 | not in the allowed licence set |
 | GitHub repository | hungvietdo/lexus-rx | no licence file | not in the allowed licence set |
@@ -159,6 +160,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | lauranysanbekova/kolikhub | no licence file | not in the allowed licence set |
 | GitHub repository | leonxia3/apex-studio | no licence file | not in the allowed licence set |
 | GitHub repository | lezof/lezof-auto-services | no licence file | not in the allowed licence set |
+| GitHub repository | luka-dev/audi-b9-custom-steering | noassertion | not in the allowed licence set |
 | GitHub repository | magetron/911-992-pcm-5-auto-stopstart-disable | noassertion | not in the allowed licence set |
 | GitHub repository | manump97/LapTimeSimulation_in_MATLAB | no licence file | not in the allowed licence set |
 | GitHub repository | matteogaglione/a4-assistant-updates | no licence file | not in the allowed licence set |
@@ -167,6 +169,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | moiz-exe/landcruiser-simulator | no licence file | not in the allowed licence set |
 | GitHub repository | moizahmad418/aventador-3d-configurator | mit | not in the allowed licence set |
 | GitHub repository | moltenglue/ZeroG-Ford-EV-Stats | no licence file | not in the allowed licence set |
+| GitHub repository | moltenglue/ZeroG-Ford-Regen-Coasting | no licence file | not in the allowed licence set |
 | GitHub repository | morcant/wican-f150-2017 | no licence file | not in the allowed licence set |
 | GitHub repository | morcibacsi/PSAVanCanBridge | no licence file | not in the allowed licence set |
 | GitHub repository | mraiv990/INST377-F150-Market-Analysis | no licence file | not in the allowed licence set |
@@ -179,6 +182,7 @@ Generated from `data/collection/ledger.json`, `data/collection/mapping.json` and
 | GitHub repository | nulz-org/08it | noassertion | not in the allowed licence set |
 | GitHub repository | olosnoks/hon-diy-data | no licence file | not in the allowed licence set |
 | GitHub repository | ovicjmol-collab/Outlander-PHEV-Watch7 | no licence file | not in the allowed licence set |
+| GitHub repository | pablomorgon/mi-208 | no licence file | not in the allowed licence set |
 | GitHub repository | pan51/landcruiser-idle-up | no licence file | not in the allowed licence set |
 | GitHub repository | perjoa-ux/Smed-OBD | no licence file | not in the allowed licence set |
 | GitHub repository | phummy1337/svr-watch | no licence file | not in the allowed licence set |

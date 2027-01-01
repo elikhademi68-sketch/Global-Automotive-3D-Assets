@@ -3,11 +3,11 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py",
   "note": "Verified asset-to-vehicle mapping of the complete GLB collection. Every complete GLB is listed once with the vehicle it belongs to and the basis of that match: 'catalog_identity' or 'source_name_brand_and_model_tokens' (a catalog vehicle matched on its brand and model tokens in the source's own name), or 'source_asset_identity' (a vehicle whose identity comes from the source asset itself, not from the curated catalog). A catalog match is a production vehicle; every other complete GLB is a generic vehicle. No GLB is assigned on one weak word.",
   "counts": {
-    "glb_records": 353,
+    "glb_records": 365,
     "catalog_glb_records": 3,
     "production_vehicle_glbs": 3,
-    "generic_vehicle_glbs": 350,
-    "unmatched_catalog_glbs": 350,
+    "generic_vehicle_glbs": 362,
+    "unmatched_catalog_glbs": 362,
     "catalog_vehicles": 96,
     "catalog_vehicles_with_glb": 3,
     "catalog_vehicles_without_glb": 93,
@@ -10220,6 +10220,366 @@
           "source url: https://mint.gg/free-3d-models/gray-crossover-suv",
           "asset: G3D-MINT-VEH-GRAY-CROSSOVER-SUV",
           "identity: Mint originals (AI-generated vehicles) Gray Crossover SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Gray-Sports-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Gray Sports Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gray-Sports-Car/unspecified/3d/mint-originals-Gray-Sports-Car.glb",
+        "sha256": "35b3276b23a90a30be753609ed367d45749f53ac7d46e4f21874c22075a2a9c1",
+        "bytes": 1772904,
+        "triangles": 19202,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/gray-sports-car",
+        "asset_id": "G3D-MINT-VEH-GRAY-SPORTS-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/gray-sports-car",
+          "asset: G3D-MINT-VEH-GRAY-SPORTS-CAR",
+          "identity: Mint originals (AI-generated vehicles) Gray Sports Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Gray-Station-Wagon",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Gray Station Wagon",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gray-Station-Wagon/unspecified/3d/mint-originals-Gray-Station-Wagon.glb",
+        "sha256": "7f9233795bc0bc6c49ddac2ca94a4f6d1b1ca2ec6bf700b0cc9f9b1ba9633d65",
+        "bytes": 2010196,
+        "triangles": 19608,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/gray-station-wagon",
+        "asset_id": "G3D-MINT-VEH-GRAY-STATION-WAGON"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/gray-station-wagon",
+          "asset: G3D-MINT-VEH-GRAY-STATION-WAGON",
+          "identity: Mint originals (AI-generated vehicles) Gray Station Wagon (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-City-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green City Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-City-Car/unspecified/3d/mint-originals-Green-City-Car.glb",
+        "sha256": "db82be801cfdd4f126fc827956523905e5c1c6d9520105d590ea97f6e3acd349",
+        "bytes": 1425624,
+        "triangles": 19886,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-city-car",
+        "asset_id": "G3D-MINT-VEH-GREEN-CITY-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-city-car",
+          "asset: G3D-MINT-VEH-GREEN-CITY-CAR",
+          "identity: Mint originals (AI-generated vehicles) Green City Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Compact-Crossover-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Compact Crossover SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Compact-Crossover-SUV/unspecified/3d/mint-originals-Green-Compact-Crossover-SUV.glb",
+        "sha256": "54696403ccf293c5b490ae296f41465c37b1a67e7d7168b1861f26c44d2cdc89",
+        "bytes": 2035520,
+        "triangles": 19952,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-compact-crossover-suv",
+        "asset_id": "G3D-MINT-VEH-GREEN-COMPACT-CROSSOVER-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-compact-crossover-suv",
+          "asset: G3D-MINT-VEH-GREEN-COMPACT-CROSSOVER-SUV",
+          "identity: Mint originals (AI-generated vehicles) Green Compact Crossover SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Crossover-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Crossover SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Crossover-SUV/unspecified/3d/mint-originals-Green-Crossover-SUV.glb",
+        "sha256": "bd4f2819d0a4847d2df410cb0fdf0478da1e1a66c9137ad6187a784e050c46d3",
+        "bytes": 1752684,
+        "triangles": 19158,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-crossover-suv",
+        "asset_id": "G3D-MINT-VEH-GREEN-CROSSOVER-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-crossover-suv",
+          "asset: G3D-MINT-VEH-GREEN-CROSSOVER-SUV",
+          "identity: Mint originals (AI-generated vehicles) Green Crossover SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Electric-Hatchback",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Electric Hatchback",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Electric-Hatchback/unspecified/3d/mint-originals-Green-Electric-Hatchback.glb",
+        "sha256": "bbe23543113d8a72f920806dfffd4f3c72079cd51995a62d5df3f4eaaef946e5",
+        "bytes": 1619976,
+        "triangles": 18548,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-electric-hatchback",
+        "asset_id": "G3D-MINT-VEH-GREEN-ELECTRIC-HATCHBACK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-electric-hatchback",
+          "asset: G3D-MINT-VEH-GREEN-ELECTRIC-HATCHBACK",
+          "identity: Mint originals (AI-generated vehicles) Green Electric Hatchback (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Electric-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Electric SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Electric-SUV/unspecified/3d/mint-originals-Green-Electric-SUV.glb",
+        "sha256": "cf0a52c61de5d656ab24abb0f0e4bd5dad0829cc25bc2c1a143e9469226549c1",
+        "bytes": 1714792,
+        "triangles": 18912,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-electric-suv",
+        "asset_id": "G3D-MINT-VEH-GREEN-ELECTRIC-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-electric-suv",
+          "asset: G3D-MINT-VEH-GREEN-ELECTRIC-SUV",
+          "identity: Mint originals (AI-generated vehicles) Green Electric SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Farm-Tractor",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Farm Tractor",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Farm-Tractor/unspecified/3d/mint-originals-Green-Farm-Tractor.glb",
+        "sha256": "be9e3220ad81b3e2d7a2f967f527bf26dd4e6fddb362bd1a3a0cce40464cead4",
+        "bytes": 1734904,
+        "triangles": 19374,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-farm-tractor",
+        "asset_id": "G3D-MINT-VEH-GREEN-FARM-TRACTOR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-farm-tractor",
+          "asset: G3D-MINT-VEH-GREEN-FARM-TRACTOR",
+          "identity: Mint originals (AI-generated vehicles) Green Farm Tractor (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Garbage-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Garbage Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Garbage-Truck/unspecified/3d/mint-originals-Green-Garbage-Truck.glb",
+        "sha256": "bedbad7aaaf426cfc54d2893f73628290728151dd4b85d33fc5a5726e9d8cbd9",
+        "bytes": 2128240,
+        "triangles": 19212,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-garbage-truck",
+        "asset_id": "G3D-MINT-VEH-GREEN-GARBAGE-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-garbage-truck",
+          "asset: G3D-MINT-VEH-GREEN-GARBAGE-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Green Garbage Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Motocross-Bike",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Motocross Bike",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Motocross-Bike/unspecified/3d/mint-originals-Green-Motocross-Bike.glb",
+        "sha256": "7924275f0e2de1960031439319baf50e055e3c0289504dbe2b3a2a2139123bf7",
+        "bytes": 2538308,
+        "triangles": 19626,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-motocross-bike",
+        "asset_id": "G3D-MINT-VEH-GREEN-MOTOCROSS-BIKE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-motocross-bike",
+          "asset: G3D-MINT-VEH-GREEN-MOTOCROSS-BIKE",
+          "identity: Mint originals (AI-generated vehicles) Green Motocross Bike (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Off-Road-4x4",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Off-Road 4x4",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Off-Road-4x4/unspecified/3d/mint-originals-Green-Off-Road-4x4.glb",
+        "sha256": "3b35dc9134449f71c529f09574b1ffe18052ffeffde301cf8a696ad8619674f4",
+        "bytes": 1725404,
+        "triangles": 19092,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-off-road-4x4",
+        "asset_id": "G3D-MINT-VEH-GREEN-OFF-ROAD-4X4"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-off-road-4x4",
+          "asset: G3D-MINT-VEH-GREEN-OFF-ROAD-4X4",
+          "identity: Mint originals (AI-generated vehicles) Green Off-Road 4x4 (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Sedan-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Sedan Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Sedan-Car/unspecified/3d/mint-originals-Green-Sedan-Car.glb",
+        "sha256": "cec27f03de81a440d6fc2d25630262c2519f19a0870b5f92524d423b813f12c5",
+        "bytes": 1970936,
+        "triangles": 19856,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-sedan-car",
+        "asset_id": "G3D-MINT-VEH-GREEN-SEDAN-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-sedan-car",
+          "asset: G3D-MINT-VEH-GREEN-SEDAN-CAR",
+          "identity: Mint originals (AI-generated vehicles) Green Sedan Car (from the source asset, not from the catalog)"
         ]
       }
     },
@@ -20860,6 +21220,366 @@
           "source url: https://mint.gg/free-3d-models/gray-crossover-suv",
           "asset: G3D-MINT-VEH-GRAY-CROSSOVER-SUV",
           "identity: Mint originals (AI-generated vehicles) Gray Crossover SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Gray-Sports-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Gray Sports Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gray-Sports-Car/unspecified/3d/mint-originals-Gray-Sports-Car.glb",
+        "sha256": "35b3276b23a90a30be753609ed367d45749f53ac7d46e4f21874c22075a2a9c1",
+        "bytes": 1772904,
+        "triangles": 19202,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/gray-sports-car",
+        "asset_id": "G3D-MINT-VEH-GRAY-SPORTS-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/gray-sports-car",
+          "asset: G3D-MINT-VEH-GRAY-SPORTS-CAR",
+          "identity: Mint originals (AI-generated vehicles) Gray Sports Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Gray-Station-Wagon",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Gray Station Wagon",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gray-Station-Wagon/unspecified/3d/mint-originals-Gray-Station-Wagon.glb",
+        "sha256": "7f9233795bc0bc6c49ddac2ca94a4f6d1b1ca2ec6bf700b0cc9f9b1ba9633d65",
+        "bytes": 2010196,
+        "triangles": 19608,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/gray-station-wagon",
+        "asset_id": "G3D-MINT-VEH-GRAY-STATION-WAGON"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/gray-station-wagon",
+          "asset: G3D-MINT-VEH-GRAY-STATION-WAGON",
+          "identity: Mint originals (AI-generated vehicles) Gray Station Wagon (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-City-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green City Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-City-Car/unspecified/3d/mint-originals-Green-City-Car.glb",
+        "sha256": "db82be801cfdd4f126fc827956523905e5c1c6d9520105d590ea97f6e3acd349",
+        "bytes": 1425624,
+        "triangles": 19886,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-city-car",
+        "asset_id": "G3D-MINT-VEH-GREEN-CITY-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-city-car",
+          "asset: G3D-MINT-VEH-GREEN-CITY-CAR",
+          "identity: Mint originals (AI-generated vehicles) Green City Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Compact-Crossover-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Compact Crossover SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Compact-Crossover-SUV/unspecified/3d/mint-originals-Green-Compact-Crossover-SUV.glb",
+        "sha256": "54696403ccf293c5b490ae296f41465c37b1a67e7d7168b1861f26c44d2cdc89",
+        "bytes": 2035520,
+        "triangles": 19952,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-compact-crossover-suv",
+        "asset_id": "G3D-MINT-VEH-GREEN-COMPACT-CROSSOVER-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-compact-crossover-suv",
+          "asset: G3D-MINT-VEH-GREEN-COMPACT-CROSSOVER-SUV",
+          "identity: Mint originals (AI-generated vehicles) Green Compact Crossover SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Crossover-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Crossover SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Crossover-SUV/unspecified/3d/mint-originals-Green-Crossover-SUV.glb",
+        "sha256": "bd4f2819d0a4847d2df410cb0fdf0478da1e1a66c9137ad6187a784e050c46d3",
+        "bytes": 1752684,
+        "triangles": 19158,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-crossover-suv",
+        "asset_id": "G3D-MINT-VEH-GREEN-CROSSOVER-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-crossover-suv",
+          "asset: G3D-MINT-VEH-GREEN-CROSSOVER-SUV",
+          "identity: Mint originals (AI-generated vehicles) Green Crossover SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Electric-Hatchback",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Electric Hatchback",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Electric-Hatchback/unspecified/3d/mint-originals-Green-Electric-Hatchback.glb",
+        "sha256": "bbe23543113d8a72f920806dfffd4f3c72079cd51995a62d5df3f4eaaef946e5",
+        "bytes": 1619976,
+        "triangles": 18548,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-electric-hatchback",
+        "asset_id": "G3D-MINT-VEH-GREEN-ELECTRIC-HATCHBACK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-electric-hatchback",
+          "asset: G3D-MINT-VEH-GREEN-ELECTRIC-HATCHBACK",
+          "identity: Mint originals (AI-generated vehicles) Green Electric Hatchback (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Electric-SUV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Electric SUV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Electric-SUV/unspecified/3d/mint-originals-Green-Electric-SUV.glb",
+        "sha256": "cf0a52c61de5d656ab24abb0f0e4bd5dad0829cc25bc2c1a143e9469226549c1",
+        "bytes": 1714792,
+        "triangles": 18912,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-electric-suv",
+        "asset_id": "G3D-MINT-VEH-GREEN-ELECTRIC-SUV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-electric-suv",
+          "asset: G3D-MINT-VEH-GREEN-ELECTRIC-SUV",
+          "identity: Mint originals (AI-generated vehicles) Green Electric SUV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Farm-Tractor",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Farm Tractor",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Farm-Tractor/unspecified/3d/mint-originals-Green-Farm-Tractor.glb",
+        "sha256": "be9e3220ad81b3e2d7a2f967f527bf26dd4e6fddb362bd1a3a0cce40464cead4",
+        "bytes": 1734904,
+        "triangles": 19374,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-farm-tractor",
+        "asset_id": "G3D-MINT-VEH-GREEN-FARM-TRACTOR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-farm-tractor",
+          "asset: G3D-MINT-VEH-GREEN-FARM-TRACTOR",
+          "identity: Mint originals (AI-generated vehicles) Green Farm Tractor (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Garbage-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Garbage Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Garbage-Truck/unspecified/3d/mint-originals-Green-Garbage-Truck.glb",
+        "sha256": "bedbad7aaaf426cfc54d2893f73628290728151dd4b85d33fc5a5726e9d8cbd9",
+        "bytes": 2128240,
+        "triangles": 19212,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-garbage-truck",
+        "asset_id": "G3D-MINT-VEH-GREEN-GARBAGE-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-garbage-truck",
+          "asset: G3D-MINT-VEH-GREEN-GARBAGE-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Green Garbage Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Motocross-Bike",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Motocross Bike",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Motocross-Bike/unspecified/3d/mint-originals-Green-Motocross-Bike.glb",
+        "sha256": "7924275f0e2de1960031439319baf50e055e3c0289504dbe2b3a2a2139123bf7",
+        "bytes": 2538308,
+        "triangles": 19626,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-motocross-bike",
+        "asset_id": "G3D-MINT-VEH-GREEN-MOTOCROSS-BIKE"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-motocross-bike",
+          "asset: G3D-MINT-VEH-GREEN-MOTOCROSS-BIKE",
+          "identity: Mint originals (AI-generated vehicles) Green Motocross Bike (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Off-Road-4x4",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Off-Road 4x4",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Off-Road-4x4/unspecified/3d/mint-originals-Green-Off-Road-4x4.glb",
+        "sha256": "3b35dc9134449f71c529f09574b1ffe18052ffeffde301cf8a696ad8619674f4",
+        "bytes": 1725404,
+        "triangles": 19092,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-off-road-4x4",
+        "asset_id": "G3D-MINT-VEH-GREEN-OFF-ROAD-4X4"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-off-road-4x4",
+          "asset: G3D-MINT-VEH-GREEN-OFF-ROAD-4X4",
+          "identity: Mint originals (AI-generated vehicles) Green Off-Road 4x4 (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Sedan-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Sedan Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Sedan-Car/unspecified/3d/mint-originals-Green-Sedan-Car.glb",
+        "sha256": "cec27f03de81a440d6fc2d25630262c2519f19a0870b5f92524d423b813f12c5",
+        "bytes": 1970936,
+        "triangles": 19856,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-sedan-car",
+        "asset_id": "G3D-MINT-VEH-GREEN-SEDAN-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-sedan-car",
+          "asset: G3D-MINT-VEH-GREEN-SEDAN-CAR",
+          "identity: Mint originals (AI-generated vehicles) Green Sedan Car (from the source asset, not from the catalog)"
         ]
       }
     },

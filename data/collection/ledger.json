@@ -10,19 +10,19 @@
     "generations": 820,
     "vehicles": 820,
     "catalog_vehicles": 96,
-    "images": 540,
-    "glb_models": 353,
-    "vehicles_with_images": 350,
-    "vehicles_with_glb": 353,
-    "vehicles_with_both": 258,
-    "vehicles_with_neither": 375,
-    "complete_vehicles_verified": 353,
+    "images": 552,
+    "glb_models": 365,
+    "vehicles_with_images": 362,
+    "vehicles_with_glb": 365,
+    "vehicles_with_both": 270,
+    "vehicles_with_neither": 363,
+    "complete_vehicles_verified": 365,
     "rejected_incomplete_models": 1,
     "resolved_rejections": 17,
-    "image_bytes": 86272365,
-    "glb_bytes": 495247960,
+    "image_bytes": 86396191,
+    "glb_bytes": 517677448,
     "real_photographs": 285,
-    "preview_images": 255,
+    "preview_images": 267,
     "vehicles_with_real_photographs": 95,
     "catalog_vehicles_with_photographs": 95,
     "catalog_vehicles_with_glb": 3,
@@ -32,7 +32,7 @@
   },
   "sources": {
     "wikimedia_commons": {
-      "searched": 231,
+      "searched": 233,
       "candidates": 307,
       "acquired": 285,
       "rejected_licence": 19,
@@ -43,59 +43,59 @@
       "bytes": 82646015
     },
     "repository_complete_vehicles": {
-      "considered": 14989,
+      "considered": 15698,
       "copied": 95,
-      "skipped_existing": 4295,
-      "skipped_too_large": 42,
+      "skipped_existing": 4630,
+      "skipped_too_large": 44,
       "rejected_incomplete_model": 0,
       "bytes": 23660408
     },
     "mint_free_3d_models": {
-      "considered": 2689,
-      "downloaded": 240,
+      "considered": 2941,
+      "downloaded": 252,
       "failed": 0,
       "rejected_incomplete_model": 0,
-      "bytes": 451405852
+      "bytes": 473835340
     },
     "github_discovered_vehicles": {
-      "search_queries": 1677,
-      "repositories": 2219,
-      "considered": 85,
+      "search_queries": 1759,
+      "repositories": 2331,
+      "considered": 86,
       "downloaded": 18,
       "partial_vehicles": 9,
       "converted_from_gltf": 0,
-      "rejected_part": 553,
+      "rejected_part": 555,
       "rejected_irrelevant": 12,
-      "rejected_licence": 27,
+      "rejected_licence": 28,
       "rejected_incomplete_model": 18,
       "skipped_existing": 1,
       "skipped_duplicate": 24,
       "skipped_too_large": 2,
-      "skipped_cached": 1287,
-      "failed": 87,
+      "skipped_cached": 1339,
+      "failed": 92,
       "bytes": 20623692
     },
     "huggingface_datasets": {
-      "search_queries": 613,
-      "datasets": 199,
+      "search_queries": 652,
+      "datasets": 210,
       "considered": 0,
       "downloaded": 0,
       "partial_vehicles": 0,
       "converted_from_gltf": 0,
       "rejected_part": 0,
       "rejected_irrelevant": 0,
-      "rejected_licence": 72,
+      "rejected_licence": 75,
       "rejected_incomplete_model": 0,
       "skipped_existing": 0,
       "skipped_duplicate": 0,
       "skipped_too_large": 0,
-      "skipped_cached": 30,
-      "skipped_gated": 75,
+      "skipped_cached": 31,
+      "skipped_gated": 79,
       "failed": 0,
       "bytes": 0
     },
     "sketchfab_discovered": {
-      "search_queries": 1497,
+      "search_queries": 1596,
       "models_recorded": 450,
       "compatible_licence_models": 248,
       "downloaded": 0,
@@ -400,6 +400,20 @@
       "recovered_glbs": 0,
       "converted_from_gltf": 0,
       "bytes": 20011564
+    },
+    {
+      "run_id": "53093971406",
+      "date": "2027-01-01",
+      "images": 0,
+      "repository_glbs": 0,
+      "release_glbs": 12,
+      "github_glbs": 0,
+      "huggingface_glbs": 0,
+      "sketchfab_glbs": 0,
+      "partial_glbs": 0,
+      "recovered_glbs": 0,
+      "converted_from_gltf": 0,
+      "bytes": 22429488
     }
   ],
   "vehicles": {
@@ -22497,8 +22511,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gray-Sports-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gray-Sports-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "d2a5e9c7d2894e6c9204b06f722a16e597c1c276b28d5ebced9450ca5de0ed2c",
+          "bytes": 9326,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/gray-sports-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/gray-sports-car.glb",
+          "acquired_on": "2027-01-01",
+          "run_id": "53093971406"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gray-Sports-Car/unspecified/3d/mint-originals-Gray-Sports-Car.glb",
+        "sha256": "35b3276b23a90a30be753609ed367d45749f53ac7d46e4f21874c22075a2a9c1",
+        "bytes": 1772904,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19202,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-GRAY-SPORTS-CAR",
+        "source_url": "https://mint.gg/free-3d-models/gray-sports-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/gray-sports-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Gray_Sports_Car_MintAI/metadata.json",
+        "acquired_on": "2027-01-01",
+        "run_id": "53093971406"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gray-Sports-Car/unspecified/metadata.json"
     },
     "mint-originals-Gray-Station-Wagon": {
@@ -22517,8 +22563,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gray-Station-Wagon/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gray-Station-Wagon/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "4926720003fd58f99693be1a659c14be92aad4a8b1ac23f4cae2c141629aee6e",
+          "bytes": 9854,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/gray-station-wagon",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/gray-station-wagon.glb",
+          "acquired_on": "2027-01-01",
+          "run_id": "53093971406"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gray-Station-Wagon/unspecified/3d/mint-originals-Gray-Station-Wagon.glb",
+        "sha256": "7f9233795bc0bc6c49ddac2ca94a4f6d1b1ca2ec6bf700b0cc9f9b1ba9633d65",
+        "bytes": 2010196,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19608,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-GRAY-STATION-WAGON",
+        "source_url": "https://mint.gg/free-3d-models/gray-station-wagon",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/gray-station-wagon.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Gray_Station_Wagon_MintAI/metadata.json",
+        "acquired_on": "2027-01-01",
+        "run_id": "53093971406"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gray-Station-Wagon/unspecified/metadata.json"
     },
     "mint-originals-Green-City-Car": {
@@ -22537,8 +22615,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-City-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-City-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "752925d49a89724e85b0e959ea6a88395e50940c98014b6f7a30e0f237907a5a",
+          "bytes": 9478,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/green-city-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-city-car.glb",
+          "acquired_on": "2027-01-01",
+          "run_id": "53093971406"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-City-Car/unspecified/3d/mint-originals-Green-City-Car.glb",
+        "sha256": "db82be801cfdd4f126fc827956523905e5c1c6d9520105d590ea97f6e3acd349",
+        "bytes": 1425624,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19886,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-GREEN-CITY-CAR",
+        "source_url": "https://mint.gg/free-3d-models/green-city-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-city-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Green_City_Car_MintAI/metadata.json",
+        "acquired_on": "2027-01-01",
+        "run_id": "53093971406"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-City-Car/unspecified/metadata.json"
     },
     "mint-originals-Green-Compact-Crossover-SUV": {
@@ -22557,8 +22667,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Compact-Crossover-SUV/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Compact-Crossover-SUV/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "b689d7ef61787c97a2aa0a32b7fc1ef034c914d31e514ec817332d0f09c02fb2",
+          "bytes": 10764,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/green-compact-crossover-suv",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-compact-crossover-suv.glb",
+          "acquired_on": "2027-01-01",
+          "run_id": "53093971406"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Compact-Crossover-SUV/unspecified/3d/mint-originals-Green-Compact-Crossover-SUV.glb",
+        "sha256": "54696403ccf293c5b490ae296f41465c37b1a67e7d7168b1861f26c44d2cdc89",
+        "bytes": 2035520,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19952,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-GREEN-COMPACT-CROSSOVER-SUV",
+        "source_url": "https://mint.gg/free-3d-models/green-compact-crossover-suv",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-compact-crossover-suv.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Green_Compact_Crossover_SUV_MintAI/metadata.json",
+        "acquired_on": "2027-01-01",
+        "run_id": "53093971406"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Compact-Crossover-SUV/unspecified/metadata.json"
     },
     "mint-originals-Green-Crossover-SUV": {
@@ -22577,8 +22719,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Crossover-SUV/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Crossover-SUV/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "82bcd066ddd4424f66ec051ad8fdb458177e8a9504d5b47657554c2fc0db0300",
+          "bytes": 9140,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/green-crossover-suv",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-crossover-suv.glb",
+          "acquired_on": "2027-01-01",
+          "run_id": "53093971406"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Crossover-SUV/unspecified/3d/mint-originals-Green-Crossover-SUV.glb",
+        "sha256": "bd4f2819d0a4847d2df410cb0fdf0478da1e1a66c9137ad6187a784e050c46d3",
+        "bytes": 1752684,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19158,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-GREEN-CROSSOVER-SUV",
+        "source_url": "https://mint.gg/free-3d-models/green-crossover-suv",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-crossover-suv.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Green_Crossover_SUV_MintAI/metadata.json",
+        "acquired_on": "2027-01-01",
+        "run_id": "53093971406"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Crossover-SUV/unspecified/metadata.json"
     },
     "mint-originals-Green-Electric-Hatchback": {
@@ -22597,8 +22771,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Electric-Hatchback/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Electric-Hatchback/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "f723e425727571cd43a1b18fb5609f7ea4f9f2a465181581c3a99d0a4bed4f2a",
+          "bytes": 9942,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/green-electric-hatchback",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-electric-hatchback.glb",
+          "acquired_on": "2027-01-01",
+          "run_id": "53093971406"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Electric-Hatchback/unspecified/3d/mint-originals-Green-Electric-Hatchback.glb",
+        "sha256": "bbe23543113d8a72f920806dfffd4f3c72079cd51995a62d5df3f4eaaef946e5",
+        "bytes": 1619976,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18548,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-GREEN-ELECTRIC-HATCHBACK",
+        "source_url": "https://mint.gg/free-3d-models/green-electric-hatchback",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-electric-hatchback.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Green_Electric_Hatchback_MintAI/metadata.json",
+        "acquired_on": "2027-01-01",
+        "run_id": "53093971406"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Electric-Hatchback/unspecified/metadata.json"
     },
     "mint-originals-Green-Electric-SUV": {
@@ -22617,8 +22823,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Electric-SUV/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Electric-SUV/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "ab8bcdb3a7b03582533de18fac5fed3f3ff151a703e2ed5faec2b3af564b35ad",
+          "bytes": 9210,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/green-electric-suv",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-electric-suv.glb",
+          "acquired_on": "2027-01-01",
+          "run_id": "53093971406"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Electric-SUV/unspecified/3d/mint-originals-Green-Electric-SUV.glb",
+        "sha256": "cf0a52c61de5d656ab24abb0f0e4bd5dad0829cc25bc2c1a143e9469226549c1",
+        "bytes": 1714792,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18912,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-GREEN-ELECTRIC-SUV",
+        "source_url": "https://mint.gg/free-3d-models/green-electric-suv",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-electric-suv.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Green_Electric_SUV_MintAI/metadata.json",
+        "acquired_on": "2027-01-01",
+        "run_id": "53093971406"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Electric-SUV/unspecified/metadata.json"
     },
     "mint-originals-Green-Farm-Tractor": {
@@ -22637,8 +22875,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Farm-Tractor/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Farm-Tractor/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "d51b1e452d4df95760182e0b190e0dd1c99f32b1abb348895b74a7339545c2d7",
+          "bytes": 12246,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/green-farm-tractor",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-farm-tractor.glb",
+          "acquired_on": "2027-01-01",
+          "run_id": "53093971406"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Farm-Tractor/unspecified/3d/mint-originals-Green-Farm-Tractor.glb",
+        "sha256": "be9e3220ad81b3e2d7a2f967f527bf26dd4e6fddb362bd1a3a0cce40464cead4",
+        "bytes": 1734904,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19374,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-GREEN-FARM-TRACTOR",
+        "source_url": "https://mint.gg/free-3d-models/green-farm-tractor",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-farm-tractor.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Green_Farm_Tractor_MintAI/metadata.json",
+        "acquired_on": "2027-01-01",
+        "run_id": "53093971406"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Farm-Tractor/unspecified/metadata.json"
     },
     "mint-originals-Green-Garbage-Truck": {
@@ -22657,8 +22927,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Garbage-Truck/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Garbage-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "576a2d976799ef99685b009ace655c914f4a4054f344cf63ecdd9a980e842c9c",
+          "bytes": 12304,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/green-garbage-truck",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-garbage-truck.glb",
+          "acquired_on": "2027-01-01",
+          "run_id": "53093971406"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Garbage-Truck/unspecified/3d/mint-originals-Green-Garbage-Truck.glb",
+        "sha256": "bedbad7aaaf426cfc54d2893f73628290728151dd4b85d33fc5a5726e9d8cbd9",
+        "bytes": 2128240,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19212,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-GREEN-GARBAGE-TRUCK",
+        "source_url": "https://mint.gg/free-3d-models/green-garbage-truck",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-garbage-truck.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Green_Garbage_Truck_MintAI/metadata.json",
+        "acquired_on": "2027-01-01",
+        "run_id": "53093971406"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Garbage-Truck/unspecified/metadata.json"
     },
     "mint-originals-Green-Motocross-Bike": {
@@ -22677,8 +22979,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Motocross-Bike/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Motocross-Bike/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "a4e4e058270cdb5845f73b473d9fff0a83a0033e2cb4735b85a0d10bd34b5797",
+          "bytes": 11416,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/green-motocross-bike",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-motocross-bike.glb",
+          "acquired_on": "2027-01-01",
+          "run_id": "53093971406"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Motocross-Bike/unspecified/3d/mint-originals-Green-Motocross-Bike.glb",
+        "sha256": "7924275f0e2de1960031439319baf50e055e3c0289504dbe2b3a2a2139123bf7",
+        "bytes": 2538308,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19626,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-GREEN-MOTOCROSS-BIKE",
+        "source_url": "https://mint.gg/free-3d-models/green-motocross-bike",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-motocross-bike.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Green_Motocross_Bike_MintAI/metadata.json",
+        "acquired_on": "2027-01-01",
+        "run_id": "53093971406"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Motocross-Bike/unspecified/metadata.json"
     },
     "mint-originals-Green-Off-Road-4x4": {
@@ -22697,8 +23031,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Off-Road-4x4/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Off-Road-4x4/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "505a984bf27f553e1a782bd97f04e1ec2ac3ce8e7e18941127fadf6b3521b6e4",
+          "bytes": 9978,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/green-off-road-4x4",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-off-road-4x4.glb",
+          "acquired_on": "2027-01-01",
+          "run_id": "53093971406"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Off-Road-4x4/unspecified/3d/mint-originals-Green-Off-Road-4x4.glb",
+        "sha256": "3b35dc9134449f71c529f09574b1ffe18052ffeffde301cf8a696ad8619674f4",
+        "bytes": 1725404,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19092,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-GREEN-OFF-ROAD-4X4",
+        "source_url": "https://mint.gg/free-3d-models/green-off-road-4x4",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-off-road-4x4.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Green_Off_Road_4x4_MintAI/metadata.json",
+        "acquired_on": "2027-01-01",
+        "run_id": "53093971406"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Off-Road-4x4/unspecified/metadata.json"
     },
     "mint-originals-Green-Sedan-Car": {
@@ -22717,8 +23083,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Sedan-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Sedan-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "e3b9ac32124ea11573b5f9de829d15f26530447d2f460b2b333b8dadbfb4a7d8",
+          "bytes": 10168,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/green-sedan-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-sedan-car.glb",
+          "acquired_on": "2027-01-01",
+          "run_id": "53093971406"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Sedan-Car/unspecified/3d/mint-originals-Green-Sedan-Car.glb",
+        "sha256": "cec27f03de81a440d6fc2d25630262c2519f19a0870b5f92524d423b813f12c5",
+        "bytes": 1970936,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19856,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-GREEN-SEDAN-CAR",
+        "source_url": "https://mint.gg/free-3d-models/green-sedan-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-sedan-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Green_Sedan_Car_MintAI/metadata.json",
+        "acquired_on": "2027-01-01",
+        "run_id": "53093971406"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Sedan-Car/unspecified/metadata.json"
     },
     "mint-originals-Green-Sports-Car": {
@@ -33148,6 +33546,31 @@
     {
       "stage": "github_tree",
       "repository": "rkeskin/LSTM-GRU-Fuel-consumption-Vehicle-emission-prediction",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "PIETROCHAVES9B/ferrari-488-gtb",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "Seirgueil/f488",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "alexisi7973/fiche-technique-de-Lamborghini-Hurac-n.com",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "bagasnugroho179-ux/mclaren-720s",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "calvinsam2023/Volvo-XC90",
       "error": "HTTPError: HTTP Error 409: Conflict"
     }
   ]
