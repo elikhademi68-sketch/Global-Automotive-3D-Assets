@@ -3,11 +3,11 @@
   "generated_by": "07_TOOLS_AND_CONVERSION/Collection/collect_vehicles.py",
   "note": "Verified asset-to-vehicle mapping of the complete GLB collection. Every complete GLB is listed once with the vehicle it belongs to and the basis of that match: 'catalog_identity' or 'source_name_brand_and_model_tokens' (a catalog vehicle matched on its brand and model tokens in the source's own name), or 'source_asset_identity' (a vehicle whose identity comes from the source asset itself, not from the curated catalog). A catalog match is a production vehicle; every other complete GLB is a generic vehicle. No GLB is assigned on one weak word.",
   "counts": {
-    "glb_records": 365,
+    "glb_records": 377,
     "catalog_glb_records": 3,
     "production_vehicle_glbs": 3,
-    "generic_vehicle_glbs": 362,
-    "unmatched_catalog_glbs": 362,
+    "generic_vehicle_glbs": 374,
+    "unmatched_catalog_glbs": 374,
     "catalog_vehicles": 96,
     "catalog_vehicles_with_glb": 3,
     "catalog_vehicles_without_glb": 93,
@@ -9984,6 +9984,36 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-GT-Race-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "GT Race Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/GT-Race-Car/unspecified/3d/mint-originals-GT-Race-Car.glb",
+        "sha256": "ff0e464063e3d5a47b099427b4c2d5cc4cffbe0844335340d612b1475a3eb34a",
+        "bytes": 1940860,
+        "triangles": 18848,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/gt-race-car",
+        "asset_id": "G3D-MINT-VEH-GT-RACE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/gt-race-car",
+          "asset: G3D-MINT-VEH-GT-RACE-CAR",
+          "identity: Mint originals (AI-generated vehicles) GT Race Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-Go-Kart-with-Driver",
       "catalog_vehicle": false,
       "asset_class": "generic_vehicle",
@@ -10580,6 +10610,336 @@
           "source url: https://mint.gg/free-3d-models/green-sedan-car",
           "asset: G3D-MINT-VEH-GREEN-SEDAN-CAR",
           "identity: Mint originals (AI-generated vehicles) Green Sedan Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Sports-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Sports Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Sports-Car/unspecified/3d/mint-originals-Green-Sports-Car.glb",
+        "sha256": "5e26471c4daf07b83b5f259868838521f965ddb74bf345b610f64441f684e33b",
+        "bytes": 1736756,
+        "triangles": 18692,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-sports-car",
+        "asset_id": "G3D-MINT-VEH-GREEN-SPORTS-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-sports-car",
+          "asset: G3D-MINT-VEH-GREEN-SPORTS-CAR",
+          "identity: Mint originals (AI-generated vehicles) Green Sports Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Utility-ATV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Utility ATV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Utility-ATV/unspecified/3d/mint-originals-Green-Utility-ATV.glb",
+        "sha256": "c412596cea69e39c557078c51b6a9699babb12456612f1e7f5e4782af936c6dc",
+        "bytes": 1914120,
+        "triangles": 18766,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-utility-atv",
+        "asset_id": "G3D-MINT-VEH-GREEN-UTILITY-ATV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-utility-atv",
+          "asset: G3D-MINT-VEH-GREEN-UTILITY-ATV",
+          "identity: Mint originals (AI-generated vehicles) Green Utility ATV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Vintage-Roadster",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Vintage Roadster",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Vintage-Roadster/unspecified/3d/mint-originals-Green-Vintage-Roadster.glb",
+        "sha256": "ab2c290d4cb00e7c5680c8d7a1088a25457ee3119f99f5d088062a4f619285a5",
+        "bytes": 2391156,
+        "triangles": 19482,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-vintage-roadster",
+        "asset_id": "G3D-MINT-VEH-GREEN-VINTAGE-ROADSTER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-vintage-roadster",
+          "asset: G3D-MINT-VEH-GREEN-VINTAGE-ROADSTER",
+          "identity: Mint originals (AI-generated vehicles) Green Vintage Roadster (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Group-B-Rally-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Group B Rally Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Group-B-Rally-Car/unspecified/3d/mint-originals-Group-B-Rally-Car.glb",
+        "sha256": "540033d47e01220d34e06c5044d7943abc13531a039f26616422b993e9525b48",
+        "bytes": 2107196,
+        "triangles": 19550,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/group-b-rally-car",
+        "asset_id": "G3D-MINT-VEH-GROUP-B-RALLY-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/group-b-rally-car",
+          "asset: G3D-MINT-VEH-GROUP-B-RALLY-CAR",
+          "identity: Mint originals (AI-generated vehicles) Group B Rally Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Gullwing-Door-Supercar",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Gullwing Door Supercar",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gullwing-Door-Supercar/unspecified/3d/mint-originals-Gullwing-Door-Supercar.glb",
+        "sha256": "700e6462701b79775ad9650a6dd60924595c9db90345975dc766141893fabbb0",
+        "bytes": 1990252,
+        "triangles": 19706,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/gullwing-door-supercar",
+        "asset_id": "G3D-MINT-VEH-GULLWING-DOOR-SUPERCAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/gullwing-door-supercar",
+          "asset: G3D-MINT-VEH-GULLWING-DOOR-SUPERCAR",
+          "identity: Mint originals (AI-generated vehicles) Gullwing Door Supercar (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Hay-Baler",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Hay Baler",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Hay-Baler/unspecified/3d/mint-originals-Hay-Baler.glb",
+        "sha256": "64682cc3cdfd09636b3ed338c08a8e541a883855d1c2329b1a47e3f2bb23ca97",
+        "bytes": 1759420,
+        "triangles": 19668,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/hay-baler",
+        "asset_id": "G3D-MINT-VEH-HAY-BALER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/hay-baler",
+          "asset: G3D-MINT-VEH-HAY-BALER",
+          "identity: Mint originals (AI-generated vehicles) Hay Baler (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Hay-Wagon-Trailer",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Hay Wagon Trailer",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Hay-Wagon-Trailer/unspecified/3d/mint-originals-Hay-Wagon-Trailer.glb",
+        "sha256": "8bd9bd512faed2f3fafd04f8a1136478574eab866b68c6e80428cc54349dce8f",
+        "bytes": 2989604,
+        "triangles": 18906,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/hay-wagon-trailer",
+        "asset_id": "G3D-MINT-VEH-HAY-WAGON-TRAILER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/hay-wagon-trailer",
+          "asset: G3D-MINT-VEH-HAY-WAGON-TRAILER",
+          "identity: Mint originals (AI-generated vehicles) Hay Wagon Trailer (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Heavy-Rescue-Fire-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Heavy Rescue Fire Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Heavy-Rescue-Fire-Truck/unspecified/3d/mint-originals-Heavy-Rescue-Fire-Truck.glb",
+        "sha256": "f6607e228f8ec79532ca14c397b193ec8b66693878369d0dcf64c2da097bb29e",
+        "bytes": 2897544,
+        "triangles": 19290,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/heavy-rescue-fire-truck",
+        "asset_id": "G3D-MINT-VEH-HEAVY-RESCUE-FIRE-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/heavy-rescue-fire-truck",
+          "asset: G3D-MINT-VEH-HEAVY-RESCUE-FIRE-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Heavy Rescue Fire Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Heavy-Wrecker-Tow-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Heavy Wrecker Tow Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Heavy-Wrecker-Tow-Truck/unspecified/3d/mint-originals-Heavy-Wrecker-Tow-Truck.glb",
+        "sha256": "bcc11ad283f461d1bdd7b0ceea83bbb6d3de27fca84f60b3a3fae0975c7e0b0e",
+        "bytes": 2448816,
+        "triangles": 18846,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/heavy-wrecker-tow-truck",
+        "asset_id": "G3D-MINT-VEH-HEAVY-WRECKER-TOW-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/heavy-wrecker-tow-truck",
+          "asset: G3D-MINT-VEH-HEAVY-WRECKER-TOW-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Heavy Wrecker Tow Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Hippie-Flower-Bus",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Hippie Flower Bus",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Hippie-Flower-Bus/unspecified/3d/mint-originals-Hippie-Flower-Bus.glb",
+        "sha256": "c962b6fd38c5658439499e4ffa671ab0a9a1ef9513b7d38f3d4590140718af89",
+        "bytes": 2502140,
+        "triangles": 19218,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/hippie-flower-bus",
+        "asset_id": "G3D-MINT-VEH-HIPPIE-FLOWER-BUS"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/hippie-flower-bus",
+          "asset: G3D-MINT-VEH-HIPPIE-FLOWER-BUS",
+          "identity: Mint originals (AI-generated vehicles) Hippie Flower Bus (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Open-Wheel-Race-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Open Wheel Race Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Open-Wheel-Race-Car/unspecified/3d/mint-originals-Open-Wheel-Race-Car.glb",
+        "sha256": "b1ec025cd4954a63a5e6c08f0be095fcd83c0f2cd2448ed55de4f148447254a6",
+        "bytes": 179656,
+        "triangles": 1952,
+        "meshes": 5,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/open-wheel-race-car",
+        "asset_id": "G3D-MINT-VEH-OPEN-WHEEL-RACE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/open-wheel-race-car",
+          "asset: G3D-MINT-VEH-OPEN-WHEEL-RACE-CAR",
+          "identity: Mint originals (AI-generated vehicles) Open Wheel Race Car (from the source asset, not from the catalog)"
         ]
       }
     },
@@ -20984,6 +21344,36 @@
       }
     },
     {
+      "vehicle_id": "mint-originals-GT-Race-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "GT Race Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/GT-Race-Car/unspecified/3d/mint-originals-GT-Race-Car.glb",
+        "sha256": "ff0e464063e3d5a47b099427b4c2d5cc4cffbe0844335340d612b1475a3eb34a",
+        "bytes": 1940860,
+        "triangles": 18848,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/gt-race-car",
+        "asset_id": "G3D-MINT-VEH-GT-RACE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/gt-race-car",
+          "asset: G3D-MINT-VEH-GT-RACE-CAR",
+          "identity: Mint originals (AI-generated vehicles) GT Race Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
       "vehicle_id": "mint-originals-Go-Kart-with-Driver",
       "catalog_vehicle": false,
       "asset_class": "generic_vehicle",
@@ -21580,6 +21970,336 @@
           "source url: https://mint.gg/free-3d-models/green-sedan-car",
           "asset: G3D-MINT-VEH-GREEN-SEDAN-CAR",
           "identity: Mint originals (AI-generated vehicles) Green Sedan Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Sports-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Sports Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Sports-Car/unspecified/3d/mint-originals-Green-Sports-Car.glb",
+        "sha256": "5e26471c4daf07b83b5f259868838521f965ddb74bf345b610f64441f684e33b",
+        "bytes": 1736756,
+        "triangles": 18692,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-sports-car",
+        "asset_id": "G3D-MINT-VEH-GREEN-SPORTS-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-sports-car",
+          "asset: G3D-MINT-VEH-GREEN-SPORTS-CAR",
+          "identity: Mint originals (AI-generated vehicles) Green Sports Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Utility-ATV",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Utility ATV",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Utility-ATV/unspecified/3d/mint-originals-Green-Utility-ATV.glb",
+        "sha256": "c412596cea69e39c557078c51b6a9699babb12456612f1e7f5e4782af936c6dc",
+        "bytes": 1914120,
+        "triangles": 18766,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-utility-atv",
+        "asset_id": "G3D-MINT-VEH-GREEN-UTILITY-ATV"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-utility-atv",
+          "asset: G3D-MINT-VEH-GREEN-UTILITY-ATV",
+          "identity: Mint originals (AI-generated vehicles) Green Utility ATV (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Green-Vintage-Roadster",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Green Vintage Roadster",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Vintage-Roadster/unspecified/3d/mint-originals-Green-Vintage-Roadster.glb",
+        "sha256": "ab2c290d4cb00e7c5680c8d7a1088a25457ee3119f99f5d088062a4f619285a5",
+        "bytes": 2391156,
+        "triangles": 19482,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/green-vintage-roadster",
+        "asset_id": "G3D-MINT-VEH-GREEN-VINTAGE-ROADSTER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/green-vintage-roadster",
+          "asset: G3D-MINT-VEH-GREEN-VINTAGE-ROADSTER",
+          "identity: Mint originals (AI-generated vehicles) Green Vintage Roadster (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Group-B-Rally-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Group B Rally Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Group-B-Rally-Car/unspecified/3d/mint-originals-Group-B-Rally-Car.glb",
+        "sha256": "540033d47e01220d34e06c5044d7943abc13531a039f26616422b993e9525b48",
+        "bytes": 2107196,
+        "triangles": 19550,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/group-b-rally-car",
+        "asset_id": "G3D-MINT-VEH-GROUP-B-RALLY-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/group-b-rally-car",
+          "asset: G3D-MINT-VEH-GROUP-B-RALLY-CAR",
+          "identity: Mint originals (AI-generated vehicles) Group B Rally Car (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Gullwing-Door-Supercar",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Gullwing Door Supercar",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gullwing-Door-Supercar/unspecified/3d/mint-originals-Gullwing-Door-Supercar.glb",
+        "sha256": "700e6462701b79775ad9650a6dd60924595c9db90345975dc766141893fabbb0",
+        "bytes": 1990252,
+        "triangles": 19706,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/gullwing-door-supercar",
+        "asset_id": "G3D-MINT-VEH-GULLWING-DOOR-SUPERCAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/gullwing-door-supercar",
+          "asset: G3D-MINT-VEH-GULLWING-DOOR-SUPERCAR",
+          "identity: Mint originals (AI-generated vehicles) Gullwing Door Supercar (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Hay-Baler",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Hay Baler",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Hay-Baler/unspecified/3d/mint-originals-Hay-Baler.glb",
+        "sha256": "64682cc3cdfd09636b3ed338c08a8e541a883855d1c2329b1a47e3f2bb23ca97",
+        "bytes": 1759420,
+        "triangles": 19668,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/hay-baler",
+        "asset_id": "G3D-MINT-VEH-HAY-BALER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/hay-baler",
+          "asset: G3D-MINT-VEH-HAY-BALER",
+          "identity: Mint originals (AI-generated vehicles) Hay Baler (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Hay-Wagon-Trailer",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Hay Wagon Trailer",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Hay-Wagon-Trailer/unspecified/3d/mint-originals-Hay-Wagon-Trailer.glb",
+        "sha256": "8bd9bd512faed2f3fafd04f8a1136478574eab866b68c6e80428cc54349dce8f",
+        "bytes": 2989604,
+        "triangles": 18906,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/hay-wagon-trailer",
+        "asset_id": "G3D-MINT-VEH-HAY-WAGON-TRAILER"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/hay-wagon-trailer",
+          "asset: G3D-MINT-VEH-HAY-WAGON-TRAILER",
+          "identity: Mint originals (AI-generated vehicles) Hay Wagon Trailer (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Heavy-Rescue-Fire-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Heavy Rescue Fire Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Heavy-Rescue-Fire-Truck/unspecified/3d/mint-originals-Heavy-Rescue-Fire-Truck.glb",
+        "sha256": "f6607e228f8ec79532ca14c397b193ec8b66693878369d0dcf64c2da097bb29e",
+        "bytes": 2897544,
+        "triangles": 19290,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/heavy-rescue-fire-truck",
+        "asset_id": "G3D-MINT-VEH-HEAVY-RESCUE-FIRE-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/heavy-rescue-fire-truck",
+          "asset: G3D-MINT-VEH-HEAVY-RESCUE-FIRE-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Heavy Rescue Fire Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Heavy-Wrecker-Tow-Truck",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Heavy Wrecker Tow Truck",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Heavy-Wrecker-Tow-Truck/unspecified/3d/mint-originals-Heavy-Wrecker-Tow-Truck.glb",
+        "sha256": "bcc11ad283f461d1bdd7b0ceea83bbb6d3de27fca84f60b3a3fae0975c7e0b0e",
+        "bytes": 2448816,
+        "triangles": 18846,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/heavy-wrecker-tow-truck",
+        "asset_id": "G3D-MINT-VEH-HEAVY-WRECKER-TOW-TRUCK"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/heavy-wrecker-tow-truck",
+          "asset: G3D-MINT-VEH-HEAVY-WRECKER-TOW-TRUCK",
+          "identity: Mint originals (AI-generated vehicles) Heavy Wrecker Tow Truck (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Hippie-Flower-Bus",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Hippie Flower Bus",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Hippie-Flower-Bus/unspecified/3d/mint-originals-Hippie-Flower-Bus.glb",
+        "sha256": "c962b6fd38c5658439499e4ffa671ab0a9a1ef9513b7d38f3d4590140718af89",
+        "bytes": 2502140,
+        "triangles": 19218,
+        "meshes": 1,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/hippie-flower-bus",
+        "asset_id": "G3D-MINT-VEH-HIPPIE-FLOWER-BUS"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/hippie-flower-bus",
+          "asset: G3D-MINT-VEH-HIPPIE-FLOWER-BUS",
+          "identity: Mint originals (AI-generated vehicles) Hippie Flower Bus (from the source asset, not from the catalog)"
+        ]
+      }
+    },
+    {
+      "vehicle_id": "mint-originals-Open-Wheel-Race-Car",
+      "catalog_vehicle": false,
+      "asset_class": "generic_vehicle",
+      "brand": "Mint originals (AI-generated vehicles)",
+      "model": "Open Wheel Race Car",
+      "generation": "unspecified",
+      "model_years": null,
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Open-Wheel-Race-Car/unspecified/3d/mint-originals-Open-Wheel-Race-Car.glb",
+        "sha256": "b1ec025cd4954a63a5e6c08f0be095fcd83c0f2cd2448ed55de4f148447254a6",
+        "bytes": 179656,
+        "triangles": 1952,
+        "meshes": 5,
+        "licence": "CC0-1.0",
+        "source": "mint_free_3d_models",
+        "source_url": "https://mint.gg/free-3d-models/open-wheel-race-car",
+        "asset_id": "G3D-MINT-VEH-OPEN-WHEEL-RACE-CAR"
+      },
+      "match": {
+        "basis": "source_asset_identity",
+        "confidence": "source_derived",
+        "evidence": [
+          "source: mint_free_3d_models",
+          "source url: https://mint.gg/free-3d-models/open-wheel-race-car",
+          "asset: G3D-MINT-VEH-OPEN-WHEEL-RACE-CAR",
+          "identity: Mint originals (AI-generated vehicles) Open Wheel Race Car (from the source asset, not from the catalog)"
         ]
       }
     },

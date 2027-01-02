@@ -10,19 +10,19 @@
     "generations": 820,
     "vehicles": 820,
     "catalog_vehicles": 96,
-    "images": 552,
-    "glb_models": 365,
-    "vehicles_with_images": 362,
-    "vehicles_with_glb": 365,
-    "vehicles_with_both": 270,
-    "vehicles_with_neither": 363,
-    "complete_vehicles_verified": 365,
+    "images": 564,
+    "glb_models": 377,
+    "vehicles_with_images": 374,
+    "vehicles_with_glb": 377,
+    "vehicles_with_both": 282,
+    "vehicles_with_neither": 351,
+    "complete_vehicles_verified": 377,
     "rejected_incomplete_models": 1,
     "resolved_rejections": 17,
-    "image_bytes": 86396191,
-    "glb_bytes": 517677448,
+    "image_bytes": 86555809,
+    "glb_bytes": 542534968,
     "real_photographs": 285,
-    "preview_images": 267,
+    "preview_images": 279,
     "vehicles_with_real_photographs": 95,
     "catalog_vehicles_with_photographs": 95,
     "catalog_vehicles_with_glb": 3,
@@ -32,7 +32,7 @@
   },
   "sources": {
     "wikimedia_commons": {
-      "searched": 233,
+      "searched": 235,
       "candidates": 307,
       "acquired": 285,
       "rejected_licence": 19,
@@ -43,60 +43,60 @@
       "bytes": 82646015
     },
     "repository_complete_vehicles": {
-      "considered": 15698,
+      "considered": 16407,
       "copied": 95,
-      "skipped_existing": 4630,
-      "skipped_too_large": 44,
+      "skipped_existing": 4977,
+      "skipped_too_large": 46,
       "rejected_incomplete_model": 0,
       "bytes": 23660408
     },
     "mint_free_3d_models": {
-      "considered": 2941,
-      "downloaded": 252,
+      "considered": 3338,
+      "downloaded": 264,
       "failed": 0,
       "rejected_incomplete_model": 0,
-      "bytes": 473835340
+      "bytes": 498692860
     },
     "github_discovered_vehicles": {
-      "search_queries": 1759,
-      "repositories": 2331,
-      "considered": 86,
+      "search_queries": 1875,
+      "repositories": 2489,
+      "considered": 87,
       "downloaded": 18,
       "partial_vehicles": 9,
       "converted_from_gltf": 0,
       "rejected_part": 555,
       "rejected_irrelevant": 12,
-      "rejected_licence": 28,
+      "rejected_licence": 29,
       "rejected_incomplete_model": 18,
       "skipped_existing": 1,
       "skipped_duplicate": 24,
-      "skipped_too_large": 2,
-      "skipped_cached": 1339,
-      "failed": 92,
+      "skipped_too_large": 5,
+      "skipped_cached": 1437,
+      "failed": 99,
       "bytes": 20623692
     },
     "huggingface_datasets": {
-      "search_queries": 652,
-      "datasets": 210,
+      "search_queries": 691,
+      "datasets": 222,
       "considered": 0,
       "downloaded": 0,
       "partial_vehicles": 0,
       "converted_from_gltf": 0,
       "rejected_part": 0,
       "rejected_irrelevant": 0,
-      "rejected_licence": 75,
+      "rejected_licence": 78,
       "rejected_incomplete_model": 0,
       "skipped_existing": 0,
       "skipped_duplicate": 0,
       "skipped_too_large": 0,
-      "skipped_cached": 31,
-      "skipped_gated": 79,
+      "skipped_cached": 34,
+      "skipped_gated": 83,
       "failed": 0,
       "bytes": 0
     },
     "sketchfab_discovered": {
-      "search_queries": 1596,
-      "models_recorded": 450,
+      "search_queries": 1695,
+      "models_recorded": 451,
       "compatible_licence_models": 248,
       "downloaded": 0,
       "converted_from_gltf": 0,
@@ -414,6 +414,20 @@
       "recovered_glbs": 0,
       "converted_from_gltf": 0,
       "bytes": 22429488
+    },
+    {
+      "run_id": "53252382996",
+      "date": "2027-01-02",
+      "images": 0,
+      "repository_glbs": 0,
+      "release_glbs": 12,
+      "github_glbs": 0,
+      "huggingface_glbs": 0,
+      "sketchfab_glbs": 0,
+      "partial_glbs": 0,
+      "recovered_glbs": 0,
+      "converted_from_gltf": 0,
+      "bytes": 24857520
     }
   ],
   "vehicles": {
@@ -23135,8 +23149,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Sports-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Sports-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "efb7f1252c988d531f51383386e5720fbaa5e09e63bd3889f25539f27b702529",
+          "bytes": 8900,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/green-sports-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-sports-car.glb",
+          "acquired_on": "2027-01-02",
+          "run_id": "53252382996"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Sports-Car/unspecified/3d/mint-originals-Green-Sports-Car.glb",
+        "sha256": "5e26471c4daf07b83b5f259868838521f965ddb74bf345b610f64441f684e33b",
+        "bytes": 1736756,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18692,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-GREEN-SPORTS-CAR",
+        "source_url": "https://mint.gg/free-3d-models/green-sports-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-sports-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Green_Sports_Car_MintAI/metadata.json",
+        "acquired_on": "2027-01-02",
+        "run_id": "53252382996"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Sports-Car/unspecified/metadata.json"
     },
     "mint-originals-Green-Utility-ATV": {
@@ -23155,8 +23201,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Utility-ATV/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Utility-ATV/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "bd2da8b36e04107105283b13fddba463b5e7a8d94554fb3cbed669a7cbb0205a",
+          "bytes": 13152,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/green-utility-atv",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-utility-atv.glb",
+          "acquired_on": "2027-01-02",
+          "run_id": "53252382996"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Utility-ATV/unspecified/3d/mint-originals-Green-Utility-ATV.glb",
+        "sha256": "c412596cea69e39c557078c51b6a9699babb12456612f1e7f5e4782af936c6dc",
+        "bytes": 1914120,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18766,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-GREEN-UTILITY-ATV",
+        "source_url": "https://mint.gg/free-3d-models/green-utility-atv",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-utility-atv.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Green_Utility_ATV_MintAI/metadata.json",
+        "acquired_on": "2027-01-02",
+        "run_id": "53252382996"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Utility-ATV/unspecified/metadata.json"
     },
     "mint-originals-Green-Vintage-Roadster": {
@@ -23175,8 +23253,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Vintage-Roadster/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Vintage-Roadster/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "00130f4ff2c990bc667b67f9e97abeca15707c3ea266741f518900a4d2557bed",
+          "bytes": 10472,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/green-vintage-roadster",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-vintage-roadster.glb",
+          "acquired_on": "2027-01-02",
+          "run_id": "53252382996"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Vintage-Roadster/unspecified/3d/mint-originals-Green-Vintage-Roadster.glb",
+        "sha256": "ab2c290d4cb00e7c5680c8d7a1088a25457ee3119f99f5d088062a4f619285a5",
+        "bytes": 2391156,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19482,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-GREEN-VINTAGE-ROADSTER",
+        "source_url": "https://mint.gg/free-3d-models/green-vintage-roadster",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/green-vintage-roadster.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Green_Vintage_Roadster_MintAI/metadata.json",
+        "acquired_on": "2027-01-02",
+        "run_id": "53252382996"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Green-Vintage-Roadster/unspecified/metadata.json"
     },
     "mint-originals-Group-B-Rally-Car": {
@@ -23195,8 +23305,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Group-B-Rally-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Group-B-Rally-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "a78cb148f69205c00a12bacefd2e592e8545ceae361726ee301ae41505e9c818",
+          "bytes": 17982,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/group-b-rally-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/group-b-rally-car.glb",
+          "acquired_on": "2027-01-02",
+          "run_id": "53252382996"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Group-B-Rally-Car/unspecified/3d/mint-originals-Group-B-Rally-Car.glb",
+        "sha256": "540033d47e01220d34e06c5044d7943abc13531a039f26616422b993e9525b48",
+        "bytes": 2107196,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19550,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-GROUP-B-RALLY-CAR",
+        "source_url": "https://mint.gg/free-3d-models/group-b-rally-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/group-b-rally-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Group_B_Rally_Car_MintAI/metadata.json",
+        "acquired_on": "2027-01-02",
+        "run_id": "53252382996"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Group-B-Rally-Car/unspecified/metadata.json"
     },
     "mint-originals-GT-Race-Car": {
@@ -23215,8 +23357,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/GT-Race-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/GT-Race-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "fd33c4dd112c42358888ba993f78c934d84f359035839e6b5a45782fcceddb02",
+          "bytes": 14108,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/gt-race-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/gt-race-car.glb",
+          "acquired_on": "2027-01-02",
+          "run_id": "53252382996"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/GT-Race-Car/unspecified/3d/mint-originals-GT-Race-Car.glb",
+        "sha256": "ff0e464063e3d5a47b099427b4c2d5cc4cffbe0844335340d612b1475a3eb34a",
+        "bytes": 1940860,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18848,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-GT-RACE-CAR",
+        "source_url": "https://mint.gg/free-3d-models/gt-race-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/gt-race-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/GT_Race_Car_MintAI/metadata.json",
+        "acquired_on": "2027-01-02",
+        "run_id": "53252382996"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/GT-Race-Car/unspecified/metadata.json"
     },
     "mint-originals-Gullwing-Door-Supercar": {
@@ -23235,8 +23409,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gullwing-Door-Supercar/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gullwing-Door-Supercar/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "66dd415a12f390051b7a80ab47f16b15bf57934191de2a15a0f30a4894e19cbc",
+          "bytes": 11542,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/gullwing-door-supercar",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/gullwing-door-supercar.glb",
+          "acquired_on": "2027-01-02",
+          "run_id": "53252382996"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gullwing-Door-Supercar/unspecified/3d/mint-originals-Gullwing-Door-Supercar.glb",
+        "sha256": "700e6462701b79775ad9650a6dd60924595c9db90345975dc766141893fabbb0",
+        "bytes": 1990252,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19706,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-GULLWING-DOOR-SUPERCAR",
+        "source_url": "https://mint.gg/free-3d-models/gullwing-door-supercar",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/gullwing-door-supercar.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Gullwing_Door_Supercar_MintAI/metadata.json",
+        "acquired_on": "2027-01-02",
+        "run_id": "53252382996"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Gullwing-Door-Supercar/unspecified/metadata.json"
     },
     "mint-originals-Hay-Baler": {
@@ -23255,8 +23461,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Hay-Baler/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Hay-Baler/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "4100bd6a8469b91f84db7b4c45efd1d193849a36da61e773e3e72627e4681b34",
+          "bytes": 11362,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/hay-baler",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/hay-baler.glb",
+          "acquired_on": "2027-01-02",
+          "run_id": "53252382996"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Hay-Baler/unspecified/3d/mint-originals-Hay-Baler.glb",
+        "sha256": "64682cc3cdfd09636b3ed338c08a8e541a883855d1c2329b1a47e3f2bb23ca97",
+        "bytes": 1759420,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19668,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-HAY-BALER",
+        "source_url": "https://mint.gg/free-3d-models/hay-baler",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/hay-baler.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Hay_Baler_MintAI/metadata.json",
+        "acquired_on": "2027-01-02",
+        "run_id": "53252382996"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Hay-Baler/unspecified/metadata.json"
     },
     "mint-originals-Hay-Wagon-Trailer": {
@@ -23275,8 +23513,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Hay-Wagon-Trailer/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Hay-Wagon-Trailer/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "675b00efa096df62e91a7569facbd4c7c48aac36ba7f580eb5e954b5ec449880",
+          "bytes": 12664,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/hay-wagon-trailer",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/hay-wagon-trailer.glb",
+          "acquired_on": "2027-01-02",
+          "run_id": "53252382996"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Hay-Wagon-Trailer/unspecified/3d/mint-originals-Hay-Wagon-Trailer.glb",
+        "sha256": "8bd9bd512faed2f3fafd04f8a1136478574eab866b68c6e80428cc54349dce8f",
+        "bytes": 2989604,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18906,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-HAY-WAGON-TRAILER",
+        "source_url": "https://mint.gg/free-3d-models/hay-wagon-trailer",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/hay-wagon-trailer.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Hay_Wagon_Trailer_MintAI/metadata.json",
+        "acquired_on": "2027-01-02",
+        "run_id": "53252382996"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Hay-Wagon-Trailer/unspecified/metadata.json"
     },
     "mint-originals-Heavy-Rescue-Fire-Truck": {
@@ -23295,8 +23565,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Heavy-Rescue-Fire-Truck/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Heavy-Rescue-Fire-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "e7187912680541975ec1d674b307f91ebab9dad3ae220997a3b11539c33ec5db",
+          "bytes": 15700,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/heavy-rescue-fire-truck",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/heavy-rescue-fire-truck.glb",
+          "acquired_on": "2027-01-02",
+          "run_id": "53252382996"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Heavy-Rescue-Fire-Truck/unspecified/3d/mint-originals-Heavy-Rescue-Fire-Truck.glb",
+        "sha256": "f6607e228f8ec79532ca14c397b193ec8b66693878369d0dcf64c2da097bb29e",
+        "bytes": 2897544,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19290,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-HEAVY-RESCUE-FIRE-TRUCK",
+        "source_url": "https://mint.gg/free-3d-models/heavy-rescue-fire-truck",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/heavy-rescue-fire-truck.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Heavy_Rescue_Fire_Truck_MintAI/metadata.json",
+        "acquired_on": "2027-01-02",
+        "run_id": "53252382996"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Heavy-Rescue-Fire-Truck/unspecified/metadata.json"
     },
     "mint-originals-Heavy-Wrecker-Tow-Truck": {
@@ -23315,8 +23617,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Heavy-Wrecker-Tow-Truck/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Heavy-Wrecker-Tow-Truck/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "0df2ad11c1c0137f17a0f356e8e4f9138cba67ff0df9661257507f42bf162063",
+          "bytes": 13266,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/heavy-wrecker-tow-truck",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/heavy-wrecker-tow-truck.glb",
+          "acquired_on": "2027-01-02",
+          "run_id": "53252382996"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Heavy-Wrecker-Tow-Truck/unspecified/3d/mint-originals-Heavy-Wrecker-Tow-Truck.glb",
+        "sha256": "bcc11ad283f461d1bdd7b0ceea83bbb6d3de27fca84f60b3a3fae0975c7e0b0e",
+        "bytes": 2448816,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 18846,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-HEAVY-WRECKER-TOW-TRUCK",
+        "source_url": "https://mint.gg/free-3d-models/heavy-wrecker-tow-truck",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/heavy-wrecker-tow-truck.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Heavy_Wrecker_Tow_Truck_MintAI/metadata.json",
+        "acquired_on": "2027-01-02",
+        "run_id": "53252382996"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Heavy-Wrecker-Tow-Truck/unspecified/metadata.json"
     },
     "mint-originals-Hippie-Flower-Bus": {
@@ -23335,8 +23669,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Hippie-Flower-Bus/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Hippie-Flower-Bus/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "02b052abfdafec42a641028b49ef1d8cccbee314604f3d1efbf3594fc4d6cfbf",
+          "bytes": 19500,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/hippie-flower-bus",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/hippie-flower-bus.glb",
+          "acquired_on": "2027-01-02",
+          "run_id": "53252382996"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Hippie-Flower-Bus/unspecified/3d/mint-originals-Hippie-Flower-Bus.glb",
+        "sha256": "c962b6fd38c5658439499e4ffa671ab0a9a1ef9513b7d38f3d4590140718af89",
+        "bytes": 2502140,
+        "nodes": 1,
+        "meshes": 1,
+        "triangles": 19218,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-HIPPIE-FLOWER-BUS",
+        "source_url": "https://mint.gg/free-3d-models/hippie-flower-bus",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/hippie-flower-bus.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Hippie_Flower_Bus_MintAI/metadata.json",
+        "acquired_on": "2027-01-02",
+        "run_id": "53252382996"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Hippie-Flower-Bus/unspecified/metadata.json"
     },
     "mint-originals-Home-EV-Wall-Charger": {
@@ -26015,8 +26381,40 @@
         "origin": "derived"
       },
       "directory": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Open-Wheel-Race-Car/unspecified",
-      "images": [],
-      "glb": null,
+      "images": [
+        {
+          "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Open-Wheel-Race-Car/unspecified/images/preview.webp",
+          "view": "unclassified",
+          "sha256": "f92d66f3b989bd1ef514a27bcc1349e8fe7ff13b683c2acaa81c044d82e8349e",
+          "bytes": 10970,
+          "mime": "image/webp",
+          "licence": "CC0-1.0",
+          "author": null,
+          "description": "the asset's own preview image",
+          "source": "mint_free_3d_models",
+          "source_page": "https://mint.gg/free-3d-models/open-wheel-race-car",
+          "source_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/open-wheel-race-car.glb",
+          "acquired_on": "2027-01-02",
+          "run_id": "53252382996"
+        }
+      ],
+      "glb": {
+        "file": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Open-Wheel-Race-Car/unspecified/3d/mint-originals-Open-Wheel-Race-Car.glb",
+        "sha256": "b1ec025cd4954a63a5e6c08f0be095fcd83c0f2cd2448ed55de4f148447254a6",
+        "bytes": 179656,
+        "nodes": 5,
+        "meshes": 5,
+        "triangles": 1952,
+        "licence": "CC0-1.0",
+        "attribution_required": false,
+        "source": "mint_free_3d_models",
+        "asset_id": "G3D-MINT-VEH-OPEN-WHEEL-RACE-CAR",
+        "source_url": "https://mint.gg/free-3d-models/open-wheel-race-car",
+        "asset_url": "https://github.com/elikhademi68-sketch/Global-Automotive-3D-Assets/releases/download/assets-mint-vehicles-2026-12/open-wheel-race-car.glb",
+        "metadata_path": "05_GLB_ASSETS/Complete_Vehicles/Complete_Vehicles/Open_Wheel_Race_Car_MintAI/metadata.json",
+        "acquired_on": "2027-01-02",
+        "run_id": "53252382996"
+      },
       "metadata_path": "assets/vehicles/World/Mint-originals-AI-generated-vehicles/Open-Wheel-Race-Car/unspecified/metadata.json"
     },
     "mint-originals-Orange-City-Car": {
@@ -33571,6 +33969,41 @@
     {
       "stage": "github_tree",
       "repository": "calvinsam2023/Volvo-XC90",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "PIETROCHAVES9B/ferrari-488-gtb",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "Seirgueil/f488",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "alexisi7973/fiche-technique-de-Lamborghini-Hurac-n.com",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "bagasnugroho179-ux/mclaren-720s",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "calvinsam2023/Volvo-XC90",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "calernhendrix-afk/used-cars-near-me",
+      "error": "HTTPError: HTTP Error 409: Conflict"
+    },
+    {
+      "stage": "github_tree",
+      "repository": "Acura01NSX/Acura01NSX",
       "error": "HTTPError: HTTP Error 409: Conflict"
     }
   ]
